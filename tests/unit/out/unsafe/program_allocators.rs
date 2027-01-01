@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -414,7 +416,7 @@ impl Destructible for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_0(
+pub unsafe fn make_unique_1(
     __return: *mut std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
     mut size: usize,
 ) {
@@ -422,6 +424,16 @@ pub unsafe fn make_unique_0(
 } __p } ) ) ;
     return;
 }
+pub static mut __is_ratio_v_2: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_3: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_4: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_5: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_6: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C, align(16))]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -612,7 +624,7 @@ impl Destructible for Arena {
                 ({
                     let _object: *mut *mut Arena_Block = &mut (*this).h_;
                     let _value: *mut *mut Arena_Block = &mut (*(*this).h_).next;
-                    exchange_1(LvalueRef::bind(_object), LvalueRef::bind(_value))
+                    exchange_7(LvalueRef::bind(_object), LvalueRef::bind(_value))
                 }) as *mut ::libc::c_void,
             );
         }
@@ -748,7 +760,7 @@ impl Pool_Noisy_ {
                 temporary!(__tmp_4: std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ = ZeroInitialization::zero_init());
                 CxxVector::push_back(
                     (&mut (*this).chunks_).bind_lvalue(),
-                    (temporary!(__tmp_4, make_unique_0(&raw mut __tmp_4, 4_usize,))).bind_rvalue(),
+                    (temporary!(__tmp_4, make_unique_1(&raw mut __tmp_4, 4_usize,))).bind_rvalue(),
                 )
             };
             {
@@ -1016,7 +1028,7 @@ impl Any_Model_int_ {
     }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.as_ptr() as *const Any_Model_int_;
-        return LvalueRef::bind((type_info_of_3(c"i".as_ptr())).as_ptr() as *const std_type_info);
+        return LvalueRef::bind((type_info_of_9(c"i".as_ptr())).as_ptr() as *const std_type_info);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Any_Model_int_>>) {
         let _a0 = _a0.as_ptr() as *const Any_Model_int_;
@@ -1153,7 +1165,7 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
         let this = this.as_ptr()
             as *const Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___;
         return LvalueRef::bind(
-            (type_info_of_3(c"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE".as_ptr()))
+            (type_info_of_9(c"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE".as_ptr()))
                 .as_ptr() as *const std_type_info,
         );
     }
@@ -1241,7 +1253,7 @@ impl Any {
                     .as_ptr() as *const std_type_info)),
                 ),
                 LvalueRef::bind(
-                    (type_info_of_3(
+                    (type_info_of_9(
                         c"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE".as_ptr(),
                     ))
                     .as_ptr() as *const std_type_info,
@@ -1262,7 +1274,7 @@ impl Any {
                     )))
                     .as_ptr() as *const std_type_info)),
                 ),
-                LvalueRef::bind((type_info_of_3(c"i".as_ptr())).as_ptr() as *const std_type_info),
+                LvalueRef::bind((type_info_of_9(c"i".as_ptr())).as_ptr() as *const std_type_info),
             )) {
             &mut (*(derived_ptr!((*this).p_, Any_Model_int_, __base) as *mut Any_Model_int_)).v
                 as *mut i32
@@ -1790,7 +1802,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_36,) => {
-                (*__tmp_36).put(to_integer_4((raw_[(4) as usize]) | (240_u8)));
+                (*__tmp_36).put(to_integer_10((raw_[(4) as usize]) | (240_u8)));
             }
         };
         {
@@ -1799,10 +1811,10 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn to_integer_4(mut b: u8) -> i32 {
+pub unsafe fn to_integer_10(mut b: u8) -> i32 {
     return b as i32;
 }
-pub unsafe fn exchange_1(
+pub unsafe fn exchange_7(
     object: LvalueRef<*mut Arena_Block>,
     value: LvalueRef<*mut Arena_Block>,
 ) -> *mut Arena_Block {
@@ -1812,12 +1824,12 @@ pub unsafe fn exchange_1(
     (*object) = *value;
     return old;
 }
-pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_9(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_5 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_6);
+        let mut node: *mut Node_11 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_12);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1831,26 +1843,26 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_6)) = {
-        let __p: *mut Node_5 = Box::leak(Box::new(<Node_5>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)) = {
+        let __p: *mut Node_11 = Box::leak(Box::new(<Node_11>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_6));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_6))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_5 {
+pub struct Node_11 {
     pub info: std_type_info,
-    pub next: *mut Node_5,
+    pub next: *mut Node_11,
 }
-static mut first_6: std::cell::LazyCell<*mut Node_5> =
+static mut first_12: std::cell::LazyCell<*mut Node_11> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)>
     for std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__
@@ -1861,6 +1873,8 @@ impl Constructor<(RvalueRef<Self>,)>
         std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__::constructor_6(__return, RvalueRef::bind(args )) ;
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Noisy__Pool_Noisy__Del_::move_assign is never defined")
@@ -1875,4 +1889,11 @@ impl MoveAssignable
         )
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_2);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_3);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_4);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_5);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_6);
+}

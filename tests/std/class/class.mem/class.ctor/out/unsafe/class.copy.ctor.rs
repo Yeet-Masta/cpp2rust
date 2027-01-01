@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -26,7 +28,7 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
         (&raw mut (*this).value).write((*_a0).value);
     }
 }
-pub unsafe fn pass_0(
+pub unsafe fn pass_1(
     mut object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
     return {
@@ -39,8 +41,8 @@ pub unsafe fn pass_0(
         __v
     };
 }
-pub unsafe fn test_1() {
-    let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = pass_0({
+pub unsafe fn test_2() {
+    let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = pass_1({
         let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
             ZeroInitialization::zero_init();
         p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
@@ -48,11 +50,11 @@ pub unsafe fn test_1() {
     });
     assert!((result.value) == (7));
 }
-pub unsafe fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
+pub unsafe fn read_by_value_3(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = it.as_ptr() as *mut RandomAccessIterator<i32>;
     return *((Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32);
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_4() {
     temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
     let mut source: CxxInitializerList<i32> =
         CxxInitializerList::new(temporary!(__tmp_0 = [1, 2, 3,]) as *const i32, 3);
@@ -75,7 +77,7 @@ pub unsafe fn test_3() {
                     __tmp_1,
                     Constructor::construct(&raw mut __tmp_1, ((&mut it).bind_rvalue(),))
                 );
-                read_by_value_2(ParameterObject::bind(&mut __tmp_1))
+                read_by_value_3(ParameterObject::bind(&mut __tmp_1))
             }) == (7)
         )
     };
@@ -93,7 +95,7 @@ pub unsafe fn test_3() {
         (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) == (7)
     );
 }
-pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -112,7 +114,7 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = other.as_ptr() as *const p14_array_member_copied_elementwise_S;
         (&raw mut (*this).value).write(((*other).value) + (100));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -189,7 +191,7 @@ impl p14_array_member_copied_elementwise_WithGrid {
         }
     }
 }
-pub unsafe fn pass_through_5(
+pub unsafe fn pass_through_6(
     __return: *mut p14_array_member_copied_elementwise_WithArray,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,
 ) {
@@ -197,7 +199,7 @@ pub unsafe fn pass_through_5(
     p14_array_member_copied_elementwise_WithArray::constructor_3(__return, RvalueRef::bind(holder));
     return;
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_7() {
     object!(
         source,
         p14_array_member_copied_elementwise_WithArray,
@@ -270,7 +272,7 @@ pub unsafe fn test_6() {
                 == (102)
         )
     };
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)) == (8));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)) == (8));
 }
 pub fn main() {
     unsafe {
@@ -279,11 +281,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_1();
-    test_3();
-    test_6();
+    test_2();
+    test_4();
+    test_7();
     return 0;
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const copies_4);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const copies_5);
 }

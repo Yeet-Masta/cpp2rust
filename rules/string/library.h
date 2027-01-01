@@ -60,6 +60,12 @@ template <class C, class T, class A>
 size_t basic_string_capacity(const std::basic_string<C, T, A> &self) {
   return std::max<size_t>(self.size(), 15);
 }
+template <class C, class T, class A, class Operation>
+void basic_string_resize_and_overwrite(std::basic_string<C, T, A> &self,
+                                       size_t n, Operation operation) {
+  self.resize(n);
+  self.resize(static_cast<size_t>(std::move(operation)(self.data(), +n)));
+}
 template <class C, class T, class A>
 void basic_string_resize(std::basic_string<C, T, A> &self, size_t n, C c) {
   if (n > self.size()) {
@@ -634,6 +640,25 @@ double stod(const std::string &string, size_t *end = nullptr) {
   return value;
 }
 template <class = void>
+long double stold(const std::string &string, size_t *end = nullptr) {
+  const char *begin = string.c_str();
+  char *after = nullptr;
+  int saved = errno;
+  errno = 0;
+  long double value = strtold(begin, &after);
+  if (after == begin) {
+    std::__throw_invalid_argument("stold");
+  }
+  if (errno == ERANGE) {
+    std::__throw_out_of_range("stold");
+  }
+  errno = saved;
+  if (end != nullptr) {
+    *end = after - begin;
+  }
+  return value;
+}
+template <class = void>
 float stof(const std::string &string, size_t *end = nullptr) {
   const char *begin = string.c_str();
   char *after = nullptr;
@@ -800,6 +825,9 @@ template <class = void>
 unsigned long long stoull(const std::wstring &string, size_t *end = nullptr,
                           int base = 10) {
   return std::stoull(cpp2rust_library::narrow_number(string), end, base);
+}
+template <class = void> std::string to_string(long double value) {
+  return std::to_string(static_cast<double>(value));
 }
 template <class = void> std::wstring to_wstring(int value) {
   return cpp2rust_library::widen_number(std::to_string(value));
@@ -1267,6 +1295,29 @@ int throwing_basic_string_compare(const std::basic_string<C, T, A> &self,
                                   size_t count) {
   cpp2rust_library::check_position(self, pos, "compare");
   return self.compare(pos, n, other, count);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A>
+throwing_basic_string_construct(size_t n, C c, const A &allocator = A()) {
+  if (n >= static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(C)) {
+    std::__throw_length_error("basic_string::_M_create");
+  }
+  return std::basic_string<C, T, A>(n, c, allocator);
+}
+template <class C, class T, class A>
+void throwing_basic_string_resize(std::basic_string<C, T, A> &self, size_t n) {
+  if (n > self.max_size()) {
+    std::__throw_length_error("basic_string::_M_replace_aux");
+  }
+  self.resize(n);
+}
+template <class C, class T, class A>
+void throwing_basic_string_resize(std::basic_string<C, T, A> &self, size_t n,
+                                  C c) {
+  if (n > self.max_size()) {
+    std::__throw_length_error("basic_string::_M_replace_aux");
+  }
+  self.resize(n, c);
 }
 template <class C, class T, class A>
 void throwing_basic_string_reserve(std::basic_string<C, T, A> &self, size_t n) {

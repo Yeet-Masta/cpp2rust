@@ -950,7 +950,7 @@ public:
 
   std::string GetFunctionRefName(const clang::FunctionDecl *fn_decl);
 
-  virtual bool TypeIsCopyable(clang::QualType ty) {
+  virtual bool TypeIsCopyable(clang::QualType ty) const {
     if (IsFunctionPointer(ty) || ty->isFunctionType() || ty->isBuiltinType() ||
         ty->isEnumeralType() || ty->isMemberDataPointerType()) {
       return true;
@@ -1853,9 +1853,9 @@ protected:
 
   bool ExprMapsValueToPointer(const clang::CallExpr *expr) const;
 
-  bool RecordDerivesCopy(clang::QualType type);
+  bool RecordDerivesCopy(clang::QualType type) const;
   // Whether the struct or union gets #[derive(Copy)].
-  virtual bool RecordDerivesCopyTrait(const clang::RecordDecl *decl);
+  virtual bool RecordDerivesCopyTrait(const clang::RecordDecl *decl) const;
 
   bool IsPassThroughRule(clang::Expr *expr);
 
@@ -1866,7 +1866,7 @@ protected:
     return false;
   }
 
-  bool RecordHasCopyableFields(const clang::RecordDecl *decl);
+  bool RecordHasCopyableFields(const clang::RecordDecl *decl) const;
 
   bool ShouldReplaceWithMappedBody(const clang::ValueDecl *decl) const;
 

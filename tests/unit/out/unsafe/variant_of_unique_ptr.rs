@@ -12,6 +12,26 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_index_t_0_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_index_t_1_ {
+    __empty: EmptyObject,
+}
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_1_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_1_>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_M_ {
     __empty: EmptyObject,
 }
@@ -172,7 +192,7 @@ impl MoveAssignable for std_unique_ptr_M__std_default_delete_M__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_0(
+pub unsafe fn make_unique_2(
     __return: *mut std_unique_ptr_M__std_default_delete_M__,
     args: RvalueRef<M>,
 ) {
@@ -184,29 +204,39 @@ pub unsafe fn make_unique_0(
     });
     return;
 }
-pub static mut variant_npos_1: std::cell::LazyCell<usize> =
+pub unsafe fn __cpp2rust_construct_3(object: LvalueRef<N>, args: RvalueRef<N>) {
+    let object = object.as_ptr() as *mut N;
+    let args = args.as_ptr() as *mut N;
+    {
+        let __p: *mut N = ((object) as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn __cpp2rust_construct_4(
+    object: LvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+    args: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+) {
+    let object = object.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
+    let args = args.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
+    {
+        let __p: *mut std_unique_ptr_M__std_default_delete_M__ =
+            ((object) as *mut ::libc::c_void).cast();
+        std_unique_ptr_M__std_default_delete_M__::constructor_6(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub static mut variant_npos_5: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_1_1(this: *mut Self) {
-        (&raw mut (*this).__all).write(
-            <std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>::default(
-            ),
-        );
-        (&raw mut (*this).index_).write(0_usize);
-        (*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-            as *mut *mut N)) = Box::leak(Box::<N>::new(<N>::default())) as *mut N;
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_2_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0)  ) ;
     }
 }
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_4_2(this: *mut Self, value: RvalueRef<N>) {
         let value = value.as_ptr() as *mut N;
-        (&raw mut (*this).__all).write(
-            <std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>::default(
-            ),
-        );
-        (&raw mut (*this).index_).write(0_u64 as usize);
-        (*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-            as *mut *mut N)) = Box::leak(Box::new(*value)) as *mut N;
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_2_2(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0)  , RvalueRef::bind(value )) ;
     }
 }
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
@@ -215,36 +245,25 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         value: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
     ) {
         let value = value.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
-        (&raw mut (*this).__all).write(
-            <std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>::default(
-            ),
-        );
-        (&raw mut (*this).index_).write(1_u64 as usize);
-        (*((__cpp2rust_alternative_3(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
-            as *mut *mut std_unique_ptr_M__std_default_delete_M__)) = {
-            let __p: *mut std_unique_ptr_M__std_default_delete_M__ = Box::leak(Box::new(
-                <std_unique_ptr_M__std_default_delete_M__>::zero_init(),
-            ));
-            std_unique_ptr_M__std_default_delete_M__::constructor_6(__p, RvalueRef::bind(value));
-            __p
-        };
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_2_3(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_1)  , RvalueRef::bind(value )) ;
     }
 }
-static mut __copies_4: std::cell::LazyCell<bool> =
+static mut __trivial_6: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (false) });
-static mut __moves_7: std::cell::LazyCell<bool> =
+static mut __copies_9: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (false) });
+static mut __moves_12: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_10: std::cell::LazyCell<bool> =
+static mut __copy_assigns_15: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && ((true) && (false)) });
-static mut __move_assigns_13: std::cell::LazyCell<bool> =
+static mut __move_assigns_18: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord)]
+#[derive(CppRecord, Destructible)]
 pub struct std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
-    pub __all: std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___,
-    index_: usize,
+    pub __base: std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___,
 }
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_3(
@@ -252,158 +271,129 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         other: RvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        (&raw mut (*this).__all).write(
-            <std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>::default(
-            ),
-        );
-        (&raw mut (*this).index_).write((*other).index_);
-        std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_22_0(
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_1(&raw mut (*this).__base) ;
+        std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_21_0(
             LvalueRef::bind(this),
             LvalueRef::bind(other),
         );
     }
+    pub unsafe fn valueless_by_exception(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_variant_N__std_unique_ptr_M__std_default_delete_M___;
+        return ((*this).__base.__index as i32) == (((18446744073709551615 as usize) as u8) as i32);
+    }
     pub unsafe fn index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr() as *const std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        return (*this).index_;
+        return if std_variant_N__std_unique_ptr_M__std_default_delete_M___::valueless_by_exception(
+            LvalueRef::bind(this),
+        ) {
+            18446744073709551615 as usize
+        } else {
+            (*this).__base.__index as usize
+        };
     }
-    pub unsafe fn operator_assign_12_struct_N_0_0_0(
+    pub unsafe fn operator_assign_11_struct_N_0_0_0(
         this: LvalueRef<Self>,
         value: RvalueRef<N>,
     ) -> LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___> {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let value = value.as_ptr() as *mut N;
-        if ((*this).index_) == (0_u64 as usize) {
-            (*(*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-                as *mut *mut N))) = *value;
+        if ((*this).__base.__index as u64) == (0_u64) {
+            (*((__cpp2rust_alternative_21(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
+                as *mut N)) = *value;
         } else {
-            std_variant_N__std_unique_ptr_M__std_default_delete_M___::emplace_13_0_struct_N_0(
+            std_variant_N__std_unique_ptr_M__std_default_delete_M___::emplace_12_0_struct_N_0(
                 LvalueRef::bind(this),
                 RvalueRef::bind(value),
             );
         }
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn emplace_13_0_struct_N_0(
+    pub unsafe fn emplace_12_0_struct_N_0(
         this: LvalueRef<Self>,
         args: RvalueRef<N>,
     ) -> LvalueRef<N> {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let args = args.as_ptr() as *mut N;
-        std_variant_N__std_unique_ptr_M__std_default_delete_M___::__destroy_20_0(LvalueRef::bind(
-            this,
-        ));
-        (*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-            as *mut *mut N)) = Box::leak(Box::new(*args)) as *mut N;
-        (*this).index_ = 0_u64 as usize;
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::__reset(
+            LvalueRef::bind(&raw mut (*this).__base),
+        );
+        std_variant_N__std_unique_ptr_M__std_default_delete_M___::__construct_19_0_struct_N(
+            LvalueRef::bind(this),
+            RvalueRef::bind(args),
+        );
         return LvalueRef::bind(
-            &mut (*(*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-                as *mut *mut N))),
+            (__cpp2rust_alternative_21(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
+                as *mut N,
         );
     }
-    unsafe fn __destroy_20_0(this: LvalueRef<Self>) {
+    unsafe fn __construct_19_0_struct_N(this: LvalueRef<Self>, args: RvalueRef<N>) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        {
-            if ((*this).index_) == (0_u64 as usize) {
-                (*this).index_ = 18446744073709551615 as usize;
-                {
-                    let __p = *((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all)))
-                        .as_ptr() as *mut *mut N);
-                    if !__p.is_null() {
-                        ::std::mem::drop(Box::from_raw(__p))
-                    }
-                };
-                (*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-                    as *mut *mut N)) = std::ptr::null_mut();
-            } else {
-                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__destroy_20_1(
-                    LvalueRef::bind(this),
-                );
-            }
-        }
+        let args = args.as_ptr() as *mut N;
+        __cpp2rust_construct_3(
+            LvalueRef::bind(
+                (__cpp2rust_alternative_21(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
+                    as *mut N,
+            ),
+            RvalueRef::bind(args),
+        );
+        (*this).__base.__index = 0_u64 as u8;
     }
-    unsafe fn __destroy_20_1(this: LvalueRef<Self>) {
+    unsafe fn __construct_19_1_class_std_unique_ptr_struct_M_(
+        this: LvalueRef<Self>,
+        args: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+    ) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        {
-            if ((*this).index_) == (1_u64 as usize) {
-                (*this).index_ = 18446744073709551615 as usize;
-                {
-                    let __p =
-                        *((__cpp2rust_alternative_3(LvalueRef::bind(&mut (*this).__all.__base)))
-                            .as_ptr()
-                            as *mut *mut std_unique_ptr_M__std_default_delete_M__);
-                    if !__p.is_null() {
-                        Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
-                        ::std::mem::drop(Box::from_raw(__p))
-                    }
-                };
-                (*((__cpp2rust_alternative_3(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
-                    as *mut *mut std_unique_ptr_M__std_default_delete_M__)) = std::ptr::null_mut();
-            } else {
-                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__destroy_20_2(
-                    LvalueRef::bind(this),
-                );
-            }
-        }
+        let args = args.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
+        __cpp2rust_construct_4(
+            LvalueRef::bind(
+                (__cpp2rust_alternative_22(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
+                    as *mut std_unique_ptr_M__std_default_delete_M__,
+            ),
+            RvalueRef::bind(args),
+        );
+        (*this).__base.__index = 1_u64 as u8;
     }
-    unsafe fn __destroy_20_2(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        {}
-    }
-    unsafe fn __move_22_0(
+    unsafe fn __move_21_0(
         this: LvalueRef<Self>,
         other: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         {
-            if ((*other).index_) == (0_u64 as usize) {
-                (*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-                    as *mut *mut N)) = Box::leak(Box::new(
-                    *(*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*other).__all))).as_ptr()
-                        as *mut *mut N)),
-                )) as *mut N;
+            if ((*other).__base.__index as u64) == (0_u64) {
+                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__construct_19_0_struct_N(
+                    LvalueRef::bind(this),
+                    RvalueRef::bind(
+                        (__cpp2rust_alternative_21(LvalueRef::bind(&mut (*other).__base.__all)))
+                            .as_ptr() as *mut N,
+                    ),
+                );
             } else {
-                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_22_1(
+                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_21_1(
                     LvalueRef::bind(this),
                     LvalueRef::bind(other),
                 );
             }
         }
     }
-    unsafe fn __move_22_1(
+    unsafe fn __move_21_1(
         this: LvalueRef<Self>,
         other: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         {
-            if ((*other).index_) == (1_u64 as usize) {
-                (*((__cpp2rust_alternative_3(LvalueRef::bind(&mut (*this).__all.__base))).as_ptr()
-                    as *mut *mut std_unique_ptr_M__std_default_delete_M__)) = {
-                    let __p: *mut std_unique_ptr_M__std_default_delete_M__ = Box::leak(Box::new(
-                        <std_unique_ptr_M__std_default_delete_M__>::zero_init(),
-                    ));
-                    std_unique_ptr_M__std_default_delete_M__::constructor_6(
-                        __p,
-                        RvalueRef::bind(
-                            &mut (*(*((__cpp2rust_alternative_3(LvalueRef::bind(
-                                &mut (*other).__all.__base,
-                            )))
-                            .as_ptr()
-                                as *mut *mut std_unique_ptr_M__std_default_delete_M__))),
-                        ),
-                    );
-                    __p
-                };
+            if ((*other).__base.__index as u64) == (1_u64) {
+                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__construct_19_1_class_std_unique_ptr_struct_M_ ( LvalueRef::bind(this ) , RvalueRef ::bind (  (__cpp2rust_alternative_22 ( LvalueRef ::bind ( & mut ( * other ) . __base . __all ) , ) ).as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__   ) , ) ;
             } else {
-                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_22_2(
+                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_21_2(
                     LvalueRef::bind(this),
                     LvalueRef::bind(other),
                 );
             }
         }
     }
-    unsafe fn __move_22_2(
+    unsafe fn __move_21_2(
         this: LvalueRef<Self>,
         other: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
@@ -411,71 +401,60 @@ impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         {}
     }
-    unsafe fn __assign_moved_25_0(
+    unsafe fn __assign_moved_24_0(
         this: LvalueRef<Self>,
         other: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         {
-            if ((*this).index_) == (0_u64 as usize) {
-                (*(*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*this).__all))).as_ptr()
-                    as *mut *mut N))) =
-                    *(*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*other).__all))).as_ptr()
-                        as *mut *mut N));
+            if ((*this).__base.__index as u64) == (0_u64) {
+                (*((__cpp2rust_alternative_21(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
+                    as *mut N)) =
+                    *((__cpp2rust_alternative_21(LvalueRef::bind(&mut (*other).__base.__all)))
+                        .as_ptr() as *mut N);
             } else {
-                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_25_1(
+                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_24_1(
                     LvalueRef::bind(this),
                     LvalueRef::bind(other),
                 );
             }
         }
     }
-    unsafe fn __assign_moved_25_1(
+    unsafe fn __assign_moved_24_1(
         this: LvalueRef<Self>,
         other: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         {
-            if ((*this).index_) == (1_u64 as usize) {
+            if ((*this).__base.__index as u64) == (1_u64) {
                 {
                     let _other: *mut std_unique_ptr_M__std_default_delete_M__ =
-                        &mut (*(*((__cpp2rust_alternative_3(LvalueRef::bind(
-                            &mut (*other).__all.__base,
-                        )))
-                        .as_ptr()
-                            as *mut *mut std_unique_ptr_M__std_default_delete_M__)));
-                    assign!(
-                        (*(*((__cpp2rust_alternative_3(LvalueRef::bind(&mut (*this).__all.__base),))
+                        (__cpp2rust_alternative_22(LvalueRef::bind(&mut (*other).__base.__all)))
                             .as_ptr()
-                            as *mut *mut std_unique_ptr_M__std_default_delete_M__))) =
-                            RvalueRef(*_other)
+                            as *mut std_unique_ptr_M__std_default_delete_M__;
+                    assign!(
+                        (*((__cpp2rust_alternative_22(LvalueRef::bind(&mut (*this).__base.__all),))
+                            .as_ptr()
+                            as *mut std_unique_ptr_M__std_default_delete_M__)) = RvalueRef(*_other)
                     )
                 };
             } else {
-                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_25_2(
+                std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_24_2(
                     LvalueRef::bind(this),
                     LvalueRef::bind(other),
                 );
             }
         }
     }
-    unsafe fn __assign_moved_25_2(
+    unsafe fn __assign_moved_24_2(
         this: LvalueRef<Self>,
         other: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
     ) {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         {}
-    }
-}
-impl Destructible for std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        std_variant_N__std_unique_ptr_M__std_default_delete_M___::__destroy_20_0(LvalueRef::bind(
-            this,
-        ));
     }
 }
 impl MoveAssignable for std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
@@ -485,20 +464,17 @@ impl MoveAssignable for std_variant_N__std_unique_ptr_M__std_default_delete_M___
     ) -> LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___> {
         let this = this.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
         let other = other.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
-        if ((*this).index_) == ((*other).index_) {
-            std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_25_0(
+        if ((*this).__base.__index as i32) == ((*other).__base.__index as i32) {
+            std_variant_N__std_unique_ptr_M__std_default_delete_M___::__assign_moved_24_0(
                 LvalueRef::bind(this),
                 LvalueRef::bind(other),
             );
         } else {
-            std_variant_N__std_unique_ptr_M__std_default_delete_M___::__destroy_20_0(
-                LvalueRef::bind(this),
-            );
-            std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_22_0(
+            std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::__reset ( LvalueRef::bind(&raw mut ( * this ) . __base ) , ) ;
+            std_variant_N__std_unique_ptr_M__std_default_delete_M___::__move_21_0(
                 LvalueRef::bind(this),
                 LvalueRef::bind(other),
             );
-            (*this).index_ = (*other).index_;
         }
         return LvalueRef::bind(&mut (*this));
     }
@@ -512,82 +488,259 @@ pub struct std___cpp2rust_unusable {
     __empty: EmptyObject,
 }
 impl std___cpp2rust_unusable {}
+pub static mut __cpp2rust_is_trivial_alternative_8: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (false) && (false) && (false) && (false) && (false) });
+pub static mut __cpp2rust_is_trivial_alternative_7: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
+impl std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn construct_1(
+        this: *mut Self,
+        mut _a0: std_in_place_index_t_0_,
+        args: RvalueRef<N>,
+    ) {
+        let args = args.as_ptr() as *mut N;
+        this.write(
+            std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+                first: (*args),
+            },
+        );
+    }
+}
+impl std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn construct_2(this: *mut Self, mut _a0: std_in_place_index_t_0_) {
+        this.write(
+            std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+                first: <N>::default(),
+            },
+        );
+    }
+}
+impl std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn construct_3(
+        this: *mut Self,
+        mut _a0: std_in_place_index_t_1_,
+        args: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+    ) {
+        let args = args.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
+        this.write(unsafe { std::mem::zeroed() });
+        std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___::construct_1(
+            (&raw const (*this).rest)
+                .cast_mut()
+                .cast::<std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___>(),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0),
+            RvalueRef::bind(args),
+        );
+    }
+}
 #[repr(C)]
-#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
-    pub __base: std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___,
-    pub value: *mut N,
+#[derive(TypeTraits, CppRecord)]
+pub union std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub none: libc::c_char,
+    pub first: N,
+    pub rest: ::std::mem::ManuallyDrop<
+        std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___,
+    >,
 }
-impl std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
+impl std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        this.write(
+            std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+                none: (0 as libc::c_char),
+            },
+        );
     }
 }
-impl Default for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
-    fn default() -> Self {
-        unsafe {
-            std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ { __base : <std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ >::default() , value : std::ptr::null_mut() , }
-        }
+impl Destructible for std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr()
+            as *mut std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___;
+    }
+}
+impl std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn construct_1(
+        this: *mut Self,
+        mut _a0: std_in_place_index_t_0_,
+        args: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+    ) {
+        let args = args.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
+        this.write(unsafe { std::mem::zeroed() });
+        std_unique_ptr_M__std_default_delete_M__::constructor_6(
+            (&raw const (*this).first)
+                .cast_mut()
+                .cast::<std_unique_ptr_M__std_default_delete_M__>(),
+            RvalueRef::bind(args),
+        );
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-    pub __base: EmptyBase<std___cpp2rust_alternatives_2_>,
-    pub value: *mut std_unique_ptr_M__std_default_delete_M__,
+#[derive(TypeTraits, CppRecord)]
+pub union std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___ {
+    pub none: libc::c_char,
+    pub first: ::std::mem::ManuallyDrop<std_unique_ptr_M__std_default_delete_M__>,
+    pub rest: std___cpp2rust_union_false_,
 }
-impl std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+impl std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___ {}
+impl Destructible for std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr()
+            as *mut std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___;
     }
 }
-impl Default for std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-    fn default() -> Self {
-        unsafe {
-            std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-                __base: EmptyBase::new(<std___cpp2rust_alternatives_2_>::default()),
-                value: std::ptr::null_mut(),
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub union std___cpp2rust_union_false_ {
+    __empty: u8,
+}
+pub unsafe fn __cpp2rust_alternative_22(
+    all: LvalueRef<std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___>,
+) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
+    let all = all.as_ptr()
+        as *mut std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___;
+    {
+        return LvalueRef::bind(
+            (__cpp2rust_alternative_33(LvalueRef::bind(
+                &mut (*(&raw const (*all).rest)
+                    .cast_mut()
+                    .cast::<std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___>(
+                )),
+            )))
+            .as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__,
+        );
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub unsafe fn __cpp2rust_alternative_33(
+    all: LvalueRef<std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___>,
+) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
+    let all =
+        all.as_ptr() as *mut std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___;
+    {
+        return LvalueRef::bind(
+            &mut (*(&raw const (*all).first)
+                .cast_mut()
+                .cast::<std_unique_ptr_M__std_default_delete_M__>()),
+        );
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub unsafe fn __cpp2rust_alternative_21(
+    all: LvalueRef<std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___>,
+) -> LvalueRef<N> {
+    let all = all.as_ptr()
+        as *mut std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___;
+    {
+        return LvalueRef::bind(&mut (*all).first);
+    }
+    panic!("ub: non-void function does not return a value")
+}
+impl std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn constructor_2_2(
+        this: *mut Self,
+        mut index: std_in_place_index_t_0_,
+        args: RvalueRef<N>,
+    ) {
+        let args = args.as_ptr() as *mut N;
+        std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___::construct_1(
+            &raw mut (*this).__all,
+            index,
+            RvalueRef::bind(args),
+        );
+        (&raw mut (*this).__index).write(0_u64 as u8);
+    }
+}
+impl std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn constructor_2_3(
+        this: *mut Self,
+        mut index: std_in_place_index_t_1_,
+        args: RvalueRef<std_unique_ptr_M__std_default_delete_M__>,
+    ) {
+        let args = args.as_ptr() as *mut std_unique_ptr_M__std_default_delete_M__;
+        std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___::construct_3(
+            &raw mut (*this).__all,
+            index,
+            RvalueRef::bind(args),
+        );
+        (&raw mut (*this).__index).write(1_u64 as u8);
+    }
+}
+impl std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn constructor_2_1(this: *mut Self, mut index: std_in_place_index_t_0_) {
+        std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___::construct_2(
+            &raw mut (*this).__all,
+            index,
+        );
+        (&raw mut (*this).__index).write(0_u64 as u8);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits, CppRecord)]
+pub struct std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub __all: std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___,
+    pub __index: u8,
+}
+impl std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_1(
+            &raw mut (*this).__all,
+        );
+        (&raw mut (*this).__index).write((18446744073709551615 as usize) as u8);
+    }
+    pub unsafe fn __reset(this: LvalueRef<Self>) {
+        let this =  this.as_ptr() as *mut std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___  ;
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::__destroy_7_0 ( LvalueRef::bind(this ) , ) ;
+    }
+    pub unsafe fn __destroy_7_0(this: LvalueRef<Self>) {
+        let this =  this.as_ptr() as *mut std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___  ;
+        {
+            if ((*this).__index as u64) == (0_u64) {
+                (*this).__index = (18446744073709551615 as usize) as u8;
+                _ = (__cpp2rust_alternative_21(LvalueRef::bind(&mut (*this).__all))).as_ptr()
+                    as *mut N;
+            } else {
+                std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::__destroy_7_1 ( LvalueRef::bind(this ) , ) ;
             }
         }
     }
-}
-#[repr(C)]
-#[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std___cpp2rust_alternatives_2_ {
-    __empty: EmptyObject,
-}
-impl std___cpp2rust_alternatives_2_ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        _ = <Self as Default>::default();
-    }
-}
-impl Default for std___cpp2rust_alternatives_2_ {
-    fn default() -> Self {
-        unsafe {
-            std___cpp2rust_alternatives_2_ {
-                __empty: EmptyObject::new(),
+    pub unsafe fn __destroy_7_1(this: LvalueRef<Self>) {
+        let this =  this.as_ptr() as *mut std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___  ;
+        {
+            if ((*this).__index as u64) == (1_u64) {
+                (*this).__index = (18446744073709551615 as usize) as u8;
+                <std_unique_ptr_M__std_default_delete_M__ as Destructible>::destroy(
+                    LvalueRef::bind(
+                        &raw mut (*((__cpp2rust_alternative_22(LvalueRef::bind(&mut (*this).__all)))
+                            .as_ptr()
+                            as *mut std_unique_ptr_M__std_default_delete_M__)),
+                    ),
+                );
+            } else {
+                std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::__destroy_7_2 ( LvalueRef::bind(this ) , ) ;
             }
         }
     }
+    pub unsafe fn __destroy_7_2(this: LvalueRef<Self>) {
+        let this =  this.as_ptr() as *mut std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___  ;
+        {}
+    }
 }
-pub unsafe fn __cpp2rust_alternative_2(
-    all: LvalueRef<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>,
-) -> LvalueRef<*mut N> {
-    let all = all.as_ptr()
-        as *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___;
-    return LvalueRef::bind(&mut (*all).value);
-}
-pub unsafe fn __cpp2rust_alternative_3(
-    all: LvalueRef<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>,
-) -> LvalueRef<*mut std_unique_ptr_M__std_default_delete_M__> {
-    let all = all.as_ptr()
-        as *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___;
-    return LvalueRef::bind(&mut (*all).value);
+impl Destructible
+    for std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___
+{
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this =  this.as_ptr() as *mut std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___  ;
+        std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::__reset(
+            LvalueRef::bind(this),
+        );
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__all));
+    }
 }
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
-pub unsafe fn get_16(
+pub unsafe fn get_34(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let v = v.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
@@ -598,11 +751,11 @@ pub unsafe fn get_16(
         std::process::abort();
     }
     return LvalueRef::bind(
-        &mut (*(*((__cpp2rust_alternative_3(LvalueRef::bind(&mut (*v).__all.__base))).as_ptr()
-            as *mut *mut std_unique_ptr_M__std_default_delete_M__))),
+        (__cpp2rust_alternative_22(LvalueRef::bind(&mut (*v).__base.__all))).as_ptr()
+            as *mut std_unique_ptr_M__std_default_delete_M__,
     );
 }
-pub unsafe fn get_17(
+pub unsafe fn get_35(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<N> {
     let v = v.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
@@ -613,8 +766,7 @@ pub unsafe fn get_17(
         std::process::abort();
     }
     return LvalueRef::bind(
-        &mut (*(*((__cpp2rust_alternative_2(LvalueRef::bind(&mut (*v).__all))).as_ptr()
-            as *mut *mut N))),
+        (__cpp2rust_alternative_21(LvalueRef::bind(&mut (*v).__base.__all))).as_ptr() as *mut N,
     );
 }
 #[repr(C)]
@@ -670,7 +822,7 @@ unsafe fn main_0() -> i32 {
                             RvalueRef::bind(temporary!(__tmp_2 = N { v: 2_f64 })),
                         );
                     });
-                    make_unique_0(&raw mut __tmp_0, RvalueRef::bind(&mut __tmp_1))
+                    make_unique_2(&raw mut __tmp_0, RvalueRef::bind(&mut __tmp_1))
                 })),
             )
         }
@@ -685,16 +837,16 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: N = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_3 = N { v: 3_f64 });
-            std_variant_N__std_unique_ptr_M__std_default_delete_M___ :: operator_assign_12_struct_N_0_0_0 ( LvalueRef::bind(&raw mut e ) , RvalueRef ::bind ( & mut __tmp_3 ) , )
+            std_variant_N__std_unique_ptr_M__std_default_delete_M___ :: operator_assign_11_struct_N_0_0_0 ( LvalueRef::bind(&raw mut e ) , RvalueRef ::bind ( & mut __tmp_3 ) , )
         }
     };
     {
         match ({
             let mut __tmp_5 = {
-                (*((get_17(LvalueRef::bind(
+                (*((get_35(LvalueRef::bind(
                     &mut (*std_unique_ptr_M__std_default_delete_M__::operator_arrow(
                         LvalueRef::bind(
-                            &raw const (*((get_16(LvalueRef::bind(&mut f))).as_ptr()
+                            &raw const (*((get_34(LvalueRef::bind(&mut f))).as_ptr()
                                 as *mut std_unique_ptr_M__std_default_delete_M__)),
                         ),
                     ))
@@ -710,7 +862,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_4,) => {
-                (*__tmp_4).put((*((get_17(LvalueRef::bind(&mut e))).as_ptr() as *mut N)).v);
+                (*__tmp_4).put((*((get_35(LvalueRef::bind(&mut e))).as_ptr() as *mut N)).v);
             }
         };
         {
@@ -720,9 +872,14 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const variant_npos_1);
-    std::cell::LazyCell::force(&*&raw const __copies_4);
-    std::cell::LazyCell::force(&*&raw const __moves_7);
-    std::cell::LazyCell::force(&*&raw const __copy_assigns_10);
-    std::cell::LazyCell::force(&*&raw const __move_assigns_13);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const in_place_index_1);
+    std::cell::LazyCell::force(&*&raw const variant_npos_5);
+    std::cell::LazyCell::force(&*&raw const __trivial_6);
+    std::cell::LazyCell::force(&*&raw const __copies_9);
+    std::cell::LazyCell::force(&*&raw const __moves_12);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_15);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_18);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_8);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_7);
 }

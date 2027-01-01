@@ -1701,6 +1701,10 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+thread_local!(
+    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1906,10 +1910,10 @@ pub fn dynamic_cast_or_throw_0(object: LvalueRef<A>) -> LvalueRef<B> {
             return LvalueRef::bind(p);
         }
     }
-    ({ throwing___throw_bad_cast_1() });
+    ({ throwing___throw_bad_cast_2() });
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_bad_cast_1() {
+pub fn throwing___throw_bad_cast_2() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_cast as ZeroInitialization>::zero_init());
@@ -1925,4 +1929,19 @@ pub fn throwing___throw_bad_cast_1() {
         ],
     );
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_1.with(|_| ());
+}

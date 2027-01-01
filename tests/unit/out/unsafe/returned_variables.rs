@@ -300,30 +300,7 @@ impl std_bad_array_new_length {
             .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
     }
 }
-pub unsafe fn __cpp2rust_array_length_0(mut length: i64) -> i64 {
-    if (length) < (0_i64) {
-        ::libcc2rs::throw_unsafe(
-            {
-                let __p: *mut std_bad_array_new_length =
-                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
-                std_bad_array_new_length::constructor_1(__p);
-                __p
-            },
-            "bad_array_new_length",
-            [
-                ("St20bad_array_new_length", |__p| Box::new(__p)),
-                ("St9bad_alloc", |__p| {
-                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
-                }),
-                ("St9exception", |__p| {
-                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
-                }),
-            ],
-        );
-    }
-    return length;
-}
-pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -339,7 +316,7 @@ impl X {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<X>>) {
         let o = o.as_ptr() as *const X;
         (&raw mut (*this).i).write((*o).i);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, mut n: i32) {
         (&raw mut (*this).i).write(n);
@@ -355,7 +332,7 @@ impl Default for X {
         unsafe { X { i: 0 } }
     }
 }
-pub unsafe fn one_2(__return: *mut X) {
+pub unsafe fn one_1(__return: *mut X) {
     let x: *mut X = __return as *mut X;
     X::constructor_3(__return, 1);
     let _returned_x = ::libcc2rs::ReturnGuard::new({
@@ -367,7 +344,7 @@ pub unsafe fn one_2(__return: *mut X) {
     _returned_x.release();
     return;
 }
-pub unsafe fn two_3(__return: *mut X, mut b: bool) {
+pub unsafe fn two_2(__return: *mut X, mut b: bool) {
     let x: *mut X = __return as *mut X;
     X::constructor_3(__return, 2);
     let _returned_x = ::libcc2rs::ReturnGuard::new({
@@ -384,7 +361,7 @@ pub unsafe fn two_3(__return: *mut X, mut b: bool) {
     _returned_x.release();
     return;
 }
-pub unsafe fn three_4(__return: *mut X) {
+pub unsafe fn three_3(__return: *mut X) {
     let t: *mut X = __return as *mut X;
     X::constructor_3(__return, 4);
     let _returned_t = ::libcc2rs::ReturnGuard::new({
@@ -455,7 +432,7 @@ impl Default for Agg {
         }
     }
 }
-pub unsafe fn agg_5(__return: *mut Agg) {
+pub unsafe fn agg_4(__return: *mut Agg) {
     let r: *mut Agg = __return as *mut Agg;
     {
         X::constructor_3(&raw mut (*__return).a, 1);
@@ -503,7 +480,7 @@ impl Self_ {
         return (((*this).self_).cast_const()) == (this);
     }
 }
-pub unsafe fn make_6(__return: *mut Self_) {
+pub unsafe fn make_5(__return: *mut Self_) {
     let s: *mut Self_ = __return as *mut Self_;
     Self_::constructor_1(__return);
     return;
@@ -533,27 +510,27 @@ impl Holder {
         (&raw mut (*this).n).write(0_i32);
     }
 }
-pub unsafe fn hold_7(__return: *mut Holder) {
+pub unsafe fn hold_6(__return: *mut Holder) {
     {
         Self_::constructor_1(&raw mut (*__return).s);
         (&raw mut (*__return).n).write(1);
     };
     return;
 }
-pub unsafe fn ok_8(h: LvalueRef<Const<Holder>>) -> bool {
+pub unsafe fn ok_7(h: LvalueRef<Const<Holder>>) -> bool {
     let h = h.as_ptr() as *const Holder;
     return Self_::ok(LvalueRef::bind(&raw const (*h).s));
 }
-pub unsafe fn take_9(h: ParameterObject<Holder>) -> bool {
+pub unsafe fn take_8(h: ParameterObject<Holder>) -> bool {
     let h = h.as_ptr() as *mut Holder;
     return Self_::ok(LvalueRef::bind(&raw const (*h).s));
 }
-pub unsafe fn which_10(mut n: i32) -> i32 {
+pub unsafe fn which_9(mut n: i32) -> i32 {
     return if false { n } else { -n };
 }
-pub static mut g1_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 as i32 });
-pub static mut g2_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 as i32 });
-pub static mut g3_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 as i32 });
+pub static mut g1_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 as i32 });
+pub static mut g2_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 as i32 });
+pub static mut g3_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 as i32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1388,66 +1365,66 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(a, X, |a| one_2(a,));
+    object!(a, X, |a| one_1(a,));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         a.i,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_0),
     );
-    object!(b, X, |b| two_3(b, true,));
-    object!(c, X, |c| two_3(c, false,));
+    object!(b, X, |b| two_2(b, true,));
+    object!(c, X, |c| two_2(c, false,));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         b.i,
         c.i,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_0),
     );
-    object!(d, X, |d| three_4(d,));
+    object!(d, X, |d| three_3(d,));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         d.i,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_0),
     );
-    object!(e, Agg, |e| agg_5(e,));
+    object!(e, Agg, |e| agg_4(e,));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         e.a.i,
         e.b.i,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut copies_0),
     );
-    object!(s, Self_, |s| make_6(s,));
+    object!(s, Self_, |s| make_5(s,));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         Self_::ok(LvalueRef::bind(&raw const s)) as i32,
     );
-    object!(h, Holder, |h| hold_7(h,));
+    object!(h, Holder, |h| hold_6(h,));
     {
         temporary!(__tmp_0: Holder = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Holder = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d %d\n".as_ptr() as *const libc::c_char,
-            ok_8(LvalueRef::bind(&h)) as i32,
+            ok_7(LvalueRef::bind(&h)) as i32,
             ({
-                temporary!(__tmp_0, hold_7(&raw mut __tmp_0,));
-                ok_8(LvalueRef::bind(&mut __tmp_0))
+                temporary!(__tmp_0, hold_6(&raw mut __tmp_0,));
+                ok_7(LvalueRef::bind(&mut __tmp_0))
             }) as i32,
             ({
-                temporary!(__tmp_1, hold_7(&raw mut __tmp_1,));
-                take_9(ParameterObject::bind(&mut __tmp_1))
+                temporary!(__tmp_1, hold_6(&raw mut __tmp_1,));
+                take_8(ParameterObject::bind(&mut __tmp_1))
             }) as i32,
         )
     };
     let l1: i32 = 4 as i32;
-    let mut l2: i32 = which_10(5);
+    let mut l2: i32 = which_9(5);
     let mut arr: [i32; 3] = [0_i32; 3];
     libc::printf(
         c"%d %d %d %d %d %d %zu\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut g1_11),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut g2_12),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut g3_13),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut g1_10),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut g2_11),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut g3_12),
         l1,
         l2,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut l3_14),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut l3_13),
         (::std::mem::size_of::<[i32; 3]>() as usize)
             .wrapping_div(::std::mem::size_of::<i32>() as usize),
     );
@@ -1482,7 +1459,7 @@ unsafe fn main_0() -> i32 {
     let mut n: i32 = -1_i32;
     match ::libcc2rs::catch::<()>(&["St9bad_alloc"], || unsafe {
         let mut p: *mut i32 = Box::leak(
-            (0..(__cpp2rust_array_length_0(n as i64) as usize))
+            (0..checked_array_size_14(n as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[i32]>>(),
         )
@@ -1511,10 +1488,63 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-static mut l3_14: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 as i32 });
+static mut l3_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 as i32 });
+pub static mut in_place_index_15: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn throwing___throw_bad_alloc_16() {
+    ::libcc2rs::throw_unsafe(
+        {
+            let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
+            std_bad_alloc::constructor_1(__p);
+            __p
+        },
+        "std::bad_alloc",
+        [
+            ("St9bad_alloc", |__p| Box::new(__p)),
+            ("St9exception", |__p| {
+                Box::new(base_ptr!(__p, __base) as *mut std_exception)
+            }),
+        ],
+    );
+}
+pub unsafe fn throwing___throw_bad_array_new_length_17() {
+    ::libcc2rs::throw_unsafe(
+        {
+            let __p: *mut std_bad_array_new_length =
+                Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+            std_bad_array_new_length::constructor_1(__p);
+            __p
+        },
+        "std::bad_array_new_length",
+        [
+            ("St20bad_array_new_length", |__p| Box::new(__p)),
+            ("St9bad_alloc", |__p| {
+                Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+            }),
+            ("St9exception", |__p| {
+                Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+            }),
+        ],
+    );
+}
+pub unsafe fn checked_array_size_14(mut n: usize) -> usize {
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_array_new_length_17();
+    }
+    if (((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64)) >> (47)) != (0_u64) {
+        throwing___throw_bad_alloc_16();
+    }
+    return n;
+}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const copies_1);
-    std::cell::LazyCell::force(&*&raw const g1_11);
-    std::cell::LazyCell::force(&*&raw const g2_12);
-    std::cell::LazyCell::force(&*&raw const g3_13);
+    std::cell::LazyCell::force(&*&raw const copies_0);
+    std::cell::LazyCell::force(&*&raw const g1_10);
+    std::cell::LazyCell::force(&*&raw const g2_11);
+    std::cell::LazyCell::force(&*&raw const g3_12);
+    std::cell::LazyCell::force(&*&raw const in_place_index_15);
 }

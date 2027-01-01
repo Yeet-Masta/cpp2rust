@@ -108,6 +108,8 @@ void Converter::DeclareUndefined() {
           var->getType().getUnqualifiedType(), var->getTypeSourceInfo(),
           clang::SC_None);
       definition->setPreviousDecl(const_cast<clang::VarDecl *>(var));
+      // A static member is defined outside of its class.
+      definition->setLexicalDeclContext(ctx_.getTranslationUnitDecl());
       ScopedValue push(is_undefined_, true);
       ConvertGlobalVarDecl(definition);
     } else {

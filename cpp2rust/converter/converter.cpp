@@ -2448,7 +2448,21 @@ bool Converter::IsPassThroughRule(clang::Expr *expr) {
 }
 
 bool Converter::IsObjectInUnion(const clang::FieldDecl *field) const {
-  return cpp2rust::IsObjectInUnion(field);
+  if (!field->getParent()->isUnion() || GetBaseOfField(field) ||
+      field->getType()->isReferenceType()) {
+    return false;
+  }
+  if (!field->getType().isTriviallyCopyableType(ctx_)) {
+    return true;
+  }
+  // The Rust types of some that are trivially copyable in C++, such as the
+  // iterators of containers, aren't Copy.
+  auto type = ctx_.getBaseElementType(field->getType());
+  while (auto array = GetStdArray(type)) {
+    type = ctx_.getBaseElementType(array->first);
+  }
+  auto *record = type->getAsCXXRecordDecl();
+  return record && !record->isLambda() && !RecordDerivesCopy(type);
 }
 
 bool Converter::HasObjectInUnion(const clang::RecordDecl *decl) const {
@@ -2458,7 +2472,7 @@ bool Converter::HasObjectInUnion(const clang::RecordDecl *decl) const {
          });
 }
 
-bool Converter::RecordDerivesCopy(clang::QualType type) {
+bool Converter::RecordDerivesCopy(clang::QualType type) const {
   auto decl = type->getAsRecordDecl();
   if (auto cxx = llvm::dyn_cast<clang::CXXRecordDecl>(decl);
       cxx && cxx->isLambda()) {
@@ -2472,7 +2486,7 @@ bool Converter::RecordDerivesCopy(clang::QualType type) {
   return decl && RecordDerivesCopyTrait(decl);
 }
 
-bool Converter::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
+bool Converter::RecordDerivesCopyTrait(const clang::RecordDecl *decl) const {
   if (decl->isUnion()) {
     return !HasObjectInUnion(decl);
   }
@@ -2483,7 +2497,7 @@ bool Converter::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
          !HasUserCopyConstructor(decl) && RecordHasCopyableFields(decl);
 }
 
-bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
+bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) const {
   if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     return false;
   }
@@ -2958,6 +2972,12 @@ void Converter::EmitRustUnion(clang::RecordDecl *decl) {
     }
   }
 
+  // Its copy constructor is trivial if it has one.
+  if (HasObjectInUnion(decl) && HasDefaultedCopyConstructor(decl)) {
+    StrCat(std::format("impl Clone for {} {{ fn clone(&self) -> Self {{ "
+                       "unsafe {{ std::ptr::read(self) }} }} }}",
+                       GetRecordName(decl)));
+  }
   AddDefaultTrait(decl);
   ConvertUnionMethods(decl);
 }

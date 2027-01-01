@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -181,7 +183,7 @@ impl std_equal_to_void_ {
         return (*a) == (*b);
     }
 }
-pub unsafe fn P_0(x: LvalueRef<Const<Vec<libc::c_char>>>) {
+pub unsafe fn P_1(x: LvalueRef<Const<Vec<libc::c_char>>>) {
     let x = x.as_ptr() as *const Vec<libc::c_char>;
     {
         {
@@ -192,7 +194,7 @@ pub unsafe fn P_0(x: LvalueRef<Const<Vec<libc::c_char>>>) {
         }
     };
 }
-pub unsafe fn P_1(x: LvalueRef<Const<i32>>) {
+pub unsafe fn P_2(x: LvalueRef<Const<i32>>) {
     let x = x.as_ptr() as *const i32;
     {
         {
@@ -203,7 +205,7 @@ pub unsafe fn P_1(x: LvalueRef<Const<i32>>) {
         }
     };
 }
-pub unsafe fn show_2(c: LvalueRef<Const<CxxVector<Vec<libc::c_char>>>>) {
+pub unsafe fn show_3(c: LvalueRef<Const<CxxVector<Vec<libc::c_char>>>>) {
     let c = c.as_ptr() as *const CxxVector<Vec<libc::c_char>>;
     {
         (*libcc2rs::cout_unsafe()).put('[' as libc::c_char);
@@ -234,7 +236,7 @@ pub unsafe fn show_2(c: LvalueRef<Const<CxxVector<Vec<libc::c_char>>>>) {
         );
     };
 }
-pub unsafe fn show_3(c: LvalueRef<Const<CxxVector<i32>>>) {
+pub unsafe fn show_4(c: LvalueRef<Const<CxxVector<i32>>>) {
     let c = c.as_ptr() as *const CxxVector<i32>;
     {
         (*libcc2rs::cout_unsafe()).put('[' as libc::c_char);
@@ -264,7 +266,7 @@ pub unsafe fn show_3(c: LvalueRef<Const<CxxVector<i32>>>) {
         );
     };
 }
-pub unsafe fn run_4(
+pub unsafe fn run_5(
     values: LvalueRef<Const<CxxVector<Vec<libc::c_char>>>>,
     last: LvalueRef<Const<Vec<libc::c_char>>>,
 ) {
@@ -291,18 +293,18 @@ pub unsafe fn run_4(
                 temporary!(__tmp_0, {
                     temporary!(__tmp_1 = (v).begin());
                     temporary!(__tmp_2 = (v).end());
-                    reduce_5(
+                    reduce_6(
                         &raw mut __tmp_0,
                         ParameterObject::bind(&mut __tmp_1),
                         ParameterObject::bind(&mut __tmp_2),
                     )
                 });
-                P_0(LvalueRef::bind(&mut __tmp_0))
+                P_1(LvalueRef::bind(&mut __tmp_0))
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -327,7 +329,7 @@ pub unsafe fn run_4(
                     temporary!(__tmp_4 = (v).begin());
                     temporary!(__tmp_5 = (v).end());
                     temporary!(__tmp_6 = (*last).clone());
-                    reduce_6(
+                    reduce_7(
                         &raw mut __tmp_3,
                         ParameterObject::bind(&mut __tmp_4),
                         ParameterObject::bind(&mut __tmp_5),
@@ -335,12 +337,12 @@ pub unsafe fn run_4(
                         <std_plus_void_>::default(),
                     )
                 });
-                P_0(LvalueRef::bind(&mut __tmp_3))
+                P_1(LvalueRef::bind(&mut __tmp_3))
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -366,7 +368,7 @@ pub unsafe fn run_4(
                         temporary!(__tmp_8 = (v).begin());
                         temporary!(__tmp_9 = (v).end());
                         temporary!(__tmp_10 = (v).begin());
-                        transform_reduce_7(
+                        transform_reduce_8(
                             ParameterObject::bind(&mut __tmp_8),
                             ParameterObject::bind(&mut __tmp_9),
                             ParameterObject::bind(&mut __tmp_10),
@@ -376,12 +378,12 @@ pub unsafe fn run_4(
                         )
                     }
                 );
-                P_1(LvalueRef::bind(&mut __tmp_7))
+                P_2(LvalueRef::bind(&mut __tmp_7))
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -406,17 +408,17 @@ pub unsafe fn run_4(
                     temporary!(__tmp_12 = (v).begin());
                     temporary!(__tmp_13 = (v).end());
                     temporary!(__tmp_14 = (*last).clone());
-                    transform_reduce_8 ( &raw mut __tmp_11 , ParameterObject::bind(& mut __tmp_12) , ParameterObject::bind(& mut __tmp_13) , ParameterObject::bind(& mut __tmp_14) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
+                    transform_reduce_9 ( &raw mut __tmp_11 , ParameterObject::bind(& mut __tmp_12) , ParameterObject::bind(& mut __tmp_13) , ParameterObject::bind(& mut __tmp_14) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
 return ;
 ;
 } } ) , )
                 });
-                P_0(LvalueRef::bind(&mut __tmp_11))
+                P_1(LvalueRef::bind(&mut __tmp_11))
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -442,7 +444,7 @@ return ;
                     temporary!(__tmp_15 = (v).begin());
                     temporary!(__tmp_16 = (v).end());
                     temporary!(__tmp_17 = (o).begin());
-                    inclusive_scan_9(
+                    inclusive_scan_10(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_15),
                         ParameterObject::bind(&mut __tmp_16),
@@ -451,9 +453,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -479,7 +481,7 @@ return ;
                     temporary!(__tmp_18 = (v).begin());
                     temporary!(__tmp_19 = (v).end());
                     temporary!(__tmp_20 = (o).begin());
-                    inclusive_scan_10(
+                    inclusive_scan_11(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_18),
                         ParameterObject::bind(&mut __tmp_19),
@@ -489,9 +491,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -519,7 +521,7 @@ return ;
                     temporary!(__tmp_22 = (v).end());
                     temporary!(__tmp_23 = (o).begin());
                     temporary!(__tmp_24 = (*last).clone());
-                    inclusive_scan_11(
+                    inclusive_scan_12(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_21),
                         ParameterObject::bind(&mut __tmp_22),
@@ -530,9 +532,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -560,7 +562,7 @@ return ;
                     temporary!(__tmp_26 = (v).end());
                     temporary!(__tmp_27 = (o).begin());
                     temporary!(__tmp_28 = (*last).clone());
-                    exclusive_scan_12(
+                    exclusive_scan_13(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_25),
                         ParameterObject::bind(&mut __tmp_26),
@@ -570,9 +572,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -600,7 +602,7 @@ return ;
                     temporary!(__tmp_30 = (v).end());
                     temporary!(__tmp_31 = (o).begin());
                     temporary!(__tmp_32 = (*last).clone());
-                    exclusive_scan_13(
+                    exclusive_scan_14(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_29),
                         ParameterObject::bind(&mut __tmp_30),
@@ -611,9 +613,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -639,16 +641,16 @@ return ;
                     temporary!(__tmp_33 = (v).begin());
                     temporary!(__tmp_34 = (v).end());
                     temporary!(__tmp_35 = (o).begin());
-                    transform_inclusive_scan_14 ( &raw mut __v , ParameterObject::bind(& mut __tmp_33) , ParameterObject::bind(& mut __tmp_34) , ParameterObject::bind(& mut __tmp_35) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
+                    transform_inclusive_scan_15 ( &raw mut __v , ParameterObject::bind(& mut __tmp_33) , ParameterObject::bind(& mut __tmp_34) , ParameterObject::bind(& mut __tmp_35) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
 return ;
 ;
 } } ) , )
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -676,16 +678,16 @@ return ;
                     temporary!(__tmp_37 = (v).end());
                     temporary!(__tmp_38 = (o).begin());
                     temporary!(__tmp_39 = (*last).clone());
-                    transform_inclusive_scan_15 ( &raw mut __v , ParameterObject::bind(& mut __tmp_36) , ParameterObject::bind(& mut __tmp_37) , ParameterObject::bind(& mut __tmp_38) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
+                    transform_inclusive_scan_16 ( &raw mut __v , ParameterObject::bind(& mut __tmp_36) , ParameterObject::bind(& mut __tmp_37) , ParameterObject::bind(& mut __tmp_38) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
 return ;
 ;
 } } ) , ParameterObject::bind(& mut __tmp_39) , )
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -713,16 +715,16 @@ return ;
                     temporary!(__tmp_41 = (v).end());
                     temporary!(__tmp_42 = (o).begin());
                     temporary!(__tmp_43 = (*last).clone());
-                    transform_exclusive_scan_16 ( &raw mut __v , ParameterObject::bind(& mut __tmp_40) , ParameterObject::bind(& mut __tmp_41) , ParameterObject::bind(& mut __tmp_42) , ParameterObject::bind(& mut __tmp_43) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
+                    transform_exclusive_scan_17 ( &raw mut __v , ParameterObject::bind(& mut __tmp_40) , ParameterObject::bind(& mut __tmp_41) , ParameterObject::bind(& mut __tmp_42) , ParameterObject::bind(& mut __tmp_43) , <std_plus_void_ >::default() , FnPtr::<fn(*mut Vec<libc::c_char> ,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , x: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let x =  x.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * x   ).clone() ; __s.append_chars((  * x   ).chars()); __s} ) ;
 return ;
 ;
 } } ) , )
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -748,7 +750,7 @@ return ;
                     temporary!(__tmp_44 = (v).begin());
                     temporary!(__tmp_45 = (v).end());
                     temporary!(__tmp_46 = (o).begin());
-                    partial_sum_17(
+                    partial_sum_18(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_44),
                         ParameterObject::bind(&mut __tmp_45),
@@ -757,9 +759,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -785,7 +787,7 @@ return ;
                     temporary!(__tmp_47 = (v).begin());
                     temporary!(__tmp_48 = (v).end());
                     temporary!(__tmp_49 = (o).begin());
-                    partial_sum_18(
+                    partial_sum_19(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_47),
                         ParameterObject::bind(&mut __tmp_48),
@@ -816,9 +818,9 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<Vec<libc::c_char>>, |v| Constructor::construct(
@@ -844,7 +846,7 @@ return ;
                     temporary!(__tmp_50 = (v).begin());
                     temporary!(__tmp_51 = (v).end());
                     temporary!(__tmp_52 = (o).begin());
-                    adjacent_difference_19(
+                    adjacent_difference_20(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_50),
                         ParameterObject::bind(&mut __tmp_51),
@@ -854,12 +856,12 @@ return ;
                 };
             }
         };
-        show_2(LvalueRef::bind(&v));
-        show_2(LvalueRef::bind(&o));
-        show_2(LvalueRef::bind(&w));
+        show_3(LvalueRef::bind(&v));
+        show_3(LvalueRef::bind(&o));
+        show_3(LvalueRef::bind(&w));
     }
 }
-pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i32>>) {
+pub unsafe fn run_21(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i32>>) {
     let values = values.as_ptr() as *const CxxVector<i32>;
     let last = last.as_ptr() as *const i32;
     {
@@ -881,18 +883,18 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     __tmp_53 = {
                         temporary!(__tmp_54 = (v).begin());
                         temporary!(__tmp_55 = (v).end());
-                        reduce_21(
+                        reduce_22(
                             ParameterObject::bind(&mut __tmp_54),
                             ParameterObject::bind(&mut __tmp_55),
                         )
                     }
                 );
-                P_1(LvalueRef::bind(&mut __tmp_53))
+                P_2(LvalueRef::bind(&mut __tmp_53))
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -913,7 +915,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     __tmp_56 = {
                         temporary!(__tmp_57 = (v).begin());
                         temporary!(__tmp_58 = (v).end());
-                        reduce_22(
+                        reduce_23(
                             ParameterObject::bind(&mut __tmp_57),
                             ParameterObject::bind(&mut __tmp_58),
                             *last,
@@ -921,12 +923,12 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                         )
                     }
                 );
-                P_1(LvalueRef::bind(&mut __tmp_56))
+                P_2(LvalueRef::bind(&mut __tmp_56))
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -949,7 +951,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                         temporary!(__tmp_60 = (v).begin());
                         temporary!(__tmp_61 = (v).end());
                         temporary!(__tmp_62 = (v).begin());
-                        transform_reduce_23(
+                        transform_reduce_24(
                             ParameterObject::bind(&mut __tmp_60),
                             ParameterObject::bind(&mut __tmp_61),
                             ParameterObject::bind(&mut __tmp_62),
@@ -959,12 +961,12 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                         )
                     }
                 );
-                P_1(LvalueRef::bind(&mut __tmp_59))
+                P_2(LvalueRef::bind(&mut __tmp_59))
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -985,7 +987,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     __tmp_63 = {
                         temporary!(__tmp_64 = (v).begin());
                         temporary!(__tmp_65 = (v).end());
-                        transform_reduce_24(
+                        transform_reduce_25(
                             ParameterObject::bind(&mut __tmp_64),
                             ParameterObject::bind(&mut __tmp_65),
                             *last,
@@ -1001,12 +1003,12 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                         )
                     }
                 );
-                P_1(LvalueRef::bind(&mut __tmp_63))
+                P_2(LvalueRef::bind(&mut __tmp_63))
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1028,7 +1030,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_66 = (v).begin());
                     temporary!(__tmp_67 = (v).end());
                     temporary!(__tmp_68 = (o).begin());
-                    inclusive_scan_25(
+                    inclusive_scan_26(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_66),
                         ParameterObject::bind(&mut __tmp_67),
@@ -1037,9 +1039,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1061,7 +1063,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_69 = (v).begin());
                     temporary!(__tmp_70 = (v).end());
                     temporary!(__tmp_71 = (o).begin());
-                    inclusive_scan_26(
+                    inclusive_scan_27(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_69),
                         ParameterObject::bind(&mut __tmp_70),
@@ -1071,9 +1073,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1095,7 +1097,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_72 = (v).begin());
                     temporary!(__tmp_73 = (v).end());
                     temporary!(__tmp_74 = (o).begin());
-                    inclusive_scan_27(
+                    inclusive_scan_28(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_72),
                         ParameterObject::bind(&mut __tmp_73),
@@ -1106,9 +1108,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1130,7 +1132,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_75 = (v).begin());
                     temporary!(__tmp_76 = (v).end());
                     temporary!(__tmp_77 = (o).begin());
-                    exclusive_scan_28(
+                    exclusive_scan_29(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_75),
                         ParameterObject::bind(&mut __tmp_76),
@@ -1140,9 +1142,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1164,7 +1166,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_78 = (v).begin());
                     temporary!(__tmp_79 = (v).end());
                     temporary!(__tmp_80 = (o).begin());
-                    exclusive_scan_29(
+                    exclusive_scan_30(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_78),
                         ParameterObject::bind(&mut __tmp_79),
@@ -1175,9 +1177,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1199,7 +1201,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_81 = (v).begin());
                     temporary!(__tmp_82 = (v).end());
                     temporary!(__tmp_83 = (o).begin());
-                    transform_inclusive_scan_30(
+                    transform_inclusive_scan_31(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_81),
                         ParameterObject::bind(&mut __tmp_82),
@@ -1217,9 +1219,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1241,7 +1243,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_84 = (v).begin());
                     temporary!(__tmp_85 = (v).end());
                     temporary!(__tmp_86 = (o).begin());
-                    transform_inclusive_scan_31(
+                    transform_inclusive_scan_32(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_84),
                         ParameterObject::bind(&mut __tmp_85),
@@ -1260,9 +1262,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1284,7 +1286,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_87 = (v).begin());
                     temporary!(__tmp_88 = (v).end());
                     temporary!(__tmp_89 = (o).begin());
-                    transform_exclusive_scan_32(
+                    transform_exclusive_scan_33(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_87),
                         ParameterObject::bind(&mut __tmp_88),
@@ -1303,9 +1305,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1327,7 +1329,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_90 = (v).begin());
                     temporary!(__tmp_91 = (v).end());
                     temporary!(__tmp_92 = (o).begin());
-                    partial_sum_33(
+                    partial_sum_34(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_90),
                         ParameterObject::bind(&mut __tmp_91),
@@ -1336,9 +1338,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1360,7 +1362,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_93 = (v).begin());
                     temporary!(__tmp_94 = (v).end());
                     temporary!(__tmp_95 = (o).begin());
-                    partial_sum_34(
+                    partial_sum_35(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_93),
                         ParameterObject::bind(&mut __tmp_94),
@@ -1378,9 +1380,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
     {
         object!(v, CxxVector<i32>, |v| Constructor::construct(
@@ -1402,7 +1404,7 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                     temporary!(__tmp_96 = (v).begin());
                     temporary!(__tmp_97 = (v).end());
                     temporary!(__tmp_98 = (o).begin());
-                    adjacent_difference_35(
+                    adjacent_difference_36(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_96),
                         ParameterObject::bind(&mut __tmp_97),
@@ -1412,9 +1414,9 @@ pub unsafe fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<C
                 };
             }
         };
-        show_3(LvalueRef::bind(&v));
-        show_3(LvalueRef::bind(&o));
-        show_3(LvalueRef::bind(&w));
+        show_4(LvalueRef::bind(&v));
+        show_4(LvalueRef::bind(&o));
+        show_4(LvalueRef::bind(&w));
     }
 }
 pub fn main() {
@@ -1480,7 +1482,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            run_4(
+            run_5(
                 LvalueRef::bind(&mut __tmp_99),
                 LvalueRef::bind(&mut __tmp_101),
             )
@@ -1504,7 +1506,7 @@ unsafe fn main_0() -> i32 {
                 )
             );
             temporary!(__tmp_103 = 9);
-            run_20(
+            run_21(
                 LvalueRef::bind(&mut __tmp_102),
                 LvalueRef::bind(&mut __tmp_103),
             )
@@ -1512,7 +1514,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn reduce_5(
+pub unsafe fn reduce_6(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1552,7 +1554,7 @@ pub unsafe fn reduce_5(
     __return.write(std::mem::replace(&mut sum, vec![0]));
     return;
 }
-pub unsafe fn reduce_21(
+pub unsafe fn reduce_22(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> i32 {
@@ -1571,7 +1573,7 @@ pub unsafe fn reduce_21(
     }
     return sum;
 }
-pub unsafe fn reduce_6(
+pub unsafe fn reduce_7(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1598,7 +1600,7 @@ pub unsafe fn reduce_6(
     __return.write(std::mem::replace(&mut (*init), vec![0]));
     return;
 }
-pub unsafe fn reduce_22(
+pub unsafe fn reduce_23(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut init: i32,
@@ -1624,7 +1626,7 @@ pub unsafe fn reduce_22(
     }
     return init;
 }
-pub unsafe fn transform_reduce_7(
+pub unsafe fn transform_reduce_8(
     first1: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last1: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     first2: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1670,7 +1672,7 @@ pub unsafe fn transform_reduce_7(
     }
     return init;
 }
-pub unsafe fn transform_reduce_23(
+pub unsafe fn transform_reduce_24(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -1718,7 +1720,7 @@ pub unsafe fn transform_reduce_23(
     }
     return init;
 }
-pub unsafe fn transform_reduce_8(
+pub unsafe fn transform_reduce_9(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1764,7 +1766,7 @@ pub unsafe fn transform_reduce_8(
     __return.write(std::mem::replace(&mut (*init), vec![0]));
     return;
 }
-pub unsafe fn transform_reduce_24(
+pub unsafe fn transform_reduce_25(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut init: i32,
@@ -1800,7 +1802,7 @@ pub unsafe fn transform_reduce_24(
     }
     return init;
 }
-pub unsafe fn transform_exclusive_scan_16(
+pub unsafe fn transform_exclusive_scan_17(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1859,7 +1861,7 @@ pub unsafe fn transform_exclusive_scan_16(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn transform_exclusive_scan_32(
+pub unsafe fn transform_exclusive_scan_33(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -1902,7 +1904,7 @@ pub unsafe fn transform_exclusive_scan_32(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn transform_inclusive_scan_15(
+pub unsafe fn transform_inclusive_scan_16(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -1959,7 +1961,7 @@ pub unsafe fn transform_inclusive_scan_15(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn transform_inclusive_scan_31(
+pub unsafe fn transform_inclusive_scan_32(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2001,7 +2003,7 @@ pub unsafe fn transform_inclusive_scan_31(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn transform_inclusive_scan_14(
+pub unsafe fn transform_inclusive_scan_15(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2077,7 +2079,7 @@ pub unsafe fn transform_inclusive_scan_14(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn transform_inclusive_scan_30(
+pub unsafe fn transform_inclusive_scan_31(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2128,7 +2130,7 @@ pub unsafe fn transform_inclusive_scan_30(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn exclusive_scan_13(
+pub unsafe fn exclusive_scan_14(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2168,7 +2170,7 @@ pub unsafe fn exclusive_scan_13(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn exclusive_scan_29(
+pub unsafe fn exclusive_scan_30(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2201,7 +2203,7 @@ pub unsafe fn exclusive_scan_29(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn exclusive_scan_12(
+pub unsafe fn exclusive_scan_13(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2254,7 +2256,7 @@ pub unsafe fn exclusive_scan_12(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn exclusive_scan_28(
+pub unsafe fn exclusive_scan_29(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2280,7 +2282,7 @@ pub unsafe fn exclusive_scan_28(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn inclusive_scan_11(
+pub unsafe fn inclusive_scan_12(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2318,7 +2320,7 @@ pub unsafe fn inclusive_scan_11(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn inclusive_scan_27(
+pub unsafe fn inclusive_scan_28(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2350,7 +2352,7 @@ pub unsafe fn inclusive_scan_27(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn inclusive_scan_10(
+pub unsafe fn inclusive_scan_11(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2404,7 +2406,7 @@ pub unsafe fn inclusive_scan_10(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn inclusive_scan_26(
+pub unsafe fn inclusive_scan_27(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2444,7 +2446,7 @@ pub unsafe fn inclusive_scan_26(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn inclusive_scan_9(
+pub unsafe fn inclusive_scan_10(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2511,7 +2513,7 @@ pub unsafe fn inclusive_scan_9(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn inclusive_scan_25(
+pub unsafe fn inclusive_scan_26(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2544,7 +2546,7 @@ pub unsafe fn inclusive_scan_25(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn partial_sum_17(
+pub unsafe fn partial_sum_18(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2611,7 +2613,7 @@ pub unsafe fn partial_sum_17(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn partial_sum_33(
+pub unsafe fn partial_sum_34(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2644,7 +2646,7 @@ pub unsafe fn partial_sum_33(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn partial_sum_18(
+pub unsafe fn partial_sum_19(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2718,7 +2720,7 @@ pub unsafe fn partial_sum_18(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn partial_sum_34(
+pub unsafe fn partial_sum_35(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2757,7 +2759,7 @@ pub unsafe fn partial_sum_34(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn adjacent_difference_19(
+pub unsafe fn adjacent_difference_20(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -2811,7 +2813,7 @@ pub unsafe fn adjacent_difference_19(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn adjacent_difference_35(
+pub unsafe fn adjacent_difference_36(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2851,4 +2853,8 @@ pub unsafe fn adjacent_difference_35(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

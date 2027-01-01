@@ -1,0 +1,1373 @@
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+use std::io::prelude::*;
+use std::io::{Read, Seek, Write};
+use std::os::fd::AsFd;
+use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(8)]
+pub struct std_exception {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std_exception_VTable>,
+}
+pub struct std_exception_VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std_exception>),
+    pub __destroy: fn(Ptr<std_exception>),
+    pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
+}
+impl std_exception {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_exception>(c"St9exception"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_exception>>) -> Ptr<i8> {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().what;
+        __f(this)
+    }
+}
+impl std_exception {
+    fn delete_virtual(__p: Ptr<std_exception>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_exception {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_exception>>) {
+        let _a0 = _a0.const_cast();
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"std::exception");
+    }
+}
+impl Destructible for std_exception {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(8)]
+pub struct std_bad_alloc {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+}
+impl std_bad_alloc {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_bad_alloc>(c"St9bad_alloc"),
+        __cast: |__this, __type| {
+            let __p =
+                (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_bad_alloc::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_bad_alloc>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl std_bad_alloc {
+    fn delete_virtual(__p: Ptr<std_bad_alloc>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_alloc {
+    fn destroy_virtual(this: LvalueRef<std_bad_alloc>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_alloc {
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"std::bad_alloc");
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_bad_alloc>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std_bad_alloc>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(8)]
+pub struct std_bad_array_new_length {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_bad_alloc,
+}
+impl std_bad_array_new_length {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_bad_array_new_length>(c"St20bad_array_new_length"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base))
+                .derived_ptr::<std_bad_array_new_length>(offset_of_field!(
+                    std_bad_array_new_length,
+                    __base
+                ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_array_new_length>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base))
+                .derived_ptr::<std_bad_array_new_length>(offset_of_field!(
+                    std_bad_array_new_length,
+                    __base
+                ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base))
+                .derived_ptr::<std_bad_array_new_length>(offset_of_field!(
+                    std_bad_array_new_length,
+                    __base
+                ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_bad_array_new_length::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base))
+                    .derived_ptr::<std_bad_array_new_length>(offset_of_field!(
+                        std_bad_array_new_length,
+                        __base
+                    )),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_bad_array_new_length>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
+        ))
+    }
+}
+impl std_bad_array_new_length {
+    fn delete_virtual(__p: Ptr<std_bad_array_new_length>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_array_new_length {
+    fn destroy_virtual(this: LvalueRef<std_bad_array_new_length>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_array_new_length {
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"std::bad_array_new_length");
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_bad_alloc::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_bad_array_new_length>>) {
+        let _a0 = _a0.const_cast();
+        std_bad_alloc::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std_bad_array_new_length>) {
+        let _a0 = _a0.as_pointer();
+        std_bad_alloc::constructor_3(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+}
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_logic_error {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+    #[offset(8)]
+    #[byte_size(32)]
+    __what: Vec<i8>,
+}
+impl std_logic_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_logic_error>(c"St11logic_error"),
+        __cast: |__this, __type| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_logic_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl std_logic_error {
+    fn delete_virtual(__p: Ptr<std_logic_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_logic_error {
+    fn destroy_virtual(this: LvalueRef<std_logic_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_logic_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write((*what.upgrade().deref()).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write({
+            let mut __bytes = (what).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        field!(this, __what)
+            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+            }
+        });
+    }
+}
+impl Destructible for std_logic_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_logic_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_length_error {
+    #[offset(0)]
+    #[byte_size(40)]
+    pub __base: std_logic_error,
+}
+impl std_length_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_length_error>(c"St12length_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_length_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_logic_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
+                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_logic_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base)),
+            ))
+        },
+    };
+}
+impl std_length_error {
+    fn delete_virtual(__p: Ptr<std_length_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_length_error {
+    fn destroy_virtual(this: LvalueRef<std_length_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_length_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_logic_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_logic_error::constructor_2(field_ptr!(this, __base), (what).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
+        let _a0 = _a0.const_cast();
+        std_logic_error::constructor_4(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
+        let _a0 = _a0.as_pointer();
+        std_logic_error::constructor_5(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_length_error::__VTABLE_0));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(4)]
+pub struct Object {
+    #[offset(0)]
+    pub value: i32,
+}
+impl Object {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Destructible for Object {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
+}
+impl Default for Object {
+    fn default() -> Self {
+        { Object { value: 3 } }
+    }
+}
+thread_local!(
+    pub static calls_2: Value<i32> = Rc::new(RefCell::new(0_i32));
+);
+pub fn handler_3() {
+    if (*(*calls_2.with(Value::clone).borrow_mut()).prefix_inc()) == 2 {
+        {
+            set_new_handler_4(FnPtr::<fn()>::null())
+        };
+    }
+}
+pub fn parse_5(mut text: Ptr<i8>) -> usize {
+    return (libcc2rs::c_strtoul((text).clone(), Ptr::<Ptr<i8>>::null(), 0)) as usize;
+}
+pub fn run_6(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_7(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_8(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_9(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_10(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_11(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_12(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn run_13(mut name: Ptr<i8>, f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["St9bad_alloc", "St12length_error"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"%s: ok\n", (name).clone());
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<std_bad_alloc>>("St9bad_alloc") {
+                printf!(b"%s: bad_alloc\n", (name).clone());
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_length_error>>("St12length_error")
+            {
+                let e: Ptr<std_length_error> = (__thrown).clone();
+                printf!(b"%s: %s\n", (name).clone(), {
+                    std_logic_error::what_virtual(LvalueRef::bind(field_ptr!(e, __base)))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub fn main() {
+    __cpp2rust_init_globals();
+    libcc2rs::cpp2rust_exit(main_0());
+}
+fn main_0() -> i32 {
+    let texts: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        Ptr::<i8>::from_string_literal(b"3"),
+        Ptr::<i8>::from_string_literal(b"-1"),
+        Ptr::<i8>::from_string_literal(b"0x1000000000000000"),
+    ])));
+    {
+        let __begin1: Value<Ptr<Ptr<i8>>> = Rc::new(RefCell::new(texts.decay()));
+        let __end1: Value<Ptr<Ptr<i8>>> =
+            Rc::new(RefCell::new(texts.decay().offset((3_i64) as isize)));
+        'loop_: for _ in Iterator::new(
+            (__begin1.as_pointer()).bind_lvalue(),
+            (__end1.as_pointer()).bind_lvalue_const(),
+        ) {
+            let mut text: Ptr<i8> = (*__begin1.borrow()).read();
+            let n: Value<usize> = Rc::new(RefCell::new({ parse_5((text).clone()) }));
+            {
+                run_6(
+                    Ptr::<i8>::from_string_literal(b"chars"),
+                    lambda!(
+                        {
+                            let n: Ptr<usize> = n.as_pointer();
+                        },
+                        || {
+                            Ptr::alloc_array(
+                                (0..({ checked_array_size_14(n.read()) }))
+                                    .map(|_| 0_i8)
+                                    .collect::<Box<[i8]>>(),
+                            )
+                            .delete();
+                        }
+                    ),
+                )
+            };
+            {
+                run_7(
+                    Ptr::<i8>::from_string_literal(b"objects"),
+                    lambda!(
+                        {
+                            let n: Ptr<usize> = n.as_pointer();
+                        },
+                        || {
+                            let mut p: Ptr<Object> = Ptr::alloc_array(
+                                (0..({ checked_array_size_15(n.read()) }))
+                                    .map(|_| <Object>::default())
+                                    .collect::<Box<[Object]>>(),
+                            );
+                            printf!(b"%d\n", field!(elem!(p, 1), value).read());
+                            {
+                                let __p = (p).clone();
+                                if !__p.is_null() {
+                                    for __i in (0..__p.len()).rev() {
+                                        Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                            __p.offset(__i as isize),
+                                        ));
+                                    }
+                                    __p.delete();
+                                }
+                            };
+                        }
+                    ),
+                )
+            };
+            {
+                run_8(
+                    Ptr::<i8>::from_string_literal(b"operator"),
+                    lambda!(
+                        {
+                            let n: Ptr<usize> = n.as_pointer();
+                        },
+                        || {
+                            libcc2rs::c_free({ throwing_operator_New_16(n.read()) });
+                        }
+                    ),
+                )
+            };
+            {
+                run_9(Ptr::<i8>::from_string_literal(b"vector"), {
+                    lambda!(
+                        {
+                            let n: Ptr<usize> = n.as_pointer();
+                        },
+                        || {
+                            {
+                                temporary!(__tmp_1: Value<CxxAllocator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_0: Value<CxxVector<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                (*temporary!(__tmp_0, {
+                                    temporary!(
+                                        __tmp_1 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
+                                    );
+                                    throwing_vector_construct_17(
+                                        __tmp_0.as_pointer(),
+                                        n.read(),
+                                        LvalueRef::bind(__tmp_1.as_pointer()),
+                                    )
+                                })
+                                .upgrade()
+                                .deref())
+                                .size()
+                            };
+                        }
+                    )
+                })
+            };
+            {
+                run_10(Ptr::<i8>::from_string_literal(b"insert"), {
+                    lambda!(
+                        {
+                            let n: Ptr<usize> = n.as_pointer();
+                        },
+                        || {
+                            object!(v, CxxVector<i64>, |v| CxxVector::construct(
+                                v.clone(),
+                                (1_usize,)
+                            ));
+                            {
+                                temporary!(__tmp_2: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_3: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                {
+                                    let __v: Value<RandomAccessIterator<i64>> =
+                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                    {
+                                        temporary!(
+                                            __tmp_2,
+                                            Constructor::construct(
+                                                __tmp_2.as_pointer(),
+                                                ((({
+                                                    Rc::new(RefCell::new((*v.borrow()).begin()))
+                                                })
+                                                .as_pointer())
+                                                .bind_lvalue_const(),)
+                                            )
+                                        );
+                                        temporary!(__tmp_3 = Rc::new(RefCell::new(2_i64)));
+                                        throwing_vector_insert_18(
+                                            __v.as_pointer(),
+                                            LvalueRef::bind(v.as_pointer()),
+                                            ParameterObject::bind(__tmp_2.as_pointer()),
+                                            n.read(),
+                                            LvalueRef::bind(__tmp_3.as_pointer()),
+                                        )
+                                    };
+                                }
+                            };
+                            {
+                                throwing_vector_resize_19(LvalueRef::bind(v.as_pointer()), n.read())
+                            };
+                            printf!(b"%zu\n", (*v.borrow()).size());
+                        }
+                    )
+                })
+            };
+        }
+    }
+    ({
+        run_11(Ptr::<i8>::from_string_literal(b"string"), {
+            FnPtr::<fn()>::new(|| {
+                {
+                    temporary!(__tmp_5: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    (*temporary!(__tmp_4, {
+                        temporary!(__tmp_5 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                        throwing_basic_string_construct_20(
+                            __tmp_4.as_pointer(),
+                            { parse_5(Ptr::<i8>::from_string_literal(b"-1")) },
+                            'x' as i8,
+                            LvalueRef::bind(__tmp_5.as_pointer()),
+                        )
+                    })
+                    .upgrade()
+                    .deref())
+                    .len()
+                        - 1
+                };
+            })
+        })
+    });
+    {
+        run_12(
+            Ptr::<i8>::from_string_literal(b"resize"),
+            FnPtr::<fn()>::new(|| {
+                let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+                let _dtor_s = DestroyGuard::new(&s);
+                {
+                    throwing_basic_string_resize_21(
+                        LvalueRef::bind(s.as_pointer()),
+                        { parse_5(Ptr::<i8>::from_string_literal(b"-1")) },
+                        'x' as i8,
+                    )
+                };
+            }),
+        )
+    };
+    printf!(
+        b"%d\n",
+        (({
+            let mut __tmp_6 = { { parse_5(Ptr::<i8>::from_string_literal(b"-1")) } };
+            libcc2rs::c_malloc(__tmp_6)
+        })
+        .is_null()) as i32
+    );
+    {
+        set_new_handler_4(FnPtr::<fn()>::new(handler_3))
+    };
+    {
+        run_13(
+            Ptr::<i8>::from_string_literal(b"handler"),
+            FnPtr::<fn()>::new(|| {
+                libcc2rs::c_free({
+                    throwing_operator_New_16({ parse_5(Ptr::<i8>::from_string_literal(b"-1")) })
+                });
+            }),
+        )
+    };
+    printf!(b"%d\n", calls_2.with(|rc| *rc.borrow()));
+    0
+}
+pub fn current_new_handler_22() -> LvalueRef<FnPtr<fn()>> {
+    return LvalueRef::bind(handler_23.with(|v| v.as_pointer()));
+}
+pub fn set_new_handler_4(mut handler: FnPtr<fn()>) -> FnPtr<fn()> {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let mut old: FnPtr<fn()> = ({ current_new_handler_22() }).as_pointer().read();
+    ({ current_new_handler_22() })
+        .as_pointer()
+        .write((handler).clone());
+    return old;
+}
+pub fn get_new_handler_24() -> FnPtr<fn()> {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    return ({ current_new_handler_22() }).as_pointer().read();
+}
+thread_local!(
+    static handler_23: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
+);
+pub fn throwing___throw_length_error_25(mut what: Ptr<i8>) {
+    ::libcc2rs::throw(
+        {
+            let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
+            std_length_error::constructor_2(__p.clone(), (what).clone());
+            __p
+        },
+        "std::length_error",
+        [
+            ("St12length_error", |__p| Box::new(__p)),
+            ("St11logic_error", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+            }),
+            ("St9exception", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+            }),
+        ],
+    );
+}
+pub fn throwing___throw_bad_alloc_26() {
+    ::libcc2rs::throw(
+        {
+            let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
+            std_bad_alloc::constructor_1(__p.clone());
+            __p
+        },
+        "std::bad_alloc",
+        [
+            ("St9bad_alloc", |__p| Box::new(__p)),
+            ("St9exception", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+            }),
+        ],
+    );
+}
+pub fn throwing___throw_bad_array_new_length_27() {
+    ::libcc2rs::throw(
+        {
+            let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+            std_bad_array_new_length::constructor_1(__p.clone());
+            __p
+        },
+        "std::bad_array_new_length",
+        [
+            ("St20bad_array_new_length", |__p| Box::new(__p)),
+            ("St9bad_alloc", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+            }),
+            ("St9exception", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+            }),
+        ],
+    );
+}
+pub fn checked_array_size_14(mut n: usize) -> usize {
+    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i8>() as u64)
+        as usize)
+    {
+        {
+            throwing___throw_bad_array_new_length_27()
+        };
+    }
+    if ((n as u64).wrapping_mul(::std::mem::size_of::<i8>() as u64) >> 47) != 0_u64 {
+        {
+            throwing___throw_bad_alloc_26()
+        };
+    }
+    return n;
+}
+pub fn checked_array_size_15(mut n: usize) -> usize {
+    if n > ((9223372036854775807_usize as u64).wrapping_div(4usize as u64) as usize) {
+        {
+            throwing___throw_bad_array_new_length_27()
+        };
+    }
+    if ((n as u64).wrapping_mul(4usize as u64) >> 47) != 0_u64 {
+        {
+            throwing___throw_bad_alloc_26()
+        };
+    }
+    return n;
+}
+pub fn throwing_operator_New_16(mut size: usize) -> AnyPtr {
+    'loop_: while true {
+        let mut p: AnyPtr = if (size >> 47) == 0_usize {
+            libcc2rs::c_malloc(if size != 0_usize { size } else { 1_usize })
+        } else {
+            AnyPtr::default()
+        };
+        if !((p).is_null()) {
+            return p;
+        }
+        let mut handler: FnPtr<fn()> = { get_new_handler_24() };
+        if (handler).is_null() {
+            {
+                throwing___throw_bad_alloc_26()
+            };
+        }
+        ({ handler.call() });
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn basic_string_max_size_28(_a0: LvalueRef<Const<Vec<i8>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return ((((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i8>() as u64) as u64)
+        .wrapping_sub(1_u64) as usize;
+}
+pub fn basic_string_resize_29(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8) {
+    let self_ = self_.as_pointer();
+    if ({ n } > { (*self_.upgrade().deref()).len() - 1 }) {
+        {
+            let mut __tmp_7 =
+                { (n as u64).wrapping_sub(((*self_.upgrade().deref()).len() - 1) as u64) as usize };
+            let mut __tmp_8 = { c };
+            self_.with_mut(|__b0| {
+                (*__b0).pop();
+                (*__b0).resize((*__b0).len() + (__tmp_7), __tmp_8);
+                (*__b0).push(0);
+            })
+        };
+    } else {
+        {
+            throwing_basic_string_resize_30(LvalueRef::bind((self_).clone()), n)
+        };
+    }
+}
+pub fn throwing_basic_string_construct_20(
+    __return: Ptr<Vec<i8>>,
+    mut n: usize,
+    mut c: i8,
+    allocator: LvalueRef<Const<CxxAllocator<i8>>>,
+) {
+    let allocator = allocator.const_cast();
+    if n >= ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i8>() as u64)
+        as usize)
+    {
+        {
+            throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
+                b"basic_string::_M_create",
+            ))
+        };
+    }
+    __return.write(
+        vec![c; (n) as usize]
+            .iter()
+            .cloned()
+            .chain(std::iter::once(0))
+            .collect::<Vec<_>>(),
+    );
+    return;
+}
+pub fn throwing_basic_string_resize_30(self_: LvalueRef<Vec<i8>>, mut n: usize) {
+    let self_ = self_.as_pointer();
+    if ({ n } > { { basic_string_max_size_28(LvalueRef::bind((self_).clone())) } }) {
+        {
+            throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
+                b"basic_string::_M_replace_aux",
+            ))
+        };
+    }
+    {
+        let mut __tmp_9 = { n };
+        self_.with_mut(|__b0| {
+            (*__b0).pop();
+            (*__b0).resize((__tmp_9) as usize, 0);
+            (*__b0).push(0)
+        })
+    };
+}
+pub fn throwing_basic_string_resize_21(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8) {
+    let self_ = self_.as_pointer();
+    if ({ n } > { { basic_string_max_size_28(LvalueRef::bind((self_).clone())) } }) {
+        {
+            throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
+                b"basic_string::_M_replace_aux",
+            ))
+        };
+    }
+    ({ basic_string_resize_29(LvalueRef::bind((self_).clone()), n, c) });
+}
+pub fn throwing_vector_construct_17(
+    __return: Ptr<CxxVector<i64>>,
+    mut n: usize,
+    allocator: LvalueRef<Const<CxxAllocator<i64>>>,
+) {
+    let allocator = allocator.const_cast();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i64>() as u64)
+        as usize)
+    {
+        {
+            throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
+                b"cannot create std::vector larger than max_size()",
+            ))
+        };
+    }
+    CxxVector::construct(__return.clone(), (n,));
+    return;
+}
+pub fn throwing_vector_resize_19(self_: LvalueRef<CxxVector<i64>>, mut n: usize) {
+    let self_ = self_.as_pointer();
+    if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
+        {
+            throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
+                b"vector::_M_default_append",
+            ))
+        };
+    }
+    CxxVector::resize(((self_).clone()).bind_lvalue(), n);
+}
+pub fn throwing_vector_insert_18(
+    __return: Ptr<RandomAccessIterator<i64>>,
+    self_: LvalueRef<CxxVector<i64>>,
+    position: ParameterObject<RandomAccessIterator<i64>>,
+    mut n: usize,
+    value: LvalueRef<Const<i64>>,
+) {
+    let position = position.as_pointer();
+    let self_ = self_.as_pointer();
+    let value = value.const_cast();
+    if ({ n } > {
+        ((*self_.upgrade().deref()).max_size()).wrapping_sub((*self_.upgrade().deref()).size())
+    }) {
+        {
+            throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
+                b"vector::_M_fill_insert",
+            ))
+        };
+    }
+    {
+        temporary!(__tmp_10: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        __return.write(CxxVector::insert_fill(
+            ((self_).clone()).bind_lvalue(),
+            (temporary!(
+                __tmp_10,
+                Constructor::construct(
+                    __tmp_10.as_pointer(),
+                    (((position).clone()).bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            n,
+            value.read(),
+        ));
+        return;
+    };
+}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+    let _ = calls_2.with(|_| ());
+}

@@ -14,6 +14,7 @@ namespace cpp2rust {
 namespace {
 constexpr llvm::StringLiteral kHeaders[] = {
     "ranges",
+    "ratio",
     "bits/range_access.h",
     "bits/ranges_algo.h",
     "bits/ranges_algobase.h",
@@ -47,11 +48,15 @@ constexpr Part kParts[] = {
      "#endif // C++20"},
     {"bits/stl_pair.h", "  struct piecewise_construct_t {",
      "  /// @cond undocumented"},
+    {"bits/ptr_traits.h", "  // Define pointer_traits<P>::pointer_to.",
+     "  template<typename _Ptr, typename _Elt>\n    struct __ptr_traits_impl"},
+    {"bits/utility.h", "  struct in_place_t {", "  template<typename>"},
     {"utility", "#ifdef __cpp_lib_integer_comparison_functions // C++ >= 20",
      "#endif // __cpp_lib_integer_comparison_functions"},
     {"bits/uses_allocator.h", "  struct allocator_arg_t {",
      "  template<typename _Tp, typename _Alloc, typename = __void_t<>>"},
     {"compare", "  struct compare_three_way\n", "  /// @cond undocumented"},
+    {"compare", "  namespace __compare\n", "  /// @cond undocumented"},
     {"concepts",
      "  namespace ranges\n  {\n    /// @cond undocumented\n    namespace "
      "__swap",

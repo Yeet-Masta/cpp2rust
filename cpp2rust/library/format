@@ -16,6 +16,7 @@
 #if __cplusplus >= 202002L
 #include <bits/ranges_base.h>
 #include <bits/stl_iterator.h>
+#include <bits/unicode.h>
 #include <charconv>
 #include <cmath>
 #include <concepts>
@@ -30,7 +31,7 @@
 #include <variant>
 
 // Not a system header, even if one includes it.
-# 34 "format"
+# 35 "format"
 namespace std {
 class format_error : public runtime_error {
 public:
@@ -1433,10 +1434,6 @@ inline __format::__runtime_string<wchar_t> runtime_format(wstring_view text) {
   return {text};
 }
 #endif
-
-namespace __unicode {
-constexpr bool __literal_encoding_is_utf8() { return true; }
-} // namespace __unicode
 
 inline string vformat(string_view format, format_args args) {
   string out;

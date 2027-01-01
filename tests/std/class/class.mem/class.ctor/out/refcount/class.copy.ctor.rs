@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
@@ -26,7 +30,7 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
         field!(this, value).write({ (*_a0.upgrade().deref()).value });
     }
 }
-pub fn pass_0(
+pub fn pass_1(
     object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
     let object: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> =
@@ -41,9 +45,9 @@ pub fn pass_0(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn test_1() {
+pub fn test_2() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = {
-        pass_0({
+        pass_1({
             let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(__v.as_pointer(), 7);
@@ -52,13 +56,13 @@ pub fn test_1() {
     };
     assert!(result.value == 7);
 }
-pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
+pub fn read_by_value_3(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = it.as_pointer();
     return (Indirection::indirection(((it).clone()).bind_lvalue_const()))
         .as_pointer()
         .read();
 }
-pub fn test_3() {
+pub fn test_4() {
     temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
     let source: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new(
         temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
@@ -88,7 +92,7 @@ pub fn test_3() {
                         ((it.as_pointer()).bind_rvalue(),)
                     )
                 );
-                read_by_value_2(ParameterObject::bind(__tmp_1.as_pointer()))
+                read_by_value_3(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 7
         )
     };
@@ -115,7 +119,7 @@ pub fn test_3() {
     );
 }
 thread_local!(
-    pub static copies_4: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -136,7 +140,7 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = other.const_cast();
         field!(this, value).write(field!(other, value).read() + 100);
-        (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(TypeTraits)]
@@ -235,7 +239,7 @@ impl p14_array_member_copied_elementwise_WithGrid {
         }
     }
 }
-pub fn pass_through_5(
+pub fn pass_through_6(
     __return: Ptr<p14_array_member_copied_elementwise_WithArray>,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,
 ) {
@@ -246,7 +250,7 @@ pub fn pass_through_5(
     );
     return;
 }
-pub fn test_6() {
+pub fn test_7() {
     object!(
         source,
         p14_array_member_copied_elementwise_WithArray,
@@ -345,7 +349,7 @@ pub fn test_6() {
                 == 102
         )
     };
-    assert!(copies_4.with(|rc| *rc.borrow()) == 8);
+    assert!(copies_5.with(|rc| *rc.borrow()) == 8);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -353,16 +357,30 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
+        test_2()
     };
     {
-        test_3()
+        test_4()
     };
     {
-        test_6()
+        test_7()
     };
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = copies_4.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = copies_5.with(|_| ());
 }

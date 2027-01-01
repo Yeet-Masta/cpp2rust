@@ -7,31 +7,35 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static level_0: Value<i32> = Rc::new(RefCell::new(11));
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
-pub fn test_1() {
+thread_local!(
+    pub static level_1: Value<i32> = Rc::new(RefCell::new(11));
+);
+pub fn test_2() {
     let mut level: i32 = 22;
     assert!(level == 22);
     {
-        assert!(level_0.with(|rc| *rc.borrow()) == 11);
-        level_0.with(|rc| *rc.borrow_mut() = 33);
+        assert!(level_1.with(|rc| *rc.borrow()) == 11);
+        level_1.with(|rc| *rc.borrow_mut() = 33);
     }
     assert!(level == 22);
-    assert!(level_0.with(|rc| *rc.borrow()) == 33);
+    assert!(level_1.with(|rc| *rc.borrow()) == 33);
 }
 thread_local!(
-    pub static function_calls_2: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static function_calls_3: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn test_3() {
+pub fn test_4() {
     let mut measure: i32 = 5;
     {
-        assert!(({ measure_4() }) == 7);
-        assert!(function_calls_2.with(|rc| *rc.borrow()) == 1);
+        assert!(({ measure_5() }) == 7);
+        assert!(function_calls_3.with(|rc| *rc.borrow()) == 1);
     }
     assert!(measure == 5);
 }
-pub fn measure_4() -> i32 {
-    (*function_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn measure_5() -> i32 {
+    (*function_calls_3.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
 }
 pub type p2_11_unscoped_enumerator_in_both_scopes_Direction = u32;
@@ -57,7 +61,7 @@ impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
             * (p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32);
     }
 }
-pub fn test_5() {
+pub fn test_6() {
     assert!((p2_11_unscoped_enumerator_in_both_scopes_Direction_north as i32) == 4);
     assert!((p2_11_unscoped_enumerator_in_both_scopes_Direction_north as i32) == 4);
     assert!((p2_11_unscoped_enumerator_in_both_scopes_Direction_south as i32) == 9);
@@ -80,7 +84,7 @@ pub fn test_5() {
     assert!((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small as i32) == 3);
 }
 thread_local!(
-    pub static count_6: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_7: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -90,43 +94,21 @@ thread_local!(
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
     pub fn bump() {
-        (*count_6.with(Value::clone).borrow_mut()).prefix_inc();
+        (*count_7.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn test_7() {
+pub fn test_8() {
     {
         p2_12_class_name_in_own_scope_HasStaticCounter::bump()
     };
-    assert!(count_6.with(|rc| *rc.borrow()) == 1);
+    assert!(count_7.with(|rc| *rc.borrow()) == 1);
     {
         p2_12_class_name_in_own_scope_HasStaticCounter::bump()
     };
-    assert!(count_6.with(|rc| *rc.borrow()) == 2);
-    count_6.with(|rc| *rc.borrow_mut() = 6);
-    assert!(count_6.with(|rc| *rc.borrow()) == 6);
+    assert!(count_7.with(|rc| *rc.borrow()) == 2);
+    count_7.with(|rc| *rc.borrow_mut() = 6);
+    assert!(count_7.with(|rc| *rc.borrow()) == 6);
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
-#[byte_size(8)]
-pub struct anon_8 {
-    #[offset(0)]
-    #[byte_size(8)]
-    #[array_len(8)]
-    __bytes: Box<[u8]>,
-}
-impl anon_8 {
-    pub fn namespace_count(this: Ptr<Self>) -> Ptr<i32> {
-        this.reinterpret_cast()
-    }
-    pub fn namespace_ratio(this: Ptr<Self>) -> Ptr<f64> {
-        this.reinterpret_cast()
-    }
-}
-thread_local!(
-    pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -139,6 +121,28 @@ pub struct anon_9 {
     __bytes: Box<[u8]>,
 }
 impl anon_9 {
+    pub fn namespace_count(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+    pub fn namespace_ratio(this: Ptr<Self>) -> Ptr<f64> {
+        this.reinterpret_cast()
+    }
+}
+thread_local!(
+    pub static anon_9: Value<anon_9> = Rc::new(RefCell::new(<anon_9>::default()));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
+#[byte_size(8)]
+pub struct anon_10 {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(8)]
+    __bytes: Box<[u8]>,
+}
+impl anon_10 {
     pub fn member_count(this: Ptr<Self>) -> Ptr<i32> {
         this.reinterpret_cast()
     }
@@ -156,25 +160,25 @@ pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub tag: i32,
     #[offset(8)]
     #[byte_size(8)]
-    pub anon_9: anon_9,
+    pub anon_10: anon_10,
 }
 impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub fn read_count(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return anon_9::member_count(field_ptr!(this, anon_9)).read();
+        return anon_10::member_count(field_ptr!(this, anon_10)).read();
     }
 }
-pub fn test_10() {
-    anon_8::namespace_count(anon_8.with(|v| v.as_pointer())).write(4);
-    assert!((anon_8::namespace_count(anon_8.with(|v| v.as_pointer())).read()) == 4);
-    anon_8::namespace_ratio(anon_8.with(|v| v.as_pointer())).write(0.25_f64);
-    assert!((anon_8::namespace_ratio(anon_8.with(|v| v.as_pointer())).read()) == 0.25_f64);
+pub fn test_11() {
+    anon_9::namespace_count(anon_9.with(|v| v.as_pointer())).write(4);
+    assert!((anon_9::namespace_count(anon_9.with(|v| v.as_pointer())).read()) == 4);
+    anon_9::namespace_ratio(anon_9.with(|v| v.as_pointer())).write(0.25_f64);
+    assert!((anon_9::namespace_ratio(anon_9.with(|v| v.as_pointer())).read()) == 0.25_f64);
     let object: Value<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion> = Rc::new(
         RefCell::new(<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::default()),
     );
     (*object.borrow_mut()).tag = 1;
-    anon_9::member_count(field_ptr!(object.as_pointer(), anon_9)).write(6);
-    assert!((anon_9::member_count(field_ptr!(object.as_pointer(), anon_9)).read()) == 6);
+    anon_10::member_count(field_ptr!(object.as_pointer(), anon_10)).write(6);
+    assert!((anon_10::member_count(field_ptr!(object.as_pointer(), anon_10)).read()) == 6);
     assert!(
         ({
             p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion::read_count(
@@ -182,27 +186,27 @@ pub fn test_10() {
             )
         }) == 6
     );
-    anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).write(0.5_f64);
-    assert!((anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).read()) == 0.5_f64);
+    anon_10::member_ratio(field_ptr!(object.as_pointer(), anon_10)).write(0.5_f64);
+    assert!((anon_10::member_ratio(field_ptr!(object.as_pointer(), anon_10)).read()) == 0.5_f64);
     assert!({ (*object.borrow()).tag } == 1);
-    let anon_11: Value<anon_11> = Rc::new(RefCell::new(<anon_11>::default()));
-    anon_11::block_count(anon_11.as_pointer()).write(9);
-    assert!((anon_11::block_count(anon_11.as_pointer()).read()) == 9);
-    anon_11::block_ratio(anon_11.as_pointer()).write(0.75_f64);
-    assert!((anon_11::block_ratio(anon_11.as_pointer()).read()) == 0.75_f64);
+    let anon_12: Value<anon_12> = Rc::new(RefCell::new(<anon_12>::default()));
+    anon_12::block_count(anon_12.as_pointer()).write(9);
+    assert!((anon_12::block_count(anon_12.as_pointer()).read()) == 9);
+    anon_12::block_ratio(anon_12.as_pointer()).write(0.75_f64);
+    assert!((anon_12::block_ratio(anon_12.as_pointer()).read()) == 0.75_f64);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(8)]
-pub struct anon_11 {
+pub struct anon_12 {
     #[offset(0)]
     #[byte_size(8)]
     #[array_len(8)]
     __bytes: Box<[u8]>,
 }
-impl anon_11 {
+impl anon_12 {
     pub fn block_count(this: Ptr<Self>) -> Ptr<i32> {
         this.reinterpret_cast()
     }
@@ -250,7 +254,7 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
         }
     }
 }
-pub fn test_12() {
+pub fn test_13() {
     let object: Value<p3_2_const_qualified_member_is_distinct_HasConstOverload> = Rc::new(
         RefCell::new(<p3_2_const_qualified_member_is_distinct_HasConstOverload>::default()),
     );
@@ -275,10 +279,10 @@ pub fn test_12() {
     assert!({ (*object.borrow()).const_calls } == 1);
 }
 thread_local!(
-    pub static explicit_calls_13: Value<i32> = Rc::new(RefCell::new(0));
+    pub static explicit_calls_14: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static rvalue_calls_14: Value<i32> = Rc::new(RefCell::new(0));
+    pub static rvalue_calls_15: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -297,12 +301,12 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         mut amount: i32,
     ) -> i32 {
         let self_ = self_.as_pointer();
-        (*explicit_calls_13.with(Value::clone).borrow_mut()).prefix_inc();
+        (*explicit_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
         return { field!(self_, base).read() } + { amount };
     }
     pub fn pick_2(this: RvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
-        (*rvalue_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
+        (*rvalue_calls_15.with(Value::clone).borrow_mut()).prefix_inc();
         return (field!(this, base).read() + amount) + 100;
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -318,7 +322,7 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
         }
     }
 }
-pub fn test_15() {
+pub fn test_16() {
     let object: Value<
         p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
     > = Rc::new(RefCell::new(
@@ -332,8 +336,8 @@ pub fn test_15() {
             )
         }) == 11
     );
-    assert!(explicit_calls_13.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_14.with(|rc| *rc.borrow()) == 0);
+    assert!(explicit_calls_14.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_15.with(|rc| *rc.borrow()) == 0);
     {
         temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -342,14 +346,14 @@ pub fn test_15() {
             }) == 112
         )
     };
-    assert!(explicit_calls_13.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_14.with(|rc| *rc.borrow()) == 1);
+    assert!(explicit_calls_14.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_15.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
-    pub static lvalue_calls_16: Value<i32> = Rc::new(RefCell::new(0));
+    pub static lvalue_calls_17: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static rvalue_calls_17: Value<i32> = Rc::new(RefCell::new(0));
+    pub static rvalue_calls_18: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -360,16 +364,16 @@ pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     pub fn get_1(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        (*lvalue_calls_16.with(Value::clone).borrow_mut()).prefix_inc();
+        (*lvalue_calls_17.with(Value::clone).borrow_mut()).prefix_inc();
         return 3;
     }
     pub fn get_2(this: RvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        (*rvalue_calls_17.with(Value::clone).borrow_mut()).prefix_inc();
+        (*rvalue_calls_18.with(Value::clone).borrow_mut()).prefix_inc();
         return 4;
     }
 }
-pub fn test_18() {
+pub fn test_19() {
     let object: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads> = Rc::new(
         RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default()),
     );
@@ -380,8 +384,8 @@ pub fn test_18() {
             )
         }) == 3
     );
-    assert!(lvalue_calls_16.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_17.with(|rc| *rc.borrow()) == 0);
+    assert!(lvalue_calls_17.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_18.with(|rc| *rc.borrow()) == 0);
     {
         temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -390,8 +394,8 @@ pub fn test_18() {
             }) == 4
         )
     };
-    assert!(lvalue_calls_16.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_17.with(|rc| *rc.borrow()) == 1);
+    assert!(lvalue_calls_17.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_18.with(|rc| *rc.borrow()) == 1);
     assert!(
         ({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
@@ -399,8 +403,8 @@ pub fn test_18() {
             )
         }) == 4
     );
-    assert!(lvalue_calls_16.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_17.with(|rc| *rc.borrow()) == 2);
+    assert!(lvalue_calls_17.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_18.with(|rc| *rc.borrow()) == 2);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -442,7 +446,7 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
         }
     }
 }
-pub fn test_19() {
+pub fn test_20() {
     let object: Value<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
         Rc::new(RefCell::new(
             <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default(
@@ -472,10 +476,10 @@ pub fn test_19() {
     assert!({ (*object.borrow()).const_calls } == 1);
 }
 thread_local!(
-    pub static lvalue_calls_20: Value<i32> = Rc::new(RefCell::new(0));
+    pub static lvalue_calls_21: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static rvalue_calls_21: Value<i32> = Rc::new(RefCell::new(0));
+    pub static rvalue_calls_22: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -486,24 +490,24 @@ pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTempl
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
     pub fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
         let this = this.as_pointer();
-        (*lvalue_calls_20.with(Value::clone).borrow_mut()).prefix_inc();
+        (*lvalue_calls_21.with(Value::clone).borrow_mut()).prefix_inc();
         return value + 3;
     }
     pub fn get_2_int(this: RvalueRef<Self>, mut value: i32) -> i32 {
         let this = this.as_pointer();
-        (*rvalue_calls_21.with(Value::clone).borrow_mut()).prefix_inc();
+        (*rvalue_calls_22.with(Value::clone).borrow_mut()).prefix_inc();
         return value + 4;
     }
 }
-pub fn test_22() {
+pub fn test_23() {
     let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )) ;
     assert!(
         ({
             p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads::get_1_int ( LvalueRef::bind(object .as_pointer() ) , 10 , )
         }) == 13
     );
-    assert!(lvalue_calls_20.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_21.with(|rc| *rc.borrow()) == 0);
+    assert!(lvalue_calls_21.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_22.with(|rc| *rc.borrow()) == 0);
     {
         temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -512,18 +516,18 @@ pub fn test_22() {
             }) == 14
         )
     };
-    assert!(lvalue_calls_20.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_21.with(|rc| *rc.borrow()) == 1);
+    assert!(lvalue_calls_21.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_22.with(|rc| *rc.borrow()) == 1);
     assert!(
         ({
             p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads::get_2_int ( RvalueRef::bind(object .as_pointer() ) , 10 , )
         }) == 14
     );
-    assert!(lvalue_calls_20.with(|rc| *rc.borrow()) == 1);
-    assert!(rvalue_calls_21.with(|rc| *rc.borrow()) == 2);
+    assert!(lvalue_calls_21.with(|rc| *rc.borrow()) == 1);
+    assert!(rvalue_calls_22.with(|rc| *rc.borrow()) == 2);
 }
 thread_local!(
-    pub static friend_calls_23: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static friend_calls_24: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -531,8 +535,8 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
-pub fn shared_friend_24() -> i32 {
-    (*friend_calls_23.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn shared_friend_25() -> i32 {
+    (*friend_calls_24.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
 }
 #[derive(TypeTraits)]
@@ -541,34 +545,34 @@ pub fn shared_friend_24() -> i32 {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
-pub fn test_25() {
-    assert!(({ shared_friend_24() }) == 7);
-    assert!(friend_calls_23.with(|rc| *rc.borrow()) == 1);
+pub fn test_26() {
+    assert!(({ shared_friend_25() }) == 7);
+    assert!(friend_calls_24.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
-    pub static library_calls_26: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static library_calls_27: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static local_calls_27: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static local_calls_28: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn describe_28(mut amount: i32) -> i32 {
-    (*library_calls_26.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_29(mut amount: i32) -> i32 {
+    (*library_calls_27.with(Value::clone).borrow_mut()).prefix_inc();
     return amount + 10;
 }
-pub fn describe_29(mut amount: f64) -> i32 {
-    (*local_calls_27.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_30(mut amount: f64) -> i32 {
+    (*local_calls_28.with(Value::clone).borrow_mut()).prefix_inc();
     return (amount as i32) + 20;
 }
-pub fn test_30() {
-    assert!(({ describe_28(1,) }) == 11);
-    assert!(library_calls_26.with(|rc| *rc.borrow()) == 1);
-    assert!(local_calls_27.with(|rc| *rc.borrow()) == 0);
-    assert!(({ describe_29(2_f64,) }) == 22);
-    assert!(library_calls_26.with(|rc| *rc.borrow()) == 1);
-    assert!(local_calls_27.with(|rc| *rc.borrow()) == 1);
+pub fn test_31() {
+    assert!(({ describe_29(1,) }) == 11);
+    assert!(library_calls_27.with(|rc| *rc.borrow()) == 1);
+    assert!(local_calls_28.with(|rc| *rc.borrow()) == 0);
+    assert!(({ describe_30(2_f64,) }) == 22);
+    assert!(library_calls_27.with(|rc| *rc.borrow()) == 1);
+    assert!(local_calls_28.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
-    pub static function_calls_31: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static function_calls_32: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -579,17 +583,17 @@ pub struct p4_2_class_and_function_share_name_Reading {
     #[offset(0)]
     pub value: i32,
 }
-pub fn Reading_32(mut raw_: i32) -> i32 {
-    (*function_calls_31.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn Reading_33(mut raw_: i32) -> i32 {
+    (*function_calls_32.with(Value::clone).borrow_mut()).prefix_inc();
     return raw_ + 1;
 }
-pub fn test_33() {
+pub fn test_34() {
     let mut reading: p4_2_class_and_function_share_name_Reading =
         p4_2_class_and_function_share_name_Reading { value: 4 };
     assert!(reading.value == 4);
-    assert!(function_calls_31.with(|rc| *rc.borrow()) == 0);
-    assert!(({ Reading_32(reading.value,) }) == 5);
-    assert!(function_calls_31.with(|rc| *rc.borrow()) == 1);
+    assert!(function_calls_32.with(|rc| *rc.borrow()) == 0);
+    assert!(({ Reading_33(reading.value,) }) == 5);
+    assert!(function_calls_32.with(|rc| *rc.borrow()) == 1);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -601,147 +605,147 @@ pub struct p4_2_class_and_variable_share_name_Limit {
     pub value: i32,
 }
 thread_local!(
-    pub static Limit_34: Value<i32> = Rc::new(RefCell::new(12));
+    pub static Limit_35: Value<i32> = Rc::new(RefCell::new(12));
 );
-pub fn test_35() {
+pub fn test_36() {
     let mut limit: p4_2_class_and_variable_share_name_Limit =
         p4_2_class_and_variable_share_name_Limit { value: 3 };
     assert!(limit.value == 3);
-    assert!(Limit_34.with(|rc| *rc.borrow()) == 12);
-    Limit_34.with(|rc| *rc.borrow_mut() += limit.value);
-    assert!(Limit_34.with(|rc| *rc.borrow()) == 15);
+    assert!(Limit_35.with(|rc| *rc.borrow()) == 12);
+    Limit_35.with(|rc| *rc.borrow_mut() += limit.value);
+    assert!(Limit_35.with(|rc| *rc.borrow()) == 15);
     assert!(limit.value == 3);
 }
 thread_local!(
-    pub static int_calls_36: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static int_calls_37: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static unit_calls_37: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static unit_calls_38: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub type p4_3_1_typedef_parameter_redeclares_function_Unit = i32;
 pub const p4_3_1_typedef_parameter_redeclares_function_Unit_single:
     p4_3_1_typedef_parameter_redeclares_function_Unit = 1;
-pub fn describe_38(mut unit: p4_3_1_typedef_parameter_redeclares_function_Unit) -> i32 {
-    (*unit_calls_37.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_39(mut unit: p4_3_1_typedef_parameter_redeclares_function_Unit) -> i32 {
+    (*unit_calls_38.with(Value::clone).borrow_mut()).prefix_inc();
     return (unit as i32) + 20;
 }
-pub fn test_39() {
-    assert!(({ describe_40(3,) }) == 13);
-    assert!(int_calls_36.with(|rc| *rc.borrow()) == 1);
-    assert!(unit_calls_37.with(|rc| *rc.borrow()) == 0);
-    assert!(({ describe_38(p4_3_1_typedef_parameter_redeclares_function_Unit_single,) }) == 21);
-    assert!(int_calls_36.with(|rc| *rc.borrow()) == 1);
-    assert!(unit_calls_37.with(|rc| *rc.borrow()) == 1);
+pub fn test_40() {
+    assert!(({ describe_41(3,) }) == 13);
+    assert!(int_calls_37.with(|rc| *rc.borrow()) == 1);
+    assert!(unit_calls_38.with(|rc| *rc.borrow()) == 0);
+    assert!(({ describe_39(p4_3_1_typedef_parameter_redeclares_function_Unit_single,) }) == 21);
+    assert!(int_calls_37.with(|rc| *rc.borrow()) == 1);
+    assert!(unit_calls_38.with(|rc| *rc.borrow()) == 1);
 }
-pub fn describe_40(mut amount: i32) -> i32 {
-    (*int_calls_36.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_41(mut amount: i32) -> i32 {
+    (*int_calls_37.with(Value::clone).borrow_mut()).prefix_inc();
     return amount + 10;
 }
 thread_local!(
-    pub static value_calls_41: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_calls_42: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static pointer_calls_42: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static pointer_calls_43: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn describe_43(mut renamed: i32) -> i32 {
-    (*value_calls_41.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_44(mut renamed: i32) -> i32 {
+    (*value_calls_42.with(Value::clone).borrow_mut()).prefix_inc();
     return renamed + 10;
 }
-pub fn describe_44(mut pointer: Ptr<i32>) -> i32 {
-    (*pointer_calls_42.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_45(mut pointer: Ptr<i32>) -> i32 {
+    (*pointer_calls_43.with(Value::clone).borrow_mut()).prefix_inc();
     return (pointer.read()) + 20;
 }
-pub fn test_45() {
+pub fn test_46() {
     let amount: Value<i32> = Rc::new(RefCell::new(3));
-    assert!(({ describe_43({ *amount.borrow() },) }) == 13);
-    assert!(value_calls_41.with(|rc| *rc.borrow()) == 1);
-    assert!(pointer_calls_42.with(|rc| *rc.borrow()) == 0);
-    assert!(({ describe_44(amount.as_pointer(),) }) == 23);
-    assert!(value_calls_41.with(|rc| *rc.borrow()) == 1);
-    assert!(pointer_calls_42.with(|rc| *rc.borrow()) == 1);
+    assert!(({ describe_44({ *amount.borrow() },) }) == 13);
+    assert!(value_calls_42.with(|rc| *rc.borrow()) == 1);
+    assert!(pointer_calls_43.with(|rc| *rc.borrow()) == 0);
+    assert!(({ describe_45(amount.as_pointer(),) }) == 23);
+    assert!(value_calls_42.with(|rc| *rc.borrow()) == 1);
+    assert!(pointer_calls_43.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
-    pub static value_calls_46: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_calls_47: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static pointer_calls_47: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static pointer_calls_48: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn describe_48(mut value: i32) -> i32 {
-    (*value_calls_46.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_49(mut value: i32) -> i32 {
+    (*value_calls_47.with(Value::clone).borrow_mut()).prefix_inc();
     return value + 10;
 }
-pub fn describe_49(mut pointer: Ptr<i32>) -> i32 {
-    (*pointer_calls_47.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_50(mut pointer: Ptr<i32>) -> i32 {
+    (*pointer_calls_48.with(Value::clone).borrow_mut()).prefix_inc();
     return (pointer.read()) + 20;
 }
-pub fn test_50() {
+pub fn test_51() {
     let amount: Value<i32> = Rc::new(RefCell::new(3));
-    assert!(({ describe_48({ *amount.borrow() },) }) == 13);
-    assert!(value_calls_46.with(|rc| *rc.borrow()) == 1);
-    assert!(pointer_calls_47.with(|rc| *rc.borrow()) == 0);
-    assert!(({ describe_49(amount.as_pointer(),) }) == 23);
-    assert!(value_calls_46.with(|rc| *rc.borrow()) == 1);
-    assert!(pointer_calls_47.with(|rc| *rc.borrow()) == 1);
+    assert!(({ describe_49({ *amount.borrow() },) }) == 13);
+    assert!(value_calls_47.with(|rc| *rc.borrow()) == 1);
+    assert!(pointer_calls_48.with(|rc| *rc.borrow()) == 0);
+    assert!(({ describe_50(amount.as_pointer(),) }) == 23);
+    assert!(value_calls_47.with(|rc| *rc.borrow()) == 1);
+    assert!(pointer_calls_48.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
-    pub static type_parameter_calls_51: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static type_parameter_calls_52: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static value_parameter_calls_52: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static value_parameter_calls_53: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn describe_53(mut value: i32) -> i32 {
-    (*type_parameter_calls_51.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_54(mut value: i32) -> i32 {
+    (*type_parameter_calls_52.with(Value::clone).borrow_mut()).prefix_inc();
     return value + 10;
 }
-pub fn describe_54() -> i32 {
-    (*value_parameter_calls_52.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn describe_55() -> i32 {
+    (*value_parameter_calls_53.with(Value::clone).borrow_mut()).prefix_inc();
     return 3 + 20;
 }
-pub fn test_55() {
-    assert!(({ describe_53(3,) }) == 13);
-    assert!(type_parameter_calls_51.with(|rc| *rc.borrow()) == 1);
-    assert!(value_parameter_calls_52.with(|rc| *rc.borrow()) == 0);
-    assert!(({ describe_54() }) == 23);
-    assert!(type_parameter_calls_51.with(|rc| *rc.borrow()) == 1);
-    assert!(value_parameter_calls_52.with(|rc| *rc.borrow()) == 1);
+pub fn test_56() {
+    assert!(({ describe_54(3,) }) == 13);
+    assert!(type_parameter_calls_52.with(|rc| *rc.borrow()) == 1);
+    assert!(value_parameter_calls_53.with(|rc| *rc.borrow()) == 0);
+    assert!(({ describe_55() }) == 23);
+    assert!(type_parameter_calls_52.with(|rc| *rc.borrow()) == 1);
+    assert!(value_parameter_calls_53.with(|rc| *rc.borrow()) == 1);
 }
 thread_local!(
-    pub static version_calls_56: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static version_calls_57: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-pub fn version_58() -> i32 {
-    (*version_calls_56.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn version_59() -> i32 {
+    (*version_calls_57.with(Value::clone).borrow_mut()).prefix_inc();
     return 2;
 }
 thread_local!(
-    pub static revision_57: Value<i32> = Rc::new(RefCell::new(40));
+    pub static revision_58: Value<i32> = Rc::new(RefCell::new(40));
 );
-pub fn test_59() {
-    assert!(({ version_58() }) == 2);
-    assert!(version_calls_56.with(|rc| *rc.borrow()) == 1);
-    assert!(({ version_58() }) == 2);
-    assert!(version_calls_56.with(|rc| *rc.borrow()) == 2);
-    assert!((revision_57.with(|v| v.as_pointer())) == (revision_57.with(|v| v.as_pointer())));
-    revision_57.with(|rc| *rc.borrow_mut() = 41);
-    assert!(revision_57.with(|rc| *rc.borrow()) == 41);
+pub fn test_60() {
+    assert!(({ version_59() }) == 2);
+    assert!(version_calls_57.with(|rc| *rc.borrow()) == 1);
+    assert!(({ version_59() }) == 2);
+    assert!(version_calls_57.with(|rc| *rc.borrow()) == 2);
+    assert!((revision_58.with(|v| v.as_pointer())) == (revision_58.with(|v| v.as_pointer())));
+    revision_58.with(|rc| *rc.borrow_mut() = 41);
+    assert!(revision_58.with(|rc| *rc.borrow()) == 41);
 }
-pub fn next_id_60() -> i32 {
-    return *(*last_61.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn next_id_61() -> i32 {
+    return *(*last_62.with(Value::clone).borrow_mut()).prefix_inc();
 }
-pub fn next_id_62() -> i32 {
-    return *(*last_63.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn next_id_63() -> i32 {
+    return *(*last_64.with(Value::clone).borrow_mut()).prefix_inc();
 }
-pub fn test_64() {
-    assert!(({ next_id_60() }) == 1);
-    assert!(({ next_id_60() }) == 2);
-    assert!(({ next_id_62() }) == 1);
-    assert!(({ next_id_60() }) == 3);
-    assert!(({ next_id_62() }) == 2);
+pub fn test_65() {
+    assert!(({ next_id_61() }) == 1);
+    assert!(({ next_id_61() }) == 2);
+    assert!(({ next_id_63() }) == 1);
+    assert!(({ next_id_61() }) == 3);
+    assert!(({ next_id_63() }) == 2);
 }
 thread_local!(
-    static last_61: Value<i32> = Rc::new(RefCell::new(0));
+    static last_62: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    static last_63: Value<i32> = Rc::new(RefCell::new(0));
+    static last_64: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -749,91 +753,105 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
+        test_2()
     };
     {
-        test_3()
+        test_4()
     };
     {
-        test_5()
+        test_6()
     };
     {
-        test_7()
+        test_8()
     };
     {
-        test_10()
+        test_11()
     };
     {
-        test_12()
+        test_13()
     };
     {
-        test_15()
-    };
-    {
-        test_18()
+        test_16()
     };
     {
         test_19()
     };
     {
-        test_22()
+        test_20()
     };
     {
-        test_25()
+        test_23()
     };
     {
-        test_30()
+        test_26()
     };
     {
-        test_33()
+        test_31()
     };
     {
-        test_35()
+        test_34()
     };
     {
-        test_39()
+        test_36()
     };
     {
-        test_45()
+        test_40()
     };
     {
-        test_50()
+        test_46()
     };
     {
-        test_55()
+        test_51()
     };
     {
-        test_59()
+        test_56()
     };
     {
-        test_64()
+        test_60()
+    };
+    {
+        test_65()
     };
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = level_0.with(|_| ());
-    let _ = function_calls_2.with(|_| ());
-    let _ = count_6.with(|_| ());
-    let _ = anon_8.with(|_| ());
-    let _ = explicit_calls_13.with(|_| ());
-    let _ = rvalue_calls_14.with(|_| ());
-    let _ = lvalue_calls_16.with(|_| ());
-    let _ = rvalue_calls_17.with(|_| ());
-    let _ = lvalue_calls_20.with(|_| ());
-    let _ = rvalue_calls_21.with(|_| ());
-    let _ = friend_calls_23.with(|_| ());
-    let _ = library_calls_26.with(|_| ());
-    let _ = local_calls_27.with(|_| ());
-    let _ = function_calls_31.with(|_| ());
-    let _ = Limit_34.with(|_| ());
-    let _ = int_calls_36.with(|_| ());
-    let _ = unit_calls_37.with(|_| ());
-    let _ = value_calls_41.with(|_| ());
-    let _ = pointer_calls_42.with(|_| ());
-    let _ = value_calls_46.with(|_| ());
-    let _ = pointer_calls_47.with(|_| ());
-    let _ = type_parameter_calls_51.with(|_| ());
-    let _ = value_parameter_calls_52.with(|_| ());
-    let _ = version_calls_56.with(|_| ());
-    let _ = revision_57.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = level_1.with(|_| ());
+    let _ = function_calls_3.with(|_| ());
+    let _ = count_7.with(|_| ());
+    let _ = anon_9.with(|_| ());
+    let _ = explicit_calls_14.with(|_| ());
+    let _ = rvalue_calls_15.with(|_| ());
+    let _ = lvalue_calls_17.with(|_| ());
+    let _ = rvalue_calls_18.with(|_| ());
+    let _ = lvalue_calls_21.with(|_| ());
+    let _ = rvalue_calls_22.with(|_| ());
+    let _ = friend_calls_24.with(|_| ());
+    let _ = library_calls_27.with(|_| ());
+    let _ = local_calls_28.with(|_| ());
+    let _ = function_calls_32.with(|_| ());
+    let _ = Limit_35.with(|_| ());
+    let _ = int_calls_37.with(|_| ());
+    let _ = unit_calls_38.with(|_| ());
+    let _ = value_calls_42.with(|_| ());
+    let _ = pointer_calls_43.with(|_| ());
+    let _ = value_calls_47.with(|_| ());
+    let _ = pointer_calls_48.with(|_| ());
+    let _ = type_parameter_calls_52.with(|_| ());
+    let _ = value_parameter_calls_53.with(|_| ());
+    let _ = version_calls_57.with(|_| ());
+    let _ = revision_58.with(|_| ());
 }

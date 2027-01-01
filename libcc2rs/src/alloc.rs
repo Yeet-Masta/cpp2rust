@@ -4,8 +4,28 @@
 use crate::rc::Ptr;
 use crate::void::AnyPtr;
 
+/// Zeroed bytes, unless there isn't enough memory.
+fn try_zeroed(size: usize) -> Option<Box<[u8]>> {
+    if size == 0 {
+        return Some(Box::new([]));
+    }
+    let layout = std::alloc::Layout::array::<u8>(size).ok()?;
+    // SAFETY: the size isn't 0, and the allocated bytes are initialized and
+    // have the layout of the slice.
+    unsafe {
+        let bytes = std::alloc::alloc_zeroed(layout);
+        (!bytes.is_null()).then(|| Box::from_raw(std::ptr::slice_from_raw_parts_mut(bytes, size)))
+    }
+}
+
 pub fn c_malloc(a0: usize) -> AnyPtr {
-    Ptr::alloc_array(vec![0u8; a0].into_boxed_slice()).to_any()
+    match try_zeroed(a0) {
+        Some(bytes) => Ptr::alloc_array(bytes).to_any(),
+        None => {
+            crate::cpp2rust_errno().write(libc::ENOMEM);
+            AnyPtr::default()
+        }
+    }
 }
 
 pub fn c_aligned_alloc(align: usize, size: usize) -> AnyPtr {
@@ -14,6 +34,9 @@ pub fn c_aligned_alloc(align: usize, size: usize) -> AnyPtr {
         return AnyPtr::default();
     }
     let memory = c_malloc(size);
+    if memory.is_null() {
+        return memory;
+    }
     crate::escape::align_address(&memory, align);
     memory
 }
@@ -59,7 +82,10 @@ pub fn c_realloc(a0: AnyPtr, a1: usize) -> AnyPtr {
     if a0.is_null() {
         return c_malloc(a1);
     }
-    let __new = Ptr::alloc_array(vec![0u8; a1].into_boxed_slice()).to_any();
+    let __new = c_malloc(a1);
+    if __new.is_null() {
+        return __new;
+    }
     let __src = a0.reinterpret_cast::<u8>();
     let __n = a1.min(__src.len());
     __new.memcpy(&a0, __n);
@@ -68,7 +94,7 @@ pub fn c_realloc(a0: AnyPtr, a1: usize) -> AnyPtr {
 }
 
 pub fn c_calloc(a0: usize, a1: usize) -> AnyPtr {
-    Ptr::alloc_array(vec![0u8; a0 * a1].into_boxed_slice()).to_any()
+    c_malloc(a0.saturating_mul(a1))
 }
 
 pub fn c_strdup(a0: Ptr<i8>) -> Ptr<i8> {

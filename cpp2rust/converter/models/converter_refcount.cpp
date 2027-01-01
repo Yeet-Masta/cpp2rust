@@ -787,7 +787,8 @@ static bool HasDefaultedBaseCopies(const clang::CXXRecordDecl *decl) {
   });
 }
 
-bool ConverterRefCount::RecordDerivesClone(const clang::RecordDecl *decl) {
+bool ConverterRefCount::RecordDerivesClone(
+    const clang::RecordDecl *decl) const {
   if (HasUserCopyConstructor(decl)) {
     return false;
   }
@@ -803,7 +804,8 @@ bool ConverterRefCount::RecordDerivesClone(const clang::RecordDecl *decl) {
 
 // A struct is Copy when its copy is a field-wise copy of fields that are all
 // Copy in Rust. Pointers (Ptr) and arrays (Box<[T]>) are not.
-bool ConverterRefCount::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
+bool ConverterRefCount::RecordDerivesCopyTrait(
+    const clang::RecordDecl *decl) const {
   if (decl->isUnion() || !RecordDerivesClone(decl) ||
       !HasDefaultedCopyConstructor(decl)) {
     return false;
@@ -970,17 +972,24 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
       "#[offset(0)] #[byte_size({0})] #[array_len({0})] __bytes: Box<[u8]>, ",
       size.getQuantity(), name,
       has_object ? "" : "#[derive(Record, Clone, ZeroInitialization)]"));
+  unsigned objects = 0;
   for (auto *field : decl->fields()) {
     if (IsObjectInUnion(field)) {
       StrCat("#[object]");
       VisitFieldDecl(field);
+      ++objects;
     }
+  }
+  bool has_active = objects > 1;
+  if (has_active) {
+    StrCat("#[object] __active: ::libcc2rs::ActiveMember,");
   }
   StrCat("}");
 
   StrCat("impl", name);
   {
     PushBrace impl_brace(*this);
+    unsigned index = 0;
     for (auto *field : decl->fields()) {
       PushConversionKind push(*this, ConversionKind::Unboxed);
       auto type = field->getType();
@@ -997,12 +1006,18 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
         }
         continue;
       }
-      std::string ptr = "this.reinterpret_cast()";
+      std::string ptr =
+          "this" + (GetStdArray(type) ? GetReinterpretCast(type, ty)
+                                      : std::string(".reinterpret_cast()"));
       if (IsObjectInUnion(field)) {
         ptr = std::format("{}!(this, {})",
                           field->getType()->isArrayType() ? "array_field_ptr"
                                                           : "field_ptr",
                           field_name);
+        if (has_active) {
+          ptr = std::format("this.set_active_member(|u| &u.__active, {}); {}",
+                            ++index, ptr);
+        }
       }
       StrCat(std::format("pub fn {}(this: Ptr<Self>) -> Ptr<{}> {{ {} }}",
                          field_name, ty, ptr));
@@ -2689,6 +2704,19 @@ std::string ConverterRefCount::GetReinterpretCast(clang::QualType pointee,
                        ToString(array->first.getUnqualifiedType()),
                        array->second);
   }
+  if (array) {
+    PushConversionKind push(*this, ConversionKind::Unboxed);
+    auto element = pointee;
+    std::string lengths;
+    for (auto length : GetArrayLengths(ctx_, pointee)) {
+      lengths += std::format("{}, ", length);
+      element = GetStdArray(element)
+                    ? GetStdArray(element)->first
+                    : element->getAsArrayTypeUnsafe()->getElementType();
+    }
+    return std::format(".reinterpret_cast::<{}>().to_nested_array::<{}>(&[{}])",
+                       ToString(element.getUnqualifiedType()), type, lengths);
+  }
   return std::format(".reinterpret_cast::<{}>()", type);
 }
 
@@ -3037,6 +3065,9 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     std::vector<const char *> union_attrs;
     if (HasObjectInUnion(decl)) {
       union_attrs.push_back("CppRecord");
+      if (HasDefaultedCopyConstructor(decl)) {
+        union_attrs.push_back("Clone");
+      }
     } else {
       union_attrs = {"VaArg", "FnPtrArg"};
     }

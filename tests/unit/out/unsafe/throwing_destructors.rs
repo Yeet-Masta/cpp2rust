@@ -88,6 +88,8 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -408,8 +410,8 @@ pub struct Arr {
 }
 impl Arr {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).i).write(*std::cell::LazyCell::force_mut(&mut *&raw mut left_1));
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut left_1)).postfix_inc()) == (2) {
+        (&raw mut (*this).i).write(*std::cell::LazyCell::force_mut(&mut *&raw mut left_2));
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut left_2)).postfix_inc()) == (2) {
             ::libcc2rs::throw_unsafe(
                 Box::leak(Box::new(7)) as *mut i32,
                 "int",
@@ -425,7 +427,7 @@ impl Destructible for Arr {
         libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, (*this).i);
     }
 }
-pub static mut left_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut left_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -512,7 +514,7 @@ unsafe fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut left_1)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut left_2)) = 0;
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         let mut p: *mut Arr = libcc2rs::leak_array({
             let __n = (5_usize) as usize;
@@ -602,6 +604,9 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const left_1);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const left_2);
 }

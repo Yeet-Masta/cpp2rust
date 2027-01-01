@@ -37,6 +37,11 @@ pub union U {
     pub i: i32,
     pub t: ::std::mem::ManuallyDrop<T>,
 }
+impl Clone for U {
+    fn clone(&self) -> Self {
+        unsafe { std::ptr::read(self) }
+    }
+}
 impl U {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(U { i: 0 });

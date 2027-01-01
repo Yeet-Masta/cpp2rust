@@ -123,6 +123,28 @@ pub unsafe fn __invoke_10(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_t {
+    __empty: EmptyObject,
+}
+pub static mut in_place_11: std::cell::LazyCell<std_in_place_t> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_t>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_type_t_Loud_ {
+    __empty: EmptyObject,
+}
+pub static mut in_place_type_12: std::cell::LazyCell<std_in_place_type_t_Loud_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_type_t_Loud_>::default() });
+pub static mut in_place_index_13: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_int_ {
     __empty: EmptyObject,
 }
@@ -478,21 +500,21 @@ impl std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_cha
 impl Destructible for std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____  ; if ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) {   { let _p: *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  = ( * this ) . data_ . pointer_ ; std___unique_ptr_data_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char____ptr__std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::__destroy ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , ) }   ;
 } ( * this ) . data_ . pointer_ = std::ptr::null_mut() ;
 } }
-pub unsafe fn operator_eq_11(
+pub unsafe fn operator_eq_14(
     p: LvalueRef<Const<std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___ >>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
     let p =  p.as_ptr() as *const std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___  ;
     return ! ( std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::to_bool ( LvalueRef::bind(&raw const ( * p ) ) , ) ) ;
 }
-pub unsafe fn operator_eq_12(
+pub unsafe fn operator_eq_15(
     p: LvalueRef<Const<std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ >>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
     let p =  p.as_ptr() as *const std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___  ;
     return ! ( std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::to_bool ( LvalueRef::bind(&raw const ( * p ) ) , ) ) ;
 }
-pub unsafe fn make_unique_13(
+pub unsafe fn make_unique_16(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -522,18 +544,18 @@ impl std_move_only_function_int____ {
         );
     }
 }
-pub unsafe fn operator_eq_14(
+pub unsafe fn operator_eq_17(
     f: LvalueRef<Const<std_move_only_function_int____>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
     let f = f.as_ptr() as *const std_move_only_function_int____;
     return !(std_move_only_function_int____::to_bool(LvalueRef::bind(&raw const (*f))));
 }
-static mut __accepts_15: std::cell::LazyCell<bool> =
+static mut __accepts_18: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
-static mut __accepts_19: std::cell::LazyCell<bool> =
+static mut __accepts_22: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (false) && (false) });
-static mut __accepts_23: std::cell::LazyCell<bool> =
+static mut __accepts_26: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -549,7 +571,7 @@ impl std_move_only_function_int____ {
         let this = this.as_ptr() as *const std_move_only_function_int____;
         return !({
             let _p: *const std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___  = & ( * this ) . __callable_ ;
-            operator_eq_11(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_14(LvalueRef::bind(_p), std::ptr::null_mut())
         });
     }
     pub unsafe fn operator_call(this: LvalueRef<Self>) -> i32 {
@@ -562,13 +584,13 @@ impl std_move_only_function_int____ {
     ) {
         let this = this.as_ptr() as *mut std_move_only_function_int____;
         let init = init.as_ptr() as *mut FnPtr<fn() -> i32>;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int_   , ) ;
     }
     unsafe fn __set_1_struct_Quals_struct_Quals(this: LvalueRef<Self>, init: RvalueRef<Quals>) {
         let this = this.as_ptr() as *mut std_move_only_function_int____;
         let init = init.as_ptr() as *mut Quals;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int_   , ) ;
     }
 }
@@ -583,7 +605,7 @@ impl std_move_only_function_int____const_ {
         );
     }
 }
-static mut __accepts_27: std::cell::LazyCell<bool> =
+static mut __accepts_30: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -598,7 +620,7 @@ impl std_move_only_function_int____const_ {
     unsafe fn __set_1_struct_Quals_struct_Quals(this: LvalueRef<Self>, init: RvalueRef<Quals>) {
         let this = this.as_ptr() as *mut std_move_only_function_int____const_;
         let init = init.as_ptr() as *mut Quals;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int_   , ) ;
     }
 }
@@ -613,7 +635,7 @@ impl std_move_only_function_int____refref_ {
         );
     }
 }
-static mut __accepts_31: std::cell::LazyCell<bool> =
+static mut __accepts_34: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -628,7 +650,7 @@ impl std_move_only_function_int____refref_ {
     unsafe fn __set_1_struct_Quals_struct_Quals(this: LvalueRef<Self>, init: RvalueRef<Quals>) {
         let this = this.as_ptr() as *mut std_move_only_function_int____refref_;
         let init = init.as_ptr() as *mut Quals;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int___std_default_delete_std___cpp2rust_move_only_callable_int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int_   , ) ;
     }
 }
@@ -643,7 +665,7 @@ impl std_move_only_function_int__int__const_noexcept_ {
         std_move_only_function_int__int__const_noexcept_::__set_1_int__ptr__int__noexcept_int__ref__int__noexcept ( LvalueRef::bind(this ) , f , ) ;
     }
 }
-static mut __accepts_34: std::cell::LazyCell<bool> =
+static mut __accepts_37: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -660,7 +682,7 @@ impl std_move_only_function_int__int__const_noexcept_ {
         init: Option<unsafe fn(i32) -> i32>,
     ) {
         let this = this.as_ptr() as *mut std_move_only_function_int__int__const_noexcept_;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_::constructor_1_1(__p, Tag::new() , init ) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , init ) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int__int_   , ) ;
     }
 }
@@ -695,18 +717,18 @@ impl std_move_only_function_int__int__ {
     }
 }
 impl std_move_only_function_int__int__ {
-    pub unsafe fn constructor_5_3(this: *mut Self, mut _a0: Tag<Loud>) {
+    pub unsafe fn constructor_5_3(this: *mut Self, mut _a0: std_in_place_type_t_Loud_) {
         std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::constructor_1_1(&raw mut (*this).__callable_) ;
         std_move_only_function_int__int__::__set_1_struct_Loud(LvalueRef::bind(this));
     }
 }
-static mut __accepts_38: std::cell::LazyCell<bool> =
+static mut __accepts_41: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
-static mut __accepts_42: std::cell::LazyCell<bool> =
+static mut __accepts_45: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
-static mut __accepts_46: std::cell::LazyCell<bool> =
+static mut __accepts_49: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (false) && (false) });
-static mut __accepts_50: std::cell::LazyCell<bool> =
+static mut __accepts_53: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (false) && (false) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -726,7 +748,7 @@ impl std_move_only_function_int__int__ {
         let this = this.as_ptr() as *const std_move_only_function_int__int__;
         return !({
             let _p: *const std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___  = & ( * this ) . __callable_ ;
-            operator_eq_12(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_15(LvalueRef::bind(_p), std::ptr::null_mut())
         });
     }
     pub unsafe fn operator_call(this: LvalueRef<Self>, mut args: i32) -> i32 {
@@ -747,7 +769,7 @@ impl std_move_only_function_int__int__ {
     ) {
         let this = this.as_ptr() as *mut std_move_only_function_int__int__;
         let init = init.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_::constructor_1_1(__p, Tag::new() , LvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , LvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int__int_   , ) ;
     }
     unsafe fn __set_1_int__ptr__int__noexcept_int__ptr__int__noexcept(
@@ -756,12 +778,12 @@ __p } , __base) as *mut std___cpp2rust_move_only_callable_int__int_   , ) ;
     ) {
         let this = this.as_ptr() as *mut std_move_only_function_int__int__;
         let init = init.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int__int_   , ) ;
     }
     unsafe fn __set_1_struct_Loud(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_move_only_function_int__int__;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_::constructor_1_1(__p, Tag::new() ) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  ) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int__int_   , ) ;
     }
     pub unsafe fn operator_assign_9_int__ptr__int__noexcept(
@@ -804,7 +826,7 @@ impl std_move_only_function_int__const_Obj_ref__int__ {
         std_move_only_function_int__const_Obj_ref__int__::__set_1_int__Obj_ptr__int__const_int__Obj_ptr__int__const ( LvalueRef::bind(this ) , RvalueRef ::bind ( f ) , ) ;
     }
 }
-static mut __accepts_54: std::cell::LazyCell<bool> =
+static mut __accepts_57: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -830,7 +852,7 @@ impl std_move_only_function_int__const_Obj_ref__int__ {
         let this = this.as_ptr() as *mut std_move_only_function_int__const_Obj_ref__int__;
         let init = init.as_ptr()
             as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<Obj>>, i32) -> i32>>;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int__const_Obj_ref__int___std_default_delete_std___cpp2rust_move_only_callable_int__const_Obj_ref__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int__const_Obj_ref__int___std_default_delete_std___cpp2rust_move_only_callable_int__const_Obj_ref__int___::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ >::zero_init())); std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_int__const_Obj_ref__int_   , ) ;
     }
 }
@@ -839,7 +861,7 @@ impl std_move_only_function_void__std_basic_string_char__std_char_traits_char___
 ;
 { } std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____::__set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( LvalueRef::bind(this ) , RvalueRef ::bind ( f ) , ) ;
 } }
-static mut __accepts_58: std::cell::LazyCell<bool> =
+static mut __accepts_61: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(false)) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -849,20 +871,20 @@ pub struct std_move_only_function_void__std_basic_string_char__std_char_traits_c
 impl std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub unsafe fn operator_call ( this: LvalueRef<Self> , args : ParameterObject<Vec<libc::c_char> > , ) { let args =  args.as_ptr() as *mut Vec<libc::c_char>  ; let this =  this.as_ptr() as *mut std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____  ; { temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());  { let __object = &raw mut ( * std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . __callable_ ) , ) ) ; temporary!(__tmp_2 = std::mem::replace( &mut ( * args )  , vec![0]) ); std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__call_virtual ( LvalueRef::bind(__object) , ParameterObject::bind(& mut __tmp_2) , ) }   } ;
 return ;
 ;
-} unsafe fn __set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( this: LvalueRef<Self> , init: RvalueRef<FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 > >, ) { let this =  this.as_ptr() as *mut std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let init =  init.as_ptr() as *mut FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 >  ; std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init())); std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_1(__p, Tag::new() , RvalueRef::bind(init )) ;
+} unsafe fn __set_1_class__lambda_at_move_only_function_cpp_54_50__class__lambda_at_move_only_function_cpp_54_50_ ( this: LvalueRef<Self> , init: RvalueRef<FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 > >, ) { let this =  this.as_ptr() as *mut std_move_only_function_void__std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let init =  init.as_ptr() as *mut FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 >  ; std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____::reset ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) ,  base_ptr!({ let __p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init())); std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1_1(__p,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_11)  , RvalueRef::bind(init )) ;
 __p } , __base) as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___   , ) ;
 } }
-pub static mut __cpp2rust_is_empty_callable_62: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_63: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __cpp2rust_is_empty_callable_64: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 pub static mut __cpp2rust_is_empty_callable_65: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut __cpp2rust_is_empty_callable_66: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut __cpp2rust_is_empty_callable_67: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_68: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_69: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_empty_callable_70: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
@@ -1133,7 +1155,7 @@ impl std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_tra
 impl std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___>) { let __p =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __p =  __p as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
 impl std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; (&raw mut (*this).__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); } pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); } }
 impl Destructible for std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; (&raw mut (*this).__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); } unsafe fn delete_object(this: *mut Self) { Self::delete_virtual(this) } }
-impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()> , init: RvalueRef<FnPtr<fn() -> i32 > >, ) { let init =  init.as_ptr() as *mut FnPtr<fn() -> i32 >  ; std___cpp2rust_move_only_callable_int_::constructor_1(&raw mut (*this).__base) ;
+impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std_in_place_t , init: RvalueRef<FnPtr<fn() -> i32 > >, ) { let init =  init.as_ptr() as *mut FnPtr<fn() -> i32 >  ; std___cpp2rust_move_only_callable_int_::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_::__VTABLE_0)); (&raw mut (*this).__f).write(( * init ) .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1148,11 +1170,15 @@ pub struct std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cp
 impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { const __VTABLE_0: std___cpp2rust_move_only_callable_int__VTable = std___cpp2rust_move_only_callable_int__VTable {__type: TypeInfo::of::<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_>(c"St32__cpp2rust_move_only_callable_ofIZ4mainE3$_0RS0_iJEE"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },__call: |__this, | unsafe { std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_::__call(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_move_only_callable_int_  , std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ), ) },}; pub unsafe fn __call_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_>, )  -> i32 { std___cpp2rust_move_only_callable_int_::__call_virtual(LvalueRef::bind( base_ptr!( this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  , __base) as *mut std___cpp2rust_move_only_callable_int_  ), ) } }
 impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int_  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_>) { let __p =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int_  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
-impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; { return invoke_68 ( LvalueRef ::bind ( & mut ( * this ) . __f ) , ) ;
+impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; { return invoke_71 ( LvalueRef ::bind ( & mut ( * this ) . __f ) , ) ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_  ; std___cpp2rust_move_only_callable_int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_29_38____lambda_at_move_only_function_cpp_29_38__ref__int_::__VTABLE_0)); (&raw mut (*this).__f).write(( * _a0 ) . __f .move_from() ); } }
 impl std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_ {
-    pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()>, init: RvalueRef<Quals>) {
+    pub unsafe fn constructor_1_1(
+        this: *mut Self,
+        mut _a0: std_in_place_t,
+        init: RvalueRef<Quals>,
+    ) {
         let init = init.as_ptr() as *mut Quals;
         std___cpp2rust_move_only_callable_int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
@@ -1261,7 +1287,7 @@ impl std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_ {
         let this =
             this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_;
         {
-            return invoke_69(LvalueRef::bind(&mut (*this).__f));
+            return invoke_72(LvalueRef::bind(&mut (*this).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1296,7 +1322,11 @@ impl std___cpp2rust_move_only_callable_of_Quals__Quals_ref__int_ {
     }
 }
 impl std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_ {
-    pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()>, init: RvalueRef<Quals>) {
+    pub unsafe fn constructor_1_1(
+        this: *mut Self,
+        mut _a0: std_in_place_t,
+        init: RvalueRef<Quals>,
+    ) {
         let init = init.as_ptr() as *mut Quals;
         std___cpp2rust_move_only_callable_int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
@@ -1399,7 +1429,7 @@ impl std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_ {
         let this =
             this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_;
         {
-            return invoke_70(LvalueRef::bind(&(*this).__f));
+            return invoke_73(LvalueRef::bind(&(*this).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1435,7 +1465,11 @@ impl std___cpp2rust_move_only_callable_of_Quals__const_Quals_ref__int_ {
     }
 }
 impl std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_ {
-    pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()>, init: RvalueRef<Quals>) {
+    pub unsafe fn constructor_1_1(
+        this: *mut Self,
+        mut _a0: std_in_place_t,
+        init: RvalueRef<Quals>,
+    ) {
         let init = init.as_ptr() as *mut Quals;
         std___cpp2rust_move_only_callable_int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
@@ -1545,7 +1579,7 @@ impl std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_ {
         let this =
             this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_;
         {
-            return invoke_71(RvalueRef::bind(&mut (*this).__f));
+            return invoke_74(RvalueRef::bind(&mut (*this).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1580,7 +1614,7 @@ impl std___cpp2rust_move_only_callable_of_Quals__Quals_refref__int_ {
         (&raw mut (*this).__f).write((*_a0).__f);
     }
 }
-impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()> , init: Option<unsafe fn(i32 ,) -> i32 > , ) { std___cpp2rust_move_only_callable_int__int_::constructor_1(&raw mut (*this).__base) ;
+impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std_in_place_t , init: Option<unsafe fn(i32 ,) -> i32 > , ) { std___cpp2rust_move_only_callable_int__int_::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_::__VTABLE_0)); (&raw mut (*this).__f).write(init ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1597,14 +1631,14 @@ pub struct std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__pt
 impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { const __VTABLE_0: std___cpp2rust_move_only_callable_int__int__VTable = std___cpp2rust_move_only_callable_int__int__VTable {__type: TypeInfo::of::<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_>(c"St32__cpp2rust_move_only_callable_ofIPDoFiiERKS1_iJiEE"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },__call: |__this, __a0,| unsafe { std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_::__call(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_move_only_callable_int__int_  , std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ), __a0,) },}; pub unsafe fn __call_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_>, __a0: i32 ,)  -> i32 { std___cpp2rust_move_only_callable_int__int_::__call_virtual(LvalueRef::bind( base_ptr!( this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  , __base) as *mut std___cpp2rust_move_only_callable_int__int_  ), __a0,) } }
 impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int__int_  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_>) { let __p =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int__int_  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
-impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , mut args : i32 , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; { return invoke_72 ( LvalueRef ::bind ( & ( ( * this ) . __f ) ) , RvalueRef ::bind ( & mut args ) , ) ;
+impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , mut args : i32 , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; { return invoke_75 ( LvalueRef ::bind ( & ( ( * this ) . __f ) ) , RvalueRef ::bind ( & mut args ) , ) ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; std___cpp2rust_move_only_callable_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_::__VTABLE_0)); (&raw mut (*this).__f).write(  ( * _a0 ) . __f   ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_  ; std___cpp2rust_move_only_callable_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrconst_ref__int__noexcept__int__int_::__VTABLE_0)); (&raw mut (*this).__f).write(  ( * _a0 ) . __f   ); } }
 impl std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_ {
     pub unsafe fn constructor_1_1(
         this: *mut Self,
-        mut _a0: Tag<()>,
+        mut _a0: std_in_place_t,
         init: LvalueRef<Option<unsafe fn(i32) -> i32>>,
     ) {
         let init = init.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
@@ -1685,7 +1719,7 @@ impl std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int
     pub unsafe fn __call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int__int_  ;
         {
-            return invoke_73(
+            return invoke_76(
                 LvalueRef::bind(&mut ((*this).__f)),
                 RvalueRef::bind(&mut args),
             );
@@ -1723,7 +1757,7 @@ impl std___cpp2rust_move_only_callable_of_int__ptr__int___int__ptrref__int___int
         (&raw mut (*this).__f).write((*_a0).__f);
     }
 }
-impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()> , init: RvalueRef<Option<unsafe fn(i32 ,) -> i32 > >, ) { let init =  init.as_ptr() as *mut Option<unsafe fn(i32 ,) -> i32 >  ; std___cpp2rust_move_only_callable_int__int_::constructor_1(&raw mut (*this).__base) ;
+impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std_in_place_t , init: RvalueRef<Option<unsafe fn(i32 ,) -> i32 > >, ) { let init =  init.as_ptr() as *mut Option<unsafe fn(i32 ,) -> i32 >  ; std___cpp2rust_move_only_callable_int__int_::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_::__VTABLE_0)); (&raw mut (*this).__f).write(  * init   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1740,11 +1774,11 @@ pub struct std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__pt
 impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { const __VTABLE_0: std___cpp2rust_move_only_callable_int__int__VTable = std___cpp2rust_move_only_callable_int__int__VTable {__type: TypeInfo::of::<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_>(c"St32__cpp2rust_move_only_callable_ofIPDoFiiERS1_iJiEE"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },__call: |__this, __a0,| unsafe { std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_::__call(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_move_only_callable_int__int_  , std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ), __a0,) },}; pub unsafe fn __call_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_>, __a0: i32 ,)  -> i32 { std___cpp2rust_move_only_callable_int__int_::__call_virtual(LvalueRef::bind( base_ptr!( this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  , __base) as *mut std___cpp2rust_move_only_callable_int__int_  ), __a0,) } }
 impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int__int_  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_>) { let __p =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int__int_  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
-impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , mut args : i32 , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; { return invoke_74 ( LvalueRef ::bind ( & mut ( ( * this ) . __f ) ) , RvalueRef ::bind ( & mut args ) , ) ;
+impl std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , mut args : i32 , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; { return invoke_77 ( LvalueRef ::bind ( & mut ( ( * this ) . __f ) ) , RvalueRef ::bind ( & mut args ) , ) ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; std___cpp2rust_move_only_callable_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_::__VTABLE_0)); (&raw mut (*this).__f).write(  ( * _a0 ) . __f   ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_  ; std___cpp2rust_move_only_callable_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__ptr__int__noexcept__int__ptrref__int__noexcept__int__int_::__VTABLE_0)); (&raw mut (*this).__f).write(  ( * _a0 ) . __f   ); } }
-impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()> , init: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<Obj >>,i32 ,) -> i32 > > >, ) { let init =  init.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<Obj >>,i32 ,) -> i32 > >  ; std___cpp2rust_move_only_callable_int__const_Obj_ref__int_::constructor_1(&raw mut (*this).__base) ;
+impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std_in_place_t , init: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<Obj >>,i32 ,) -> i32 > > >, ) { let init =  init.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<Obj >>,i32 ,) -> i32 > >  ; std___cpp2rust_move_only_callable_int__const_Obj_ref__int_::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_::__VTABLE_0)); (&raw mut (*this).__f).write(  * init   ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1761,12 +1795,12 @@ pub struct std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__O
 impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { const __VTABLE_0: std___cpp2rust_move_only_callable_int__const_Obj_ref__int__VTable = std___cpp2rust_move_only_callable_int__const_Obj_ref__int__VTable {__type: TypeInfo::of::<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_>(c"St32__cpp2rust_move_only_callable_ofIM3ObjKFiiERS2_iJRKS0_iEE"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },__call: |__this, __a0,__a1,| unsafe { std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_::__call(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_move_only_callable_int__const_Obj_ref__int_  , std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_, __base) as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ), __a0,__a1,) },}; pub unsafe fn __call_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_>, __a0: LvalueRef<Const<Obj >>,__a1: i32 ,)  -> i32 { std___cpp2rust_move_only_callable_int__const_Obj_ref__int_::__call_virtual(LvalueRef::bind( base_ptr!( this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  , __base) as *mut std___cpp2rust_move_only_callable_int__const_Obj_ref__int_  ), __a0,__a1,) } }
 impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int__const_Obj_ref__int_  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_>) { let __p =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_int__const_Obj_ref__int_  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
-impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , args_0: LvalueRef<Const<Obj >>, mut args_1 : i32 , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; let args_0 =  args_0.as_ptr() as *const Obj  ; { return invoke_75 ( LvalueRef ::bind ( & mut ( * this ) . __f ) , LvalueRef ::bind ( args_0 ) , RvalueRef ::bind ( & mut args_1 ) , ) ;
+impl std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ { pub unsafe fn __call ( this: LvalueRef<Self> , args_0: LvalueRef<Const<Obj >>, mut args_1 : i32 , ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; let args_0 =  args_0.as_ptr() as *const Obj  ; { return invoke_78 ( LvalueRef ::bind ( & mut ( * this ) . __f ) , LvalueRef ::bind ( args_0 ) , RvalueRef ::bind ( & mut args_1 ) , ) ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; std___cpp2rust_move_only_callable_int__const_Obj_ref__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_::__VTABLE_0)); (&raw mut (*this).__f).write(( * _a0 ) . __f ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_  ; std___cpp2rust_move_only_callable_int__const_Obj_ref__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of_int__Obj_ptr__int__const__int__Obj_ptrref__int__const__int__const_Obj_ref__int_::__VTABLE_0)); (&raw mut (*this).__f).write(( * _a0 ) . __f ); } }
 impl std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_ {
-    pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()>) {
+    pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std_in_place_t) {
         std___cpp2rust_move_only_callable_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
             &std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_::__VTABLE_0,
@@ -1877,7 +1911,7 @@ impl std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_ {
         let this =
             this.as_ptr() as *mut std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_;
         {
-            return invoke_76(
+            return invoke_79(
                 LvalueRef::bind(&mut (*this).__f),
                 RvalueRef::bind(&mut args),
             );
@@ -1900,7 +1934,7 @@ impl std___cpp2rust_move_only_callable_of_Loud__Loud_ref__int__int_ {
         Loud::constructor_2(&raw mut (*this).__f, RvalueRef::bind(&mut (*_a0).__f));
     }
 }
-impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<()> , init: RvalueRef<FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 > >, ) { let init =  init.as_ptr() as *mut FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 >  ; std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(&raw mut (*this).__base) ;
+impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std_in_place_t , init: RvalueRef<FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 > >, ) { let init =  init.as_ptr() as *mut FnPtr<fn(ParameterObject<Vec<libc::c_char> >,) -> i32 >  ; std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); (&raw mut (*this).__f).write(( * init ) .move_from() ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1913,7 +1947,7 @@ pub struct std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cp
 impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { const __VTABLE_0: std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char____VTable = std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char____VTable {__type: TypeInfo::of::<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___>(c"St32__cpp2rust_move_only_callable_ofIZ4mainE3$_0RS0_vJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },__call: |__this, __a0,| unsafe { std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__call(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  , std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___, __base) as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ), __a0,) },}; pub unsafe fn __call_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___>, __a0: ParameterObject<Vec<libc::c_char> >,) { std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__call_virtual(LvalueRef::bind( base_ptr!( this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  , __base) as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ), __a0,) } }
 impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___>) { let __p =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
-impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn __call ( this: LvalueRef<Self> , args : ParameterObject<Vec<libc::c_char> > , ) { let args =  args.as_ptr() as *mut Vec<libc::c_char>  ; let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; { invoke_77 ( LvalueRef ::bind ( & mut ( * this ) . __f ) , RvalueRef ::bind ( args ) , ) ;
+impl std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn __call ( this: LvalueRef<Self> , args : ParameterObject<Vec<libc::c_char> > , ) { let args =  args.as_ptr() as *mut Vec<libc::c_char>  ; let this =  this.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; { invoke_80 ( LvalueRef ::bind ( & mut ( * this ) . __f ) , RvalueRef ::bind ( args ) , ) ;
 } } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); (&raw mut (*this).__f).write(( * _a0 ) . __f .copy_from() ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_move_only_callable_of__lambda_at_move_only_function_cpp_54_50____lambda_at_move_only_function_cpp_54_50__ref__void__std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); (&raw mut (*this).__f).write(( * _a0 ) . __f .move_from() ); } }
@@ -1979,7 +2013,7 @@ impl Default for Loud {
         }
     }
 }
-pub unsafe fn twice_78(mut x: i32) -> i32 {
+pub unsafe fn twice_81(mut x: i32) -> i32 {
     return (2) * (x);
 }
 #[repr(C)]
@@ -2011,7 +2045,7 @@ unsafe fn main_0() -> i32 {
             RvalueRef::bind(temporary!(
                 __tmp_3 = lambda!(
                     {
-                        #[move_constructor(std_unique_ptr_int__std_default_delete_int__::constructor_6)] let p : std_unique_ptr_int__std_default_delete_int__ = { let mut __v: std_unique_ptr_int__std_default_delete_int__  = ZeroInitialization::zero_init();   { temporary!(__tmp_4 = 8 ); make_unique_13 ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_4 ) , ) }   ;
+                        #[move_constructor(std_unique_ptr_int__std_default_delete_int__::constructor_6)] let p : std_unique_ptr_int__std_default_delete_int__ = { let mut __v: std_unique_ptr_int__std_default_delete_int__  = ZeroInitialization::zero_init();   { temporary!(__tmp_4 = 8 ); make_unique_16 ( &raw mut __v , RvalueRef ::bind ( & mut __tmp_4 ) , ) }   ;
 __v } ;
                     },
                     || -> i32 {
@@ -2070,7 +2104,7 @@ __v } ;
             (__tmp_8,) => {
                 (*__tmp_8).put({
                     let _f: *const std_move_only_function_int____ = &f;
-                    operator_eq_14(LvalueRef::bind(_f), std::ptr::null_mut())
+                    operator_eq_17(LvalueRef::bind(_f), std::ptr::null_mut())
                 });
                 &raw mut (*__tmp_8)
             }
@@ -2080,7 +2114,7 @@ __v } ;
                 (*__tmp_7).put(
                     !({
                         let _f: *const std_move_only_function_int____ = &g;
-                        operator_eq_14(LvalueRef::bind(_f), std::ptr::null_mut())
+                        operator_eq_17(LvalueRef::bind(_f), std::ptr::null_mut())
                     }),
                 );
             }
@@ -2153,7 +2187,7 @@ __v } ;
     object!(
         h,
         std_move_only_function_int__int__const_noexcept_::constructor_4_1(Some(
-            twice_78 as unsafe fn(i32) -> i32
+            twice_81 as unsafe fn(i32) -> i32
         ))
     );
     {
@@ -2188,7 +2222,7 @@ __v } ;
     {
         temporary!(__tmp_22: Option<unsafe fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_22 = Some(twice_78 as unsafe fn(i32) -> i32));
+            temporary!(__tmp_22 = Some(twice_81 as unsafe fn(i32) -> i32));
             std_move_only_function_int__int__::operator_assign_9_int__ptr__int__noexcept(
                 LvalueRef::bind(&raw mut n),
                 RvalueRef::bind(&mut __tmp_22),
@@ -2241,7 +2275,9 @@ __v } ;
     {
         object!(
             l,
-            std_move_only_function_int__int__::constructor_5_3(Tag::new())
+            std_move_only_function_int__int__::constructor_5_3(*std::cell::LazyCell::force_mut(
+                &mut *&raw mut in_place_type_12
+            ))
         );
         {
             let mut __tmp_27 = {
@@ -2296,23 +2332,23 @@ return 1 ;
     };
     0
 }
-pub unsafe fn invoke_68(f: LvalueRef<FnPtr<fn() -> i32>>) -> i32 {
+pub unsafe fn invoke_71(f: LvalueRef<FnPtr<fn() -> i32>>) -> i32 {
     let f = f.as_ptr() as *mut FnPtr<fn() -> i32>;
     return __invoke_1(LvalueRef::bind(f));
 }
-pub unsafe fn invoke_69(f: LvalueRef<Quals>) -> i32 {
+pub unsafe fn invoke_72(f: LvalueRef<Quals>) -> i32 {
     let f = f.as_ptr() as *mut Quals;
     return __invoke_2(LvalueRef::bind(f));
 }
-pub unsafe fn invoke_70(f: LvalueRef<Const<Quals>>) -> i32 {
+pub unsafe fn invoke_73(f: LvalueRef<Const<Quals>>) -> i32 {
     let f = f.as_ptr() as *const Quals;
     return __invoke_3(LvalueRef::bind(f));
 }
-pub unsafe fn invoke_71(f: RvalueRef<Quals>) -> i32 {
+pub unsafe fn invoke_74(f: RvalueRef<Quals>) -> i32 {
     let f = f.as_ptr() as *mut Quals;
     return __invoke_4(RvalueRef::bind(f));
 }
-pub unsafe fn invoke_72(
+pub unsafe fn invoke_75(
     f: LvalueRef<Const<Option<unsafe fn(i32) -> i32>>>,
     args: RvalueRef<i32>,
 ) -> i32 {
@@ -2320,17 +2356,17 @@ pub unsafe fn invoke_72(
     let args = args.as_ptr() as *mut i32;
     return __invoke_5(LvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn invoke_73(f: LvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_76(f: LvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
     let args = args.as_ptr() as *mut i32;
     return __invoke_6(LvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn invoke_74(f: LvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_77(f: LvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
     let args = args.as_ptr() as *mut i32;
     return __invoke_7(LvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn invoke_75(
+pub unsafe fn invoke_78(
     f: LvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<Obj>>, i32) -> i32>>>,
     args_1: LvalueRef<Const<Obj>>,
     args_2: RvalueRef<i32>,
@@ -2345,12 +2381,12 @@ pub unsafe fn invoke_75(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_76(f: LvalueRef<Loud>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_79(f: LvalueRef<Loud>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_ptr() as *mut Loud;
     let args = args.as_ptr() as *mut i32;
     return __invoke_9(LvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn invoke_77(
+pub unsafe fn invoke_80(
     f: LvalueRef<FnPtr<fn(ParameterObject<Vec<libc::c_char>>) -> i32>>,
     args: RvalueRef<Vec<libc::c_char>>,
 ) -> i32 {
@@ -2358,6 +2394,8 @@ pub unsafe fn invoke_77(
     let args = args.as_ptr() as *mut Vec<libc::c_char>;
     return __invoke_10(LvalueRef::bind(f), RvalueRef::bind(args));
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_move_only_function_int____ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_move_only_function_int____::move_assign is never defined")
@@ -2403,22 +2441,25 @@ impl MoveAssignable for std_unique_ptr_std___cpp2rust_move_only_callable_int__co
 impl MoveAssignable for std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::move_assign is never defined") } }
 impl MoveAssignable for std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_default_delete_std___cpp2rust_move_only_callable_void__std_basic_string_char__std_char_traits_char___std_allocator_char_____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const __accepts_15);
-    std::cell::LazyCell::force(&*&raw const __accepts_19);
-    std::cell::LazyCell::force(&*&raw const __accepts_23);
-    std::cell::LazyCell::force(&*&raw const __accepts_27);
-    std::cell::LazyCell::force(&*&raw const __accepts_31);
+    std::cell::LazyCell::force(&*&raw const in_place_11);
+    std::cell::LazyCell::force(&*&raw const in_place_type_12);
+    std::cell::LazyCell::force(&*&raw const in_place_index_13);
+    std::cell::LazyCell::force(&*&raw const __accepts_18);
+    std::cell::LazyCell::force(&*&raw const __accepts_22);
+    std::cell::LazyCell::force(&*&raw const __accepts_26);
+    std::cell::LazyCell::force(&*&raw const __accepts_30);
     std::cell::LazyCell::force(&*&raw const __accepts_34);
-    std::cell::LazyCell::force(&*&raw const __accepts_38);
-    std::cell::LazyCell::force(&*&raw const __accepts_42);
-    std::cell::LazyCell::force(&*&raw const __accepts_46);
-    std::cell::LazyCell::force(&*&raw const __accepts_50);
-    std::cell::LazyCell::force(&*&raw const __accepts_54);
-    std::cell::LazyCell::force(&*&raw const __accepts_58);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_62);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_63);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_64);
+    std::cell::LazyCell::force(&*&raw const __accepts_37);
+    std::cell::LazyCell::force(&*&raw const __accepts_41);
+    std::cell::LazyCell::force(&*&raw const __accepts_45);
+    std::cell::LazyCell::force(&*&raw const __accepts_49);
+    std::cell::LazyCell::force(&*&raw const __accepts_53);
+    std::cell::LazyCell::force(&*&raw const __accepts_57);
+    std::cell::LazyCell::force(&*&raw const __accepts_61);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_65);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_66);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_67);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_68);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_69);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_empty_callable_70);
 }

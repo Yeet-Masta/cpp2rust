@@ -96,6 +96,10 @@ pub fn __invoke_4(
     }
     panic!("ub: non-void function does not return a value")
 }
+thread_local!(
+    pub static in_place_index_5: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -285,25 +289,25 @@ pub struct std___cpp2rust_elements_tag {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0_ {}
-pub fn __cpp2rust_element_5(
+pub fn __cpp2rust_element_6(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_6(
+pub fn __cpp2rust_element_7(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_7(
+pub fn __cpp2rust_element_8(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__S_ptr__int_>,
 ) -> LvalueRef<Ptr<S>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_8(
+pub fn __cpp2rust_element_9(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___,
     >,
@@ -393,10 +397,10 @@ impl std_tuple_std_unique_ptr_int__std_default_delete_int___ {
         let other = other.as_pointer();
         {
             let _other: Ptr<std_unique_ptr_int__std_default_delete_int__> =
-                ({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(other, __elements))) })
+                ({ __cpp2rust_element_9(LvalueRef::bind(field_ptr!(other, __elements))) })
                     .as_pointer();
             assign!(
-                *({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(this, __elements)),) })
+                *({ __cpp2rust_element_9(LvalueRef::bind(field_ptr!(this, __elements)),) })
                     .as_pointer() = RvalueRef(*_other)
             )
         };
@@ -415,17 +419,17 @@ impl MoveAssignable for std_tuple_std_unique_ptr_int__std_default_delete_int___ 
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn get_9(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_5(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
 pub fn get_10(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
+        ({ __cpp2rust_element_6(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_11(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
         ({
-            __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_7(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -433,43 +437,43 @@ pub fn get_10(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
         .as_pointer(),
     );
 }
-pub fn get_11(t: LvalueRef<std_tuple_S_ptr__int_>) -> LvalueRef<Ptr<S>> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_7(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_12(t: LvalueRef<std_tuple_S_ptr__int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}
-pub fn get_13(
-    t: LvalueRef<std_tuple_std_unique_ptr_int__std_default_delete_int___>,
-) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
+pub fn get_12(t: LvalueRef<std_tuple_S_ptr__int_>) -> LvalueRef<Ptr<S>> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_14(t: RvalueRef<std_tuple_int__int_>) -> RvalueRef<i32> {
+pub fn get_13(t: LvalueRef<std_tuple_S_ptr__int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
-    return RvalueRef::bind(
-        ({ __cpp2rust_element_5(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_7(LvalueRef::bind(field_ptr!(
+                field_ptr!(t, __elements),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}
+pub fn get_14(
+    t: LvalueRef<std_tuple_std_unique_ptr_int__std_default_delete_int___>,
+) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_9(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
 pub fn get_15(t: RvalueRef<std_tuple_int__int_>) -> RvalueRef<i32> {
     let t = t.as_pointer();
     return RvalueRef::bind(
+        ({ __cpp2rust_element_6(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_16(t: RvalueRef<std_tuple_int__int_>) -> RvalueRef<i32> {
+    let t = t.as_pointer();
+    return RvalueRef::bind(
         ({
-            __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_7(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -545,13 +549,13 @@ impl std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_ {
         let args = args.as_pointer();
         {
             return {
-                invoke_16(
+                invoke_17(
                     LvalueRef::bind(field_ptr!(self_, __f)),
                     LvalueRef::bind(
-                        ({ get_9(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
+                        ({ get_10(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
                     ),
                     LvalueRef::bind(
-                        ({ get_10(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
+                        ({ get_11(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
                     ),
                     RvalueRef::bind((args).clone()),
                 )
@@ -568,13 +572,13 @@ impl std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_ {
         let args = args.as_pointer();
         {
             return {
-                invoke_17(
+                invoke_18(
                     RvalueRef::bind(field_ptr!(self_, __f)),
                     RvalueRef::bind(
-                        ({ get_14(RvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
+                        ({ get_15(RvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
                     ),
                     RvalueRef::bind(
-                        ({ get_15(RvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
+                        ({ get_16(RvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
                     ),
                     RvalueRef::bind((args).clone()),
                 )
@@ -657,13 +661,13 @@ impl std___cpp2rust_partial_true__int__S_ptr__int__int__const__S_ptr__int_ {
         let args = args.as_pointer();
         {
             return {
-                invoke_18(
+                invoke_19(
                     LvalueRef::bind(field_ptr!(self_, __f)),
                     LvalueRef::bind(
-                        ({ get_11(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
+                        ({ get_12(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
                     ),
                     LvalueRef::bind(
-                        ({ get_12(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
+                        ({ get_13(LvalueRef::bind(field_ptr!(self_, __bound))) }).as_pointer(),
                     ),
                     RvalueRef::bind((args).clone()),
                 )
@@ -712,10 +716,10 @@ pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_uni
     __bound: std_tuple_std_unique_ptr_int__std_default_delete_int___,
 }
 impl std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___ { pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __f).write((*_a0.upgrade().deref()) . __f .move_from() ); std_tuple_std_unique_ptr_int__std_default_delete_int___::constructor_5(field_ptr!(this, __bound), RvalueRef::bind(field_ptr!(_a0 , __bound) )) ;
-} fn __call_1_class_std___cpp2rust_partial_true__class__lambda_at_bind_front_cpp_21_7___class_std_unique_ptr_int____ref_0_int ( self_: LvalueRef<std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___ >, mut _a1 : std_integer_sequence_unsigned_long__0_ , args: RvalueRef<i32 >, ) -> i32 { let self_ = self_.as_pointer(); let args = args.as_pointer(); { return   { invoke_19 ( LvalueRef ::bind ( field_ptr!(self_ , __f) ) , LvalueRef ::bind ( (  { get_13 ( LvalueRef ::bind ( field_ptr!(self_ , __bound) ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __call_1_class_std___cpp2rust_partial_true__class__lambda_at_bind_front_cpp_21_7___class_std_unique_ptr_int____ref_0_int ( self_: LvalueRef<std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___ >, mut _a1 : std_integer_sequence_unsigned_long__0_ , args: RvalueRef<i32 >, ) -> i32 { let self_ = self_.as_pointer(); let args = args.as_pointer(); { return   { invoke_20 ( LvalueRef ::bind ( field_ptr!(self_ , __f) ) , LvalueRef ::bind ( (  { get_14 ( LvalueRef ::bind ( field_ptr!(self_ , __bound) ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } pub fn operator_call_3_int ( this: LvalueRef<Self> , args: RvalueRef<i32 >, ) -> i32 { let this = this.as_pointer(); let args = args.as_pointer(); return   { std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___::__call_1_class_std___cpp2rust_partial_true__class__lambda_at_bind_front_cpp_21_7___class_std_unique_ptr_int____ref_0_int ( LvalueRef ::bind ( (this ).clone() ) , <std_integer_sequence_unsigned_long__0_ >::default() , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } }
-pub fn bind_front_20(
+pub fn bind_front_21(
     f: RvalueRef<FnPtr<fn(i32, i32, i32) -> i32>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -736,7 +740,7 @@ pub fn bind_front_20(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn bind_front_21(
+pub fn bind_front_22(
     f: RvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<S>>, i32, i32) -> i32>>>,
     args_1: RvalueRef<Ptr<S>>,
     args_2: RvalueRef<i32>,
@@ -757,7 +761,7 @@ pub fn bind_front_21(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn bind_front_22(
+pub fn bind_front_23(
     __return: Ptr< std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___ >,
     f: RvalueRef<
         FnPtr<fn(LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>, i32) -> i32>,
@@ -920,7 +924,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_cmp_23(
+pub fn operator_cmp_24(
     a: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     b: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -931,7 +935,7 @@ pub fn operator_cmp_23(
         &({ std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind((b).clone())) }),
     ));
 }
-pub fn make_unique_24(
+pub fn make_unique_25(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -979,7 +983,7 @@ fn main_0() -> i32 {
                 );
                 temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
                 temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
-                bind_front_20(
+                bind_front_21(
                     RvalueRef::bind(__tmp_0.as_pointer()),
                     RvalueRef::bind(__tmp_1.as_pointer()),
                     RvalueRef::bind(__tmp_2.as_pointer()),
@@ -1020,7 +1024,7 @@ fn main_0() -> i32 {
                 );
                 temporary!(__tmp_6 = Rc::new(RefCell::new(s.as_pointer())));
                 temporary!(__tmp_7 = Rc::new(RefCell::new(2)));
-                bind_front_21(
+                bind_front_22(
                     RvalueRef::bind(__tmp_5.as_pointer()),
                     RvalueRef::bind(__tmp_6.as_pointer()),
                     RvalueRef::bind(__tmp_7.as_pointer()),
@@ -1046,7 +1050,7 @@ fn main_0() -> i32 {
         }
     };
     object!(u,  std___cpp2rust_partial_true___lambda_at_bind_front_cpp_21_7___std_unique_ptr_int__std_default_delete_int___  , |u| { temporary!(__tmp_10: Value<FnPtr<fn(LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__ >>,i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_11: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_10 = Rc::new(RefCell::new(FnPtr::<fn(LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__ >>,i32 ,) -> i32 >::new ( | p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__ >>, mut x : i32 , | -> i32 { { let p = p.const_cast(); return  {  (  { std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind((p ).clone()) , ) }   ).as_pointer().read()   } + { x  }  ;
-} } ) ))); temporary!(__tmp_11,   { temporary!(__tmp_12 = Rc::new(RefCell::new(4 ))); make_unique_24 ( __tmp_11.as_pointer() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , ) }   ); bind_front_22 ( u.clone() , RvalueRef ::bind ( __tmp_10.as_pointer() ) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , ) }    });
+} } ) ))); temporary!(__tmp_11,   { temporary!(__tmp_12 = Rc::new(RefCell::new(4 ))); make_unique_25 ( __tmp_11.as_pointer() , RvalueRef ::bind ( __tmp_12.as_pointer() ) , ) }   ); bind_front_23 ( u.clone() , RvalueRef ::bind ( __tmp_10.as_pointer() ) , RvalueRef ::bind ( __tmp_11.as_pointer() ) , ) }    });
     {
         temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -1099,7 +1103,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn invoke_16(
+pub fn invoke_17(
     f: LvalueRef<FnPtr<fn(i32, i32, i32) -> i32>>,
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
@@ -1118,7 +1122,7 @@ pub fn invoke_16(
         )
     };
 }
-pub fn invoke_17(
+pub fn invoke_18(
     f: RvalueRef<FnPtr<fn(i32, i32, i32) -> i32>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -1137,7 +1141,7 @@ pub fn invoke_17(
         )
     };
 }
-pub fn invoke_18(
+pub fn invoke_19(
     f: LvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<S>>, i32, i32) -> i32>>>,
     args_1: LvalueRef<Ptr<S>>,
     args_2: LvalueRef<i32>,
@@ -1156,7 +1160,7 @@ pub fn invoke_18(
         )
     };
 }
-pub fn invoke_19(
+pub fn invoke_20(
     f: LvalueRef<
         FnPtr<fn(LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>, i32) -> i32>,
     >,
@@ -1174,6 +1178,19 @@ pub fn invoke_19(
         )
     };
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_S_ptr__int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_S_ptr__int_::copy_assign is never defined")
@@ -1194,4 +1211,6 @@ impl MoveAssignable for std_tuple_int__int_ {
         unreachable!("std_tuple_int__int_::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_5.with(|_| ());
+}

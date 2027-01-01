@@ -150,6 +150,45 @@ bool operator!=(const __cpp2rust_hash_iterator<Value, C> &a,
 }
 #endif
 
+// Iterates over the nodes of a bucket.
+template <class Value, bool Const>
+class __cpp2rust_hash_local_iterator
+    : public __cpp2rust_hash_iterator<Value, Const> {
+  typedef __cpp2rust_hash_iterator<Value, Const> Base;
+
+public:
+  __cpp2rust_hash_local_iterator() noexcept
+      : Base(), __bucket_(0), __bucket_count_(0) {}
+  __cpp2rust_hash_local_iterator(__cpp2rust_hash_link *link, size_t bucket,
+                                 size_t bucket_count) noexcept
+      : Base(link), __bucket_(bucket), __bucket_count_(bucket_count) {}
+  template <bool C, typename enable_if<Const && !C, int>::type = 0>
+  __cpp2rust_hash_local_iterator(
+      const __cpp2rust_hash_local_iterator<Value, C> &other) noexcept
+      : Base(other), __bucket_(other.__bucket_),
+        __bucket_count_(other.__bucket_count_) {}
+
+  __cpp2rust_hash_local_iterator &operator++() {
+    __cpp2rust_hash_link *next = this->__link_->next;
+    if (next != nullptr &&
+        static_cast<__cpp2rust_hash_node<Value> *>(next)->code %
+                __bucket_count_ !=
+            __bucket_) {
+      next = nullptr;
+    }
+    this->__link_ = next;
+    return *this;
+  }
+  __cpp2rust_hash_local_iterator operator++(int) {
+    __cpp2rust_hash_local_iterator old = *this;
+    ++*this;
+    return old;
+  }
+
+  size_t __bucket_;
+  size_t __bucket_count_;
+};
+
 template <class Key, class Value, class KeyOf, class Hash, class Equal,
           class Alloc, bool Unique>
 class __cpp2rust_hash_table {
@@ -170,6 +209,9 @@ public:
   typedef const Value *const_pointer;
   typedef __cpp2rust_hash_iterator<Value, is_same<Key, Value>::value> iterator;
   typedef __cpp2rust_hash_iterator<Value, true> const_iterator;
+  typedef __cpp2rust_hash_local_iterator<Value, is_same<Key, Value>::value>
+      local_iterator;
+  typedef __cpp2rust_hash_local_iterator<Value, true> const_local_iterator;
   typedef __cpp2rust_node_handle<Node, Value, Alloc> node_type;
   typedef __cpp2rust_insert_return<iterator, node_type> insert_return_type;
   typedef typename conditional<Unique, pair<iterator, bool>, iterator>::type
@@ -310,6 +352,19 @@ public:
   iterator end() noexcept { return iterator(nullptr); }
   const_iterator end() const noexcept { return const_iterator(nullptr); }
   const_iterator cend() const noexcept { return const_iterator(nullptr); }
+
+  local_iterator begin(size_type bucket) {
+    return local_iterator(__first_in(bucket), bucket, bucket_count_);
+  }
+  const_local_iterator begin(size_type bucket) const {
+    return const_local_iterator(__first_in(bucket), bucket, bucket_count_);
+  }
+  const_local_iterator cbegin(size_type bucket) const {
+    return const_local_iterator(__first_in(bucket), bucket, bucket_count_);
+  }
+  local_iterator end(size_type) { return local_iterator(); }
+  const_local_iterator end(size_type) const { return const_local_iterator(); }
+  const_local_iterator cend(size_type) const { return const_local_iterator(); }
 
   bool empty() const noexcept { return size_ == 0; }
   size_type size() const noexcept { return size_; }
@@ -614,6 +669,9 @@ protected:
   }
   static const Key &__key(const Link *link) {
     return KeyOf::key(static_cast<const Node *>(link)->value);
+  }
+  Link *__first_in(size_type bucket) const {
+    return buckets_[bucket] != nullptr ? buckets_[bucket]->next : nullptr;
   }
   size_type __bucket(const Link *link) const {
     return static_cast<const Node *>(link)->code % bucket_count_;

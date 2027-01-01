@@ -2,8 +2,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// [optional]: the value is on the heap, as both models represent pointers to
-// objects, but not storage without an object.
+// [optional].
 #ifndef CPP2RUST_LIBRARY_OPTIONAL
 #define CPP2RUST_LIBRARY_OPTIONAL
 
@@ -12,6 +11,7 @@
 #include <compare>
 #include <concepts>
 #endif
+#include <bits/cpp2rust_construct.h>
 #include <bits/functional_hash.h>
 #include <bits/invoke.h>
 #include <exception>
@@ -74,13 +74,70 @@ struct cpp2rust_converts_optional
 
 // What a special member function takes for its class if the value doesn't
 // support it, which makes it another function.
-struct cpp2rust_optional_unusable {
+template <bool Deleted> struct cpp2rust_optional_unusable {
   cpp2rust_optional_unusable(int, int, int);
 };
 
-template <class T> class optional {
-  template <bool Enabled>
-  using operand_ = conditional_t<Enabled, optional, cpp2rust_optional_unusable>;
+// Whether the implicit special member functions of optional<T> are right.
+template <class T>
+inline constexpr bool cpp2rust_is_trivial_optional =
+    is_trivially_copy_constructible_v<T> &&
+    is_trivially_move_constructible_v<T> && is_trivially_copy_assignable_v<T> &&
+    is_trivially_move_assignable_v<T> && is_trivially_destructible_v<T>;
+
+// Selects the constructor that takes the result of a function, without a move.
+struct cpp2rust_invoke_t {};
+
+template <class T, bool = is_trivially_destructible_v<T>>
+struct cpp2rust_optional_storage {
+  union {
+    char none_;
+    T value_;
+  };
+  bool has_value_;
+
+  constexpr cpp2rust_optional_storage() noexcept : none_(), has_value_(false) {}
+  template <class... Args>
+  constexpr explicit cpp2rust_optional_storage(in_place_t, Args &&...args)
+      : value_(std::forward<Args>(args)...), has_value_(true) {}
+  template <class F, class V>
+  constexpr cpp2rust_optional_storage(cpp2rust_invoke_t, F &&f, V &&value)
+      : value_(std::__invoke(std::forward<F>(f), std::forward<V>(value))),
+        has_value_(true) {}
+};
+template <class T> struct cpp2rust_optional_storage<T, false> {
+  union {
+    char none_;
+    T value_;
+  };
+  bool has_value_;
+
+  constexpr cpp2rust_optional_storage() noexcept : none_(), has_value_(false) {}
+  template <class... Args>
+  constexpr explicit cpp2rust_optional_storage(in_place_t, Args &&...args)
+      : value_(std::forward<Args>(args)...), has_value_(true) {}
+  template <class F, class V>
+  constexpr cpp2rust_optional_storage(cpp2rust_invoke_t, F &&f, V &&value)
+      : value_(std::__invoke(std::forward<F>(f), std::forward<V>(value))),
+        has_value_(true) {}
+  cpp2rust_optional_storage(const cpp2rust_optional_storage &) = delete;
+  cpp2rust_optional_storage &
+  operator=(const cpp2rust_optional_storage &) = delete;
+  _GLIBCXX20_CONSTEXPR ~cpp2rust_optional_storage() {
+    if (has_value_) {
+      value_.~T();
+    }
+  }
+};
+
+template <class T> class optional : private cpp2rust_optional_storage<T> {
+  using storage_ = cpp2rust_optional_storage<T>;
+  using storage_::has_value_;
+  using storage_::value_;
+  static constexpr bool trivial_ = cpp2rust_is_trivial_optional<T>;
+  template <bool Enabled, bool Deleted = false>
+  using operand_ =
+      conditional_t<Enabled, optional, cpp2rust_optional_unusable<Deleted>>;
 
   static_assert(!is_same_v<remove_cv_t<T>, nullopt_t> &&
                 !is_same_v<remove_cv_t<T>, in_place_t> && !is_reference_v<T> &&
@@ -89,20 +146,20 @@ template <class T> class optional {
 public:
   using value_type = T;
 
-  optional() noexcept : value_(nullptr) {}
-  optional(nullopt_t) noexcept : value_(nullptr) {}
-  optional(const operand_<!is_copy_constructible_v<T>> &) = delete;
-  optional(const operand_<is_copy_constructible_v<T>> &other)
-      : value_(nullptr) {
-    if (other.value_ != nullptr) {
-      value_ = new T(*other.value_);
+  constexpr optional() noexcept {}
+  constexpr optional(nullopt_t) noexcept {}
+  optional(const operand_<!is_copy_constructible_v<T>, true> &) = delete;
+  _GLIBCXX20_CONSTEXPR
+  optional(const operand_<!trivial_ && is_copy_constructible_v<T>> &other) {
+    if (other.has_value_) {
+      construct(other.value_);
     }
   }
-  optional(operand_<is_move_constructible_v<T>> &&other) noexcept(
-      is_nothrow_move_constructible_v<T>)
-      : value_(nullptr) {
-    if (other.value_ != nullptr) {
-      value_ = new T(std::move(*other.value_));
+  _GLIBCXX20_CONSTEXPR
+  optional(operand_<!trivial_ && is_move_constructible_v<T>> &&other) noexcept(
+      is_nothrow_move_constructible_v<T>) {
+    if (other.has_value_) {
+      construct(std::move(other.value_));
     }
   }
   template <class U = remove_cv_t<T>,
@@ -112,68 +169,71 @@ public:
                             !(is_same_v<remove_cv_t<T>, bool> &&
                               cpp2rust_is_optional<__remove_cvref_t<U>>::value),
                         int> = 0>
-  explicit(!is_convertible_v<U, T>) optional(U &&value)
-      : value_(new T(std::forward<U>(value))) {}
+  constexpr explicit(!is_convertible_v<U, T>) optional(U &&value)
+      : storage_(in_place, std::forward<U>(value)) {}
   template <
       class U,
       enable_if_t<cpp2rust_converts_optional<T, U, const U &>::value, int> = 0>
-  explicit(!is_convertible_v<const U &, T>) optional(const optional<U> &other)
-      : value_(nullptr) {
+  _GLIBCXX20_CONSTEXPR explicit(!is_convertible_v<const U &, T>)
+      optional(const optional<U> &other) {
     if (other.has_value()) {
-      value_ = new T(*other);
+      construct(*other);
     }
   }
   template <class U,
             enable_if_t<cpp2rust_converts_optional<T, U, U>::value, int> = 0>
-  explicit(!is_convertible_v<U, T>) optional(optional<U> &&other)
-      : value_(nullptr) {
+  _GLIBCXX20_CONSTEXPR explicit(!is_convertible_v<U, T>)
+      optional(optional<U> &&other) {
     if (other.has_value()) {
-      value_ = new T(*std::move(other));
+      construct(*std::move(other));
     }
   }
   template <class... Args, enable_if_t<is_constructible_v<T, Args...>, int> = 0>
-  explicit optional(in_place_t, Args &&...args)
-      : value_(new T(std::forward<Args>(args)...)) {}
+  constexpr explicit optional(in_place_t, Args &&...args)
+      : storage_(in_place, std::forward<Args>(args)...) {}
   template <class U, class... Args,
             enable_if_t<is_constructible_v<T, initializer_list<U> &, Args...>,
                         int> = 0>
-  explicit optional(in_place_t, initializer_list<U> list, Args &&...args)
-      : value_(new T(list, std::forward<Args>(args)...)) {}
-  ~optional() { delete value_; }
+  constexpr explicit optional(in_place_t, initializer_list<U> list,
+                              Args &&...args)
+      : storage_(in_place, list, std::forward<Args>(args)...) {}
 
-  optional &operator=(nullopt_t) noexcept {
+  _GLIBCXX20_CONSTEXPR optional &operator=(nullopt_t) noexcept {
     reset();
     return *this;
   }
-  optional &operator=(const operand_<!(is_copy_constructible_v<T> &&
-                                       is_copy_assignable_v<T>)> &) = delete;
-  optional &operator=(const operand_<is_copy_constructible_v<T> &&
-                                     is_copy_assignable_v<T>> &other) {
+  optional &operator=(
+      const operand_<!(is_copy_constructible_v<T> && is_copy_assignable_v<T>),
+                     true> &) = delete;
+  _GLIBCXX20_CONSTEXPR optional &
+  operator=(const operand_<!trivial_ && is_copy_constructible_v<T> &&
+                           is_copy_assignable_v<T>> &other) {
     if (this == &other) {
       return *this;
     }
-    if (other.value_ == nullptr) {
+    if (!other.has_value_) {
       reset();
-    } else if (value_ != nullptr) {
-      *value_ = *other.value_;
+    } else if (has_value_) {
+      value_ = other.value_;
     } else {
-      value_ = new T(*other.value_);
+      construct(other.value_);
     }
     return *this;
   }
-  optional &
-  operator=(operand_<is_move_constructible_v<T> && is_move_assignable_v<T>>
+  _GLIBCXX20_CONSTEXPR optional &
+  operator=(operand_<!trivial_ && is_move_constructible_v<T> &&
+                     is_move_assignable_v<T>>
                 &&other) noexcept(is_nothrow_move_constructible_v<T> &&
                                   is_nothrow_move_assignable_v<T>) {
     if (this == &other) {
       return *this;
     }
-    if (other.value_ == nullptr) {
+    if (!other.has_value_) {
       reset();
-    } else if (value_ != nullptr) {
-      *value_ = std::move(*other.value_);
+    } else if (has_value_) {
+      value_ = std::move(other.value_);
     } else {
-      value_ = new T(std::move(*other.value_));
+      construct(std::move(other.value_));
     }
     return *this;
   }
@@ -182,11 +242,11 @@ public:
                             !(is_scalar_v<T> && is_same_v<T, decay_t<U>>) &&
                             is_constructible_v<T, U> && is_assignable_v<T &, U>,
                         int> = 0>
-  optional &operator=(U &&value) {
-    if (value_ != nullptr) {
-      *value_ = std::forward<U>(value);
+  _GLIBCXX20_CONSTEXPR optional &operator=(U &&value) {
+    if (has_value_) {
+      value_ = std::forward<U>(value);
     } else {
-      value_ = new T(std::forward<U>(value));
+      construct(std::forward<U>(value));
     }
     return *this;
   }
@@ -196,13 +256,13 @@ public:
                             !cpp2rust_constructs_from_optional<T, U>::value &&
                             !cpp2rust_assigns_from_optional<T, U>::value,
                         int> = 0>
-  optional &operator=(const optional<U> &other) {
+  _GLIBCXX20_CONSTEXPR optional &operator=(const optional<U> &other) {
     if (!other.has_value()) {
       reset();
-    } else if (value_ != nullptr) {
-      *value_ = *other;
+    } else if (has_value_) {
+      value_ = *other;
     } else {
-      value_ = new T(*other);
+      construct(*other);
     }
     return *this;
   }
@@ -212,170 +272,175 @@ public:
                             !cpp2rust_constructs_from_optional<T, U>::value &&
                             !cpp2rust_assigns_from_optional<T, U>::value,
                         int> = 0>
-  optional &operator=(optional<U> &&other) {
+  _GLIBCXX20_CONSTEXPR optional &operator=(optional<U> &&other) {
     if (!other.has_value()) {
       reset();
-    } else if (value_ != nullptr) {
-      *value_ = *std::move(other);
+    } else if (has_value_) {
+      value_ = *std::move(other);
     } else {
-      value_ = new T(*std::move(other));
+      construct(*std::move(other));
     }
     return *this;
   }
 
-  template <class... Args> T &emplace(Args &&...args) {
+  template <class... Args> _GLIBCXX20_CONSTEXPR T &emplace(Args &&...args) {
     reset();
-    value_ = new T(std::forward<Args>(args)...);
-    return *value_;
+    construct(std::forward<Args>(args)...);
+    return value_;
   }
   template <class U, class... Args,
             enable_if_t<is_constructible_v<T, initializer_list<U> &, Args...>,
                         int> = 0>
-  T &emplace(initializer_list<U> list, Args &&...args) {
+  _GLIBCXX20_CONSTEXPR T &emplace(initializer_list<U> list, Args &&...args) {
     reset();
-    value_ = new T(list, std::forward<Args>(args)...);
-    return *value_;
+    construct(list, std::forward<Args>(args)...);
+    return value_;
   }
-  void swap(optional &other) noexcept(is_nothrow_move_constructible_v<T> &&
-                                      is_nothrow_swappable_v<T>) {
+  _GLIBCXX20_CONSTEXPR void
+  swap(optional &other) noexcept(is_nothrow_move_constructible_v<T> &&
+                                 is_nothrow_swappable_v<T>) {
     using std::swap;
-    if (value_ != nullptr && other.value_ != nullptr) {
-      swap(*value_, *other.value_);
-    } else if (value_ != nullptr) {
-      other.value_ = new T(std::move(*value_));
+    if (has_value_ && other.has_value_) {
+      swap(value_, other.value_);
+    } else if (has_value_) {
+      other.construct(std::move(value_));
       reset();
-    } else if (other.value_ != nullptr) {
-      value_ = new T(std::move(*other.value_));
+    } else if (other.has_value_) {
+      construct(std::move(other.value_));
       other.reset();
     }
   }
-  void reset() noexcept {
-    delete value_;
-    value_ = nullptr;
+  _GLIBCXX20_CONSTEXPR void reset() noexcept {
+    if (has_value_) {
+      has_value_ = false;
+      value_.~T();
+    }
   }
 
-  const T *operator->() const noexcept { return value_; }
-  T *operator->() noexcept { return value_; }
-  const T &operator*() const & noexcept { return *value_; }
-  T &operator*() & noexcept { return *value_; }
-  T &&operator*() && noexcept { return std::move(*value_); }
-  const T &&operator*() const && noexcept { return std::move(*value_); }
-  explicit operator bool() const noexcept { return value_ != nullptr; }
-  bool has_value() const noexcept { return value_ != nullptr; }
-  const T &value() const & {
-    check();
-    return *value_;
+  constexpr const T *operator->() const noexcept {
+    return std::__addressof(value_);
   }
-  T &value() & {
-    check();
-    return *value_;
+  constexpr T *operator->() noexcept { return std::__addressof(value_); }
+  constexpr const T &operator*() const & noexcept { return value_; }
+  constexpr T &operator*() & noexcept { return value_; }
+  constexpr T &&operator*() && noexcept { return std::move(value_); }
+  constexpr const T &&operator*() const && noexcept {
+    return std::move(value_);
   }
-  T &&value() && {
+  constexpr explicit operator bool() const noexcept { return has_value_; }
+  constexpr bool has_value() const noexcept { return has_value_; }
+  constexpr const T &value() const & {
     check();
-    return std::move(*value_);
+    return value_;
   }
-  const T &&value() const && {
+  constexpr T &value() & {
     check();
-    return std::move(*value_);
+    return value_;
   }
-  template <class U = remove_cv_t<T>> T value_or(U &&other) const & {
-    if (value_ != nullptr) {
-      return *value_;
+  constexpr T &&value() && {
+    check();
+    return std::move(value_);
+  }
+  constexpr const T &&value() const && {
+    check();
+    return std::move(value_);
+  }
+  template <class U = remove_cv_t<T>> constexpr T value_or(U &&other) const & {
+    if (has_value_) {
+      return value_;
     }
     return static_cast<T>(std::forward<U>(other));
   }
-  template <class U = remove_cv_t<T>> T value_or(U &&other) && {
-    if (value_ != nullptr) {
-      return std::move(*value_);
+  template <class U = remove_cv_t<T>> constexpr T value_or(U &&other) && {
+    if (has_value_) {
+      return std::move(value_);
     }
     return static_cast<T>(std::forward<U>(other));
   }
 
 #if __cplusplus >= 202302L
-  template <class F> auto and_then(F &&f) & {
+  template <class F> constexpr auto and_then(F &&f) & {
     using Result =
-        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *value_))>;
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), value_))>;
     static_assert(cpp2rust_is_optional<__remove_cvref_t<Result>>::value);
-    if (value_ != nullptr) {
-      return std::__invoke(std::forward<F>(f), *value_);
+    if (has_value_) {
+      return std::__invoke(std::forward<F>(f), value_);
     }
     return Result();
   }
-  template <class F> auto transform(F &&f) & {
+  template <class F> constexpr auto transform(F &&f) & {
     using Result =
-        remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *value_))>;
-    if (value_ != nullptr) {
-      return optional<Result>(typename optional<Result>::cpp2rust_invoke_t(),
-                              std::forward<F>(f), *value_);
+        remove_cv_t<decltype(std::__invoke(std::forward<F>(f), value_))>;
+    if (has_value_) {
+      return optional<Result>(cpp2rust_invoke_t(), std::forward<F>(f), value_);
     }
     return optional<Result>();
   }
-  template <class F> auto and_then(F &&f) const & {
+  template <class F> constexpr auto and_then(F &&f) const & {
     using Result =
-        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), *value_))>;
+        remove_cvref_t<decltype(std::__invoke(std::forward<F>(f), value_))>;
     static_assert(cpp2rust_is_optional<__remove_cvref_t<Result>>::value);
-    if (value_ != nullptr) {
-      return std::__invoke(std::forward<F>(f), *value_);
+    if (has_value_) {
+      return std::__invoke(std::forward<F>(f), value_);
     }
     return Result();
   }
-  template <class F> auto transform(F &&f) const & {
+  template <class F> constexpr auto transform(F &&f) const & {
     using Result =
-        remove_cv_t<decltype(std::__invoke(std::forward<F>(f), *value_))>;
-    if (value_ != nullptr) {
-      return optional<Result>(typename optional<Result>::cpp2rust_invoke_t(),
-                              std::forward<F>(f), *value_);
+        remove_cv_t<decltype(std::__invoke(std::forward<F>(f), value_))>;
+    if (has_value_) {
+      return optional<Result>(cpp2rust_invoke_t(), std::forward<F>(f), value_);
     }
     return optional<Result>();
   }
-  template <class F> auto and_then(F &&f) && {
+  template <class F> constexpr auto and_then(F &&f) && {
     using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
-                                                         std::move(*value_)))>;
+                                                         std::move(value_)))>;
     static_assert(cpp2rust_is_optional<__remove_cvref_t<Result>>::value);
-    if (value_ != nullptr) {
-      return std::__invoke(std::forward<F>(f), std::move(*value_));
+    if (has_value_) {
+      return std::__invoke(std::forward<F>(f), std::move(value_));
     }
     return Result();
   }
-  template <class F> auto transform(F &&f) && {
+  template <class F> constexpr auto transform(F &&f) && {
     using Result = remove_cv_t<decltype(std::__invoke(std::forward<F>(f),
-                                                      std::move(*value_)))>;
-    if (value_ != nullptr) {
-      return optional<Result>(typename optional<Result>::cpp2rust_invoke_t(),
-                              std::forward<F>(f), std::move(*value_));
+                                                      std::move(value_)))>;
+    if (has_value_) {
+      return optional<Result>(cpp2rust_invoke_t(), std::forward<F>(f),
+                              std::move(value_));
     }
     return optional<Result>();
   }
-  template <class F> auto and_then(F &&f) const && {
+  template <class F> constexpr auto and_then(F &&f) const && {
     using Result = remove_cvref_t<decltype(std::__invoke(std::forward<F>(f),
-                                                         std::move(*value_)))>;
+                                                         std::move(value_)))>;
     static_assert(cpp2rust_is_optional<__remove_cvref_t<Result>>::value);
-    if (value_ != nullptr) {
-      return std::__invoke(std::forward<F>(f), std::move(*value_));
+    if (has_value_) {
+      return std::__invoke(std::forward<F>(f), std::move(value_));
     }
     return Result();
   }
-  template <class F> auto transform(F &&f) const && {
+  template <class F> constexpr auto transform(F &&f) const && {
     using Result = remove_cv_t<decltype(std::__invoke(std::forward<F>(f),
-                                                      std::move(*value_)))>;
-    if (value_ != nullptr) {
-      return optional<Result>(typename optional<Result>::cpp2rust_invoke_t(),
-                              std::forward<F>(f), std::move(*value_));
+                                                      std::move(value_)))>;
+    if (has_value_) {
+      return optional<Result>(cpp2rust_invoke_t(), std::forward<F>(f),
+                              std::move(value_));
     }
     return optional<Result>();
   }
   template <class F>
     requires invocable<F> && copy_constructible<T>
-  optional or_else(F &&f) const & {
-    if (value_ != nullptr) {
+  constexpr optional or_else(F &&f) const & {
+    if (has_value_) {
       return *this;
     }
     return std::forward<F>(f)();
   }
   template <class F>
     requires invocable<F> && move_constructible<T>
-  optional or_else(F &&f) && {
-    if (value_ != nullptr) {
+  constexpr optional or_else(F &&f) && {
+    if (has_value_) {
       return std::move(*this);
     }
     return std::forward<F>(f)();
@@ -386,22 +451,23 @@ private:
 #if __cplusplus >= 202302L
   template <class U> friend class optional;
 
-  struct cpp2rust_invoke_t {};
-
   // The value is what a function returns, without a move.
   template <class F, class V>
-  optional(cpp2rust_invoke_t, F &&f, V &&value)
-      : value_(
-            new T(std::__invoke(std::forward<F>(f), std::forward<V>(value)))) {}
+  constexpr optional(cpp2rust_invoke_t, F &&f, V &&value)
+      : storage_(cpp2rust_invoke_t(), std::forward<F>(f),
+                 std::forward<V>(value)) {}
 #endif
 
-  void check() const {
-    if (value_ == nullptr) {
+  template <class... Args> _GLIBCXX20_CONSTEXPR void construct(Args &&...args) {
+    std::__cpp2rust_construct(const_cast<remove_cv_t<T> &>(value_),
+                              std::forward<Args>(args)...);
+    has_value_ = true;
+  }
+  constexpr void check() const {
+    if (!has_value_) {
       __throw_bad_optional_access();
     }
   }
-
-  T *value_;
 };
 
 template <class T> optional(T) -> optional<T>;
@@ -411,187 +477,207 @@ template <class T>
 using cpp2rust_enable_if_bool_t = enable_if_t<is_convertible_v<T, bool>, bool>;
 
 template <class T, class U>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() ==
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() ==
+                                             declval<const U &>())>
 operator==(const optional<T> &a, const optional<U> &b) {
   return a.has_value() == b.has_value() && (!a.has_value() || *a == *b);
 }
 template <class T, class U>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() !=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() !=
+                                             declval<const U &>())>
 operator!=(const optional<T> &a, const optional<U> &b) {
   return a.has_value() != b.has_value() || (a.has_value() && *a != *b);
 }
 template <class T, class U>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() < declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <
+                                             declval<const U &>())>
 operator<(const optional<T> &a, const optional<U> &b) {
   return b.has_value() && (!a.has_value() || *a < *b);
 }
 template <class T, class U>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() > declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >
+                                             declval<const U &>())>
 operator>(const optional<T> &a, const optional<U> &b) {
   return a.has_value() && (!b.has_value() || *a > *b);
 }
 template <class T, class U>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <=
+                                             declval<const U &>())>
 operator<=(const optional<T> &a, const optional<U> &b) {
   return !a.has_value() || (b.has_value() && *a <= *b);
 }
 template <class T, class U>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >=
+                                             declval<const U &>())>
 operator>=(const optional<T> &a, const optional<U> &b) {
   return !b.has_value() || (a.has_value() && *a >= *b);
 }
-template <class T> bool operator==(const optional<T> &a, nullopt_t) noexcept {
+template <class T>
+constexpr bool operator==(const optional<T> &a, nullopt_t) noexcept {
   return !a.has_value();
 }
 #if __cplusplus < 202002L
-template <class T> bool operator==(nullopt_t, const optional<T> &b) noexcept {
+template <class T>
+constexpr bool operator==(nullopt_t, const optional<T> &b) noexcept {
   return !b.has_value();
 }
-template <class T> bool operator!=(const optional<T> &a, nullopt_t) noexcept {
+template <class T>
+constexpr bool operator!=(const optional<T> &a, nullopt_t) noexcept {
   return a.has_value();
 }
-template <class T> bool operator!=(nullopt_t, const optional<T> &b) noexcept {
+template <class T>
+constexpr bool operator!=(nullopt_t, const optional<T> &b) noexcept {
   return b.has_value();
 }
-template <class T> bool operator<(const optional<T> &, nullopt_t) noexcept {
+template <class T>
+constexpr bool operator<(const optional<T> &, nullopt_t) noexcept {
   return false;
 }
-template <class T> bool operator<(nullopt_t, const optional<T> &b) noexcept {
+template <class T>
+constexpr bool operator<(nullopt_t, const optional<T> &b) noexcept {
   return b.has_value();
 }
-template <class T> bool operator>(const optional<T> &a, nullopt_t) noexcept {
+template <class T>
+constexpr bool operator>(const optional<T> &a, nullopt_t) noexcept {
   return a.has_value();
 }
-template <class T> bool operator>(nullopt_t, const optional<T> &) noexcept {
+template <class T>
+constexpr bool operator>(nullopt_t, const optional<T> &) noexcept {
   return false;
 }
-template <class T> bool operator<=(const optional<T> &a, nullopt_t) noexcept {
+template <class T>
+constexpr bool operator<=(const optional<T> &a, nullopt_t) noexcept {
   return !a.has_value();
 }
-template <class T> bool operator<=(nullopt_t, const optional<T> &) noexcept {
+template <class T>
+constexpr bool operator<=(nullopt_t, const optional<T> &) noexcept {
   return true;
 }
-template <class T> bool operator>=(const optional<T> &, nullopt_t) noexcept {
+template <class T>
+constexpr bool operator>=(const optional<T> &, nullopt_t) noexcept {
   return true;
 }
-template <class T> bool operator>=(nullopt_t, const optional<T> &b) noexcept {
+template <class T>
+constexpr bool operator>=(nullopt_t, const optional<T> &b) noexcept {
   return !b.has_value();
 }
 #endif
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<U>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() ==
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() ==
+                                             declval<const U &>())>
 operator==(const optional<T> &a, const U &b) {
   return a.has_value() && *a == b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<T>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() ==
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() ==
+                                             declval<const U &>())>
 operator==(const T &a, const optional<U> &b) {
   return b.has_value() && a == *b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<U>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() !=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() !=
+                                             declval<const U &>())>
 operator!=(const optional<T> &a, const U &b) {
   return !a.has_value() || *a != b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<T>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() !=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() !=
+                                             declval<const U &>())>
 operator!=(const T &a, const optional<U> &b) {
   return !b.has_value() || a != *b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<U>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() < declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <
+                                             declval<const U &>())>
 operator<(const optional<T> &a, const U &b) {
   return !a.has_value() || *a < b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<T>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() < declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <
+                                             declval<const U &>())>
 operator<(const T &a, const optional<U> &b) {
   return b.has_value() && a < *b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<U>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() > declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >
+                                             declval<const U &>())>
 operator>(const optional<T> &a, const U &b) {
   return a.has_value() && *a > b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<T>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() > declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >
+                                             declval<const U &>())>
 operator>(const T &a, const optional<U> &b) {
   return !b.has_value() || a > *b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<U>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <=
+                                             declval<const U &>())>
 operator<=(const optional<T> &a, const U &b) {
   return !a.has_value() || *a <= b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<T>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() <=
+                                             declval<const U &>())>
 operator<=(const T &a, const optional<U> &b) {
   return b.has_value() && a <= *b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<U>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >=
+                                             declval<const U &>())>
 operator>=(const optional<T> &a, const U &b) {
   return a.has_value() && *a >= b;
 }
 template <
     class T, class U,
     enable_if_t<!cpp2rust_is_optional<__remove_cvref_t<T>>::value, int> = 0>
-cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >=
-                                   declval<const U &>())>
+constexpr cpp2rust_enable_if_bool_t<decltype(declval<const T &>() >=
+                                             declval<const U &>())>
 operator>=(const T &a, const optional<U> &b) {
   return !b.has_value() || a >= *b;
 }
 
 #if __cplusplus >= 202002L
 template <class T, three_way_comparable_with<T> U>
-compare_three_way_result_t<T, U> operator<=>(const optional<T> &a,
-                                             const optional<U> &b) {
+constexpr compare_three_way_result_t<T, U> operator<=>(const optional<T> &a,
+                                                       const optional<U> &b) {
   if (a.has_value() && b.has_value()) {
     return *a <=> *b;
   }
   return a.has_value() <=> b.has_value();
 }
 template <class T>
-strong_ordering operator<=>(const optional<T> &a, nullopt_t) noexcept {
+constexpr strong_ordering operator<=>(const optional<T> &a,
+                                      nullopt_t) noexcept {
   return a.has_value() <=> false;
 }
 template <class T, class U>
   requires(!cpp2rust_is_optional<__remove_cvref_t<U>>::value) &&
           three_way_comparable_with<U, T>
-compare_three_way_result_t<T, U> operator<=>(const optional<T> &a, const U &b) {
+constexpr compare_three_way_result_t<T, U> operator<=>(const optional<T> &a,
+                                                       const U &b) {
   if (a.has_value()) {
     return *a <=> b;
   }
@@ -601,21 +687,22 @@ compare_three_way_result_t<T, U> operator<=>(const optional<T> &a, const U &b) {
 
 template <class T,
           enable_if_t<is_move_constructible_v<T> && is_swappable_v<T>, int> = 0>
-void swap(optional<T> &a, optional<T> &b) noexcept(noexcept(a.swap(b))) {
+_GLIBCXX20_CONSTEXPR void swap(optional<T> &a,
+                               optional<T> &b) noexcept(noexcept(a.swap(b))) {
   a.swap(b);
 }
-template <class T> optional<decay_t<T>> make_optional(T &&value) {
+template <class T> constexpr optional<decay_t<T>> make_optional(T &&value) {
   return optional<decay_t<T>>(std::forward<T>(value));
 }
 template <class T, class... Args,
           enable_if_t<is_constructible_v<T, Args...>, int> = 0>
-optional<T> make_optional(Args &&...args) {
+constexpr optional<T> make_optional(Args &&...args) {
   return optional<T>(in_place, std::forward<Args>(args)...);
 }
 template <
     class T, class U, class... Args,
     enable_if_t<is_constructible_v<T, initializer_list<U> &, Args...>, int> = 0>
-optional<T> make_optional(initializer_list<U> list, Args &&...args) {
+constexpr optional<T> make_optional(initializer_list<U> list, Args &&...args) {
   return optional<T>(in_place, list, std::forward<Args>(args)...);
 }
 

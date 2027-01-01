@@ -1411,6 +1411,9 @@ public:
         }
       }
     }
+    if (auto *allocation = llvm::dyn_cast<clang::CXXNewExpr>(stmt)) {
+      CheckArraySize(allocation);
+    }
     for (auto &child : stmt->children()) {
       auto *expr = llvm::dyn_cast_or_null<clang::Expr>(child);
       if (auto *ref = llvm::dyn_cast_or_null<clang::DeclRefExpr>(expr)) {
@@ -1805,6 +1808,34 @@ private:
                                                        : std::nullopt;
   }
 
+  // Passes the length of an array that is allocated to a function that throws
+  // if it is too large.
+  void CheckArraySize(clang::CXXNewExpr *expr) {
+    constexpr const char *kName = "checked_array_size";
+    auto size = expr->getArraySize();
+    auto *allocate = expr->getOperatorNew();
+    if (!CatchesExceptions() || !size || !*size || !allocate ||
+        !allocate->isReplaceableGlobalAllocationFunction() ||
+        IsUserDefinedDecl(allocate) || expr->shouldNullCheckAllocation() ||
+        expr->isInstantiationDependent() ||
+        (*size)->isIntegerConstantExpr(ctx_) || !IsLoaded(kName)) {
+      return;
+    }
+    auto *call =
+        llvm::dyn_cast<clang::CallExpr>((*size)->IgnoreParenImpCasts());
+    if (auto *callee = call ? call->getDirectCallee() : nullptr;
+        callee && callee->getIdentifier() && callee->getName() == kName) {
+      return;
+    }
+    auto loc = (*size)->getExprLoc();
+    clang::TemplateArgumentListInfo template_args(loc, loc);
+    template_args.addArgument(sema_.getTrivialTemplateArgumentLoc(
+        expr->getAllocatedType(), clang::QualType(), loc));
+    if (auto *checked = CallLibrary(kName, &template_args, *size, loc)) {
+      *expr->raw_arg_begin() = checked;
+    }
+  }
+
   // A dynamic_cast to a reference, which throws if it fails.
   clang::Expr *RedirectDynamicCast(clang::CXXDynamicCastExpr *cast) {
     constexpr const char *kName = "dynamic_cast_or_throw";
@@ -1925,14 +1956,25 @@ private:
     }
     // A member is in its class.
     auto *method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
-    if (!callee ||
-        !(method ? IsInLibraryNamespace(method->getParent())
-                 : IsInLibraryNamespace(callee)) ||
-        !ctx_.getSourceManager().isInSystemHeader(callee->getLocation())) {
+    if (!callee) {
+      return nullptr;
+    }
+    bool allocates = callee->isReplaceableGlobalAllocationFunction() &&
+                     !IsUserDefinedDecl(callee);
+    if (!allocates &&
+        (!(method ? IsInLibraryNamespace(method->getParent())
+                  : IsInLibraryNamespace(callee)) ||
+         !ctx_.getSourceManager().isInSystemHeader(callee->getLocation()))) {
       return nullptr;
     }
     for (const auto &name :
          {GetLibraryName(record, callee), GetLibraryName(nullptr, callee)}) {
+      // A container of a constant number of elements isn't too large.
+      if (!args.empty() && llvm::isa<clang::CXXConstructorDecl>(callee) &&
+          args[0]->isIntegerConstantExpr(ctx_) &&
+          args[0]->EvaluateKnownConstInt(ctx_).getActiveBits() < 32) {
+        break;
+      }
       if (auto throwing = GetThrowing(name)) {
         if (auto *call = BuildCall(*throwing, expr, callee, args)) {
           return call;

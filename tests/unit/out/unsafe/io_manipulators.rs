@@ -746,6 +746,8 @@ impl std___cpp2rust_callable_Tag__int__int_ {
         (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
+pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -806,7 +808,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             temporary!(__tmp_1: libc::c_char = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_1 = 0 as libc::c_char);
-                char_traits_eq_2(
+                char_traits_eq_3(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_1),
                 )
@@ -836,7 +838,7 @@ pub struct std___cpp2rust_change_flags {
     pub flags: i32,
     pub mask: i32,
 }
-pub unsafe fn operator_shl_3(
+pub unsafe fn operator_shl_4(
     stream: LvalueRef<Stream>,
     mut change: std___cpp2rust_change_flags,
 ) -> LvalueRef<Stream> {
@@ -844,19 +846,19 @@ pub unsafe fn operator_shl_3(
     (*stream).set_flags(change.flags, change.mask);
     return LvalueRef::bind(stream);
 }
-pub unsafe fn setiosflags_4(mut mask: i32) -> std___cpp2rust_change_flags {
+pub unsafe fn setiosflags_5(mut mask: i32) -> std___cpp2rust_change_flags {
     return std___cpp2rust_change_flags {
         flags: mask,
         mask: mask,
     };
 }
-pub unsafe fn resetiosflags_5(mut mask: i32) -> std___cpp2rust_change_flags {
+pub unsafe fn resetiosflags_6(mut mask: i32) -> std___cpp2rust_change_flags {
     return std___cpp2rust_change_flags {
         flags: ((0) as i32),
         mask: mask,
     };
 }
-pub unsafe fn setbase_6(mut base: i32) -> std___cpp2rust_change_flags {
+pub unsafe fn setbase_7(mut base: i32) -> std___cpp2rust_change_flags {
     return std___cpp2rust_change_flags {
         flags: if (base) == (8) {
             Stream::OCT
@@ -883,7 +885,7 @@ pub struct std___cpp2rust_put_time {
     pub time: *const ::libc::tm,
     pub format: *const libc::c_char,
 }
-pub unsafe fn put_time_7(
+pub unsafe fn put_time_8(
     mut time: *const ::libc::tm,
     mut format: *const libc::c_char,
 ) -> std___cpp2rust_put_time {
@@ -892,7 +894,7 @@ pub unsafe fn put_time_7(
         format: format,
     };
 }
-pub unsafe fn operator_shl_8(
+pub unsafe fn operator_shl_9(
     stream: LvalueRef<Stream>,
     put: LvalueRef<Const<std___cpp2rust_put_time>>,
 ) -> LvalueRef<Stream> {
@@ -956,7 +958,7 @@ pub struct std___cpp2rust_get_time {
     pub time: *mut ::libc::tm,
     pub format: *const libc::c_char,
 }
-pub unsafe fn get_time_9(
+pub unsafe fn get_time_10(
     mut time: *mut ::libc::tm,
     mut format: *const libc::c_char,
 ) -> std___cpp2rust_get_time {
@@ -965,13 +967,13 @@ pub unsafe fn get_time_9(
         format: format,
     };
 }
-pub unsafe fn __cpp2rust_skip_spaces_10(stream: LvalueRef<Stream>) {
+pub unsafe fn __cpp2rust_skip_spaces_11(stream: LvalueRef<Stream>) {
     let stream = stream.as_ptr() as *mut Stream;
     'loop_: while ((*stream).is_good()) && (libcc2rs::ctype::isspace((*stream).peek()) != 0) {
         (*stream).get();
     }
 }
-pub unsafe fn __cpp2rust_get_number_11(
+pub unsafe fn __cpp2rust_get_number_12(
     stream: LvalueRef<Stream>,
     mut digits: i32,
     mut min: i32,
@@ -995,7 +997,7 @@ pub unsafe fn __cpp2rust_get_number_11(
     (*value) = number;
     return true;
 }
-pub unsafe fn __cpp2rust_get_name_12(
+pub unsafe fn __cpp2rust_get_name_13(
     stream: LvalueRef<Stream>,
     mut names: *const *const libc::c_char,
     mut count: i32,
@@ -1083,7 +1085,7 @@ impl std___cpp2rust_time_reader {
         'loop_: while ((*format) as i32) != (('\0' as libc::c_char) as i32) {
             'for_body: {
                 if libcc2rs::ctype::isspace(((*format) as u8) as i32) != 0 {
-                    __cpp2rust_skip_spaces_10(LvalueRef::bind((*this).stream));
+                    __cpp2rust_skip_spaces_11(LvalueRef::bind((*this).stream));
                     break 'for_body;
                 }
                 if ((*format) as i32) != (('%' as libc::c_char) as i32) {
@@ -1109,9 +1111,9 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
-                            __cpp2rust_get_name_12(
+                            __cpp2rust_get_name_13(
                                 LvalueRef::bind(_stream),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut days_14)).as_ptr(),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut days_15)).as_ptr(),
                                 7,
                                 LvalueRef::bind(_value),
                             )
@@ -1125,9 +1127,9 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_mon;
-                            __cpp2rust_get_name_12(
+                            __cpp2rust_get_name_13(
                                 LvalueRef::bind(_stream),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut months_13))
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut months_14))
                                     .as_ptr(),
                                 12,
                                 LvalueRef::bind(_value),
@@ -1145,11 +1147,11 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('d' as libc::c_char) as i32)
                         || __v == (('e' as libc::c_char) as i32) =>
                     {
-                        __cpp2rust_skip_spaces_10(LvalueRef::bind((*this).stream));
+                        __cpp2rust_skip_spaces_11(LvalueRef::bind((*this).stream));
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_mday;
-                            __cpp2rust_get_number_11(
+                            __cpp2rust_get_number_12(
                                 LvalueRef::bind(_stream),
                                 2,
                                 1,
@@ -1179,7 +1181,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_hour;
-                            __cpp2rust_get_number_11(
+                            __cpp2rust_get_number_12(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -1191,7 +1193,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('I' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_11(
+                        good = __cpp2rust_get_number_12(
                             LvalueRef::bind((*this).stream),
                             2,
                             1,
@@ -1203,7 +1205,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('j' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_11(
+                        good = __cpp2rust_get_number_12(
                             LvalueRef::bind((*this).stream),
                             3,
                             1,
@@ -1214,7 +1216,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('m' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_11(
+                        good = __cpp2rust_get_number_12(
                             LvalueRef::bind((*this).stream),
                             2,
                             1,
@@ -1228,7 +1230,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_min;
-                            __cpp2rust_get_number_11(
+                            __cpp2rust_get_number_12(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -1241,13 +1243,13 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('n' as libc::c_char) as i32)
                         || __v == (('t' as libc::c_char) as i32) =>
                     {
-                        __cpp2rust_skip_spaces_10(LvalueRef::bind((*this).stream));
+                        __cpp2rust_skip_spaces_11(LvalueRef::bind((*this).stream));
                         break;
                     }
                     __v if __v == (('p' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_name_12(
+                        good = __cpp2rust_get_name_13(
                             LvalueRef::bind((*this).stream),
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut halves_15)).as_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut halves_16)).as_ptr(),
                             2,
                             LvalueRef::bind(&mut value),
                         );
@@ -1272,7 +1274,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_sec;
-                            __cpp2rust_get_number_11(
+                            __cpp2rust_get_number_12(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -1295,7 +1297,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
-                            __cpp2rust_get_number_11(
+                            __cpp2rust_get_number_12(
                                 LvalueRef::bind(_stream),
                                 1,
                                 0,
@@ -1306,7 +1308,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('y' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_11(
+                        good = __cpp2rust_get_number_12(
                             LvalueRef::bind((*this).stream),
                             2,
                             0,
@@ -1321,7 +1323,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('Y' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_11(
+                        good = __cpp2rust_get_number_12(
                             LvalueRef::bind((*this).stream),
                             4,
                             0,
@@ -1349,14 +1351,14 @@ impl std___cpp2rust_time_reader {
         return true;
     }
 }
-pub unsafe fn operator_shr_16(
+pub unsafe fn operator_shr_17(
     stream: LvalueRef<Stream>,
     get: LvalueRef<Const<std___cpp2rust_get_time>>,
 ) -> LvalueRef<Stream> {
     let stream = stream.as_ptr() as *mut Stream;
     let get = get.as_ptr() as *const std___cpp2rust_get_time;
     if (*stream).is_good() {
-        __cpp2rust_skip_spaces_10(LvalueRef::bind(stream));
+        __cpp2rust_skip_spaces_11(LvalueRef::bind(stream));
     }
     if !((*stream).is_good()) {
         (*stream).set_state(Stream::FAIL);
@@ -1389,7 +1391,7 @@ pub struct std___cpp2rust_quoted_std_basic_string_char__ptr_ {
     pub delimiter: libc::c_char,
     pub escape: libc::c_char,
 }
-pub unsafe fn __cpp2rust_put_quoted_17(
+pub unsafe fn __cpp2rust_put_quoted_18(
     stream: LvalueRef<Stream>,
     text: LvalueRef<Const<Vec<libc::c_char>>>,
     mut delimiter: libc::c_char,
@@ -1438,7 +1440,7 @@ pub unsafe fn __cpp2rust_put_quoted_17(
         (*stream).put_str(&string_bytes(&quoted));
     };
 }
-pub unsafe fn __cpp2rust_put_quoted_18(
+pub unsafe fn __cpp2rust_put_quoted_19(
     stream: LvalueRef<Stream>,
     text: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     mut delimiter: libc::c_char,
@@ -1489,7 +1491,7 @@ pub unsafe fn __cpp2rust_put_quoted_18(
         (*stream).put_str(&string_bytes(&quoted));
     };
 }
-pub unsafe fn operator_shl_19(
+pub unsafe fn operator_shl_20(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_std_basic_string_char__ptr_>>,
 ) -> LvalueRef<Stream> {
@@ -1499,7 +1501,7 @@ pub unsafe fn operator_shl_19(
         let _text: *const Vec<libc::c_char> = &(*(*quoted).string);
         let _delimiter: libc::c_char = (*quoted).delimiter;
         let _escape: libc::c_char = (*quoted).escape;
-        __cpp2rust_put_quoted_17(
+        __cpp2rust_put_quoted_18(
             LvalueRef::bind(stream),
             LvalueRef::bind(_text),
             _delimiter,
@@ -1508,14 +1510,14 @@ pub unsafe fn operator_shl_19(
     };
     return LvalueRef::bind(stream);
 }
-pub unsafe fn operator_shr_20(
+pub unsafe fn operator_shr_21(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_std_basic_string_char__ptr_>>,
 ) -> LvalueRef<Stream> {
     let stream = stream.as_ptr() as *mut Stream;
     let quoted = quoted.as_ptr() as *const std___cpp2rust_quoted_std_basic_string_char__ptr_;
     if (((*stream).flags()) & (Stream::SKIPWS)) != (0) {
-        __cpp2rust_skip_spaces_10(LvalueRef::bind(stream));
+        __cpp2rust_skip_spaces_11(LvalueRef::bind(stream));
     }
     if (!((*stream).is_good())) || (((*stream).peek()) != ((*quoted).delimiter as i32)) {
         {
@@ -1566,7 +1568,7 @@ pub struct std___cpp2rust_quoted_chars {
     pub delimiter: libc::c_char,
     pub escape: libc::c_char,
 }
-pub unsafe fn operator_shl_21(
+pub unsafe fn operator_shl_22(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_chars>>,
 ) -> LvalueRef<Stream> {
@@ -1587,7 +1589,7 @@ pub unsafe fn operator_shl_21(
             );
             let _delimiter: libc::c_char = (*quoted).delimiter;
             let _escape: libc::c_char = (*quoted).escape;
-            __cpp2rust_put_quoted_17(
+            __cpp2rust_put_quoted_18(
                 LvalueRef::bind(stream),
                 LvalueRef::bind(&mut __tmp_11),
                 _delimiter,
@@ -1597,7 +1599,7 @@ pub unsafe fn operator_shl_21(
     };
     return LvalueRef::bind(stream);
 }
-pub unsafe fn quoted_22(
+pub unsafe fn quoted_23(
     mut text: *const libc::c_char,
     mut delimiter: libc::c_char,
     mut escape: libc::c_char,
@@ -1608,7 +1610,7 @@ pub unsafe fn quoted_22(
         escape: escape,
     };
 }
-pub unsafe fn quoted_23(
+pub unsafe fn quoted_24(
     text: LvalueRef<Vec<libc::c_char>>,
     mut delimiter: libc::c_char,
     mut escape: libc::c_char,
@@ -1646,7 +1648,7 @@ impl Default for std___cpp2rust_quoted_view {
         }
     }
 }
-pub unsafe fn operator_shl_24(
+pub unsafe fn operator_shl_25(
     stream: LvalueRef<Stream>,
     quoted: LvalueRef<Const<std___cpp2rust_quoted_view>>,
 ) -> LvalueRef<Stream> {
@@ -1656,7 +1658,7 @@ pub unsafe fn operator_shl_24(
         let _text: *const std_basic_string_view_char__std_char_traits_char__ = &(*quoted).string;
         let _delimiter: libc::c_char = (*quoted).delimiter;
         let _escape: libc::c_char = (*quoted).escape;
-        __cpp2rust_put_quoted_18(
+        __cpp2rust_put_quoted_19(
             LvalueRef::bind(stream),
             LvalueRef::bind(_text),
             _delimiter,
@@ -1665,7 +1667,7 @@ pub unsafe fn operator_shl_24(
     };
     return LvalueRef::bind(stream);
 }
-pub unsafe fn quoted_25(
+pub unsafe fn quoted_26(
     mut text: std_basic_string_view_char__std_char_traits_char__,
     mut delimiter: libc::c_char,
     mut escape: libc::c_char,
@@ -1676,7 +1678,7 @@ pub unsafe fn quoted_25(
         escape: escape,
     };
 }
-static mut months_13: std::cell::LazyCell<[*const libc::c_char; 12]> =
+static mut months_14: std::cell::LazyCell<[*const libc::c_char; 12]> =
     std::cell::LazyCell::new(|| unsafe {
         [
             c"january".as_ptr(),
@@ -1693,7 +1695,7 @@ static mut months_13: std::cell::LazyCell<[*const libc::c_char; 12]> =
             c"december".as_ptr(),
         ]
     });
-static mut days_14: std::cell::LazyCell<[*const libc::c_char; 7]> =
+static mut days_15: std::cell::LazyCell<[*const libc::c_char; 7]> =
     std::cell::LazyCell::new(|| unsafe {
         [
             c"sunday".as_ptr(),
@@ -1705,9 +1707,9 @@ static mut days_14: std::cell::LazyCell<[*const libc::c_char; 7]> =
             c"saturday".as_ptr(),
         ]
     });
-static mut halves_15: std::cell::LazyCell<[*const libc::c_char; 2]> =
+static mut halves_16: std::cell::LazyCell<[*const libc::c_char; 2]> =
     std::cell::LazyCell::new(|| unsafe { [c"am".as_ptr(), c"pm".as_ptr()] });
-pub unsafe fn twice_26(mut x: i32) -> i32 {
+pub unsafe fn twice_27(mut x: i32) -> i32 {
     return (2) * (x);
 }
 #[repr(C)]
@@ -1753,13 +1755,13 @@ unsafe fn main_0() -> i32 {
                 let _stream: *mut Stream = &mut (*match ((({
                     let _stream: *mut Stream = &mut ss;
                     temporary!(
-                        __tmp_14 = quoted_23(
+                        __tmp_14 = quoted_24(
                             LvalueRef::bind(&mut s),
                             '\"' as libc::c_char,
                             '\\' as libc::c_char,
                         )
                     );
-                    operator_shl_19(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_14))
+                    operator_shl_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_14))
                 })
                 .as_ptr() as *mut Stream)
                     as *mut Stream,)
@@ -1771,13 +1773,13 @@ unsafe fn main_0() -> i32 {
                 });
                 temporary!(
                     __tmp_15 =
-                        quoted_22(c"lit".as_ptr(), '\"' as libc::c_char, '\\' as libc::c_char,)
+                        quoted_23(c"lit".as_ptr(), '\"' as libc::c_char, '\\' as libc::c_char,)
                 );
-                operator_shl_21(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_15))
+                operator_shl_22(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_15))
             })
             .as_ptr() as *mut Stream));
             temporary!(
-                __tmp_16 = quoted_25(
+                __tmp_16 = quoted_26(
                     {
                         let mut __v: std_basic_string_view_char__std_char_traits_char__ =
                             ZeroInitialization::zero_init();
@@ -1791,7 +1793,7 @@ unsafe fn main_0() -> i32 {
                     '\\' as libc::c_char,
                 )
             );
-            operator_shl_24(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_16))
+            operator_shl_25(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_16))
         }
     };
     {
@@ -1812,13 +1814,13 @@ unsafe fn main_0() -> i32 {
         {
             let _stream: *mut Stream = &mut ss;
             temporary!(
-                __tmp_18 = quoted_23(
+                __tmp_18 = quoted_24(
                     LvalueRef::bind(&mut t),
                     '\"' as libc::c_char,
                     '\\' as libc::c_char,
                 )
             );
-            operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_18))
+            operator_shr_21(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_18))
         }
     };
     {
@@ -1859,13 +1861,13 @@ unsafe fn main_0() -> i32 {
         {
             let _stream: *mut Stream = &mut in_;
             temporary!(
-                __tmp_21 = quoted_23(
+                __tmp_21 = quoted_24(
                     LvalueRef::bind(&mut word),
                     '\"' as libc::c_char,
                     '\\' as libc::c_char,
                 )
             );
-            operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_21))
+            operator_shr_21(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_21))
         }
     };
     {
@@ -1881,13 +1883,13 @@ unsafe fn main_0() -> i32 {
         {
             let _stream: *mut Stream = &mut in_;
             temporary!(
-                __tmp_22 = quoted_23(
+                __tmp_22 = quoted_24(
                     LvalueRef::bind(&mut word),
                     '\"' as libc::c_char,
                     '\\' as libc::c_char,
                 )
             );
-            operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_22))
+            operator_shr_21(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_22))
         }
     };
     {
@@ -1903,13 +1905,13 @@ unsafe fn main_0() -> i32 {
         {
             let _stream: *mut Stream = &mut in_;
             temporary!(
-                __tmp_23 = quoted_23(
+                __tmp_23 = quoted_24(
                     LvalueRef::bind(&mut word),
                     '\"' as libc::c_char,
                     '\\' as libc::c_char,
                 )
             );
-            operator_shr_20(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_23))
+            operator_shr_21(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_23))
         }
     };
     {
@@ -1936,13 +1938,13 @@ unsafe fn main_0() -> i32 {
             let _stream: *mut Stream = &mut (*match ((({
                 let _stream: *mut Stream = &mut (*(({
                     let _stream: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                    operator_shl_3(
+                    operator_shl_4(
                         LvalueRef::bind(_stream),
-                        setiosflags_4((Stream::SHOWBASE) | (Stream::UPPERCASE)),
+                        setiosflags_5((Stream::SHOWBASE) | (Stream::UPPERCASE)),
                     )
                 })
                 .as_ptr() as *mut Stream));
-                operator_shl_3(LvalueRef::bind(_stream), setbase_6(16))
+                operator_shl_4(LvalueRef::bind(_stream), setbase_7(16))
             })
             .as_ptr() as *mut Stream)
                 as *mut Stream,)
@@ -1952,8 +1954,8 @@ unsafe fn main_0() -> i32 {
                     &mut (*__tmp_25)
                 }
             });
-            let _change: std___cpp2rust_change_flags = resetiosflags_5(Stream::SHOWBASE);
-            operator_shl_3(LvalueRef::bind(_stream), _change)
+            let _change: std___cpp2rust_change_flags = resetiosflags_6(Stream::SHOWBASE);
+            operator_shl_4(LvalueRef::bind(_stream), _change)
         })
         .as_ptr() as *mut Stream));
         match (match (match (match (match (match (match (match (match ((({
@@ -1968,7 +1970,7 @@ unsafe fn main_0() -> i32 {
                         &mut (*__tmp_37)
                     }
                 });
-                operator_shl_3(LvalueRef::bind(_stream), setbase_6(8))
+                operator_shl_4(LvalueRef::bind(_stream), setbase_7(8))
             })
             .as_ptr() as *mut Stream)
                 as *mut Stream,)
@@ -1984,8 +1986,8 @@ unsafe fn main_0() -> i32 {
                     &mut (*__tmp_35)
                 }
             });
-            let _change: std___cpp2rust_change_flags = setbase_6(10);
-            operator_shl_3(LvalueRef::bind(_stream), _change)
+            let _change: std___cpp2rust_change_flags = setbase_7(10);
+            operator_shl_4(LvalueRef::bind(_stream), _change)
         })
         .as_ptr()
             as *mut Stream)
@@ -2070,9 +2072,9 @@ unsafe fn main_0() -> i32 {
             let _stream: *mut Stream = &mut date;
             temporary!(
                 __tmp_39 =
-                    get_time_9(&mut tm as *mut ::libc::tm, c"%Y-%m-%d %H:%M:%S %b".as_ptr(),)
+                    get_time_10(&mut tm as *mut ::libc::tm, c"%Y-%m-%d %H:%M:%S %b".as_ptr(),)
             );
-            operator_shr_16(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_39))
+            operator_shr_17(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_39))
         }
     };
     {
@@ -2128,12 +2130,12 @@ unsafe fn main_0() -> i32 {
         match ((({
             let _stream: *mut Stream = &mut (*libcc2rs::cout_unsafe());
             temporary!(
-                __tmp_41 = put_time_7(
+                __tmp_41 = put_time_8(
                     (&raw mut tm as *mut ::libc::tm).cast_const(),
                     c"%d/%m/%Y %H.%M".as_ptr(),
                 )
             );
-            operator_shl_8(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_41))
+            operator_shl_9(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_41))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
@@ -2165,8 +2167,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_43: std___cpp2rust_get_time = ZeroInitialization::zero_init());
         {
             let _stream: *mut Stream = &mut bad;
-            temporary!(__tmp_43 = get_time_9(&mut tm as *mut ::libc::tm, c"%Y".as_ptr(),));
-            operator_shr_16(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_43))
+            temporary!(__tmp_43 = get_time_10(&mut tm as *mut ::libc::tm, c"%Y".as_ptr(),));
+            operator_shr_17(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_43))
         }
     };
     {
@@ -2201,9 +2203,9 @@ unsafe fn main_0() -> i32 {
         {
             let _stream: *mut Stream = &mut half;
             temporary!(
-                __tmp_45 = get_time_9(&mut tm as *mut ::libc::tm, c"%a, %I:%M %p".as_ptr(),)
+                __tmp_45 = get_time_10(&mut tm as *mut ::libc::tm, c"%a, %I:%M %p".as_ptr(),)
             );
-            operator_shr_16(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_45))
+            operator_shr_17(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_45))
         }
     };
     {
@@ -2236,13 +2238,13 @@ unsafe fn main_0() -> i32 {
     };
     object!(
         f,
-        std_function_int__int__::constructor_5_1(Some(twice_26 as unsafe fn(i32) -> i32))
+        std_function_int__int__::constructor_5_1(Some(twice_27 as unsafe fn(i32) -> i32))
     );
     let mut p: *mut Option<unsafe fn(i32) -> i32> =
         std_function_int__int__::target_15_int__ptr__int_(LvalueRef::bind(&raw mut f));
     match ({
         (*libcc2rs::cout_unsafe())
-            .put((!(p).is_null()) && ((*p) == (Some(twice_26 as unsafe fn(i32) -> i32))));
+            .put((!(p).is_null()) && ((*p) == (Some(twice_27 as unsafe fn(i32) -> i32))));
         &raw mut (*libcc2rs::cout_unsafe())
     } as *mut Stream,)
     {
@@ -2295,7 +2297,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    vector_flip_27(LvalueRef::bind(&mut v));
+    vector_flip_28(LvalueRef::bind(&mut v));
     match (match ({
         let mut __tmp_52 = { *((v).element(0_usize)) };
         {
@@ -2354,7 +2356,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_28 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_29);
+        let mut node: *mut Node_29 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_30);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2368,17 +2370,17 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_29)) = {
-        let __p: *mut Node_28 = Box::leak(Box::new(<Node_28>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_30)) = {
+        let __p: *mut Node_29 = Box::leak(Box::new(<Node_29>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_29));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_30));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_29))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_30))).info);
 }
-pub unsafe fn char_traits_eq_2(
+pub unsafe fn char_traits_eq_3(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -2386,7 +2388,7 @@ pub unsafe fn char_traits_eq_2(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn vector_flip_27(self_: LvalueRef<CxxVector<bool>>) {
+pub unsafe fn vector_flip_28(self_: LvalueRef<CxxVector<bool>>) {
     let self_ = self_.as_ptr() as *mut CxxVector<bool>;
     {
         let mut i: usize = 0_usize;
@@ -2414,12 +2416,14 @@ pub unsafe fn vector_flip_27(self_: LvalueRef<CxxVector<bool>>) {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_28 {
+pub struct Node_29 {
     pub info: std_type_info,
-    pub next: *mut Node_28,
+    pub next: *mut Node_29,
 }
-static mut first_29: std::cell::LazyCell<*mut Node_28> =
+static mut first_30: std::cell::LazyCell<*mut Node_29> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")
@@ -2430,4 +2434,6 @@ impl MoveAssignable for std_function_int__int__ {
         unreachable!("std_function_int__int__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_1);
+}

@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -176,7 +180,7 @@ impl std_equal_to_void_ {
         return { a.read() } == { b.read() };
     }
 }
-pub fn P_0(x: LvalueRef<Const<Vec<i8>>>) {
+pub fn P_1(x: LvalueRef<Const<Vec<i8>>>) {
     let x = x.const_cast();
     {
         {
@@ -188,7 +192,7 @@ pub fn P_0(x: LvalueRef<Const<Vec<i8>>>) {
         }
     };
 }
-pub fn P_1(x: LvalueRef<Const<i32>>) {
+pub fn P_2(x: LvalueRef<Const<i32>>) {
     let x = x.const_cast();
     {
         {
@@ -200,7 +204,7 @@ pub fn P_1(x: LvalueRef<Const<i32>>) {
         }
     };
 }
-pub fn show_2(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
+pub fn show_3(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
     let c = c.const_cast();
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('[' as i8));
@@ -234,7 +238,7 @@ pub fn show_2(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
     };
 }
-pub fn show_3(c: LvalueRef<Const<CxxVector<i32>>>) {
+pub fn show_4(c: LvalueRef<Const<CxxVector<i32>>>) {
     let c = c.const_cast();
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('[' as i8));
@@ -267,7 +271,7 @@ pub fn show_3(c: LvalueRef<Const<CxxVector<i32>>>) {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
     };
 }
-pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const<Vec<i8>>>) {
+pub fn run_5(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const<Vec<i8>>>) {
     let values = values.const_cast();
     let last = last.const_cast();
     {
@@ -291,23 +295,23 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                 temporary!(__tmp_2, {
                     temporary!(__tmp_3 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_4 = Rc::new(RefCell::new((*v.borrow()).end())));
-                    reduce_5(
+                    reduce_6(
                         __tmp_2.as_pointer(),
                         ParameterObject::bind(__tmp_3.as_pointer()),
                         ParameterObject::bind(__tmp_4.as_pointer()),
                     )
                 });
-                P_0(LvalueRef::bind(__tmp_2.as_pointer()))
+                P_1(LvalueRef::bind(__tmp_2.as_pointer()))
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -333,7 +337,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_6 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_7 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_8 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    reduce_6(
+                    reduce_7(
                         __tmp_5.as_pointer(),
                         ParameterObject::bind(__tmp_6.as_pointer()),
                         ParameterObject::bind(__tmp_7.as_pointer()),
@@ -341,17 +345,17 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         <std_plus_void_>::default(),
                     )
                 });
-                P_0(LvalueRef::bind(__tmp_5.as_pointer()))
+                P_1(LvalueRef::bind(__tmp_5.as_pointer()))
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -378,7 +382,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         temporary!(__tmp_10 = Rc::new(RefCell::new((*v.borrow()).begin())));
                         temporary!(__tmp_11 = Rc::new(RefCell::new((*v.borrow()).end())));
                         temporary!(__tmp_12 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                        transform_reduce_7(
+                        transform_reduce_8(
                             ParameterObject::bind(__tmp_10.as_pointer()),
                             ParameterObject::bind(__tmp_11.as_pointer()),
                             ParameterObject::bind(__tmp_12.as_pointer()),
@@ -388,17 +392,17 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         )
                     }))
                 );
-                P_1(LvalueRef::bind(__tmp_9.as_pointer()))
+                P_2(LvalueRef::bind(__tmp_9.as_pointer()))
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -424,7 +428,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_14 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_15 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_16 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    transform_reduce_8(
+                    transform_reduce_9(
                         __tmp_13.as_pointer(),
                         ParameterObject::bind(__tmp_14.as_pointer()),
                         ParameterObject::bind(__tmp_15.as_pointer()),
@@ -445,17 +449,17 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                         },
                     )
                 });
-                P_0(LvalueRef::bind(__tmp_13.as_pointer()))
+                P_1(LvalueRef::bind(__tmp_13.as_pointer()))
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -482,7 +486,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_17 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_18 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_19 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    inclusive_scan_9(
+                    inclusive_scan_10(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_17.as_pointer()),
                         ParameterObject::bind(__tmp_18.as_pointer()),
@@ -492,13 +496,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -525,7 +529,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_20 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_21 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_22 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    inclusive_scan_10(
+                    inclusive_scan_11(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_20.as_pointer()),
                         ParameterObject::bind(__tmp_21.as_pointer()),
@@ -536,13 +540,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -571,7 +575,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_24 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_25 = Rc::new(RefCell::new((*o.borrow()).begin())));
                     temporary!(__tmp_26 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    inclusive_scan_11(
+                    inclusive_scan_12(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_23.as_pointer()),
                         ParameterObject::bind(__tmp_24.as_pointer()),
@@ -583,13 +587,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -618,7 +622,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_28 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_29 = Rc::new(RefCell::new((*o.borrow()).begin())));
                     temporary!(__tmp_30 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    exclusive_scan_12(
+                    exclusive_scan_13(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_27.as_pointer()),
                         ParameterObject::bind(__tmp_28.as_pointer()),
@@ -629,13 +633,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -664,7 +668,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_32 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_33 = Rc::new(RefCell::new((*o.borrow()).begin())));
                     temporary!(__tmp_34 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    exclusive_scan_13(
+                    exclusive_scan_14(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_31.as_pointer()),
                         ParameterObject::bind(__tmp_32.as_pointer()),
@@ -676,13 +680,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -709,7 +713,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_35 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_36 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_37 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    transform_inclusive_scan_14(
+                    transform_inclusive_scan_15(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_35.as_pointer()),
                         ParameterObject::bind(__tmp_36.as_pointer()),
@@ -733,13 +737,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -768,7 +772,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_39 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_40 = Rc::new(RefCell::new((*o.borrow()).begin())));
                     temporary!(__tmp_41 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    transform_inclusive_scan_15(
+                    transform_inclusive_scan_16(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_38.as_pointer()),
                         ParameterObject::bind(__tmp_39.as_pointer()),
@@ -793,13 +797,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -828,7 +832,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_43 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_44 = Rc::new(RefCell::new((*o.borrow()).begin())));
                     temporary!(__tmp_45 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-                    transform_exclusive_scan_16(
+                    transform_exclusive_scan_17(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_42.as_pointer()),
                         ParameterObject::bind(__tmp_43.as_pointer()),
@@ -853,13 +857,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -886,7 +890,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_46 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_47 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_48 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    partial_sum_17(
+                    partial_sum_18(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_46.as_pointer()),
                         ParameterObject::bind(__tmp_47.as_pointer()),
@@ -896,13 +900,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -929,7 +933,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_49 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_50 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_51 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    partial_sum_18(
+                    partial_sum_19(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_49.as_pointer()),
                         ParameterObject::bind(__tmp_50.as_pointer()),
@@ -963,13 +967,13 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -996,7 +1000,7 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
                     temporary!(__tmp_52 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_53 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_54 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    adjacent_difference_19(
+                    adjacent_difference_20(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_52.as_pointer()),
                         ParameterObject::bind(__tmp_53.as_pointer()),
@@ -1007,17 +1011,17 @@ pub fn run_4(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const
             }
         };
         {
-            show_2(LvalueRef::bind(v.as_pointer()))
+            show_3(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(o.as_pointer()))
+            show_3(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_2(LvalueRef::bind(w.as_pointer()))
+            show_3(LvalueRef::bind(w.as_pointer()))
         };
     }
 }
-pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i32>>) {
+pub fn run_21(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i32>>) {
     let values = values.const_cast();
     let last = last.const_cast();
     {
@@ -1039,23 +1043,23 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     __tmp_55 = Rc::new(RefCell::new({
                         temporary!(__tmp_56 = Rc::new(RefCell::new((*v.borrow()).begin())));
                         temporary!(__tmp_57 = Rc::new(RefCell::new((*v.borrow()).end())));
-                        reduce_21(
+                        reduce_22(
                             ParameterObject::bind(__tmp_56.as_pointer()),
                             ParameterObject::bind(__tmp_57.as_pointer()),
                         )
                     }))
                 );
-                P_1(LvalueRef::bind(__tmp_55.as_pointer()))
+                P_2(LvalueRef::bind(__tmp_55.as_pointer()))
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1077,7 +1081,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     __tmp_58 = Rc::new(RefCell::new({
                         temporary!(__tmp_59 = Rc::new(RefCell::new((*v.borrow()).begin())));
                         temporary!(__tmp_60 = Rc::new(RefCell::new((*v.borrow()).end())));
-                        reduce_22(
+                        reduce_23(
                             ParameterObject::bind(__tmp_59.as_pointer()),
                             ParameterObject::bind(__tmp_60.as_pointer()),
                             last.read(),
@@ -1085,17 +1089,17 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         )
                     }))
                 );
-                P_1(LvalueRef::bind(__tmp_58.as_pointer()))
+                P_2(LvalueRef::bind(__tmp_58.as_pointer()))
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1119,7 +1123,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         temporary!(__tmp_62 = Rc::new(RefCell::new((*v.borrow()).begin())));
                         temporary!(__tmp_63 = Rc::new(RefCell::new((*v.borrow()).end())));
                         temporary!(__tmp_64 = Rc::new(RefCell::new((*v.borrow()).begin())));
-                        transform_reduce_23(
+                        transform_reduce_24(
                             ParameterObject::bind(__tmp_62.as_pointer()),
                             ParameterObject::bind(__tmp_63.as_pointer()),
                             ParameterObject::bind(__tmp_64.as_pointer()),
@@ -1129,17 +1133,17 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         )
                     }))
                 );
-                P_1(LvalueRef::bind(__tmp_61.as_pointer()))
+                P_2(LvalueRef::bind(__tmp_61.as_pointer()))
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1161,7 +1165,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     __tmp_65 = Rc::new(RefCell::new({
                         temporary!(__tmp_66 = Rc::new(RefCell::new((*v.borrow()).begin())));
                         temporary!(__tmp_67 = Rc::new(RefCell::new((*v.borrow()).end())));
-                        transform_reduce_24(
+                        transform_reduce_25(
                             ParameterObject::bind(__tmp_66.as_pointer()),
                             ParameterObject::bind(__tmp_67.as_pointer()),
                             last.read(),
@@ -1177,17 +1181,17 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                         )
                     }))
                 );
-                P_1(LvalueRef::bind(__tmp_65.as_pointer()))
+                P_2(LvalueRef::bind(__tmp_65.as_pointer()))
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1211,7 +1215,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_68 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_69 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_70 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    inclusive_scan_25(
+                    inclusive_scan_26(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_68.as_pointer()),
                         ParameterObject::bind(__tmp_69.as_pointer()),
@@ -1221,13 +1225,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1251,7 +1255,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_71 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_72 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_73 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    inclusive_scan_26(
+                    inclusive_scan_27(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_71.as_pointer()),
                         ParameterObject::bind(__tmp_72.as_pointer()),
@@ -1262,13 +1266,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1292,7 +1296,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_74 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_75 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_76 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    inclusive_scan_27(
+                    inclusive_scan_28(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_74.as_pointer()),
                         ParameterObject::bind(__tmp_75.as_pointer()),
@@ -1304,13 +1308,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1334,7 +1338,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_77 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_78 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_79 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    exclusive_scan_28(
+                    exclusive_scan_29(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_77.as_pointer()),
                         ParameterObject::bind(__tmp_78.as_pointer()),
@@ -1345,13 +1349,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1375,7 +1379,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_80 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_81 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_82 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    exclusive_scan_29(
+                    exclusive_scan_30(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_80.as_pointer()),
                         ParameterObject::bind(__tmp_81.as_pointer()),
@@ -1387,13 +1391,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1417,7 +1421,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_83 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_84 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_85 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    transform_inclusive_scan_30(
+                    transform_inclusive_scan_31(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_83.as_pointer()),
                         ParameterObject::bind(__tmp_84.as_pointer()),
@@ -1436,13 +1440,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1466,7 +1470,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_86 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_87 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_88 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    transform_inclusive_scan_31(
+                    transform_inclusive_scan_32(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_86.as_pointer()),
                         ParameterObject::bind(__tmp_87.as_pointer()),
@@ -1486,13 +1490,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1516,7 +1520,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_89 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_90 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_91 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    transform_exclusive_scan_32(
+                    transform_exclusive_scan_33(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_89.as_pointer()),
                         ParameterObject::bind(__tmp_90.as_pointer()),
@@ -1536,13 +1540,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1566,7 +1570,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_92 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_93 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_94 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    partial_sum_33(
+                    partial_sum_34(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_92.as_pointer()),
                         ParameterObject::bind(__tmp_93.as_pointer()),
@@ -1576,13 +1580,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1606,7 +1610,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_95 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_96 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_97 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    partial_sum_34(
+                    partial_sum_35(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_95.as_pointer()),
                         ParameterObject::bind(__tmp_96.as_pointer()),
@@ -1625,13 +1629,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
     {
@@ -1655,7 +1659,7 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                     temporary!(__tmp_98 = Rc::new(RefCell::new((*v.borrow()).begin())));
                     temporary!(__tmp_99 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_100 = Rc::new(RefCell::new((*o.borrow()).begin())));
-                    adjacent_difference_35(
+                    adjacent_difference_36(
                         __v.as_pointer(),
                         ParameterObject::bind(__tmp_98.as_pointer()),
                         ParameterObject::bind(__tmp_99.as_pointer()),
@@ -1666,13 +1670,13 @@ pub fn run_20(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
             }
         };
         {
-            show_3(LvalueRef::bind(v.as_pointer()))
+            show_4(LvalueRef::bind(v.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(o.as_pointer()))
+            show_4(LvalueRef::bind(o.as_pointer()))
         };
         {
-            show_3(LvalueRef::bind(w.as_pointer()))
+            show_4(LvalueRef::bind(w.as_pointer()))
         };
     }
 }
@@ -1745,7 +1749,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            run_4(
+            run_5(
                 LvalueRef::bind(__tmp_101.as_pointer()),
                 LvalueRef::bind(__tmp_103.as_pointer()),
             )
@@ -1768,7 +1772,7 @@ fn main_0() -> i32 {
                 )
             );
             temporary!(__tmp_105 = Rc::new(RefCell::new(9)));
-            run_20(
+            run_21(
                 LvalueRef::bind(__tmp_104.as_pointer()),
                 LvalueRef::bind(__tmp_105.as_pointer()),
             )
@@ -1776,7 +1780,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn reduce_5(
+pub fn reduce_6(
     __return: Ptr<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -1817,7 +1821,7 @@ pub fn reduce_5(
     __return.write((*sum.borrow_mut()).take_chars());
     return;
 }
-pub fn reduce_21(
+pub fn reduce_22(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> i32 {
@@ -1838,7 +1842,7 @@ pub fn reduce_21(
     }
     return sum;
 }
-pub fn reduce_6(
+pub fn reduce_7(
     __return: Ptr<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -1866,7 +1870,7 @@ pub fn reduce_6(
     __return.write(init.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     return;
 }
-pub fn reduce_22(
+pub fn reduce_23(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     init: i32,
@@ -1897,7 +1901,7 @@ pub fn reduce_22(
     }
     return *init.borrow();
 }
-pub fn transform_reduce_7(
+pub fn transform_reduce_8(
     first1: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last1: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     first2: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -1939,7 +1943,7 @@ pub fn transform_reduce_7(
     }
     return *init.borrow();
 }
-pub fn transform_reduce_23(
+pub fn transform_reduce_24(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -1995,7 +1999,7 @@ pub fn transform_reduce_23(
     }
     return *init.borrow();
 }
-pub fn transform_reduce_8(
+pub fn transform_reduce_9(
     __return: Ptr<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2026,7 +2030,7 @@ pub fn transform_reduce_8(
     __return.write(init.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     return;
 }
-pub fn transform_reduce_24(
+pub fn transform_reduce_25(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     init: i32,
@@ -2068,7 +2072,7 @@ pub fn transform_reduce_24(
     }
     return *init.borrow();
 }
-pub fn transform_exclusive_scan_16(
+pub fn transform_exclusive_scan_17(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2109,7 +2113,7 @@ pub fn transform_exclusive_scan_16(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn transform_exclusive_scan_32(
+pub fn transform_exclusive_scan_33(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2160,7 +2164,7 @@ pub fn transform_exclusive_scan_32(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn transform_inclusive_scan_15(
+pub fn transform_inclusive_scan_16(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2199,7 +2203,7 @@ pub fn transform_inclusive_scan_15(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn transform_inclusive_scan_31(
+pub fn transform_inclusive_scan_32(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2249,7 +2253,7 @@ pub fn transform_inclusive_scan_31(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn transform_inclusive_scan_14(
+pub fn transform_inclusive_scan_15(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2308,7 +2312,7 @@ pub fn transform_inclusive_scan_14(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn transform_inclusive_scan_30(
+pub fn transform_inclusive_scan_31(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2373,7 +2377,7 @@ pub fn transform_inclusive_scan_30(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn exclusive_scan_13(
+pub fn exclusive_scan_14(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2411,7 +2415,7 @@ pub fn exclusive_scan_13(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn exclusive_scan_29(
+pub fn exclusive_scan_30(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2451,7 +2455,7 @@ pub fn exclusive_scan_29(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn exclusive_scan_12(
+pub fn exclusive_scan_13(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2504,7 +2508,7 @@ pub fn exclusive_scan_12(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn exclusive_scan_28(
+pub fn exclusive_scan_29(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2534,7 +2538,7 @@ pub fn exclusive_scan_28(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn inclusive_scan_11(
+pub fn inclusive_scan_12(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2570,7 +2574,7 @@ pub fn inclusive_scan_11(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn inclusive_scan_27(
+pub fn inclusive_scan_28(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2609,7 +2613,7 @@ pub fn inclusive_scan_27(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn inclusive_scan_10(
+pub fn inclusive_scan_11(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2665,7 +2669,7 @@ pub fn inclusive_scan_10(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn inclusive_scan_26(
+pub fn inclusive_scan_27(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2719,7 +2723,7 @@ pub fn inclusive_scan_26(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn inclusive_scan_9(
+pub fn inclusive_scan_10(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2788,7 +2792,7 @@ pub fn inclusive_scan_9(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn inclusive_scan_25(
+pub fn inclusive_scan_26(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2831,7 +2835,7 @@ pub fn inclusive_scan_25(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn partial_sum_17(
+pub fn partial_sum_18(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -2900,7 +2904,7 @@ pub fn partial_sum_17(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn partial_sum_33(
+pub fn partial_sum_34(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2943,7 +2947,7 @@ pub fn partial_sum_33(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn partial_sum_18(
+pub fn partial_sum_19(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -3010,7 +3014,7 @@ pub fn partial_sum_18(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn partial_sum_34(
+pub fn partial_sum_35(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -3064,7 +3068,7 @@ pub fn partial_sum_34(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn adjacent_difference_19(
+pub fn adjacent_difference_20(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -3125,7 +3129,7 @@ pub fn adjacent_difference_19(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn adjacent_difference_35(
+pub fn adjacent_difference_36(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -3181,4 +3185,19 @@ pub fn adjacent_difference_35(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

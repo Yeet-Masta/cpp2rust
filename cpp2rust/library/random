@@ -3,7 +3,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 // [rand]. The engines and most distributions generate the numbers of
-// libstdc++. Streams of engines and distributions are missing.
+// libstdc++, whose state they write in the same form too.
 #ifndef CPP2RUST_LIBRARY_RANDOM
 #define CPP2RUST_LIBRARY_RANDOM
 
@@ -13,13 +13,14 @@
 #include <cstdint>
 #include <cstdio>
 #include <initializer_list>
+#include <iosfwd>
 #include <limits>
 #include <string>
 #include <type_traits>
 #include <vector>
 
 // Not a system header, even if one includes it.
-# 23 "random"
+# 24 "random"
 namespace std {
 // [rand.util.seedseq]
 class seed_seq {
@@ -91,10 +92,53 @@ private:
   vector<uint32_t> values_;
 };
 
-template <class Seq, class Engine>
+// Enabled if Seq is a seed sequence, and not a seed or another engine.
+template <
+    class Seq, class Engine, class Uint, class = typename Seq::result_type,
+    class Generate = decltype(std::declval<Seq &>().generate(
+        std::declval<uint_least32_t *>(), std::declval<uint_least32_t *>()))>
 using __is_seed_seq =
-    __enable_if_t<is_class<Seq>::value && !is_same<Seq, Engine>::value &&
-                  !is_convertible<Seq, uint64_t>::value>;
+    __enable_if_t<is_void<Generate>::value && !is_same<Seq, Engine>::value &&
+                  is_unsigned<typename Seq::result_type>::value &&
+                  !is_convertible<Seq, Uint>::value>;
+
+// How the state of an engine or distribution is written to a stream, until the
+// object is destroyed.
+template <class Stream> class __write_format {
+public:
+  __write_format(Stream &stream, typename Stream::fmtflags flags)
+      : stream_(stream), flags_(stream.flags(flags | Stream::left)),
+        fill_(stream.fill(stream.widen(' '))), precision_(stream.precision()) {}
+  __write_format(Stream &stream, typename Stream::fmtflags flags, int precision)
+      : __write_format(stream, flags) {
+    stream.precision(precision);
+  }
+  __write_format(const __write_format &) = delete;
+  ~__write_format() {
+    stream_.flags(flags_);
+    stream_.fill(fill_);
+    stream_.precision(precision_);
+  }
+
+private:
+  Stream &stream_;
+  const typename Stream::fmtflags flags_;
+  const typename Stream::char_type fill_;
+  const streamsize precision_;
+};
+
+// And how it is read from one.
+template <class Stream> class __read_format {
+public:
+  explicit __read_format(Stream &stream)
+      : stream_(stream), flags_(stream.flags(Stream::dec | Stream::skipws)) {}
+  __read_format(const __read_format &) = delete;
+  ~__read_format() { stream_.flags(flags_); }
+
+private:
+  Stream &stream_;
+  const typename Stream::fmtflags flags_;
+};
 
 // [rand.eng.lcong]
 template <class Uint, Uint A, Uint C, Uint M> class linear_congruential_engine {
@@ -109,14 +153,16 @@ public:
 
   linear_congruential_engine() { seed(); }
   explicit linear_congruential_engine(Uint value) { seed(value); }
-  template <class Seq, class = __is_seed_seq<Seq, linear_congruential_engine>>
+  template <class Seq,
+            class = __is_seed_seq<Seq, linear_congruential_engine, Uint>>
   explicit linear_congruential_engine(Seq &seq) {
     seed(seq);
   }
   void seed(Uint value = default_seed) {
     x_ = __mod(C) == 0 && __mod(value) == 0 ? 1 : __mod(value);
   }
-  template <class Seq, class = __is_seed_seq<Seq, linear_congruential_engine>>
+  template <class Seq,
+            class = __is_seed_seq<Seq, linear_congruential_engine, Uint>>
   void seed(Seq &seq) {
     size_t words = 0;
     for (Uint m = M - 1; m != 0; m = static_cast<Uint>(m >> 16 >> 16)) {
@@ -153,6 +199,26 @@ public:
     return a.x_ == b.x_;
   }
 
+  friend bool operator!=(const linear_congruential_engine &x,
+                         const linear_congruential_engine &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const linear_congruential_engine &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(os, os.dec | os.fixed);
+    os << x.x_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, linear_congruential_engine &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    is >> x.x_;
+    return is;
+  }
+
 private:
   static Uint __mod(Uint value) {
     return M == 0 ? value : value % (M == 0 ? 1 : M);
@@ -187,7 +253,8 @@ public:
 
   mersenne_twister_engine() { seed(); }
   explicit mersenne_twister_engine(Uint value) { seed(value); }
-  template <class Seq, class = __is_seed_seq<Seq, mersenne_twister_engine>>
+  template <class Seq,
+            class = __is_seed_seq<Seq, mersenne_twister_engine, Uint>>
   explicit mersenne_twister_engine(Seq &seq) {
     seed(seq);
   }
@@ -199,7 +266,8 @@ public:
     }
     next_ = N;
   }
-  template <class Seq, class = __is_seed_seq<Seq, mersenne_twister_engine>>
+  template <class Seq,
+            class = __is_seed_seq<Seq, mersenne_twister_engine, Uint>>
   void seed(Seq &seq) {
     const size_t words = (W + 31) / 32;
     vector<uint_least32_t> values(N * words);
@@ -248,6 +316,32 @@ public:
     return a.next_ == b.next_;
   }
 
+  friend bool operator!=(const mersenne_twister_engine &x,
+                         const mersenne_twister_engine &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const mersenne_twister_engine &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(os, os.dec | os.fixed);
+    for (size_t i = 0; i < N; ++i) {
+      os << x.x_[i] << os.widen(' ');
+    }
+    os << x.next_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, mersenne_twister_engine &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    for (size_t i = 0; i < N; ++i) {
+      is >> x.x_[i];
+    }
+    is >> x.next_;
+    return is;
+  }
+
 private:
   void __generate() {
     const Uint lower = (Uint(1) << R) - 1;
@@ -289,6 +383,27 @@ public:
 
   subtract_with_carry_engine() { seed(); }
   explicit subtract_with_carry_engine(Uint value) { seed(value); }
+  template <class Seq,
+            class = __is_seed_seq<Seq, subtract_with_carry_engine, Uint>>
+  explicit subtract_with_carry_engine(Seq &seq) {
+    seed(seq);
+  }
+  template <class Seq,
+            class = __is_seed_seq<Seq, subtract_with_carry_engine, Uint>>
+  void seed(Seq &seq) {
+    const size_t words = (W + 31) / 32;
+    vector<uint_least32_t> values(R * words);
+    seq.generate(values.begin(), values.end());
+    for (size_t i = 0; i < R; ++i) {
+      Uint sum = 0;
+      for (size_t j = 0; j < words; ++j) {
+        sum += static_cast<Uint>(values[i * words + j]) << (32 * j);
+      }
+      x_[i] = sum & max();
+    }
+    carry_ = x_[R - 1] == 0 ? 1 : 0;
+    next_ = 0;
+  }
   void seed(Uint value = 0u) {
     linear_congruential_engine<uint_least32_t, 40014u, 0u, 2147483563u> values(
         value == 0u ? default_seed
@@ -318,6 +433,41 @@ public:
     return result;
   }
 
+  friend bool operator==(const subtract_with_carry_engine &x,
+                         const subtract_with_carry_engine &y) {
+    for (size_t i = 0; i < R; ++i) {
+      if (x.x_[i] != y.x_[i]) {
+        return false;
+      }
+    }
+    return x.carry_ == y.carry_ && x.next_ == y.next_;
+  }
+  friend bool operator!=(const subtract_with_carry_engine &x,
+                         const subtract_with_carry_engine &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const subtract_with_carry_engine &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(os, os.dec | os.fixed);
+    for (size_t i = 0; i < R; ++i) {
+      os << x.x_[i] << os.widen(' ');
+    }
+    os << x.carry_ << os.widen(' ') << x.next_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, subtract_with_carry_engine &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    for (size_t i = 0; i < R; ++i) {
+      is >> x.x_[i];
+    }
+    is >> x.carry_ >> x.next_;
+    return is;
+  }
+
 private:
   Uint x_[R];
   Uint carry_;
@@ -337,6 +487,17 @@ public:
   explicit discard_block_engine(const Engine &engine)
       : engine_(engine), used_(0) {}
   explicit discard_block_engine(result_type value) : engine_(value), used_(0) {}
+  explicit discard_block_engine(Engine &&engine)
+      : engine_(std::move(engine)), used_(0) {}
+  template <class Seq,
+            class = __is_seed_seq<Seq, discard_block_engine, result_type>>
+  explicit discard_block_engine(Seq &seq) : engine_(seq), used_(0) {}
+  template <class Seq,
+            class = __is_seed_seq<Seq, discard_block_engine, result_type>>
+  void seed(Seq &seq) {
+    engine_.seed(seq);
+    used_ = 0;
+  }
   void seed() {
     engine_.seed();
     used_ = 0;
@@ -360,6 +521,29 @@ public:
     return engine_();
   }
 
+  friend bool operator==(const discard_block_engine &x,
+                         const discard_block_engine &y) {
+    return x.engine_ == y.engine_ && x.used_ == y.used_;
+  }
+  friend bool operator!=(const discard_block_engine &x,
+                         const discard_block_engine &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const discard_block_engine &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(os, os.dec | os.fixed);
+    os << x.engine_ << os.widen(' ') << x.used_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, discard_block_engine &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    is >> x.engine_ >> x.used_;
+    return is;
+  }
+
 private:
   Engine engine_;
   size_t used_;
@@ -377,6 +561,20 @@ public:
     __initialize();
   }
   explicit shuffle_order_engine(result_type value) : engine_(value) {
+    __initialize();
+  }
+  explicit shuffle_order_engine(Engine &&engine) : engine_(std::move(engine)) {
+    __initialize();
+  }
+  template <class Seq,
+            class = __is_seed_seq<Seq, shuffle_order_engine, result_type>>
+  explicit shuffle_order_engine(Seq &seq) : engine_(seq) {
+    __initialize();
+  }
+  template <class Seq,
+            class = __is_seed_seq<Seq, shuffle_order_engine, result_type>>
+  void seed(Seq &seq) {
+    engine_.seed(seq);
     __initialize();
   }
   void seed() {
@@ -401,6 +599,42 @@ public:
     return y_;
   }
 
+  friend bool operator==(const shuffle_order_engine &x,
+                         const shuffle_order_engine &y) {
+    for (size_t i = 0; i < K; ++i) {
+      if (x.values_[i] != y.values_[i]) {
+        return false;
+      }
+    }
+    return x.engine_ == y.engine_ && x.y_ == y.y_;
+  }
+  friend bool operator!=(const shuffle_order_engine &x,
+                         const shuffle_order_engine &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const shuffle_order_engine &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(os, os.dec | os.fixed);
+    os << x.engine_;
+    for (size_t i = 0; i < K; ++i) {
+      os << os.widen(' ') << x.values_[i];
+    }
+    os << os.widen(' ') << x.y_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, shuffle_order_engine &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    is >> x.engine_;
+    for (size_t i = 0; i < K; ++i) {
+      is >> x.values_[i];
+    }
+    is >> x.y_;
+    return is;
+  }
+
 private:
   void __initialize() {
     for (size_t i = 0; i < K; ++i) {
@@ -411,6 +645,113 @@ private:
   Engine engine_;
   result_type values_[K];
   result_type y_;
+};
+
+template <class Engine, size_t W, class Uint> class independent_bits_engine {
+public:
+  typedef Uint result_type;
+  static constexpr Uint min() { return 0u; }
+  static constexpr Uint max() {
+    return static_cast<Uint>(~Uint(0)) >> (numeric_limits<Uint>::digits - W);
+  }
+
+  independent_bits_engine() {}
+  explicit independent_bits_engine(const Engine &engine) : engine_(engine) {}
+  explicit independent_bits_engine(Engine &&engine)
+      : engine_(std::move(engine)) {}
+  explicit independent_bits_engine(Uint value) : engine_(value) {}
+  template <class Seq,
+            class = __is_seed_seq<Seq, independent_bits_engine, Uint>>
+  explicit independent_bits_engine(Seq &seq) : engine_(seq) {}
+  void seed() { engine_.seed(); }
+  void seed(Uint value) { engine_.seed(value); }
+  template <class Seq,
+            class = __is_seed_seq<Seq, independent_bits_engine, Uint>>
+  void seed(Seq &seq) {
+    engine_.seed(seq);
+  }
+  void discard(unsigned long long n) {
+    for (; n != 0; --n) {
+      (*this)();
+    }
+  }
+  const Engine &base() const noexcept { return engine_; }
+  Uint operator()() {
+    typedef typename Engine::result_type generated;
+    typedef typename common_type<generated, Uint>::type wide;
+    const size_t digits = static_cast<size_t>(numeric_limits<wide>::digits);
+    const generated span = Engine::max() - Engine::min();
+    // The count of numbers that the engine generates, 0 if it is too big.
+    const generated range =
+        span < numeric_limits<generated>::max() ? span + 1 : 0;
+    size_t range_bits = static_cast<size_t>(numeric_limits<generated>::digits);
+    if (range != 0) {
+      range_bits = 0;
+      while ((range >> range_bits) > 1) {
+        ++range_bits;
+      }
+    }
+    // The result is of n numbers, the first n0 of w0 bits and the others of
+    // one more. Those from y0 or y1 on are rejected.
+    size_t n = (W + range_bits - 1) / range_bits;
+    size_t w0 = 0;
+    size_t n0 = 0;
+    wide y0 = 0;
+    wide y1 = 0;
+    while (true) {
+      w0 = W / n;
+      n0 = n - W % n;
+      y0 = w0 < digits ? (static_cast<wide>(range) >> w0) << w0 : 0;
+      y1 = w0 + 1 < digits ? (static_cast<wide>(range) >> (w0 + 1)) << (w0 + 1)
+                           : 0;
+      if (range == 0 || range - y0 <= y0 / n) {
+        break;
+      }
+      ++n;
+    }
+    wide sum = 0;
+    for (size_t k = 0; k < n; ++k) {
+      const size_t bits = k < n0 ? w0 : w0 + 1;
+      const wide limit = k < n0 ? y0 : y1;
+      wide u = 0;
+      do {
+        u = engine_() - Engine::min();
+      } while (limit != 0 && u >= limit);
+      if (bits < digits) {
+        sum = static_cast<wide>(sum << bits) +
+              (u & static_cast<wide>((static_cast<wide>(1) << bits) - 1));
+      } else {
+        sum = u;
+      }
+    }
+    return static_cast<Uint>(sum);
+  }
+  friend bool operator==(const independent_bits_engine &x,
+                         const independent_bits_engine &y) {
+    return x.engine_ == y.engine_;
+  }
+  friend bool operator!=(const independent_bits_engine &x,
+                         const independent_bits_engine &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const independent_bits_engine &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(os, os.dec | os.fixed);
+    os << x.engine_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, independent_bits_engine &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    is >> x.engine_;
+    return is;
+  }
+
+private:
+  Engine engine_;
 };
 
 typedef subtract_with_carry_engine<uint_fast32_t, 24, 10, 24> ranlux24_base;
@@ -518,6 +859,31 @@ public:
     return x.param_ == y.param_;
   }
 
+  friend bool operator!=(const uniform_real_distribution &x,
+                         const uniform_real_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const uniform_real_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.a() << os.widen(' ') << x.b();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, uniform_real_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real a = Real(0);
+    Real b = Real(0);
+    if (is >> a >> b) {
+      x.param(param_type(a, b));
+    }
+    return is;
+  }
+
 private:
   param_type param_;
 };
@@ -563,6 +929,30 @@ public:
     return x.param_ == y.param_;
   }
 
+  friend bool operator!=(const bernoulli_distribution &x,
+                         const bernoulli_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const bernoulli_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<double>::max_digits10);
+    os << x.p();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, bernoulli_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    double p = double(0);
+    if (is >> p) {
+      x.param(param_type(p));
+    }
+    return is;
+  }
+
 private:
   param_type param_;
 };
@@ -606,6 +996,30 @@ public:
   friend bool operator==(const exponential_distribution &x,
                          const exponential_distribution &y) {
     return x.param_ == y.param_;
+  }
+
+  friend bool operator!=(const exponential_distribution &x,
+                         const exponential_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const exponential_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.lambda();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, exponential_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real lambda = Real(0);
+    if (is >> lambda) {
+      x.param(param_type(lambda));
+    }
+    return is;
   }
 
 private:
@@ -672,7 +1086,38 @@ public:
   }
   friend bool operator==(const normal_distribution &x,
                          const normal_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.has_saved_ == y.has_saved_ &&
+           (!x.has_saved_ || x.saved_ == y.saved_);
+  }
+
+  friend bool operator!=(const normal_distribution &x,
+                         const normal_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const normal_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.mean() << os.widen(' ') << x.stddev() << os.widen(' ')
+       << x.has_saved_;
+    if (x.has_saved_) {
+      os << os.widen(' ') << x.saved_;
+    }
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, normal_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real mean = Real(0);
+    Real stddev = Real(0);
+    bool has_saved = false;
+    if (is >> mean >> stddev >> has_saved && (!has_saved || is >> x.saved_)) {
+      x.has_saved_ = has_saved;
+      x.param(param_type(mean, stddev));
+    }
+    return is;
   }
 
 private:
@@ -722,7 +1167,32 @@ public:
   }
   friend bool operator==(const lognormal_distribution &x,
                          const lognormal_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.normal_ == y.normal_;
+  }
+
+  friend bool operator!=(const lognormal_distribution &x,
+                         const lognormal_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const lognormal_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.m() << os.widen(' ') << x.s() << os.widen(' ') << x.normal_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, lognormal_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real m = Real(0);
+    Real s = Real(0);
+    if (is >> m >> s >> x.normal_) {
+      x.param(param_type(m, s));
+    }
+    return is;
   }
 
 private:
@@ -796,7 +1266,31 @@ public:
   }
   friend bool operator==(const gamma_distribution &x,
                          const gamma_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.normal_ == y.normal_;
+  }
+
+  friend bool operator!=(const gamma_distribution &x,
+                         const gamma_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const gamma_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.alpha() << os.widen(' ') << x.beta() << os.widen(' ') << x.normal_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, gamma_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real alpha = Real(0);
+    Real beta = Real(0);
+    if (is >> alpha >> beta >> x.normal_) {
+      x.param(param_type(alpha, beta));
+    }
+    return is;
   }
 
 private:
@@ -825,12 +1319,18 @@ public:
   };
 
   chi_squared_distribution() : chi_squared_distribution(Real(1)) {}
-  explicit chi_squared_distribution(Real n) : param_(n) {}
-  explicit chi_squared_distribution(const param_type &param) : param_(param) {}
+  explicit chi_squared_distribution(Real n)
+      : chi_squared_distribution(param_type(n)) {}
+  explicit chi_squared_distribution(const param_type &param)
+      : param_(param), gamma_(param.n() / Real(2)) {}
   void reset() { gamma_.reset(); }
   Real n() const { return param_.n(); }
   param_type param() const { return param_; }
-  void param(const param_type &param) { param_ = param; }
+  void param(const param_type &param) {
+ typedef typename gamma_distribution<Real>::param_type gamma_param;
+ param_ = param;
+ gamma_.param(gamma_param(param.n() / Real(2)));
+ }
   Real min() const { return Real(0); }
   Real max() const { return numeric_limits<Real>::max(); }
   template <class Generator> Real operator()(Generator &g) {
@@ -843,7 +1343,31 @@ public:
   }
   friend bool operator==(const chi_squared_distribution &x,
                          const chi_squared_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.gamma_ == y.gamma_;
+  }
+
+  friend bool operator!=(const chi_squared_distribution &x,
+                         const chi_squared_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const chi_squared_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.n() << os.widen(' ') << x.gamma_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, chi_squared_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real n = Real(0);
+    if (is >> n >> x.gamma_) {
+      x.param(param_type(n));
+    }
+    return is;
   }
 
 private:
@@ -901,6 +1425,30 @@ public:
     return x.param_ == y.param_;
   }
 
+  friend bool operator!=(const cauchy_distribution &x,
+                         const cauchy_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const cauchy_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.a() << os.widen(' ') << x.b();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, cauchy_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real a = Real(0);
+    Real b = Real(0);
+    if (is >> a >> b) {
+      x.param(param_type(a, b));
+    }
+    return is;
+  }
+
 private:
   param_type param_;
 };
@@ -928,8 +1476,10 @@ public:
   };
 
   fisher_f_distribution() : fisher_f_distribution(Real(1)) {}
-  explicit fisher_f_distribution(Real m, Real n = Real(1)) : param_(m, n) {}
-  explicit fisher_f_distribution(const param_type &param) : param_(param) {}
+  explicit fisher_f_distribution(Real m, Real n = Real(1))
+      : fisher_f_distribution(param_type(m, n)) {}
+  explicit fisher_f_distribution(const param_type &param)
+      : param_(param), x_(param.m() / Real(2)), y_(param.n() / Real(2)) {}
   void reset() {
     x_.reset();
     y_.reset();
@@ -952,7 +1502,32 @@ public:
   }
   friend bool operator==(const fisher_f_distribution &x,
                          const fisher_f_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.x_ == y.x_ && x.y_ == y.y_;
+  }
+
+  friend bool operator!=(const fisher_f_distribution &x,
+                         const fisher_f_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const fisher_f_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.m() << os.widen(' ') << x.n() << os.widen(' ') << x.x_
+       << os.widen(' ') << x.y_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, fisher_f_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real m = Real(0);
+    Real n = Real(0);
+    if (is >> m >> n >> x.x_ >> x.y_) {
+      x.param(param_type(m, n));
+    }
+    return is;
   }
 
 private:
@@ -982,8 +1557,10 @@ public:
   };
 
   student_t_distribution() : student_t_distribution(Real(1)) {}
-  explicit student_t_distribution(Real n) : param_(n) {}
-  explicit student_t_distribution(const param_type &param) : param_(param) {}
+  explicit student_t_distribution(Real n)
+      : student_t_distribution(param_type(n)) {}
+  explicit student_t_distribution(const param_type &param)
+      : param_(param), gamma_(param.n() / Real(2), Real(2)) {}
   void reset() {
     normal_.reset();
     gamma_.reset();
@@ -1005,7 +1582,32 @@ public:
   }
   friend bool operator==(const student_t_distribution &x,
                          const student_t_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.normal_ == y.normal_ &&
+           x.gamma_ == y.gamma_;
+  }
+
+  friend bool operator!=(const student_t_distribution &x,
+                         const student_t_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const student_t_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.n() << os.widen(' ') << x.normal_ << os.widen(' ') << x.gamma_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, student_t_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real n = Real(0);
+    if (is >> n >> x.normal_ >> x.gamma_) {
+      x.param(param_type(n));
+    }
+    return is;
   }
 
 private:
@@ -1059,6 +1661,30 @@ public:
     return x.param_ == y.param_;
   }
 
+  friend bool operator!=(const weibull_distribution &x,
+                         const weibull_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const weibull_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.a() << os.widen(' ') << x.b();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, weibull_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real a = Real(0);
+    Real b = Real(0);
+    if (is >> a >> b) {
+      x.param(param_type(a, b));
+    }
+    return is;
+  }
+
 private:
   param_type param_;
 };
@@ -1108,6 +1734,31 @@ public:
   friend bool operator==(const extreme_value_distribution &x,
                          const extreme_value_distribution &y) {
     return x.param_ == y.param_;
+  }
+
+  friend bool operator!=(const extreme_value_distribution &x,
+                         const extreme_value_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const extreme_value_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    os << x.a() << os.widen(' ') << x.b();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, extreme_value_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Real a = Real(0);
+    Real b = Real(0);
+    if (is >> a >> b) {
+      x.param(param_type(a, b));
+    }
+    return is;
   }
 
 private:
@@ -1160,6 +1811,30 @@ public:
   friend bool operator==(const geometric_distribution &x,
                          const geometric_distribution &y) {
     return x.param_ == y.param_;
+  }
+
+  friend bool operator!=(const geometric_distribution &x,
+                         const geometric_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const geometric_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<double>::max_digits10);
+    os << x.p();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, geometric_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    double p = double(0);
+    if (is >> p) {
+      x.param(param_type(p));
+    }
+    return is;
   }
 
 private:
@@ -1269,7 +1944,30 @@ public:
   }
   friend bool operator==(const poisson_distribution &x,
                          const poisson_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.normal_ == y.normal_;
+  }
+
+  friend bool operator!=(const poisson_distribution &x,
+                         const poisson_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const poisson_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<double>::max_digits10);
+    os << x.mean() << os.widen(' ') << x.normal_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, poisson_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    double mean = double(0);
+    if (is >> mean >> x.normal_) {
+      x.param(param_type(mean));
+    }
+    return is;
   }
 
 private:
@@ -1334,6 +2032,30 @@ public:
     return x.param_ == y.param_;
   }
 
+  friend bool operator!=(const binomial_distribution &x,
+                         const binomial_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const binomial_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<double>::max_digits10);
+    os << x.t() << os.widen(' ') << x.p();
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, binomial_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Int t = Int(0);
+    double p = double(0);
+    if (is >> t >> p) {
+      x.param(param_type(t, p));
+    }
+    return is;
+  }
+
 private:
   param_type param_;
 };
@@ -1362,9 +2084,10 @@ public:
 
   negative_binomial_distribution() : negative_binomial_distribution(Int(1)) {}
   explicit negative_binomial_distribution(Int k, double p = 0.5)
-      : param_(k, p) {}
+      : negative_binomial_distribution(param_type(k, p)) {}
   explicit negative_binomial_distribution(const param_type &param)
-      : param_(param) {}
+      : param_(param), gamma_(static_cast<double>(param.k()),
+                              (1.0 - param.p()) / param.p()) {}
   void reset() { gamma_.reset(); }
   Int k() const { return param_.k(); }
   double p() const { return param_.p(); }
@@ -1385,7 +2108,33 @@ public:
   }
   friend bool operator==(const negative_binomial_distribution &x,
                          const negative_binomial_distribution &y) {
-    return x.param_ == y.param_;
+    return x.param_ == y.param_ && x.gamma_ == y.gamma_;
+  }
+
+  friend bool operator!=(const negative_binomial_distribution &x,
+                         const negative_binomial_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const negative_binomial_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<double>::max_digits10);
+    os << x.k() << os.widen(' ') << x.p() << os.widen(' ') << x.gamma_;
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is,
+             negative_binomial_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    Int k = Int(0);
+    double p = double(0);
+    if (is >> k >> p >> x.gamma_) {
+      x.param(param_type(k, p));
+    }
+    return is;
   }
 
 private:
@@ -1424,6 +2173,9 @@ public:
     const vector<double> &__sums() const { return sums_; }
     friend bool operator==(const param_type &x, const param_type &y) {
       return x.weights_ == y.weights_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
     }
 
   private:
@@ -1482,9 +2234,440 @@ public:
     return static_cast<Int>(i);
   }
 
+  friend bool operator==(const discrete_distribution &x,
+                         const discrete_distribution &y) {
+    return x.param_ == y.param_;
+  }
+  friend bool operator!=(const discrete_distribution &x,
+                         const discrete_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os, const discrete_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<double>::max_digits10);
+    const vector<double> probabilities = x.probabilities();
+    os << probabilities.size();
+    for (size_t i = 0; i < probabilities.size(); ++i) {
+      os << os.widen(' ') << probabilities[i];
+    }
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is, discrete_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    size_t n = 0;
+    if (!(is >> n)) {
+      return is;
+    }
+    vector<double> probabilities;
+    for (; n != 0; --n) {
+      double p = 0;
+      if (!(is >> p)) {
+        return is;
+      }
+      probabilities.push_back(p);
+    }
+    x.param(param_type(probabilities.begin(), probabilities.end()));
+    return is;
+  }
+
 private:
   param_type param_;
 };
+
+template <class Real = double> class piecewise_constant_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef piecewise_constant_distribution distribution_type;
+    param_type() {}
+    template <class Bounds, class Weights>
+    param_type(Bounds first, Bounds last, Weights weights) {
+      while (first != last) {
+        bounds_.push_back(*first);
+        ++first;
+        if (first != last) {
+          densities_.push_back(static_cast<double>(*weights));
+          ++weights;
+        }
+      }
+      __initialize();
+    }
+    template <class Function>
+    param_type(initializer_list<Real> bounds, Function f) {
+      for (Real bound : bounds) {
+        if (!bounds_.empty()) {
+          densities_.push_back(f(Real(0.5) * (bounds_.back() + bound)));
+        }
+        bounds_.push_back(bound);
+      }
+      __initialize();
+    }
+    template <class Function>
+    param_type(size_t n, Real from, Real to, Function f) {
+      const size_t count = n == 0 ? 1 : n;
+      const Real delta = (to - from) / static_cast<Real>(count);
+      for (size_t i = 0; i <= count; ++i) {
+        bounds_.push_back(from + static_cast<Real>(i) * delta);
+        if (i < count) {
+          densities_.push_back(f(bounds_[i] + Real(0.5) * delta));
+        }
+      }
+      __initialize();
+    }
+    vector<Real> intervals() const {
+      if (bounds_.empty()) {
+        return {Real(0), Real(1)};
+      }
+      return bounds_;
+    }
+    vector<double> densities() const {
+      return densities_.empty() ? vector<double>(1, 1.0) : densities_;
+    }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.bounds_ == y.bounds_ && x.densities_ == y.densities_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    friend class piecewise_constant_distribution;
+    void __initialize() {
+      if (bounds_.size() < 2 || (bounds_.size() == 2 && bounds_[0] == Real(0) &&
+                                 bounds_[1] == Real(1))) {
+        bounds_.clear();
+        densities_.clear();
+        return;
+      }
+      double total = 0;
+      for (double density : densities_) {
+        total += density;
+      }
+      double sum = 0;
+      for (size_t i = 0; i < densities_.size(); ++i) {
+        densities_[i] /= total;
+        sum += densities_[i];
+        sums_.push_back(sum);
+        densities_[i] /= bounds_[i + 1] - bounds_[i];
+      }
+      sums_.back() = 1.0;
+    }
+    vector<Real> bounds_;
+    vector<double> densities_;
+    vector<double> sums_;
+  };
+
+  piecewise_constant_distribution() {}
+  template <class Bounds, class Weights>
+  piecewise_constant_distribution(Bounds first, Bounds last, Weights weights)
+      : param_(first, last, weights) {}
+  template <class Function>
+  piecewise_constant_distribution(initializer_list<Real> bounds, Function f)
+      : param_(bounds, f) {}
+  template <class Function>
+  piecewise_constant_distribution(size_t n, Real from, Real to, Function f)
+      : param_(n, from, to, f) {}
+  explicit piecewise_constant_distribution(const param_type &param)
+      : param_(param) {}
+  void reset() {}
+  vector<Real> intervals() const { return param_.intervals(); }
+  vector<double> densities() const { return param_.densities(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const {
+    return param_.bounds_.empty() ? Real(0) : param_.bounds_.front();
+  }
+  Real max() const {
+    return param_.bounds_.empty() ? Real(1) : param_.bounds_.back();
+  }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    const double p = std::__canonical<double>(g);
+    if (param.sums_.empty()) {
+      return p;
+    }
+    size_t i = 0;
+    while (param.sums_[i] < p) {
+      ++i;
+    }
+    const double before = i == 0 ? 0.0 : param.sums_[i - 1];
+    return param.bounds_[i] + (p - before) / param.densities_[i];
+  }
+  friend bool operator==(const piecewise_constant_distribution &x,
+                         const piecewise_constant_distribution &y) {
+    return x.param_ == y.param_;
+  }
+  friend bool operator!=(const piecewise_constant_distribution &x,
+                         const piecewise_constant_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const piecewise_constant_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    const vector<Real> bounds = x.intervals();
+    const vector<double> densities = x.densities();
+    os << bounds.size() - 1;
+    for (size_t i = 0; i < bounds.size(); ++i) {
+      os << os.widen(' ') << bounds[i];
+    }
+    for (size_t i = 0; i < densities.size(); ++i) {
+      os << os.widen(' ') << densities[i];
+    }
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is,
+             piecewise_constant_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    size_t n = 0;
+    if (!(is >> n)) {
+      return is;
+    }
+    vector<Real> bounds;
+    for (size_t i = 0; i <= n; ++i) {
+      Real bound = Real(0);
+      if (!(is >> bound)) {
+        return is;
+      }
+      bounds.push_back(bound);
+    }
+    vector<double> densities;
+    for (size_t i = 0; i < n; ++i) {
+      double density = 0;
+      if (!(is >> density)) {
+        return is;
+      }
+      densities.push_back(density);
+    }
+    x.param(param_type(bounds.begin(), bounds.end(), densities.begin()));
+    return is;
+  }
+
+private:
+  param_type param_;
+};
+
+template <class Real = double> class piecewise_linear_distribution {
+public:
+  typedef Real result_type;
+  class param_type {
+  public:
+    typedef piecewise_linear_distribution distribution_type;
+    param_type() {}
+    template <class Bounds, class Weights>
+    param_type(Bounds first, Bounds last, Weights weights) {
+      for (; first != last; ++first) {
+        bounds_.push_back(*first);
+        densities_.push_back(static_cast<double>(*weights));
+        ++weights;
+      }
+      __initialize();
+    }
+    template <class Function>
+    param_type(initializer_list<Real> bounds, Function f) {
+      for (Real bound : bounds) {
+        bounds_.push_back(bound);
+        densities_.push_back(f(bound));
+      }
+      __initialize();
+    }
+    template <class Function>
+    param_type(size_t n, Real from, Real to, Function f) {
+      const size_t count = n == 0 ? 1 : n;
+      const Real delta = (to - from) / static_cast<Real>(count);
+      for (size_t i = 0; i <= count; ++i) {
+        bounds_.push_back(from + static_cast<Real>(i) * delta);
+        densities_.push_back(f(bounds_[i] + delta));
+      }
+      __initialize();
+    }
+    vector<Real> intervals() const {
+      if (bounds_.empty()) {
+        return {Real(0), Real(1)};
+      }
+      return bounds_;
+    }
+    vector<double> densities() const {
+      return densities_.empty() ? vector<double>(2, 1.0) : densities_;
+    }
+    friend bool operator==(const param_type &x, const param_type &y) {
+      return x.bounds_ == y.bounds_ && x.densities_ == y.densities_;
+    }
+    friend bool operator!=(const param_type &x, const param_type &y) {
+      return !(x == y);
+    }
+
+  private:
+    friend class piecewise_linear_distribution;
+    void __initialize() {
+      if (bounds_.size() < 2 ||
+          (bounds_.size() == 2 && bounds_[0] == Real(0) &&
+           bounds_[1] == Real(1) && densities_[0] == densities_[1])) {
+        bounds_.clear();
+        densities_.clear();
+        return;
+      }
+      double sum = 0;
+      for (size_t i = 0; i + 1 < bounds_.size(); ++i) {
+        const Real delta = bounds_[i + 1] - bounds_[i];
+        sum += 0.5 * (densities_[i + 1] + densities_[i]) * delta;
+        sums_.push_back(sum);
+        slopes_.push_back((densities_[i + 1] - densities_[i]) / delta);
+      }
+      for (double &density : densities_) {
+        density /= sum;
+      }
+      for (size_t i = 0; i < sums_.size(); ++i) {
+        sums_[i] /= sum;
+        slopes_[i] /= sum;
+      }
+      sums_.back() = 1.0;
+    }
+    vector<Real> bounds_;
+    vector<double> densities_;
+    vector<double> sums_;
+    vector<double> slopes_;
+  };
+
+  piecewise_linear_distribution() {}
+  template <class Bounds, class Weights>
+  piecewise_linear_distribution(Bounds first, Bounds last, Weights weights)
+      : param_(first, last, weights) {}
+  template <class Function>
+  piecewise_linear_distribution(initializer_list<Real> bounds, Function f)
+      : param_(bounds, f) {}
+  template <class Function>
+  piecewise_linear_distribution(size_t n, Real from, Real to, Function f)
+      : param_(n, from, to, f) {}
+  explicit piecewise_linear_distribution(const param_type &param)
+      : param_(param) {}
+  void reset() {}
+  vector<Real> intervals() const { return param_.intervals(); }
+  vector<double> densities() const { return param_.densities(); }
+  param_type param() const { return param_; }
+  void param(const param_type &param) { param_ = param; }
+  Real min() const {
+    return param_.bounds_.empty() ? Real(0) : param_.bounds_.front();
+  }
+  Real max() const {
+    return param_.bounds_.empty() ? Real(1) : param_.bounds_.back();
+  }
+  template <class Generator> Real operator()(Generator &g) {
+    return (*this)(g, param_);
+  }
+  template <class Generator>
+  Real operator()(Generator &g, const param_type &param) {
+    const double p = std::__canonical<double>(g);
+    if (param.sums_.empty()) {
+      return p;
+    }
+    size_t i = 0;
+    while (param.sums_[i] < p) {
+      ++i;
+    }
+    const double before = i == 0 ? 0.0 : param.sums_[i - 1];
+    const double a = 0.5 * param.slopes_[i];
+    const double b = param.densities_[i];
+    const double rest = p - before;
+    Real x = param.bounds_[i];
+    if (a == 0) {
+      x += rest / b;
+    } else {
+      x += 0.5 * (std::sqrt(b * b + 4.0 * a * rest) - b) / a;
+    }
+    return x;
+  }
+  friend bool operator==(const piecewise_linear_distribution &x,
+                         const piecewise_linear_distribution &y) {
+    return x.param_ == y.param_;
+  }
+  friend bool operator!=(const piecewise_linear_distribution &x,
+                         const piecewise_linear_distribution &y) {
+    return !(x == y);
+  }
+  template <class CharT, class Traits>
+  friend basic_ostream<CharT, Traits> &
+  operator<<(basic_ostream<CharT, Traits> &os,
+             const piecewise_linear_distribution &x) {
+    __write_format<basic_ostream<CharT, Traits>> format(
+        os, os.scientific, numeric_limits<Real>::max_digits10);
+    const vector<Real> bounds = x.intervals();
+    const vector<double> densities = x.densities();
+    os << bounds.size() - 1;
+    for (size_t i = 0; i < bounds.size(); ++i) {
+      os << os.widen(' ') << bounds[i];
+    }
+    for (size_t i = 0; i < densities.size(); ++i) {
+      os << os.widen(' ') << densities[i];
+    }
+    return os;
+  }
+  template <class CharT, class Traits>
+  friend basic_istream<CharT, Traits> &
+  operator>>(basic_istream<CharT, Traits> &is,
+             piecewise_linear_distribution &x) {
+    __read_format<basic_istream<CharT, Traits>> format(is);
+    size_t n = 0;
+    if (!(is >> n)) {
+      return is;
+    }
+    vector<Real> bounds;
+    for (size_t i = 0; i <= n; ++i) {
+      Real bound = Real(0);
+      if (!(is >> bound)) {
+        return is;
+      }
+      bounds.push_back(bound);
+    }
+    vector<double> densities;
+    for (size_t i = 0; i < n + 1; ++i) {
+      double density = 0;
+      if (!(is >> density)) {
+        return is;
+      }
+      densities.push_back(density);
+    }
+    x.param(param_type(bounds.begin(), bounds.end(), densities.begin()));
+    return is;
+  }
+
+private:
+  param_type param_;
+};
+
+// The integer distribution is in bits/uniform_int_dist.h, without streams.
+template <class CharT, class Traits, class Int>
+basic_ostream<CharT, Traits> &
+operator<<(basic_ostream<CharT, Traits> &os,
+           const uniform_int_distribution<Int> &x) {
+  __write_format<basic_ostream<CharT, Traits>> format(os, os.scientific);
+  os << x.a() << os.widen(' ') << x.b();
+  return os;
+}
+template <class CharT, class Traits, class Int>
+basic_istream<CharT, Traits> &operator>>(basic_istream<CharT, Traits> &is,
+                                         uniform_int_distribution<Int> &x) {
+  typedef typename uniform_int_distribution<Int>::param_type param_type;
+  __read_format<basic_istream<CharT, Traits>> format(is);
+  Int a = 0;
+  Int b = 0;
+  if (is >> a >> b) {
+    x.param(param_type(a, b));
+  }
+  return is;
+}
 } // namespace std
 #endif
 #endif

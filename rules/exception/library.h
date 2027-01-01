@@ -5,6 +5,7 @@
 // rules/algorithm/library.h. The throwing_ ones replace those that have a rule
 // in a program that catches exceptions.
 #include <any>
+#include <cstdlib>
 #include <cstring>
 #include <exception>
 #include <functional>
@@ -96,6 +97,35 @@ template <class = void>
 [[noreturn]] void throwing___throw_bad_array_new_length() {
   throw std::bad_array_new_length();
 }
+// The length of an array of T that is allocated.
+template <class T> size_t checked_array_size(size_t n) {
+  if (n > static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(T)) {
+    throwing___throw_bad_array_new_length();
+  }
+  if (n * sizeof(T) >> 47 != 0) {
+    throwing___throw_bad_alloc();
+  }
+  return n;
+}
+
+// [new.delete.single]
+template <class = void> void *throwing_operator_New(size_t size) {
+  while (true) {
+    void *p = size >> 47 == 0 ? std::malloc(size != 0 ? size : 1) : nullptr;
+    if (p != nullptr) {
+      return p;
+    }
+    std::new_handler handler = std::get_new_handler();
+    if (handler == nullptr) {
+      throwing___throw_bad_alloc();
+    }
+    handler();
+  }
+}
+template <class = void> void *throwing_operator_Array_New(size_t size) {
+  return throwing_operator_New(size);
+}
+
 template <class = void> [[noreturn]] void throwing___throw_bad_cast() {
   throw std::bad_cast();
 }

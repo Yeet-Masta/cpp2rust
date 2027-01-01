@@ -2,11 +2,12 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// [variant]: the value is on the heap, as in optional.
+// [variant].
 #ifndef CPP2RUST_LIBRARY_VARIANT
 #define CPP2RUST_LIBRARY_VARIANT
 
 #if __cplusplus >= 201703L
+#include <bits/cpp2rust_construct.h>
 #include <bits/functional_hash.h>
 #include <bits/invoke.h>
 #include <compare>
@@ -22,7 +23,7 @@ namespace std _GLIBCXX_VISIBILITY(default) {
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 26 "variant"
+# 27 "variant"
 namespace std {
 class bad_variant_access : public exception {
 public:
@@ -123,44 +124,127 @@ struct __cpp2rust_is_in_place<in_place_index_t<I>> : true_type {};
 
 // What a special member function takes for its class if the alternatives don't
 // support it, which makes it another function. The implicit one that takes its
-// place is deleted, as that of the alternatives is.
+// place is deleted, as that of the alternatives is, or trivial.
 struct __cpp2rust_unusable {
   __cpp2rust_unusable(int, int, int);
 };
 
-// One pointer for each alternative, all null but the one with the value.
-template <size_t I, class... Ts> struct __cpp2rust_alternatives {
-  __cpp2rust_alternatives() {}
-  __cpp2rust_alternatives(const __cpp2rust_alternatives &) = delete;
-  __cpp2rust_alternatives &operator=(const __cpp2rust_alternatives &) = delete;
-};
-template <size_t I, class T, class... Ts>
-struct __cpp2rust_alternatives<I, T, Ts...>
-    : __cpp2rust_alternatives<I + 1, Ts...> {
-  T *value;
+template <class T>
+inline constexpr bool __cpp2rust_is_trivial_alternative =
+    is_trivially_copy_constructible_v<T> &&
+    is_trivially_move_constructible_v<T> && is_trivially_copy_assignable_v<T> &&
+    is_trivially_move_assignable_v<T> && is_trivially_destructible_v<T>;
 
-  __cpp2rust_alternatives() : value(nullptr) {}
-};
-template <size_t I, class T>
-struct __cpp2rust_alternatives<I, T> : __cpp2rust_alternatives<I + 1> {
-  T *value;
+// One of the alternatives, or none.
+template <bool TriviallyDestroyed, class... Ts> union __cpp2rust_union {};
+template <class T, class... Ts> union __cpp2rust_union<true, T, Ts...> {
+  char none;
+  T first;
+  __cpp2rust_union<true, Ts...> rest;
 
-  __cpp2rust_alternatives() : value(nullptr) {}
+  constexpr __cpp2rust_union() noexcept : none() {}
+  template <class... Args>
+  constexpr explicit __cpp2rust_union(in_place_index_t<0>, Args &&...args)
+      : first(std::forward<Args>(args)...) {}
+  template <size_t I, class... Args>
+  constexpr explicit __cpp2rust_union(in_place_index_t<I>, Args &&...args)
+      : rest(in_place_index<I - 1>, std::forward<Args>(args)...) {}
 };
-template <size_t I, class T, class... Ts>
-T *&__cpp2rust_alternative(__cpp2rust_alternatives<I, T, Ts...> &all) noexcept {
-  return all.value;
+template <class T, class... Ts> union __cpp2rust_union<false, T, Ts...> {
+  char none;
+  T first;
+  __cpp2rust_union<false, Ts...> rest;
+
+  constexpr __cpp2rust_union() noexcept : none() {}
+  template <class... Args>
+  constexpr explicit __cpp2rust_union(in_place_index_t<0>, Args &&...args)
+      : first(std::forward<Args>(args)...) {}
+  template <size_t I, class... Args>
+  constexpr explicit __cpp2rust_union(in_place_index_t<I>, Args &&...args)
+      : rest(in_place_index<I - 1>, std::forward<Args>(args)...) {}
+  _GLIBCXX20_CONSTEXPR ~__cpp2rust_union() {}
+};
+
+template <size_t I, class U>
+constexpr auto &__cpp2rust_alternative(U &all) noexcept {
+  if constexpr (I == 0) {
+    return all.first;
+  } else {
+    return std::__cpp2rust_alternative<I - 1>(all.rest);
+  }
 }
-template <size_t I, class T, class... Ts>
-T *__cpp2rust_alternative(
-    const __cpp2rust_alternatives<I, T, Ts...> &all) noexcept {
-  return all.value;
-}
 
-template <class... Ts> class variant {
+template <bool TriviallyDestroyed, class... Ts>
+struct __cpp2rust_variant_storage {
+  typedef conditional_t<(sizeof...(Ts) < 256), unsigned char, unsigned short>
+      __index_type;
+
+  __cpp2rust_union<true, Ts...> __all;
+  __index_type __index;
+
+  constexpr __cpp2rust_variant_storage() noexcept
+      : __all(), __index(static_cast<__index_type>(variant_npos)) {}
+  template <size_t I, class... Args>
+  constexpr explicit __cpp2rust_variant_storage(in_place_index_t<I> index,
+                                                Args &&...args)
+      : __all(index, std::forward<Args>(args)...), __index(I) {}
+
+  // Leaves no value.
+  constexpr void __reset() {
+    __index = static_cast<__index_type>(variant_npos);
+  }
+};
+template <class... Ts> struct __cpp2rust_variant_storage<false, Ts...> {
+  typedef conditional_t<(sizeof...(Ts) < 256), unsigned char, unsigned short>
+      __index_type;
+
+  __cpp2rust_union<false, Ts...> __all;
+  __index_type __index;
+
+  constexpr __cpp2rust_variant_storage() noexcept
+      : __all(), __index(static_cast<__index_type>(variant_npos)) {}
+  template <size_t I, class... Args>
+  constexpr explicit __cpp2rust_variant_storage(in_place_index_t<I> index,
+                                                Args &&...args)
+      : __all(index, std::forward<Args>(args)...), __index(I) {}
+  __cpp2rust_variant_storage(const __cpp2rust_variant_storage &) = delete;
+  __cpp2rust_variant_storage &
+  operator=(const __cpp2rust_variant_storage &) = delete;
+  _GLIBCXX20_CONSTEXPR ~__cpp2rust_variant_storage() { __reset(); }
+
+  _GLIBCXX20_CONSTEXPR void __reset() { __destroy<0>(); }
+
+  template <size_t I> _GLIBCXX20_CONSTEXPR void __destroy() {
+    if constexpr (I < sizeof...(Ts)) {
+      if (__index == I) {
+        using T = typename __cpp2rust_nth<I, Ts...>::type;
+        __index = static_cast<__index_type>(variant_npos);
+        std::__cpp2rust_alternative<I>(__all).~T();
+      } else {
+        __destroy<I + 1>();
+      }
+    }
+  }
+};
+
+template <class... Ts>
+class variant : public __cpp2rust_variant_storage<
+                    (is_trivially_destructible_v<Ts> && ...), Ts...> {
+  typedef __cpp2rust_variant_storage<(is_trivially_destructible_v<Ts> && ...),
+                                     Ts...>
+      __storage;
+  typedef typename __storage::__index_type __index_type;
+
+public:
+  using __storage::__all;
+  using __storage::__index;
+
+private:
   static_assert(sizeof...(Ts) > 0 && (!is_reference_v<Ts> && ...) &&
                 (!is_array_v<Ts> && ...) && (!is_void_v<Ts> && ...));
 
+  static constexpr bool __trivial =
+      (__cpp2rust_is_trivial_alternative<Ts> && ...);
   static constexpr bool __copies = (is_copy_constructible_v<Ts> && ...);
   static constexpr bool __moves = (is_move_constructible_v<Ts> && ...);
   static constexpr bool __copy_assigns =
@@ -174,19 +258,17 @@ public:
       enable_if_t<is_void_v<D> && is_default_constructible_v<
                                       typename __cpp2rust_nth<0, Ts...>::type>,
                   int> = 0>
-  variant() noexcept(is_nothrow_default_constructible_v<
-                     typename __cpp2rust_nth<0, Ts...>::type>)
-      : __all(), index_(0) {
-    std::__cpp2rust_alternative<0>(__all) =
-        new typename __cpp2rust_nth<0, Ts...>::type();
-  }
-  variant(const conditional_t<__copies, variant, __cpp2rust_unusable> &other)
-      : __all(), index_(other.index_) {
+  constexpr variant() noexcept(is_nothrow_default_constructible_v<
+                               typename __cpp2rust_nth<0, Ts...>::type>)
+      : __storage(in_place_index<0>) {}
+  _GLIBCXX20_CONSTEXPR variant(
+      const conditional_t<!__trivial && __copies, variant, __cpp2rust_unusable>
+          &other) {
     __copy<0>(other);
   }
-  variant(conditional_t<__moves, variant, __cpp2rust_unusable>
-              &&other) noexcept((is_nothrow_move_constructible_v<Ts> && ...))
-      : __all(), index_(other.index_) {
+  _GLIBCXX20_CONSTEXPR
+  variant(conditional_t<!__trivial && __moves, variant, __cpp2rust_unusable>
+              &&other) noexcept((is_nothrow_move_constructible_v<Ts> && ...)) {
     __move<0>(other);
   }
   template <
@@ -199,75 +281,62 @@ public:
       enable_if_t<
           is_constructible_v<typename __cpp2rust_nth<I, Ts...>::type, U>, int> =
           0>
-  variant(U &&value) noexcept(
+  constexpr variant(U &&value) noexcept(
       is_nothrow_constructible_v<typename __cpp2rust_nth<I, Ts...>::type, U>)
-      : __all(), index_(I) {
-    std::__cpp2rust_alternative<I>(__all) =
-        new typename __cpp2rust_nth<I, Ts...>::type(std::forward<U>(value));
-  }
+      : __storage(in_place_index<I>, std::forward<U>(value)) {}
   template <class T, class... Args,
             enable_if_t<__cpp2rust_count<T, Ts...> == 1 &&
                             is_constructible_v<T, Args...>,
                         int> = 0>
-  explicit variant(in_place_type_t<T>, Args &&...args)
-      : __all(), index_(std::__cpp2rust_index_among<T, Ts...>()) {
-    std::__cpp2rust_alternative<std::__cpp2rust_index_among<T, Ts...>()>(
-        __all) = new T(std::forward<Args>(args)...);
-  }
+  constexpr explicit variant(in_place_type_t<T>, Args &&...args)
+      : __storage(in_place_index<std::__cpp2rust_index_among<T, Ts...>()>,
+                  std::forward<Args>(args)...) {}
   template <
       class T, class U, class... Args,
       enable_if_t<__cpp2rust_count<T, Ts...> == 1 &&
                       is_constructible_v<T, initializer_list<U> &, Args...>,
                   int> = 0>
-  explicit variant(in_place_type_t<T>, initializer_list<U> list, Args &&...args)
-      : __all(), index_(std::__cpp2rust_index_among<T, Ts...>()) {
-    std::__cpp2rust_alternative<std::__cpp2rust_index_among<T, Ts...>()>(
-        __all) = new T(list, std::forward<Args>(args)...);
-  }
+  constexpr explicit variant(in_place_type_t<T>, initializer_list<U> list,
+                             Args &&...args)
+      : __storage(in_place_index<std::__cpp2rust_index_among<T, Ts...>()>, list,
+                  std::forward<Args>(args)...) {}
   template <
       size_t I, class... Args,
       enable_if_t<(I < sizeof...(Ts)) &&
                       is_constructible_v<
                           typename __cpp2rust_nth<I, Ts...>::type, Args...>,
                   int> = 0>
-  explicit variant(in_place_index_t<I>, Args &&...args) : __all(), index_(I) {
-    std::__cpp2rust_alternative<I>(__all) = new
-        typename __cpp2rust_nth<I, Ts...>::type(std::forward<Args>(args)...);
-  }
+  constexpr explicit variant(in_place_index_t<I>, Args &&...args)
+      : __storage(in_place_index<I>, std::forward<Args>(args)...) {}
   template <size_t I, class U, class... Args,
             enable_if_t<
                 (I < sizeof...(Ts)) &&
                     is_constructible_v<typename __cpp2rust_nth<I, Ts...>::type,
                                        initializer_list<U> &, Args...>,
                 int> = 0>
-  explicit variant(in_place_index_t<I>, initializer_list<U> list,
-                   Args &&...args)
-      : __all(), index_(I) {
-    std::__cpp2rust_alternative<I>(__all) = new
-        typename __cpp2rust_nth<I, Ts...>::type(list,
-                                                std::forward<Args>(args)...);
-  }
-  ~variant() { __destroy<0>(); }
+  constexpr explicit variant(in_place_index_t<I>, initializer_list<U> list,
+                             Args &&...args)
+      : __storage(in_place_index<I>, list, std::forward<Args>(args)...) {}
 
-  variant &operator=(const conditional_t<__copy_assigns, variant,
-                                         __cpp2rust_unusable> &other) {
-    if (index_ == other.index_) {
+  _GLIBCXX20_CONSTEXPR variant &
+  operator=(const conditional_t<!__trivial && __copy_assigns, variant,
+                                __cpp2rust_unusable> &other) {
+    if (__index == other.__index) {
       __assign<0>(other);
     } else {
       __emplace_copy<0>(other);
     }
     return *this;
   }
-  variant &
-  operator=(conditional_t<__move_assigns, variant, __cpp2rust_unusable> &&
-                other) noexcept((is_nothrow_move_constructible_v<Ts> && ...) &&
-                                (is_nothrow_move_assignable_v<Ts> && ...)) {
-    if (index_ == other.index_) {
+  _GLIBCXX20_CONSTEXPR variant &operator=(
+      conditional_t<!__trivial && __move_assigns, variant, __cpp2rust_unusable>
+          &&other) noexcept((is_nothrow_move_constructible_v<Ts> && ...) &&
+                            (is_nothrow_move_assignable_v<Ts> && ...)) {
+    if (__index == other.__index) {
       __assign_moved<0>(other);
     } else {
-      __destroy<0>();
+      __reset();
       __move<0>(other);
-      index_ = other.index_;
     }
     return *this;
   }
@@ -280,12 +349,12 @@ public:
           is_constructible_v<typename __cpp2rust_nth<I, Ts...>::type, U> &&
               is_assignable_v<typename __cpp2rust_nth<I, Ts...>::type &, U>,
           int> = 0>
-  variant &operator=(U &&value) noexcept(
+  _GLIBCXX20_CONSTEXPR variant &operator=(U &&value) noexcept(
       is_nothrow_constructible_v<typename __cpp2rust_nth<I, Ts...>::type, U> &&
       is_nothrow_assignable_v<typename __cpp2rust_nth<I, Ts...>::type &, U>) {
     using T = typename __cpp2rust_nth<I, Ts...>::type;
-    if (index_ == I) {
-      *std::__cpp2rust_alternative<I>(__all) = std::forward<U>(value);
+    if (__index == I) {
+      std::__cpp2rust_alternative<I>(__all) = std::forward<U>(value);
     } else if constexpr (is_nothrow_constructible_v<T, U> ||
                          !is_nothrow_move_constructible_v<T>) {
       emplace<I>(std::forward<U>(value));
@@ -299,32 +368,28 @@ public:
             enable_if_t<is_constructible_v<
                             typename __cpp2rust_nth<I, Ts...>::type, Args...>,
                         int> = 0>
-  typename __cpp2rust_nth<I, Ts...>::type &emplace(Args &&...args) {
-    __destroy<0>();
-    std::__cpp2rust_alternative<I>(__all) = new
-        typename __cpp2rust_nth<I, Ts...>::type(std::forward<Args>(args)...);
-    index_ = I;
-    return *std::__cpp2rust_alternative<I>(__all);
+  _GLIBCXX20_CONSTEXPR typename __cpp2rust_nth<I, Ts...>::type &
+  emplace(Args &&...args) {
+    __reset();
+    __construct<I>(std::forward<Args>(args)...);
+    return std::__cpp2rust_alternative<I>(__all);
   }
   template <
       size_t I, class U, class... Args,
       enable_if_t<is_constructible_v<typename __cpp2rust_nth<I, Ts...>::type,
                                      initializer_list<U> &, Args...>,
                   int> = 0>
-  typename __cpp2rust_nth<I, Ts...>::type &emplace(initializer_list<U> list,
-                                                   Args &&...args) {
-    __destroy<0>();
-    std::__cpp2rust_alternative<I>(__all) = new
-        typename __cpp2rust_nth<I, Ts...>::type(list,
-                                                std::forward<Args>(args)...);
-    index_ = I;
-    return *std::__cpp2rust_alternative<I>(__all);
+  _GLIBCXX20_CONSTEXPR typename __cpp2rust_nth<I, Ts...>::type &
+  emplace(initializer_list<U> list, Args &&...args) {
+    __reset();
+    __construct<I>(list, std::forward<Args>(args)...);
+    return std::__cpp2rust_alternative<I>(__all);
   }
   template <class T, class... Args,
             enable_if_t<__cpp2rust_count<T, Ts...> == 1 &&
                             is_constructible_v<T, Args...>,
                         int> = 0>
-  T &emplace(Args &&...args) {
+  _GLIBCXX20_CONSTEXPR T &emplace(Args &&...args) {
     return emplace<std::__cpp2rust_index_among<T, Ts...>()>(
         std::forward<Args>(args)...);
   }
@@ -333,176 +398,187 @@ public:
       enable_if_t<__cpp2rust_count<T, Ts...> == 1 &&
                       is_constructible_v<T, initializer_list<U> &, Args...>,
                   int> = 0>
-  T &emplace(initializer_list<U> list, Args &&...args) {
+  _GLIBCXX20_CONSTEXPR T &emplace(initializer_list<U> list, Args &&...args) {
     return emplace<std::__cpp2rust_index_among<T, Ts...>()>(
         list, std::forward<Args>(args)...);
   }
 
-  bool valueless_by_exception() const noexcept {
-    return index_ == variant_npos;
+  constexpr bool valueless_by_exception() const noexcept {
+    return __index == static_cast<__index_type>(variant_npos);
   }
-  size_t index() const noexcept { return index_; }
+  constexpr size_t index() const noexcept {
+    return valueless_by_exception() ? variant_npos : __index;
+  }
 
-  void swap(variant &other) noexcept((is_nothrow_move_constructible_v<Ts> &&
-                                      ...) &&
-                                     (is_nothrow_swappable_v<Ts> && ...)) {
-    if (index_ == other.index_) {
+  _GLIBCXX20_CONSTEXPR void
+  swap(variant &other) noexcept((is_nothrow_move_constructible_v<Ts> && ...) &&
+                                (is_nothrow_swappable_v<Ts> && ...)) {
+    if (__index == other.__index) {
       __swap<0>(other);
     } else {
       variant moved(std::move(other));
-      other.__destroy<0>();
+      other.__reset();
       other.__move<0>(*this);
-      other.index_ = index_;
-      __destroy<0>();
+      __reset();
       __move<0>(moved);
-      index_ = moved.index_;
     }
   }
-
-  __cpp2rust_alternatives<0, Ts...> __all;
 
 private:
-  // Leaves no value.
-  template <size_t I> void __destroy() {
-    if constexpr (I < sizeof...(Ts)) {
-      if (index_ == I) {
-        index_ = variant_npos;
-        delete std::__cpp2rust_alternative<I>(__all);
-        std::__cpp2rust_alternative<I>(__all) = nullptr;
-      } else {
-        __destroy<I + 1>();
-      }
+  template <class... Us> friend class variant;
+  using __storage::__reset;
+
+  // There is no value.
+  template <size_t I, class... Args>
+  _GLIBCXX20_CONSTEXPR void __construct(Args &&...args) {
+    using T = typename __cpp2rust_nth<I, Ts...>::type;
+#if __cplusplus >= 202002L
+    if (std::__is_constant_evaluated()) {
+      std::construct_at(std::__addressof(__all), in_place_index<I>,
+                        std::forward<Args>(args)...);
+      __index = I;
+      return;
     }
+#endif
+    std::__cpp2rust_construct(
+        const_cast<remove_cv_t<T> &>(std::__cpp2rust_alternative<I>(__all)),
+        std::forward<Args>(args)...);
+    __index = I;
   }
   // Those that follow select the alternative of the other variant.
-  template <size_t I> void __copy(const variant &other) {
+  template <size_t I> _GLIBCXX20_CONSTEXPR void __copy(const variant &other) {
     if constexpr (I < sizeof...(Ts)) {
-      if (other.index_ == I) {
-        std::__cpp2rust_alternative<I>(__all) =
-            new typename __cpp2rust_nth<I, Ts...>::type(
-                *std::__cpp2rust_alternative<I>(other.__all));
+      if (other.__index == I) {
+        __construct<I>(std::__cpp2rust_alternative<I>(other.__all));
       } else {
         __copy<I + 1>(other);
       }
     }
   }
-  template <size_t I> void __move(variant &other) {
+  template <size_t I> _GLIBCXX20_CONSTEXPR void __move(variant &other) {
     if constexpr (I < sizeof...(Ts)) {
-      if (other.index_ == I) {
-        std::__cpp2rust_alternative<I>(__all) =
-            new typename __cpp2rust_nth<I, Ts...>::type(
-                std::move(*std::__cpp2rust_alternative<I>(other.__all)));
+      if (other.__index == I) {
+        __construct<I>(std::move(std::__cpp2rust_alternative<I>(other.__all)));
       } else {
         __move<I + 1>(other);
       }
     }
   }
-  template <size_t I> void __emplace_copy(const variant &other) {
+  template <size_t I>
+  _GLIBCXX20_CONSTEXPR void __emplace_copy(const variant &other) {
     if constexpr (I < sizeof...(Ts)) {
       using T = typename __cpp2rust_nth<I, Ts...>::type;
-      if (other.index_ != I) {
+      if (other.__index != I) {
         __emplace_copy<I + 1>(other);
       } else if constexpr (is_nothrow_copy_constructible_v<T> ||
                            !is_nothrow_move_constructible_v<T>) {
-        emplace<I>(*std::__cpp2rust_alternative<I>(other.__all));
+        emplace<I>(std::__cpp2rust_alternative<I>(other.__all));
       } else {
-        emplace<I>(T(*std::__cpp2rust_alternative<I>(other.__all)));
+        emplace<I>(T(std::__cpp2rust_alternative<I>(other.__all)));
       }
     } else {
-      __destroy<0>();
+      __reset();
     }
   }
-  template <size_t I> void __assign(const variant &other) {
+  template <size_t I> _GLIBCXX20_CONSTEXPR void __assign(const variant &other) {
     if constexpr (I < sizeof...(Ts)) {
-      if (index_ == I) {
-        *std::__cpp2rust_alternative<I>(__all) =
-            *std::__cpp2rust_alternative<I>(other.__all);
+      if (__index == I) {
+        std::__cpp2rust_alternative<I>(__all) =
+            std::__cpp2rust_alternative<I>(other.__all);
       } else {
         __assign<I + 1>(other);
       }
     }
   }
-  template <size_t I> void __assign_moved(variant &other) {
+  template <size_t I> _GLIBCXX20_CONSTEXPR void __assign_moved(variant &other) {
     if constexpr (I < sizeof...(Ts)) {
-      if (index_ == I) {
-        *std::__cpp2rust_alternative<I>(__all) =
-            std::move(*std::__cpp2rust_alternative<I>(other.__all));
+      if (__index == I) {
+        std::__cpp2rust_alternative<I>(__all) =
+            std::move(std::__cpp2rust_alternative<I>(other.__all));
       } else {
         __assign_moved<I + 1>(other);
       }
     }
   }
-  template <size_t I> void __swap(variant &other) {
+  template <size_t I> _GLIBCXX20_CONSTEXPR void __swap(variant &other) {
     if constexpr (I < sizeof...(Ts)) {
-      if (index_ == I) {
+      if (__index == I) {
         using std::swap;
-        swap(*std::__cpp2rust_alternative<I>(__all),
-             *std::__cpp2rust_alternative<I>(other.__all));
+        swap(std::__cpp2rust_alternative<I>(__all),
+             std::__cpp2rust_alternative<I>(other.__all));
       } else {
         __swap<I + 1>(other);
       }
     }
   }
-
-  size_t index_;
 };
 
 // [variant.get].
 template <class T, class... Ts>
-bool holds_alternative(const variant<Ts...> &v) noexcept {
+constexpr bool holds_alternative(const variant<Ts...> &v) noexcept {
   static_assert(__cpp2rust_count<T, Ts...> == 1);
   return v.index() == std::__cpp2rust_index_among<T, Ts...>();
 }
 
 template <size_t I, class... Ts>
-typename __cpp2rust_nth<I, Ts...>::type &get(variant<Ts...> &v) {
+constexpr typename __cpp2rust_nth<I, Ts...>::type &get(variant<Ts...> &v) {
   if (v.index() != I) {
     __throw_bad_variant_access();
   }
-  return *std::__cpp2rust_alternative<I>(v.__all);
+  return std::__cpp2rust_alternative<I>(v.__all);
 }
 template <size_t I, class... Ts>
-const typename __cpp2rust_nth<I, Ts...>::type &get(const variant<Ts...> &v) {
+constexpr const typename __cpp2rust_nth<I, Ts...>::type &
+get(const variant<Ts...> &v) {
   if (v.index() != I) {
     __throw_bad_variant_access();
   }
-  return *std::__cpp2rust_alternative<I>(v.__all);
+  return std::__cpp2rust_alternative<I>(v.__all);
 }
 template <size_t I, class... Ts>
-typename __cpp2rust_nth<I, Ts...>::type &&get(variant<Ts...> &&v) {
+constexpr typename __cpp2rust_nth<I, Ts...>::type &&get(variant<Ts...> &&v) {
   return std::move(std::get<I>(v));
 }
 template <size_t I, class... Ts>
-const typename __cpp2rust_nth<I, Ts...>::type &&get(const variant<Ts...> &&v) {
+constexpr const typename __cpp2rust_nth<I, Ts...>::type &&
+get(const variant<Ts...> &&v) {
   return std::move(std::get<I>(v));
 }
-template <class T, class... Ts> T &get(variant<Ts...> &v) {
+template <class T, class... Ts> constexpr T &get(variant<Ts...> &v) {
   return std::get<std::__cpp2rust_index_among<T, Ts...>()>(v);
 }
-template <class T, class... Ts> const T &get(const variant<Ts...> &v) {
+template <class T, class... Ts>
+constexpr const T &get(const variant<Ts...> &v) {
   return std::get<std::__cpp2rust_index_among<T, Ts...>()>(v);
 }
-template <class T, class... Ts> T &&get(variant<Ts...> &&v) {
+template <class T, class... Ts> constexpr T &&get(variant<Ts...> &&v) {
   return std::move(std::get<std::__cpp2rust_index_among<T, Ts...>()>(v));
 }
-template <class T, class... Ts> const T &&get(const variant<Ts...> &&v) {
+template <class T, class... Ts>
+constexpr const T &&get(const variant<Ts...> &&v) {
   return std::move(std::get<std::__cpp2rust_index_among<T, Ts...>()>(v));
 }
 
 template <size_t I, class... Ts>
-typename __cpp2rust_nth<I, Ts...>::type *get_if(variant<Ts...> *v) noexcept {
-  return v != nullptr ? std::__cpp2rust_alternative<I>(v->__all) : nullptr;
+constexpr typename __cpp2rust_nth<I, Ts...>::type *
+get_if(variant<Ts...> *v) noexcept {
+  return v != nullptr && v->index() == I
+             ? std::__addressof(std::__cpp2rust_alternative<I>(v->__all))
+             : nullptr;
 }
 template <size_t I, class... Ts>
-const typename __cpp2rust_nth<I, Ts...>::type *
+constexpr const typename __cpp2rust_nth<I, Ts...>::type *
 get_if(const variant<Ts...> *v) noexcept {
-  return v != nullptr ? std::__cpp2rust_alternative<I>(v->__all) : nullptr;
+  return v != nullptr && v->index() == I
+             ? std::__addressof(std::__cpp2rust_alternative<I>(v->__all))
+             : nullptr;
 }
-template <class T, class... Ts> T *get_if(variant<Ts...> *v) noexcept {
+template <class T, class... Ts>
+constexpr T *get_if(variant<Ts...> *v) noexcept {
   return std::get_if<std::__cpp2rust_index_among<T, Ts...>()>(v);
 }
 template <class T, class... Ts>
-const T *get_if(const variant<Ts...> *v) noexcept {
+constexpr const T *get_if(const variant<Ts...> *v) noexcept {
   return std::get_if<std::__cpp2rust_index_among<T, Ts...>()>(v);
 }
 
@@ -510,7 +586,8 @@ const T *get_if(const variant<Ts...> *v) noexcept {
 // time, and the ones found go after the variants that are left.
 template <class R, size_t Left> struct __cpp2rust_visitor;
 template <class R> struct __cpp2rust_visitor<R, 0> {
-  template <class F, class... Args> static R visit(F &&f, Args &&...args) {
+  template <class F, class... Args>
+  constexpr static R visit(F &&f, Args &&...args) {
     if constexpr (is_void_v<R>) {
       std::__invoke(std::forward<F>(f), std::forward<Args>(args)...);
     } else {
@@ -520,12 +597,12 @@ template <class R> struct __cpp2rust_visitor<R, 0> {
 };
 template <class R, size_t Left> struct __cpp2rust_visitor {
   template <class F, class V, class... Rest>
-  static R visit(F &&f, V &&v, Rest &&...rest) {
+  constexpr static R visit(F &&f, V &&v, Rest &&...rest) {
     return visit_from<0>(std::forward<F>(f), std::forward<V>(v),
                          std::forward<Rest>(rest)...);
   }
   template <size_t I, class F, class V, class... Rest>
-  static R visit_from(F &&f, V &&v, Rest &&...rest) {
+  constexpr static R visit_from(F &&f, V &&v, Rest &&...rest) {
     if constexpr (I + 1 < variant_size_v<remove_cv_t<remove_reference_t<V>>>) {
       if (v.index() != I) {
         return visit_from<I + 1>(std::forward<F>(f), std::forward<V>(v),
@@ -543,7 +620,7 @@ using __cpp2rust_visit_result =
     decltype(std::__invoke(declval<F>(), std::get<0>(declval<Vs>())...));
 
 template <class F, class... Vs>
-__cpp2rust_visit_result<F, Vs...> visit(F &&f, Vs &&...variants) {
+constexpr __cpp2rust_visit_result<F, Vs...> visit(F &&f, Vs &&...variants) {
   if ((variants.valueless_by_exception() || ... || false)) {
     __throw_bad_variant_access();
   }
@@ -553,7 +630,8 @@ __cpp2rust_visit_result<F, Vs...> visit(F &&f, Vs &&...variants) {
                                                       variants)...);
 }
 #if __cplusplus >= 202002L
-template <class R, class F, class... Vs> R visit(F &&f, Vs &&...variants) {
+template <class R, class F, class... Vs>
+constexpr R visit(F &&f, Vs &&...variants) {
   if ((variants.valueless_by_exception() || ... || false)) {
     __throw_bad_variant_access();
   }
@@ -565,7 +643,7 @@ template <class R, class F, class... Vs> R visit(F &&f, Vs &&...variants) {
 // [variant.relops]: of a variant without a value, which is less than any other,
 // and of the alternatives.
 template <size_t I, class V>
-bool __cpp2rust_variant_equal(const V &a, const V &b) {
+constexpr bool __cpp2rust_variant_equal(const V &a, const V &b) {
   if constexpr (I + 1 < variant_size_v<V>) {
     if (a.index() != I) {
       return std::__cpp2rust_variant_equal<I + 1>(a, b);
@@ -574,7 +652,7 @@ bool __cpp2rust_variant_equal(const V &a, const V &b) {
   return std::get<I>(a) == std::get<I>(b);
 }
 template <size_t I, class V>
-bool __cpp2rust_variant_not_equal(const V &a, const V &b) {
+constexpr bool __cpp2rust_variant_not_equal(const V &a, const V &b) {
   if constexpr (I + 1 < variant_size_v<V>) {
     if (a.index() != I) {
       return std::__cpp2rust_variant_not_equal<I + 1>(a, b);
@@ -583,7 +661,7 @@ bool __cpp2rust_variant_not_equal(const V &a, const V &b) {
   return std::get<I>(a) != std::get<I>(b);
 }
 template <size_t I, class V>
-bool __cpp2rust_variant_less(const V &a, const V &b) {
+constexpr bool __cpp2rust_variant_less(const V &a, const V &b) {
   if constexpr (I + 1 < variant_size_v<V>) {
     if (a.index() != I) {
       return std::__cpp2rust_variant_less<I + 1>(a, b);
@@ -592,7 +670,7 @@ bool __cpp2rust_variant_less(const V &a, const V &b) {
   return std::get<I>(a) < std::get<I>(b);
 }
 template <size_t I, class V>
-bool __cpp2rust_variant_greater(const V &a, const V &b) {
+constexpr bool __cpp2rust_variant_greater(const V &a, const V &b) {
   if constexpr (I + 1 < variant_size_v<V>) {
     if (a.index() != I) {
       return std::__cpp2rust_variant_greater<I + 1>(a, b);
@@ -601,7 +679,7 @@ bool __cpp2rust_variant_greater(const V &a, const V &b) {
   return std::get<I>(a) > std::get<I>(b);
 }
 template <size_t I, class V>
-bool __cpp2rust_variant_less_equal(const V &a, const V &b) {
+constexpr bool __cpp2rust_variant_less_equal(const V &a, const V &b) {
   if constexpr (I + 1 < variant_size_v<V>) {
     if (a.index() != I) {
       return std::__cpp2rust_variant_less_equal<I + 1>(a, b);
@@ -610,7 +688,7 @@ bool __cpp2rust_variant_less_equal(const V &a, const V &b) {
   return std::get<I>(a) <= std::get<I>(b);
 }
 template <size_t I, class V>
-bool __cpp2rust_variant_greater_equal(const V &a, const V &b) {
+constexpr bool __cpp2rust_variant_greater_equal(const V &a, const V &b) {
   if constexpr (I + 1 < variant_size_v<V>) {
     if (a.index() != I) {
       return std::__cpp2rust_variant_greater_equal<I + 1>(a, b);
@@ -619,14 +697,14 @@ bool __cpp2rust_variant_greater_equal(const V &a, const V &b) {
   return std::get<I>(a) >= std::get<I>(b);
 }
 template <class... Ts>
-bool operator==(const variant<Ts...> &a, const variant<Ts...> &b) {
+constexpr bool operator==(const variant<Ts...> &a, const variant<Ts...> &b) {
   if (a.index() != b.index()) {
     return false;
   }
   return a.valueless_by_exception() || std::__cpp2rust_variant_equal<0>(a, b);
 }
 template <class... Ts>
-bool operator!=(const variant<Ts...> &a, const variant<Ts...> &b) {
+constexpr bool operator!=(const variant<Ts...> &a, const variant<Ts...> &b) {
   if (a.index() != b.index()) {
     return true;
   }
@@ -634,14 +712,14 @@ bool operator!=(const variant<Ts...> &a, const variant<Ts...> &b) {
          std::__cpp2rust_variant_not_equal<0>(a, b);
 }
 template <class... Ts>
-bool operator<(const variant<Ts...> &a, const variant<Ts...> &b) {
+constexpr bool operator<(const variant<Ts...> &a, const variant<Ts...> &b) {
   if (a.index() != b.index()) {
     return a.index() + 1 < b.index() + 1;
   }
   return !a.valueless_by_exception() && std::__cpp2rust_variant_less<0>(a, b);
 }
 template <class... Ts>
-bool operator>(const variant<Ts...> &a, const variant<Ts...> &b) {
+constexpr bool operator>(const variant<Ts...> &a, const variant<Ts...> &b) {
   if (a.index() != b.index()) {
     return a.index() + 1 > b.index() + 1;
   }
@@ -649,7 +727,7 @@ bool operator>(const variant<Ts...> &a, const variant<Ts...> &b) {
          std::__cpp2rust_variant_greater<0>(a, b);
 }
 template <class... Ts>
-bool operator<=(const variant<Ts...> &a, const variant<Ts...> &b) {
+constexpr bool operator<=(const variant<Ts...> &a, const variant<Ts...> &b) {
   if (a.index() != b.index()) {
     return a.index() + 1 < b.index() + 1;
   }
@@ -657,7 +735,7 @@ bool operator<=(const variant<Ts...> &a, const variant<Ts...> &b) {
          std::__cpp2rust_variant_less_equal<0>(a, b);
 }
 template <class... Ts>
-bool operator>=(const variant<Ts...> &a, const variant<Ts...> &b) {
+constexpr bool operator>=(const variant<Ts...> &a, const variant<Ts...> &b) {
   if (a.index() != b.index()) {
     return a.index() + 1 > b.index() + 1;
   }

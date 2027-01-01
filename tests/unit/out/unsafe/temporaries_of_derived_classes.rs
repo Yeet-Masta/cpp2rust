@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -228,12 +230,12 @@ impl Destructible for D {
         Self::delete_virtual(this)
     }
 }
-pub unsafe fn f_1(__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>) {
+pub unsafe fn f_2(__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>) {
     let b = b.as_ptr() as *const B;
     B::n_virtual(LvalueRef::bind(&raw const (*b)), __return);
     return;
 }
-pub unsafe fn g_2(__return: *mut Vec<libc::c_char>, b: RvalueRef<B>) {
+pub unsafe fn g_3(__return: *mut Vec<libc::c_char>, b: RvalueRef<B>) {
     let b = b.as_ptr() as *mut B;
     __return.write({
         let mut __tmp2 = {
@@ -251,7 +253,7 @@ pub unsafe fn g_2(__return: *mut Vec<libc::c_char>, b: RvalueRef<B>) {
     });
     return;
 }
-pub unsafe fn mk_3(__return: *mut D) {
+pub unsafe fn mk_4(__return: *mut D) {
     {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         D::constructor_1(
@@ -334,7 +336,7 @@ impl Default for Q {
         }
     }
 }
-pub unsafe fn h_4(m: LvalueRef<Const<M>>) -> i32 {
+pub unsafe fn h_5(m: LvalueRef<Const<M>>) -> i32 {
     let m = m.as_ptr() as *const M;
     return ((*m).m) + ((*(derived_ptr!(m, Q, __base_1) as *const Q)).q);
 }
@@ -346,12 +348,12 @@ pub unsafe fn h_4(m: LvalueRef<Const<M>>) -> i32 {
 pub struct R {
     pub r: *const B,
 }
-pub unsafe fn dflt_5(__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>) {
+pub unsafe fn dflt_6(__return: *mut Vec<libc::c_char>, b: LvalueRef<Const<B>>) {
     let b = b.as_ptr() as *const B;
     B::n_virtual(LvalueRef::bind(&raw const (*b)), __return);
     return;
 }
-pub unsafe fn pass_6(b: LvalueRef<Const<B>>) -> LvalueRef<Const<B>> {
+pub unsafe fn pass_7(b: LvalueRef<Const<B>>) -> LvalueRef<Const<B>> {
     let b = b.as_ptr() as *const B;
     return LvalueRef::bind(b);
 }
@@ -371,7 +373,7 @@ unsafe fn main_0() -> i32 {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
                     &(*temporary!(
                         __tmp_1,
-                        f_1(
+                        f_2(
                             &raw mut __tmp_1,
                             LvalueRef::bind(
                                 &(*(temporary!(
@@ -416,10 +418,10 @@ unsafe fn main_0() -> i32 {
                         (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
                             &(*temporary!(
                                 __tmp_6,
-                                f_1(
+                                f_2(
                                     &raw mut __tmp_6,
                                     LvalueRef::bind(
-                                        &(*(temporary!(__tmp_7, mk_3(&raw mut __tmp_7,)))).__base
+                                        &(*(temporary!(__tmp_7, mk_4(&raw mut __tmp_7,)))).__base
                                     ),
                                 )
                             )),
@@ -435,10 +437,10 @@ unsafe fn main_0() -> i32 {
                         (*__tmp_5).put_str(&string_bytes(
                             &(*temporary!(
                                 __tmp_8,
-                                g_2(
+                                g_3(
                                     &raw mut __tmp_8,
                                     RvalueRef::bind(
-                                        &mut (*(temporary!(__tmp_9, mk_3(&raw mut __tmp_9,))))
+                                        &mut (*(temporary!(__tmp_9, mk_4(&raw mut __tmp_9,))))
                                             .__base
                                     ),
                                 )
@@ -456,7 +458,7 @@ unsafe fn main_0() -> i32 {
                     (*__tmp_4).put_str(&string_bytes(
                         &(*temporary!(
                             __tmp_10,
-                            dflt_5(
+                            dflt_6(
                                 &raw mut __tmp_10,
                                 LvalueRef::bind(
                                     &(*(temporary!(
@@ -532,7 +534,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     temporary!(__tmp_16: D = ZeroInitialization::zero_init());
-    let c: *mut B = &mut (*(temporary!(__tmp_16, mk_3(&raw mut __tmp_16,)))).__base;
+    let c: *mut B = &mut (*(temporary!(__tmp_16, mk_4(&raw mut __tmp_16,)))).__base;
     {
         temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
@@ -556,7 +558,7 @@ unsafe fn main_0() -> i32 {
         {
             match (match ({
                 let mut __tmp_20 = {
-                    h_4(LvalueRef::bind(
+                    h_5(LvalueRef::bind(
                         &(*(temporary!(__tmp_21 = <Q>::default()))).__base_1,
                     ))
                 };
@@ -567,7 +569,7 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_19,) => {
-                    (*__tmp_19).put(h_4(LvalueRef::bind(
+                    (*__tmp_19).put(h_5(LvalueRef::bind(
                         &(*(temporary!(__tmp_22, Q::constructor_2(&raw mut __tmp_22, 9)))).__base_1,
                     )));
                     &raw mut (*__tmp_19)
@@ -575,7 +577,7 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_18,) => {
-                    (*__tmp_18).put(h_4(LvalueRef::bind(
+                    (*__tmp_18).put(h_5(LvalueRef::bind(
                         &(*(temporary!(__tmp_23 = <Q>::default()))).__base_1,
                     )));
                 }
@@ -640,7 +642,7 @@ unsafe fn main_0() -> i32 {
                         __tmp_27,
                         B::n_virtual(
                             LvalueRef::bind(
-                                &raw const (*((pass_6(LvalueRef::bind(
+                                &raw const (*((pass_7(LvalueRef::bind(
                                     &(*(temporary!(
                                         __tmp_28,
                                         D::constructor_1(
@@ -734,14 +736,14 @@ unsafe fn main_0() -> i32 {
     let m: *const M = &(*(temporary!(__tmp_32, Q::constructor_2(&raw mut __tmp_32, 3)))).__base_1;
     {
         {
-            let mut __tmp_33 = { h_4(LvalueRef::bind(m)) };
+            let mut __tmp_33 = { h_5(LvalueRef::bind(m)) };
             (*libcc2rs::cout_unsafe()).put(__tmp_33);
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    st_7_guard.init_unsafe(|| unsafe {
+    st_8_guard.init_unsafe(|| unsafe {
         let __static: *const B = {
             let __tmp_34 = libcc2rs::StaticTemporary::<D>::new();
             &(*({
@@ -771,7 +773,7 @@ unsafe fn main_0() -> i32 {
             .__base
         };
         libcc2rs::put_static_value(__static);
-        std::cell::LazyCell::force(&*&raw const st_7);
+        std::cell::LazyCell::force(&*&raw const st_8);
     });
     {
         temporary!(__tmp_36: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -783,7 +785,7 @@ unsafe fn main_0() -> i32 {
                         B::n_virtual(
                             LvalueRef::bind(
                                 &raw const (*(*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut st_7
+                                    &mut *&raw mut st_8
                                 )))
                             ),
                             &raw mut __tmp_36,
@@ -845,7 +847,11 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-static mut st_7: std::cell::LazyCell<*const B> =
+static mut st_8: std::cell::LazyCell<*const B> =
     std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
-static st_7_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn __cpp2rust_init_globals() {}
+static st_8_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

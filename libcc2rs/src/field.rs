@@ -18,11 +18,12 @@
 // to the struct (see FieldOf).
 
 use std::any::{Any, TypeId};
-use std::cell::{Ref, RefCell, RefMut};
+use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::marker::PhantomData;
 use std::ops::DerefMut;
 use std::rc::{Rc, Weak};
 
+use crate::initialization::ZeroInitialization;
 use crate::rc::{
     AsPointer, Decay, ElemStorage, Elems, FieldElems, FieldShape, Ptr, PtrKind, RawPlace,
     SliceParent, SliceRoot, StrongPtr, Value, null_deref, upgrade,
@@ -36,6 +37,34 @@ pub trait Record: ByteRepr {
     // by field_ptr! to name fields.
     type Fields;
     const FIELDS: Self::Fields;
+}
+
+// The object that was last named of a union that has several, by its position
+// among them, which starts at 1. Objects of a type that several members have
+// at the same address are found in it.
+#[derive(Clone, Default)]
+pub struct ActiveMember(Cell<u8>);
+
+impl ActiveMember {
+    #[inline]
+    pub fn get(&self) -> u8 {
+        self.0.get()
+    }
+}
+
+impl ZeroInitialization for ActiveMember {
+    fn zero_init() -> Self {
+        Self::default()
+    }
+}
+
+impl<U: ByteRepr> Ptr<U> {
+    #[inline]
+    pub fn set_active_member(&self, member: fn(&U) -> &ActiveMember, index: u8) {
+        if !self.is_null() {
+            self.with(|u| member(u).0.set(index));
+        }
+    }
 }
 
 // A field of struct S. Each field has a type of its own, so that the code that

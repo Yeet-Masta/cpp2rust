@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -89,7 +93,7 @@ impl Destructible for std_unique_ptr_T__std_default_delete_T__ {
         field!(field!(this, data_), pointer_).write(Ptr::<T>::null());
     }
 }
-pub fn make_unique_0(
+pub fn make_unique_1(
     __return: Ptr<std_unique_ptr_T__std_default_delete_T__>,
     args: RvalueRef<i32>,
 ) {
@@ -212,7 +216,7 @@ impl Destructible for M {
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, t)));
     }
 }
-pub fn loops_1(mut n: i32) {
+pub fn loops_2(mut n: i32) {
     goto_block!({
         '__entry: {
             {
@@ -265,7 +269,7 @@ pub fn loops_1(mut n: i32) {
         }
     });
 }
-pub fn sw_2(mut n: i32) -> i32 {
+pub fn sw_3(mut n: i32) -> i32 {
     let p: Value<std_unique_ptr_T__std_default_delete_T__> =
         <Value<std_unique_ptr_T__std_default_delete_T__> as ZeroInitialization>::zero_init();
     let mut _dtor_p = None;
@@ -280,7 +284,7 @@ pub fn sw_2(mut n: i32) -> i32 {
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     {
                         temporary!(__tmp_2 = Rc::new(RefCell::new(5)));
-                        make_unique_0(__v.as_pointer(), RvalueRef::bind(__tmp_2.as_pointer()))
+                        make_unique_1(__v.as_pointer(), RvalueRef::bind(__tmp_2.as_pointer()))
                     };
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
@@ -367,7 +371,7 @@ pub fn sw_2(mut n: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub fn thrower_3(mut n: i32) {
+pub fn thrower_4(mut n: i32) {
     let a: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
     let mut _dtor_a = None;
     let i: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -400,7 +404,7 @@ pub fn thrower_3(mut n: i32) {
         }
     });
 }
-pub fn trying_4(mut n: i32) -> i32 {
+pub fn trying_5(mut n: i32) -> i32 {
     let a: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
     let mut _dtor_a = None;
     let b: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
@@ -455,10 +459,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        loops_1(1)
+        loops_2(1)
     };
     {
-        loops_1(4)
+        loops_2(4)
     };
     {
         let mut i: i32 = 0;
@@ -466,7 +470,7 @@ fn main_0() -> i32 {
             'for_body: {
                 {
                     {
-                        let mut __tmp_3 = { { sw_2(i) } };
+                        let mut __tmp_3 = { { sw_3(i) } };
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                     };
                     {
@@ -485,7 +489,7 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["i"], || {
         {
-            thrower_3(2)
+            thrower_4(2)
         };
         ::libcc2rs::Flow::Next
     }) {
@@ -509,7 +513,7 @@ fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_4 = { { trying_4(2) } };
+            let mut __tmp_4 = { { trying_5(2) } };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
         };
         {
@@ -565,9 +569,24 @@ fn main_0() -> i32 {
     };
     0
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_T__std_default_delete_T__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_T__std_default_delete_T__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

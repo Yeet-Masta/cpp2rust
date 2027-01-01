@@ -1526,7 +1526,17 @@ pub unsafe fn make_unique_10(
     );
     return;
 }
-pub unsafe fn __cpp2rust_check_thread_11(mut error: i32) {
+pub static mut __is_ratio_v_11: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_12: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_13: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_14: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_15: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub unsafe fn __cpp2rust_check_thread_16(mut error: i32) {
     if (error) != (0) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1911,7 +1921,7 @@ impl std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_96_21__ {
         __invoke_3(RvalueRef::bind(&mut (*this).f_));
     }
 }
-pub unsafe fn __cpp2rust_run_thread_12(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
+pub unsafe fn __cpp2rust_run_thread_17(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(  main as *mut std___cpp2rust_thread_main   ));
     std___cpp2rust_thread_main::run_virtual ( LvalueRef::bind(&raw mut ( * std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: operator_arrow ( LvalueRef::bind(&raw const owner ) , ) ) ) , ) ;
     return std::ptr::null_mut();
@@ -1922,7 +1932,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_87_15__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_87_15__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_87_15__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_11 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_12 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_16 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_17 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -1932,14 +1942,14 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_96_21__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_96_21__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_static_local_arguments_cpp_96_21__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_11 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_12 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_16 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_17 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
-pub unsafe fn operator_eq_13(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_eq_18(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return (a.thread_) == (b.thread_);
 }
-pub unsafe fn operator_cmp_14(
+pub unsafe fn operator_cmp_19(
     mut a: std_thread_id,
     mut b: std_thread_id,
 ) -> libcc2rs::StrongOrdering {
@@ -1995,12 +2005,12 @@ impl std_thread {
         let this = this.as_ptr() as *const std_thread;
         return !({
             let _a: std_thread_id = (*this).id_;
-            operator_eq_13(_a, <std_thread_id>::default())
+            operator_eq_18(_a, <std_thread_id>::default())
         });
     }
     pub unsafe fn join(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_thread;
-        __cpp2rust_check_thread_11(
+        __cpp2rust_check_thread_16(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_join((*this).id_.thread_, std::ptr::null_mut())
             } else {
@@ -2011,7 +2021,7 @@ impl std_thread {
     }
     pub unsafe fn detach(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_thread;
-        __cpp2rust_check_thread_11(
+        __cpp2rust_check_thread_16(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_detach((*this).id_.thread_)
             } else {
@@ -2063,7 +2073,7 @@ impl Default for std_thread {
         }
     }
 }
-pub unsafe fn yield_15() {
+pub unsafe fn yield_20() {
     libc::sched_yield();
 }
 #[repr(C)]
@@ -2164,151 +2174,151 @@ impl Reg {
     }
     pub unsafe fn slot(this: LvalueRef<Self>, mut seed: i32) -> LvalueRef<i32> {
         let this = this.as_ptr() as *mut Reg;
-        s_16_guard.init_unsafe(|| unsafe {
+        s_21_guard.init_unsafe(|| unsafe {
             let __static: i32 = ((seed) * (10)) + ((*this).id);
             libcc2rs::put_static_value(__static);
-            libcc2rs::LazyStatic::get(&raw mut s_16);
+            libcc2rs::LazyStatic::get(&raw mut s_21);
         });
-        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut s_16)));
+        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut s_21)));
     }
     pub unsafe fn poly(this: LvalueRef<Self>) -> LvalueRef<P> {
         let this = this.as_ptr() as *mut Reg;
-        p_17_guard.init_unsafe(|| unsafe {
+        p_22_guard.init_unsafe(|| unsafe {
             let __static: P = {
                 let mut __v: P = ZeroInitialization::zero_init();
                 P::constructor_1(&raw mut __v, (*this).id);
                 __v
             };
             libcc2rs::put_static_value(__static);
-            libcc2rs::LazyStatic::get(&raw mut p_17);
+            libcc2rs::LazyStatic::get(&raw mut p_22);
         });
-        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut p_17)));
+        return LvalueRef::bind(&mut (*libcc2rs::LazyStatic::get(&raw mut p_22)));
     }
 }
-static mut s_16: libcc2rs::LazyStatic<i32> =
+static mut s_21: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static s_16_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut p_17: libcc2rs::LazyStatic<P> = libcc2rs::LazyStatic::new(|| unsafe {
+static s_21_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static mut p_22: libcc2rs::LazyStatic<P> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: P = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                &raw mut p_17,
+                &raw mut p_22,
             )))
         });
         __static
     }
 });
-static p_17_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn table_18(mut a: i32, mut n: i32) -> LvalueRef<Const<CxxVector<i32>>> {
-    t_19_guard.init_unsafe(|| unsafe {
+static p_22_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn table_23(mut a: i32, mut n: i32) -> LvalueRef<Const<CxxVector<i32>>> {
+    t_24_guard.init_unsafe(|| unsafe {
         let __static: CxxVector<i32> = {
             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::construct(&raw mut __v, (n as usize, (&mut a).bind_lvalue_const()));
             __v
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut t_19);
+        libcc2rs::LazyStatic::get(&raw mut t_24);
     });
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut t_19)));
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut t_24)));
 }
-pub unsafe fn table_20(
+pub unsafe fn table_25(
     a: ParameterObject<Vec<libc::c_char>>,
     mut n: i32,
 ) -> LvalueRef<Const<CxxVector<Vec<libc::c_char>>>> {
     let a = a.as_ptr() as *mut Vec<libc::c_char>;
-    t_21_guard.init_unsafe(|| unsafe {
+    t_26_guard.init_unsafe(|| unsafe {
         let __static: CxxVector<Vec<libc::c_char>> = {
             let mut __v: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init();
             Constructor::construct(&raw mut __v, (n as usize, (a).bind_lvalue_const()));
             __v
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut t_21);
+        libcc2rs::LazyStatic::get(&raw mut t_26);
     });
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut t_21)));
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut t_26)));
 }
-static mut t_19: libcc2rs::LazyStatic<CxxVector<i32>> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut t_24: libcc2rs::LazyStatic<CxxVector<i32>> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: CxxVector<i32> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                &raw mut t_19,
+                &raw mut t_24,
             )))
         });
         __static
     }
 });
-static t_19_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut t_21: libcc2rs::LazyStatic<CxxVector<Vec<libc::c_char>>> =
+static t_24_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static mut t_26: libcc2rs::LazyStatic<CxxVector<Vec<libc::c_char>>> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: CxxVector<Vec<libc::c_char>> = libcc2rs::take_static_value();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut t_21,
+                    &raw mut t_26,
                 )))
             });
             __static
         }
     });
-static t_21_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn ref_22(x: LvalueRef<i32>) -> LvalueRef<i32> {
+static t_26_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn ref_27(x: LvalueRef<i32>) -> LvalueRef<i32> {
     let x = x.as_ptr() as *mut i32;
-    r_23_guard.init_unsafe(|| unsafe {
+    r_28_guard.init_unsafe(|| unsafe {
         let __static: *mut i32 = x;
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut r_23);
+        libcc2rs::LazyStatic::get(&raw mut r_28);
     });
-    return LvalueRef::bind(*libcc2rs::LazyStatic::get(&raw mut r_23));
+    return LvalueRef::bind(*libcc2rs::LazyStatic::get(&raw mut r_28));
 }
-static mut r_23: libcc2rs::LazyStatic<*mut i32> =
+static mut r_28: libcc2rs::LazyStatic<*mut i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static r_23_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn tl_24(mut seed: i32) -> i32 {
-    v_25_guard.with(|__guard| {
+static r_28_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn tl_29(mut seed: i32) -> i32 {
+    v_30_guard.with(|__guard| {
         __guard.init_unsafe(|| unsafe {
             let __static: i32 = seed;
             libcc2rs::put_static_value(__static);
-            libcc2rs::LazyThreadLocal::get(&raw mut v_25);
+            libcc2rs::LazyThreadLocal::get(&raw mut v_30);
         })
     });
-    return (*libcc2rs::LazyThreadLocal::get(&raw mut v_25)).postfix_inc();
+    return (*libcc2rs::LazyThreadLocal::get(&raw mut v_30)).postfix_inc();
 }
-static mut v_25: libcc2rs::LazyThreadLocal<i32> =
+static mut v_30: libcc2rs::LazyThreadLocal<i32> =
     libcc2rs::LazyThreadLocal::new(|| unsafe { libcc2rs::take_static_value() });
 thread_local!(
-    static v_25_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+    static v_30_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 );
-pub unsafe fn in_lambda_26(mut x: i32) -> i32 {
+pub unsafe fn in_lambda_31(mut x: i32) -> i32 {
     let mut f: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let x: *mut i32 = &mut x;
         },
         |mut y: i32| -> i32 {
-            z_27_guard.init_unsafe(|| unsafe {
+            z_32_guard.init_unsafe(|| unsafe {
                 let __static: i32 = (*x) + (y);
                 libcc2rs::put_static_value(__static);
-                libcc2rs::LazyStatic::get(&raw mut z_27);
+                libcc2rs::LazyStatic::get(&raw mut z_32);
             });
-            return (*libcc2rs::LazyStatic::get(&raw mut z_27)).postfix_inc();
+            return (*libcc2rs::LazyStatic::get(&raw mut z_32)).postfix_inc();
         }
     );
     f.call(1);
     return f.call(100);
 }
-static mut z_27: libcc2rs::LazyStatic<i32> =
+static mut z_32: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static z_27_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn cnt_28() -> i32 {
-    &mut **libcc2rs::LazyStatic::get(&raw mut p_29);
+static z_32_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn cnt_33() -> i32 {
+    &mut **libcc2rs::LazyStatic::get(&raw mut p_34);
     return *(*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
-        &raw const (*&mut **libcc2rs::LazyStatic::get(&raw mut p_29)),
+        &raw const (*&mut **libcc2rs::LazyStatic::get(&raw mut p_34)),
     )))
     .as_ptr() as *mut i32))
         .prefix_inc();
 }
-static mut p_29: libcc2rs::LazyStatic<Box<std_unique_ptr_int__std_default_delete_int__>> =
+static mut p_34: libcc2rs::LazyStatic<Box<std_unique_ptr_int__std_default_delete_int__>> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: Box<std_unique_ptr_int__std_default_delete_int__> = {
@@ -2325,14 +2335,14 @@ static mut p_29: libcc2rs::LazyStatic<Box<std_unique_ptr_int__std_default_delete
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    &mut **libcc2rs::LazyStatic::get(&raw mut p_29),
+                    &mut **libcc2rs::LazyStatic::get(&raw mut p_34),
                 ))
             });
             __static
         }
     });
-pub unsafe fn arr_30(mut i: i32) -> *const libc::c_char {
-    names_31_guard.init_unsafe(|| unsafe {
+pub unsafe fn arr_35(mut i: i32) -> *const libc::c_char {
+    names_36_guard.init_unsafe(|| unsafe {
         let __static: [Vec<libc::c_char>; 3] = [
             std::slice::from_raw_parts(
                 c"zero".as_ptr(),
@@ -2357,62 +2367,62 @@ pub unsafe fn arr_30(mut i: i32) -> *const libc::c_char {
                 .collect::<Vec<_>>(),
         ];
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut names_31);
+        libcc2rs::LazyStatic::get(&raw mut names_36);
     });
-    return ((*libcc2rs::LazyStatic::get(&raw mut names_31))[(2) as usize]).as_ptr();
+    return ((*libcc2rs::LazyStatic::get(&raw mut names_36))[(2) as usize]).as_ptr();
 }
-static mut names_31: libcc2rs::LazyStatic<[Vec<libc::c_char>; 3]> =
+static mut names_36: libcc2rs::LazyStatic<[Vec<libc::c_char>; 3]> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: [Vec<libc::c_char>; 3] = libcc2rs::take_static_value();
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut names_31,
+                    &raw mut names_36,
                 )))
             });
             __static
         }
     });
-static names_31_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn agg_32(mut i: i32) -> i32 {
-    s_34_guard.init_unsafe(|| unsafe {
-        let __static: anon_33 = anon_33 {
+static names_36_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn agg_37(mut i: i32) -> i32 {
+    s_39_guard.init_unsafe(|| unsafe {
+        let __static: anon_38 = anon_38 {
             a: i,
             b: [(i) + (1), (i) + (2)],
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut s_34);
+        libcc2rs::LazyStatic::get(&raw mut s_39);
     });
-    return ((((*libcc2rs::LazyStatic::get(&raw mut s_34)).a) * (100))
-        + (((*libcc2rs::LazyStatic::get(&raw mut s_34)).b[(0) as usize]) * (10)))
-        + ((*libcc2rs::LazyStatic::get(&raw mut s_34)).b[(1) as usize]);
+    return ((((*libcc2rs::LazyStatic::get(&raw mut s_39)).a) * (100))
+        + (((*libcc2rs::LazyStatic::get(&raw mut s_39)).b[(0) as usize]) * (10)))
+        + ((*libcc2rs::LazyStatic::get(&raw mut s_39)).b[(1) as usize]);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_33 {
+pub struct anon_38 {
     pub a: i32,
     pub b: [i32; 2],
 }
-static mut s_34: libcc2rs::LazyStatic<anon_33> =
+static mut s_39: libcc2rs::LazyStatic<anon_38> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static s_34_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn rec_35(mut n: i32) -> i32 {
+static s_39_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn rec_40(mut n: i32) -> i32 {
     if (n) == (0) {
-        base_36_guard.init_unsafe(|| unsafe {
+        base_41_guard.init_unsafe(|| unsafe {
             let __static: i32 = (n) + (5);
             libcc2rs::put_static_value(__static);
-            libcc2rs::LazyStatic::get(&raw mut base_36);
+            libcc2rs::LazyStatic::get(&raw mut base_41);
         });
-        return *libcc2rs::LazyStatic::get(&raw mut base_36);
+        return *libcc2rs::LazyStatic::get(&raw mut base_41);
     }
-    return rec_35((n) - (1));
+    return rec_40((n) - (1));
 }
-static mut base_36: libcc2rs::LazyStatic<i32> =
+static mut base_41: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static base_36_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static base_41_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -2441,8 +2451,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
         libc::printf(
             c"%zu %zu %s ".as_ptr() as *const libc::c_char,
-            (*((table_18(1, 3)).as_ptr() as *const CxxVector<i32>)).size(),
-            (*((table_18(2, 9)).as_ptr() as *const CxxVector<i32>)).size(),
+            (*((table_23(1, 3)).as_ptr() as *const CxxVector<i32>)).size(),
+            (*((table_23(2, 9)).as_ptr() as *const CxxVector<i32>)).size(),
             (*(*(({
                 temporary!(
                     __tmp_9 = std::slice::from_raw_parts(
@@ -2451,7 +2461,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                table_20(ParameterObject::bind(&mut __tmp_9), 1)
+                table_25(ParameterObject::bind(&mut __tmp_9), 1)
             })
             .as_ptr() as *const CxxVector<Vec<libc::c_char>>))
                 .element(0_usize))
@@ -2460,11 +2470,11 @@ unsafe fn main_0() -> i32 {
     };
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    (*((ref_22(LvalueRef::bind(&mut x))).as_ptr() as *mut i32)) = 5;
-    (*((ref_22(LvalueRef::bind(&mut y))).as_ptr() as *mut i32)) = 6;
+    (*((ref_27(LvalueRef::bind(&mut x))).as_ptr() as *mut i32)) = 5;
+    (*((ref_27(LvalueRef::bind(&mut y))).as_ptr() as *mut i32)) = 6;
     libc::printf(c"%d %d ".as_ptr() as *const libc::c_char, x, y);
-    tl_24(3);
-    tl_24(9);
+    tl_29(3);
+    tl_29(9);
     let mut other: i32 = 0;
     {
         temporary!(__tmp_11: FnPtr<fn()> = ZeroInitialization::zero_init());
@@ -2480,7 +2490,7 @@ unsafe fn main_0() -> i32 {
                                 let other: *mut i32 = &mut other;
                             },
                             || {
-                                (*other) = tl_24(50);
+                                (*other) = tl_29(50);
                             }
                         )
                     ))
@@ -2488,17 +2498,17 @@ unsafe fn main_0() -> i32 {
             ))),
         ))
     };
-    libc::printf(c"%d %d ".as_ptr() as *const libc::c_char, tl_24(0), other);
+    libc::printf(c"%d %d ".as_ptr() as *const libc::c_char, tl_29(0), other);
     libc::printf(
         c"%d %d %d %s %s %d %d %d\n".as_ptr() as *const libc::c_char,
-        in_lambda_26(5),
-        in_lambda_26(9),
-        (cnt_28()) + (cnt_28()),
-        arr_30(4),
-        arr_30(5),
-        agg_32(1),
-        agg_32(7),
-        rec_35(3),
+        in_lambda_31(5),
+        in_lambda_31(9),
+        (cnt_33()) + (cnt_33()),
+        arr_35(4),
+        arr_35(5),
+        agg_37(1),
+        agg_37(7),
+        rec_40(3),
     );
     object!(made, std_atomic_int_::constructor_2(0));
     object!(ts, CxxVector<std_thread>, |ts| Constructor::construct(
@@ -2518,11 +2528,11 @@ unsafe fn main_0() -> i32 {
                                 let made: *mut std_atomic_int_ = &mut made;
                             },
                             || {
-                                once_38_guard.init_unsafe(|| unsafe { let __static: i32  = lambda! ( { let made : *mut std_atomic_int_ = made ;
-} , | | -> i32 { yield_15 ( ) ;
+                                once_43_guard.init_unsafe(|| unsafe { let __static: i32  = lambda! ( { let made : *mut std_atomic_int_ = made ;
+} , | | -> i32 { yield_20 ( ) ;
 return std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ :: operator_inc_10 ( LvalueRef::bind(&raw mut ( * made ) . __base ) , ) ;
-} ) .call ( ) ; libcc2rs::put_static_value(__static); libcc2rs::LazyStatic::get(&raw mut once_38); });
-                                std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ :: operator_add_assign ( LvalueRef::bind(&raw mut (*libcc2rs::LazyStatic::get(&raw mut total_37)) . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut once_38)  , ) ;
+} ) .call ( ) ; libcc2rs::put_static_value(__static); libcc2rs::LazyStatic::get(&raw mut once_43); });
+                                std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ :: operator_add_assign ( LvalueRef::bind(&raw mut (*libcc2rs::LazyStatic::get(&raw mut total_42)) . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut once_43)  , ) ;
                             }
                         )),
                     ),),
@@ -2552,7 +2562,7 @@ return std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ :: 
         ),
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
             LvalueRef::bind(
-                &raw const (*libcc2rs::LazyStatic::get(&raw mut total_37))
+                &raw const (*libcc2rs::LazyStatic::get(&raw mut total_42))
                     .__base
                     .__base,
             ),
@@ -2561,16 +2571,16 @@ return std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ :: 
     );
     0
 }
-static mut total_37: libcc2rs::LazyStatic<std_atomic_int_> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut total_42: libcc2rs::LazyStatic<std_atomic_int_> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: std_atomic_int_ = ZeroInitialization::zero_init();
         std_atomic_int_::constructor_2(&raw mut __v, 0);
         __v
     }
 });
-static mut once_38: libcc2rs::LazyStatic<i32> =
+static mut once_43: libcc2rs::LazyStatic<i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static once_38_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static once_43_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<FnPtr<fn()>>,), OrphanRuleMarker>
     for std_thread
@@ -2620,4 +2630,9 @@ impl MoveAssignable
 }
 pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_0);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_11);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_12);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_13);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_14);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_15);
 }

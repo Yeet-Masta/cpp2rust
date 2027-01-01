@@ -9,6 +9,200 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(8)]
+pub struct std_exception {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std_exception_VTable>,
+}
+pub struct std_exception_VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std_exception>),
+    pub __destroy: fn(Ptr<std_exception>),
+    pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
+}
+impl std_exception {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_exception>(c"St9exception"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_exception>>) -> Ptr<i8> {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().what;
+        __f(this)
+    }
+}
+impl std_exception {
+    fn delete_virtual(__p: Ptr<std_exception>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_exception {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_exception>>) {
+        let _a0 = _a0.const_cast();
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"std::exception");
+    }
+}
+impl Destructible for std_exception {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(8)]
+pub struct std_bad_alloc {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+}
+impl std_bad_alloc {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_bad_alloc>(c"St9bad_alloc"),
+        __cast: |__this, __type| {
+            let __p =
+                (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p =
+                (__this).derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_bad_alloc::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_bad_alloc>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl std_bad_alloc {
+    fn delete_virtual(__p: Ptr<std_bad_alloc>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_alloc {
+    fn destroy_virtual(this: LvalueRef<std_bad_alloc>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_alloc {
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"std::bad_alloc");
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_bad_alloc>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std_bad_alloc>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+            }
+        });
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+}
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_default_delete_Shape_ {}
@@ -172,7 +366,7 @@ impl Destructible for std_unique_ptr_Item__std_default_delete_Item__ {
         field!(field!(this, data_), pointer_).write(Ptr::<Item>::null());
     }
 }
-pub fn make_unique_0(
+pub fn make_unique_1(
     __return: Ptr<std_unique_ptr_Item__std_default_delete_Item__>,
     args_0: Ptr<i8>,
     args_1: RvalueRef<i32>,
@@ -208,10 +402,10 @@ pub fn make_unique_0(
     return;
 }
 thread_local!(
-    pub static reused_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static reused_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static list_2: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
+    pub static list_3: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -221,10 +415,10 @@ thread_local!(
 pub struct Pooled_Item_ {}
 impl Pooled_Item_ {
     pub fn operator_new(mut n: usize) -> AnyPtr {
-        if !(*list_2.with(Value::clone).borrow()).is_null() {
-            let mut p: AnyPtr = (*list_2.with(Value::clone).borrow()).clone();
-            list_2.with(|rc| *rc.borrow_mut() = p.reinterpret_cast::<AnyPtr>().read());
-            (*reused_1.with(Value::clone).borrow_mut()).prefix_inc();
+        if !(*list_3.with(Value::clone).borrow()).is_null() {
+            let mut p: AnyPtr = (*list_3.with(Value::clone).borrow()).clone();
+            list_3.with(|rc| *rc.borrow_mut() = p.reinterpret_cast::<AnyPtr>().read());
+            (*reused_2.with(Value::clone).borrow_mut()).prefix_inc();
             return p;
         }
         return libcc2rs::c_malloc(if n < 8usize { 8usize as u64 } else { n as u64 } as usize);
@@ -233,8 +427,8 @@ impl Pooled_Item_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         printf!(b"pool %zu\n", n);
         p.reinterpret_cast::<AnyPtr>()
-            .write({ (*list_2.with(Value::clone).borrow()).clone() });
-        list_2.with(|rc| *rc.borrow_mut() = (p).clone());
+            .write({ (*list_3.with(Value::clone).borrow()).clone() });
+        list_3.with(|rc| *rc.borrow_mut() = (p).clone());
     }
 }
 #[derive(TypeTraits)]
@@ -326,7 +520,7 @@ impl Shape {
 impl Shape {
     pub fn operator_new(mut n: usize) -> AnyPtr {
         printf!(b"shape new %zu\n", n);
-        return libcc2rs::c_malloc(n);
+        return { throwing_operator_New_5(n) };
     }
     pub fn operator_delete(mut p: AnyPtr, mut n: usize) {
         let _noexcept = ::libcc2rs::NoExcept::new();
@@ -667,7 +861,7 @@ pub struct Maybe {
 }
 impl Maybe {
     pub fn operator_new(mut n: usize) -> AnyPtr {
-        return if fail_4.with(|rc| *rc.borrow()) {
+        return if fail_6.with(|rc| *rc.borrow()) {
             AnyPtr::default()
         } else {
             libcc2rs::c_malloc(n)
@@ -686,7 +880,7 @@ impl Default for Maybe {
     }
 }
 thread_local!(
-    pub static fail_4: Value<bool> = Rc::new(RefCell::new(false));
+    pub static fail_6: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -847,7 +1041,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %s %d\n",
-        reused_1.with(|rc| *rc.borrow()),
+        reused_2.with(|rc| *rc.borrow()),
         field_ref!(k, name).decay(),
         field!(j, k).read()
     );
@@ -980,7 +1174,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_4 = Rc::new(RefCell::new(4)));
-                make_unique_0(
+                make_unique_1(
                     u.clone(),
                     Ptr::<i8>::from_string_literal(b"four"),
                     RvalueRef::bind(__tmp_4.as_pointer()),
@@ -1126,7 +1320,7 @@ fn main_0() -> i32 {
             };
         }
     };
-    fail_4.with(|rc| *rc.borrow_mut() = true);
+    fail_6.with(|rc| *rc.borrow_mut() = true);
     m = {
         let __m = { Maybe::operator_new((4_usize) as usize) };
         if __m.is_null() {
@@ -1287,6 +1481,65 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn current_new_handler_7() -> LvalueRef<FnPtr<fn()>> {
+    return LvalueRef::bind(handler_8.with(|v| v.as_pointer()));
+}
+pub fn get_new_handler_9() -> FnPtr<fn()> {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    return ({ current_new_handler_7() }).as_pointer().read();
+}
+thread_local!(
+    static handler_8: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
+);
+pub fn throwing___throw_bad_alloc_10() {
+    ::libcc2rs::throw(
+        {
+            let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
+            std_bad_alloc::constructor_1(__p.clone());
+            __p
+        },
+        "std::bad_alloc",
+        [
+            ("St9bad_alloc", |__p| Box::new(__p)),
+            ("St9exception", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+            }),
+        ],
+    );
+}
+pub fn throwing_operator_New_5(mut size: usize) -> AnyPtr {
+    'loop_: while true {
+        let mut p: AnyPtr = if (size >> 47) == 0_usize {
+            libcc2rs::c_malloc(if size != 0_usize { size } else { 1_usize })
+        } else {
+            AnyPtr::default()
+        };
+        if !((p).is_null()) {
+            return p;
+        }
+        let mut handler: FnPtr<fn()> = { get_new_handler_9() };
+        if (handler).is_null() {
+            {
+                throwing___throw_bad_alloc_10()
+            };
+        }
+        ({ handler.call() });
+    }
+    panic!("ub: non-void function does not return a value")
+}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Item__std_default_delete_Item__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Item__std_default_delete_Item__::move_assign is never defined")
@@ -1300,7 +1553,8 @@ impl MoveAssignable for std_unique_ptr_Shape__std_default_delete_Shape__ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = reused_1.with(|_| ());
-    let _ = list_2.with(|_| ());
-    let _ = fail_4.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = reused_2.with(|_| ());
+    let _ = list_3.with(|_| ());
+    let _ = fail_6.with(|_| ());
 }

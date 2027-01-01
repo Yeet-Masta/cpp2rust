@@ -130,6 +130,11 @@ public:
     return x.param_ == y.param_;
   }
 
+  friend bool operator!=(const uniform_int_distribution &x,
+                         const uniform_int_distribution &y) {
+    return !(x == y);
+  }
+
 private:
   param_type param_;
 };

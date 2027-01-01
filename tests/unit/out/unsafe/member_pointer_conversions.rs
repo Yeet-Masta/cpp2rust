@@ -622,6 +622,8 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
         (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
+pub static mut in_place_index_9: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -716,7 +718,7 @@ pub struct std___cpp2rust_elements_tag {
 pub struct std___cpp2rust_indices_0__1_ {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_element_9(
+pub unsafe fn __cpp2rust_element_10(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__,
     >,
@@ -725,7 +727,7 @@ pub unsafe fn __cpp2rust_element_9(
         as *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_10(
+pub unsafe fn __cpp2rust_element_11(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let elements =
@@ -751,20 +753,21 @@ impl std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__ {
 pub struct std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__ {
     pub __elements: std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__,
 }
-pub unsafe fn get_11(
+pub unsafe fn get_12(
     t: LvalueRef<std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<*mut Derived> {
     let t = t.as_ptr() as *mut std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_9(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut *mut Derived,
+        (__cpp2rust_element_10(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+            as *mut *mut Derived,
     );
 }
-pub unsafe fn get_12(
+pub unsafe fn get_13(
     t: LvalueRef<std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let t = t.as_ptr() as *mut std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_10(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_11(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut std___cpp2rust_placeholder_1_,
     );
 }
@@ -776,7 +779,7 @@ pub unsafe fn get_12(
 pub struct std___cpp2rust_placeholder_1_ {
     __empty: EmptyObject,
 }
-pub static mut _1_13: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
+pub static mut _1_14: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
     std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
 impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ {
     pub unsafe fn constructor_1_1(
@@ -834,14 +837,14 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
                 &mut (*this).f_;
             let _args_1: *mut *mut Derived = (std___cpp2rust_bound_Derived_ptr__void_::get_1_int(
                 LvalueRef::bind(
-                    (get_11(LvalueRef::bind(&mut (*this).bound_))).as_ptr() as *mut *mut Derived
+                    (get_12(LvalueRef::bind(&mut (*this).bound_))).as_ptr() as *mut *mut Derived
                 ),
                 RvalueRef::bind(args),
             ))
             .as_ptr() as *mut *mut Derived;
             let _args_2: *mut i32 =
                 (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_int(
-                    LvalueRef::bind((get_12(LvalueRef::bind(&mut (*this).bound_))).as_ptr()
+                    LvalueRef::bind((get_13(LvalueRef::bind(&mut (*this).bound_))).as_ptr()
                         as *mut std___cpp2rust_placeholder_1_),
                     RvalueRef::bind(args),
                 ))
@@ -854,7 +857,7 @@ impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeh
         };
     }
 }
-pub unsafe fn __cpp2rust_nth_argument_14(arg: RvalueRef<i32>) -> RvalueRef<i32> {
+pub unsafe fn __cpp2rust_nth_argument_15(arg: RvalueRef<i32>) -> RvalueRef<i32> {
     let arg = arg.as_ptr() as *mut i32;
     {
         return RvalueRef::bind(arg);
@@ -911,12 +914,12 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
         let _a0 = _a0.as_ptr() as *const std___cpp2rust_placeholder_1_;
         let args = args.as_ptr() as *mut i32;
         return RvalueRef::bind(
-            (__cpp2rust_nth_argument_14(RvalueRef::bind(args))).as_ptr() as *mut i32
+            (__cpp2rust_nth_argument_15(RvalueRef::bind(args))).as_ptr() as *mut i32
         );
     }
 }
 impl std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ {}
-pub unsafe fn bind_15(
+pub unsafe fn bind_16(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>>,
     args_1: RvalueRef<*mut Derived>,
     args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_>>,
@@ -961,7 +964,7 @@ impl std___cpp2rust_mem_fn_int__Base_ptr__int__const_ {
         );
     }
 }
-pub unsafe fn mem_fn_16(
+pub unsafe fn mem_fn_17(
     mut member: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<Base>>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__Base_ptr__int__const_ {
     return {
@@ -1204,7 +1207,7 @@ impl Default for Table {
         }
     }
 }
-pub unsafe fn apply_17(
+pub unsafe fn apply_18(
     b: LvalueRef<Base>,
     mut m: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>,
     mut x: i32,
@@ -1212,10 +1215,10 @@ pub unsafe fn apply_17(
     let b = b.as_ptr() as *mut Base;
     return m.call(LvalueRef::bind(b), x);
 }
-pub unsafe fn fixed_18(mut b: *mut Base) -> i32 {
+pub unsafe fn fixed_19(mut b: *mut Base) -> i32 {
     return Base::v_virtual(LvalueRef::bind(&raw mut (*b)), 10);
 }
-pub unsafe fn invoke_19(
+pub unsafe fn invoke_20(
     mut t: *mut Derived,
     mut f: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Derived>) -> i32>>,
 ) -> i32 {
@@ -1238,8 +1241,8 @@ unsafe fn main_0() -> i32 {
     assert!((!(m).is_null()) && (!((m).is_null())));
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        apply_17(LvalueRef::bind(&mut b), m, 1),
-        apply_17(LvalueRef::bind(&mut d.__base_1), m, 1),
+        apply_18(LvalueRef::bind(&mut b), m, 1),
+        apply_18(LvalueRef::bind(&mut d.__base_1), m, 1),
     );
     let mut c: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<Base>>, i32) -> i32>> =
         MemberFunctionPointer::new(Some(
@@ -1252,12 +1255,12 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        fixed_18(&mut b as *mut Base),
-        fixed_18(&mut d.__base_1 as *mut Base),
+        fixed_19(&mut b as *mut Base),
+        fixed_19(&mut d.__base_1 as *mut Base),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        invoke_19(
+        invoke_20(
             &mut d as *mut Derived,
             MemberFunctionPointer::new(Some(Derived::own as unsafe fn(LvalueRef<Derived>) -> i32)),
         ),
@@ -1348,7 +1351,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut f: std___cpp2rust_mem_fn_int__Base_ptr__int__const_ =
-        mem_fn_16(MemberFunctionPointer::new(Some(
+        mem_fn_17(MemberFunctionPointer::new(Some(
             Base::plain as unsafe fn(LvalueRef<Const<Base>>, i32) -> i32,
         )));
     {
@@ -1382,7 +1385,7 @@ unsafe fn main_0() -> i32 {
             1,
         ),
     );
-    let mut h : std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_2: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Base >,i32 ,) -> i32 > > = ZeroInitialization::zero_init());temporary!(__tmp_3: *mut Derived = ZeroInitialization::zero_init());  { temporary!(__tmp_2 = MemberFunctionPointer::new ( Some(Base::v_virtual as unsafe fn(LvalueRef<Base >,i32 ,) -> i32 ) ) ); temporary!(__tmp_3 =   & mut d as *mut Derived   ); bind_15 ( RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_13)) ) , ) }   } ;
+    let mut h : std___cpp2rust_bind_int__Base_ptr__int___Derived_ptr__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_2: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Base >,i32 ,) -> i32 > > = ZeroInitialization::zero_init());temporary!(__tmp_3: *mut Derived = ZeroInitialization::zero_init());  { temporary!(__tmp_2 = MemberFunctionPointer::new ( Some(Base::v_virtual as unsafe fn(LvalueRef<Base >,i32 ,) -> i32 ) ) ); temporary!(__tmp_3 =   & mut d as *mut Derived   ); bind_16 ( RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_14)) ) , ) }   } ;
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -1399,14 +1402,14 @@ unsafe fn main_0() -> i32 {
                     __tmp_5 =
                         DataMemberPointer::from_offset(::std::mem::offset_of!(Base, k) as isize)
                 );
-                invoke_20(RvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut d))
+                invoke_21(RvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut d))
             })
             .as_ptr() as *mut i32),
         )
     };
     0
 }
-pub unsafe fn invoke_20(
+pub unsafe fn invoke_21(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<Derived>,
 ) -> LvalueRef<i32> {
@@ -1421,7 +1424,7 @@ pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_21 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_22);
+        let mut node: *mut Node_22 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_23);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1435,26 +1438,26 @@ pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_22)) = {
-        let __p: *mut Node_21 = Box::leak(Box::new(<Node_21>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_23)) = {
+        let __p: *mut Node_22 = Box::leak(Box::new(<Node_22>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_22));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_23));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_22))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_23))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_21 {
+pub struct Node_22 {
     pub info: std_type_info,
-    pub next: *mut Node_21,
+    pub next: *mut Node_22,
 }
-static mut first_22: std::cell::LazyCell<*mut Node_21> =
+static mut first_23: std::cell::LazyCell<*mut Node_22> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<()> for Base {
     unsafe fn construct(__return: *mut Self, __args: ()) {
@@ -1462,6 +1465,8 @@ impl Constructor<()> for Base {
         Base::constructor_1(__return);
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__Base_ref__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__Base_ref__int__::copy_assign is never defined")
@@ -1487,5 +1492,6 @@ impl MoveAssignable for std_tuple_Derived_ptr__std___cpp2rust_placeholder_1__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const _1_13);
+    std::cell::LazyCell::force(&*&raw const in_place_index_9);
+    std::cell::LazyCell::force(&*&raw const _1_14);
 }

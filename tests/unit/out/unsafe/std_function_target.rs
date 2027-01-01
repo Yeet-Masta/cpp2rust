@@ -1609,7 +1609,9 @@ impl std___cpp2rust_callable_int_Add_ptr__int__const_Add_ref_ {
         (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
-pub unsafe fn inc_5(mut x: i32) -> i32 {
+pub static mut in_place_index_5: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn inc_6(mut x: i32) -> i32 {
     return (x) + (1);
 }
 #[repr(C)]
@@ -1635,7 +1637,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(
         g,
-        std_function_int__int__::constructor_5_1(Some(inc_5 as unsafe fn(i32) -> i32))
+        std_function_int__int__::constructor_5_1(Some(inc_6 as unsafe fn(i32) -> i32))
     );
     object!(h, std_function_int__int__, |h| {
         temporary!(__tmp_1: Add = ZeroInitialization::zero_init());
@@ -1733,7 +1735,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_8).put(
                     (*std_function_int__int__::target_15_int__ptr__int_(LvalueRef::bind(
                         &raw mut g,
-                    ))) == (Some(inc_5 as unsafe fn(i32) -> i32)),
+                    ))) == (Some(inc_6 as unsafe fn(i32) -> i32)),
                 );
                 &raw mut (*__tmp_8)
             }
@@ -1808,12 +1810,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_13: *mut std_function_int__int__ = ZeroInitialization::zero_init());
         std_function_int__int__::constructor_5_3(
             r,
-            RvalueRef::bind(temporary!(__tmp_13 = ref_6(LvalueRef::bind(&mut h),))),
+            RvalueRef::bind(temporary!(__tmp_13 = ref_7(LvalueRef::bind(&mut h),))),
         )
     });
     std_function_int__int__::operator_assign_10_int__ref__int__0(
         LvalueRef::bind(&raw mut h),
-        Some(inc_5 as unsafe fn(i32) -> i32),
+        Some(inc_6 as unsafe fn(i32) -> i32),
     );
     {
         {
@@ -1875,7 +1877,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn ref_6(object: LvalueRef<std_function_int__int__>) -> *mut std_function_int__int__ {
+pub unsafe fn ref_7(object: LvalueRef<std_function_int__int__>) -> *mut std_function_int__int__ {
     let object = object.as_ptr() as *mut std_function_int__int__;
     return (object).bind_lvalue().as_ptr();
 }
@@ -1892,7 +1894,7 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_7 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_8);
+        let mut node: *mut Node_8 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_9);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1906,27 +1908,29 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_8)) = {
-        let __p: *mut Node_7 = Box::leak(Box::new(<Node_7>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)) = {
+        let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_7 {
+pub struct Node_8 {
     pub info: std_type_info,
-    pub next: *mut Node_7,
+    pub next: *mut Node_8,
 }
-static mut first_8: std::cell::LazyCell<*mut Node_7> =
+static mut first_9: std::cell::LazyCell<*mut Node_8> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__const_Add_ref__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__const_Add_ref__::copy_assign is never defined")
@@ -1947,4 +1951,6 @@ impl MoveAssignable for std_function_int__int__ {
         unreachable!("std_function_int__int__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_5);
+}

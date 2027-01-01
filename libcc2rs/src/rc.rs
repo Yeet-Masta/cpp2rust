@@ -2094,6 +2094,15 @@ impl<T: ByteRepr> Ptr<T> {
         let (alloc, byte_offset) = self.original_alloc().unwrap();
         Ptr::view(alloc, byte_offset, len * T::byte_size(), &[])
     }
+
+    // The same for an array of arrays with the lengths `lens`.
+    pub fn to_nested_array<A: ByteRepr>(&self, lens: &'static [usize]) -> Ptr<A> {
+        let len: usize = lens.iter().product();
+        match self.original_alloc() {
+            Some((alloc, byte_offset)) => Ptr::view(alloc, byte_offset, len * T::byte_size(), lens),
+            None => Ptr::null(),
+        }
+    }
 }
 
 pub trait ToOwnedOption<T, O> {
@@ -2514,6 +2523,18 @@ mod tests {
         let part = v.decay().offset(1).to_array(2);
         assert_eq!(part.with(|part| part.len()), 2);
         assert_eq!(part.decay().offset(1).read(), 3);
+    }
+
+    #[test]
+    fn to_nested_array_of_elements() {
+        let v: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::from([1, 2, 3, 4])));
+        let m: Ptr<Box<[Box<[i32]>]>> = v.decay().to_nested_array(&[2, 2]);
+        assert_eq!(m.with(|m| m.len()), 2);
+        assert_eq!(m.decay().offset(1).decay().read(), 3);
+        m.decay().offset(1).decay().offset(1).write(9);
+        assert_eq!(*v.borrow(), Box::from([1, 2, 3, 9]));
+        let null = Ptr::<i32>::null().to_nested_array::<Box<[Box<[i32]>]>>(&[2, 2]);
+        assert!(null.is_null());
     }
 
     #[test]

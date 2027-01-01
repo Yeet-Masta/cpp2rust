@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -67,7 +71,7 @@ impl p1_memberwise_in_declaration_order_Date {
                 && ({ field!(this, day).read() } == { field!(_a0, day).read() }));
     }
 }
-pub fn test_0() {
+pub fn test_1() {
     let earlier: Value<p1_memberwise_in_declaration_order_Date> =
         Rc::new(RefCell::new(p1_memberwise_in_declaration_order_Date {
             year: 2020,
@@ -199,7 +203,7 @@ impl p2_common_comparison_category_Reading {
             && ({ field!(this, value).read() } == { field!(_a0, value).read() });
     }
 }
-pub fn test_1() {
+pub fn test_2() {
     let low: Value<p2_common_comparison_category_Reading> =
         Rc::new(RefCell::new(p2_common_comparison_category_Reading {
             sensor: 1,
@@ -266,7 +270,7 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-pub fn test_2() {
+pub fn test_3() {
     let half: Value<weak_ordering_from_user_operator_Fraction> =
         Rc::new(RefCell::new(weak_ordering_from_user_operator_Fraction {
             numerator: 1,
@@ -375,7 +379,7 @@ impl partial_ordering_from_user_operator_Interval {
         return *libcc2rs::partial_ordering_unordered().upgrade().deref();
     }
 }
-pub fn test_3() {
+pub fn test_4() {
     let early: Value<partial_ordering_from_user_operator_Interval> =
         Rc::new(RefCell::new(partial_ordering_from_user_operator_Interval {
             low: 1,
@@ -462,9 +466,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_0()
-    };
-    {
         test_1()
     };
     {
@@ -472,6 +473,9 @@ fn main_0() -> i32 {
     };
     {
         test_3()
+    };
+    {
+        test_4()
     };
     return 0;
 }
@@ -487,4 +491,19 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         }));
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

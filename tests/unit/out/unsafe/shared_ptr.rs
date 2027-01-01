@@ -88,6 +88,8 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -125,7 +127,7 @@ impl std___unique_ptr_data_A_ptr__std_default_delete_A___true_ {
     pub unsafe fn __get(this: LvalueRef<Const<Self>>) -> LvalueRef<std_default_delete_A_> {
         let this =
             this.as_ptr() as *const std___unique_ptr_data_A_ptr__std_default_delete_A___true_;
-        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut deleter_0)));
+        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut deleter_1)));
     }
     pub unsafe fn __destroy(this: LvalueRef<Self>, mut p: *mut A) {
         let this = this.as_ptr() as *mut std___unique_ptr_data_A_ptr__std_default_delete_A___true_;
@@ -184,7 +186,7 @@ impl Destructible for std_unique_ptr_A__std_default_delete_A__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_2(
     __return: *mut std_unique_ptr_A__std_default_delete_A__,
     args: RvalueRef<i32>,
 ) {
@@ -196,7 +198,7 @@ pub unsafe fn make_unique_1(
     });
     return;
 }
-static mut deleter_0: std::cell::LazyCell<std_default_delete_A_> =
+static mut deleter_1: std::cell::LazyCell<std_default_delete_A_> =
     std::cell::LazyCell::new(|| unsafe { <std_default_delete_A_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1818,7 +1820,7 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
         return if std_type_info::operator_eq(
             LvalueRef::bind(&raw const (*type_)),
             LvalueRef::bind(
-                (type_info_of_2(c"St14default_deleteI1AE".as_ptr())).as_ptr()
+                (type_info_of_3(c"St14default_deleteI1AE".as_ptr())).as_ptr()
                     as *const std_type_info,
             ),
         ) {
@@ -1868,7 +1870,7 @@ impl std_shared_ptr_Der_ {}
 impl std_shared_ptr_Der_ {}
 impl std_shared_ptr_const_A_ {}
 impl std_weak_ptr_Node_ {}
-pub unsafe fn make_shared_3(__return: *mut std_shared_ptr_A_, args: LvalueRef<i32>) {
+pub unsafe fn make_shared_4(__return: *mut std_shared_ptr_A_, args: LvalueRef<i32>) {
     let args = args.as_ptr() as *mut i32;
     let mut p: *mut A = {
         let __p: *mut A = Box::leak(Box::new(<A>::zero_init()));
@@ -1878,7 +1880,7 @@ pub unsafe fn make_shared_3(__return: *mut std_shared_ptr_A_, args: LvalueRef<i3
     std_shared_ptr_A_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_4(__return: *mut std_shared_ptr_Node_, args: RvalueRef<i32>) {
+pub unsafe fn make_shared_5(__return: *mut std_shared_ptr_Node_, args: RvalueRef<i32>) {
     let args = args.as_ptr() as *mut i32;
     let mut p: *mut Node = {
         let __p: *mut Node = Box::leak(Box::new(<Node>::zero_init()));
@@ -1888,7 +1890,7 @@ pub unsafe fn make_shared_4(__return: *mut std_shared_ptr_Node_, args: RvalueRef
     std_shared_ptr_Node_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_5(__return: *mut std_shared_ptr_Der_) {
+pub unsafe fn make_shared_6(__return: *mut std_shared_ptr_Der_) {
     let mut p: *mut Der = {
         let __p: *mut Der = Box::leak(Box::new(<Der>::zero_init()));
         Der::constructor_1(__p);
@@ -1897,7 +1899,7 @@ pub unsafe fn make_shared_5(__return: *mut std_shared_ptr_Der_) {
     std_shared_ptr_Der_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn static_pointer_cast_6(
+pub unsafe fn static_pointer_cast_7(
     __return: *mut std_shared_ptr_Der_,
     p: LvalueRef<Const<std_shared_ptr_Base_>>,
 ) {
@@ -1913,7 +1915,7 @@ pub unsafe fn static_pointer_cast_6(
     );
     return;
 }
-pub unsafe fn dynamic_pointer_cast_7(
+pub unsafe fn dynamic_pointer_cast_8(
     __return: *mut std_shared_ptr_Der_,
     p: LvalueRef<Const<std_shared_ptr_Base_>>,
 ) {
@@ -1935,7 +1937,7 @@ pub unsafe fn dynamic_pointer_cast_7(
     std_shared_ptr_Der_::constructor_8_2(__return, LvalueRef::bind(p), result);
     return;
 }
-pub unsafe fn operator_eq_8(
+pub unsafe fn operator_eq_9(
     a: LvalueRef<Const<std_shared_ptr_A_>>,
     b: LvalueRef<Const<std_shared_ptr_A_>>,
 ) -> bool {
@@ -1944,7 +1946,7 @@ pub unsafe fn operator_eq_8(
     return (std_shared_ptr_A_::get(LvalueRef::bind(&raw const (*a))))
         == (std_shared_ptr_A_::get(LvalueRef::bind(&raw const (*b))));
 }
-pub unsafe fn operator_eq_9(
+pub unsafe fn operator_eq_10(
     p: LvalueRef<Const<std_shared_ptr_A_>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -2171,16 +2173,16 @@ impl Destructible for Der {
         Self::delete_virtual(this)
     }
 }
-pub unsafe fn by_10(p: ParameterObject<std_shared_ptr_A_>) {
+pub unsafe fn by_11(p: ParameterObject<std_shared_ptr_A_>) {
     let p = p.as_ptr() as *mut std_shared_ptr_A_;
     libc::printf(
         c"c%ld ".as_ptr() as *const libc::c_char,
         std_shared_ptr_A_::use_count(LvalueRef::bind(&raw const (*p))),
     );
 }
-pub unsafe fn mk_11(__return: *mut std_shared_ptr_A_, mut i: i32) {
+pub unsafe fn mk_12(__return: *mut std_shared_ptr_A_, mut i: i32) {
     let p: *mut std_shared_ptr_A_ = __return as *mut std_shared_ptr_A_;
-    make_shared_3(__return, LvalueRef::bind(&mut i));
+    make_shared_4(__return, LvalueRef::bind(&mut i));
     let _returned_p = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -2219,7 +2221,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_9,
                     std_shared_ptr_A_::constructor_9(&raw mut __tmp_9, LvalueRef::bind(&p))
                 );
-                by_10(ParameterObject::bind(&mut __tmp_9))
+                by_11(ParameterObject::bind(&mut __tmp_9))
             }
         };
         {
@@ -2229,7 +2231,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_10,
                     std_shared_ptr_A_::constructor_11(&raw mut __tmp_10, RvalueRef::bind(&mut q))
                 );
-                by_10(ParameterObject::bind(&mut __tmp_10))
+                by_11(ParameterObject::bind(&mut __tmp_10))
             }
         };
         libc::printf(
@@ -2237,13 +2239,13 @@ unsafe fn main_0() -> i32 {
             std_shared_ptr_A_::use_count(LvalueRef::bind(&raw const p)),
             ({
                 let _p: *const std_shared_ptr_A_ = &q;
-                operator_eq_9(LvalueRef::bind(_p), std::ptr::null_mut())
+                operator_eq_10(LvalueRef::bind(_p), std::ptr::null_mut())
             }) as i32,
         );
         {
             temporary!(__tmp_11: std_shared_ptr_A_ = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_11, mk_11(&raw mut __tmp_11, 2,));
+                temporary!(__tmp_11, mk_12(&raw mut __tmp_11, 2,));
                 assign!(p = RvalueRef(__tmp_11))
             }
         };
@@ -2273,7 +2275,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_12: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_12 = 1);
-                make_shared_4(a, RvalueRef::bind(&mut __tmp_12))
+                make_shared_5(a, RvalueRef::bind(&mut __tmp_12))
             }
         });
         {
@@ -2282,7 +2284,7 @@ unsafe fn main_0() -> i32 {
             {
                 temporary!(__tmp_13, {
                     temporary!(__tmp_14 = 2);
-                    make_shared_4(&raw mut __tmp_13, RvalueRef::bind(&mut __tmp_14))
+                    make_shared_5(&raw mut __tmp_13, RvalueRef::bind(&mut __tmp_14))
                 });
                 assign!(
                     (*std_shared_ptr_Node_::operator_arrow(LvalueRef::bind(&raw const a),)).next =
@@ -2356,7 +2358,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_16: std_shared_ptr_Der_ = ZeroInitialization::zero_init());
             std_shared_ptr_Base_::constructor_12_2(
                 b,
-                RvalueRef::bind(temporary!(__tmp_16, make_shared_5(&raw mut __tmp_16,))),
+                RvalueRef::bind(temporary!(__tmp_16, make_shared_6(&raw mut __tmp_16,))),
             )
         });
         libc::printf(
@@ -2366,7 +2368,7 @@ unsafe fn main_0() -> i32 {
                     .cast_const()),
             )),
         );
-        object!(d, std_shared_ptr_Der_, |d| dynamic_pointer_cast_7(
+        object!(d, std_shared_ptr_Der_, |d| dynamic_pointer_cast_8(
             d,
             LvalueRef::bind(&b),
         ));
@@ -2375,7 +2377,7 @@ unsafe fn main_0() -> i32 {
             (*std_shared_ptr_Der_::operator_arrow(LvalueRef::bind(&raw const d))).x,
             std_shared_ptr_Base_::use_count(LvalueRef::bind(&raw const b)),
         );
-        object!(s, std_shared_ptr_Der_, |s| static_pointer_cast_6(
+        object!(s, std_shared_ptr_Der_, |s| static_pointer_cast_7(
             s,
             LvalueRef::bind(&b),
         ));
@@ -2413,7 +2415,7 @@ unsafe fn main_0() -> i32 {
                             (&mut v).bind_lvalue(),
                             (temporary!(
                                 __tmp_17,
-                                make_shared_3(&raw mut __tmp_17, LvalueRef::bind(&mut i),)
+                                make_shared_4(&raw mut __tmp_17, LvalueRef::bind(&mut i),)
                             ))
                             .bind_rvalue(),
                         )
@@ -2457,7 +2459,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_19 = 7);
-                make_unique_1(u, RvalueRef::bind(&mut __tmp_19))
+                make_unique_2(u, RvalueRef::bind(&mut __tmp_19))
             }
         });
         object!(
@@ -2476,7 +2478,7 @@ unsafe fn main_0() -> i32 {
             c"%d ".as_ptr() as *const libc::c_char,
             ({
                 let _a: *const std_shared_ptr_A_ = &s;
-                operator_eq_8(LvalueRef::bind(_a), LvalueRef::bind(&t))
+                operator_eq_9(LvalueRef::bind(_a), LvalueRef::bind(&t))
             }) as i32,
         );
         object!(
@@ -2491,12 +2493,12 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
-pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_12 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_13);
+        let mut node: *mut Node_13 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_14);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2510,26 +2512,26 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_13)) = {
-        let __p: *mut Node_12 = Box::leak(Box::new(<Node_12>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_14)) = {
+        let __p: *mut Node_13 = Box::leak(Box::new(<Node_13>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_14));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_14))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_12 {
+pub struct Node_13 {
     pub info: std_type_info,
-    pub next: *mut Node_12,
+    pub next: *mut Node_13,
 }
-static mut first_13: std::cell::LazyCell<*mut Node_12> =
+static mut first_14: std::cell::LazyCell<*mut Node_13> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_A_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
@@ -2545,6 +2547,8 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for std_shared_ptr_A_ {
         std_shared_ptr_A_::constructor_9(__return, LvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_shared_ptr_Base_ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_Base_::move_assign is never defined")
@@ -2580,4 +2584,6 @@ impl MoveAssignable for std_weak_ptr_Node_ {
         unreachable!("std_weak_ptr_Node_::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

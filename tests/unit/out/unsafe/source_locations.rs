@@ -57,6 +57,8 @@ impl std_source_location {
         return (*this).location_._M_function_name;
     }
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -90,7 +92,7 @@ impl Entry_ {
         std_source_location::constructor_1(&raw mut (*this).where_);
     }
 }
-pub static mut entries_1: std::cell::LazyCell<CxxVector<Entry_>> =
+pub static mut entries_2: std::cell::LazyCell<CxxVector<Entry_>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: CxxVector<Entry_> = {
@@ -100,18 +102,18 @@ pub static mut entries_1: std::cell::LazyCell<CxxVector<Entry_>> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut entries_1),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut entries_2),
                 ))
             });
             __static
         }
     });
-pub unsafe fn note_2(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
+pub unsafe fn note_3(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
     let v = v.as_ptr() as *const i32;
     {
         temporary!(__tmp_0: Entry_ = ZeroInitialization::zero_init());
         CxxVector::push_back(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_1))).bind_lvalue(),
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_2))).bind_lvalue(),
             (temporary!(
                 __tmp_0 = Entry_ {
                     text: (*v)
@@ -127,12 +129,12 @@ pub unsafe fn note_2(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
         )
     };
 }
-pub unsafe fn note_3(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
+pub unsafe fn note_4(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
     let v = v.as_ptr() as *const f64;
     {
         temporary!(__tmp_1: Entry_ = ZeroInitialization::zero_init());
         CxxVector::push_back(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_1))).bind_lvalue(),
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_2))).bind_lvalue(),
             (temporary!(
                 __tmp_1 = Entry_ {
                     text: libcc2rs::format_c(b"%f", &[VaArg::Double((*v) as f64)])
@@ -147,13 +149,13 @@ pub unsafe fn note_3(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
         )
     };
 }
-pub unsafe fn line_of_4(mut l: i32) -> i32 {
+pub unsafe fn line_of_5(mut l: i32) -> i32 {
     return l;
 }
-pub unsafe fn caller_5(mut f: *const libc::c_char) -> *const libc::c_char {
+pub unsafe fn caller_6(mut f: *const libc::c_char) -> *const libc::c_char {
     return f;
 }
-pub unsafe fn file_6(mut f: *const libc::c_char) -> *const libc::c_char {
+pub unsafe fn file_7(mut f: *const libc::c_char) -> *const libc::c_char {
     let mut s: *const libc::c_char =
         libc::strrchr(f, ('/' as libc::c_char) as i32) as *const libc::c_char;
     return if !(s).is_null() {
@@ -264,7 +266,7 @@ impl Error {
         (&raw mut (*this).l_).write((*_a0).l_);
     }
 }
-pub unsafe fn fails_7() {
+pub unsafe fn fails_8() {
     {
         temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: std_source_location___impl = ZeroInitialization::zero_init());
@@ -301,7 +303,7 @@ pub unsafe fn fails_7() {
         )
     };
 }
-pub static mut global_8: std::cell::LazyCell<std_source_location> =
+pub static mut global_9: std::cell::LazyCell<std_source_location> =
     std::cell::LazyCell::new(|| unsafe {
         {
             temporary!(__tmp_4: std_source_location___impl = ZeroInitialization::zero_init());
@@ -329,7 +331,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: std_source_location___impl = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_5 = 1);
-            note_2(
+            note_3(
                 LvalueRef::bind(&mut __tmp_5),
                 std_source_location::current(
                     &(*(temporary!(
@@ -353,7 +355,7 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_8: std_source_location___impl = ZeroInitialization::zero_init());
                     {
                         temporary!(__tmp_7 = (i as f64) * (2.5_f64));
-                        note_3(
+                        note_4(
                             LvalueRef::bind(&mut __tmp_7),
                             std_source_location::current(
                                 &(*(temporary!(
@@ -375,9 +377,9 @@ unsafe fn main_0() -> i32 {
     }
     {
         let mut __begin1: RandomAccessIterator<Entry_> =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_1)).begin();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_2)).begin();
         let mut __end1: RandomAccessIterator<Entry_> =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_1)).end();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_2)).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -394,10 +396,10 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         c"%d %d %s %s\n".as_ptr() as *const libc::c_char,
-        line_of_4(58_u32 as i32),
-        line_of_4(3),
-        caller_5(c"main".as_ptr()),
-        file_6(c"source_locations.cpp".as_ptr()),
+        line_of_5(58_u32 as i32),
+        line_of_5(3),
+        caller_6(c"main".as_ptr()),
+        file_7(c"source_locations.cpp".as_ptr()),
     );
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, 59_u32);
     object!(t, Tracked::constructor_1());
@@ -415,7 +417,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, a.line);
     match ::libcc2rs::catch::<()>(&["5Error"], || unsafe {
-        fails_7();
+        fails_8();
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -454,7 +456,7 @@ unsafe fn main_0() -> i32 {
         c"%u %u\n".as_ptr() as *const libc::c_char,
         std_source_location::line(LvalueRef::bind(&raw const c)),
         std_source_location::line(LvalueRef::bind(
-            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_8)),
+            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_9)),
         )),
     );
     let mut copy: std_source_location = c;
@@ -494,7 +496,10 @@ impl Constructor<(RvalueRef<Self>,)> for Entry_ {
         Entry_::constructor_3(__return, RvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const entries_1);
-    std::cell::LazyCell::force(&*&raw const global_8);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const entries_2);
+    std::cell::LazyCell::force(&*&raw const global_9);
 }

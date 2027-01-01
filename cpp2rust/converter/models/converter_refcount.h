@@ -58,9 +58,9 @@ public:
 
   bool RecordImplementsClone(const clang::RecordDecl *decl) override;
 
-  bool RecordDerivesClone(const clang::RecordDecl *decl);
+  bool RecordDerivesClone(const clang::RecordDecl *decl) const;
 
-  bool RecordDerivesCopyTrait(const clang::RecordDecl *decl) override;
+  bool RecordDerivesCopyTrait(const clang::RecordDecl *decl) const override;
 
   void EmitByteSizeAttr(const clang::RecordDecl *decl) override;
 
@@ -212,7 +212,7 @@ public:
                                bool to_derived) override;
 
   // FnPtr does not implement Copy
-  bool TypeIsCopyable(clang::QualType ty) override {
+  bool TypeIsCopyable(clang::QualType ty) const override {
     return !IsFunctionPointer(ty) && !ty->isFunctionType() &&
            Converter::TypeIsCopyable(ty);
   }

@@ -415,6 +415,216 @@ template <class Func, class Sfinae>
 using __has_is_transparent_t =
     typename __has_is_transparent<Func, Sfinae>::type;
 #endif
+
+// [depr.lib.binders], [depr.base], [depr.adaptors], [negators], which C++17
+// and C++20 removed but libstdc++ has.
+template <class F>
+class binder1st : public unary_function<typename F::second_argument_type,
+                                        typename F::result_type> {
+public:
+  binder1st(const F &f, const typename F::first_argument_type &x)
+      : op(f), value(x) {}
+  typename F::result_type
+  operator()(const typename F::second_argument_type &x) const {
+    return op(value, x);
+  }
+  typename F::result_type
+  operator()(typename F::second_argument_type &x) const {
+    return op(value, x);
+  }
+
+protected:
+  F op;
+  typename F::first_argument_type value;
+};
+template <class F, class T> binder1st<F> bind1st(const F &f, const T &x) {
+  return binder1st<F>(f, typename F::first_argument_type(x));
+}
+template <class F>
+class binder2nd : public unary_function<typename F::first_argument_type,
+                                        typename F::result_type> {
+public:
+  binder2nd(const F &f, const typename F::second_argument_type &x)
+      : op(f), value(x) {}
+  typename F::result_type
+  operator()(const typename F::first_argument_type &x) const {
+    return op(x, value);
+  }
+  typename F::result_type operator()(typename F::first_argument_type &x) const {
+    return op(x, value);
+  }
+
+protected:
+  F op;
+  typename F::second_argument_type value;
+};
+template <class F, class T> binder2nd<F> bind2nd(const F &f, const T &x) {
+  return binder2nd<F>(f, typename F::second_argument_type(x));
+}
+
+template <class F>
+class unary_negate : public unary_function<typename F::argument_type, bool> {
+public:
+  _GLIBCXX14_CONSTEXPR explicit unary_negate(const F &f) : f_(f) {}
+  _GLIBCXX14_CONSTEXPR bool
+  operator()(const typename F::argument_type &x) const {
+    return !f_(x);
+  }
+
+private:
+  F f_;
+};
+template <class F> _GLIBCXX14_CONSTEXPR unary_negate<F> not1(const F &f) {
+  return unary_negate<F>(f);
+}
+template <class F>
+class binary_negate
+    : public binary_function<typename F::first_argument_type,
+                             typename F::second_argument_type, bool> {
+public:
+  _GLIBCXX14_CONSTEXPR explicit binary_negate(const F &f) : f_(f) {}
+  _GLIBCXX14_CONSTEXPR bool
+  operator()(const typename F::first_argument_type &x,
+             const typename F::second_argument_type &y) const {
+    return !f_(x, y);
+  }
+
+private:
+  F f_;
+};
+template <class F> _GLIBCXX14_CONSTEXPR binary_negate<F> not2(const F &f) {
+  return binary_negate<F>(f);
+}
+
+template <class Arg, class R>
+class pointer_to_unary_function : public unary_function<Arg, R> {
+public:
+  pointer_to_unary_function() {}
+  explicit pointer_to_unary_function(R (*f)(Arg)) : f_(f) {}
+  R operator()(Arg x) const { return f_(x); }
+
+protected:
+  R (*f_)(Arg);
+};
+template <class Arg, class R>
+pointer_to_unary_function<Arg, R> ptr_fun(R (*f)(Arg)) {
+  return pointer_to_unary_function<Arg, R>(f);
+}
+template <class Arg1, class Arg2, class R>
+class pointer_to_binary_function : public binary_function<Arg1, Arg2, R> {
+public:
+  pointer_to_binary_function() {}
+  explicit pointer_to_binary_function(R (*f)(Arg1, Arg2)) : f_(f) {}
+  R operator()(Arg1 x, Arg2 y) const { return f_(x, y); }
+
+protected:
+  R (*f_)(Arg1, Arg2);
+};
+template <class Arg1, class Arg2, class R>
+pointer_to_binary_function<Arg1, Arg2, R> ptr_fun(R (*f)(Arg1, Arg2)) {
+  return pointer_to_binary_function<Arg1, Arg2, R>(f);
+}
+
+template <class R, class T> class mem_fun_t : public unary_function<T *, R> {
+public:
+  explicit mem_fun_t(R (T::*f)()) : f_(f) {}
+  R operator()(T *object) const { return (object->*f_)(); }
+
+private:
+  R (T::*f_)();
+};
+template <class R, class T> mem_fun_t<R, T> mem_fun(R (T::*f)()) {
+  return mem_fun_t<R, T>(f);
+}
+template <class R, class T> class mem_fun_ref_t : public unary_function<T, R> {
+public:
+  explicit mem_fun_ref_t(R (T::*f)()) : f_(f) {}
+  R operator()(T &object) const { return (object.*f_)(); }
+
+private:
+  R (T::*f_)();
+};
+template <class R, class T> mem_fun_ref_t<R, T> mem_fun_ref(R (T::*f)()) {
+  return mem_fun_ref_t<R, T>(f);
+}
+template <class R, class T, class Arg>
+class mem_fun1_t : public binary_function<T *, Arg, R> {
+public:
+  explicit mem_fun1_t(R (T::*f)(Arg)) : f_(f) {}
+  R operator()(T *object, Arg x) const { return (object->*f_)(x); }
+
+private:
+  R (T::*f_)(Arg);
+};
+template <class R, class T, class Arg>
+mem_fun1_t<R, T, Arg> mem_fun(R (T::*f)(Arg)) {
+  return mem_fun1_t<R, T, Arg>(f);
+}
+template <class R, class T, class Arg>
+class mem_fun1_ref_t : public binary_function<T, Arg, R> {
+public:
+  explicit mem_fun1_ref_t(R (T::*f)(Arg)) : f_(f) {}
+  R operator()(T &object, Arg x) const { return (object.*f_)(x); }
+
+private:
+  R (T::*f_)(Arg);
+};
+template <class R, class T, class Arg>
+mem_fun1_ref_t<R, T, Arg> mem_fun_ref(R (T::*f)(Arg)) {
+  return mem_fun1_ref_t<R, T, Arg>(f);
+}
+
+template <class R, class T>
+class const_mem_fun_t : public unary_function<const T *, R> {
+public:
+  explicit const_mem_fun_t(R (T::*f)() const) : f_(f) {}
+  R operator()(const T *object) const { return (object->*f_)(); }
+
+private:
+  R (T::*f_)() const;
+};
+template <class R, class T> const_mem_fun_t<R, T> mem_fun(R (T::*f)() const) {
+  return const_mem_fun_t<R, T>(f);
+}
+template <class R, class T>
+class const_mem_fun_ref_t : public unary_function<T, R> {
+public:
+  explicit const_mem_fun_ref_t(R (T::*f)() const) : f_(f) {}
+  R operator()(const T &object) const { return (object.*f_)(); }
+
+private:
+  R (T::*f_)() const;
+};
+template <class R, class T>
+const_mem_fun_ref_t<R, T> mem_fun_ref(R (T::*f)() const) {
+  return const_mem_fun_ref_t<R, T>(f);
+}
+template <class R, class T, class Arg>
+class const_mem_fun1_t : public binary_function<const T *, Arg, R> {
+public:
+  explicit const_mem_fun1_t(R (T::*f)(Arg) const) : f_(f) {}
+  R operator()(const T *object, Arg x) const { return (object->*f_)(x); }
+
+private:
+  R (T::*f_)(Arg) const;
+};
+template <class R, class T, class Arg>
+const_mem_fun1_t<R, T, Arg> mem_fun(R (T::*f)(Arg) const) {
+  return const_mem_fun1_t<R, T, Arg>(f);
+}
+template <class R, class T, class Arg>
+class const_mem_fun1_ref_t : public binary_function<T, Arg, R> {
+public:
+  explicit const_mem_fun1_ref_t(R (T::*f)(Arg) const) : f_(f) {}
+  R operator()(const T &object, Arg x) const { return (object.*f_)(x); }
+
+private:
+  R (T::*f_)(Arg) const;
+};
+template <class R, class T, class Arg>
+const_mem_fun1_ref_t<R, T, Arg> mem_fun_ref(R (T::*f)(Arg) const) {
+  return const_mem_fun1_ref_t<R, T, Arg>(f);
+}
 } // namespace std
 
 #endif

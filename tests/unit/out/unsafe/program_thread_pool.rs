@@ -11,6 +11,18 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_t {
+    __empty: EmptyObject,
+}
+pub static mut in_place_0: libcc2rs::LazyStatic<std_in_place_t> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_in_place_t>::default() });
+pub static mut in_place_index_1: libcc2rs::LazyStatic<std_in_place_index_t_0_> =
+    libcc2rs::LazyStatic::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct std_exception {
@@ -92,6 +104,218 @@ impl Destructible for std_exception {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_bad_alloc {
+    pub __base: std_exception,
+}
+impl std_bad_alloc {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_bad_alloc>(c"St9bad_alloc"),
+        __cast: |__this, __type| unsafe {
+            let __p = derived_ptr!(__this, std_bad_alloc, __base) as *mut std_bad_alloc;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
+                return __p.cast();
+            }
+            ::core::ptr::null_mut()
+        },
+        __delete: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_bad_alloc, __base) as *mut std_bad_alloc;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+            ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_bad_alloc, __base) as *mut std_bad_alloc;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| unsafe {
+            std_bad_alloc::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_bad_alloc,
+                __base
+            ) as *const std_bad_alloc))
+        },
+    };
+    pub unsafe fn what_virtual(this: LvalueRef<Const<std_bad_alloc>>) -> *const libc::c_char {
+        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std_bad_alloc,
+            __base
+        ) as *const std_exception))
+    }
+}
+impl std_bad_alloc {
+    unsafe fn delete_virtual(__p: *mut std_bad_alloc) {
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_alloc {
+    unsafe fn destroy_virtual(this: LvalueRef<std_bad_alloc>) {
+        let __p = this.as_ptr() as *mut std_bad_alloc;
+        let __p = base_ptr!(__p, __base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_alloc {
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_bad_alloc;
+        return c"std::bad_alloc".as_ptr();
+    }
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_bad_alloc>>) {
+        let _a0 = _a0.as_ptr() as *const std_bad_alloc;
+        std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_bad_alloc>) {
+        let _a0 = _a0.as_ptr() as *mut std_bad_alloc;
+        std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        std_exception::constructor_1(&raw mut (*this).__base);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_bad_array_new_length {
+    pub __base: std_bad_alloc,
+}
+impl std_bad_array_new_length {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_bad_array_new_length>(c"St20bad_array_new_length"),
+        __cast: |__this, __type| unsafe {
+            let __p = derived_ptr!(__this, std_bad_array_new_length, __base.__base)
+                as *mut std_bad_array_new_length;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_array_new_length>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
+                return (base_ptr!(__p, __base) as *mut std_bad_alloc).cast();
+            }
+            ::core::ptr::null_mut()
+        },
+        __delete: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_bad_array_new_length, __base.__base)
+                as *mut std_bad_array_new_length;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+            ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_bad_array_new_length, __base.__base)
+                as *mut std_bad_array_new_length;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| unsafe {
+            std_bad_array_new_length::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_bad_array_new_length,
+                __base.__base
+            )
+                as *const std_bad_array_new_length))
+        },
+    };
+    pub unsafe fn what_virtual(
+        this: LvalueRef<Const<std_bad_array_new_length>>,
+    ) -> *const libc::c_char {
+        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std_bad_array_new_length,
+            __base.__base
+        ) as *const std_exception))
+    }
+}
+impl std_bad_array_new_length {
+    unsafe fn delete_virtual(__p: *mut std_bad_array_new_length) {
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_array_new_length {
+    unsafe fn destroy_virtual(this: LvalueRef<std_bad_array_new_length>) {
+        let __p = this.as_ptr() as *mut std_bad_array_new_length;
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_array_new_length {
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_bad_array_new_length;
+        return c"std::bad_array_new_length".as_ptr();
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        std_bad_alloc::constructor_1(&raw mut (*this).__base);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_bad_array_new_length>>) {
+        let _a0 = _a0.as_ptr() as *const std_bad_array_new_length;
+        std_bad_alloc::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_bad_array_new_length>) {
+        let _a0 = _a0.as_ptr() as *mut std_bad_array_new_length;
+        std_bad_alloc::constructor_3(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_function_void______false__ {
     base_: std___cpp2rust_deque_iterator_std_function_void______false_,
@@ -145,7 +369,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_b
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_0 {
+pub struct anon_2 {
     pub __low: u32,
     pub __high: u32,
 }
@@ -156,7 +380,7 @@ pub struct anon_0 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union __atomic_wide_counter {
     pub __value64: u64,
-    pub __value32: anon_0,
+    pub __value32: anon_2,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -215,7 +439,7 @@ pub struct __pthread_cond_s {
     pub __wrefs: u32,
     pub __g_signals: [u32; 2],
 }
-pub unsafe fn __cpp2rust_invoke_memfun_deref_1(
+pub unsafe fn __cpp2rust_invoke_memfun_deref_3(
     f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> > >,
     object: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,
 ) {
@@ -224,7 +448,7 @@ pub unsafe fn __cpp2rust_invoke_memfun_deref_1(
     (*f).call(LvalueRef::bind(&mut (*(*object))));
     return;
 }
-pub unsafe fn __cpp2rust_invoke_memfun_deref_2(
+pub unsafe fn __cpp2rust_invoke_memfun_deref_4(
     f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> > >,
     object: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,
 ) {
@@ -233,14 +457,14 @@ pub unsafe fn __cpp2rust_invoke_memfun_deref_2(
     (*f).call(LvalueRef::bind(&mut (*(*object))));
     return;
 }
-pub unsafe fn __invoke_3(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_5(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
         return;
     }
 }
-pub unsafe fn __invoke_4(
+pub unsafe fn __invoke_6(
     f: LvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_>,
 ) -> i32 {
     let f = f.as_ptr()
@@ -250,7 +474,7 @@ pub unsafe fn __invoke_4(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_5(
+pub unsafe fn __invoke_7(
     f: LvalueRef<FnPtr<fn(i32, i32) -> i32>>,
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
@@ -267,7 +491,7 @@ pub unsafe fn __invoke_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_6(
+pub unsafe fn __invoke_8(
     __return: *mut Vec<libc::c_char>,
     f: LvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__>,
 ) {
@@ -281,7 +505,7 @@ pub unsafe fn __invoke_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_7(
+pub unsafe fn __invoke_9(
     __return: *mut Vec<libc::c_char>,
     f: LvalueRef<FnPtr<fn(*mut Vec<libc::c_char>)>>,
 ) {
@@ -292,7 +516,7 @@ pub unsafe fn __invoke_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_8(
+pub unsafe fn __invoke_10(
     __return: *mut Vec<libc::c_char>,
     f: LvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) {
@@ -303,7 +527,7 @@ pub unsafe fn __invoke_8(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_9(
+pub unsafe fn __invoke_11(
     __return: *mut Vec<libc::c_char>,
     f: LvalueRef<
         FnPtr<
@@ -352,40 +576,18 @@ pub unsafe fn __invoke_9(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_10(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_12(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
         return;
     }
 }
-pub unsafe fn __invoke_11(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_13(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
         return;
-    }
-}
-pub unsafe fn __invoke_12(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
-    let f = f.as_ptr() as *mut FnPtr<fn() -> i32>;
-    {
-        return (*f).call();
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub unsafe fn __invoke_13(
-    f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> > >,
-    args: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,
-) {
-    let f =  f.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> >  ;
-    let args =  args.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ;
-    {
-        {
-            {
-                __cpp2rust_invoke_memfun_deref_1(RvalueRef::bind(f), RvalueRef::bind(args));
-                return;
-            }
-        }
     }
 }
 pub unsafe fn __invoke_14(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
@@ -396,6 +598,28 @@ pub unsafe fn __invoke_14(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn __invoke_15(
+    f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> > >,
+    args: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,
+) {
+    let f =  f.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> >  ;
+    let args =  args.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ;
+    {
+        {
+            {
+                __cpp2rust_invoke_memfun_deref_3(RvalueRef::bind(f), RvalueRef::bind(args));
+                return;
+            }
+        }
+    }
+}
+pub unsafe fn __invoke_16(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
+    let f = f.as_ptr() as *mut FnPtr<fn() -> i32>;
+    {
+        return (*f).call();
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub unsafe fn __invoke_17(
     f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> > >,
     args: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,
 ) {
@@ -404,54 +628,54 @@ pub unsafe fn __invoke_15(
     {
         {
             {
-                __cpp2rust_invoke_memfun_deref_2(RvalueRef::bind(f), RvalueRef::bind(args));
+                __cpp2rust_invoke_memfun_deref_4(RvalueRef::bind(f), RvalueRef::bind(args));
                 return;
             }
         }
     }
 }
-pub unsafe fn __invoke_16(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_18(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
         return;
     }
 }
-pub unsafe fn __invoke_17(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_19(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
         return;
     }
 }
-pub unsafe fn __invoke_r_18(
+pub unsafe fn __invoke_r_20(
     f: LvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_>,
 ) -> i32 {
     let f = f.as_ptr()
         as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_;
     {
-        return __invoke_4(LvalueRef::bind(f));
+        return __invoke_6(LvalueRef::bind(f));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_r_19(
+pub unsafe fn __invoke_r_21(
     __return: *mut Vec<libc::c_char>,
     f: LvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__>,
 ) {
     let f = f.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__;
     {
-        __invoke_6(__return, LvalueRef::bind(f));
+        __invoke_8(__return, LvalueRef::bind(f));
         return;
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_r_20(
+pub unsafe fn __invoke_r_22(
     __return: *mut Vec<libc::c_char>,
     f: LvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) {
     let f =  f.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     {
-        __invoke_8(__return, LvalueRef::bind(f));
+        __invoke_10(__return, LvalueRef::bind(f));
         return;
     }
     panic!("ub: non-void function does not return a value")
@@ -463,9 +687,9 @@ pub const std_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
-pub static mut memory_order_relaxed_21: libcc2rs::LazyStatic<std_memory_order> =
+pub static mut memory_order_relaxed_23: libcc2rs::LazyStatic<std_memory_order> =
     libcc2rs::LazyStatic::new(|| unsafe { std_memory_order_relaxed });
-pub static mut memory_order_seq_cst_22: libcc2rs::LazyStatic<std_memory_order> =
+pub static mut memory_order_seq_cst_24: libcc2rs::LazyStatic<std_memory_order> =
     libcc2rs::LazyStatic::new(|| unsafe { std_memory_order_seq_cst });
 impl std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
     pub unsafe fn constructor_2_1(this: *mut Self, value: LvalueRef<bool>) {
@@ -596,7 +820,7 @@ impl std___cpp2rust_atomic_scalar_long__std___cpp2rust_atomic_object_long__ {
             as *const std___cpp2rust_atomic_scalar_long__std___cpp2rust_atomic_object_long__;
         return std___cpp2rust_atomic_scalar_long__std___cpp2rust_atomic_object_long__::load(
             LvalueRef::bind(this),
-            *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22),
+            *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24),
         );
     }
 }
@@ -852,6 +1076,104 @@ impl Default for std_atomic_long_ {
         }
     }
 }
+pub static mut num_28: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_30: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1000000000 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_1__1000000000_ {
+    __empty: EmptyObject,
+}
+pub static mut num_32: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1000000000_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_33: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_1000000000__1_ {
+    __empty: EmptyObject,
+}
+pub static mut num_34: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((1_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_35: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_1__1_ {
+    __empty: EmptyObject,
+}
+pub static mut num_36: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((60_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_37: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_60__1_ {
+    __empty: EmptyObject,
+}
+pub static mut num_38: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((3600_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_39: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_3600__1_ {
+    __empty: EmptyObject,
+}
+pub static mut num_40: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { ((86400_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_41: libcc2rs::LazyStatic<i64> =
+    libcc2rs::LazyStatic::new(|| unsafe { (1 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_86400__1_ {
+    __empty: EmptyObject,
+}
+pub static mut __is_ratio_v_42: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_43: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_44: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_45: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_46: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_47: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_48: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_49: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_50: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_51: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_52: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_53: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
+pub static mut __is_ratio_v_54: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { true });
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i64>>) {
         let count = count.as_ptr() as *const i64;
@@ -864,7 +1186,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_2: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_2 = duration_cast_26 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_2: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_2 = duration_cast_55 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -926,7 +1248,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_4: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_4 = duration_cast_27 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_4: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_4 = duration_cast_56 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -935,7 +1257,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_5: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = duration_cast_28 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_5: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = duration_cast_57 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -944,7 +1266,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_6: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = duration_cast_29 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_6: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = duration_cast_58 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -1038,7 +1360,7 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_10: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_10 = duration_cast_30 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_10: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_10 = duration_cast_59 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -1059,6 +1381,12 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
 impl std_chrono_duration_long__std_ratio_3600__1__ {
     pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i64>>) {
         let count = count.as_ptr() as *const i64;
+        (&raw mut (*this).count_).write((*count) as i64);
+    }
+}
+impl std_chrono_duration_long__std_ratio_3600__1__ {
+    pub unsafe fn constructor_3_2(this: *mut Self, count: LvalueRef<Const<i32>>) {
+        let count = count.as_ptr() as *const i32;
         (&raw mut (*this).count_).write((*count) as i64);
     }
 }
@@ -1179,7 +1507,7 @@ impl std_chrono_duration_values_long_ {
         return -9223372036854775808 as i64;
     }
 }
-pub unsafe fn duration_cast_31(
+pub unsafe fn duration_cast_60(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
@@ -1216,7 +1544,7 @@ pub unsafe fn duration_cast_31(
         }
     };
 }
-pub unsafe fn duration_cast_26(
+pub unsafe fn duration_cast_55(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
@@ -1253,7 +1581,7 @@ pub unsafe fn duration_cast_26(
         }
     };
 }
-pub unsafe fn duration_cast_30(
+pub unsafe fn duration_cast_59(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_60__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
@@ -1290,7 +1618,7 @@ pub unsafe fn duration_cast_30(
         }
     };
 }
-pub unsafe fn duration_cast_27(
+pub unsafe fn duration_cast_56(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
@@ -1327,7 +1655,7 @@ pub unsafe fn duration_cast_27(
         }
     };
 }
-pub unsafe fn duration_cast_28(
+pub unsafe fn duration_cast_57(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
@@ -1364,7 +1692,7 @@ pub unsafe fn duration_cast_28(
         }
     };
 }
-pub unsafe fn duration_cast_32(
+pub unsafe fn duration_cast_61(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
@@ -1401,7 +1729,7 @@ pub unsafe fn duration_cast_32(
         }
     };
 }
-pub unsafe fn duration_cast_29(
+pub unsafe fn duration_cast_58(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
@@ -1449,10 +1777,11 @@ impl std_chrono_duration_long__std_ratio_60__1__ {}
 impl std_chrono_duration_long__std_ratio_60__1__ {}
 impl std_chrono_duration_long__std_ratio_60__1__ {}
 impl std_chrono_duration_long__std_ratio_3600__1__ {}
+impl std_chrono_duration_long__std_ratio_3600__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
-pub unsafe fn operator_add_33(
+pub unsafe fn operator_add_62(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1479,7 +1808,7 @@ pub unsafe fn operator_add_33(
         }
     };
 }
-pub unsafe fn operator_sub_34(
+pub unsafe fn operator_sub_63(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1506,7 +1835,7 @@ pub unsafe fn operator_sub_34(
         }
     };
 }
-pub unsafe fn operator_cmp_35(
+pub unsafe fn operator_cmp_64(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -1525,7 +1854,7 @@ pub unsafe fn operator_cmp_35(
         ))
     };
 }
-pub unsafe fn operator_cmp_36(
+pub unsafe fn operator_cmp_65(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -1550,15 +1879,15 @@ pub unsafe fn operator_cmp_36(
         ))
     };
 }
-pub unsafe fn ceil_37(
+pub unsafe fn ceil_66(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
     let mut t: std_chrono_duration_long__std_ratio_1__1000000000__ =
-        duration_cast_26(LvalueRef::bind(d));
+        duration_cast_55(LvalueRef::bind(d));
     if libcc2rs::is_lt({
         let _a: *const std_chrono_duration_long__std_ratio_1__1000000000__ = &t;
-        operator_cmp_36(LvalueRef::bind(_a), LvalueRef::bind(d))
+        operator_cmp_65(LvalueRef::bind(_a), LvalueRef::bind(d))
     }) {
         return {
             temporary!(__tmp_29: i64 = ZeroInitialization::zero_init());
@@ -1578,7 +1907,7 @@ pub unsafe fn ceil_37(
         };
     }
     return t;
-}pub unsafe fn operator_add_38 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub unsafe fn operator_add_67 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
     return {
@@ -1586,12 +1915,12 @@ pub unsafe fn ceil_37(
         temporary!(__tmp_30: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_30 =   { temporary!(__tmp_31 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_add_33 ( LvalueRef ::bind ( & mut __tmp_31 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_30 =   { temporary!(__tmp_31 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_add_62 ( LvalueRef ::bind ( & mut __tmp_31 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
             __v
         }
     };
 }
-pub unsafe fn operator_sub_39(
+pub unsafe fn operator_sub_68(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1603,14 +1932,14 @@ pub unsafe fn operator_sub_39(
         {
             temporary!(__tmp_32 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
             temporary!(__tmp_33 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
-            operator_sub_34(
+            operator_sub_63(
                 LvalueRef::bind(&mut __tmp_32),
                 LvalueRef::bind(&mut __tmp_33),
             )
         }
     };
 }
-pub unsafe fn operator_cmp_40(
+pub unsafe fn operator_cmp_69(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> libcc2rs::StrongOrdering {
@@ -1622,14 +1951,14 @@ pub unsafe fn operator_cmp_40(
         {
             temporary!(__tmp_34 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
             temporary!(__tmp_35 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
-            operator_cmp_35(
+            operator_cmp_64(
                 LvalueRef::bind(&mut __tmp_34),
                 LvalueRef::bind(&mut __tmp_35),
             )
         }
     };
 }
-pub unsafe fn __read_clock_41(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+pub unsafe fn __read_clock_70(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let mut time: ::libc::timespec = std::mem::zeroed();
     libc::clock_gettime(id, &mut time as *mut ::libc::timespec);
     return {
@@ -1647,7 +1976,7 @@ pub unsafe fn __read_clock_41(mut id: i32) -> std_chrono_duration_long__std_rati
         }
     };
 }
-pub static mut is_steady_42: libcc2rs::LazyStatic<bool> =
+pub static mut is_steady_71: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1664,7 +1993,7 @@ impl std_chrono_system_clock {
             temporary!(__tmp_37: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_37 = __read_clock_41 ( libc::CLOCK_REALTIME , ) ) )) ;
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_37 = __read_clock_70 ( libc::CLOCK_REALTIME , ) ) )) ;
                 __v
             }
         };
@@ -1681,7 +2010,7 @@ impl std_chrono_system_clock {
                 &(*(temporary!(
                     __tmp_38 = {
                         temporary!(__tmp_39 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) );
-                        duration_cast_31(LvalueRef::bind(&mut __tmp_39))
+                        duration_cast_60(LvalueRef::bind(&mut __tmp_39))
                     }
                 ))),
             )) as ::libc::time_t
@@ -1699,7 +2028,7 @@ impl std_chrono_system_clock {
         };
     }
 }
-pub static mut is_steady_43: libcc2rs::LazyStatic<bool> =
+pub static mut is_steady_72: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1716,10 +2045,24 @@ impl std_chrono_steady_clock {
             temporary!(__tmp_42: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_42 = __read_clock_41 ( libc::CLOCK_MONOTONIC , ) ) )) ;
+                std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_42 = __read_clock_70 ( libc::CLOCK_MONOTONIC , ) ) )) ;
                 __v
             }
         };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_hash_int_ {
+    __empty: EmptyObject,
+}
+impl std_hash_int_ {
+    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
+        let this = this.as_ptr() as *const std_hash_int_;
+        return value as usize;
     }
 }
 #[repr(C)]
@@ -1918,63 +2261,63 @@ pub struct std___cpp2rust_indices_0__1_ {
 pub struct std___cpp2rust_indices_0_ {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_element_45(
+pub unsafe fn __cpp2rust_element_74(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_46(
+pub unsafe fn __cpp2rust_element_75(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_47(
+pub unsafe fn __cpp2rust_element_76(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) -> LvalueRef<*const libc::c_char> {
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_48(
+pub unsafe fn __cpp2rust_element_77(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(&mut (*elements).element);
-}pub unsafe fn __cpp2rust_element_49 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >{
+}pub unsafe fn __cpp2rust_element_78 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >{
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ;
     return LvalueRef::bind(&mut (*elements).element);
-}pub unsafe fn __cpp2rust_element_50 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >{
+}pub unsafe fn __cpp2rust_element_79 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >{
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_51(
+pub unsafe fn __cpp2rust_element_80(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__int__int_>>,
 ) -> LvalueRef<Const<i32>> {
     let elements = elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__int__int_;
     return LvalueRef::bind(&(*elements).element);
 }
-pub unsafe fn __cpp2rust_element_52(
+pub unsafe fn __cpp2rust_element_81(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__int_>>,
 ) -> LvalueRef<Const<i32>> {
     let elements = elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__int_;
     return LvalueRef::bind(&(*elements).element);
 }
-pub unsafe fn __cpp2rust_element_53(
+pub unsafe fn __cpp2rust_element_82(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
 ) -> LvalueRef<Const<*const libc::c_char>> {
     let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(&(*elements).element);
 }
-pub unsafe fn __cpp2rust_element_54(
+pub unsafe fn __cpp2rust_element_83(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
 ) -> LvalueRef<Const<Vec<libc::c_char>>> {
     let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(&(*elements).element);
-}pub unsafe fn __cpp2rust_element_55 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >>, ) -> LvalueRef<Const<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >>{
+}pub unsafe fn __cpp2rust_element_84 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >>, ) -> LvalueRef<Const<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >>{
     let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ;
     return LvalueRef::bind(&(*elements).element);
-}pub unsafe fn __cpp2rust_element_56 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >>, ) -> LvalueRef<Const<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >>{
+}pub unsafe fn __cpp2rust_element_85 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >>, ) -> LvalueRef<Const<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >>{
     let elements =  elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ;
     return LvalueRef::bind(&(*elements).element);
 }
@@ -2039,12 +2382,12 @@ impl std_tuple_int__int_ {
         let this = this.as_ptr() as *mut std_tuple_int__int_;
         let other = other.as_ptr() as *const std_tuple_int__int_;
         {
-            (*((__cpp2rust_element_45(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
-                as *mut i32)) = *((__cpp2rust_element_51(LvalueRef::bind(&(*other).__elements)))
+            (*((__cpp2rust_element_74(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+                as *mut i32)) = *((__cpp2rust_element_80(LvalueRef::bind(&(*other).__elements)))
                 .as_ptr() as *const i32);
-            (*((__cpp2rust_element_46(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
+            (*((__cpp2rust_element_75(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
                 as *mut i32)) =
-                *((__cpp2rust_element_52(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
+                *((__cpp2rust_element_81(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
                     as *const i32)
         };
     }
@@ -2056,12 +2399,12 @@ impl std_tuple_int__int_ {
         let this = this.as_ptr() as *mut std_tuple_int__int_;
         let other = other.as_ptr() as *mut std_tuple_int__int_;
         {
-            (*((__cpp2rust_element_45(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
-                as *mut i32)) = *((__cpp2rust_element_45(LvalueRef::bind(&mut (*other).__elements)))
+            (*((__cpp2rust_element_74(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+                as *mut i32)) = *((__cpp2rust_element_74(LvalueRef::bind(&mut (*other).__elements)))
                 .as_ptr() as *mut i32);
-            (*((__cpp2rust_element_46(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
+            (*((__cpp2rust_element_75(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
                 as *mut i32)) =
-                *((__cpp2rust_element_46(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
+                *((__cpp2rust_element_75(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
                     as *mut i32)
         };
     }
@@ -2141,14 +2484,14 @@ impl std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std
         let this =  this.as_ptr() as *mut std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         let other =  other.as_ptr() as *const std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         {
-            (*((__cpp2rust_element_47(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+            (*((__cpp2rust_element_76(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
                 as *mut *const libc::c_char)) =
-                *((__cpp2rust_element_53(LvalueRef::bind(&(*other).__elements))).as_ptr()
+                *((__cpp2rust_element_82(LvalueRef::bind(&(*other).__elements))).as_ptr()
                     as *const *const libc::c_char);
             match (
-                ((__cpp2rust_element_48(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
+                ((__cpp2rust_element_77(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
-                ((__cpp2rust_element_54(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
+                ((__cpp2rust_element_83(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
                     as *const Vec<libc::c_char>) as *const Vec<libc::c_char>,
             ) {
                 (__tmp_43, __tmp_44) => {
@@ -2165,14 +2508,14 @@ impl std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std
         let this =  this.as_ptr() as *mut std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         let other =  other.as_ptr() as *mut std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         {
-            (*((__cpp2rust_element_47(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+            (*((__cpp2rust_element_76(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
                 as *mut *const libc::c_char)) =
-                *((__cpp2rust_element_47(LvalueRef::bind(&mut (*other).__elements))).as_ptr()
+                *((__cpp2rust_element_76(LvalueRef::bind(&mut (*other).__elements))).as_ptr()
                     as *mut *const libc::c_char);
             match (
-                ((__cpp2rust_element_48(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
+                ((__cpp2rust_element_77(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
-                ((__cpp2rust_element_48(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
+                ((__cpp2rust_element_77(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
             ) {
                 (__tmp_45, __tmp_46) => {
@@ -2197,8 +2540,8 @@ impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___l
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ { pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ { unsafe fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_172_43_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; let other =  other.as_ptr() as *const std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; ( * ((__cpp2rust_element_49 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ ) ) =   * ((__cpp2rust_element_55 ( LvalueRef ::bind ( & ( * other ) . __elements ) , ) ).as_ptr() as *const *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ )   ;
-} unsafe fn __assign_moved_29_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_172_43_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; let other =  other.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; ( * ((__cpp2rust_element_49 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ ) ) =   * ((__cpp2rust_element_49 ( LvalueRef ::bind ( & mut ( * other ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ )   ;
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ { unsafe fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_172_43_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; let other =  other.as_ptr() as *const std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; ( * ((__cpp2rust_element_78 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ ) ) =   * ((__cpp2rust_element_84 ( LvalueRef ::bind ( & ( * other ) . __elements ) , ) ).as_ptr() as *const *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ )   ;
+} unsafe fn __assign_moved_29_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_172_43_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; let other =  other.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; ( * ((__cpp2rust_element_78 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ ) ) =   * ((__cpp2rust_element_78 ( LvalueRef ::bind ( & mut ( * other ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ )   ;
 } }
 impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ > { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; let other =  other.as_ptr() as *const std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_::__assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_172_43_____ptr_0 ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , <std___cpp2rust_indices_0_ >::default() , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -2215,8 +2558,8 @@ impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___l
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { unsafe fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; let other =  other.as_ptr() as *const std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; ( * ((__cpp2rust_element_50 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ ) ) =   * ((__cpp2rust_element_56 ( LvalueRef ::bind ( & ( * other ) . __elements ) , ) ).as_ptr() as *const *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ )   ;
-} unsafe fn __assign_moved_29_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; let other =  other.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; ( * ((__cpp2rust_element_50 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ ) ) =   * ((__cpp2rust_element_50 ( LvalueRef ::bind ( & mut ( * other ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ )   ;
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { unsafe fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; let other =  other.as_ptr() as *const std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; ( * ((__cpp2rust_element_79 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ ) ) =   * ((__cpp2rust_element_85 ( LvalueRef ::bind ( & ( * other ) . __elements ) , ) ).as_ptr() as *const *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ )   ;
+} unsafe fn __assign_moved_29_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; let other =  other.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; ( * ((__cpp2rust_element_79 ( LvalueRef ::bind ( & mut ( * this ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ ) ) =   * ((__cpp2rust_element_79 ( LvalueRef ::bind ( & mut ( * other ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ )   ;
 } }
 impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ > { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; let other =  other.as_ptr() as *const std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::__assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____ptr_0 ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , <std___cpp2rust_indices_0_ >::default() , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -2224,41 +2567,41 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
 impl MoveAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ > { let this =  this.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; let other =  other.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::__assign_moved_29_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____ptr_0 ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , <std___cpp2rust_indices_0_ >::default() , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-pub unsafe fn get_57(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+pub unsafe fn get_86(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_int__int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_45(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
+        (__cpp2rust_element_74(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn get_58(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+pub unsafe fn get_87(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_int__int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_46(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
+        (__cpp2rust_element_75(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn get_59(
+pub unsafe fn get_88(
     t: LvalueRef<std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) -> LvalueRef<*const libc::c_char> {
     let t =  t.as_ptr() as *mut std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(
-        (__cpp2rust_element_47(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+        (__cpp2rust_element_76(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
             as *mut *const libc::c_char,
     );
 }
-pub unsafe fn get_60(
+pub unsafe fn get_89(
     t: LvalueRef<std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let t =  t.as_ptr() as *mut std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(
-        (__cpp2rust_element_48(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_77(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut Vec<libc::c_char>,
     );
-}pub unsafe fn get_61 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >{
+}pub unsafe fn get_90 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >{
     let t =  t.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ;
-    return LvalueRef ::bind (  (__cpp2rust_element_49 ( LvalueRef ::bind ( & mut ( * t ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___   ) ;
-}pub unsafe fn get_62 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >{
+    return LvalueRef ::bind (  (__cpp2rust_element_78 ( LvalueRef ::bind ( & mut ( * t ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___   ) ;
+}pub unsafe fn get_91 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, ) -> LvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >{
     let t =  t.as_ptr() as *mut std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ;
-    return LvalueRef ::bind (  (__cpp2rust_element_50 ( LvalueRef ::bind ( & mut ( * t ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___   ) ;
+    return LvalueRef ::bind (  (__cpp2rust_element_79 ( LvalueRef ::bind ( & mut ( * t ) . __elements ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___   ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2268,7 +2611,7 @@ pub unsafe fn get_60(
 pub struct std___cpp2rust_mapped {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_new_node_63(
+pub unsafe fn __cpp2rust_new_node_92(
     allocator: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
     args_1: RvalueRef<std___cpp2rust_mapped>,
     args_2: LvalueRef<Const<i32>>,
@@ -2294,7 +2637,7 @@ pub unsafe fn __cpp2rust_new_node_63(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_64(
+pub unsafe fn __cpp2rust_new_node_93(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<FnPtr<fn()>>,
 ) -> *mut std_function_void____ {
@@ -2310,7 +2653,7 @@ pub unsafe fn __cpp2rust_new_node_64(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_65(
+pub unsafe fn __cpp2rust_new_node_94(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<FnPtr<fn()>>,
 ) -> *mut std_function_void____ {
@@ -2326,7 +2669,7 @@ pub unsafe fn __cpp2rust_new_node_65(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_66(
+pub unsafe fn __cpp2rust_new_node_95(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<FnPtr<fn()>>,
 ) -> *mut std_function_void____ {
@@ -2342,7 +2685,7 @@ pub unsafe fn __cpp2rust_new_node_66(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_67(
+pub unsafe fn __cpp2rust_new_node_96(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     args: RvalueRef<Vec<libc::c_char>>,
 ) -> *mut Vec<libc::c_char> {
@@ -2354,7 +2697,7 @@ pub unsafe fn __cpp2rust_new_node_67(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_68(
+pub unsafe fn __cpp2rust_new_node_97(
     allocator: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
     args: LvalueRef<(i32, i64)>,
 ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ {
@@ -2374,7 +2717,7 @@ pub unsafe fn __cpp2rust_new_node_68(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_69(
+pub unsafe fn __cpp2rust_new_node_98(
     allocator: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
     args: RvalueRef<(i32, i64)>,
 ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ {
@@ -2394,7 +2737,7 @@ pub unsafe fn __cpp2rust_new_node_69(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_70(
+pub unsafe fn __cpp2rust_new_node_99(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: LvalueRef<Const<std_function_void____>>,
 ) -> *mut std_function_void____ {
@@ -2410,7 +2753,7 @@ pub unsafe fn __cpp2rust_new_node_70(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_71(
+pub unsafe fn __cpp2rust_new_node_100(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<std_function_void____>,
 ) -> *mut std_function_void____ {
@@ -2426,7 +2769,7 @@ pub unsafe fn __cpp2rust_new_node_71(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_72(
+pub unsafe fn __cpp2rust_new_node_101(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     args: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> *mut Vec<libc::c_char> {
@@ -2437,84 +2780,84 @@ pub unsafe fn __cpp2rust_new_node_72(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_73(
+pub unsafe fn __cpp2rust_new_element_102(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<FnPtr<fn()>>,
 ) -> *mut std_function_void____ {
     let allocator = allocator.as_ptr() as *const CxxAllocator<std_function_void____>;
     let args = args.as_ptr() as *mut FnPtr<fn()>;
     {
-        return __cpp2rust_new_node_64(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_93(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_74(
+pub unsafe fn __cpp2rust_new_element_103(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<FnPtr<fn()>>,
 ) -> *mut std_function_void____ {
     let allocator = allocator.as_ptr() as *const CxxAllocator<std_function_void____>;
     let args = args.as_ptr() as *mut FnPtr<fn()>;
     {
-        return __cpp2rust_new_node_65(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_94(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_75(
+pub unsafe fn __cpp2rust_new_element_104(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<FnPtr<fn()>>,
 ) -> *mut std_function_void____ {
     let allocator = allocator.as_ptr() as *const CxxAllocator<std_function_void____>;
     let args = args.as_ptr() as *mut FnPtr<fn()>;
     {
-        return __cpp2rust_new_node_66(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_95(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_76(
+pub unsafe fn __cpp2rust_new_element_105(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     args: RvalueRef<Vec<libc::c_char>>,
 ) -> *mut Vec<libc::c_char> {
     let allocator = allocator.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
     let args = args.as_ptr() as *mut Vec<libc::c_char>;
     {
-        return __cpp2rust_new_node_67(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_96(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_77(
+pub unsafe fn __cpp2rust_new_element_106(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: LvalueRef<Const<std_function_void____>>,
 ) -> *mut std_function_void____ {
     let allocator = allocator.as_ptr() as *const CxxAllocator<std_function_void____>;
     let args = args.as_ptr() as *const std_function_void____;
     {
-        return __cpp2rust_new_node_70(LvalueRef::bind(allocator), LvalueRef::bind(args));
+        return __cpp2rust_new_node_99(LvalueRef::bind(allocator), LvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_78(
+pub unsafe fn __cpp2rust_new_element_107(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     args: RvalueRef<std_function_void____>,
 ) -> *mut std_function_void____ {
     let allocator = allocator.as_ptr() as *const CxxAllocator<std_function_void____>;
     let args = args.as_ptr() as *mut std_function_void____;
     {
-        return __cpp2rust_new_node_71(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_100(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_79(
+pub unsafe fn __cpp2rust_new_element_108(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     args: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> *mut Vec<libc::c_char> {
     let allocator = allocator.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
     let args = args.as_ptr() as *const Vec<libc::c_char>;
     {
-        return __cpp2rust_new_node_72(LvalueRef::bind(allocator), LvalueRef::bind(args));
+        return __cpp2rust_new_node_101(LvalueRef::bind(allocator), LvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_delete_80(
+pub unsafe fn __cpp2rust_delete_109(
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     mut object: *mut std_function_void____,
 ) {
@@ -2529,7 +2872,7 @@ pub unsafe fn __cpp2rust_delete_80(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_81(
+pub unsafe fn __cpp2rust_delete_110(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     mut object: *mut Vec<libc::c_char>,
 ) {
@@ -2544,7 +2887,7 @@ pub unsafe fn __cpp2rust_delete_81(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_82(
+pub unsafe fn __cpp2rust_delete_111(
     allocator: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
     mut object: *mut std___cpp2rust_hash_node_std_pair_const_int__long__,
 ) {
@@ -2558,7 +2901,7 @@ pub unsafe fn __cpp2rust_delete_82(
         };
     }
 }
-pub unsafe fn __cpp2rust_copied_83(
+pub unsafe fn __cpp2rust_copied_112(
     __return: *mut CxxAllocator<(i32, i64)>,
     allocator: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
 ) {
@@ -2569,7 +2912,7 @@ pub unsafe fn __cpp2rust_copied_83(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_copied_84(
+pub unsafe fn __cpp2rust_copied_113(
     __return: *mut CxxAllocator<std_function_void____>,
     allocator: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
 ) {
@@ -2580,7 +2923,7 @@ pub unsafe fn __cpp2rust_copied_84(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_copied_85(
+pub unsafe fn __cpp2rust_copied_114(
     __return: *mut CxxAllocator<Vec<libc::c_char>>,
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
 ) {
@@ -2591,7 +2934,7 @@ pub unsafe fn __cpp2rust_copied_85(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_same_allocator_86(
+pub unsafe fn __cpp2rust_same_allocator_115(
     a: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
     b: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
 ) -> bool {
@@ -2602,7 +2945,7 @@ pub unsafe fn __cpp2rust_same_allocator_86(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_same_allocator_87(
+pub unsafe fn __cpp2rust_same_allocator_116(
     a: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     b: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
 ) -> bool {
@@ -2613,7 +2956,7 @@ pub unsafe fn __cpp2rust_same_allocator_87(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_same_allocator_88(
+pub unsafe fn __cpp2rust_same_allocator_117(
     a: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     b: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
 ) -> bool {
@@ -2624,7 +2967,7 @@ pub unsafe fn __cpp2rust_same_allocator_88(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_takes_memory_89(
+pub unsafe fn __cpp2rust_takes_memory_118(
     a: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
     b: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
 ) -> bool {
@@ -2635,7 +2978,7 @@ pub unsafe fn __cpp2rust_takes_memory_89(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_takes_memory_90(
+pub unsafe fn __cpp2rust_takes_memory_119(
     a: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     b: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
 ) -> bool {
@@ -2646,7 +2989,7 @@ pub unsafe fn __cpp2rust_takes_memory_90(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_takes_memory_91(
+pub unsafe fn __cpp2rust_takes_memory_120(
     a: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     b: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
 ) -> bool {
@@ -2657,7 +3000,7 @@ pub unsafe fn __cpp2rust_takes_memory_91(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_move_allocator_92(
+pub unsafe fn __cpp2rust_move_allocator_121(
     allocator: LvalueRef<CxxAllocator<(i32, i64)>>,
     other: LvalueRef<CxxAllocator<(i32, i64)>>,
 ) {
@@ -2665,7 +3008,7 @@ pub unsafe fn __cpp2rust_move_allocator_92(
     let other = other.as_ptr() as *mut CxxAllocator<(i32, i64)>;
     {}
 }
-pub unsafe fn __cpp2rust_move_allocator_93(
+pub unsafe fn __cpp2rust_move_allocator_122(
     allocator: LvalueRef<CxxAllocator<std_function_void____>>,
     other: LvalueRef<CxxAllocator<std_function_void____>>,
 ) {
@@ -2673,7 +3016,7 @@ pub unsafe fn __cpp2rust_move_allocator_93(
     let other = other.as_ptr() as *mut CxxAllocator<std_function_void____>;
     {}
 }
-pub unsafe fn __cpp2rust_move_allocator_94(
+pub unsafe fn __cpp2rust_move_allocator_123(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     other: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
 ) {
@@ -2681,7 +3024,7 @@ pub unsafe fn __cpp2rust_move_allocator_94(
     let other = other.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
     {}
 }
-pub unsafe fn __cpp2rust_replaces_allocator_95(
+pub unsafe fn __cpp2rust_replaces_allocator_124(
     a: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
     b: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
 ) -> bool {
@@ -2692,7 +3035,7 @@ pub unsafe fn __cpp2rust_replaces_allocator_95(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_replaces_allocator_96(
+pub unsafe fn __cpp2rust_replaces_allocator_125(
     a: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     b: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
 ) -> bool {
@@ -2703,7 +3046,7 @@ pub unsafe fn __cpp2rust_replaces_allocator_96(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_copy_allocator_97(
+pub unsafe fn __cpp2rust_copy_allocator_126(
     allocator: LvalueRef<CxxAllocator<(i32, i64)>>,
     other: LvalueRef<Const<CxxAllocator<(i32, i64)>>>,
 ) {
@@ -2711,7 +3054,7 @@ pub unsafe fn __cpp2rust_copy_allocator_97(
     let other = other.as_ptr() as *const CxxAllocator<(i32, i64)>;
     {}
 }
-pub unsafe fn __cpp2rust_copy_allocator_98(
+pub unsafe fn __cpp2rust_copy_allocator_127(
     allocator: LvalueRef<CxxAllocator<std_function_void____>>,
     other: LvalueRef<Const<CxxAllocator<std_function_void____>>>,
 ) {
@@ -2719,27 +3062,13 @@ pub unsafe fn __cpp2rust_copy_allocator_98(
     let other = other.as_ptr() as *const CxxAllocator<std_function_void____>;
     {}
 }
-pub unsafe fn __cpp2rust_copy_allocator_99(
+pub unsafe fn __cpp2rust_copy_allocator_128(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     other: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
     let other = other.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
     {}
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std_hash_int_ {
-    __empty: EmptyObject,
-}
-impl std_hash_int_ {
-    pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut value: i32) -> usize {
-        let this = this.as_ptr() as *const std_hash_int_;
-        return value as usize;
-    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -3403,7 +3732,7 @@ impl std_error_condition {
         std_error_condition::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind((generic_category_100()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((generic_category_129()).as_ptr() as *const std_error_category),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -3436,7 +3765,7 @@ impl Default for std_error_condition {
         unsafe {
             std_error_condition {
                 value_: 0,
-                category_: ((generic_category_100()).as_ptr() as *const std_error_category),
+                category_: ((generic_category_129()).as_ptr() as *const std_error_category),
             }
         }
     }
@@ -3479,7 +3808,7 @@ impl std_error_code {
         std_error_code::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind((system_category_101()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((system_category_130()).as_ptr() as *const std_error_category),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -3522,12 +3851,12 @@ impl Default for std_error_code {
         unsafe {
             std_error_code {
                 value_: 0,
-                category_: ((system_category_101()).as_ptr() as *const std_error_category),
+                category_: ((system_category_130()).as_ptr() as *const std_error_category),
             }
         }
     }
 }
-pub unsafe fn operator_eq_102(
+pub unsafe fn operator_eq_131(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -3575,7 +3904,7 @@ impl std_error_category {
                         code,
                     )
                 );
-                operator_eq_102(LvalueRef::bind(&mut __tmp_47), LvalueRef::bind(condition))
+                operator_eq_131(LvalueRef::bind(&mut __tmp_47), LvalueRef::bind(condition))
             }
         };
     }
@@ -3891,7 +4220,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 &raw mut __v,
                 code,
-                LvalueRef::bind((generic_category_100()).as_ptr() as *const std_error_category),
+                LvalueRef::bind((generic_category_129()).as_ptr() as *const std_error_category),
             );
             __v
         };
@@ -3902,13 +4231,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub unsafe fn generic_category_100() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_103);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_103)).__base);
+pub unsafe fn generic_category_129() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_132);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_132)).__base);
 }
-pub unsafe fn system_category_101() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_104);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_104)).__base);
+pub unsafe fn system_category_130() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_133);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_133)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -4173,7 +4502,7 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_103: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+static mut category_132: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
@@ -4183,13 +4512,13 @@ static mut category_103: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_103,
+                    &raw mut category_132,
                 )))
             });
             __static
         }
     });
-static mut category_104: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+static mut category_133: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
@@ -4199,7 +4528,7 @@ static mut category_104: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_104,
+                    &raw mut category_133,
                 )))
             });
             __static
@@ -4246,7 +4575,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_
 std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long___::swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( & mut taken ) , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long___  ; if ! ( ( ( * this ) . __node_ ).is_null() ) {   { let _allocator: *const CxxAllocator<(i32, i64)>  = & ( * ( * this ) . __allocator_ ) ; let _object: *mut std___cpp2rust_hash_node_std_pair_const_int__long__  = ( * this ) . __node_ ; __cpp2rust_delete_82 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long___  ; if ! ( ( ( * this ) . __node_ ).is_null() ) {   { let _allocator: *const CxxAllocator<(i32, i64)>  = & ( * ( * this ) . __allocator_ ) ; let _object: *mut std___cpp2rust_hash_node_std_pair_const_int__long__  = ( * this ) . __node_ ; __cpp2rust_delete_111 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
 } { let __p = ( * this ) . __allocator_ ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) ;
 ::std::mem::drop(Box::from_raw(__p)) } } ;
@@ -4262,7 +4591,7 @@ impl std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_pair_const_in
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).node));
  } }); } pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } }
 impl Default for std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_pair_const_int__long___false___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long____ { fn default() -> Self { unsafe { std___cpp2rust_insert_return_std___cpp2rust_hash_iterator_std_pair_const_int__long___false___std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long____ { position : <std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ >::default() , inserted : false , node : <std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__long____std_pair_const_int__long___std_allocator_std_pair_const_int__long___ >::default() , } } } }
-pub unsafe fn __cpp2rust_check_thread_105(mut error: i32) {
+pub unsafe fn __cpp2rust_check_thread_134(mut error: i32) {
     if (error) != (0) {
         ::libcc2rs::throw_unsafe(
             {
@@ -4271,7 +4600,7 @@ pub unsafe fn __cpp2rust_check_thread_105(mut error: i32) {
                 std_system_error::constructor_4(
                     __p,
                     error,
-                    LvalueRef::bind((generic_category_100()).as_ptr() as *const std_error_category),
+                    LvalueRef::bind((generic_category_129()).as_ptr() as *const std_error_category),
                 );
                 __p
             },
@@ -4288,7 +4617,7 @@ pub unsafe fn __cpp2rust_check_thread_105(mut error: i32) {
         );
     }
 }
-pub unsafe fn __cpp2rust_system_time_106(
+pub unsafe fn __cpp2rust_system_time_135(
     time: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> ::libc::timespec {
     let time =  time.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
@@ -4300,10 +4629,10 @@ pub unsafe fn __cpp2rust_system_time_106(
                 __tmp_55 = {
                     let _a: *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = time ;
                     temporary!(__tmp_56 = std_chrono_steady_clock::now());
-                    operator_sub_39(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_56))
+                    operator_sub_68(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_56))
                 }
             );
-            duration_cast_32(LvalueRef::bind(&mut __tmp_55))
+            duration_cast_61(LvalueRef::bind(&mut __tmp_55))
         }
     };
     let mut ns: std_chrono_duration_long__std_ratio_1__1000000000__ = {
@@ -4311,7 +4640,7 @@ pub unsafe fn __cpp2rust_system_time_106(
         temporary!(__tmp_57: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_57 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_58 = std_chrono_system_clock::now ( ) ) ) ) ) , ) );
-            duration_cast_32(LvalueRef::bind(&mut __tmp_57))
+            duration_cast_61(LvalueRef::bind(&mut __tmp_57))
         }
     };
     if {
@@ -4319,7 +4648,7 @@ pub unsafe fn __cpp2rust_system_time_106(
         libcc2rs::is_gt({
             let _a: *const std_chrono_duration_long__std_ratio_1__1000000000__ = &left;
             temporary!(__tmp_59 = std_chrono_duration_long__std_ratio_1__1000000000__::zero());
-            operator_cmp_35(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_59))
+            operator_cmp_64(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_59))
         })
     } {
         std_chrono_duration_long__std_ratio_1__1000000000__::operator_add_assign(
@@ -4335,15 +4664,15 @@ pub unsafe fn __cpp2rust_system_time_106(
         &raw const ns,
     ))) % (1000000000_i64);
     return result;
-}pub unsafe fn __cpp2rust_deadline_107 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub unsafe fn __cpp2rust_deadline_136 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let time = time.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
     return {
         temporary!(__tmp_60: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
         temporary!(__tmp_61: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_60 = std_chrono_steady_clock::now());
-            temporary!(__tmp_61 = ceil_37(LvalueRef::bind(time),));
-            operator_add_38(
+            temporary!(__tmp_61 = ceil_66(LvalueRef::bind(time),));
+            operator_add_67(
                 LvalueRef::bind(&mut __tmp_60),
                 LvalueRef::bind(&mut __tmp_61),
             )
@@ -4385,7 +4714,7 @@ impl std_mutex {
     }
     pub unsafe fn lock(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_mutex;
-        __cpp2rust_check_thread_105(libc::pthread_mutex_lock(
+        __cpp2rust_check_thread_134(libc::pthread_mutex_lock(
             &mut (*this).mutex_ as *mut ::libc::pthread_mutex_t,
         ));
     }
@@ -4463,10 +4792,10 @@ impl std_unique_lock_std_mutex_ {
     unsafe fn check(this: LvalueRef<Const<Self>>) {
         let this = this.as_ptr() as *const std_unique_lock_std_mutex_;
         if ((*this).mutex_).is_null() {
-            __cpp2rust_check_thread_105(libc::EPERM);
+            __cpp2rust_check_thread_134(libc::EPERM);
         }
         if (*this).owns_ {
-            __cpp2rust_check_thread_105(libc::EDEADLK);
+            __cpp2rust_check_thread_134(libc::EDEADLK);
         }
     }
 }
@@ -4503,10 +4832,10 @@ impl std_unique_lock_std_shared_mutex_ {
     unsafe fn check(this: LvalueRef<Const<Self>>) {
         let this = this.as_ptr() as *const std_unique_lock_std_shared_mutex_;
         if ((*this).mutex_).is_null() {
-            __cpp2rust_check_thread_105(libc::EPERM);
+            __cpp2rust_check_thread_134(libc::EPERM);
         }
         if (*this).owns_ {
-            __cpp2rust_check_thread_105(libc::EDEADLK);
+            __cpp2rust_check_thread_134(libc::EDEADLK);
         }
     }
 }
@@ -4538,12 +4867,12 @@ impl Destructible for std_scoped_lock_std_mutex_ {
         std_mutex::unlock(LvalueRef::bind(&raw mut (*(*this).mutex_)));
     }
 }
-pub unsafe fn call_once_108(flag: LvalueRef<std_once_flag>, f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn call_once_137(flag: LvalueRef<std_once_flag>, f: RvalueRef<FnPtr<fn()>>) {
     let flag = flag.as_ptr() as *mut std_once_flag;
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     if std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load(
         LvalueRef::bind(&raw const (*flag).done_.__base),
-        *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22),
+        *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24),
     ) {
         return;
     }
@@ -4553,13 +4882,13 @@ pub unsafe fn call_once_108(flag: LvalueRef<std_once_flag>, f: RvalueRef<FnPtr<f
     );
     if !(std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load(
         LvalueRef::bind(&raw const (*flag).done_.__base),
-        *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22),
+        *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24),
     )) {
-        __invoke_16(RvalueRef::bind(f));
+        __invoke_18(RvalueRef::bind(f));
         std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::store(
             LvalueRef::bind(&raw mut (*flag).done_.__base),
             true,
-            *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22),
+            *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24),
         );
     }
 }
@@ -6245,7 +6574,7 @@ impl std_shared_ptr_std___cpp2rust_future_state_int__ {}
 impl std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ { }
 impl std_shared_ptr_std_packaged_task_int_____ {}
 impl std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______ { }
-pub unsafe fn make_shared_109(
+pub unsafe fn make_shared_138(
     __return: *mut std_shared_ptr_std_packaged_task_int_____,
     args: RvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_>,
 ) {
@@ -6260,7 +6589,7 @@ pub unsafe fn make_shared_109(
     std_shared_ptr_std_packaged_task_int_____::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_110(__return: *mut std_shared_ptr_std___cpp2rust_future_state_int__) {
+pub unsafe fn make_shared_139(__return: *mut std_shared_ptr_std___cpp2rust_future_state_int__) {
     let mut p: *mut std___cpp2rust_future_state_int_ = {
         let __p: *mut std___cpp2rust_future_state_int_ =
             Box::leak(Box::new(<std___cpp2rust_future_state_int_>::zero_init()));
@@ -6270,7 +6599,7 @@ pub unsafe fn make_shared_110(__return: *mut std_shared_ptr_std___cpp2rust_futur
     std_shared_ptr_std___cpp2rust_future_state_int__::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_111(
+pub unsafe fn make_shared_140(
     __return: *mut std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______,
     args: RvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__>,
 ) {
@@ -6281,7 +6610,7 @@ __p } ;
     std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______::constructor_3_1(__return, p ) ;
     return;
 }
-pub unsafe fn make_shared_112(
+pub unsafe fn make_shared_141(
     __return: *mut std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____,
 ) {
     let mut p : *mut std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ = { let __p: *mut std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___  = Box::leak(Box::new(<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::zero_init())); std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__p) ;
@@ -6289,7 +6618,7 @@ __p } ;
     std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_3_1(__return, p ) ;
     return;
 }
-pub unsafe fn make_shared_113(
+pub unsafe fn make_shared_142(
     __return: *mut std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______,
     args: RvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
 ) {
@@ -6299,7 +6628,7 @@ __p } ;
     std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______::constructor_3_1(__return, p ) ;
     return;
 }
-pub unsafe fn operator_eq_114(
+pub unsafe fn operator_eq_143(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -6308,7 +6637,7 @@ pub unsafe fn operator_eq_114(
         &raw const (*p),
     )));
 }
-pub unsafe fn operator_eq_115(
+pub unsafe fn operator_eq_144(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -6523,7 +6852,7 @@ impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_33_24__ {
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_ptr()
             as *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_33_24__;
-        __invoke_3(RvalueRef::bind(&mut (*this).f_));
+        __invoke_5(RvalueRef::bind(&mut (*this).f_));
     }
 }
 impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_147_20__ {
@@ -6671,7 +7000,7 @@ impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_147_20__ {
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_ptr()
             as *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_147_20__;
-        __invoke_10(RvalueRef::bind(&mut (*this).f_));
+        __invoke_12(RvalueRef::bind(&mut (*this).f_));
     }
 }
 impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_163_21__ {
@@ -6819,7 +7148,7 @@ impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_163_21__ {
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_ptr()
             as *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_163_21__;
-        __invoke_11(RvalueRef::bind(&mut (*this).f_));
+        __invoke_13(RvalueRef::bind(&mut (*this).f_));
     }
 }
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ { pub unsafe fn constructor_1_1(this: *mut Self, f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> > >, values: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >, ) { let f =  f.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> >  ; let values =  values.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ; std___cpp2rust_thread_main::constructor_1(&raw mut (*this).__base) ;
@@ -6839,7 +7168,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ { pub unsafe fn run ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_::call_3_0 ( LvalueRef::bind(this ) , <std___cpp2rust_indices_0_ >::default() , ) ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; std___cpp2rust_thread_main::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); (&raw mut (*this).args_).write(( * _a0 ) . args_ ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ; std___cpp2rust_thread_main::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
-(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); (&raw mut (*this).args_).write(( * _a0 ) . args_ ); } unsafe fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ;   { let _f: *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> >  = & mut ( * this ) . f_ ; let _args: *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  =  (get_61 ( LvalueRef ::bind ( & mut ( * this ) . args_ ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___   ; __invoke_13 ( RvalueRef ::bind ( _f ) , RvalueRef ::bind ( _args ) , ) }   ;
+(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); (&raw mut (*this).args_).write(( * _a0 ) . args_ ); } unsafe fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  ;   { let _f: *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> >  = & mut ( * this ) . f_ ; let _args: *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  =  (get_90 ( LvalueRef ::bind ( & mut ( * this ) . args_ ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___   ; __invoke_15 ( RvalueRef ::bind ( _f ) , RvalueRef ::bind ( _args ) , ) }   ;
 } }
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { pub unsafe fn constructor_1_1(this: *mut Self, f: RvalueRef<MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> > >, values: RvalueRef<*mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >, ) { let f =  f.as_ptr() as *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> >  ; let values =  values.as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ; std___cpp2rust_thread_main::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(  * f   ); std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::constructor_3_1(&raw mut (*this).args_, RvalueRef::bind(values )) ;
@@ -6858,7 +7187,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ { pub unsafe fn run ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::call_3_0 ( LvalueRef::bind(this ) , <std___cpp2rust_indices_0_ >::default() , ) ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; std___cpp2rust_thread_main::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); (&raw mut (*this).args_).write(( * _a0 ) . args_ ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ; std___cpp2rust_thread_main::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
-(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); (&raw mut (*this).args_).write(( * _a0 ) . args_ ); } unsafe fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ;   { let _f: *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> >  = & mut ( * this ) . f_ ; let _args: *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  =  (get_62 ( LvalueRef ::bind ( & mut ( * this ) . args_ ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___   ; __invoke_15 ( RvalueRef ::bind ( _f ) , RvalueRef ::bind ( _args ) , ) }   ;
+(&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); (&raw mut (*this).args_).write(( * _a0 ) . args_ ); } unsafe fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  ;   { let _f: *mut MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> >  = & mut ( * this ) . f_ ; let _args: *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  =  (get_91 ( LvalueRef ::bind ( & mut ( * this ) . args_ ) , ) ).as_ptr() as *mut *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___   ; __invoke_17 ( RvalueRef ::bind ( _f ) , RvalueRef ::bind ( _args ) , ) }   ;
 } }
 impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_185_15__ {
     pub unsafe fn constructor_1_1(this: *mut Self, f: RvalueRef<FnPtr<fn()>>) {
@@ -7006,10 +7335,10 @@ impl std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_185_15__ {
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_ptr()
             as *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_185_15__;
-        __invoke_17(RvalueRef::bind(&mut (*this).f_));
+        __invoke_19(RvalueRef::bind(&mut (*this).f_));
     }
 }
-pub unsafe fn __cpp2rust_run_thread_116(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
+pub unsafe fn __cpp2rust_run_thread_145(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(  main as *mut std___cpp2rust_thread_main   ));
     std___cpp2rust_thread_main::run_virtual ( LvalueRef::bind(&raw mut ( * std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: operator_arrow ( LvalueRef::bind(&raw const owner ) , ) ) ) , ) ;
     return std::ptr::null_mut();
@@ -7020,7 +7349,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_33_24__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_33_24__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_33_24__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_105 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_116 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_134 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_145 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -7030,7 +7359,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_147_20__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_147_20__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_147_20__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_105 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_116 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_134 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_145 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -7040,7 +7369,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_163_21__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_163_21__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_163_21__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_105 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_116 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_134 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_145 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -7050,7 +7379,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_185_15__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_185_15__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_program_thread_pool_cpp_185_15__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_105 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_116 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_134 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_145 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -7065,7 +7394,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_  = Box::leak(Box::new(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_ >::zero_init())); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43____ptr_::constructor_1_1(__p, RvalueRef::bind(f ), RvalueRef::bind(args )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_105 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_116 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_134 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_145 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -7080,14 +7409,14 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_  = Box::leak(Box::new(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_ >::zero_init())); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46____ptr_::constructor_1_1(__p, RvalueRef::bind(f ), RvalueRef::bind(args )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_105 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_116 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_134 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_145 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
-pub unsafe fn operator_eq_117(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_eq_146(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return (a.thread_) == (b.thread_);
 }
-pub unsafe fn operator_cmp_118(
+pub unsafe fn operator_cmp_147(
     mut a: std_thread_id,
     mut b: std_thread_id,
 ) -> libcc2rs::StrongOrdering {
@@ -7143,12 +7472,12 @@ impl std_thread {
         let this = this.as_ptr() as *const std_thread;
         return !({
             let _a: std_thread_id = (*this).id_;
-            operator_eq_117(_a, <std_thread_id>::default())
+            operator_eq_146(_a, <std_thread_id>::default())
         });
     }
     pub unsafe fn join(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_thread;
-        __cpp2rust_check_thread_105(
+        __cpp2rust_check_thread_134(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_join((*this).id_.thread_, std::ptr::null_mut())
             } else {
@@ -7159,7 +7488,7 @@ impl std_thread {
     }
     pub unsafe fn detach(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_thread;
-        __cpp2rust_check_thread_105(
+        __cpp2rust_check_thread_134(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_detach((*this).id_.thread_)
             } else {
@@ -7275,7 +7604,7 @@ impl std_condition_variable {
         let this = this.as_ptr() as *mut std_condition_variable;
         let lock = lock.as_ptr() as *mut std_unique_lock_std_mutex_;
         let time =  time.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
-        let mut end: ::libc::timespec = __cpp2rust_system_time_106(LvalueRef::bind(time));
+        let mut end: ::libc::timespec = __cpp2rust_system_time_135(LvalueRef::bind(time));
         libc::pthread_cond_timedwait(
             &mut (*this).cond_ as *mut ::libc::pthread_cond_t,
             std_mutex::native_handle(LvalueRef::bind(
@@ -7287,7 +7616,7 @@ impl std_condition_variable {
             temporary!(__tmp_70: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
             libcc2rs::is_lt({
                 temporary!(__tmp_70 = std_chrono_steady_clock::now());
-                operator_cmp_40(LvalueRef::bind(&mut __tmp_70), LvalueRef::bind(time))
+                operator_cmp_69(LvalueRef::bind(&mut __tmp_70), LvalueRef::bind(time))
             })
         } {
             std_cv_status_no_timeout
@@ -7467,7 +7796,7 @@ impl std_function_void____ {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>) {
         let this = this.as_ptr() as *const std_function_void____;
         if ((*this).callable_).is_null() {
-            throwing___throw_bad_function_call_119();
+            throwing___throw_bad_function_call_148();
         }
         std___cpp2rust_callable_base_void_::call_virtual(LvalueRef::bind(
             &raw mut (*(*this).callable_),
@@ -7819,7 +8148,7 @@ impl std___cpp2rust_callable__lambda_at_program_thread_pool_cpp_58_18___void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_ptr()
             as *const std___cpp2rust_callable__lambda_at_program_thread_pool_cpp_58_18___void_;
-        return LvalueRef ::bind (  (type_info_of_120 ( c"ZN4Pool6submitIZ4mainE3$_0JRiiEEESt6futureINSt13invoke_resultIT_JDpT0_EE4typeEEOS5_DpOS6_EUlvE_" .as_ptr() , ) ).as_ptr() as *const std_type_info   ) ;
+        return LvalueRef ::bind (  (type_info_of_149 ( c"ZN4Pool6submitIZ4mainE3$_0JRiiEEESt6futureINSt13invoke_resultIT_JDpT0_EE4typeEEOS5_DpOS6_EUlvE_" .as_ptr() , ) ).as_ptr() as *const std_type_info   ) ;
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
@@ -8000,7 +8329,7 @@ impl std___cpp2rust_callable__lambda_at_program_thread_pool_cpp_58_18___void__2 
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_ptr()
             as *const std___cpp2rust_callable__lambda_at_program_thread_pool_cpp_58_18___void__2;
-        return LvalueRef ::bind (  (type_info_of_120 ( c"ZN4Pool6submitIZ4mainE3$_0JEEESt6futureINSt13invoke_resultIT_JDpT0_EE4typeEEOS4_DpOS5_EUlvE_" .as_ptr() , ) ).as_ptr() as *const std_type_info   ) ;
+        return LvalueRef ::bind (  (type_info_of_149 ( c"ZN4Pool6submitIZ4mainE3$_0JEEESt6futureINSt13invoke_resultIT_JDpT0_EE4typeEEOS4_DpOS5_EUlvE_" .as_ptr() , ) ).as_ptr() as *const std_type_info   ) ;
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
@@ -8181,7 +8510,7 @@ impl std___cpp2rust_callable__lambda_at_program_thread_pool_cpp_58_18___void__3 
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_ptr()
             as *const std___cpp2rust_callable__lambda_at_program_thread_pool_cpp_58_18___void__3;
-        return LvalueRef ::bind (  (type_info_of_120 ( c"ZN4Pool6submitIZ4mainE3$_0JRA4_KcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESt6futureINSt13invoke_resultIT_JDpT0_EE4typeEEOSD_DpOSE_EUlvE_" .as_ptr() , ) ).as_ptr() as *const std_type_info   ) ;
+        return LvalueRef ::bind (  (type_info_of_149 ( c"ZN4Pool6submitIZ4mainE3$_0JRA4_KcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESt6futureINSt13invoke_resultIT_JDpT0_EE4typeEEOSD_DpOSE_EUlvE_" .as_ptr() , ) ).as_ptr() as *const std_type_info   ) ;
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
@@ -8305,16 +8634,16 @@ pub struct std___cpp2rust_hash_node_std_pair_const_int__long__ {
     pub code: usize,
     pub value: (i32, i64),
 }
-pub unsafe fn __cpp2rust_next_bucket_count_121(mut n: usize) -> usize {
+pub unsafe fn __cpp2rust_next_bucket_count_150(mut n: usize) -> usize {
     if (n) < (14_usize) {
-        return (*libcc2rs::LazyStatic::get(&raw mut small_122))[n] as usize;
+        return (*libcc2rs::LazyStatic::get(&raw mut small_151))[n] as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div(::std::mem::size_of::<u32>() as usize);
     let mut first: usize = 0_usize;
     'loop_: while (count) > (0_usize) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if ((*libcc2rs::LazyStatic::get(&raw mut primes_123))[(first).wrapping_add(half)] as usize)
+        if ((*libcc2rs::LazyStatic::get(&raw mut primes_152))[(first).wrapping_add(half)] as usize)
             < (n)
         {
             first = (first).wrapping_add((half).wrapping_add(1_usize));
@@ -8327,7 +8656,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_121(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div(::std::mem::size_of::<u32>() as usize))
     {
-        (*libcc2rs::LazyStatic::get(&raw mut primes_123))[first] as usize
+        (*libcc2rs::LazyStatic::get(&raw mut primes_152))[first] as usize
     } else {
         (n) | (1_usize)
     };
@@ -8420,13 +8749,49 @@ impl IteratorTraits for std___cpp2rust_hash_iterator_std_pair_const_int__long___
     type Reference = LvalueRef<Const<(i32, i64)>>;
     type IteratorCategory = ForwardIteratorTag;
 }
-pub unsafe fn operator_eq_124(
+pub unsafe fn operator_eq_153(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_pair_const_int__long___false_>>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_pair_const_int__long___false_>>,
 ) -> bool {
     let a = a.as_ptr() as *const std___cpp2rust_hash_iterator_std_pair_const_int__long___false_;
     let b = b.as_ptr() as *const std___cpp2rust_hash_iterator_std_pair_const_int__long___false_;
     return ((*a).__link_) == ((*b).__link_);
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_hash_local_iterator_std_pair_const_int__long___false_ {
+    pub __base: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_,
+    pub __bucket_: usize,
+    pub __bucket_count_: usize,
+}
+impl std___cpp2rust_hash_local_iterator_std_pair_const_int__long___false_ {}
+impl IteratorTraits for std___cpp2rust_hash_local_iterator_std_pair_const_int__long___false_ {
+    type DifferenceType = isize;
+    type ValueType = (i32, i64);
+    type Pointer = *mut (i32, i64);
+    type Reference = LvalueRef<(i32, i64)>;
+    type IteratorCategory = ForwardIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_hash_local_iterator_std_pair_const_int__long___true_ {
+    pub __base: std___cpp2rust_hash_iterator_std_pair_const_int__long___true_,
+    pub __bucket_: usize,
+    pub __bucket_count_: usize,
+}
+impl std___cpp2rust_hash_local_iterator_std_pair_const_int__long___true_ {}
+impl IteratorTraits for std___cpp2rust_hash_local_iterator_std_pair_const_int__long___true_ {
+    type DifferenceType = isize;
+    type ValueType = (i32, i64);
+    type Pointer = *const (i32, i64);
+    type Reference = LvalueRef<Const<(i32, i64)>>;
+    type IteratorCategory = ForwardIteratorTag;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -8447,7 +8812,7 @@ pub struct std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2r
 impl std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ { pub unsafe fn constructor_1(this: *mut Self, mut buckets: usize , hash: LvalueRef<Const<std_hash_int_ >>, equal: LvalueRef<Const<std_equal_to_int_ >>, allocator: LvalueRef<Const<CxxAllocator<(i32, i64)> >>, ) { let hash =  hash.as_ptr() as *const std_hash_int_  ; let equal =  equal.as_ptr() as *const std_equal_to_int_  ; let allocator =  allocator.as_ptr() as *const CxxAllocator<(i32, i64)>  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(  * hash   ); (&raw mut (*this).equal_).write(  * equal   ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } }); std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__reset ( LvalueRef::bind(this ) , 1_usize , ) ;
   { let __object = this ; let _count: usize  = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__reset ( LvalueRef::bind(__object) , _count , ) }   ;
-} pub unsafe fn constructor_13(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >>, ) { let other =  other.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); __cpp2rust_copied_83 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
+} pub unsafe fn constructor_13(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >>, ) { let other =  other.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); __cpp2rust_copied_112 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } }); std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } pub unsafe fn constructor_15(this: *mut Self, other: RvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >, ) { let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; (&raw mut (*this).head_).write(( * other ) . head_ ); (&raw mut (*this).buckets_).write(( * other ) . buckets_ ); (&raw mut (*this).bucket_count_).write(( * other ) . bucket_count_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).max_load_factor_).write(( * other ) . max_load_factor_ ); (&raw mut (*this).next_resize_).write(( * other ) . next_resize_ ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
@@ -8463,9 +8828,9 @@ __v } ;
 } pub unsafe fn size ( this: LvalueRef<Const<Self>> , ) -> usize { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; return ( * this ) . size_ ;
 } pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__destroy ( LvalueRef::bind(this ) , ) ;
   { let _count: usize  = ( * this ) . bucket_count_ ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__reset ( LvalueRef::bind(this ) , _count , ) }   ;
-} pub unsafe fn find_52 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let key =  key.as_ptr() as *const i32  ; return { let mut __v: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_pair_const_int__long___false_::constructor_2(&raw mut __v,  base_ptr!(  { let __object = ( this ) .cast_const() ; let _key: *const i32  = key ; let _code: usize  = std_hash_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) ,   * key   , ) ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__find_88_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( _key ) , _code , ) }   , __base) as *mut std___cpp2rust_hash_link   ) ;
+} pub unsafe fn find_58 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let key =  key.as_ptr() as *const i32  ; return { let mut __v: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_pair_const_int__long___false_::constructor_2(&raw mut __v,  base_ptr!(  { let __object = ( this ) .cast_const() ; let _key: *const i32  = key ; let _code: usize  = std_hash_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) ,   * key   , ) ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__find_95_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( _key ) , _code , ) }   , __base) as *mut std___cpp2rust_hash_link   ) ;
 __v } ;
-} unsafe fn __delete ( this: LvalueRef<Const<Self>> , mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ , ) { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; __cpp2rust_delete_82 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
+} unsafe fn __delete ( this: LvalueRef<Const<Self>> , mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ , ) { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; __cpp2rust_delete_111 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
 } unsafe fn __swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; swap((& mut ( * this ) . head_ ).bind_lvalue(), (& mut ( * other ) . head_ ).bind_lvalue()) ;
 swap((& mut ( * this ) . buckets_ ).bind_lvalue(), (& mut ( * other ) . buckets_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . bucket_count_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . bucket_count_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
@@ -8474,17 +8839,17 @@ swap((& mut ( * this ) . max_load_factor_ ).bind_lvalue(), (& mut ( * other ) . 
 swap(((& mut ( * this ) . next_resize_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . next_resize_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 swap((& mut ( * this ) . hash_ ).bind_lvalue(), (& mut ( * other ) . hash_ ).bind_lvalue()) ;
 swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).bind_lvalue()) ;
-} unsafe fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; if   { let _a: *const CxxAllocator<(i32, i64)>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<(i32, i64)>  = & ( * other ) . allocator_ ; __cpp2rust_same_allocator_86 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+} unsafe fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; if   { let _a: *const CxxAllocator<(i32, i64)>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<(i32, i64)>  = & ( * other ) . allocator_ ; __cpp2rust_same_allocator_115 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } else { { let mut position : std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::begin_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_71: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_hash_iterator_std_pair_const_int__long___false_  = & position ; temporary!(__tmp_71 = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_124 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_71 ) , ) }   ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_pair_const_int__long___false_, bool)  = ZeroInitialization::zero_init();   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_pair_const_int__long__  = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__new_75_struct_std_pair_const_int__long_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (i32, i64) ) ) ) , ) ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__insert_node ( LvalueRef::bind(__object) , &raw mut __v , _node , ) }   ;
+'loop_: while { temporary!(__tmp_71: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_hash_iterator_std_pair_const_int__long___false_  = & position ; temporary!(__tmp_71 = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_153 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_71 ) , ) }   ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_pair_const_int__long___false_, bool)  = ZeroInitialization::zero_init();   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_pair_const_int__long__  = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__new_81_struct_std_pair_const_int__long_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (i32, i64) ) ) ) , ) ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__insert_node ( LvalueRef::bind(__object) , &raw mut __v , _node , ) }   ;
 } ;
 } std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<i32 >> { return LvalueRef ::bind (  (std___cpp2rust_key_of_map_int__long_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__long__, __base) as *const std___cpp2rust_hash_node_std_pair_const_int__long__ ) ) . value ) , ) ).as_ptr() as *const i32   ) ;
 } unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__long__, __base) as *const std___cpp2rust_hash_node_std_pair_const_int__long__ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
-} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let mut count : usize = __cpp2rust_next_bucket_count_121 ( n , ) ;
+} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let mut count : usize = __cpp2rust_next_bucket_count_150 ( n , ) ;
 ;
 ;
 if   ( n ) != ( 0_usize )   { ( * this ) . next_resize_ =   (   (   count as f64   ) * (   ( * this ) . max_load_factor_ as f64   )   ) as usize   ;
@@ -8523,7 +8888,7 @@ if ! ( ( ( * link ) . next ).is_null() ) { ( * ( * this ) . buckets_ . offset ( 
 } unsafe fn __insert_node ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_pair_const_int__long___false_, bool) , mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let mut code : usize = std_hash_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . hash_ ) ,   * ((std___cpp2rust_key_of_map_int__long_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const i32 )   , ) ;
 ;
 ;
-{ { let mut found : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__find_88_int ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_map_int__long_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const i32   ) , code , ) ;
+{ { let mut found : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__find_95_int ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_map_int__long_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const i32   ) , code , ) ;
 ;
 ;
 if ! ( found ).is_null() { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__delete ( LvalueRef::bind(( this ) .cast_const() ) , node , ) ;
@@ -8560,7 +8925,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<*mut std___cpp2rust_hash_link >()))) } } ;
-( * this ) . buckets_ = Box::leak((0..count ).map(|_| std::ptr::null_mut()).collect::<Box<[*mut std___cpp2rust_hash_link ]>>()) .as_mut_ptr() ;
+( * this ) . buckets_ = Box::leak((0..checked_array_size_154 ( count , ) ).map(|_| std::ptr::null_mut()).collect::<Box<[*mut std___cpp2rust_hash_link ]>>()) .as_mut_ptr() ;
 ( * this ) . bucket_count_ = count ;
 } { let mut i : usize = 0_usize ;
 ;
@@ -8586,7 +8951,7 @@ let mut last : *mut std___cpp2rust_hash_link = ( * this ) . head_ ;
 { let mut link : *mut std___cpp2rust_hash_link = ( * ( * other ) . head_ ) . next ;
 ;
 ;
-'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__new_75_struct_std_pair_const_int__long__ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( & mut ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__long__, __base) as *mut std___cpp2rust_hash_node_std_pair_const_int__long__ ) ) . value ) , ) ;
+'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__new_81_struct_std_pair_const_int__long__ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( & mut ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__long__, __base) as *mut std___cpp2rust_hash_node_std_pair_const_int__long__ ) ) . value ) , ) ;
 ;
 ;
 ( * node ) . code = ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__long__, __base) as *mut std___cpp2rust_hash_node_std_pair_const_int__long__ ) ) . code ;
@@ -8600,10 +8965,10 @@ if (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() { 
 } } ( * this ) . size_ = ( * other ) . size_ ;
 ( * this ) . max_load_factor_ = ( * other ) . max_load_factor_ ;
 ( * this ) . next_resize_ = ( * other ) . next_resize_ ;
-} unsafe fn __new_75_struct_std___cpp2rust_mapped_const_int_ref_long_ref ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: LvalueRef<Const<i32 >>, args_2: LvalueRef<i64 >, ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let args_0 =  args_0.as_ptr() as *mut std___cpp2rust_mapped  ; let args_1 =  args_1.as_ptr() as *const i32  ; let args_2 =  args_2.as_ptr() as *mut i64  ; return __cpp2rust_new_node_63 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args_0 ) , LvalueRef ::bind ( args_1 ) , LvalueRef ::bind ( args_2 ) , ) ;
-} unsafe fn __new_75_struct_std_pair_const_int__long__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<(i32, i64) >, ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let args =  args.as_ptr() as *mut (i32, i64)  ; return __cpp2rust_new_node_68 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
-} unsafe fn __new_75_struct_std_pair_const_int__long_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(i32, i64) >, ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let args =  args.as_ptr() as *mut (i32, i64)  ; return __cpp2rust_new_node_69 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
-} unsafe fn __find_88_int ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, mut code : usize , ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let key =  key.as_ptr() as *const i32  ; let mut bucket : usize = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
+} unsafe fn __new_81_struct_std___cpp2rust_mapped_const_int_ref_long_ref ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: LvalueRef<Const<i32 >>, args_2: LvalueRef<i64 >, ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let args_0 =  args_0.as_ptr() as *mut std___cpp2rust_mapped  ; let args_1 =  args_1.as_ptr() as *const i32  ; let args_2 =  args_2.as_ptr() as *mut i64  ; return __cpp2rust_new_node_92 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args_0 ) , LvalueRef ::bind ( args_1 ) , LvalueRef ::bind ( args_2 ) , ) ;
+} unsafe fn __new_81_struct_std_pair_const_int__long__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<(i32, i64) >, ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let args =  args.as_ptr() as *mut (i32, i64)  ; return __cpp2rust_new_node_97 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_81_struct_std_pair_const_int__long_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(i32, i64) >, ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let args =  args.as_ptr() as *mut (i32, i64)  ; return __cpp2rust_new_node_98 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
+} unsafe fn __find_95_int ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, mut code : usize , ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__long__ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let key =  key.as_ptr() as *const i32  ; let mut bucket : usize = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
 ;
 ;
 if (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() { return std::ptr::null_mut() ;
@@ -8630,25 +8995,25 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_)
 impl CopyAssignable for std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let other =  other.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; if   ( ( this ) .cast_const() ) != (   other   )   { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__destroy ( LvalueRef::bind(this ) , ) ;
 _ = ( &raw const ( * this ) . hash_ , ( * other ) . hash_ ) ;
 _ = ( &raw const ( * this ) . equal_ , ( * other ) . equal_ ) ;
-  { let _allocator: *mut CxxAllocator<(i32, i64)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(i32, i64)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_97 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
+  { let _allocator: *mut CxxAllocator<(i32, i64)>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<(i32, i64)>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_126 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl MoveAssignable for std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_ > { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; let other =  other.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_  ; if   ( this ) != (   other   )   { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::clear ( LvalueRef::bind(this ) , ) ;
-if   { let _a: *const CxxAllocator<(i32, i64)>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<(i32, i64)>  = & ( * other ) . allocator_ ; __cpp2rust_takes_memory_89 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   {   { let _allocator: *mut CxxAllocator<(i32, i64)>  = & mut ( * this ) . allocator_ ; let _other: *mut CxxAllocator<(i32, i64)>  = & mut ( * other ) . allocator_ ; __cpp2rust_move_allocator_92 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
+if   { let _a: *const CxxAllocator<(i32, i64)>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<(i32, i64)>  = & ( * other ) . allocator_ ; __cpp2rust_takes_memory_118 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   {   { let _allocator: *mut CxxAllocator<(i32, i64)>  = & mut ( * this ) . allocator_ ; let _other: *mut CxxAllocator<(i32, i64)>  = & mut ( * other ) . allocator_ ; __cpp2rust_move_allocator_121 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 ( * other ) . next_resize_ = 0_usize ;
 std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__reset ( LvalueRef::bind(&raw mut ( * other ) ) , 1_usize , ) ;
 } else { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_122: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_151: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_123: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_152: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -8906,14 +9271,14 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
  } }); } pub unsafe fn try_emplace_6_long_ref ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_pair_const_int__long___false_, bool) , key: LvalueRef<Const<i32 >>, args: LvalueRef<i64 >, ) { let this =  this.as_ptr() as *mut std_unordered_map_int__long__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long___  ; let key =  key.as_ptr() as *const i32  ; let args =  args.as_ptr() as *mut i64  ; let mut code : usize = std_hash_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) ,   * key   , ) ;
 ;
 ;
-{ let mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__find_88_int ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , code , ) ;
+{ let mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__long__ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__find_95_int ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , code , ) ;
 ;
 ;
 if ! ( node ).is_null() { __return .write ( ( { let mut __v: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_pair_const_int__long___false_::constructor_2(&raw mut __v,  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   ) ;
 __v }  ,  false  ) ) ;
 return ;
 ;
-} } __return .write ( { temporary!(__tmp_75: std___cpp2rust_mapped = ZeroInitialization::zero_init());(   { let __object = &raw mut ( * this ) . __base ; let _node: *mut std___cpp2rust_hash_node_std_pair_const_int__long__  =   { temporary!(__tmp_75 = <std___cpp2rust_mapped >::default() ); std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__new_75_struct_std___cpp2rust_mapped_const_int_ref_long_ref ( LvalueRef::bind(&raw const ( * this ) . __base ) , RvalueRef ::bind ( & mut __tmp_75 ) , LvalueRef ::bind ( key ) , LvalueRef ::bind ( args ) , ) }   ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__attach ( LvalueRef::bind(__object) , _node , code , ) }    ,  true  ) } ) ;
+} } __return .write ( { temporary!(__tmp_75: std___cpp2rust_mapped = ZeroInitialization::zero_init());(   { let __object = &raw mut ( * this ) . __base ; let _node: *mut std___cpp2rust_hash_node_std_pair_const_int__long__  =   { temporary!(__tmp_75 = <std___cpp2rust_mapped >::default() ); std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__new_81_struct_std___cpp2rust_mapped_const_int_ref_long_ref ( LvalueRef::bind(&raw const ( * this ) . __base ) , RvalueRef ::bind ( & mut __tmp_75 ) , LvalueRef ::bind ( key ) , LvalueRef ::bind ( args ) , ) }   ; std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__attach ( LvalueRef::bind(__object) , _node , code , ) }    ,  true  ) } ) ;
 return ;
 ;
 } }
@@ -8958,14 +9323,14 @@ impl std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_ {
         return {
             let _f: *mut FnPtr<fn(i32, i32) -> i32> = &mut (*this).f_;
             let _args_1: *mut i32 = (std___cpp2rust_bound_int__void_::get_1(LvalueRef::bind(
-                (get_57(LvalueRef::bind(&mut (*this).bound_))).as_ptr() as *mut i32,
+                (get_86(LvalueRef::bind(&mut (*this).bound_))).as_ptr() as *mut i32,
             )))
             .as_ptr() as *mut i32;
             let _args_2: *mut i32 = (std___cpp2rust_bound_int__void_::get_1(LvalueRef::bind(
-                (get_58(LvalueRef::bind(&mut (*this).bound_))).as_ptr() as *mut i32,
+                (get_87(LvalueRef::bind(&mut (*this).bound_))).as_ptr() as *mut i32,
             )))
             .as_ptr() as *mut i32;
-            __invoke_5(
+            __invoke_7(
                 LvalueRef::bind(_f),
                 LvalueRef::bind(_args_1),
                 LvalueRef::bind(_args_2),
@@ -9011,7 +9376,7 @@ impl std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__ {
     ) {
         let this =
             this.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__;
-        __invoke_7(__return, LvalueRef::bind(&mut (*this).f_));
+        __invoke_9(__return, LvalueRef::bind(&mut (*this).f_));
         return;
     }
 }
@@ -9030,7 +9395,7 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
  } }); } pub unsafe fn operator_call_2 ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___::__call_4_0_1 ( LvalueRef::bind(this ) , __return , <std___cpp2rust_indices_0__1_ >::default() , ) ;
 return ;
 ;
-} unsafe fn __call_4_0_1 ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , mut _a0 : std___cpp2rust_indices_0__1_ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;   { let _f: *mut FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)>  = & mut ( * this ) . f_ ; let _args_1: *mut *const libc::c_char  =  (std___cpp2rust_bound_const_char_ptr__void_::get_1 ( LvalueRef ::bind (  (get_59 ( LvalueRef ::bind ( & mut ( * this ) . bound_ ) , ) ).as_ptr() as *mut *const libc::c_char   ) , ) ).as_ptr() as *mut *const libc::c_char   ; let _args_2: *mut Vec<libc::c_char>  =  (std___cpp2rust_bound_std_basic_string_char__std_char_traits_char___std_allocator_char____void_::get_1 ( LvalueRef ::bind (  (get_60 ( LvalueRef ::bind ( & mut ( * this ) . bound_ ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ; __invoke_9 ( __return , LvalueRef ::bind ( _f ) , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
+} unsafe fn __call_4_0_1 ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , mut _a0 : std___cpp2rust_indices_0__1_ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;   { let _f: *mut FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)>  = & mut ( * this ) . f_ ; let _args_1: *mut *const libc::c_char  =  (std___cpp2rust_bound_const_char_ptr__void_::get_1 ( LvalueRef ::bind (  (get_88 ( LvalueRef ::bind ( & mut ( * this ) . bound_ ) , ) ).as_ptr() as *mut *const libc::c_char   ) , ) ).as_ptr() as *mut *const libc::c_char   ; let _args_2: *mut Vec<libc::c_char>  =  (std___cpp2rust_bound_std_basic_string_char__std_char_traits_char___std_allocator_char____void_::get_1 ( LvalueRef ::bind (  (get_89 ( LvalueRef ::bind ( & mut ( * this ) . bound_ ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ; __invoke_11 ( __return , LvalueRef ::bind ( _f ) , LvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
 return ;
 ;
 } }
@@ -9106,7 +9471,7 @@ impl
 impl std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_ {}
 impl std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__ {}
 impl std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ { }
-pub unsafe fn bind_125(
+pub unsafe fn bind_155(
     f: RvalueRef<FnPtr<fn(i32, i32) -> i32>>,
     args_1: LvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -9127,7 +9492,7 @@ pub unsafe fn bind_125(
         __v
     };
 }
-pub unsafe fn bind_126(
+pub unsafe fn bind_156(
     f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>)>>,
 ) -> std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__ {
     let f = f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>)>;
@@ -9142,7 +9507,7 @@ pub unsafe fn bind_126(
         __v
     };
 }
-pub unsafe fn bind_127(
+pub unsafe fn bind_157(
     __return: *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     f: RvalueRef<
         FnPtr<
@@ -9373,17 +9738,17 @@ impl std___cpp2rust_future_category {
             .write(VPtr::new(&std___cpp2rust_future_category::__VTABLE_0));
     }
 }
-pub unsafe fn future_category_128() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_129);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_129)).__base);
+pub unsafe fn future_category_158() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_159);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_159)).__base);
 }
-pub unsafe fn make_error_code_130(mut e: std_future_errc) -> std_error_code {
+pub unsafe fn make_error_code_160(mut e: std_future_errc) -> std_error_code {
     return {
         let mut __v: std_error_code = ZeroInitialization::zero_init();
         std_error_code::constructor_2(
             &raw mut __v,
             e as i32,
-            LvalueRef::bind((future_category_128()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((future_category_158()).as_ptr() as *const std_error_category),
         );
         __v
     };
@@ -9471,7 +9836,7 @@ impl std_future_error {
                                 __tmp_77,
                                 std_error_code::message(
                                     LvalueRef::bind(
-                                        &(*(temporary!(__tmp_78 = make_error_code_130(e,))))
+                                        &(*(temporary!(__tmp_78 = make_error_code_160(e,))))
                                     ),
                                     &raw mut __tmp_77,
                                 )
@@ -9489,7 +9854,7 @@ impl std_future_error {
             }
         });
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_future_error::__VTABLE_0));
-        (&raw mut (*this).code_).write(make_error_code_130(e));
+        (&raw mut (*this).code_).write(make_error_code_160(e));
     }
     pub unsafe fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
         let this = this.as_ptr() as *const std_future_error;
@@ -9530,7 +9895,7 @@ pub const std_future_status_deferred: std_future_status = 2;
 pub type std_launch = i32;
 pub const std_launch_async: std_launch = 1;
 pub const std_launch_deferred: std_launch = 2;
-pub unsafe fn operator_bitand_131(mut a: std_launch, mut b: std_launch) -> std_launch {
+pub unsafe fn operator_bitand_161(mut a: std_launch, mut b: std_launch) -> std_launch {
     return ((a as i32) & (b as i32)) as std_launch;
 }
 #[repr(C)]
@@ -9865,7 +10230,7 @@ impl std_packaged_task_int____ {
     ) {
         let f = f.as_ptr()
             as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_;
-        make_shared_110(&raw mut (*this).state_);
+        make_shared_139(&raw mut (*this).state_);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -9978,7 +10343,7 @@ impl std_packaged_task_int____ {
         let this = this.as_ptr() as *const std_packaged_task_int____;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_114(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_143(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -10007,7 +10372,7 @@ impl Destructible for std_packaged_task_int____ {
         let this = this.as_ptr() as *mut std_packaged_task_int____;
         if !({
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_114(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_143(LvalueRef::bind(_p), std::ptr::null_mut())
         }) {
             std___cpp2rust_future_base::abandon(LvalueRef::bind(
                 &raw mut (*std_shared_ptr_std___cpp2rust_future_state_int__::operator_arrow(
@@ -10026,7 +10391,7 @@ impl std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocat
         f: RvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__>,
     ) {
         let f = f.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__;
-        make_shared_112(&raw mut (*this).state_);
+        make_shared_141(&raw mut (*this).state_);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -10049,7 +10414,7 @@ impl std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocat
         f: RvalueRef<std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     ) {
         let f =  f.as_ptr() as *mut std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        make_shared_112(&raw mut (*this).state_);
+        make_shared_141(&raw mut (*this).state_);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -10135,7 +10500,7 @@ impl std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocat
         let this =  this.as_ptr() as *const std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char______  ;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____  = & ( * this ) . state_ ;
-            operator_eq_115(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_144(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -10166,7 +10531,7 @@ impl Destructible
         let this =  this.as_ptr() as *mut std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char______  ;
         if !({
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____  = & ( * this ) . state_ ;
-            operator_eq_115(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_144(LvalueRef::bind(_p), std::ptr::null_mut())
         }) {
             std___cpp2rust_future_base::abandon ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_arrow ( LvalueRef::bind(&raw const ( * this ) . state_ ) , ) ) . __base ) , ) ;
         }
@@ -10374,7 +10739,7 @@ impl std___cpp2rust_future_base {
                         std_future_errc_broken_promise
                     )
                 );
-                make_exception_ptr_132(ParameterObject::bind(&mut __tmp_84))
+                make_exception_ptr_162(ParameterObject::bind(&mut __tmp_84))
             }
         };
         std___cpp2rust_future_base::finish(LvalueRef::bind(this));
@@ -10732,7 +11097,7 @@ impl
         };
     }
 }
-pub unsafe fn __cpp2rust_set_result_133(
+pub unsafe fn __cpp2rust_set_result_163(
     state: LvalueRef<std___cpp2rust_future_state_int_>,
     f: RvalueRef<FnPtr<fn() -> i32>>,
 ) {
@@ -10755,7 +11120,7 @@ pub unsafe fn __cpp2rust_set_result_133(
         _ => unreachable!(),
     };
 }
-pub unsafe fn __cpp2rust_set_result_134(
+pub unsafe fn __cpp2rust_set_result_164(
     state: LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>)>>,
 ) {
@@ -10775,7 +11140,7 @@ pub unsafe fn __cpp2rust_set_result_134(
         _ => unreachable!(),
     };
 }
-pub unsafe fn __cpp2rust_set_result_135(
+pub unsafe fn __cpp2rust_set_result_165(
     state: LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>)>>,
 ) {
@@ -10795,7 +11160,7 @@ pub unsafe fn __cpp2rust_set_result_135(
         _ => unreachable!(),
     };
 }
-pub unsafe fn __cpp2rust_set_result_136(
+pub unsafe fn __cpp2rust_set_result_166(
     state: LvalueRef<std___cpp2rust_future_state_int_>,
     f: LvalueRef<std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__>,
 ) {
@@ -10816,7 +11181,7 @@ pub unsafe fn __cpp2rust_set_result_136(
         _ => unreachable!(),
     };
 }
-pub unsafe fn __cpp2rust_set_result_137(
+pub unsafe fn __cpp2rust_set_result_167(
     state: LvalueRef<std___cpp2rust_future_state_int_>,
     f: LvalueRef<std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__>,
 ) {
@@ -10870,7 +11235,7 @@ impl std___cpp2rust_future_int_ {
         let this = this.as_ptr() as *const std___cpp2rust_future_int_;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_114(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_143(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -10940,7 +11305,7 @@ impl std___cpp2rust_future_int_ {
                     &raw mut (*((std___cpp2rust_future_int_::state(LvalueRef::bind(this))).as_ptr()
                         as *mut std___cpp2rust_future_state_int_))
                         .__base;
-                temporary!(__tmp_91 = __cpp2rust_deadline_107(LvalueRef::bind(time),));
+                temporary!(__tmp_91 = __cpp2rust_deadline_136(LvalueRef::bind(time),));
                 std___cpp2rust_future_base::wait_until_8_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_91 ) , )
             }
         };
@@ -10982,7 +11347,7 @@ impl std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_all
         let this =  this.as_ptr() as *const std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____  = & ( * this ) . state_ ;
-            operator_eq_115(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_144(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -11050,7 +11415,7 @@ pub struct std___cpp2rust_promise_int_ {
 }
 impl std___cpp2rust_promise_int_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        make_shared_110(&raw mut (*this).state_);
+        make_shared_139(&raw mut (*this).state_);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -11097,7 +11462,7 @@ impl std___cpp2rust_promise_int_ {
         let this = this.as_ptr() as *mut std___cpp2rust_promise_int_;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_114(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_143(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -11132,7 +11497,7 @@ impl Destructible for std___cpp2rust_promise_int_ {
         let this = this.as_ptr() as *mut std___cpp2rust_promise_int_;
         if !({
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_114(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_143(LvalueRef::bind(_p), std::ptr::null_mut())
         }) {
             std___cpp2rust_future_base::abandon(LvalueRef::bind(
                 &raw mut (*std_shared_ptr_std___cpp2rust_future_state_int__::operator_arrow(
@@ -11277,8 +11642,8 @@ impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_task_int_  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_>) { let __p =  this.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_task_int_  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ { pub unsafe fn run ( this: LvalueRef<Self> , state: LvalueRef<std___cpp2rust_future_state_int_ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_  ; let state =  state.as_ptr() as *mut std___cpp2rust_future_state_int_  ; { temporary!(__tmp_93: FnPtr<fn() -> i32 > = ZeroInitialization::zero_init());  { temporary!(__tmp_93 = lambda! ( { let this_ : *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ = this ;
-} , | | -> i32 { return __invoke_r_18 ( LvalueRef ::bind ( & mut ( * this_ ) . f_ ) , ) ;
-} ) ); __cpp2rust_set_result_133 ( LvalueRef ::bind ( state ) , RvalueRef ::bind ( & mut __tmp_93 ) , ) }   } ;
+} , | | -> i32 { return __invoke_r_20 ( LvalueRef ::bind ( & mut ( * this_ ) . f_ ) , ) ;
+} ) ); __cpp2rust_set_result_163 ( LvalueRef ::bind ( state ) , RvalueRef ::bind ( & mut __tmp_93 ) , ) }   } ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_  ; std___cpp2rust_task_int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .clone() ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_  ; std___cpp2rust_task_int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int___int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .clone() ); } }
@@ -11301,10 +11666,10 @@ impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___>) { let __p =  this.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn run ( this: LvalueRef<Self> , state: LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let state =  state.as_ptr() as *mut std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___  ; { temporary!(__tmp_94: FnPtr<fn(*mut Vec<libc::c_char> ,)> = ZeroInitialization::zero_init());  { temporary!(__tmp_94 = lambda! ( { let this_ : *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ = this ;
-} , | __return: *mut Vec<libc::c_char> , | { __invoke_r_19 ( __return , LvalueRef ::bind ( & mut ( * this_ ) . f_ ) , ) ;
+} , | __return: *mut Vec<libc::c_char> , | { __invoke_r_21 ( __return , LvalueRef ::bind ( & mut ( * this_ ) . f_ ) , ) ;
 return ;
 ;
-} ) ); __cpp2rust_set_result_134 ( LvalueRef ::bind ( state ) , RvalueRef ::bind ( & mut __tmp_94 ) , ) }   } ;
+} ) ); __cpp2rust_set_result_164 ( LvalueRef ::bind ( state ) , RvalueRef ::bind ( & mut __tmp_94 ) , ) }   } ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .clone() ); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18____std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .clone() ); } }
@@ -11324,10 +11689,10 @@ impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn delete_virtual(__p: *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ ) { let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__delete; __f(__p); } }
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ { unsafe fn destroy_virtual(this: LvalueRef<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___>) { let __p =  this.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __p =  base_ptr!(__p, __base) as *mut std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let __f = (*__p).__vptr.get().__destroy; __f(__p); } }
 impl std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn run ( this: LvalueRef<Self> , state: LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let this =  this.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let state =  state.as_ptr() as *mut std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___  ; { temporary!(__tmp_95: FnPtr<fn(*mut Vec<libc::c_char> ,)> = ZeroInitialization::zero_init());  { temporary!(__tmp_95 = lambda! ( { let this_ : *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ = this ;
-} , | __return: *mut Vec<libc::c_char> , | { __invoke_r_20 ( __return , LvalueRef ::bind ( & mut ( * this_ ) . f_ ) , ) ;
+} , | __return: *mut Vec<libc::c_char> , | { __invoke_r_22 ( __return , LvalueRef ::bind ( & mut ( * this_ ) . f_ ) , ) ;
 return ;
 ;
-} ) ); __cpp2rust_set_result_135 ( LvalueRef ::bind ( state ) , RvalueRef ::bind ( & mut __tmp_95 ) , ) }   } ;
+} ) ); __cpp2rust_set_result_165 ( LvalueRef ::bind ( state ) , RvalueRef ::bind ( & mut __tmp_95 ) , ) }   } ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ .clone() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).f_));
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_task_function_std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_basic_string_char__std_char_traits_char___std_allocator_char___  ; std___cpp2rust_task_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
@@ -11351,8 +11716,8 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
  } }); (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___::__VTABLE_0)); std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__::constructor_4(&raw mut (*this).f_, RvalueRef::bind(f )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).f_));
  } }); std_atomic_bool_::constructor_2(&raw mut (*this).called_, false ) ;
-} pub unsafe fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ; return ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(&raw const ( * this ) . called_ . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22)  , ) ) ;
-} pub unsafe fn complete ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ; if ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(&raw mut ( * this ) . called_ . __base ) , true ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22)  , ) ) {   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_136 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
+} pub unsafe fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ; return ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(&raw const ( * this ) . called_ . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24)  , ) ) ;
+} pub unsafe fn complete ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ; if ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(&raw mut ( * this ) . called_ . __base ) , true ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24)  , ) ) {   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_166 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
 std___cpp2rust_future_base::finish ( LvalueRef::bind(&raw mut ( * this ) . __base . __base ) , ) ;
 } } }
 #[repr(C)]
@@ -11372,8 +11737,8 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
  } }); (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___::__VTABLE_0)); std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__::constructor_4(&raw mut (*this).f_, RvalueRef::bind(f )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).f_));
  } }); std_atomic_bool_::constructor_2(&raw mut (*this).called_, false ) ;
-} pub unsafe fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ; return ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(&raw const ( * this ) . called_ . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22)  , ) ) ;
-} pub unsafe fn complete ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ; if ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(&raw mut ( * this ) . called_ . __base ) , true ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22)  , ) ) {   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_137 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
+} pub unsafe fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ; return ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(&raw const ( * this ) . called_ . __base ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24)  , ) ) ;
+} pub unsafe fn complete ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ; if ! ( std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(&raw mut ( * this ) . called_ . __base ) , true ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24)  , ) ) {   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_167 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
 std___cpp2rust_future_base::finish ( LvalueRef::bind(&raw mut ( * this ) . __base . __base ) , ) ;
 } } }
 #[repr(C)]
@@ -11393,7 +11758,7 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).f_));
  } }); (&raw mut (*this).thread_).write(<std_thread >::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).thread_));
  } }); { temporary!(__tmp_97: MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)> > = ZeroInitialization::zero_init());temporary!(__tmp_98: *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ = ZeroInitialization::zero_init());temporary!(__tmp_96: std_thread = ZeroInitialization::zero_init());  { temporary!(__tmp_96, std_thread::constructor_2_5(&raw mut __tmp_96, RvalueRef::bind(temporary!(__tmp_97 = MemberFunctionPointer::new ( Some(std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___::run as unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >,)) ) ) ), RvalueRef::bind(temporary!(__tmp_98 = this ) )) ); assign!(( * this ) . thread_  = RvalueRef(__tmp_96)) }   } ;
-} unsafe fn run ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ;   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_136 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
+} unsafe fn run ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ;   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_166 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
 std___cpp2rust_future_base::finish ( LvalueRef::bind(&raw mut ( * this ) . __base . __base ) , ) ;
 } }
 impl Destructible for std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  ; (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___::__VTABLE_0)); std_thread::join ( LvalueRef::bind(&raw mut ( * this ) . thread_ ) , ) ;
@@ -11418,7 +11783,7 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).f_));
  } }); (&raw mut (*this).thread_).write(<std_thread >::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).thread_));
  } }); { temporary!(__tmp_100: MemberFunctionPointer< Option<unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)> > = ZeroInitialization::zero_init());temporary!(__tmp_101: *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ = ZeroInitialization::zero_init());temporary!(__tmp_99: std_thread = ZeroInitialization::zero_init());  { temporary!(__tmp_99, std_thread::constructor_2_6(&raw mut __tmp_99, RvalueRef::bind(temporary!(__tmp_100 = MemberFunctionPointer::new ( Some(std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___::run as unsafe fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >,)) ) ) ), RvalueRef::bind(temporary!(__tmp_101 = this ) )) ); assign!(( * this ) . thread_  = RvalueRef(__tmp_99)) }   } ;
-} unsafe fn run ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ;   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_137 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
+} unsafe fn run ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ;   { let _state: *mut std___cpp2rust_future_state_int_  = & mut ( * this ) . __base ; let _f: *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__  = & mut ( * this ) . f_ ; __cpp2rust_set_result_167 ( LvalueRef ::bind ( _state ) , LvalueRef ::bind ( _f ) , ) }   ;
 std___cpp2rust_future_base::finish ( LvalueRef::bind(&raw mut ( * this ) . __base . __base ) , ) ;
 } }
 impl Destructible for std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  ; (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___::__VTABLE_0)); std_thread::join ( LvalueRef::bind(&raw mut ( * this ) . thread_ ) , ) ;
@@ -11479,7 +11844,7 @@ impl std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__ 
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) -> i32 {
         let this = this.as_ptr()
             as *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43__;
-        return __invoke_12(RvalueRef::bind(&mut (*this).f_));
+        return __invoke_14(RvalueRef::bind(&mut (*this).f_));
     }
 }
 impl std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__ {
@@ -11535,10 +11900,10 @@ impl std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__ 
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) -> i32 {
         let this = this.as_ptr()
             as *mut std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46__;
-        return __invoke_14(RvalueRef::bind(&mut (*this).f_));
+        return __invoke_16(RvalueRef::bind(&mut (*this).f_));
     }
 }
-pub unsafe fn async_138(
+pub unsafe fn async_168(
     __return: *mut std_future_int_,
     mut policy: std_launch,
     f: RvalueRef<FnPtr<fn() -> i32>>,
@@ -11556,7 +11921,7 @@ pub unsafe fn async_138(
     let _dtor_state = DestroyGuard::new(&raw mut state);
     if ({
         let _a: std_launch = policy;
-        operator_bitand_131(_a, std_launch_async)
+        operator_bitand_161(_a, std_launch_async)
     }) == (std_launch_async)
     {
         std_shared_ptr_std___cpp2rust_future_state_int__::reset_26_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_172_43_____void ( LvalueRef::bind(&raw mut state ) , { let __p: *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___  = Box::leak(Box::new(<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___ >::zero_init())); std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_172_43___::constructor_1(__p, RvalueRef::bind(& mut call )) ;
@@ -11580,7 +11945,7 @@ __p } , ) ;
     };
     return;
 }
-pub unsafe fn async_139(
+pub unsafe fn async_169(
     __return: *mut std_future_int_,
     mut policy: std_launch,
     f: RvalueRef<FnPtr<fn() -> i32>>,
@@ -11598,7 +11963,7 @@ pub unsafe fn async_139(
     let _dtor_state = DestroyGuard::new(&raw mut state);
     if ({
         let _a: std_launch = policy;
-        operator_bitand_131(_a, std_launch_async)
+        operator_bitand_161(_a, std_launch_async)
     }) == (std_launch_async)
     {
         std_shared_ptr_std___cpp2rust_future_state_int__::reset_26_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_program_thread_pool_cpp_173_46_____void ( LvalueRef::bind(&raw mut state ) , { let __p: *mut std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___  = Box::leak(Box::new(<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___ >::zero_init())); std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_program_thread_pool_cpp_173_46___::constructor_1(__p, RvalueRef::bind(& mut call )) ;
@@ -11622,7 +11987,7 @@ __p } , ) ;
     };
     return;
 }
-static mut category_129: libcc2rs::LazyStatic<std___cpp2rust_future_category> =
+static mut category_159: libcc2rs::LazyStatic<std___cpp2rust_future_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_future_category = {
@@ -11632,7 +11997,7 @@ static mut category_129: libcc2rs::LazyStatic<std___cpp2rust_future_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_129,
+                    &raw mut category_159,
                 )))
             });
             __static
@@ -11649,7 +12014,7 @@ pub struct std_nullopt_t {
 impl std_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
-pub static mut nullopt_140: libcc2rs::LazyStatic<std_nullopt_t> =
+pub static mut nullopt_170: libcc2rs::LazyStatic<std_nullopt_t> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
@@ -11660,50 +12025,51 @@ pub static mut nullopt_140: libcc2rs::LazyStatic<std_nullopt_t> =
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub unsafe fn constructor_6_1(this: *mut Self, value: RvalueRef<Vec<libc::c_char>>) {
         let value = value.as_ptr() as *mut Vec<libc::c_char>;
-        (&raw mut (*this).value_).write(Box::leak(Box::new(std::mem::replace(
-            &mut (*value),
-            vec![0],
-        ))) as *mut Vec<libc::c_char>);
+        std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_::constructor_2_1(&raw mut (*this).__base,  *libcc2rs::LazyStatic::get(&raw mut in_place_0)  , RvalueRef::bind(value )) ;
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
     }
 }
+static mut trivial__172: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(CppRecord)]
-pub struct std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    value_: *mut Vec<libc::c_char>,
-}
+#[derive(CppRecord, Destructible)]
+pub struct std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub __base : std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ , }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub unsafe fn constructor_2(this: *mut Self, mut _a0: std_nullopt_t) {
-        (&raw mut (*this).value_).write(std::ptr::null_mut());
+        std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_::constructor_1(&raw mut (*this).__base) ;
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
     }
-    pub unsafe fn operator_arrow_24(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
+    pub unsafe fn operator_arrow_23(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
         let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        return (*this).value_;
+        return &mut (*(&raw const (*this).__base.anon_171.value_)
+            .cast_mut()
+            .cast::<Vec<libc::c_char>>());
     }
-    pub unsafe fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Vec<libc::c_char>> {
+    pub unsafe fn operator_deref_25(this: LvalueRef<Self>) -> LvalueRef<Vec<libc::c_char>> {
         let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        return LvalueRef::bind(&mut (*(*this).value_));
+        return LvalueRef::bind(
+            &mut (*(&raw const (*this).__base.anon_171.value_)
+                .cast_mut()
+                .cast::<Vec<libc::c_char>>()),
+        );
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this =  this.as_ptr() as *const std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        return !(((*this).value_).is_null());
-    }
-}
-impl Destructible
-    for std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___
-{
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        {
-            let __p = (*this).value_;
-            if !__p.is_null() {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
-                ::std::mem::drop(Box::from_raw(__p))
-            }
-        };
+        return (*this).__base.has_value_;
     }
 }
 #[repr(C)]
@@ -11711,10 +12077,45 @@ impl Destructible
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std_cpp2rust_optional_unusable {
+pub struct std_cpp2rust_optional_unusable_true_ {
     __empty: EmptyObject,
 }
-impl std_cpp2rust_optional_unusable {}
+impl std_cpp2rust_optional_unusable_true_ {}
+pub static mut cpp2rust_is_trivial_optional_173: libcc2rs::LazyStatic<bool> =
+    libcc2rs::LazyStatic::new(|| unsafe { (false) && (false) && (false) && (false) && (false) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_cpp2rust_invoke_t {
+    __empty: EmptyObject,
+}
+impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_in_place_t , args: RvalueRef<Vec<libc::c_char> >, ) { let args =  args.as_ptr() as *mut Vec<libc::c_char>  ; (&raw mut (*this).anon_171).write(anon_171 { value_ : ::std::mem::ManuallyDrop::new ( std::mem::replace( &mut ( * args )  , vec![0]) ) } ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_171));
+ } }); (&raw mut (*this).has_value_).write(true ); } }
+#[repr(C)]
+#[derive(TypeTraits, CppRecord, Destructible)]
+pub union anon_171 {
+    pub none_: libc::c_char,
+    pub value_: ::std::mem::ManuallyDrop<Vec<libc::c_char>>,
+}
+impl Default for anon_171 {
+    fn default() -> Self {
+        unsafe { std::mem::zeroed() }
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits, CppRecord)]
+pub struct std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_
+{
+    pub anon_171: anon_171,
+    pub has_value_: bool,
+}
+impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_171).write(anon_171 { none_ : (0 as libc::c_char) } ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_171));
+ } }); (&raw mut (*this).has_value_).write(false ); } }
+impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_171 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_171));
+} }
 impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -11845,7 +12246,7 @@ impl std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char__
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl IteratorTraits for std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { type DifferenceType = isize ; type ValueType = Vec<libc::c_char> ; type Pointer = *const Vec<libc::c_char> ; type Reference = LvalueRef<Const<Vec<libc::c_char> >>; type IteratorCategory = RandomAccessIteratorTag ; }
-pub unsafe fn operator_eq_141(
+pub unsafe fn operator_eq_179(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_function_void______true_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_function_void______true_>>,
 ) -> bool {
@@ -11853,7 +12254,7 @@ pub unsafe fn operator_eq_141(
     let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_std_function_void______true_;
     return ((*a).__position_) == ((*b).__position_);
 }
-pub unsafe fn operator_eq_142(
+pub unsafe fn operator_eq_180(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_function_void______false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_function_void______false_>>,
 ) -> bool {
@@ -11861,7 +12262,7 @@ pub unsafe fn operator_eq_142(
     let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_std_function_void______false_;
     return ((*a).__position_) == ((*b).__position_);
 }
-pub unsafe fn operator_eq_143(
+pub unsafe fn operator_eq_181(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >>,
 ) -> bool {
@@ -11869,7 +12270,7 @@ pub unsafe fn operator_eq_143(
     let b =  b.as_ptr() as *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ;
     return ((*a).__position_) == ((*b).__position_);
 }
-pub unsafe fn operator_eq_144(
+pub unsafe fn operator_eq_182(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ >>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ >>,
 ) -> bool {
@@ -11914,7 +12315,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         (&raw mut (*this).capacity_).write(0_usize);
         (&raw mut (*this).first_).write(0_usize);
         (&raw mut (*this).size_).write(0_usize);
-        __cpp2rust_copied_84(
+        __cpp2rust_copied_113(
             &raw mut (*this).allocator_,
             LvalueRef::bind(&(*other).allocator_),
         );
@@ -12106,7 +12507,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
     unsafe fn __delete(this: LvalueRef<Self>, mut value: *mut std_function_void____) {
         let this = this.as_ptr()
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
-        __cpp2rust_delete_80(LvalueRef::bind(&(*this).allocator_), value);
+        __cpp2rust_delete_109(LvalueRef::bind(&(*this).allocator_), value);
     }
     unsafe fn __swap(
         this: LvalueRef<Self>,
@@ -12144,7 +12545,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         if {
             let _a: *const CxxAllocator<std_function_void____> = &(*this).allocator_;
             let _b: *const CxxAllocator<std_function_void____> = &(*other).allocator_;
-            __cpp2rust_same_allocator_87(LvalueRef::bind(_a), LvalueRef::bind(_b))
+            __cpp2rust_same_allocator_116(LvalueRef::bind(_a), LvalueRef::bind(_b))
         } {
             std_deque_std_function_void______std_allocator_std_function_void______::__swap(
                 LvalueRef::bind(this),
@@ -12159,7 +12560,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
                         let _a: *const std___cpp2rust_deque_iterator_std_function_void______false_ =
                             &position;
                         temporary!(__tmp_104 = std_deque_std_function_void______std_allocator_std_function_void______::end_22 ( LvalueRef::bind(&raw mut ( * other ) ) , ) );
-                        operator_eq_142(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_104))
+                        operator_eq_180(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_104))
                     })
                 } {
                     'for_body: {
@@ -12223,7 +12624,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
             ((*this).capacity_).wrapping_mul(2_usize)
         };
         let mut slots: *mut *mut std_function_void____ = Box::leak(
-            (0..capacity)
+            (0..checked_array_size_183(capacity))
                 .map(|_| std::ptr::null_mut())
                 .collect::<Box<[*mut std_function_void____]>>(),
         )
@@ -12278,7 +12679,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         'loop_: while ((assigned) < ((*this).size_))
             && (!({
                 let _a: *const std___cpp2rust_deque_iterator_std_function_void______true_ = &first;
-                operator_eq_141(LvalueRef::bind(_a), LvalueRef::bind(&last))
+                operator_eq_179(LvalueRef::bind(_a), LvalueRef::bind(&last))
             }))
         {
             {
@@ -12374,7 +12775,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         let this = this.as_ptr()
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
         let args = args.as_ptr() as *mut FnPtr<fn()>;
-        return __cpp2rust_new_element_73(
+        return __cpp2rust_new_element_102(
             LvalueRef::bind(&(*this).allocator_),
             RvalueRef::bind(args),
         );
@@ -12386,7 +12787,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         let this = this.as_ptr()
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
         let args = args.as_ptr() as *mut FnPtr<fn()>;
-        return __cpp2rust_new_element_74(
+        return __cpp2rust_new_element_103(
             LvalueRef::bind(&(*this).allocator_),
             RvalueRef::bind(args),
         );
@@ -12398,7 +12799,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         let this = this.as_ptr()
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
         let args = args.as_ptr() as *mut FnPtr<fn()>;
-        return __cpp2rust_new_element_75(
+        return __cpp2rust_new_element_104(
             LvalueRef::bind(&(*this).allocator_),
             RvalueRef::bind(args),
         );
@@ -12410,7 +12811,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         let this = this.as_ptr()
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
         let args = args.as_ptr() as *const std_function_void____;
-        return __cpp2rust_new_element_77(
+        return __cpp2rust_new_element_106(
             LvalueRef::bind(&(*this).allocator_),
             LvalueRef::bind(args),
         );
@@ -12422,7 +12823,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
         let this = this.as_ptr()
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
         let args = args.as_ptr() as *mut std_function_void____;
-        return __cpp2rust_new_element_78(
+        return __cpp2rust_new_element_107(
             LvalueRef::bind(&(*this).allocator_),
             RvalueRef::bind(args),
         );
@@ -12436,7 +12837,7 @@ impl std_deque_std_function_void______std_allocator_std_function_void______ {
             as *mut std_deque_std_function_void______std_allocator_std_function_void______;
         'loop_: while !({
             let _a: *const std___cpp2rust_deque_iterator_std_function_void______true_ = &first;
-            operator_eq_141(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_eq_179(LvalueRef::bind(_a), LvalueRef::bind(&last))
         }) {
             std_deque_std_function_void______std_allocator_std_function_void______::push_back_45(
                 LvalueRef::bind(this),
@@ -12488,7 +12889,7 @@ impl CopyAssignable for std_deque_std_function_void______std_allocator_std_funct
             if {
                 let _a: *const CxxAllocator<std_function_void____> = &(*this).allocator_;
                 let _b: *const CxxAllocator<std_function_void____> = &(*other).allocator_;
-                __cpp2rust_replaces_allocator_95(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                __cpp2rust_replaces_allocator_124(LvalueRef::bind(_a), LvalueRef::bind(_b))
             } {
                 std_deque_std_function_void______std_allocator_std_function_void______::clear(
                     LvalueRef::bind(this),
@@ -12497,7 +12898,7 @@ impl CopyAssignable for std_deque_std_function_void______std_allocator_std_funct
             ({
                 let _allocator: *mut CxxAllocator<std_function_void____> = &mut (*this).allocator_;
                 let _other: *const CxxAllocator<std_function_void____> = &(*other).allocator_;
-                __cpp2rust_copy_allocator_98(LvalueRef::bind(_allocator), LvalueRef::bind(_other))
+                __cpp2rust_copy_allocator_127(LvalueRef::bind(_allocator), LvalueRef::bind(_other))
             });
             {
                 let __object = this;
@@ -12528,13 +12929,13 @@ impl MoveAssignable for std_deque_std_function_void______std_allocator_std_funct
             if {
                 let _a: *const CxxAllocator<std_function_void____> = &(*this).allocator_;
                 let _b: *const CxxAllocator<std_function_void____> = &(*other).allocator_;
-                __cpp2rust_takes_memory_90(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                __cpp2rust_takes_memory_119(LvalueRef::bind(_a), LvalueRef::bind(_b))
             } {
                 {
                     let _allocator: *mut CxxAllocator<std_function_void____> =
                         &mut (*this).allocator_;
                     let _other: *mut CxxAllocator<std_function_void____> = &mut (*other).allocator_;
-                    __cpp2rust_move_allocator_93(
+                    __cpp2rust_move_allocator_122(
                         LvalueRef::bind(_allocator),
                         LvalueRef::bind(_other),
                     )
@@ -12567,7 +12968,7 @@ pub struct std_deque_std_basic_string_char__std_char_traits_char___std_allocator
     allocator_: CxxAllocator<Vec<libc::c_char>>,
 }
 impl std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).slots_).write(std::ptr::null_mut() ); (&raw mut (*this).capacity_).write(0_usize ); (&raw mut (*this).first_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).allocator_).write(CxxAllocator::zero_init() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
- } }); } pub unsafe fn constructor_7(this: *mut Self, other: LvalueRef<Const<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>, ) { let other =  other.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; (&raw mut (*this).slots_).write(std::ptr::null_mut() ); (&raw mut (*this).capacity_).write(0_usize ); (&raw mut (*this).first_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); __cpp2rust_copied_85 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
+ } }); } pub unsafe fn constructor_7(this: *mut Self, other: LvalueRef<Const<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>, ) { let other =  other.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; (&raw mut (*this).slots_).write(std::ptr::null_mut() ); (&raw mut (*this).capacity_).write(0_usize ); (&raw mut (*this).first_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); __cpp2rust_copied_114 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } });   { let __object = this ; let _first: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::begin_20 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _last: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::end_23 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::__append_70_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true_ ( LvalueRef::bind(__object) , _first , _last , ) }   ;
 } pub unsafe fn constructor_9(this: *mut Self, other: RvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) { let other =  other.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; (&raw mut (*this).slots_).write(( * other ) . slots_ ); (&raw mut (*this).capacity_).write(( * other ) . capacity_ ); (&raw mut (*this).first_).write(( * other ) . first_ ); (&raw mut (*this).size_).write(( * other ) . size_ ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
@@ -12590,16 +12991,16 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
 ( * this ) . first_ .prefix_inc() ;
 ( * this ) . size_ .prefix_dec() ;
 } pub unsafe fn clear ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; 'loop_: while   ( ( * this ) . size_ ) > ( 0_usize )   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::pop_front ( LvalueRef::bind(this ) , ) ;
-} } unsafe fn __delete ( this: LvalueRef<Self> , mut value : *mut Vec<libc::c_char> , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; __cpp2rust_delete_81 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , value , ) ;
+} } unsafe fn __delete ( this: LvalueRef<Self> , mut value : *mut Vec<libc::c_char> , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; __cpp2rust_delete_110 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , value , ) ;
 } unsafe fn __swap ( this: LvalueRef<Self> , other: LvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let other =  other.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; swap((& mut ( * this ) . slots_ ).bind_lvalue(), (& mut ( * other ) . slots_ ).bind_lvalue()) ;
 swap(((& mut ( * this ) . capacity_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . capacity_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 swap(((& mut ( * this ) . first_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . first_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
 swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((& mut ( * other ) . size_  as *mut usize).cast::<u64>()).bind_lvalue()) ;
-} unsafe fn __take ( this: LvalueRef<Self> , other: LvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let other =  other.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; if   { let _a: *const CxxAllocator<Vec<libc::c_char>>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_same_allocator_88 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
+} unsafe fn __take ( this: LvalueRef<Self> , other: LvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let other =  other.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; if   { let _a: *const CxxAllocator<Vec<libc::c_char>>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_same_allocator_117 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } else { { let mut position : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::begin_19 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_105: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  = & position ; temporary!(__tmp_105 = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::end_22 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_144 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_105 ) , ) }   ) } { 'for_body: { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push_back_46 ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ) , ) ;
+'loop_: while { temporary!(__tmp_105: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  = & position ; temporary!(__tmp_105 = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::end_22 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_182 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_105 ) , ) }   ) } { 'for_body: { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push_back_46 ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ) , ) ;
 } std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_inc_7 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } } unsafe fn __iterator ( this: LvalueRef<Const<Self>> , mut index : usize , ) -> std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { let this =  this.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; return { let mut __v: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  = ZeroInitialization::zero_init(); std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_::constructor_2(&raw mut __v, ( * this ) . slots_ , ( ( * this ) . capacity_ ) . wrapping_sub ( 1_usize ) , ( ( * this ) . first_ ) . wrapping_add ( index ) ) ;
@@ -12612,7 +13013,7 @@ return ;
 } let mut capacity : usize = if   ( ( * this ) . capacity_ ) == ( 0_usize )   { 8_usize } else { ( ( * this ) . capacity_ ) . wrapping_mul ( 2_usize ) } ;
 ;
 ;
-let mut slots : *mut *mut Vec<libc::c_char> = Box::leak((0..capacity ).map(|_| std::ptr::null_mut()).collect::<Box<[*mut Vec<libc::c_char> ]>>()) .as_mut_ptr() ;
+let mut slots : *mut *mut Vec<libc::c_char> = Box::leak((0..checked_array_size_184 ( capacity , ) ).map(|_| std::ptr::null_mut()).collect::<Box<[*mut Vec<libc::c_char> ]>>()) .as_mut_ptr() ;
 ;
 ;
 { let mut i : usize = 0_usize ;
@@ -12634,15 +13035,15 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 } pub unsafe fn assign_15_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true__0 ( this: LvalueRef<Self> , mut first : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , mut last : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let mut assigned : usize = 0_usize ;
 ;
 ;
-'loop_: while (   ( assigned ) < ( ( * this ) . size_ )   ) && ( ! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = & first ; operator_eq_143 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & last ) , ) }   ) ) { match ( ((std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,  ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> )  as *const Vec<libc::c_char>  ,) { (__tmp_106, __tmp_107,) => { {( * __tmp_106 ) =  (  * __tmp_107   ).clone()  ;
+'loop_: while (   ( assigned ) < ( ( * this ) . size_ )   ) && ( ! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = & first ; operator_eq_181 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & last ) , ) }   ) ) { match ( ((std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,  ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> )  as *const Vec<libc::c_char>  ,) { (__tmp_106, __tmp_107,) => { {( * __tmp_106 ) =  (  * __tmp_107   ).clone()  ;
 } } } ;
 assigned .prefix_inc() ;
 std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_inc_7 ( LvalueRef::bind(&raw mut first ) , ) ;
 } 'loop_: while   ( ( * this ) . size_ ) > ( assigned )   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::pop_back ( LvalueRef::bind(this ) , ) ;
 } std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::__append_70_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true_ ( LvalueRef::bind(this ) , first , last , ) ;
-} unsafe fn __new_63_class_std_basic_string_char_ ( this: LvalueRef<Self> , args: RvalueRef<Vec<libc::c_char> >, ) -> *mut Vec<libc::c_char> { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let args =  args.as_ptr() as *mut Vec<libc::c_char>  ; return __cpp2rust_new_element_76 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
-} unsafe fn __new_63_const_class_std_basic_string_char__ref ( this: LvalueRef<Self> , args: LvalueRef<Const<Vec<libc::c_char> >>, ) -> *mut Vec<libc::c_char> { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let args =  args.as_ptr() as *const Vec<libc::c_char>  ; return __cpp2rust_new_element_79 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
-} unsafe fn __append_70_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true_ ( this: LvalueRef<Self> , mut first : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , mut last : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; 'loop_: while ! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = & first ; operator_eq_143 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & last ) , ) }   ) { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push_back_45 ( LvalueRef::bind(this ) , LvalueRef ::bind ( & ( * ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) , ) ;
+} unsafe fn __new_63_class_std_basic_string_char_ ( this: LvalueRef<Self> , args: RvalueRef<Vec<libc::c_char> >, ) -> *mut Vec<libc::c_char> { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let args =  args.as_ptr() as *mut Vec<libc::c_char>  ; return __cpp2rust_new_element_105 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_63_const_class_std_basic_string_char__ref ( this: LvalueRef<Self> , args: LvalueRef<Const<Vec<libc::c_char> >>, ) -> *mut Vec<libc::c_char> { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let args =  args.as_ptr() as *const Vec<libc::c_char>  ; return __cpp2rust_new_element_108 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
+} unsafe fn __append_70_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true_ ( this: LvalueRef<Self> , mut first : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , mut last : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; 'loop_: while ! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = & first ; operator_eq_181 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & last ) , ) }   ) { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::push_back_45 ( LvalueRef::bind(this ) , LvalueRef ::bind ( & ( * ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) , ) ;
 std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_inc_7 ( LvalueRef::bind(&raw mut first ) , ) ;
 } } }
 impl Destructible for std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::clear ( LvalueRef::bind(this ) , ) ;
@@ -12653,13 +13054,13 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
             ::std::mem::size_of::<*mut Vec<libc::c_char> >()))) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
-impl CopyAssignable for std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>, ) -> LvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let other =  other.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; if   ( ( this ) .cast_const() ) != (   other   )   { if   { let _a: *const CxxAllocator<Vec<libc::c_char>>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_replaces_allocator_96 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::clear ( LvalueRef::bind(this ) , ) ;
-} ( { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_99 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) } ) ;
+impl CopyAssignable for std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>, ) -> LvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let other =  other.as_ptr() as *const std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; if   ( ( this ) .cast_const() ) != (   other   )   { if   { let _a: *const CxxAllocator<Vec<libc::c_char>>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_replaces_allocator_125 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::clear ( LvalueRef::bind(this ) , ) ;
+} ( { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . allocator_ ; let _other: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_copy_allocator_128 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) } ) ;
   { let __object = this ; let _first: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::begin_20 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; let _last: std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::end_23 ( LvalueRef::bind(&raw const ( * other ) ) , ) ; std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::assign_15_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true__0 ( LvalueRef::bind(__object) , _first , _last , ) }   ;
 } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl MoveAssignable for std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ >, ) -> LvalueRef<std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let other =  other.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; if   ( this ) != (   other   )   { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::clear ( LvalueRef::bind(this ) , ) ;
-if   { let _a: *const CxxAllocator<Vec<libc::c_char>>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_takes_memory_91 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . allocator_ ; let _other: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * other ) . allocator_ ; __cpp2rust_move_allocator_94 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
+if   { let _a: *const CxxAllocator<Vec<libc::c_char>>  = & ( * this ) . allocator_ ; let _b: *const CxxAllocator<Vec<libc::c_char>>  = & ( * other ) . allocator_ ; __cpp2rust_takes_memory_120 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( _b ) , ) }   {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . allocator_ ; let _other: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * other ) . allocator_ ; __cpp2rust_move_allocator_123 ( LvalueRef ::bind ( _allocator ) , LvalueRef ::bind ( _other ) , ) }   ;
 std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::__swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } else { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
@@ -12714,7 +13115,7 @@ impl std_shared_mutex {
     }
     pub unsafe fn lock(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_shared_mutex;
-        __cpp2rust_check_thread_105(libc::pthread_rwlock_wrlock(
+        __cpp2rust_check_thread_134(libc::pthread_rwlock_wrlock(
             &mut (*this).lock_ as *mut ::libc::pthread_rwlock_t,
         ));
     }
@@ -12730,7 +13131,7 @@ impl std_shared_mutex {
     }
     pub unsafe fn lock_shared(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_shared_mutex;
-        __cpp2rust_check_thread_105(libc::pthread_rwlock_rdlock(
+        __cpp2rust_check_thread_134(libc::pthread_rwlock_rdlock(
             &mut (*this).lock_ as *mut ::libc::pthread_rwlock_t,
         ));
     }
@@ -12779,10 +13180,10 @@ impl std_shared_lock_std_shared_mutex_ {
     unsafe fn check(this: LvalueRef<Const<Self>>) {
         let this = this.as_ptr() as *const std_shared_lock_std_shared_mutex_;
         if ((*this).mutex_).is_null() {
-            __cpp2rust_check_thread_105(libc::EPERM);
+            __cpp2rust_check_thread_134(libc::EPERM);
         }
         if (*this).owns_ {
-            __cpp2rust_check_thread_105(libc::EDEADLK);
+            __cpp2rust_check_thread_134(libc::EDEADLK);
         }
     }
 }
@@ -12899,13 +13300,13 @@ return ;
             temporary!(__tmp_108: std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_129_29___int__int_ = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_108 = bind_125(
+                    __tmp_108 = bind_155(
                         RvalueRef::bind(f),
                         LvalueRef::bind(a_1),
                         RvalueRef::bind(a_2),
                     )
                 );
-                make_shared_109(t, RvalueRef::bind(&mut __tmp_108))
+                make_shared_138(t, RvalueRef::bind(&mut __tmp_108))
             }
         });
         let r: *mut std_future_int_ = __return as *mut std_future_int_;
@@ -12975,7 +13376,7 @@ __v } ;
     ) {
         let this = this.as_ptr() as *mut Pool;
         let f = f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>)>;
-        object!(t,  std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______  , |t| { temporary!(__tmp_110: std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__ = ZeroInitialization::zero_init());  { temporary!(__tmp_110 = bind_126 ( RvalueRef ::bind ( f ) , ) ); make_shared_111 ( t , RvalueRef ::bind ( & mut __tmp_110 ) , ) }    });
+        object!(t,  std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______  , |t| { temporary!(__tmp_110: std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_135_18__ = ZeroInitialization::zero_init());  { temporary!(__tmp_110 = bind_156 ( RvalueRef ::bind ( f ) , ) ); make_shared_140 ( t , RvalueRef ::bind ( & mut __tmp_110 ) , ) }    });
         let r: *mut std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___  = __return as *mut std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___ ;
         std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char______::get_future ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______ :: operator_arrow ( LvalueRef::bind(&raw const t ) , ) ) ) , __return , ) ;
         let _returned_r = ::libcc2rs::ReturnGuard::new({
@@ -13054,7 +13455,7 @@ __v } ;
                 ),
             >;
         let a_2 = a_2.as_ptr() as *mut Vec<libc::c_char>;
-        object!(t,  std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______  , |t| { temporary!(__tmp_112: std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());  { temporary!(__tmp_112, bind_127 ( &raw mut __tmp_112 , RvalueRef ::bind ( f ) , a_1 , RvalueRef ::bind ( a_2 ) , ) ); make_shared_113 ( t , RvalueRef ::bind ( & mut __tmp_112 ) , ) }    });
+        object!(t,  std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______  , |t| { temporary!(__tmp_112: std___cpp2rust_bind__lambda_at_program_thread_pool_cpp_142_18___const_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());  { temporary!(__tmp_112, bind_157 ( &raw mut __tmp_112 , RvalueRef ::bind ( f ) , a_1 , RvalueRef ::bind ( a_2 ) , ) ); make_shared_142 ( t , RvalueRef ::bind ( & mut __tmp_112 ) , ) }    });
         let r: *mut std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___  = __return as *mut std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___ ;
         std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char______::get_future ( LvalueRef::bind(&raw mut ( * std_shared_ptr_std_packaged_task_std_basic_string_char__std_char_traits_char___std_allocator_char_______ :: operator_arrow ( LvalueRef::bind(&raw const t ) , ) ) ) , __return , ) ;
         let _returned_r = ::libcc2rs::ReturnGuard::new({
@@ -13193,7 +13594,7 @@ impl Channel_std_basic_string_char__std_char_traits_char___std_allocator_char___
                 _predicate,
             )
         };
-        if std_queue_std_basic_string_char__std_char_traits_char___std_allocator_char____std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____::empty ( LvalueRef::bind(&raw const ( * this ) . q_ ) , ) { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(__return,  *libcc2rs::LazyStatic::get(&raw mut nullopt_140)  ) ;
+        if std_queue_std_basic_string_char__std_char_traits_char___std_allocator_char____std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____::empty ( LvalueRef::bind(&raw const ( * this ) . q_ ) , ) { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(__return,  *libcc2rs::LazyStatic::get(&raw mut nullopt_170)  ) ;
 return ;
 ;
 }
@@ -13240,13 +13641,13 @@ impl Cache {
                 std_shared_lock_std_shared_mutex_::constructor_2(LvalueRef::bind(&mut (*this).m_))
             );
             {
-                let mut it : std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::find_52 ( LvalueRef::bind(&raw mut ( * this ) . c_ . __base ) , LvalueRef ::bind ( & n ) , ) ;
+                let mut it : std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::find_58 ( LvalueRef::bind(&raw mut ( * this ) . c_ . __base ) , LvalueRef ::bind ( & n ) , ) ;
                 if {
                     temporary!(__tmp_114: std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ = ZeroInitialization::zero_init());
                     !({
                         let _a: *const std___cpp2rust_hash_iterator_std_pair_const_int__long___false_  = & it ;
                         temporary!(__tmp_114 = std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::end_24 ( LvalueRef::bind(&raw mut ( * this ) . c_ . __base ) , ) );
-                        operator_eq_124(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_114))
+                        operator_eq_153(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_114))
                     })
                 } {
                     return (  * std___cpp2rust_hash_iterator_std_pair_const_int__long___false_ :: operator_arrow ( LvalueRef::bind(&raw const it ) , )   ).1 ;
@@ -13558,13 +13959,13 @@ unsafe fn main_0() -> i32 {
         if ! ( std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind(&raw const m ) , ) ) { break; }
         {
             {
-                ( *libcc2rs::cout_unsafe()  ).put_str(&string_bytes( &( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_26 ( LvalueRef::bind(&raw mut m ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) )  ));
+                ( *libcc2rs::cout_unsafe()  ).put_str(&string_bytes( &( * ((std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_25 ( LvalueRef::bind(&raw mut m ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) )  ));
             };
             {
                 (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             }
         };
-        n = ( ( n as u64 ) . wrapping_add (   ((  * ( std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_arrow_24 ( LvalueRef::bind(&raw mut m ) , ) ) .cast_const()   ).len() - 1) as u64   ) ) as usize ;
+        n = ( ( n as u64 ) . wrapping_add (   ((  * ( std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_arrow_23 ( LvalueRef::bind(&raw mut m ) , ) ) .cast_const()   ).len() - 1) as u64   ) ) as usize ;
     }
     std_thread::join(LvalueRef::bind(&raw mut prod));
     {
@@ -13600,7 +14001,7 @@ unsafe fn main_0() -> i32 {
                                         let mut i: i32 = 1;
                                         'loop_: while (i) <= (10) {
                                             'for_body: {
-                                                std___cpp2rust_atomic_integer_long__std___cpp2rust_atomic_object_long__::fetch_add ( LvalueRef::bind(&raw mut ( * tot ) . __base ) , Cache::get ( LvalueRef::bind(&raw mut ( * c ) ) ,   (   (     ( i ) + ( t )     ) % ( 10 )   ) + ( 1 )   , ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_relaxed_21)  , ) ;
+                                                std___cpp2rust_atomic_integer_long__std___cpp2rust_atomic_object_long__::fetch_add ( LvalueRef::bind(&raw mut ( * tot ) . __base ) , Cache::get ( LvalueRef::bind(&raw mut ( * c ) ) ,   (   (     ( i ) + ( t )     ) % ( 10 )   ) + ( 1 )   , ) ,  *libcc2rs::LazyStatic::get(&raw mut memory_order_relaxed_23)  , ) ;
                                             }
                                             i.prefix_inc();
                                         }
@@ -13692,7 +14093,7 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            async_138(a, std_launch_async, RvalueRef::bind(&mut __tmp_131))
+            async_168(a, std_launch_async, RvalueRef::bind(&mut __tmp_131))
         }
     });
     object!(b, std_future_int_, |b| {
@@ -13719,7 +14120,7 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            async_139(b, std_launch_deferred, RvalueRef::bind(&mut __tmp_132))
+            async_169(b, std_launch_deferred, RvalueRef::bind(&mut __tmp_132))
         }
     });
     {
@@ -13763,7 +14164,7 @@ unsafe fn main_0() -> i32 {
                                 }
                             )
                         );
-                        call_once_108(LvalueRef::bind(&mut once), RvalueRef::bind(&mut __tmp_135))
+                        call_once_137(LvalueRef::bind(&mut once), RvalueRef::bind(&mut __tmp_135))
                     }
                 };
             }
@@ -13814,7 +14215,7 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(temporary!(
                         __tmp_140 = FnPtr::<fn()>::new(|| {
                             unsafe {
-                                (*libcc2rs::LazyThreadLocal::get(&raw mut tl_145)) = 9;
+                                (*libcc2rs::LazyThreadLocal::get(&raw mut tl_185)) = 9;
                             }
                         })
                     ))
@@ -13824,7 +14225,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         {
-            (*libcc2rs::cout_unsafe()).put(*libcc2rs::LazyThreadLocal::get(&raw mut tl_145));
+            (*libcc2rs::cout_unsafe()).put(*libcc2rs::LazyThreadLocal::get(&raw mut tl_185));
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
@@ -13832,8 +14233,8 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-static mut tl_145: libcc2rs::LazyThreadLocal<i32> = libcc2rs::LazyThreadLocal::new(|| unsafe { 5 });
-pub unsafe fn make_exception_ptr_132(object: ParameterObject<std_future_error>) -> ExceptionPtr {
+static mut tl_185: libcc2rs::LazyThreadLocal<i32> = libcc2rs::LazyThreadLocal::new(|| unsafe { 5 });
+pub unsafe fn make_exception_ptr_162(object: ParameterObject<std_future_error>) -> ExceptionPtr {
     let object = object.as_ptr() as *mut std_future_error;
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -13864,12 +14265,12 @@ pub unsafe fn make_exception_ptr_132(object: ParameterObject<std_future_error>) 
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn type_info_of_120(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_149(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
-        throwing___throw_bad_typeid_148();
+        throwing___throw_bad_typeid_188();
     }
     {
-        let mut node: *mut Node_146 = *libcc2rs::LazyStatic::get(&raw mut first_147);
+        let mut node: *mut Node_186 = *libcc2rs::LazyStatic::get(&raw mut first_187);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -13883,17 +14284,100 @@ pub unsafe fn type_info_of_120(mut name: *const libc::c_char) -> LvalueRef<Const
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_147)) = {
-        let __p: *mut Node_146 = Box::leak(Box::new(<Node_146>::zero_init()));
+    (*libcc2rs::LazyStatic::get(&raw mut first_187)) = {
+        let __p: *mut Node_186 = Box::leak(Box::new(<Node_186>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_147));
+            (&raw mut (*__p).next).write(*libcc2rs::LazyStatic::get(&raw mut first_187));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_147))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_187))).info);
 }
-pub unsafe fn throwing___throw_bad_typeid_148() {
+pub unsafe fn throwing___throw_bad_alloc_189() {
+    ::libcc2rs::throw_unsafe(
+        {
+            let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
+            std_bad_alloc::constructor_1(__p);
+            __p
+        },
+        "std::bad_alloc",
+        [
+            ("St9bad_alloc", |__p| Box::new(__p)),
+            ("St9exception", |__p| {
+                Box::new(base_ptr!(__p, __base) as *mut std_exception)
+            }),
+        ],
+    );
+}
+pub unsafe fn throwing___throw_bad_array_new_length_190() {
+    ::libcc2rs::throw_unsafe(
+        {
+            let __p: *mut std_bad_array_new_length =
+                Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+            std_bad_array_new_length::constructor_1(__p);
+            __p
+        },
+        "std::bad_array_new_length",
+        [
+            ("St20bad_array_new_length", |__p| Box::new(__p)),
+            ("St9bad_alloc", |__p| {
+                Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+            }),
+            ("St9exception", |__p| {
+                Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+            }),
+        ],
+    );
+}
+pub unsafe fn checked_array_size_154(mut n: usize) -> usize {
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_array_new_length_190();
+    }
+    if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64))
+        >> (47))
+        != (0_u64)
+    {
+        throwing___throw_bad_alloc_189();
+    }
+    return n;
+}
+pub unsafe fn checked_array_size_183(mut n: usize) -> usize {
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<*mut std_function_void____>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_array_new_length_190();
+    }
+    if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std_function_void____>() as u64))
+        >> (47))
+        != (0_u64)
+    {
+        throwing___throw_bad_alloc_189();
+    }
+    return n;
+}
+pub unsafe fn checked_array_size_184(mut n: usize) -> usize {
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<*mut Vec<libc::c_char>>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_array_new_length_190();
+    }
+    if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut Vec<libc::c_char>>() as u64)) >> (47))
+        != (0_u64)
+    {
+        throwing___throw_bad_alloc_189();
+    }
+    return n;
+}
+pub unsafe fn throwing___throw_bad_typeid_188() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_typeid = Box::leak(Box::new(<std_bad_typeid>::zero_init()));
@@ -13909,7 +14393,7 @@ pub unsafe fn throwing___throw_bad_typeid_148() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_function_call_119() {
+pub unsafe fn throwing___throw_bad_function_call_148() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_function_call =
@@ -13931,11 +14415,11 @@ pub unsafe fn throwing___throw_bad_function_call_119() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_146 {
+pub struct Node_186 {
     pub info: std_type_info,
-    pub next: *mut Node_146,
+    pub next: *mut Node_186,
 }
-static mut first_147: libcc2rs::LazyStatic<*mut Node_146> =
+static mut first_187: libcc2rs::LazyStatic<*mut Node_186> =
     libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<FnPtr<fn()>>,), OrphanRuleMarker>
@@ -14070,6 +14554,8 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(*args);
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_future_int_ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_future_int_::move_assign is never defined")
@@ -14174,9 +14660,38 @@ impl MoveAssignable
 }
 impl MoveAssignable for std_unique_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char____std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char____std_default_delete_std_basic_string_char__std_char_traits_char___std_allocator_char____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut memory_order_relaxed_21);
-    libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_22);
-    libcc2rs::LazyStatic::get(&raw mut is_steady_42);
-    libcc2rs::LazyStatic::get(&raw mut is_steady_43);
-    libcc2rs::LazyStatic::get(&raw mut nullopt_140);
+    libcc2rs::LazyStatic::get(&raw mut in_place_0);
+    libcc2rs::LazyStatic::get(&raw mut in_place_index_1);
+    libcc2rs::LazyStatic::get(&raw mut memory_order_relaxed_23);
+    libcc2rs::LazyStatic::get(&raw mut memory_order_seq_cst_24);
+    libcc2rs::LazyStatic::get(&raw mut num_28);
+    libcc2rs::LazyStatic::get(&raw mut den_30);
+    libcc2rs::LazyStatic::get(&raw mut num_32);
+    libcc2rs::LazyStatic::get(&raw mut den_33);
+    libcc2rs::LazyStatic::get(&raw mut num_34);
+    libcc2rs::LazyStatic::get(&raw mut den_35);
+    libcc2rs::LazyStatic::get(&raw mut num_36);
+    libcc2rs::LazyStatic::get(&raw mut den_37);
+    libcc2rs::LazyStatic::get(&raw mut num_38);
+    libcc2rs::LazyStatic::get(&raw mut den_39);
+    libcc2rs::LazyStatic::get(&raw mut num_40);
+    libcc2rs::LazyStatic::get(&raw mut den_41);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_42);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_43);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_44);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_45);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_46);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_47);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_48);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_49);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_50);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_51);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_52);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_53);
+    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_54);
+    libcc2rs::LazyStatic::get(&raw mut is_steady_71);
+    libcc2rs::LazyStatic::get(&raw mut is_steady_72);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_170);
+    libcc2rs::LazyStatic::get(&raw mut trivial__172);
+    libcc2rs::LazyStatic::get(&raw mut cpp2rust_is_trivial_optional_173);
 }

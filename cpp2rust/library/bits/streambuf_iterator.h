@@ -127,6 +127,13 @@ public:
   ostreambuf_iterator &operator++() noexcept { return *this; }
   ostreambuf_iterator &operator++(int) noexcept { return *this; }
   bool failed() const noexcept { return failed_; }
+  // Called by the headers of libstdc++.
+  ostreambuf_iterator &_M_put(const CharT *s, streamsize n) {
+    if (!failed_ && buffer_->sputn(s, n) != n) {
+      failed_ = true;
+    }
+    return *this;
+  }
 
 private:
   streambuf_type *buffer_;

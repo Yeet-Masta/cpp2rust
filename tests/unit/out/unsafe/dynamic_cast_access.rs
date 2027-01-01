@@ -1432,6 +1432,8 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
+pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1630,10 +1632,10 @@ pub unsafe fn dynamic_cast_or_throw_0(object: LvalueRef<A>) -> LvalueRef<B> {
             return LvalueRef::bind(&mut (*p));
         }
     }
-    throwing___throw_bad_cast_1();
+    throwing___throw_bad_cast_2();
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn throwing___throw_bad_cast_1() {
+pub unsafe fn throwing___throw_bad_cast_2() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_cast = Box::leak(Box::new(<std_bad_cast>::zero_init()));
@@ -1649,4 +1651,8 @@ pub unsafe fn throwing___throw_bad_cast_1() {
         ],
     );
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_1);
+}

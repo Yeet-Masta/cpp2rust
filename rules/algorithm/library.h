@@ -11,7 +11,13 @@
 // This file is not compiled on its own, but in the namespace cpp2rust_library,
 // after its #include lines.
 #include <algorithm>
+#include <cstdint>
+#include <cstdlib>
 #include <iterator>
+#include <limits>
+#include <memory>
+#include <new>
+#include <numeric>
 
 // [pairs.spec], of an array or a function, that decays, or of a constant.
 template <class T1, class T2>
@@ -2016,4 +2022,200 @@ void shuffle(Iterator first, Iterator last, Generator &&g) {
   for (; i < size; ++i) {
     std::iter_swap(first + i, first + std::__random_up_to<Uint>(g, i));
   }
+}
+
+template <class It, class Size, class T, class Predicate>
+It search_n(It first, It last, Size n, const T &value, Predicate predicate) {
+  if (n <= 0) {
+    return first;
+  }
+  It start = first;
+  Size found = 0;
+  for (; first != last; ++first) {
+    if (!predicate(*first, value)) {
+      found = 0;
+      continue;
+    }
+    if (found == 0) {
+      start = first;
+    }
+    ++found;
+    if (found == n) {
+      return start;
+    }
+  }
+  return last;
+}
+
+// The elements that libstdc++ chooses.
+template <class It, class Out, class Distance, class Generator>
+Out sample_of(It first, It last, std::forward_iterator_tag, Out out,
+              std::output_iterator_tag, Distance n, Generator &&g) {
+  typedef typename std::remove_reference<Generator>::type G;
+  typedef typename std::common_type<
+      typename G::result_type,
+      typename std::make_unsigned<Distance>::type>::type Uint;
+  Uint rest = static_cast<Uint>(std::distance(first, last));
+  Uint count = static_cast<Uint>(n) < rest ? static_cast<Uint>(n) : rest;
+  if (rest == 0) {
+    return out;
+  }
+  const Uint generated =
+      static_cast<Uint>(G::max()) - static_cast<Uint>(G::min());
+  if (generated / rest >= rest) {
+    // Two numbers are made of a generated one.
+    while (count != 0 && rest >= 2) {
+      const Uint x = std::__random_up_to<Uint>(g, rest * (rest - 1) - 1);
+      const Uint numbers[] = {x / (rest - 1), x % (rest - 1)};
+      for (const Uint number : numbers) {
+        --rest;
+        if (count != 0 && number < count) {
+          *out = *first;
+          ++out;
+          --count;
+        }
+        ++first;
+      }
+    }
+  }
+  for (; count != 0; ++first) {
+    --rest;
+    if (std::__random_up_to<Uint>(g, rest) < count) {
+      *out = *first;
+      ++out;
+      --count;
+    }
+  }
+  return out;
+}
+template <class It, class Out, class Distance, class Generator>
+Out sample_of(It first, It last, std::input_iterator_tag, Out out,
+              std::random_access_iterator_tag, Distance n, Generator &&g) {
+  typedef typename std::remove_reference<Generator>::type G;
+  typedef typename std::common_type<
+      typename G::result_type,
+      typename std::make_unsigned<Distance>::type>::type Uint;
+  Distance size = 0;
+  for (; first != last && size != n; ++first) {
+    out[size] = *first;
+    ++size;
+  }
+  for (Distance i = size; first != last; ++first, ++i) {
+    const Distance k = static_cast<Distance>(
+        std::__random_up_to<Uint>(g, static_cast<Uint>(i)));
+    if (k < n) {
+      out[k] = *first;
+    }
+  }
+  return out + size;
+}
+template <class It, class Out, class Distance, class Generator>
+Out sample(It first, It last, Out out, Distance n, Generator &&g) {
+  typedef typename std::iterator_traits<It>::iterator_category from;
+  typedef typename std::iterator_traits<Out>::iterator_category to;
+  if constexpr (std::is_base_of<std::forward_iterator_tag, from>::value) {
+    return cpp2rust_library::sample_of(first, last, from(), out,
+                                       std::output_iterator_tag(), n, g);
+  } else {
+    return cpp2rust_library::sample_of(first, last, from(), out, to(), n, g);
+  }
+}
+
+template <class It> void random_shuffle(It first, It last) {
+  if (first == last) {
+    return;
+  }
+  for (It it = first + 1; it != last; ++it) {
+    It other = first + rand() % ((it - first) + 1);
+    if (it != other) {
+      std::iter_swap(it, other);
+    }
+  }
+}
+template <class It, class Generator>
+void random_shuffle(It first, It last, Generator &&g) {
+  if (first == last) {
+    return;
+  }
+  for (It it = first + 1; it != last; ++it) {
+    It other = first + g((it - first) + 1);
+    if (it != other) {
+      std::iter_swap(it, other);
+    }
+  }
+}
+
+// [numeric.ops.midpoint]
+template <class T> T midpoint(T a, T b) noexcept {
+  if constexpr (std::is_integral<T>::value) {
+    typedef typename std::make_unsigned<T>::type U;
+    const bool down = a > b;
+    const U distance =
+        down ? static_cast<U>(static_cast<U>(a) - static_cast<U>(b))
+             : static_cast<U>(static_cast<U>(b) - static_cast<U>(a));
+    const U half = static_cast<U>(distance / 2);
+    return static_cast<T>(down ? static_cast<U>(static_cast<U>(a) - half)
+                               : static_cast<U>(static_cast<U>(a) + half));
+  } else {
+    const T low = std::numeric_limits<T>::min() * 2;
+    const T high = std::numeric_limits<T>::max() / 2;
+    const T size_a = a < 0 ? -a : a;
+    const T size_b = b < 0 ? -b : b;
+    if (size_a <= high && size_b <= high) {
+      return (a + b) / 2;
+    }
+    if (size_a < low) {
+      return a + b / 2;
+    }
+    if (size_b < low) {
+      return a / 2 + b;
+    }
+    return a / 2 + b / 2;
+  }
+}
+template <class T> T *midpoint(T *a, T *b) noexcept { return a + (b - a) / 2; }
+
+// [ptr.align]
+template <class = void>
+void *align(size_t alignment, size_t size, void *&pointer,
+            size_t &space) noexcept {
+  const size_t rest = reinterpret_cast<uintptr_t>(pointer) % alignment;
+  const size_t padding = rest == 0 ? 0 : alignment - rest;
+  if (space < size || space - size < padding) {
+    return nullptr;
+  }
+  space -= padding;
+  pointer = static_cast<char *>(pointer) + padding;
+  return pointer;
+}
+template <size_t N, class T> T *assume_aligned(T *pointer) noexcept {
+  return pointer;
+}
+
+// [depr.temporary.buffer]
+template <class T>
+std::pair<T *, ptrdiff_t> get_temporary_buffer(ptrdiff_t n) noexcept {
+  if (n <= 0) {
+    return std::pair<T *, ptrdiff_t>(nullptr, 0);
+  }
+  return std::pair<T *, ptrdiff_t>(
+      static_cast<T *>(::operator new(static_cast<size_t>(n) * sizeof(T))), n);
+}
+template <class T> void return_temporary_buffer(T *pointer) {
+  ::operator delete(pointer);
+}
+
+// [alloc.errors]
+inline std::new_handler &current_new_handler() {
+  static std::new_handler handler = nullptr;
+  return handler;
+}
+template <class = void>
+std::new_handler set_new_handler(std::new_handler handler) noexcept {
+  std::new_handler old = current_new_handler();
+  current_new_handler() = handler;
+  return old;
+}
+template <class = void> std::new_handler get_new_handler() noexcept {
+  return current_new_handler();
 }

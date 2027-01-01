@@ -142,15 +142,19 @@ pub struct Cell {
     #[offset(0)]
     #[byte_size(24)]
     pub v: CxxVector<i32>,
+    #[object]
+    __active: ::libcc2rs::ActiveMember,
 }
 impl Cell {
     pub fn e(this: Ptr<Self>) -> Ptr<i32> {
         this.reinterpret_cast()
     }
     pub fn p(this: Ptr<Self>) -> Ptr<P> {
+        this.set_active_member(|u| &u.__active, 1);
         field_ptr!(this, p)
     }
     pub fn v(this: Ptr<Self>) -> Ptr<CxxVector<i32>> {
+        this.set_active_member(|u| &u.__active, 2);
         field_ptr!(this, v)
     }
 }

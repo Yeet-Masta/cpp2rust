@@ -329,30 +329,8 @@ impl std_bad_array_new_length {
             .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
     }
 }
-pub fn __cpp2rust_array_length_0(mut length: i64) -> i64 {
-    if length < 0_i64 {
-        ::libcc2rs::throw(
-            {
-                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
-                std_bad_array_new_length::constructor_1(__p.clone());
-                __p
-            },
-            "bad_array_new_length",
-            [
-                ("St20bad_array_new_length", |__p| Box::new(__p)),
-                ("St9bad_alloc", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                }),
-                ("St9exception", |__p| {
-                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
-                }),
-            ],
-        );
-    }
-    return length;
-}
 thread_local!(
-    pub static copies_1: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -370,7 +348,7 @@ impl X {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<X>>) {
         let o = o.const_cast();
         field!(this, i).write(field!(o, i).read());
-        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, mut n: i32) {
         field!(this, i).write(n);
@@ -386,7 +364,7 @@ impl Default for X {
         { X { i: 0 } }
     }
 }
-pub fn one_2(__return: Ptr<X>) {
+pub fn one_1(__return: Ptr<X>) {
     let x: Ptr<X> = __return.clone();
     X::constructor_3(__return.clone(), 1);
     let _returned_x = ::libcc2rs::ReturnGuard::new({
@@ -398,7 +376,7 @@ pub fn one_2(__return: Ptr<X>) {
     _returned_x.release();
     return;
 }
-pub fn two_3(__return: Ptr<X>, mut b: bool) {
+pub fn two_2(__return: Ptr<X>, mut b: bool) {
     let x: Ptr<X> = __return.clone();
     X::constructor_3(__return.clone(), 2);
     let _returned_x = ::libcc2rs::ReturnGuard::new({
@@ -415,7 +393,7 @@ pub fn two_3(__return: Ptr<X>, mut b: bool) {
     _returned_x.release();
     return;
 }
-pub fn three_4(__return: Ptr<X>) {
+pub fn three_3(__return: Ptr<X>) {
     let t: Ptr<X> = __return.clone();
     X::constructor_3(__return.clone(), 4);
     let _returned_t = ::libcc2rs::ReturnGuard::new({
@@ -490,7 +468,7 @@ impl Default for Agg {
         }
     }
 }
-pub fn agg_5(__return: Ptr<Agg>) {
+pub fn agg_4(__return: Ptr<Agg>) {
     let r: Ptr<Agg> = __return.clone();
     {
         X::constructor_3(field_ptr!(__return.clone(), a), 1);
@@ -540,7 +518,7 @@ impl Self_ {
         return field!(this, self_).cloned() == this;
     }
 }
-pub fn make_6(__return: Ptr<Self_>) {
+pub fn make_5(__return: Ptr<Self_>) {
     let s: Ptr<Self_> = __return.clone();
     Self_::constructor_1(__return.clone());
     return;
@@ -573,32 +551,32 @@ impl Holder {
         field!(this, n).write(0_i32);
     }
 }
-pub fn hold_7(__return: Ptr<Holder>) {
+pub fn hold_6(__return: Ptr<Holder>) {
     {
         Self_::constructor_1(field_ptr!(__return.clone(), s));
         (field_ptr!(__return.clone(), n)).write(1);
     };
     return;
 }
-pub fn ok_8(h: LvalueRef<Const<Holder>>) -> bool {
+pub fn ok_7(h: LvalueRef<Const<Holder>>) -> bool {
     let h = h.const_cast();
     return { Self_::ok(LvalueRef::bind(field_ptr!(h, s))) };
 }
-pub fn take_9(h: ParameterObject<Holder>) -> bool {
+pub fn take_8(h: ParameterObject<Holder>) -> bool {
     let h = h.as_pointer();
     return { Self_::ok(LvalueRef::bind(field_ptr!(h, s))) };
 }
-pub fn which_10(mut n: i32) -> i32 {
+pub fn which_9(mut n: i32) -> i32 {
     return if false { n } else { -n };
 }
 thread_local!(
-    pub static g1_11: Value<i32> = Rc::new(RefCell::new(1 as i32));
+    pub static g1_10: Value<i32> = Rc::new(RefCell::new(1 as i32));
 );
 thread_local!(
-    pub static g2_12: Value<i32> = Rc::new(RefCell::new(2 as i32));
+    pub static g2_11: Value<i32> = Rc::new(RefCell::new(2 as i32));
 );
 thread_local!(
-    pub static g3_13: Value<i32> = Rc::new(RefCell::new(3 as i32));
+    pub static g3_12: Value<i32> = Rc::new(RefCell::new(3 as i32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1518,67 +1496,67 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, X, |a| ({ one_2(a.clone(),) }));
+    object!(a, X, |a| ({ one_1(a.clone(),) }));
     printf!(
         b"%d %d\n",
         { (*a.borrow()).i },
-        copies_1.with(|rc| *rc.borrow())
+        copies_0.with(|rc| *rc.borrow())
     );
-    object!(b, X, |b| ({ two_3(b.clone(), true,) }));
-    object!(c, X, |c| ({ two_3(c.clone(), false,) }));
+    object!(b, X, |b| ({ two_2(b.clone(), true,) }));
+    object!(c, X, |c| ({ two_2(c.clone(), false,) }));
     printf!(
         b"%d %d %d\n",
         { (*b.borrow()).i },
         { (*c.borrow()).i },
-        copies_1.with(|rc| *rc.borrow())
+        copies_0.with(|rc| *rc.borrow())
     );
-    object!(d, X, |d| ({ three_4(d.clone(),) }));
+    object!(d, X, |d| ({ three_3(d.clone(),) }));
     printf!(
         b"%d %d\n",
         { (*d.borrow()).i },
-        copies_1.with(|rc| *rc.borrow())
+        copies_0.with(|rc| *rc.borrow())
     );
-    object!(e, Agg, |e| ({ agg_5(e.clone(),) }));
+    object!(e, Agg, |e| ({ agg_4(e.clone(),) }));
     printf!(
         b"%d %d %d\n",
         { (*e.borrow()).a.i },
         { (*e.borrow()).b.i },
-        copies_1.with(|rc| *rc.borrow())
+        copies_0.with(|rc| *rc.borrow())
     );
-    object!(s, Self_, |s| ({ make_6(s.clone(),) }));
+    object!(s, Self_, |s| ({ make_5(s.clone(),) }));
     printf!(
         b"%d\n",
         ({ Self_::ok(LvalueRef::bind(s.as_pointer()),) }) as i32
     );
-    object!(h, Holder, |h| ({ hold_7(h.clone(),) }));
+    object!(h, Holder, |h| ({ hold_6(h.clone(),) }));
     {
         temporary!(__tmp_0: Value<Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d %d\n",
-            ({ ok_8(LvalueRef::bind(h.as_pointer()),) }) as i32,
+            ({ ok_7(LvalueRef::bind(h.as_pointer()),) }) as i32,
             ({
-                temporary!(__tmp_0, { hold_7(__tmp_0.as_pointer(),) });
-                ok_8(LvalueRef::bind(__tmp_0.as_pointer()))
+                temporary!(__tmp_0, { hold_6(__tmp_0.as_pointer(),) });
+                ok_7(LvalueRef::bind(__tmp_0.as_pointer()))
             }) as i32,
             ({
-                temporary!(__tmp_1, { hold_7(__tmp_1.as_pointer(),) });
-                take_9(ParameterObject::bind(__tmp_1.as_pointer()))
+                temporary!(__tmp_1, { hold_6(__tmp_1.as_pointer(),) });
+                take_8(ParameterObject::bind(__tmp_1.as_pointer()))
             }) as i32
         )
     };
     let mut l1: i32 = 4 as i32;
-    let mut l2: i32 = { which_10(5) };
+    let mut l2: i32 = { which_9(5) };
     let arr: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
     printf!(
         b"%d %d %d %d %d %d %zu\n",
-        g1_11.with(|rc| *rc.borrow()),
-        g2_12.with(|rc| *rc.borrow()),
-        g3_13.with(|rc| *rc.borrow()),
+        g1_10.with(|rc| *rc.borrow()),
+        g2_11.with(|rc| *rc.borrow()),
+        g3_12.with(|rc| *rc.borrow()),
         l1,
         l2,
-        l3_14.with(|rc| *rc.borrow()),
+        l3_13.with(|rc| *rc.borrow()),
         (::std::mem::size_of::<[i32; 3]>() as usize)
             .wrapping_div(::std::mem::size_of::<i32>() as usize)
     );
@@ -1610,7 +1588,7 @@ fn main_0() -> i32 {
     let mut n: i32 = -1_i32;
     match ::libcc2rs::catch::<()>(&["St9bad_alloc"], || {
         let mut p: Ptr<i32> = Ptr::alloc_array(
-            (0..(({ __cpp2rust_array_length_0(n as i64) }) as usize))
+            (0..({ checked_array_size_14(n as usize) }))
                 .map(|_| 0_i32)
                 .collect::<Box<[i32]>>(),
         );
@@ -1637,11 +1615,79 @@ fn main_0() -> i32 {
     return 0;
 }
 thread_local!(
-    static l3_14: Value<i32> = Rc::new(RefCell::new(6 as i32));
+    static l3_13: Value<i32> = Rc::new(RefCell::new(6 as i32));
 );
+thread_local!(
+    pub static in_place_index_15: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn throwing___throw_bad_alloc_16() {
+    ::libcc2rs::throw(
+        {
+            let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
+            std_bad_alloc::constructor_1(__p.clone());
+            __p
+        },
+        "std::bad_alloc",
+        [
+            ("St9bad_alloc", |__p| Box::new(__p)),
+            ("St9exception", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+            }),
+        ],
+    );
+}
+pub fn throwing___throw_bad_array_new_length_17() {
+    ::libcc2rs::throw(
+        {
+            let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+            std_bad_array_new_length::constructor_1(__p.clone());
+            __p
+        },
+        "std::bad_array_new_length",
+        [
+            ("St20bad_array_new_length", |__p| Box::new(__p)),
+            ("St9bad_alloc", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+            }),
+            ("St9exception", |__p| {
+                Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+            }),
+        ],
+    );
+}
+pub fn checked_array_size_14(mut n: usize) -> usize {
+    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
+        as usize)
+    {
+        {
+            throwing___throw_bad_array_new_length_17()
+        };
+    }
+    if ((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64) >> 47) != 0_u64 {
+        {
+            throwing___throw_bad_alloc_16()
+        };
+    }
+    return n;
+}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = copies_1.with(|_| ());
-    let _ = g1_11.with(|_| ());
-    let _ = g2_12.with(|_| ());
-    let _ = g3_13.with(|_| ());
+    let _ = copies_0.with(|_| ());
+    let _ = g1_10.with(|_| ());
+    let _ = g2_11.with(|_| ());
+    let _ = g3_12.with(|_| ());
+    let _ = in_place_index_15.with(|_| ());
 }

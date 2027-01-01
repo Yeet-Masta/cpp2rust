@@ -1437,7 +1437,12 @@ std::optional<clang::APValue> GetLibraryConstant(clang::ASTContext &ctx,
       Mapper::Contains(ctx, expr) || !var->isUsableInConstantExpressions(ctx)) {
     return std::nullopt;
   }
-  auto *value = var->evaluateValue();
+  // The initializer may be of the declaration in the class.
+  const clang::VarDecl *initialized = nullptr;
+  if (!var->getAnyInitializer(initialized)) {
+    return std::nullopt;
+  }
+  auto *value = initialized->evaluateValue();
   if (!value || !is_constant(*value)) {
     return std::nullopt;
   }
@@ -4877,12 +4882,6 @@ GetStdArray(clang::QualType type) {
   }
   auto &args = spec->getTemplateArgs();
   return std::pair(args[0].getAsType(), args[1].getAsIntegral().getZExtValue());
-}
-
-bool IsObjectInUnion(const clang::FieldDecl *field) {
-  return field->getParent()->isUnion() && !GetBaseOfField(field) &&
-         !field->getType()->isReferenceType() &&
-         !field->getType().isTriviallyCopyableType(field->getASTContext());
 }
 
 bool IsPlainData(clang::QualType type) {

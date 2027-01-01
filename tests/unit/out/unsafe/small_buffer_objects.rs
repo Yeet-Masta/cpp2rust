@@ -8,6 +8,26 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_type_t_Sq_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_in_place_type_t_Named_ {
+    __empty: EmptyObject,
+}
+pub static mut in_place_type_0: std::cell::LazyCell<std_in_place_type_t_Sq_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_type_t_Sq_>::default() });
+pub static mut in_place_type_1: std::cell::LazyCell<std_in_place_type_t_Named_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_type_t_Named_>::default() });
+#[repr(C)]
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Shape {
@@ -322,7 +342,11 @@ impl Destructible for Named {
     }
 }
 impl Holder {
-    pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: Tag<Sq>, a: RvalueRef<f64>) {
+    pub unsafe fn constructor_1_1(
+        this: *mut Self,
+        mut _a0: std_in_place_type_t_Sq_,
+        a: RvalueRef<f64>,
+    ) {
         let a = a.as_ptr() as *mut f64;
         (&raw mut (*this).b_).write([0_u8; 64]);
         (&raw mut (*this).p_).write(base_ptr!(
@@ -338,7 +362,7 @@ impl Holder {
 impl Holder {
     pub unsafe fn constructor_1_2(
         this: *mut Self,
-        mut _a0: Tag<Named>,
+        mut _a0: std_in_place_type_t_Named_,
         a: *const [libc::c_char; 4],
     ) {
         (&raw mut (*this).b_).write([0_u8; 64]);
@@ -471,7 +495,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_84_26_()
     -> *const Fn_std_basic_string_char___int___Ops {
-        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_2))
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_4))
             as *const Fn_std_basic_string_char___int___Ops;
     }
 }
@@ -565,11 +589,11 @@ impl Fn_int__int__ {
         };
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_92_15_() -> *const Fn_int__int___Ops {
-        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_3))
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_5))
             as *const Fn_int__int___Ops;
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_93_15_() -> *const Fn_int__int___Ops {
-        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_4))
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut o_6))
             as *const Fn_int__int___Ops;
     }
 }
@@ -583,7 +607,7 @@ impl Destructible for Fn_int__int__ {
         };
     }
 }
-static mut o_2: std::cell::LazyCell<Fn_std_basic_string_char___int___Ops> =
+static mut o_4: std::cell::LazyCell<Fn_std_basic_string_char___int___Ops> =
     std::cell::LazyCell::new(|| unsafe {
         Fn_std_basic_string_char___int___Ops {
             call: Some(
@@ -610,7 +634,7 @@ static mut o_2: std::cell::LazyCell<Fn_std_basic_string_char___int___Ops> =
             ),
         }
     });
-static mut o_3: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
+static mut o_5: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
     Fn_int__int___Ops {
         call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {
@@ -633,7 +657,7 @@ static mut o_3: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::ne
         ),
     }
 });
-static mut o_4: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
+static mut o_6: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
     Fn_int__int___Ops {
         call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {
@@ -662,11 +686,18 @@ unsafe fn main_0() -> i32 {
     {
         object!(a, Holder, |a| {
             temporary!(__tmp_2: f64 = ZeroInitialization::zero_init());
-            Holder::constructor_1_1(a, Tag::new(), RvalueRef::bind(temporary!(__tmp_2 = 3_f64)))
+            Holder::constructor_1_1(
+                a,
+                *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_type_0),
+                RvalueRef::bind(temporary!(__tmp_2 = 3_f64)),
+            )
         });
         object!(
             b,
-            Holder::constructor_1_2(Tag::new(), &std::mem::transmute(*b"abc\0"))
+            Holder::constructor_1_2(
+                *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_type_1),
+                &std::mem::transmute(*b"abc\0")
+            )
         );
         {
             match (match (match (match ({
@@ -905,7 +936,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Fn_int__int__ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_1 {
+pub struct anon_3 {
     __empty: EmptyObject,
 }
 #[repr(C)]
@@ -915,6 +946,9 @@ pub struct anon_1 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union std_aligned_storage_48__16__type {
     pub __data: [u8; 48],
-    pub __align: anon_1,
+    pub __align: anon_3,
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_type_0);
+    std::cell::LazyCell::force(&*&raw const in_place_type_1);
+}

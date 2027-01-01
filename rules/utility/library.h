@@ -10,3 +10,8 @@ template <class T, class U> T exchange(T &object, U &&value) {
   object = std::forward<U>(value);
   return old;
 }
+
+// [utility.unreachable]
+template <class = void> [[noreturn]] void unreachable() {
+  __builtin_unreachable();
+}

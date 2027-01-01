@@ -423,27 +423,29 @@ impl std___cpp2rust_callable__lambda_at_order_of_callees_cpp_40_31___int__int_ {
         (&raw mut (*this).f_).write((*_a0).f_.move_from());
     }
 }
-pub unsafe fn f_1(mut i: i32) -> i32 {
+pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn f_2(mut i: i32) -> i32 {
     libc::printf(c"f%d ".as_ptr() as *const libc::c_char, i);
     return i;
 }
-pub unsafe fn add_2(mut a: i32, mut b: i32) -> i32 {
+pub unsafe fn add_3(mut a: i32, mut b: i32) -> i32 {
     return (a) + (b);
 }
-pub unsafe fn addr_3(a: LvalueRef<Const<i32>>, b: RvalueRef<i32>) -> i32 {
+pub unsafe fn addr_4(a: LvalueRef<Const<i32>>, b: RvalueRef<i32>) -> i32 {
     let a = a.as_ptr() as *const i32;
     let b = b.as_ptr() as *mut i32;
     return (*a) - (*b);
 }
-pub unsafe fn get_4(mut i: i32) -> Option<unsafe fn(i32, i32) -> i32> {
-    f_1(i);
-    return Some(add_2 as unsafe fn(i32, i32) -> i32);
+pub unsafe fn get_5(mut i: i32) -> Option<unsafe fn(i32, i32) -> i32> {
+    f_2(i);
+    return Some(add_3 as unsafe fn(i32, i32) -> i32);
 }
-pub unsafe fn getr_5(
+pub unsafe fn getr_6(
     mut i: i32,
 ) -> Option<unsafe fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32> {
-    f_1(i);
-    return Some(addr_3 as unsafe fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32);
+    f_2(i);
+    return Some(addr_4 as unsafe fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -455,18 +457,18 @@ pub struct Fn_ {
 }
 impl Fn_ {
     pub unsafe fn constructor_1(this: *mut Self, mut i: i32) {
-        f_1(i);
+        f_2(i);
     }
     pub unsafe fn operator_call(this: LvalueRef<Self>, mut a: i32, mut b: i32) -> i32 {
         let this = this.as_ptr() as *mut Fn_;
         return (a) * (b);
     }
 }
-pub static mut table_6: std::cell::LazyCell<[Option<unsafe fn(i32, i32) -> i32>; 2]> =
+pub static mut table_7: std::cell::LazyCell<[Option<unsafe fn(i32, i32) -> i32>; 2]> =
     std::cell::LazyCell::new(|| unsafe {
         [
-            Some(add_2 as unsafe fn(i32, i32) -> i32),
-            Some(add_2 as unsafe fn(i32, i32) -> i32),
+            Some(add_3 as unsafe fn(i32, i32) -> i32),
+            Some(add_3 as unsafe fn(i32, i32) -> i32),
         ]
     });
 pub fn main() {
@@ -477,18 +479,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
-        let __callee = get_4(1);
-        let _arg0: i32 = f_1(2);
-        let _arg1: i32 = f_1(3);
+        let __callee = get_5(1);
+        let _arg0: i32 = f_2(2);
+        let _arg1: i32 = f_2(3);
         __callee.unwrap()(_arg0, _arg1)
     });
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
-            let __callee = getr_5(1);
-            temporary!(__tmp_0 = f_1(2,));
-            temporary!(__tmp_1 = f_1(3,));
+            let __callee = getr_6(1);
+            temporary!(__tmp_0 = f_2(2,));
+            temporary!(__tmp_1 = f_2(3,));
             __callee.unwrap()(LvalueRef::bind(&mut __tmp_0), RvalueRef::bind(&mut __tmp_1))
         })
     };
@@ -496,29 +498,29 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: Fn_ = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
             let __object = &mut (*(temporary!(__tmp_2, Fn_::constructor_1(&raw mut __tmp_2, 1))));
-            let _a: i32 = f_1(2);
-            let _b: i32 = f_1(3);
+            let _a: i32 = f_2(2);
+            let _b: i32 = f_2(3);
             Fn_::operator_call(LvalueRef::bind(__object), _a, _b)
         })
     };
     let mut i: i32 = 0;
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
         let __callee =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut table_6))[(i.postfix_inc()) as usize];
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut table_7))[(i.postfix_inc()) as usize];
         let _arg0: i32 = i;
         let _arg1: i32 = i.postfix_inc();
         __callee.unwrap()(_arg0, _arg1)
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
-        let __callee = get_4(4);
-        let _arg0: i32 = f_1(5);
-        let _arg1: i32 = f_1(6);
+        let __callee = get_5(4);
+        let _arg0: i32 = f_2(5);
+        let _arg1: i32 = f_2(6);
         __callee.unwrap()(_arg0, _arg1)
     });
     let mut l: FnPtr<fn(i32) -> FnPtr<fn(i32) -> i32>> =
         FnPtr::<fn(i32) -> FnPtr<fn(i32) -> i32>>::new(|mut x: i32| -> FnPtr<fn(i32) -> i32> {
             unsafe {
-                f_1(x);
+                f_2(x);
                 return lambda!(
                     {
                         let x: i32 = x;
@@ -531,7 +533,7 @@ unsafe fn main_0() -> i32 {
         });
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        l.call(7).call(f_1(8)),
+        l.call(7).call(f_2(8)),
     );
     object!(g, std_function_int__int__, |g| {
         temporary!(__tmp_3: FnPtr<fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
@@ -551,7 +553,7 @@ unsafe fn main_0() -> i32 {
             let g: *mut std_function_int__int__ = &mut g;
         },
         |mut x: i32| -> LvalueRef<std_function_int__int__> {
-            f_1(x);
+            f_2(x);
             return LvalueRef::bind(g);
         }
     );
@@ -559,7 +561,7 @@ unsafe fn main_0() -> i32 {
         c"%d\n".as_ptr() as *const libc::c_char,
         std_function_int__int__::operator_call(
             LvalueRef::bind(&raw const (*((gg.call(9)).as_ptr() as *mut std_function_int__int__))),
-            f_1(10),
+            f_2(10),
         ),
     );
     0
@@ -569,7 +571,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_7 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_8);
+        let mut node: *mut Node_8 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_9);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -583,27 +585,29 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_8)) = {
-        let __p: *mut Node_7 = Box::leak(Box::new(<Node_7>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)) = {
+        let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_7 {
+pub struct Node_8 {
     pub info: std_type_info,
-    pub next: *mut Node_7,
+    pub next: *mut Node_8,
 }
-static mut first_8: std::cell::LazyCell<*mut Node_7> =
+static mut first_9: std::cell::LazyCell<*mut Node_8> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")
@@ -615,5 +619,6 @@ impl MoveAssignable for std_function_int__int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const table_6);
+    std::cell::LazyCell::force(&*&raw const in_place_index_1);
+    std::cell::LazyCell::force(&*&raw const table_7);
 }

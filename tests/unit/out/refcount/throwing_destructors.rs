@@ -87,6 +87,10 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -437,8 +441,8 @@ pub struct Arr {
 }
 impl Arr {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, i).write(left_1.with(|rc| *rc.borrow()));
-        if (*left_1.with(Value::clone).borrow_mut()).postfix_inc() == 2 {
+        field!(this, i).write(left_2.with(|rc| *rc.borrow()));
+        if (*left_2.with(Value::clone).borrow_mut()).postfix_inc() == 2 {
             ::libcc2rs::throw(Ptr::alloc(7), "int", [("i", |__p| Box::new(__p))]);
         }
     }
@@ -451,7 +455,7 @@ impl Destructible for Arr {
     }
 }
 thread_local!(
-    pub static left_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static left_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -537,7 +541,7 @@ fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    left_1.with(|rc| *rc.borrow_mut() = 0);
+    left_2.with(|rc| *rc.borrow_mut() = 0);
     match ::libcc2rs::catch::<()>(&["i"], || {
         let mut p: Ptr<Arr> = {
             let __n = (5_usize) as usize;
@@ -621,6 +625,20 @@ fn main_0() -> i32 {
     };
     0
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = left_1.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = left_2.with(|_| ());
 }

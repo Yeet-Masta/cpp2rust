@@ -50,3 +50,12 @@ classes, as the one that deletes an object is that of its dynamic type.
 Only the code of the program calls these functions. Library types, such as
 `std::vector`, are those of Rust, and allocate memory with the allocator of
 Rust, so a program that counts the allocations doesn't see theirs.
+
+## Failures
+
+An allocation that fails aborts a Rust program. In a program that catches
+exceptions, `operator new` is `throwing_operator_New` of
+`rules/exception/library.h`, which calls the handler of `std::set_new_handler`
+and throws `std::bad_alloc`, and the length of an array passes through
+`checked_array_size<T>()`, which throws if the size isn't one that can be
+allocated. `malloc()` and `new (std::nothrow)` return a null pointer.

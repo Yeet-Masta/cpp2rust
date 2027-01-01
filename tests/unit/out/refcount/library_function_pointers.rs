@@ -14,6 +14,10 @@ pub fn __invoke_0(f: LvalueRef<C>, args: LvalueRef<i32>) -> i32 {
     }
     panic!("ub: non-void function does not return a value")
 }
+thread_local!(
+    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -55,7 +59,7 @@ impl H_std_reference_wrapper_C__ {
         let this = this.as_pointer();
         let x: Value<i32> = Rc::new(RefCell::new(x));
         {
-            reference_wrapper_operator_Call_1(
+            reference_wrapper_operator_Call_2(
                 LvalueRef::bind(field_ptr!(this, f)),
                 LvalueRef::bind(x.as_pointer()),
             )
@@ -106,7 +110,7 @@ impl Default for H_C_ {
         { H_C_ { f: <C>::default() } }
     }
 }
-pub fn show_2(mut s: Ptr<i8>) {
+pub fn show_3(mut s: Ptr<i8>) {
     printf!(b"%s\n", (s).clone());
 }
 pub fn main() {
@@ -117,7 +121,7 @@ fn main_0() -> i32 {
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
     let h: Value<H_std_reference_wrapper_C__> =
         Rc::new(RefCell::new(H_std_reference_wrapper_C__ {
-            f: ({ ref_3(LvalueRef::bind(c.as_pointer())) }),
+            f: ({ ref_4(LvalueRef::bind(c.as_pointer())) }),
         }));
     {
         H_std_reference_wrapper_C__::go(LvalueRef::bind(h.as_pointer()), 3)
@@ -128,7 +132,7 @@ fn main_0() -> i32 {
     printf!(b"%d\n", { (*c.borrow()).n });
     let k: Value<H_void__ptr__const_char_ptr__> =
         Rc::new(RefCell::new(H_void__ptr__const_char_ptr__ {
-            f: FnPtr::<fn(Ptr<i8>)>::new(show_2),
+            f: FnPtr::<fn(Ptr<i8>)>::new(show_3),
         }));
     {
         { (*k.borrow()).f.clone() }.call(Ptr::<i8>::from_string_literal(b"a"))
@@ -144,13 +148,13 @@ fn main_0() -> i32 {
     printf!(b"%d\n", {
         C::operator_call(LvalueRef::bind(field_ptr!(hc.as_pointer(), f)), 1)
     });
-    let mut len: FnPtr<fn(Ptr<i8>) -> usize> = FnPtr::<fn(Ptr<i8>) -> usize>::new(strlen_pointer_4);
+    let mut len: FnPtr<fn(Ptr<i8>) -> usize> = FnPtr::<fn(Ptr<i8>) -> usize>::new(strlen_pointer_5);
     printf!(
         b"%d\n",
         ({ len.call(Ptr::<i8>::from_string_literal(b"four"),) }) as i32
     );
     let mut cl: FnPtr<fn(Ptr<CFile>) -> i32> =
-        FnPtr::<fn(Ptr<CFile>) -> i32>::new(fclose_pointer_5);
+        FnPtr::<fn(Ptr<CFile>) -> i32>::new(fclose_pointer_6);
     printf!(b"%d\n", {
         let __callee = (cl).clone();
         __callee.call(
@@ -163,17 +167,17 @@ fn main_0() -> i32 {
             },
         )
     });
-    let mut pf: FnPtr<fn(Ptr<i8>) -> i32> = FnPtr::<fn(Ptr<i8>) -> i32>::new(puts_pointer_6);
+    let mut pf: FnPtr<fn(Ptr<i8>) -> i32> = FnPtr::<fn(Ptr<i8>) -> i32>::new(puts_pointer_7);
     {
         pf.call(Ptr::<i8>::from_string_literal(b"x"))
     };
     0
 }
-pub fn ref_3(object: LvalueRef<C>) -> Ptr<C> {
+pub fn ref_4(object: LvalueRef<C>) -> Ptr<C> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-pub fn reference_wrapper_operator_Call_1(
+pub fn reference_wrapper_operator_Call_2(
     wrapper: LvalueRef<Const<Ptr<C>>>,
     args: LvalueRef<i32>,
 ) -> i32 {
@@ -186,13 +190,13 @@ pub fn reference_wrapper_operator_Call_1(
         )
     };
 }
-pub fn strlen_pointer_4(mut arg0: Ptr<i8>) -> usize {
+pub fn strlen_pointer_5(mut arg0: Ptr<i8>) -> usize {
     return (arg0).to_c_string_iterator().count();
 }
-pub fn fclose_pointer_5(mut arg0: Ptr<CFile>) -> i32 {
+pub fn fclose_pointer_6(mut arg0: Ptr<CFile>) -> i32 {
     return libcc2rs::c_fclose((arg0).clone());
 }
-pub fn puts_pointer_6(mut arg0: Ptr<i8>) -> i32 {
+pub fn puts_pointer_7(mut arg0: Ptr<i8>) -> i32 {
     return {
         let mut __bytes = (arg0).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -202,4 +206,19 @@ pub fn puts_pointer_6(mut arg0: Ptr<i8>) -> i32 {
         }
     };
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_1.with(|_| ());
+}

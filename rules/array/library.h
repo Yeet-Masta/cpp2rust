@@ -103,3 +103,25 @@ void array_swap(std::array<T, N> &self, std::array<T, N> &other) {
     std::swap(self[i], other[i]);
   }
 }
+
+// [array.creation]
+template <class T, size_t N, size_t... Is>
+std::array<typename std::remove_cv<T>::type, N>
+array_of_elements(T (&elements)[N], std::index_sequence<Is...>) {
+  return {{elements[Is]...}};
+}
+template <class T, size_t N, size_t... Is>
+std::array<typename std::remove_cv<T>::type, N>
+array_of_elements(T (&&elements)[N], std::index_sequence<Is...>) {
+  return {{std::move(elements[Is])...}};
+}
+template <class T, size_t N>
+std::array<typename std::remove_cv<T>::type, N> to_array(T (&elements)[N]) {
+  return cpp2rust_library::array_of_elements(elements,
+                                             std::make_index_sequence<N>());
+}
+template <class T, size_t N>
+std::array<typename std::remove_cv<T>::type, N> to_array(T (&&elements)[N]) {
+  return cpp2rust_library::array_of_elements(std::move(elements),
+                                             std::make_index_sequence<N>());
+}

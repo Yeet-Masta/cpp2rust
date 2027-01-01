@@ -4639,6 +4639,21 @@ impl S_120 {
         this.write(<S_120 as ZeroInitialization>::zero_init());
     }
 }
+thread_local!(
+    pub static __is_ratio_v_121: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_122: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_123: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_124: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_125: Value<bool> = Rc::new(RefCell::new(true));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -5116,7 +5131,7 @@ pub fn more_119() {
         }
     };
 }
-pub fn raw_address_121(object: LvalueRef<T>) -> AnyPtr {
+pub fn raw_address_126(object: LvalueRef<T>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
@@ -5132,7 +5147,7 @@ pub fn construct_at_118(
     {
         return {
             let __p =
-                ({ raw_address_121(LvalueRef::bind((location).clone())) }).reinterpret_cast::<T>();
+                ({ raw_address_126(LvalueRef::bind((location).clone())) }).reinterpret_cast::<T>();
             T::constructor_1(
                 __p.clone(),
                 { *args_1.upgrade().deref() },
@@ -5167,7 +5182,7 @@ pub fn allocator_traits_deallocate_93(
         )
     };
 }
-pub fn __allocator_construct_122(
+pub fn __allocator_construct_127(
     mut _a0: i32,
     allocator: LvalueRef<std_pmr_polymorphic_allocator_char_>,
     mut object: Ptr<i8>,
@@ -5186,7 +5201,7 @@ pub fn allocator_traits_construct_92(
 ) {
     let allocator = allocator.as_pointer();
     {
-        __allocator_construct_122(0, LvalueRef::bind((allocator).clone()), (object).clone())
+        __allocator_construct_127(0, LvalueRef::bind((allocator).clone()), (object).clone())
     };
 }
 #[derive(TypeTraits)]
@@ -5207,7 +5222,7 @@ pub struct cpp2rust_library_pair_indexes_0__1__2_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct cpp2rust_library_pair_indexes_0__1_ {}
-pub fn pair_piecewise_123(
+pub fn pair_piecewise_128(
     __return: Ptr<(Value<i32>, Value<T>)>,
     first: LvalueRef<std_tuple_int_refref_>,
     second: LvalueRef<std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_>,
@@ -5238,7 +5253,7 @@ pub fn pair_piecewise_123(
     };
     return;
 }
-pub fn pair_piecewise_124(
+pub fn pair_piecewise_129(
     __return: Ptr<(Value<i32>, Value<Vec<i8>>)>,
     first: LvalueRef<std_tuple_int_refref_>,
     second: LvalueRef<std_tuple_int_refref__char_refref_>,
@@ -5283,7 +5298,7 @@ pub fn pair_construct_56(
     let second: Value<std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_> =
         Rc::new(RefCell::new(second));
     {
-        pair_piecewise_123(
+        pair_piecewise_128(
             __return.clone(),
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(second.as_pointer()),
@@ -5302,7 +5317,7 @@ pub fn pair_construct_102(
     let first: Value<std_tuple_int_refref_> = Rc::new(RefCell::new(first));
     let second: Value<std_tuple_int_refref__char_refref_> = Rc::new(RefCell::new(second));
     {
-        pair_piecewise_124(
+        pair_piecewise_129(
             __return.clone(),
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(second.as_pointer()),
@@ -5476,4 +5491,9 @@ pub fn __cpp2rust_init_globals() {
     let _ = value_4.with(|_| ());
     let _ = npos_87.with(|_| ());
     let _ = memory_order_seq_cst_94.with(|_| ());
+    let _ = __is_ratio_v_121.with(|_| ());
+    let _ = __is_ratio_v_122.with(|_| ());
+    let _ = __is_ratio_v_123.with(|_| ());
+    let _ = __is_ratio_v_124.with(|_| ());
+    let _ = __is_ratio_v_125.with(|_| ());
 }

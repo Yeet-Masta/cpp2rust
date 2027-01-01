@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -435,7 +439,7 @@ impl Destructible for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
         field!(field!(this, data_), pointer_).write(Ptr::<Noisy>::null());
     }
 }
-pub fn make_unique_0(
+pub fn make_unique_1(
     __return: Ptr<
         std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
     >,
@@ -445,6 +449,21 @@ pub fn make_unique_0(
 } __p } ) ;
     return;
 }
+thread_local!(
+    pub static __is_ratio_v_2: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_3: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_4: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_5: Value<bool> = Rc::new(RefCell::new(true));
+);
+thread_local!(
+    pub static __is_ratio_v_6: Value<bool> = Rc::new(RefCell::new(true));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -629,7 +648,7 @@ impl Destructible for Arena {
         'loop_: while !(field!(this, h_).cloned()).is_null() {
             libcc2rs::c_free(
                 ({
-                    exchange_1(
+                    exchange_7(
                         LvalueRef::bind(field_ptr!(this, h_)),
                         LvalueRef::bind(field_ptr!(field!(this, h_).cloned(), next)),
                     )
@@ -797,7 +816,7 @@ impl Pool_Noisy_ {
                 temporary!(__tmp_2: Value<std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 CxxVector::push_back(
                     (field_ptr!(this, chunks_)).bind_lvalue(),
-                    (temporary!(__tmp_2, { make_unique_0(__tmp_2.as_pointer(), 4_usize,) }))
+                    (temporary!(__tmp_2, { make_unique_1(__tmp_2.as_pointer(), 4_usize,) }))
                         .bind_rvalue(),
                 )
             };
@@ -1050,7 +1069,7 @@ impl Any_Model_int_ {
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({ type_info_of_3(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+            ({ type_info_of_9(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Any_Model_int_>>) {
@@ -1185,7 +1204,7 @@ __p } } ).map_non_null(|__p| field_ptr!(__p, __base))
         let this = this.const_cast();
         return LvalueRef::bind(
             ({
-                type_info_of_3(Ptr::<i8>::from_string_literal(
+                type_info_of_9(Ptr::<i8>::from_string_literal(
                     b"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
                 ))
             })
@@ -1287,7 +1306,7 @@ impl Any {
                     ),
                     LvalueRef::bind(
                         ({
-                            type_info_of_3(Ptr::<i8>::from_string_literal(
+                            type_info_of_9(Ptr::<i8>::from_string_literal(
                                 b"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
                             ))
                         })
@@ -1310,7 +1329,7 @@ impl Any {
                             .const_cast(),
                     ),
                     LvalueRef::bind(
-                        ({ type_info_of_3(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+                        ({ type_info_of_9(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
                     ),
                 )
             }) {
@@ -1870,7 +1889,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 }
             },
-            { { to_integer_4(({ (*raw_.borrow())[(4) as usize] }) | (240_u8)) } },
+            { { to_integer_10(({ (*raw_.borrow())[(4) as usize] }) | (240_u8)) } },
         ) {
             (__tmp_38, mut __tmp_39) => {
                 __tmp_38.with_mut(|__v: &mut Stream| __v.put(__tmp_39));
@@ -1882,10 +1901,10 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn to_integer_4(mut b: u8) -> i32 {
+pub fn to_integer_10(mut b: u8) -> i32 {
     return b as i32;
 }
-pub fn exchange_1(
+pub fn exchange_7(
     object: LvalueRef<Ptr<Arena_Block>>,
     value: LvalueRef<Ptr<Arena_Block>>,
 ) -> Ptr<Arena_Block> {
@@ -1895,12 +1914,12 @@ pub fn exchange_1(
     object.write(value.read());
     return old;
 }
-pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
+pub fn type_info_of_9(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_5> = (*first_6.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_11> = (*first_12.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1928,31 +1947,31 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_5 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_11 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_6.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_12.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_6.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_6.with(Value::clone).borrow(), info));
+    first_12.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_12.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_5 {
+pub struct Node_11 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_5>,
+    pub next: Ptr<Node_11>,
 }
 thread_local!(
-    static first_6: Value<Ptr<Node_5>> = Rc::new(RefCell::new(Ptr::<Node_5>::null()));
+    static first_12: Value<Ptr<Node_11>> = Rc::new(RefCell::new(Ptr::<Node_11>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)>
     for std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__
@@ -1963,6 +1982,19 @@ impl Constructor<(RvalueRef<Self>,)>
         std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__::constructor_6(__return.clone(), RvalueRef::bind((args ).clone() )) ;
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Noisy__Pool_Noisy__Del_::move_assign is never defined")
@@ -1977,4 +2009,11 @@ impl MoveAssignable
         )
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+    let _ = __is_ratio_v_2.with(|_| ());
+    let _ = __is_ratio_v_3.with(|_| ());
+    let _ = __is_ratio_v_4.with(|_| ());
+    let _ = __is_ratio_v_5.with(|_| ());
+    let _ = __is_ratio_v_6.with(|_| ());
+}

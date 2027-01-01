@@ -78,7 +78,8 @@ fields; the whole function is `unsafe`, so no extra block is needed.
 A member that is not trivially copyable, e.g., a `std::string`, is a
 `ManuallyDrop<T>` field, as Rust doesn't drop the active member of a union
 either. It is accessed as a `T`, through a cast of the pointer to the field. A
-union with such a member is neither `Copy` nor `Clone`.
+union with such a member isn't `Copy`, and is only `Clone`, by a copy of its
+bytes, if the copy constructor is trivial.
 
 ## Refcount model
 
@@ -107,6 +108,16 @@ own, next to `__bytes`, which is marked with `#[object]` and has offset 0 as
 every member does. Its accessor returns a pointer to that field. C++ programs
 can't tell the difference, as they may only read the member that they
 constructed last.
+
+Two objects of a union are at the same address, where the pointers to parts of
+them have to be told apart, e.g., the strings that two members start with. A
+union with more than one object therefore has a field `__active`, an
+`ActiveMember`, which the accessor of an object sets (`Ptr::set_active_member`),
+and in which a pointer to an offset is looked up first.
+
+`std::optional`, `std::expected`, and `std::variant` in `cpp2rust/library` keep
+their values in such unions, as they do in C++, so that they have the size that
+they have in C++ and may be constants.
 
 The bytes of a union are also how it is read from raw memory, such as a file in
 memory that is cast to a pointer to a struct: an accessor of a union that is

@@ -974,6 +974,26 @@ constexpr intmax_t __pow10(unsigned n) {
   return value;
 }
 
+// [time.12]
+constexpr bool is_am(const hours &h) noexcept {
+  return h >= hours(0) && h <= hours(11);
+}
+constexpr bool is_pm(const hours &h) noexcept {
+  return h >= hours(12) && h <= hours(23);
+}
+constexpr hours make12(const hours &h) noexcept {
+  if (h == hours(0)) {
+    return hours(12);
+  }
+  return h > hours(12) ? h - hours(12) : h;
+}
+constexpr hours make24(const hours &h, bool is_pm) noexcept {
+  if (is_pm) {
+    return h == hours(12) ? h : h + hours(12);
+  }
+  return h == hours(12) ? hours(0) : h;
+}
+
 template <class Duration> class hh_mm_ss {
 public:
   static constexpr unsigned fractional_width =

@@ -257,11 +257,19 @@ struct ExprMatch {
   llvm::ArrayRef<clang::TemplateArgument> args;
 };
 
-bool CallsPlainFunction(const clang::Expr *expr) {
-  auto *call = llvm::dyn_cast<clang::CallExpr>(expr->IgnoreParenImpCasts());
-  auto *callee = call ? call->getDirectCallee() : nullptr;
-  return callee && !callee->isTemplateInstantiation() &&
-         !llvm::isa<clang::CXXMethodDecl>(callee);
+// Whether the expression is a call of or a reference to a function that is
+// neither a member nor of a template.
+bool UsesPlainFunction(const clang::Expr *expr) {
+  expr = expr->IgnoreParenImpCasts();
+  const clang::Decl *callee = nullptr;
+  if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
+    callee = call->getDirectCallee();
+  } else if (auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(expr)) {
+    callee = ref->getDecl();
+  }
+  auto *function = llvm::dyn_cast_or_null<clang::FunctionDecl>(callee);
+  return function && !function->isTemplateInstantiation() &&
+         !llvm::isa<clang::CXXMethodDecl>(function);
 }
 
 // The rule that takes less from the use, if there is one. That of
@@ -297,7 +305,7 @@ ExprMatch findExpr(const clang::Expr *use) {
             cast && cast->getCastKind() == clang::CK_BuiltinFnToFnPtr;
         if (!better && (is_builtin ||
                         llvm::isa<clang::IntegerLiteral>(use->IgnoreParens()) ||
-                        CallsPlainFunction(use))) {
+                        UsesPlainFunction(use))) {
           // Macros such as EAGAIN and EWOULDBLOCK have the same definition, and
           // abs(int) is a function of <stdlib.h> and of <cmath>.
           better = best.rule_decl->decl;

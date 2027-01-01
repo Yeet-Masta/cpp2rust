@@ -6,13 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_integer_sequence_unsigned_long__0__1_ {}
-pub fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
+pub fn cmp_equal_1(mut t_: i32, mut u_: i32) -> bool {
     const _: () = assert!(true, "__is_standard_integer<_Tp>::value");;
     const _: () = assert!(true, "__is_standard_integer<_Up>::value");;
     {
@@ -21,7 +25,7 @@ pub fn cmp_equal_0(mut t_: i32, mut u_: i32) -> bool {
     panic!("ub: non-void function does not return a value")
 }
 thread_local!(
-    pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static dynamic_extent_2: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_extents_unsigned_long__18446744073709551615__18446744073709551615_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut sizes_0: i32, mut sizes_1: i32) {
@@ -355,7 +359,7 @@ impl std_extents_int__18446744073709551615__18446744073709551615_ {
         }
     }
 }
-pub fn operator_eq_2(
+pub fn operator_eq_3(
     a: LvalueRef<Const<std_extents_int__18446744073709551615__18446744073709551615_>>,
     b: LvalueRef<Const<std_extents_int__3__18446744073709551615_>>,
 ) -> bool {
@@ -369,7 +373,7 @@ pub fn operator_eq_2(
             {
                 'for_body: {
                     if !({
-                        cmp_equal_0(
+                        cmp_equal_1(
                             {
                                 std_extents_int__18446744073709551615__18446744073709551615_::extent(
                                     LvalueRef::bind((a).clone()),
@@ -839,7 +843,7 @@ impl std_extents_int__2__18446744073709551615_ {
         }
     }
 }
-pub fn operator_eq_3(
+pub fn operator_eq_4(
     a: LvalueRef<Const<std_extents_int__2__7_>>,
     b: LvalueRef<Const<std_extents_int__2__18446744073709551615_>>,
 ) -> bool {
@@ -851,7 +855,7 @@ pub fn operator_eq_3(
             'loop_: while r < ({ std_extents_int__2__7_::rank() }) {
                 'for_body: {
                     if !({
-                        cmp_equal_0(
+                        cmp_equal_1(
                             { std_extents_int__2__7_::extent(LvalueRef::bind((a).clone()), r) },
                             {
                                 std_extents_int__2__18446744073709551615_::extent(
@@ -1016,7 +1020,7 @@ impl Default for std_extents_int_ {
     }
 }
 thread_local!(
-    pub static __cpp2rust_static_size_4: Value<usize> =
+    pub static __cpp2rust_static_size_5: Value<usize> =
         Rc::new(RefCell::new(18446744073709551615 as usize));
 );
 #[derive(TypeTraits)]
@@ -2029,7 +2033,7 @@ impl std_mdspan_int__std_extents_int___std_layout_right__std_default_accessor_in
         );
     }
 }
-pub fn show_5(
+pub fn show_6(
     mut name: Ptr<i8>,
     m: LvalueRef<Const<std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_int__ >>,
 ) {
@@ -2191,7 +2195,7 @@ pub fn show_5(
         }
     }
 }
-pub fn show_6(
+pub fn show_7(
     mut name: Ptr<i8>,
     m: LvalueRef<Const<std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__ >>,
 ) {
@@ -2346,7 +2350,7 @@ pub fn show_6(
         }
     }
 }
-pub fn show_7(
+pub fn show_8(
     mut name: Ptr<i8>,
     m: LvalueRef<Const<std_mdspan_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_left__std_default_accessor_int__ >>,
 ) {
@@ -2508,7 +2512,7 @@ pub fn show_7(
         }
     }
 }
-pub fn show_8(
+pub fn show_9(
     mut name: Ptr<i8>,
     m: LvalueRef<Const<std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_stride__std_default_accessor_int__ >>,
 ) {
@@ -2693,7 +2697,7 @@ pub fn show_8(
         }
     }
 }
-pub fn show_9(
+pub fn show_10(
     mut name: Ptr<i8>,
     m: LvalueRef<Const<std_mdspan_const_int__std_extents_int__2__2___std_layout_left__Doubled_>>,
 ) {
@@ -2864,7 +2868,7 @@ fn main_0() -> i32 {
     }
     object!(a, std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_int__::constructor_2_1((v ).data() , 4 , 6 ));
     {
-        show_5(
+        show_6(
             Ptr::<i8>::from_string_literal(b"right"),
             LvalueRef::bind(a.as_pointer()),
         )
@@ -2881,7 +2885,7 @@ fn main_0() -> i32 {
     };
     object!(b, std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__::constructor_2_1((v ).data() , 8 ));
     {
-        show_6(
+        show_7(
             Ptr::<i8>::from_string_literal(b"mixed"),
             LvalueRef::bind(b.as_pointer()),
         )
@@ -2913,7 +2917,7 @@ fn main_0() -> i32 {
     };
     object!(c, std_mdspan_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_left__std_default_accessor_int__::constructor_2_1((v ).data() , 3 , 4 ));
     {
-        show_7(
+        show_8(
             Ptr::<i8>::from_string_literal(b"left"),
             LvalueRef::bind(c.as_pointer()),
         )
@@ -2921,7 +2925,7 @@ fn main_0() -> i32 {
     object!(map,  std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__18446744073709551615__  , |map| { temporary!(__tmp_61: Value<std_extents_unsigned_long__18446744073709551615__18446744073709551615_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_62: Value<Box<[u64]> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__18446744073709551615__::constructor_2_1(map.clone(), LvalueRef::bind(temporary!(__tmp_61, std_extents_unsigned_long__18446744073709551615__18446744073709551615_::constructor_2_1(__tmp_61.as_pointer(), 2 , 3 ) ) ), LvalueRef::bind(temporary!(__tmp_62 = Rc::new(RefCell::new(Box::<[u64 ]>::from( [ 12_u64 , 2_u64 , ]  ) ))) ))  });
     object!(d, std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_stride__std_default_accessor_int__::constructor_6((v ).data() , LvalueRef::bind(map .as_pointer() )));
     {
-        show_8(
+        show_9(
             Ptr::<i8>::from_string_literal(b"stride"),
             LvalueRef::bind(d.as_pointer()),
         )
@@ -2960,7 +2964,7 @@ fn main_0() -> i32 {
         }
     );
     {
-        show_9(
+        show_10(
             Ptr::<i8>::from_string_literal(b"doubled"),
             LvalueRef::bind(e.as_pointer()),
         )
@@ -3011,7 +3015,7 @@ fn main_0() -> i32 {
                 },
                 {
                     {
-                        operator_eq_2 ( LvalueRef ::bind ( (  { std_mdspan_const_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_const_int__::extents ( LvalueRef::bind(g .as_pointer() ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__::extents ( LvalueRef::bind(b .as_pointer() ) , ) }   ).const_cast() ) , )
+                        operator_eq_3 ( LvalueRef ::bind ( (  { std_mdspan_const_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_const_int__::extents ( LvalueRef::bind(g .as_pointer() ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__::extents ( LvalueRef::bind(b .as_pointer() ) , ) }   ).const_cast() ) , )
                     }
                 },
             ) {
@@ -3098,7 +3102,7 @@ fn main_0() -> i32 {
                         temporary!(
                             __tmp_82 = Rc::new(RefCell::new(<std_extents_int__2__7_>::default()))
                         );
-                        operator_eq_3(
+                        operator_eq_4(
                             LvalueRef::bind(__tmp_82.as_pointer()),
                             LvalueRef::bind(x.as_pointer()),
                         )
@@ -3158,7 +3162,21 @@ fn main_0() -> i32 {
     };
     0
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = dynamic_extent_1.with(|_| ());
-    let _ = __cpp2rust_static_size_4.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = dynamic_extent_2.with(|_| ());
+    let _ = __cpp2rust_static_size_5.with(|_| ());
 }

@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -19,11 +23,11 @@ pub struct std_ranges___access__Begin {}
 #[byte_size(1)]
 pub struct std_ranges___access__End {}
 thread_local!(
-    pub static begin_0: Value<std_ranges___access__Begin> =
+    pub static begin_1: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
 thread_local!(
-    pub static end_1: Value<std_ranges___access__End> =
+    pub static end_2: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
 #[derive(TypeTraits)]
@@ -33,7 +37,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
 thread_local!(
-    pub static advance_2: Value<std_ranges___advance_fn> =
+    pub static advance_3: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -43,7 +47,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___next_fn {}
 thread_local!(
-    pub static next_3: Value<std_ranges___next_fn> =
+    pub static next_4: Value<std_ranges___next_fn> =
         Rc::new(RefCell::new(<std_ranges___next_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -68,7 +72,7 @@ impl std_ranges_in_out_result___gnu_cxx___normal_iterator_std_basic_string_char_
 #[byte_size(1)]
 pub struct std_ranges___copy_fn {}
 thread_local!(
-    pub static copy_4: Value<std_ranges___copy_fn> =
+    pub static copy_5: Value<std_ranges___copy_fn> =
         Rc::new(RefCell::new(<std_ranges___copy_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -78,7 +82,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___copy_n_fn {}
 thread_local!(
-    pub static copy_n_5: Value<std_ranges___copy_n_fn> =
+    pub static copy_n_6: Value<std_ranges___copy_n_fn> =
         Rc::new(RefCell::new(<std_ranges___copy_n_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -88,7 +92,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___fill_n_fn {}
 thread_local!(
-    pub static fill_n_6: Value<std_ranges___fill_n_fn> =
+    pub static fill_n_7: Value<std_ranges___fill_n_fn> =
         Rc::new(RefCell::new(<std_ranges___fill_n_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -170,7 +174,7 @@ impl Destructible for std_unique_ptr_Agg__std_default_delete_Agg__ {
         field!(field!(this, data_), pointer_).write(Ptr::<Agg>::null());
     }
 }
-pub fn make_unique_7(
+pub fn make_unique_8(
     __return: Ptr<std_unique_ptr_Agg__std_default_delete_Agg__>,
     args: RvalueRef<Agg>,
 ) {
@@ -182,7 +186,7 @@ pub fn make_unique_7(
     });
     return;
 }
-pub fn __voidify_8(obj_: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn __voidify_9(obj_: LvalueRef<Vec<i8>>) -> AnyPtr {
     let obj_ = obj_.as_pointer();
     return ((obj_).clone()).to_any();
 }
@@ -203,7 +207,7 @@ impl std_ranges___destroy_fn {
             'loop_: while { (first_).clone() } != { (last_).clone() } {
                 'for_body: {
                     std_ranges___destroy_at_fn::operator_call_1_class_std_basic_string_char_(
-                        LvalueRef::bind(destroy_at_9.with(|v| v.as_pointer())),
+                        LvalueRef::bind(destroy_at_10.with(|v| v.as_pointer())),
                         (first_).clone(),
                     );
                 }
@@ -215,7 +219,7 @@ impl std_ranges___destroy_fn {
     }
 }
 thread_local!(
-    pub static destroy_10: Value<std_ranges___destroy_fn> =
+    pub static destroy_11: Value<std_ranges___destroy_fn> =
         Rc::new(RefCell::new(<std_ranges___destroy_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -235,7 +239,7 @@ pub struct std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_tra
 }
 impl std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ { pub  fn constructor_1(this: Ptr<Self>, iter_: LvalueRef<Const<Ptr< Vec<i8> > >>, ) { let iter_ = iter_.const_cast(); field!(this, _M_first).write( iter_.read()  ); field!(this, _M_cur).write( (iter_ ).clone()  ); } pub fn release ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); field!(this , _M_cur) .write( Ptr::<Ptr< Vec<i8> >>::null() ) ;
 } }
-impl Destructible for std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , _M_cur).cloned() ).is_null() ) { std_ranges___destroy_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(destroy_10.with(|v| v.as_pointer()) ) , field!(this , _M_first).cloned() ,   field!(this , _M_cur).cloned() .read()   , ) ;
+impl Destructible for std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , _M_cur).cloned() ).is_null() ) { std_ranges___destroy_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(destroy_11.with(|v| v.as_pointer()) ) , field!(this , _M_first).cloned() ,   field!(this , _M_cur).cloned() .read()   , ) ;
 } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -257,7 +261,7 @@ impl std_ranges___uninitialized_default_construct_fn {
                 'for_body: {
                     {
                         let __p =
-                            ({ __voidify_8(LvalueRef::bind({ (*first_.borrow()).clone() })) })
+                            ({ __voidify_9(LvalueRef::bind({ (*first_.borrow()).clone() })) })
                                 .reinterpret_cast::<Vec<i8>>();
                         (__p.clone()).write(vec![0]);
                         __p
@@ -274,7 +278,7 @@ impl std_ranges___uninitialized_default_construct_fn {
     }
 }
 thread_local!(
-    pub static uninitialized_default_construct_11: Value<
+    pub static uninitialized_default_construct_12: Value<
         std_ranges___uninitialized_default_construct_fn,
     > = Rc::new(RefCell::new(
         <std_ranges___uninitialized_default_construct_fn>::default(),
@@ -302,7 +306,7 @@ impl std_ranges___uninitialized_copy_fn {
                 'for_body: {
                     {
                         let __p =
-                            ({ __voidify_8(LvalueRef::bind({ (*ofirst_.borrow()).clone() })) })
+                            ({ __voidify_9(LvalueRef::bind({ (*ofirst_.borrow()).clone() })) })
                                 .reinterpret_cast::<Vec<i8>>();
                         (__p.clone()).write({
                             (*(Indirection::indirection(((ifirst_).clone()).bind_lvalue_const()))
@@ -339,7 +343,7 @@ impl std_ranges___uninitialized_copy_fn {
     }
 }
 thread_local!(
-    pub static uninitialized_copy_12: Value<std_ranges___uninitialized_copy_fn> =
+    pub static uninitialized_copy_13: Value<std_ranges___uninitialized_copy_fn> =
         Rc::new(RefCell::new(<std_ranges___uninitialized_copy_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -363,7 +367,7 @@ impl std_ranges___uninitialized_fill_n_fn {
                 'for_body: {
                     {
                         let __p =
-                            ({ __voidify_8(LvalueRef::bind({ (*first_.borrow()).clone() })) })
+                            ({ __voidify_9(LvalueRef::bind({ (*first_.borrow()).clone() })) })
                                 .reinterpret_cast::<Vec<i8>>();
                         (__p.clone()).write({
                             let mut __bytes = (x_).to_c_bytes();
@@ -387,7 +391,7 @@ impl std_ranges___uninitialized_fill_n_fn {
     }
 }
 thread_local!(
-    pub static uninitialized_fill_n_13: Value<std_ranges___uninitialized_fill_n_fn> = Rc::new(
+    pub static uninitialized_fill_n_14: Value<std_ranges___uninitialized_fill_n_fn> = Rc::new(
         RefCell::new(<std_ranges___uninitialized_fill_n_fn>::default()),
     );
 );
@@ -408,7 +412,7 @@ impl std_ranges___construct_at_fn {
         let args__1 = args__1.as_pointer();
         let args__2 = args__2.as_pointer();
         return {
-            construct_at_14(
+            construct_at_15(
                 location_,
                 RvalueRef::bind((args__1).clone()),
                 RvalueRef::bind((args__2).clone()),
@@ -417,7 +421,7 @@ impl std_ranges___construct_at_fn {
     }
 }
 thread_local!(
-    pub static construct_at_15: Value<std_ranges___construct_at_fn> =
+    pub static construct_at_16: Value<std_ranges___construct_at_fn> =
         Rc::new(RefCell::new(<std_ranges___construct_at_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -438,7 +442,7 @@ impl std_ranges___destroy_at_fn {
     }
 }
 thread_local!(
-    pub static destroy_at_9: Value<std_ranges___destroy_at_fn> =
+    pub static destroy_at_10: Value<std_ranges___destroy_at_fn> =
         Rc::new(RefCell::new(<std_ranges___destroy_at_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -458,7 +462,7 @@ impl std_ranges___destroy_n_fn {
             'loop_: while n_ > 0_isize {
                 'for_body: {
                     std_ranges___destroy_at_fn::operator_call_1_class_std_basic_string_char_(
-                        LvalueRef::bind(destroy_at_9.with(|v| v.as_pointer())),
+                        LvalueRef::bind(destroy_at_10.with(|v| v.as_pointer())),
                         (first_).clone(),
                     );
                 }
@@ -473,15 +477,15 @@ impl std_ranges___destroy_n_fn {
     }
 }
 thread_local!(
-    pub static destroy_n_16: Value<std_ranges___destroy_n_fn> =
+    pub static destroy_n_17: Value<std_ranges___destroy_n_fn> =
         Rc::new(RefCell::new(<std_ranges___destroy_n_fn>::default()));
 );
 thread_local!(
-    pub static elements_17: Value<std_ranges_views__Elements_0_> =
+    pub static elements_18: Value<std_ranges_views__Elements_0_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
 );
 thread_local!(
-    pub static elements_18: Value<std_ranges_views__Elements_1_> =
+    pub static elements_19: Value<std_ranges_views__Elements_1_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
 #[derive(TypeTraits)]
@@ -586,7 +590,7 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    let mut r : std_ranges_in_out_result___gnu_cxx___normal_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr__std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_______std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ = { temporary!(__tmp_1: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_2: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = uninitialized_copy_12.with(|v| v.as_pointer()) ; temporary!(__tmp_1 = Rc::new(RefCell::new((v ).begin() ))); temporary!(__tmp_2 = Rc::new(RefCell::new((v ).end() ))); std_ranges___uninitialized_copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_1.as_pointer()) , ParameterObject::bind(__tmp_2.as_pointer()) , (p ).clone() , p . offset ( ( 4 ) as isize ) , ) }   } ;
+    let mut r : std_ranges_in_out_result___gnu_cxx___normal_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr__std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_______std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ = { temporary!(__tmp_1: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_2: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = uninitialized_copy_13.with(|v| v.as_pointer()) ; temporary!(__tmp_1 = Rc::new(RefCell::new((v ).begin() ))); temporary!(__tmp_2 = Rc::new(RefCell::new((v ).end() ))); std_ranges___uninitialized_copy_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class___gnu_cxx___normal_iterator_class_std_basic_string_char__ptr__class_std_vector_class_std_basic_string_char______class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_1.as_pointer()) , ParameterObject::bind(__tmp_2.as_pointer()) , (p ).clone() , p . offset ( ( 4 ) as isize ) , ) }   } ;
     printf!(b"%td\n", ((r.out).clone() - (p).clone()) as i64);
     {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -595,7 +599,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_3 = Rc::new(RefCell::new(3)));
             temporary!(__tmp_4 = Rc::new(RefCell::new('z' as i8)));
             std_ranges___construct_at_fn::operator_call_1_class_std_basic_string_char__int_char(
-                LvalueRef::bind(construct_at_15.with(|v| v.as_pointer())),
+                LvalueRef::bind(construct_at_16.with(|v| v.as_pointer())),
                 p.offset((3) as isize),
                 RvalueRef::bind(__tmp_3.as_pointer()),
                 RvalueRef::bind(__tmp_4.as_pointer()),
@@ -611,22 +615,22 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    std_ranges___destroy_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(destroy_10.with(|v| v.as_pointer()) ) , (p ).clone() , p . offset ( ( 4 ) as isize ) , ) ;
-    std_ranges___uninitialized_fill_n_fn :: operator_call_1_class_std_basic_string_char__ptr_chararr3arr ( LvalueRef::bind(uninitialized_fill_n_13.with(|v| v.as_pointer()) ) , (p ).clone() , 2_isize , Ptr::<i8 >::from_string_literal(b"ff" ) , ) ;
+    std_ranges___destroy_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(destroy_11.with(|v| v.as_pointer()) ) , (p ).clone() , p . offset ( ( 4 ) as isize ) , ) ;
+    std_ranges___uninitialized_fill_n_fn :: operator_call_1_class_std_basic_string_char__ptr_chararr3arr ( LvalueRef::bind(uninitialized_fill_n_14.with(|v| v.as_pointer()) ) , (p ).clone() , 2_isize , Ptr::<i8 >::from_string_literal(b"ff" ) , ) ;
     printf!(b"%s\n", p.offset((1) as isize).decay());
     std_ranges___destroy_n_fn::operator_call_1_class_std_basic_string_char__ptr(
-        LvalueRef::bind(destroy_n_16.with(|v| v.as_pointer())),
+        LvalueRef::bind(destroy_n_17.with(|v| v.as_pointer())),
         (p).clone(),
         2_isize,
     );
-    std_ranges___uninitialized_default_construct_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(uninitialized_default_construct_11.with(|v| v.as_pointer()) ) , (p ).clone() , p . offset ( ( 2 ) as isize ) , ) ;
+    std_ranges___uninitialized_default_construct_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(uninitialized_default_construct_12.with(|v| v.as_pointer()) ) , (p ).clone() , p . offset ( ( 2 ) as isize ) , ) ;
     printf!(b"[%s]\n", p.offset((0) as isize).decay());
     std_ranges___destroy_at_fn::operator_call_1_class_std_basic_string_char_(
-        LvalueRef::bind(destroy_at_9.with(|v| v.as_pointer())),
+        LvalueRef::bind(destroy_at_10.with(|v| v.as_pointer())),
         (p).clone(),
     );
     std_ranges___destroy_at_fn::operator_call_1_class_std_basic_string_char_(
-        LvalueRef::bind(destroy_at_9.with(|v| v.as_pointer())),
+        LvalueRef::bind(destroy_at_10.with(|v| v.as_pointer())),
         p.offset((1) as isize),
     );
     object!(x, Agg, |x| {
@@ -677,7 +681,7 @@ fn main_0() -> i32 {
                     (__field.clone()).write(field!(this, a).read() + 1);
                 }
             });
-            make_unique_7(q.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
+            make_unique_8(q.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
         }
     });
     printf!(
@@ -694,11 +698,11 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub fn raw_address_20(object: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn raw_address_21(object: LvalueRef<Vec<i8>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn construct_at_14(
+pub fn construct_at_15(
     mut location: Ptr<Vec<i8>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i8>,
@@ -707,7 +711,7 @@ pub fn construct_at_14(
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = ({ raw_address_20(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_21(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write(
                 vec![args_2.read(); ((args_1.read()) as usize) as usize]
@@ -747,26 +751,40 @@ pub struct std_ranges_views__Elements_1_;
 )]
 #[byte_size(1)]
 pub struct std_ranges_views__Elements_0_;
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Agg__std_default_delete_Agg__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Agg__std_default_delete_Agg__::move_assign is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = begin_0.with(|_| ());
-    let _ = end_1.with(|_| ());
-    let _ = advance_2.with(|_| ());
-    let _ = next_3.with(|_| ());
-    let _ = copy_4.with(|_| ());
-    let _ = copy_n_5.with(|_| ());
-    let _ = fill_n_6.with(|_| ());
-    let _ = destroy_10.with(|_| ());
-    let _ = uninitialized_default_construct_11.with(|_| ());
-    let _ = uninitialized_copy_12.with(|_| ());
-    let _ = uninitialized_fill_n_13.with(|_| ());
-    let _ = construct_at_15.with(|_| ());
-    let _ = destroy_at_9.with(|_| ());
-    let _ = destroy_n_16.with(|_| ());
-    let _ = elements_17.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = begin_1.with(|_| ());
+    let _ = end_2.with(|_| ());
+    let _ = advance_3.with(|_| ());
+    let _ = next_4.with(|_| ());
+    let _ = copy_5.with(|_| ());
+    let _ = copy_n_6.with(|_| ());
+    let _ = fill_n_7.with(|_| ());
+    let _ = destroy_11.with(|_| ());
+    let _ = uninitialized_default_construct_12.with(|_| ());
+    let _ = uninitialized_copy_13.with(|_| ());
+    let _ = uninitialized_fill_n_14.with(|_| ());
+    let _ = construct_at_16.with(|_| ());
+    let _ = destroy_at_10.with(|_| ());
+    let _ = destroy_n_17.with(|_| ());
     let _ = elements_18.with(|_| ());
+    let _ = elements_19.with(|_| ());
 }

@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -17,10 +21,10 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-pub fn set_0(mut ref_: Ptr<i32>, mut val: i32) {
+pub fn set_1(mut ref_: Ptr<i32>, mut val: i32) {
     (ref_).write(val);
 }
-pub fn read_1(mut ref_: Ptr<i32>) -> i32 {
+pub fn read_2(mut ref_: Ptr<i32>) -> i32 {
     let r: Ptr<i32> = (ref_).clone();
     return r.read();
 }
@@ -68,7 +72,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        set_0((ref_1).clone(), 99)
+        set_1((ref_1).clone(), 99)
     };
     {
         match (
@@ -81,7 +85,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 }
             },
-            { { read_1((ref_1).clone()) } },
+            { { read_2((ref_1).clone()) } },
         ) {
             (__tmp_0, mut __tmp_1) => {
                 __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_1));
@@ -117,4 +121,19 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

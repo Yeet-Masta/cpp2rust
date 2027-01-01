@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -16,10 +18,10 @@ pub struct Point {
     pub x: i32,
     pub y: i32,
 }
-pub unsafe fn set_0(mut ref_: *mut i32, mut val: i32) {
+pub unsafe fn set_1(mut ref_: *mut i32, mut val: i32) {
     (*(ref_)) = val;
 }
-pub unsafe fn read_1(mut ref_: *mut i32) -> i32 {
+pub unsafe fn read_2(mut ref_: *mut i32) -> i32 {
     let r: *mut i32 = ref_;
     return *r;
 }
@@ -66,7 +68,7 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    set_0(ref_1, 99);
+    set_1(ref_1, 99);
     {
         match ({
             {
@@ -79,7 +81,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_0,) => {
-                (*__tmp_0).put(read_1(ref_1));
+                (*__tmp_0).put(read_2(ref_1));
             }
         };
         {
@@ -110,4 +112,8 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

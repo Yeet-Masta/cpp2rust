@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -85,7 +89,7 @@ impl Default for p4_implicit_object_parameter_type_Counter {
         { p4_implicit_object_parameter_type_Counter { value: 1 } }
     }
 }
-pub fn test_0() {
+pub fn test_1() {
     let counter: Value<p4_implicit_object_parameter_type_Counter> = Rc::new(RefCell::new(
         <p4_implicit_object_parameter_type_Counter>::default(),
     ));
@@ -199,10 +203,10 @@ impl Default for p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counte
         { p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter { value: 1 } }
     }
 }
-pub fn make_1() -> p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter {
+pub fn make_2() -> p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter {
     return <p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter>::default();
 }
-pub fn test_2() {
+pub fn test_3() {
     {
         temporary!(__tmp_0: Value<p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -216,7 +220,7 @@ pub fn test_2() {
         assert!(
             ({
                 p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter::bump(
-                    LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new({ make_1() })))),
+                    LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new({ make_2() })))),
                 )
             }) == 2
         )
@@ -246,11 +250,26 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_0()
+        test_1()
     };
     {
-        test_2()
+        test_3()
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

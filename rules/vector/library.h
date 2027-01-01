@@ -44,6 +44,18 @@ template <class A> void vector_flip(std::vector<bool, A> &self) {
   }
 }
 
+template <class = void>
+bool _Bit_reference_operator_EqualEqual(const std::_Bit_reference &self,
+                                        const std::_Bit_reference &other) {
+  return static_cast<bool>(self) == static_cast<bool>(other);
+}
+
+template <class = void>
+bool _Bit_reference_operator_Less(const std::_Bit_reference &self,
+                                  const std::_Bit_reference &other) {
+  return !static_cast<bool>(self) && static_cast<bool>(other);
+}
+
 template <class T, class A>
 typename std::vector<T, A>::reference
 throwing_vector_at(std::vector<T, A> &self, size_t n) {
@@ -74,6 +86,53 @@ void throwing_vector_reserve(std::vector<T, A> &self, size_t n) {
     std::__throw_length_error("vector::reserve");
   }
   self.reserve(n);
+}
+
+template <class T, class A>
+std::vector<T, A> throwing_vector_construct(size_t n,
+                                            const A &allocator = A()) {
+  if (n > static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(T)) {
+    std::__throw_length_error(
+        "cannot create std::vector larger than max_size()");
+  }
+  return std::vector<T, A>(n, allocator);
+}
+
+template <class T, class A>
+std::vector<T, A> throwing_vector_construct(size_t n, const T &value,
+                                            const A &allocator = A()) {
+  if (n > static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(T)) {
+    std::__throw_length_error(
+        "cannot create std::vector larger than max_size()");
+  }
+  return std::vector<T, A>(n, value, allocator);
+}
+
+template <class T, class A>
+void throwing_vector_resize(std::vector<T, A> &self, size_t n) {
+  if (n > self.max_size()) {
+    std::__throw_length_error("vector::_M_default_append");
+  }
+  self.resize(n);
+}
+
+template <class T, class A>
+void throwing_vector_resize(std::vector<T, A> &self, size_t n, const T &value) {
+  if (n > self.max_size()) {
+    std::__throw_length_error("vector::_M_fill_insert");
+  }
+  self.resize(n, value);
+}
+
+template <class T, class A>
+typename std::vector<T, A>::iterator
+throwing_vector_insert(std::vector<T, A> &self,
+                       typename std::vector<T, A>::const_iterator position,
+                       size_t n, const T &value) {
+  if (n > self.max_size() - self.size()) {
+    std::__throw_length_error("vector::_M_fill_insert");
+  }
+  return self.insert(position, n, value);
 }
 
 #if __cplusplus >= 202002L

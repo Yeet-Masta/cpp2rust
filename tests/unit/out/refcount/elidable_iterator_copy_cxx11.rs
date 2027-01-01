@@ -49,30 +49,12 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __first =
-                (temporary!(__tmp_2 = Rc::new(RefCell::new((v).begin())))).bind_parameter_object();
-            let __last =
-                (temporary!(__tmp_3 = Rc::new(RefCell::new((v).end())))).bind_parameter_object();
-            let __distance: Value<isize> = Rc::new(RefCell::new(0));
-            Subtraction::subtraction(
-                __distance.as_pointer(),
-                __last.as_pointer().bind_lvalue_const(),
-                __first.as_pointer().bind_lvalue_const(),
-            );
-            let __n: isize = __distance.as_pointer().read();
-            let __at = |__i: isize| -> LvalueRef<i32> {
-                let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                Subscripting::subscripting(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                )
-            };
-            let __random = std::hash::RandomState::new();
-            for __i in (1..__n).rev() {
-                let __j =
-                    (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-                Swappable::swap(__at(__i), __at(__j));
-            }
+            temporary!(__tmp_2 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_3 = Rc::new(RefCell::new((v).end())));
+            random_shuffle_0(
+                ParameterObject::bind(__tmp_2.as_pointer()),
+                ParameterObject::bind(__tmp_3.as_pointer()),
+            )
         }
     };
     {
@@ -105,5 +87,95 @@ fn main_0() -> i32 {
     };
     assert!((((v).element(0_usize).read()) == 4) && (((v).element(1_usize).read()) == 7));
     return 0;
+}
+pub fn iter_swap_1(
+    a: ParameterObject<RandomAccessIterator<i32>>,
+    b: ParameterObject<RandomAccessIterator<i32>>,
+) {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
+    swap(
+        ((Indirection::indirection(((a).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
+        ((Indirection::indirection(((b).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
+    );
+}
+pub fn random_shuffle_0(
+    first: ParameterObject<RandomAccessIterator<i32>>,
+    last: ParameterObject<RandomAccessIterator<i32>>,
+) {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    if Cpp17EqualityComparable::is_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    ) {
+        return;
+    }
+    {
+        object!(it, RandomAccessIterator<i32>, |it| {
+            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+            Addition::addition(
+                it.clone(),
+                ((first).clone()).bind_lvalue_const(),
+                __n.as_pointer().bind_lvalue_const(),
+            )
+        });
+        'loop_: while NotEqualComparable::is_not_equal(
+            (it.as_pointer()).bind_lvalue_const(),
+            ((last).clone()).bind_lvalue_const(),
+        ) {
+            'for_body: {
+                object!(other, RandomAccessIterator<i32>, |other| {
+                    let __n: Value<isize> = Rc::new(RefCell::new(
+                        ((libcc2rs::c_rand()) as isize)
+                            % (({
+                                let __r: Value<isize> = Rc::new(RefCell::new(0));
+                                Subtraction::subtraction(
+                                    __r.as_pointer(),
+                                    (it.as_pointer()).bind_lvalue_const(),
+                                    ((first).clone()).bind_lvalue_const(),
+                                );
+                                __r.as_pointer().read()
+                            }) + 1_isize),
+                    ));
+                    Addition::addition(
+                        other.clone(),
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                });
+                if NotEqualComparable::is_not_equal(
+                    (it.as_pointer()).bind_lvalue_const(),
+                    (other.as_pointer()).bind_lvalue_const(),
+                ) {
+                    {
+                        temporary!(__tmp_6: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_7: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        {
+                            temporary!(
+                                __tmp_6,
+                                Constructor::construct(
+                                    __tmp_6.as_pointer(),
+                                    ((it.as_pointer()).bind_lvalue_const(),)
+                                )
+                            );
+                            temporary!(
+                                __tmp_7,
+                                Constructor::construct(
+                                    __tmp_7.as_pointer(),
+                                    ((other.as_pointer()).bind_lvalue_const(),)
+                                )
+                            );
+                            iter_swap_1(
+                                ParameterObject::bind(__tmp_6.as_pointer()),
+                                ParameterObject::bind(__tmp_7.as_pointer()),
+                            )
+                        }
+                    };
+                }
+            }
+            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
+        }
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn __random_below_0(
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn __random_below_1(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u64,
 ) -> u64 {
@@ -22,7 +26,7 @@ pub fn __random_below_0(
     }
     return (product >> (64 as i32)) as u64;
 }
-pub fn __random_below_1(
+pub fn __random_below_2(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u32,
 ) -> u32 {
@@ -38,7 +42,7 @@ pub fn __random_below_1(
     }
     return (product >> (32 as i32)) as u32;
 }
-pub fn __random_below_2(
+pub fn __random_below_3(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
     mut range: u64,
 ) -> u64 {
@@ -54,7 +58,7 @@ pub fn __random_below_2(
     }
     return (product >> (64 as i32)) as u64;
 }
-pub fn __random_below_3(
+pub fn __random_below_4(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
     mut range: u32,
 ) -> u32 {
@@ -70,7 +74,7 @@ pub fn __random_below_3(
     }
     return (product >> (32 as i32)) as u32;
 }
-pub fn __random_below_4(
+pub fn __random_below_5(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
     mut range: u64,
 ) -> u64 {
@@ -96,7 +100,7 @@ pub fn __random_below_4(
     }
     return (product >> (64 as i32)) as u64;
 }
-pub fn __random_below_5(
+pub fn __random_below_6(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
     mut range: u32,
 ) -> u32 {
@@ -122,7 +126,7 @@ pub fn __random_below_5(
     }
     return (product >> (32 as i32)) as u32;
 }
-pub fn __random_up_to_6(
+pub fn __random_up_to_7(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u64,
 ) -> u64 {
@@ -132,7 +136,7 @@ pub fn __random_up_to_6(
         let mut n: u64 = (range).wrapping_add(1_u64);
         {}
         {
-            return ({ __random_below_1(LvalueRef::bind((g).clone()), n as u32) }) as u64;
+            return ({ __random_below_2(LvalueRef::bind((g).clone()), n as u32) }) as u64;
         }
         let mut scale: u64 = (generated).wrapping_div(n);
         let mut end: u64 = (n).wrapping_mul(scale);
@@ -146,7 +150,7 @@ pub fn __random_up_to_6(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_6(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_7(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) as u64 ) as u64   )   ) ;
             if (result <= range) && (result >= high) {
@@ -156,7 +160,7 @@ pub fn __random_up_to_6(
     }
     return (   ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) as u64 ) as u64   ) ;
 }
-pub fn __random_up_to_7(
+pub fn __random_up_to_8(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u64,
 ) -> u64 {
@@ -166,7 +170,7 @@ pub fn __random_up_to_7(
         let mut n: u64 = (range).wrapping_add(1_u64);
         {}
         {
-            return ({ __random_below_1(LvalueRef::bind((g).clone()), n as u32) }) as u64;
+            return ({ __random_below_2(LvalueRef::bind((g).clone()), n as u32) }) as u64;
         }
         let mut scale: u64 = (generated).wrapping_div(n);
         let mut end: u64 = (n).wrapping_mul(scale);
@@ -180,7 +184,7 @@ pub fn __random_up_to_7(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_7(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_8(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) }   ) . wrapping_sub (   ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) as u64   )   ) ;
             if (result <= range) && (result >= high) {
@@ -190,7 +194,7 @@ pub fn __random_up_to_7(
     }
     return (   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) }   ) . wrapping_sub (   ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) as u64   ) ;
 }
-pub fn __random_up_to_8(
+pub fn __random_up_to_9(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
     mut range: u64,
 ) -> u64 {
@@ -199,7 +203,7 @@ pub fn __random_up_to_8(
     if generated > range {
         let mut n: u64 = (range).wrapping_add(1_u64);
         {
-            return ({ __random_below_2(LvalueRef::bind((g).clone()), n as u64) }) as u64;
+            return ({ __random_below_3(LvalueRef::bind((g).clone()), n as u64) }) as u64;
         }
         {}
         let mut scale: u64 = (generated).wrapping_div(n);
@@ -214,7 +218,7 @@ pub fn __random_up_to_8(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_8(
+                __random_up_to_9(
                     LvalueRef::bind((g).clone()),
                     (range).wrapping_div(::std::hint::black_box(n)),
                 )
@@ -227,7 +231,7 @@ pub fn __random_up_to_8(
     }
     return (   ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::min ( ) } ) as u64 ) as u64   ) ;
 }
-pub fn __random_up_to_9(
+pub fn __random_up_to_10(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
     mut range: u64,
 ) -> u64 {
@@ -236,7 +240,7 @@ pub fn __random_up_to_9(
     if generated > range {
         let mut n: u64 = (range).wrapping_add(1_u64);
         {
-            return { __random_below_2(LvalueRef::bind((g).clone()), n) };
+            return { __random_below_3(LvalueRef::bind((g).clone()), n) };
         }
         {}
         let mut scale: u64 = (generated).wrapping_div(n);
@@ -251,7 +255,7 @@ pub fn __random_up_to_9(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_9(
+                __random_up_to_10(
                     LvalueRef::bind((g).clone()),
                     (range).wrapping_div(::std::hint::black_box(n)),
                 )
@@ -264,7 +268,7 @@ pub fn __random_up_to_9(
     }
     return (   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) }   ) . wrapping_sub (   ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::min ( ) } ) as u64   ) ;
 }
-pub fn __random_up_to_10(
+pub fn __random_up_to_11(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
     mut range: u64,
 ) -> u64 {
@@ -309,7 +313,7 @@ pub fn __random_up_to_10(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_10(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_11(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   ( { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::min ( ) } ) as u64 ) as u64   )   ) ;
             if (result <= range) && (result >= high) {
@@ -327,7 +331,7 @@ pub fn __random_up_to_10(
                 as u64) as u64,
         );
 }
-pub fn __random_up_to_11(
+pub fn __random_up_to_12(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
     mut range: u64,
 ) -> u64 {
@@ -369,7 +373,7 @@ pub fn __random_up_to_11(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_11(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_12(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) }   ) . wrapping_sub (   ( { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::min ( ) } ) as u64   )   ) ;
             if (result <= range) && (result >= high) {
@@ -473,7 +477,7 @@ impl std_uniform_int_distribution_int_ {
                         ))
                     }) as u64,
                 );
-        return (({ __random_up_to_8(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_9(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({ std_uniform_int_distribution___param_type::a(LvalueRef::bind((param).clone())) })
                 as u64,
         )) as i32;
@@ -496,7 +500,7 @@ impl std_uniform_int_distribution_int_ {
                         ))
                     }) as u64,
                 );
-        return (({ __random_up_to_10(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_11(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({ std_uniform_int_distribution___param_type::a(LvalueRef::bind((param).clone())) })
                 as u64,
         )) as i32;
@@ -519,7 +523,7 @@ impl std_uniform_int_distribution_int_ {
                         ))
                     }) as u64,
                 );
-        return (({ __random_up_to_6(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_7(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({ std_uniform_int_distribution___param_type::a(LvalueRef::bind((param).clone())) })
                 as u64,
         )) as i32;
@@ -618,7 +622,7 @@ impl std_uniform_int_distribution_unsigned_short_ {
                     ))
                 }) as u64,
             );
-        return (({ __random_up_to_6(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_7(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_unsigned_short__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -646,7 +650,7 @@ impl std_uniform_int_distribution_unsigned_short_ {
                     ))
                 }) as u64,
             );
-        return (({ __random_up_to_8(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_9(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_unsigned_short__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -674,7 +678,7 @@ impl std_uniform_int_distribution_unsigned_short_ {
                     ))
                 }) as u64,
             );
-        return (({ __random_up_to_10(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_11(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_unsigned_short__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -774,7 +778,7 @@ impl std_uniform_int_distribution_long_long_ {
                     ))
                 }) as u64,
             );
-        return (({ __random_up_to_7(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_8(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_long_long__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -800,7 +804,7 @@ impl std_uniform_int_distribution_long_long_ {
                     ))
                 }) as u64,
             );
-        return (({ __random_up_to_9(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_10(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_long_long__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -826,7 +830,7 @@ impl std_uniform_int_distribution_long_long_ {
                     ))
                 }) as u64,
             );
-        return (({ __random_up_to_11(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_12(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_long_long__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -931,7 +935,7 @@ impl std_uniform_int_distribution_unsigned_long_ {
                     ))
                 }) as u64,
             );
-        return ({ __random_up_to_6(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return ({ __random_up_to_7(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_unsigned_long__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -959,7 +963,7 @@ impl std_uniform_int_distribution_unsigned_long_ {
                     ))
                 }) as u64,
             );
-        return ({ __random_up_to_8(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return ({ __random_up_to_9(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_unsigned_long__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -987,7 +991,7 @@ impl std_uniform_int_distribution_unsigned_long_ {
                     ))
                 }) as u64,
             );
-        return ({ __random_up_to_10(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return ({ __random_up_to_11(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({
                 std_uniform_int_distribution_unsigned_long__param_type::a(LvalueRef::bind(
                     (param).clone(),
@@ -996,7 +1000,7 @@ impl std_uniform_int_distribution_unsigned_long_ {
         ) as u64;
     }
 }
-pub fn __invoke_12(
+pub fn __invoke_13(
     f: LvalueRef<std_uniform_int_distribution_int_>,
     args: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> i32 {
@@ -1050,7 +1054,7 @@ pub struct std___cpp2rust_elements_tag {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-pub struct std___cpp2rust_indices_0_ {}pub fn __cpp2rust_element_13 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) -> LvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >{
+pub struct std___cpp2rust_indices_0_ {}pub fn __cpp2rust_element_14 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) -> LvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >{
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
@@ -1063,10 +1067,10 @@ impl std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__
 #[byte_size(8)]
 pub struct std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ , }
 impl std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_7(field_ptr!(this, __elements), RvalueRef::bind(field_ptr!(_a0 , __elements) )) ;
-} }pub fn get_14 ( t: LvalueRef<std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) -> LvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >{
+} }pub fn get_15 ( t: LvalueRef<std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) -> LvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >{
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_13(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_14(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
 impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_1_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<std_uniform_int_distribution_int_ >, bound: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) { let f = f.as_pointer(); let bound = bound.as_pointer(); field!(this, f_).write( *f.upgrade().deref()  ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_3_1(field_ptr!(this, bound_), RvalueRef::bind((bound ).clone() )) ;
@@ -1081,7 +1085,7 @@ impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrappe
 pub struct std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { #[offset(0)] #[byte_size(8)] f_ : std_uniform_int_distribution_int_ , #[offset(8)] #[byte_size(8)] bound_ : std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ , }
 impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 = _a0.as_pointer(); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_  } ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_5(field_ptr!(this, bound_), RvalueRef::bind(field_ptr!(_a0 , bound_) )) ;
 } pub fn operator_call_2 ( this: LvalueRef<Self> , ) -> i32 { let this = this.as_pointer(); return   { std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::__call_4_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
-} fn __call_4_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) -> i32 { let this = this.as_pointer(); return   { __invoke_12 ( LvalueRef ::bind ( field_ptr!(this , f_) ) , LvalueRef ::bind ( (  { std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_::get_1 ( LvalueRef ::bind ( (  { get_14 ( LvalueRef ::bind ( field_ptr!(this , bound_) ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , ) }   ;
+} fn __call_4_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) -> i32 { let this = this.as_pointer(); return   { __invoke_13 ( LvalueRef ::bind ( field_ptr!(this , f_) ) , LvalueRef ::bind ( (  { std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_::get_1 ( LvalueRef ::bind ( (  { get_15 ( LvalueRef ::bind ( field_ptr!(this , bound_) ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , ) }   ;
 } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1099,7 +1103,7 @@ pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engin
 {}
 impl std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_ { pub fn get_1 ( bound: LvalueRef<Const<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >>, ) -> LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ > { let bound = bound.const_cast(); return LvalueRef ::bind (  { (  *bound.upgrade().deref()   ).clone() }  ) ;
 } }
-impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { }pub fn bind_15 ( f: RvalueRef<std_uniform_int_distribution_int_ >, args: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) -> std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___{
+impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { }pub fn bind_16 ( f: RvalueRef<std_uniform_int_distribution_int_ >, args: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) -> std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___{
     let f = f.as_pointer();
     let args = args.as_pointer();
     return {
@@ -1285,7 +1289,7 @@ impl std_seed_seq {
     }
 }
 thread_local!(
-    pub static default_seed_19: Value<u64> = Rc::new(RefCell::new(1_u64));
+    pub static default_seed_20: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1379,7 +1383,7 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
     }
 }
 thread_local!(
-    pub static default_seed_23: Value<u64> = Rc::new(RefCell::new(1_u64));
+    pub static default_seed_24: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1540,9 +1544,9 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
 impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize );   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) }   ;
 } }
 thread_local!(
-    pub static default_seed_41: Value<u64> = Rc::new(RefCell::new(5489_u64));
+    pub static default_seed_42: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
-pub fn operator_eq_42(
+pub fn operator_eq_43(
     a: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
     b: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
 ) -> bool {
@@ -1643,7 +1647,7 @@ if if   i == 0_usize   {   (   ( array_elem!(this , x_, 0 ) .read() ) >> 31_u64 
 } field!(this , next_) .write(   624_u64 as usize   ) ;
 } }
 thread_local!(
-    pub static default_seed_56: Value<u64> = Rc::new(RefCell::new(5489_u64));
+    pub static default_seed_57: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1701,7 +1705,7 @@ array_elem!(this , x_, i ) .write(   ( ( array_elem!(this , x_, (   (   i as u64
 } } field!(this , next_) .write( 0_usize ) ;
 } }
 thread_local!(
-    pub static default_seed_60: Value<u32> = Rc::new(RefCell::new(19780503_u32));
+    pub static default_seed_61: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1835,7 +1839,7 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
     }
 }
 thread_local!(
-    pub static default_seed_64: Value<u32> = Rc::new(RefCell::new(19780503_u32));
+    pub static default_seed_65: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2185,7 +2189,7 @@ impl Default for std_random_device {
         { std_random_device {} }
     }
 }
-pub fn generate_canonical_70(
+pub fn generate_canonical_71(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> f64 {
     let g = g.as_pointer();
@@ -2226,7 +2230,7 @@ pub fn generate_canonical_70(
     }
     return result;
 }
-pub fn generate_canonical_71(
+pub fn generate_canonical_72(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> f32 {
     let g = g.as_pointer();
@@ -2267,7 +2271,7 @@ pub fn generate_canonical_71(
     }
     return result;
 }
-pub fn generate_canonical_72(
+pub fn generate_canonical_73(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
 ) -> f64 {
     let g = g.as_pointer();
@@ -2308,7 +2312,7 @@ pub fn generate_canonical_72(
     }
     return result;
 }
-pub fn generate_canonical_73(
+pub fn generate_canonical_74(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
 ) -> f32 {
     let g = g.as_pointer();
@@ -2349,7 +2353,7 @@ pub fn generate_canonical_73(
     }
     return result;
 }
-pub fn generate_canonical_74(
+pub fn generate_canonical_75(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
 ) -> f64 {
     let g = g.as_pointer();
@@ -2395,7 +2399,7 @@ pub fn generate_canonical_74(
     }
     return result;
 }
-pub fn generate_canonical_75(
+pub fn generate_canonical_76(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
 ) -> f32 {
     let g = g.as_pointer();
@@ -2441,41 +2445,41 @@ pub fn generate_canonical_75(
     }
     return result;
 }
-pub fn __canonical_76(
-    g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
-) -> f64 {
-    let g = g.as_pointer();
-    return { generate_canonical_70(LvalueRef::bind((g).clone())) };
-}
 pub fn __canonical_77(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
-) -> f32 {
+) -> f64 {
     let g = g.as_pointer();
     return { generate_canonical_71(LvalueRef::bind((g).clone())) };
 }
 pub fn __canonical_78(
-    g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
-) -> f64 {
+    g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
+) -> f32 {
     let g = g.as_pointer();
     return { generate_canonical_72(LvalueRef::bind((g).clone())) };
 }
 pub fn __canonical_79(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
-) -> f32 {
+) -> f64 {
     let g = g.as_pointer();
     return { generate_canonical_73(LvalueRef::bind((g).clone())) };
 }
 pub fn __canonical_80(
-    g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
-) -> f64 {
+    g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
+) -> f32 {
     let g = g.as_pointer();
     return { generate_canonical_74(LvalueRef::bind((g).clone())) };
 }
 pub fn __canonical_81(
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
-) -> f32 {
+) -> f64 {
     let g = g.as_pointer();
     return { generate_canonical_75(LvalueRef::bind((g).clone())) };
+}
+pub fn __canonical_82(
+    g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
+) -> f32 {
+    let g = g.as_pointer();
+    return { generate_canonical_76(LvalueRef::bind((g).clone())) };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2555,7 +2559,7 @@ impl std_uniform_real_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_76(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_77(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution___param_type::b(LvalueRef::bind(
@@ -2583,7 +2587,7 @@ impl std_uniform_real_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_78(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_79(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution___param_type::b(LvalueRef::bind(
@@ -2611,7 +2615,7 @@ impl std_uniform_real_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_80(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_81(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution___param_type::b(LvalueRef::bind(
@@ -2713,7 +2717,7 @@ impl std_uniform_real_distribution_float_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_77(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_78(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution_float__param_type::b(LvalueRef::bind(
@@ -2741,7 +2745,7 @@ impl std_uniform_real_distribution_float_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_79(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_80(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution_float__param_type::b(LvalueRef::bind(
@@ -2769,7 +2773,7 @@ impl std_uniform_real_distribution_float_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_81(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_82(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution_float__param_type::b(LvalueRef::bind(
@@ -2789,20 +2793,28 @@ impl std_uniform_real_distribution_float_ {
         };
     }
 }
-pub fn operator_eq_82(
+pub fn operator_eq_83(
     x: LvalueRef<Const<std_bernoulli_distribution>>,
     y: LvalueRef<Const<std_bernoulli_distribution>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_83(
+        operator_eq_84(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_eq_83(
+pub fn operator_ne_85(
+    x: LvalueRef<Const<std_bernoulli_distribution>>,
+    y: LvalueRef<Const<std_bernoulli_distribution>>,
+) -> bool {
+    let x = x.const_cast();
+    let y = y.const_cast();
+    return !({ operator_eq_83(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+}
+pub fn operator_eq_84(
     x: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
     y: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
 ) -> bool {
@@ -2810,13 +2822,13 @@ pub fn operator_eq_83(
     let y = y.const_cast();
     return { field!(x, p_).read() } == { field!(y, p_).read() };
 }
-pub fn operator_ne_84(
+pub fn operator_ne_86(
     x: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
     y: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_83(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_84(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2935,7 +2947,7 @@ impl std_bernoulli_distribution {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { { __canonical_76(LvalueRef::bind((g).clone())) } } < {
+        return { { __canonical_77(LvalueRef::bind((g).clone())) } } < {
             { std_bernoulli_distribution_param_type::p(LvalueRef::bind((param).clone())) }
         };
     }
@@ -2947,7 +2959,7 @@ impl std_bernoulli_distribution {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { { __canonical_78(LvalueRef::bind((g).clone())) } } < {
+        return { { __canonical_79(LvalueRef::bind((g).clone())) } } < {
             { std_bernoulli_distribution_param_type::p(LvalueRef::bind((param).clone())) }
         };
     }
@@ -2959,7 +2971,7 @@ impl std_bernoulli_distribution {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { { __canonical_80(LvalueRef::bind((g).clone())) } } < {
+        return { { __canonical_81(LvalueRef::bind((g).clone())) } } < {
             { std_bernoulli_distribution_param_type::p(LvalueRef::bind((param).clone())) }
         };
     }
@@ -3043,7 +3055,7 @@ impl std_exponential_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { -(1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln() } / {
+        return { -(1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln() } / {
             { std_exponential_distribution___param_type::lambda(LvalueRef::bind((param).clone())) }
         };
     }
@@ -3055,7 +3067,7 @@ impl std_exponential_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { -(1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln() } / {
+        return { -(1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln() } / {
             { std_exponential_distribution___param_type::lambda(LvalueRef::bind((param).clone())) }
         };
     }
@@ -3067,7 +3079,7 @@ impl std_exponential_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { -(1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln() } / {
+        return { -(1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln() } / {
             { std_exponential_distribution___param_type::lambda(LvalueRef::bind((param).clone())) }
         };
     }
@@ -3168,8 +3180,8 @@ impl std_normal_distribution_double_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f64) || (r2 == 0_f64)) {
                 __do_while = false;
-                x = (2_f64 * ({ __canonical_76(LvalueRef::bind((g).clone())) })) - 1_f64;
-                y = (2_f64 * ({ __canonical_76(LvalueRef::bind((g).clone())) })) - 1_f64;
+                x = (2_f64 * ({ __canonical_77(LvalueRef::bind((g).clone())) })) - 1_f64;
+                y = (2_f64 * ({ __canonical_77(LvalueRef::bind((g).clone())) })) - 1_f64;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f64 = (((-2_i32 as f64) * (r2).ln()) / r2).sqrt();
@@ -3203,8 +3215,8 @@ impl std_normal_distribution_double_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f64) || (r2 == 0_f64)) {
                 __do_while = false;
-                x = (2_f64 * ({ __canonical_78(LvalueRef::bind((g).clone())) })) - 1_f64;
-                y = (2_f64 * ({ __canonical_78(LvalueRef::bind((g).clone())) })) - 1_f64;
+                x = (2_f64 * ({ __canonical_79(LvalueRef::bind((g).clone())) })) - 1_f64;
+                y = (2_f64 * ({ __canonical_79(LvalueRef::bind((g).clone())) })) - 1_f64;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f64 = (((-2_i32 as f64) * (r2).ln()) / r2).sqrt();
@@ -3238,8 +3250,8 @@ impl std_normal_distribution_double_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f64) || (r2 == 0_f64)) {
                 __do_while = false;
-                x = (2_f64 * ({ __canonical_80(LvalueRef::bind((g).clone())) })) - 1_f64;
-                y = (2_f64 * ({ __canonical_80(LvalueRef::bind((g).clone())) })) - 1_f64;
+                x = (2_f64 * ({ __canonical_81(LvalueRef::bind((g).clone())) })) - 1_f64;
+                y = (2_f64 * ({ __canonical_81(LvalueRef::bind((g).clone())) })) - 1_f64;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f64 = (((-2_i32 as f64) * (r2).ln()) / r2).sqrt();
@@ -3353,8 +3365,8 @@ impl std_normal_distribution_float_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f32) || (r2 == 0_f32)) {
                 __do_while = false;
-                x = (2_f32 * ({ __canonical_77(LvalueRef::bind((g).clone())) })) - 1_f32;
-                y = (2_f32 * ({ __canonical_77(LvalueRef::bind((g).clone())) })) - 1_f32;
+                x = (2_f32 * ({ __canonical_78(LvalueRef::bind((g).clone())) })) - 1_f32;
+                y = (2_f32 * ({ __canonical_78(LvalueRef::bind((g).clone())) })) - 1_f32;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f32 = (((-2_i32 as f32) * (r2).ln()) / r2).sqrt();
@@ -3392,8 +3404,8 @@ impl std_normal_distribution_float_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f32) || (r2 == 0_f32)) {
                 __do_while = false;
-                x = (2_f32 * ({ __canonical_79(LvalueRef::bind((g).clone())) })) - 1_f32;
-                y = (2_f32 * ({ __canonical_79(LvalueRef::bind((g).clone())) })) - 1_f32;
+                x = (2_f32 * ({ __canonical_80(LvalueRef::bind((g).clone())) })) - 1_f32;
+                y = (2_f32 * ({ __canonical_80(LvalueRef::bind((g).clone())) })) - 1_f32;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f32 = (((-2_i32 as f32) * (r2).ln()) / r2).sqrt();
@@ -3431,8 +3443,8 @@ impl std_normal_distribution_float_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f32) || (r2 == 0_f32)) {
                 __do_while = false;
-                x = (2_f32 * ({ __canonical_81(LvalueRef::bind((g).clone())) })) - 1_f32;
-                y = (2_f32 * ({ __canonical_81(LvalueRef::bind((g).clone())) })) - 1_f32;
+                x = (2_f32 * ({ __canonical_82(LvalueRef::bind((g).clone())) })) - 1_f32;
+                y = (2_f32 * ({ __canonical_82(LvalueRef::bind((g).clone())) })) - 1_f32;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f32 = (((-2_i32 as f32) * (r2).ln()) / r2).sqrt();
@@ -3596,9 +3608,6 @@ pub struct std_gamma_distribution_double_ {
     normal_: std_normal_distribution_double_,
 }
 impl std_gamma_distribution_double_ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        std_gamma_distribution_double_::constructor_2(this.clone(), 1_f64, 1_f64);
-    }
     pub fn constructor_2(this: Ptr<Self>, mut alpha: f64, mut beta: f64) {
         std_gamma_distribution___param_type::constructor_2(field_ptr!(this, param_), alpha, beta);
         std_normal_distribution_double_::constructor_1(field_ptr!(this, normal_));
@@ -3670,7 +3679,7 @@ impl std_gamma_distribution_double_ {
                 v = 1_f64 + (a2 * n);
             }
             v = (v * v) * v;
-            u = { __canonical_76(LvalueRef::bind((g).clone())) };
+            u = { __canonical_77(LvalueRef::bind((g).clone())) };
         }
         if { alpha } == {
             { std_gamma_distribution___param_type::alpha(LvalueRef::bind((param).clone())) }
@@ -3682,7 +3691,7 @@ impl std_gamma_distribution_double_ {
         let mut __do_while = true;
         'loop_: while __do_while || (u == 0_f64) {
             __do_while = false;
-            u = { __canonical_76(LvalueRef::bind((g).clone())) };
+            u = { __canonical_77(LvalueRef::bind((g).clone())) };
         }
         return {
             ({
@@ -3738,7 +3747,7 @@ impl std_gamma_distribution_double_ {
                 v = 1_f64 + (a2 * n);
             }
             v = (v * v) * v;
-            u = { __canonical_78(LvalueRef::bind((g).clone())) };
+            u = { __canonical_79(LvalueRef::bind((g).clone())) };
         }
         if { alpha } == {
             { std_gamma_distribution___param_type::alpha(LvalueRef::bind((param).clone())) }
@@ -3750,7 +3759,7 @@ impl std_gamma_distribution_double_ {
         let mut __do_while = true;
         'loop_: while __do_while || (u == 0_f64) {
             __do_while = false;
-            u = { __canonical_78(LvalueRef::bind((g).clone())) };
+            u = { __canonical_79(LvalueRef::bind((g).clone())) };
         }
         return {
             ({
@@ -3806,7 +3815,7 @@ impl std_gamma_distribution_double_ {
                 v = 1_f64 + (a2 * n);
             }
             v = (v * v) * v;
-            u = { __canonical_80(LvalueRef::bind((g).clone())) };
+            u = { __canonical_81(LvalueRef::bind((g).clone())) };
         }
         if { alpha } == {
             { std_gamma_distribution___param_type::alpha(LvalueRef::bind((param).clone())) }
@@ -3818,7 +3827,7 @@ impl std_gamma_distribution_double_ {
         let mut __do_while = true;
         'loop_: while __do_while || (u == 0_f64) {
             __do_while = false;
-            u = { __canonical_80(LvalueRef::bind((g).clone())) };
+            u = { __canonical_81(LvalueRef::bind((g).clone())) };
         }
         return {
             ({
@@ -3871,8 +3880,32 @@ pub struct std_chi_squared_distribution_double_ {
 }
 impl std_chi_squared_distribution_double_ {
     pub fn constructor_2(this: Ptr<Self>, mut n: f64) {
-        std_chi_squared_distribution___param_type::constructor_2(field_ptr!(this, param_), n);
-        std_gamma_distribution_double_::constructor_1(field_ptr!(this, gamma_));
+        {
+            temporary!(__tmp_6: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_chi_squared_distribution_double_::constructor_3(
+                this.clone(),
+                LvalueRef::bind(temporary!(
+                    __tmp_6,
+                    std_chi_squared_distribution___param_type::constructor_2(
+                        __tmp_6.as_pointer(),
+                        n
+                    )
+                )),
+            )
+        };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        param: LvalueRef<Const<std_chi_squared_distribution___param_type>>,
+    ) {
+        let param = param.const_cast();
+        field!(this, param_).write(param.read());
+        std_gamma_distribution_double_::constructor_2(
+            field_ptr!(this, gamma_),
+            ({ std_chi_squared_distribution___param_type::n(LvalueRef::bind((param).clone())) })
+                / 2_f64,
+            1_f64,
+        );
     }
     pub fn operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_(
         this: LvalueRef<Self>,
@@ -3913,35 +3946,6 @@ impl std_chi_squared_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            temporary!(__tmp_6: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            2_f64
-                * ({
-                    let __object = field_ptr!(this, gamma_);
-                    temporary!(
-                        __tmp_6,
-                        std_gamma_distribution___param_type::constructor_2(
-                            __tmp_6.as_pointer(),
-                            ({
-                                std_chi_squared_distribution___param_type::n(LvalueRef::bind(
-                                    (param).clone(),
-                                ))
-                            }) / 2_f64,
-                            1_f64
-                        )
-                    );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_6.as_pointer() ) , )
-                })
-        };
-    }
-    pub fn operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_(
-        this: LvalueRef<Self>,
-        g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
-        param: LvalueRef<Const<std_chi_squared_distribution___param_type>>,
-    ) -> f64 {
-        let this = this.as_pointer();
-        let g = g.as_pointer();
-        let param = param.const_cast();
-        return {
             temporary!(__tmp_7: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             2_f64
                 * ({
@@ -3958,13 +3962,13 @@ impl std_chi_squared_distribution_double_ {
                             1_f64
                         )
                     );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_7.as_pointer() ) , )
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_7.as_pointer() ) , )
                 })
         };
     }
-    pub fn operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_(
+    pub fn operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_(
         this: LvalueRef<Self>,
-        g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
+        g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
         param: LvalueRef<Const<std_chi_squared_distribution___param_type>>,
     ) -> f64 {
         let this = this.as_pointer();
@@ -3987,7 +3991,36 @@ impl std_chi_squared_distribution_double_ {
                             1_f64
                         )
                     );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_8.as_pointer() ) , )
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_8.as_pointer() ) , )
+                })
+        };
+    }
+    pub fn operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_(
+        this: LvalueRef<Self>,
+        g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
+        param: LvalueRef<Const<std_chi_squared_distribution___param_type>>,
+    ) -> f64 {
+        let this = this.as_pointer();
+        let g = g.as_pointer();
+        let param = param.const_cast();
+        return {
+            temporary!(__tmp_9: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            2_f64
+                * ({
+                    let __object = field_ptr!(this, gamma_);
+                    temporary!(
+                        __tmp_9,
+                        std_gamma_distribution___param_type::constructor_2(
+                            __tmp_9.as_pointer(),
+                            ({
+                                std_chi_squared_distribution___param_type::n(LvalueRef::bind(
+                                    (param).clone(),
+                                ))
+                            }) / 2_f64,
+                            1_f64
+                        )
+                    );
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_9.as_pointer() ) , )
                 })
         };
     }
@@ -4069,9 +4102,9 @@ impl std_cauchy_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut u: f64 = { __canonical_76(LvalueRef::bind((g).clone())) };
+        let mut u: f64 = { __canonical_77(LvalueRef::bind((g).clone())) };
         'loop_: while u == 0.5_f64 {
-            u = { __canonical_76(LvalueRef::bind((g).clone())) };
+            u = { __canonical_77(LvalueRef::bind((g).clone())) };
         }
         return { { std_cauchy_distribution___param_type::a(LvalueRef::bind((param).clone())) } }
             + {
@@ -4087,9 +4120,9 @@ impl std_cauchy_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut u: f64 = { __canonical_78(LvalueRef::bind((g).clone())) };
+        let mut u: f64 = { __canonical_79(LvalueRef::bind((g).clone())) };
         'loop_: while u == 0.5_f64 {
-            u = { __canonical_78(LvalueRef::bind((g).clone())) };
+            u = { __canonical_79(LvalueRef::bind((g).clone())) };
         }
         return { { std_cauchy_distribution___param_type::a(LvalueRef::bind((param).clone())) } }
             + {
@@ -4105,9 +4138,9 @@ impl std_cauchy_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut u: f64 = { __canonical_80(LvalueRef::bind((g).clone())) };
+        let mut u: f64 = { __canonical_81(LvalueRef::bind((g).clone())) };
         'loop_: while u == 0.5_f64 {
-            u = { __canonical_80(LvalueRef::bind((g).clone())) };
+            u = { __canonical_81(LvalueRef::bind((g).clone())) };
         }
         return { { std_cauchy_distribution___param_type::a(LvalueRef::bind((param).clone())) } }
             + {
@@ -4159,9 +4192,39 @@ pub struct std_fisher_f_distribution_double_ {
 }
 impl std_fisher_f_distribution_double_ {
     pub fn constructor_2(this: Ptr<Self>, mut m: f64, mut n: f64) {
-        std_fisher_f_distribution___param_type::constructor_2(field_ptr!(this, param_), m, n);
-        std_gamma_distribution_double_::constructor_1(field_ptr!(this, x_));
-        std_gamma_distribution_double_::constructor_1(field_ptr!(this, y_));
+        {
+            temporary!(__tmp_10: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_fisher_f_distribution_double_::constructor_3(
+                this.clone(),
+                LvalueRef::bind(temporary!(
+                    __tmp_10,
+                    std_fisher_f_distribution___param_type::constructor_2(
+                        __tmp_10.as_pointer(),
+                        m,
+                        n
+                    )
+                )),
+            )
+        };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        param: LvalueRef<Const<std_fisher_f_distribution___param_type>>,
+    ) {
+        let param = param.const_cast();
+        field!(this, param_).write(param.read());
+        std_gamma_distribution_double_::constructor_2(
+            field_ptr!(this, x_),
+            ({ std_fisher_f_distribution___param_type::m(LvalueRef::bind((param).clone())) })
+                / 2_f64,
+            1_f64,
+        );
+        std_gamma_distribution_double_::constructor_2(
+            field_ptr!(this, y_),
+            ({ std_fisher_f_distribution___param_type::n(LvalueRef::bind((param).clone())) })
+                / 2_f64,
+            1_f64,
+        );
     }
     pub fn operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_(
         this: LvalueRef<Self>,
@@ -4202,13 +4265,13 @@ impl std_fisher_f_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut x: f64 = {
-            temporary!(__tmp_9: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_11: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, x_);
                 temporary!(
-                    __tmp_9,
+                    __tmp_11,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_9.as_pointer(),
+                        __tmp_11.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::m(LvalueRef::bind(
                                 (param).clone(),
@@ -4217,17 +4280,17 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_9.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_11.as_pointer() ) , )
             }
         };
         let mut y: f64 = {
-            temporary!(__tmp_10: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_12: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, y_);
                 temporary!(
-                    __tmp_10,
+                    __tmp_12,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_10.as_pointer(),
+                        __tmp_12.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -4236,7 +4299,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_10.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_12.as_pointer() ) , )
             }
         };
         return {
@@ -4258,13 +4321,13 @@ impl std_fisher_f_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut x: f64 = {
-            temporary!(__tmp_11: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_13: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, x_);
                 temporary!(
-                    __tmp_11,
+                    __tmp_13,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_11.as_pointer(),
+                        __tmp_13.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::m(LvalueRef::bind(
                                 (param).clone(),
@@ -4273,17 +4336,17 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_11.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_13.as_pointer() ) , )
             }
         };
         let mut y: f64 = {
-            temporary!(__tmp_12: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_14: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, y_);
                 temporary!(
-                    __tmp_12,
+                    __tmp_14,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_12.as_pointer(),
+                        __tmp_14.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -4292,7 +4355,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_12.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_14.as_pointer() ) , )
             }
         };
         return {
@@ -4314,13 +4377,13 @@ impl std_fisher_f_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut x: f64 = {
-            temporary!(__tmp_13: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_15: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, x_);
                 temporary!(
-                    __tmp_13,
+                    __tmp_15,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_13.as_pointer(),
+                        __tmp_15.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::m(LvalueRef::bind(
                                 (param).clone(),
@@ -4329,17 +4392,17 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_13.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_15.as_pointer() ) , )
             }
         };
         let mut y: f64 = {
-            temporary!(__tmp_14: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_16: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, y_);
                 temporary!(
-                    __tmp_14,
+                    __tmp_16,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_14.as_pointer(),
+                        __tmp_16.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -4348,7 +4411,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_14.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_16.as_pointer() ) , )
             }
         };
         return {
@@ -4398,9 +4461,33 @@ pub struct std_student_t_distribution_double_ {
 }
 impl std_student_t_distribution_double_ {
     pub fn constructor_2(this: Ptr<Self>, mut n: f64) {
-        std_student_t_distribution___param_type::constructor_2(field_ptr!(this, param_), n);
+        {
+            temporary!(__tmp_17: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_student_t_distribution_double_::constructor_3(
+                this.clone(),
+                LvalueRef::bind(temporary!(
+                    __tmp_17,
+                    std_student_t_distribution___param_type::constructor_2(
+                        __tmp_17.as_pointer(),
+                        n
+                    )
+                )),
+            )
+        };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        param: LvalueRef<Const<std_student_t_distribution___param_type>>,
+    ) {
+        let param = param.const_cast();
+        field!(this, param_).write(param.read());
         std_normal_distribution_double_::constructor_1(field_ptr!(this, normal_));
-        std_gamma_distribution_double_::constructor_1(field_ptr!(this, gamma_));
+        std_gamma_distribution_double_::constructor_2(
+            field_ptr!(this, gamma_),
+            ({ std_student_t_distribution___param_type::n(LvalueRef::bind((param).clone())) })
+                / 2_f64,
+            2_f64,
+        );
     }
     pub fn operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_(
         this: LvalueRef<Self>,
@@ -4444,13 +4531,13 @@ impl std_student_t_distribution_double_ {
             std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , )
         };
         let mut y: f64 = {
-            temporary!(__tmp_15: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_18: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_15,
+                    __tmp_18,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_15.as_pointer(),
+                        __tmp_18.as_pointer(),
                         ({
                             std_student_t_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -4459,7 +4546,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_15.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_18.as_pointer() ) , )
             }
         };
         return { x } * {
@@ -4480,13 +4567,13 @@ impl std_student_t_distribution_double_ {
             std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , )
         };
         let mut y: f64 = {
-            temporary!(__tmp_16: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_19: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_16,
+                    __tmp_19,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_16.as_pointer(),
+                        __tmp_19.as_pointer(),
                         ({
                             std_student_t_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -4495,7 +4582,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_16.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_19.as_pointer() ) , )
             }
         };
         return { x } * {
@@ -4516,13 +4603,13 @@ impl std_student_t_distribution_double_ {
             std_normal_distribution_double_ :: operator_call_11_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , )
         };
         let mut y: f64 = {
-            temporary!(__tmp_17: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_20: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_17,
+                    __tmp_20,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_17.as_pointer(),
+                        __tmp_20.as_pointer(),
                         ({
                             std_student_t_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -4531,7 +4618,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_17.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_20.as_pointer() ) , )
             }
         };
         return { x } * {
@@ -4620,7 +4707,7 @@ impl std_weibull_distribution_double_ {
         let param = param.const_cast();
         return { { std_weibull_distribution___param_type::b(LvalueRef::bind((param).clone())) } }
             * {
-                (-(1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln()).powf(
+                (-(1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln()).powf(
                     1_f64
                         / ({
                             std_weibull_distribution___param_type::a(LvalueRef::bind(
@@ -4640,7 +4727,7 @@ impl std_weibull_distribution_double_ {
         let param = param.const_cast();
         return { { std_weibull_distribution___param_type::b(LvalueRef::bind((param).clone())) } }
             * {
-                (-(1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln()).powf(
+                (-(1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln()).powf(
                     1_f64
                         / ({
                             std_weibull_distribution___param_type::a(LvalueRef::bind(
@@ -4660,7 +4747,7 @@ impl std_weibull_distribution_double_ {
         let param = param.const_cast();
         return { { std_weibull_distribution___param_type::b(LvalueRef::bind((param).clone())) } }
             * {
-                (-(1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln()).powf(
+                (-(1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln()).powf(
                     1_f64
                         / ({
                             std_weibull_distribution___param_type::a(LvalueRef::bind(
@@ -4753,7 +4840,7 @@ impl std_extreme_value_distribution_double_ {
         } - {
             ({
                 { std_extreme_value_distribution___param_type::b(LvalueRef::bind((param).clone())) }
-            } * { (-(1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln()).ln() })
+            } * { (-(1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln()).ln() })
         };
     }
     pub fn operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_(
@@ -4769,7 +4856,7 @@ impl std_extreme_value_distribution_double_ {
         } - {
             ({
                 { std_extreme_value_distribution___param_type::b(LvalueRef::bind((param).clone())) }
-            } * { (-(1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln()).ln() })
+            } * { (-(1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln()).ln() })
         };
     }
     pub fn operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_(
@@ -4785,7 +4872,7 @@ impl std_extreme_value_distribution_double_ {
         } - {
             ({
                 { std_extreme_value_distribution___param_type::b(LvalueRef::bind((param).clone())) }
-            } * { (-(1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln()).ln() })
+            } * { (-(1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln()).ln() })
         };
     }
 }
@@ -4865,7 +4952,7 @@ impl std_geometric_distribution_int_ {
         let mut __do_while = true;
         'loop_: while __do_while || (result >= end) {
             __do_while = false;
-            result = ({ (1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln() } / {
+            result = ({ (1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln() } / {
                 (1_f64
                     - ({
                         std_geometric_distribution___param_type::p(LvalueRef::bind((param).clone()))
@@ -4890,7 +4977,7 @@ impl std_geometric_distribution_int_ {
         let mut __do_while = true;
         'loop_: while __do_while || (result >= end) {
             __do_while = false;
-            result = ({ (1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln() } / {
+            result = ({ (1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln() } / {
                 (1_f64
                     - ({
                         std_geometric_distribution___param_type::p(LvalueRef::bind((param).clone()))
@@ -4915,7 +5002,7 @@ impl std_geometric_distribution_int_ {
         let mut __do_while = true;
         'loop_: while __do_while || (result >= end) {
             __do_while = false;
-            result = ({ (1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln() } / {
+            result = ({ (1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln() } / {
                 (1_f64
                     - ({
                         std_geometric_distribution___param_type::p(LvalueRef::bind((param).clone()))
@@ -5006,9 +5093,9 @@ impl std_poisson_distribution_int_ {
         if mean < 12_f64 {
             let mut end: f64 = (-mean).exp();
             let mut count: i32 = 0;
-            let mut product: f64 = { __canonical_76(LvalueRef::bind((g).clone())) };
+            let mut product: f64 = { __canonical_77(LvalueRef::bind((g).clone())) };
             'loop_: while product > end {
-                product *= { __canonical_76(LvalueRef::bind((g).clone())) };
+                product *= { __canonical_77(LvalueRef::bind((g).clone())) };
                 count.prefix_inc();
             }
             return count;
@@ -5032,8 +5119,8 @@ impl std_poisson_distribution_int_ {
         let mut naf: f64 = (1_f64 - (2.220446049250313e-16_f64 as f64)) / 2_f64;
         let mut end: f64 = ((<i32>::MAX) as f64) + naf;
         'loop_: while true {
-            let mut u: f64 = { c } * { { __canonical_76(LvalueRef::bind((g).clone())) } };
-            let mut e: f64 = -(1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln();
+            let mut u: f64 = { c } * { { __canonical_77(LvalueRef::bind((g).clone())) } };
+            let mut e: f64 = -(1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln();
             let mut w: f64 = 0_f64;
             let mut x: f64 = 0_f64;
             if u <= c1 {
@@ -5063,7 +5150,7 @@ impl std_poisson_distribution_int_ {
                 x = 1_f64;
                 w = inverse_78;
             } else {
-                let mut v: f64 = -(1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln();
+                let mut v: f64 = -(1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln();
                 let mut y: f64 = d + (((v * 2_f64) * cx) / d);
                 x = (y).ceil();
                 w = (-d * inverse_cx) * (1_f64 + (y / 2_f64));
@@ -5090,9 +5177,9 @@ impl std_poisson_distribution_int_ {
         if mean < 12_f64 {
             let mut end: f64 = (-mean).exp();
             let mut count: i32 = 0;
-            let mut product: f64 = { __canonical_78(LvalueRef::bind((g).clone())) };
+            let mut product: f64 = { __canonical_79(LvalueRef::bind((g).clone())) };
             'loop_: while product > end {
-                product *= { __canonical_78(LvalueRef::bind((g).clone())) };
+                product *= { __canonical_79(LvalueRef::bind((g).clone())) };
                 count.prefix_inc();
             }
             return count;
@@ -5116,8 +5203,8 @@ impl std_poisson_distribution_int_ {
         let mut naf: f64 = (1_f64 - (2.220446049250313e-16_f64 as f64)) / 2_f64;
         let mut end: f64 = ((<i32>::MAX) as f64) + naf;
         'loop_: while true {
-            let mut u: f64 = { c } * { { __canonical_78(LvalueRef::bind((g).clone())) } };
-            let mut e: f64 = -(1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln();
+            let mut u: f64 = { c } * { { __canonical_79(LvalueRef::bind((g).clone())) } };
+            let mut e: f64 = -(1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln();
             let mut w: f64 = 0_f64;
             let mut x: f64 = 0_f64;
             if u <= c1 {
@@ -5147,7 +5234,7 @@ impl std_poisson_distribution_int_ {
                 x = 1_f64;
                 w = inverse_78;
             } else {
-                let mut v: f64 = -(1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln();
+                let mut v: f64 = -(1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln();
                 let mut y: f64 = d + (((v * 2_f64) * cx) / d);
                 x = (y).ceil();
                 w = (-d * inverse_cx) * (1_f64 + (y / 2_f64));
@@ -5174,9 +5261,9 @@ impl std_poisson_distribution_int_ {
         if mean < 12_f64 {
             let mut end: f64 = (-mean).exp();
             let mut count: i32 = 0;
-            let mut product: f64 = { __canonical_80(LvalueRef::bind((g).clone())) };
+            let mut product: f64 = { __canonical_81(LvalueRef::bind((g).clone())) };
             'loop_: while product > end {
-                product *= { __canonical_80(LvalueRef::bind((g).clone())) };
+                product *= { __canonical_81(LvalueRef::bind((g).clone())) };
                 count.prefix_inc();
             }
             return count;
@@ -5200,8 +5287,8 @@ impl std_poisson_distribution_int_ {
         let mut naf: f64 = (1_f64 - (2.220446049250313e-16_f64 as f64)) / 2_f64;
         let mut end: f64 = ((<i32>::MAX) as f64) + naf;
         'loop_: while true {
-            let mut u: f64 = { c } * { { __canonical_80(LvalueRef::bind((g).clone())) } };
-            let mut e: f64 = -(1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln();
+            let mut u: f64 = { c } * { { __canonical_81(LvalueRef::bind((g).clone())) } };
+            let mut e: f64 = -(1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln();
             let mut w: f64 = 0_f64;
             let mut x: f64 = 0_f64;
             if u <= c1 {
@@ -5231,7 +5318,7 @@ impl std_poisson_distribution_int_ {
                 x = 1_f64;
                 w = inverse_78;
             } else {
-                let mut v: f64 = -(1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln();
+                let mut v: f64 = -(1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln();
                 let mut y: f64 = d + (((v * 2_f64) * cx) / d);
                 x = (y).ceil();
                 w = (-d * inverse_cx) * (1_f64 + (y / 2_f64));
@@ -5340,7 +5427,7 @@ impl std_binomial_distribution_int_ {
         'loop_: while { count } != {
             { std_binomial_distribution___param_type::t(LvalueRef::bind((param).clone())) }
         } {
-            sum += { -(1_f64 - ({ __canonical_76(LvalueRef::bind((g).clone())) })).ln() } / {
+            sum += { -(1_f64 - ({ __canonical_77(LvalueRef::bind((g).clone())) })).ln() } / {
                 ({
                     { std_binomial_distribution___param_type::t(LvalueRef::bind((param).clone())) }
                 } - { count }) as f64
@@ -5384,7 +5471,7 @@ impl std_binomial_distribution_int_ {
         'loop_: while { count } != {
             { std_binomial_distribution___param_type::t(LvalueRef::bind((param).clone())) }
         } {
-            sum += { -(1_f64 - ({ __canonical_78(LvalueRef::bind((g).clone())) })).ln() } / {
+            sum += { -(1_f64 - ({ __canonical_79(LvalueRef::bind((g).clone())) })).ln() } / {
                 ({
                     { std_binomial_distribution___param_type::t(LvalueRef::bind((param).clone())) }
                 } - { count }) as f64
@@ -5428,7 +5515,7 @@ impl std_binomial_distribution_int_ {
         'loop_: while { count } != {
             { std_binomial_distribution___param_type::t(LvalueRef::bind((param).clone())) }
         } {
-            sum += { -(1_f64 - ({ __canonical_80(LvalueRef::bind((g).clone())) })).ln() } / {
+            sum += { -(1_f64 - ({ __canonical_81(LvalueRef::bind((g).clone())) })).ln() } / {
                 ({
                     { std_binomial_distribution___param_type::t(LvalueRef::bind((param).clone())) }
                 } - { count }) as f64
@@ -5488,12 +5575,44 @@ pub struct std_negative_binomial_distribution_int_ {
 }
 impl std_negative_binomial_distribution_int_ {
     pub fn constructor_2(this: Ptr<Self>, mut k: i32, mut p: f64) {
-        std_negative_binomial_distribution___param_type::constructor_2(
-            field_ptr!(this, param_),
-            k,
-            p,
+        {
+            temporary!(__tmp_21: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_negative_binomial_distribution_int_::constructor_3(
+                this.clone(),
+                LvalueRef::bind(temporary!(
+                    __tmp_21,
+                    std_negative_binomial_distribution___param_type::constructor_2(
+                        __tmp_21.as_pointer(),
+                        k,
+                        p
+                    )
+                )),
+            )
+        };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        param: LvalueRef<Const<std_negative_binomial_distribution___param_type>>,
+    ) {
+        let param = param.const_cast();
+        field!(this, param_).write(param.read());
+        std_gamma_distribution_double_::constructor_2(
+            field_ptr!(this, gamma_),
+            ({
+                std_negative_binomial_distribution___param_type::k(LvalueRef::bind((param).clone()))
+            }) as f64,
+            (1_f64
+                - ({
+                    std_negative_binomial_distribution___param_type::p(LvalueRef::bind(
+                        (param).clone(),
+                    ))
+                }))
+                / ({
+                    std_negative_binomial_distribution___param_type::p(LvalueRef::bind(
+                        (param).clone(),
+                    ))
+                }),
         );
-        std_gamma_distribution_double_::constructor_1(field_ptr!(this, gamma_));
     }
     pub fn operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_(
         this: LvalueRef<Self>,
@@ -5534,13 +5653,13 @@ impl std_negative_binomial_distribution_int_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut mean: f64 = {
-            temporary!(__tmp_18: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_22: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_18,
+                    __tmp_22,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_18.as_pointer(),
+                        __tmp_22.as_pointer(),
                         ({
                             std_negative_binomial_distribution___param_type::k(LvalueRef::bind(
                                 (param).clone(),
@@ -5559,7 +5678,7 @@ impl std_negative_binomial_distribution_int_ {
                             })
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_18.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_22.as_pointer() ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));
@@ -5576,13 +5695,13 @@ impl std_negative_binomial_distribution_int_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut mean: f64 = {
-            temporary!(__tmp_19: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_23: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_19,
+                    __tmp_23,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_19.as_pointer(),
+                        __tmp_23.as_pointer(),
                         ({
                             std_negative_binomial_distribution___param_type::k(LvalueRef::bind(
                                 (param).clone(),
@@ -5601,7 +5720,7 @@ impl std_negative_binomial_distribution_int_ {
                             })
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_19.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_23.as_pointer() ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));
@@ -5618,13 +5737,13 @@ impl std_negative_binomial_distribution_int_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut mean: f64 = {
-            temporary!(__tmp_20: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_24: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_20,
+                    __tmp_24,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_20.as_pointer(),
+                        __tmp_24.as_pointer(),
                         ({
                             std_negative_binomial_distribution___param_type::k(LvalueRef::bind(
                                 (param).clone(),
@@ -5643,7 +5762,7 @@ impl std_negative_binomial_distribution_int_ {
                             })
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_20.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_24.as_pointer() ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));
@@ -5756,11 +5875,11 @@ impl std_discrete_distribution_int_ {
     pub fn constructor_3(this: Ptr<Self>, weights: ParameterObject<CxxInitializerList<f64>>) {
         let weights = weights.as_pointer();
         {
-            temporary!(__tmp_21: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_25: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_discrete_distribution___param_type::constructor_3(
                 field_ptr!(this, param_),
                 ParameterObject::bind(temporary!(
-                    __tmp_21 = Rc::new(RefCell::new((*weights.upgrade().deref()).clone()))
+                    __tmp_25 = Rc::new(RefCell::new((*weights.upgrade().deref()).clone()))
                 )),
             )
         };
@@ -5816,7 +5935,7 @@ impl std_discrete_distribution_int_ {
         if (*sums.upgrade().deref()).empty() {
             return 0;
         }
-        let mut p: f64 = { __canonical_76(LvalueRef::bind((g).clone())) };
+        let mut p: f64 = { __canonical_77(LvalueRef::bind((g).clone())) };
         let mut i: usize = 0_usize;
         'loop_: while { ({ (*sums.upgrade().deref()).element(i) }).read() } < { p } {
             i.prefix_inc();
@@ -5837,7 +5956,7 @@ impl std_discrete_distribution_int_ {
         if (*sums.upgrade().deref()).empty() {
             return 0;
         }
-        let mut p: f64 = { __canonical_78(LvalueRef::bind((g).clone())) };
+        let mut p: f64 = { __canonical_79(LvalueRef::bind((g).clone())) };
         let mut i: usize = 0_usize;
         'loop_: while { ({ (*sums.upgrade().deref()).element(i) }).read() } < { p } {
             i.prefix_inc();
@@ -5858,7 +5977,7 @@ impl std_discrete_distribution_int_ {
         if (*sums.upgrade().deref()).empty() {
             return 0;
         }
-        let mut p: f64 = { __canonical_80(LvalueRef::bind((g).clone())) };
+        let mut p: f64 = { __canonical_81(LvalueRef::bind((g).clone())) };
         let mut i: usize = 0_usize;
         'loop_: while { ({ (*sums.upgrade().deref()).element(i) }).read() } < { p } {
             i.prefix_inc();
@@ -5866,7 +5985,7 @@ impl std_discrete_distribution_int_ {
         return i as i32;
     }
 }
-pub fn show_85(
+pub fn show_87(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -5890,7 +6009,7 @@ pub fn show_85(
     }
     printf!(b"\n");
 }
-pub fn show_86(
+pub fn show_88(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_unsigned_short_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -5914,7 +6033,7 @@ pub fn show_86(
     }
     printf!(b"\n");
 }
-pub fn show_87(
+pub fn show_89(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_long_long_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -5938,7 +6057,7 @@ pub fn show_87(
     }
     printf!(b"\n");
 }
-pub fn show_88(
+pub fn show_90(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_unsigned_long_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -5962,7 +6081,7 @@ pub fn show_88(
     }
     printf!(b"\n");
 }
-pub fn show_89(
+pub fn show_91(
     mut name: Ptr<i8>,
     d: std_uniform_real_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -5986,7 +6105,7 @@ pub fn show_89(
     }
     printf!(b"\n");
 }
-pub fn show_90(
+pub fn show_92(
     mut name: Ptr<i8>,
     d: std_uniform_real_distribution_float_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6010,7 +6129,7 @@ pub fn show_90(
     }
     printf!(b"\n");
 }
-pub fn show_91(
+pub fn show_93(
     mut name: Ptr<i8>,
     d: std_exponential_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6034,7 +6153,7 @@ pub fn show_91(
     }
     printf!(b"\n");
 }
-pub fn show_92(
+pub fn show_94(
     mut name: Ptr<i8>,
     d: std_normal_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6058,7 +6177,7 @@ pub fn show_92(
     }
     printf!(b"\n");
 }
-pub fn show_93(
+pub fn show_95(
     mut name: Ptr<i8>,
     d: std_normal_distribution_float_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6082,7 +6201,7 @@ pub fn show_93(
     }
     printf!(b"\n");
 }
-pub fn show_94(
+pub fn show_96(
     mut name: Ptr<i8>,
     d: std_lognormal_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6106,7 +6225,7 @@ pub fn show_94(
     }
     printf!(b"\n");
 }
-pub fn show_95(
+pub fn show_97(
     mut name: Ptr<i8>,
     d: std_gamma_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6130,7 +6249,7 @@ pub fn show_95(
     }
     printf!(b"\n");
 }
-pub fn show_96(
+pub fn show_98(
     mut name: Ptr<i8>,
     d: std_chi_squared_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6154,7 +6273,7 @@ pub fn show_96(
     }
     printf!(b"\n");
 }
-pub fn show_97(
+pub fn show_99(
     mut name: Ptr<i8>,
     d: std_cauchy_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6178,7 +6297,7 @@ pub fn show_97(
     }
     printf!(b"\n");
 }
-pub fn show_98(
+pub fn show_100(
     mut name: Ptr<i8>,
     d: std_fisher_f_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6202,7 +6321,7 @@ pub fn show_98(
     }
     printf!(b"\n");
 }
-pub fn show_99(
+pub fn show_101(
     mut name: Ptr<i8>,
     d: std_student_t_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6226,7 +6345,7 @@ pub fn show_99(
     }
     printf!(b"\n");
 }
-pub fn show_100(
+pub fn show_102(
     mut name: Ptr<i8>,
     d: std_weibull_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6250,7 +6369,7 @@ pub fn show_100(
     }
     printf!(b"\n");
 }
-pub fn show_101(
+pub fn show_103(
     mut name: Ptr<i8>,
     d: std_extreme_value_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6274,7 +6393,7 @@ pub fn show_101(
     }
     printf!(b"\n");
 }
-pub fn show_102(
+pub fn show_104(
     mut name: Ptr<i8>,
     d: std_geometric_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6298,7 +6417,7 @@ pub fn show_102(
     }
     printf!(b"\n");
 }
-pub fn show_103(
+pub fn show_105(
     mut name: Ptr<i8>,
     d: std_poisson_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6322,7 +6441,7 @@ pub fn show_103(
     }
     printf!(b"\n");
 }
-pub fn show_104(
+pub fn show_106(
     mut name: Ptr<i8>,
     d: std_binomial_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6346,7 +6465,7 @@ pub fn show_104(
     }
     printf!(b"\n");
 }
-pub fn show_105(
+pub fn show_107(
     mut name: Ptr<i8>,
     d: std_negative_binomial_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6370,7 +6489,7 @@ pub fn show_105(
     }
     printf!(b"\n");
 }
-pub fn show_106(
+pub fn show_108(
     mut name: Ptr<i8>,
     d: ParameterObject<std_discrete_distribution_int_>,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6394,7 +6513,7 @@ pub fn show_106(
     }
     printf!(b"\n");
 }
-pub fn show_107(
+pub fn show_109(
     mut name: Ptr<i8>,
     d: std_bernoulli_distribution,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -6418,7 +6537,7 @@ pub fn show_107(
     }
     printf!(b"\n");
 }
-pub fn show_108(
+pub fn show_110(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6442,7 +6561,7 @@ pub fn show_108(
     }
     printf!(b"\n");
 }
-pub fn show_109(
+pub fn show_111(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_unsigned_short_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6466,7 +6585,7 @@ pub fn show_109(
     }
     printf!(b"\n");
 }
-pub fn show_110(
+pub fn show_112(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_long_long_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6490,7 +6609,7 @@ pub fn show_110(
     }
     printf!(b"\n");
 }
-pub fn show_111(
+pub fn show_113(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_unsigned_long_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6514,7 +6633,7 @@ pub fn show_111(
     }
     printf!(b"\n");
 }
-pub fn show_112(
+pub fn show_114(
     mut name: Ptr<i8>,
     d: std_uniform_real_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6538,7 +6657,7 @@ pub fn show_112(
     }
     printf!(b"\n");
 }
-pub fn show_113(
+pub fn show_115(
     mut name: Ptr<i8>,
     d: std_uniform_real_distribution_float_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6562,7 +6681,7 @@ pub fn show_113(
     }
     printf!(b"\n");
 }
-pub fn show_114(
+pub fn show_116(
     mut name: Ptr<i8>,
     d: std_exponential_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6586,7 +6705,7 @@ pub fn show_114(
     }
     printf!(b"\n");
 }
-pub fn show_115(
+pub fn show_117(
     mut name: Ptr<i8>,
     d: std_normal_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6610,7 +6729,7 @@ pub fn show_115(
     }
     printf!(b"\n");
 }
-pub fn show_116(
+pub fn show_118(
     mut name: Ptr<i8>,
     d: std_normal_distribution_float_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6634,7 +6753,7 @@ pub fn show_116(
     }
     printf!(b"\n");
 }
-pub fn show_117(
+pub fn show_119(
     mut name: Ptr<i8>,
     d: std_lognormal_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6658,7 +6777,7 @@ pub fn show_117(
     }
     printf!(b"\n");
 }
-pub fn show_118(
+pub fn show_120(
     mut name: Ptr<i8>,
     d: std_gamma_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6682,7 +6801,7 @@ pub fn show_118(
     }
     printf!(b"\n");
 }
-pub fn show_119(
+pub fn show_121(
     mut name: Ptr<i8>,
     d: std_chi_squared_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6706,7 +6825,7 @@ pub fn show_119(
     }
     printf!(b"\n");
 }
-pub fn show_120(
+pub fn show_122(
     mut name: Ptr<i8>,
     d: std_cauchy_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6730,7 +6849,7 @@ pub fn show_120(
     }
     printf!(b"\n");
 }
-pub fn show_121(
+pub fn show_123(
     mut name: Ptr<i8>,
     d: std_fisher_f_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6754,7 +6873,7 @@ pub fn show_121(
     }
     printf!(b"\n");
 }
-pub fn show_122(
+pub fn show_124(
     mut name: Ptr<i8>,
     d: std_student_t_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6778,7 +6897,7 @@ pub fn show_122(
     }
     printf!(b"\n");
 }
-pub fn show_123(
+pub fn show_125(
     mut name: Ptr<i8>,
     d: std_weibull_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6802,7 +6921,7 @@ pub fn show_123(
     }
     printf!(b"\n");
 }
-pub fn show_124(
+pub fn show_126(
     mut name: Ptr<i8>,
     d: std_extreme_value_distribution_double_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6826,7 +6945,7 @@ pub fn show_124(
     }
     printf!(b"\n");
 }
-pub fn show_125(
+pub fn show_127(
     mut name: Ptr<i8>,
     d: std_geometric_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6850,7 +6969,7 @@ pub fn show_125(
     }
     printf!(b"\n");
 }
-pub fn show_126(
+pub fn show_128(
     mut name: Ptr<i8>,
     d: std_poisson_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6874,7 +6993,7 @@ pub fn show_126(
     }
     printf!(b"\n");
 }
-pub fn show_127(
+pub fn show_129(
     mut name: Ptr<i8>,
     d: std_binomial_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6898,7 +7017,7 @@ pub fn show_127(
     }
     printf!(b"\n");
 }
-pub fn show_128(
+pub fn show_130(
     mut name: Ptr<i8>,
     d: std_negative_binomial_distribution_int_,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6922,7 +7041,7 @@ pub fn show_128(
     }
     printf!(b"\n");
 }
-pub fn show_129(
+pub fn show_131(
     mut name: Ptr<i8>,
     d: ParameterObject<std_discrete_distribution_int_>,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6946,7 +7065,7 @@ pub fn show_129(
     }
     printf!(b"\n");
 }
-pub fn show_130(
+pub fn show_132(
     mut name: Ptr<i8>,
     d: std_bernoulli_distribution,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -6970,7 +7089,7 @@ pub fn show_130(
     }
     printf!(b"\n");
 }
-pub fn show_131(
+pub fn show_133(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_int_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -6994,7 +7113,7 @@ pub fn show_131(
     }
     printf!(b"\n");
 }
-pub fn show_132(
+pub fn show_134(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_unsigned_short_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7018,7 +7137,7 @@ pub fn show_132(
     }
     printf!(b"\n");
 }
-pub fn show_133(
+pub fn show_135(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_long_long_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7042,7 +7161,7 @@ pub fn show_133(
     }
     printf!(b"\n");
 }
-pub fn show_134(
+pub fn show_136(
     mut name: Ptr<i8>,
     d: std_uniform_int_distribution_unsigned_long_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7066,7 +7185,7 @@ pub fn show_134(
     }
     printf!(b"\n");
 }
-pub fn show_135(
+pub fn show_137(
     mut name: Ptr<i8>,
     d: std_uniform_real_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7090,7 +7209,7 @@ pub fn show_135(
     }
     printf!(b"\n");
 }
-pub fn show_136(
+pub fn show_138(
     mut name: Ptr<i8>,
     d: std_uniform_real_distribution_float_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7114,7 +7233,7 @@ pub fn show_136(
     }
     printf!(b"\n");
 }
-pub fn show_137(
+pub fn show_139(
     mut name: Ptr<i8>,
     d: std_exponential_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7138,7 +7257,7 @@ pub fn show_137(
     }
     printf!(b"\n");
 }
-pub fn show_138(
+pub fn show_140(
     mut name: Ptr<i8>,
     d: std_normal_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7162,7 +7281,7 @@ pub fn show_138(
     }
     printf!(b"\n");
 }
-pub fn show_139(
+pub fn show_141(
     mut name: Ptr<i8>,
     d: std_normal_distribution_float_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7186,7 +7305,7 @@ pub fn show_139(
     }
     printf!(b"\n");
 }
-pub fn show_140(
+pub fn show_142(
     mut name: Ptr<i8>,
     d: std_lognormal_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7210,7 +7329,7 @@ pub fn show_140(
     }
     printf!(b"\n");
 }
-pub fn show_141(
+pub fn show_143(
     mut name: Ptr<i8>,
     d: std_gamma_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7234,7 +7353,7 @@ pub fn show_141(
     }
     printf!(b"\n");
 }
-pub fn show_142(
+pub fn show_144(
     mut name: Ptr<i8>,
     d: std_chi_squared_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7258,7 +7377,7 @@ pub fn show_142(
     }
     printf!(b"\n");
 }
-pub fn show_143(
+pub fn show_145(
     mut name: Ptr<i8>,
     d: std_cauchy_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7282,7 +7401,7 @@ pub fn show_143(
     }
     printf!(b"\n");
 }
-pub fn show_144(
+pub fn show_146(
     mut name: Ptr<i8>,
     d: std_fisher_f_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7306,7 +7425,7 @@ pub fn show_144(
     }
     printf!(b"\n");
 }
-pub fn show_145(
+pub fn show_147(
     mut name: Ptr<i8>,
     d: std_student_t_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7330,7 +7449,7 @@ pub fn show_145(
     }
     printf!(b"\n");
 }
-pub fn show_146(
+pub fn show_148(
     mut name: Ptr<i8>,
     d: std_weibull_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7354,7 +7473,7 @@ pub fn show_146(
     }
     printf!(b"\n");
 }
-pub fn show_147(
+pub fn show_149(
     mut name: Ptr<i8>,
     d: std_extreme_value_distribution_double_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7378,7 +7497,7 @@ pub fn show_147(
     }
     printf!(b"\n");
 }
-pub fn show_148(
+pub fn show_150(
     mut name: Ptr<i8>,
     d: std_geometric_distribution_int_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7402,7 +7521,7 @@ pub fn show_148(
     }
     printf!(b"\n");
 }
-pub fn show_149(
+pub fn show_151(
     mut name: Ptr<i8>,
     d: std_poisson_distribution_int_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7426,7 +7545,7 @@ pub fn show_149(
     }
     printf!(b"\n");
 }
-pub fn show_150(
+pub fn show_152(
     mut name: Ptr<i8>,
     d: std_binomial_distribution_int_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7450,7 +7569,7 @@ pub fn show_150(
     }
     printf!(b"\n");
 }
-pub fn show_151(
+pub fn show_153(
     mut name: Ptr<i8>,
     d: std_negative_binomial_distribution_int_,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7474,7 +7593,7 @@ pub fn show_151(
     }
     printf!(b"\n");
 }
-pub fn show_152(
+pub fn show_154(
     mut name: Ptr<i8>,
     d: ParameterObject<std_discrete_distribution_int_>,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7498,7 +7617,7 @@ pub fn show_152(
     }
     printf!(b"\n");
 }
-pub fn show_153(
+pub fn show_155(
     mut name: Ptr<i8>,
     d: std_bernoulli_distribution,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -7522,7 +7641,7 @@ pub fn show_153(
     }
     printf!(b"\n");
 }
-pub fn engines_154(mut name: Ptr<i8>) {
+pub fn engines_156(mut name: Ptr<i8>) {
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(77_u64 ));
@@ -7546,7 +7665,7 @@ pub fn engines_154(mut name: Ptr<i8>) {
         }
     );
 }
-pub fn engines_155(mut name: Ptr<i8>) {
+pub fn engines_157(mut name: Ptr<i8>) {
     object!(g, std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::constructor_1());
     std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::constructor_2(77_u64 ));
@@ -7570,7 +7689,7 @@ pub fn engines_155(mut name: Ptr<i8>) {
         }
     );
 }
-pub fn engines_156(mut name: Ptr<i8>) {
+pub fn engines_158(mut name: Ptr<i8>) {
     object!(
         g,
         std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::constructor_1()
@@ -7605,7 +7724,7 @@ pub fn engines_156(mut name: Ptr<i8>) {
         { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::max() }
     );
 }
-pub fn engines_157(mut name: Ptr<i8>) {
+pub fn engines_159(mut name: Ptr<i8>) {
     object!(
         g,
         std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::constructor_1()
@@ -7640,7 +7759,7 @@ pub fn engines_157(mut name: Ptr<i8>) {
         { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::max() }
     );
 }
-pub fn engines_158(mut name: Ptr<i8>) {
+pub fn engines_160(mut name: Ptr<i8>) {
     object!(
         g,
         std_subtract_with_carry_engine_unsigned_long__24__10__24_::constructor_1()
@@ -7675,7 +7794,7 @@ pub fn engines_158(mut name: Ptr<i8>) {
         { std_subtract_with_carry_engine_unsigned_long__24__10__24_::max() }
     );
 }
-pub fn engines_159(mut name: Ptr<i8>) {
+pub fn engines_161(mut name: Ptr<i8>) {
     object!(g, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::constructor_1());
     std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::constructor_3(77_u64 ));
@@ -7699,7 +7818,7 @@ pub fn engines_159(mut name: Ptr<i8>) {
         }
     );
 }
-pub fn engines_160(mut name: Ptr<i8>) {
+pub fn engines_162(mut name: Ptr<i8>) {
     object!(g, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::constructor_1());
     std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::constructor_3(77_u64 ));
@@ -7723,7 +7842,7 @@ pub fn engines_160(mut name: Ptr<i8>) {
         }
     );
 }
-pub fn engines_161(mut name: Ptr<i8>) {
+pub fn engines_163(mut name: Ptr<i8>) {
     object!(g, std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::constructor_1());
     std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(g .as_pointer() ) , ) ;
     object!(h, std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::constructor_3(77_u64 ));
@@ -7747,12 +7866,12 @@ pub fn engines_161(mut name: Ptr<i8>) {
         }
     );
 }
-pub fn all_162(
+pub fn all_164(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) {
     let g = g.as_pointer();
     {
-        show_85(
+        show_87(
             Ptr::<i8>::from_string_literal(b"uint"),
             {
                 let __v: Value<std_uniform_int_distribution_int_> =
@@ -7764,7 +7883,7 @@ pub fn all_162(
         )
     };
     {
-        show_86(
+        show_88(
             Ptr::<i8>::from_string_literal(b"u8"),
             {
                 let __v: Value<std_uniform_int_distribution_unsigned_short_> =
@@ -7780,7 +7899,7 @@ pub fn all_162(
         )
     };
     {
-        show_87(
+        show_89(
             Ptr::<i8>::from_string_literal(b"i64"),
             {
                 let __v: Value<std_uniform_int_distribution_long_long_> =
@@ -7789,34 +7908,6 @@ pub fn all_162(
                     __v.as_pointer(),
                     -1000000000000_i64,
                     1000000000000_i64,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_88(
-            Ptr::<i8>::from_string_literal(b"full"),
-            {
-                let __v: Value<std_uniform_int_distribution_unsigned_long_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_int_distribution_unsigned_long_::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_89(
-            Ptr::<i8>::from_string_literal(b"real"),
-            {
-                let __v: Value<std_uniform_real_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_real_distribution_double_::constructor_2(
-                    __v.as_pointer(),
-                    -1_i32 as f64,
-                    1_f64,
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
@@ -7825,6 +7916,34 @@ pub fn all_162(
     };
     {
         show_90(
+            Ptr::<i8>::from_string_literal(b"full"),
+            {
+                let __v: Value<std_uniform_int_distribution_unsigned_long_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_int_distribution_unsigned_long_::constructor_1(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_91(
+            Ptr::<i8>::from_string_literal(b"real"),
+            {
+                let __v: Value<std_uniform_real_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_real_distribution_double_::constructor_2(
+                    __v.as_pointer(),
+                    -1_i32 as f64,
+                    1_f64,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_92(
             Ptr::<i8>::from_string_literal(b"realf"),
             {
                 let __v: Value<std_uniform_real_distribution_float_> =
@@ -7836,7 +7955,7 @@ pub fn all_162(
         )
     };
     {
-        show_91(
+        show_93(
             Ptr::<i8>::from_string_literal(b"exp"),
             {
                 let __v: Value<std_exponential_distribution_double_> =
@@ -7848,7 +7967,7 @@ pub fn all_162(
         )
     };
     {
-        show_92(
+        show_94(
             Ptr::<i8>::from_string_literal(b"norm"),
             {
                 let __v: Value<std_normal_distribution_double_> =
@@ -7860,7 +7979,7 @@ pub fn all_162(
         )
     };
     {
-        show_93(
+        show_95(
             Ptr::<i8>::from_string_literal(b"normf"),
             {
                 let __v: Value<std_normal_distribution_float_> =
@@ -7872,7 +7991,7 @@ pub fn all_162(
         )
     };
     {
-        show_94(
+        show_96(
             Ptr::<i8>::from_string_literal(b"logn"),
             {
                 let __v: Value<std_lognormal_distribution_double_> =
@@ -7888,7 +8007,7 @@ pub fn all_162(
         )
     };
     {
-        show_95(
+        show_97(
             Ptr::<i8>::from_string_literal(b"gamma"),
             {
                 let __v: Value<std_gamma_distribution_double_> =
@@ -7900,7 +8019,7 @@ pub fn all_162(
         )
     };
     {
-        show_95(
+        show_97(
             Ptr::<i8>::from_string_literal(b"gamma2"),
             {
                 let __v: Value<std_gamma_distribution_double_> =
@@ -7912,7 +8031,7 @@ pub fn all_162(
         )
     };
     {
-        show_96(
+        show_98(
             Ptr::<i8>::from_string_literal(b"chi"),
             {
                 let __v: Value<std_chi_squared_distribution_double_> =
@@ -7924,7 +8043,7 @@ pub fn all_162(
         )
     };
     {
-        show_97(
+        show_99(
             Ptr::<i8>::from_string_literal(b"cauchy"),
             {
                 let __v: Value<std_cauchy_distribution_double_> =
@@ -7936,7 +8055,7 @@ pub fn all_162(
         )
     };
     {
-        show_98(
+        show_100(
             Ptr::<i8>::from_string_literal(b"fisher"),
             {
                 let __v: Value<std_fisher_f_distribution_double_> =
@@ -7948,7 +8067,7 @@ pub fn all_162(
         )
     };
     {
-        show_99(
+        show_101(
             Ptr::<i8>::from_string_literal(b"student"),
             {
                 let __v: Value<std_student_t_distribution_double_> =
@@ -7960,7 +8079,7 @@ pub fn all_162(
         )
     };
     {
-        show_100(
+        show_102(
             Ptr::<i8>::from_string_literal(b"weibull"),
             {
                 let __v: Value<std_weibull_distribution_double_> =
@@ -7972,7 +8091,7 @@ pub fn all_162(
         )
     };
     {
-        show_101(
+        show_103(
             Ptr::<i8>::from_string_literal(b"ev"),
             {
                 let __v: Value<std_extreme_value_distribution_double_> =
@@ -7988,7 +8107,7 @@ pub fn all_162(
         )
     };
     {
-        show_102(
+        show_104(
             Ptr::<i8>::from_string_literal(b"geo"),
             {
                 let __v: Value<std_geometric_distribution_int_> =
@@ -8000,7 +8119,7 @@ pub fn all_162(
         )
     };
     {
-        show_103(
+        show_105(
             Ptr::<i8>::from_string_literal(b"poisson"),
             {
                 let __v: Value<std_poisson_distribution_int_> =
@@ -8012,7 +8131,7 @@ pub fn all_162(
         )
     };
     {
-        show_103(
+        show_105(
             Ptr::<i8>::from_string_literal(b"poisson2"),
             {
                 let __v: Value<std_poisson_distribution_int_> =
@@ -8024,7 +8143,7 @@ pub fn all_162(
         )
     };
     {
-        show_104(
+        show_106(
             Ptr::<i8>::from_string_literal(b"binom"),
             {
                 let __v: Value<std_binomial_distribution_int_> =
@@ -8036,7 +8155,7 @@ pub fn all_162(
         )
     };
     {
-        show_105(
+        show_107(
             Ptr::<i8>::from_string_literal(b"negb"),
             {
                 let __v: Value<std_negative_binomial_distribution_int_> =
@@ -8052,18 +8171,18 @@ pub fn all_162(
         )
     };
     {
-        temporary!(__tmp_24: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_23: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_22: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_27: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_26: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_22,
+                __tmp_26,
                 std_discrete_distribution_int_::constructor_3(
-                    __tmp_22.as_pointer(),
+                    __tmp_26.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_23 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        __tmp_27 = Rc::new(RefCell::new(CxxInitializerList::new(
                             temporary!(
-                                __tmp_24 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                __tmp_28 = Rc::new(RefCell::new(Box::<[_]>::from([
                                     1_f64, 5_f64, 2_f64, 0_f64, 3_f64,
                                 ])))
                             )
@@ -8073,15 +8192,15 @@ pub fn all_162(
                     ))
                 )
             );
-            show_106(
+            show_108(
                 Ptr::<i8>::from_string_literal(b"disc"),
-                ParameterObject::bind(__tmp_22.as_pointer()),
+                ParameterObject::bind(__tmp_26.as_pointer()),
                 LvalueRef::bind((g).clone()),
             )
         }
     };
     {
-        show_107(
+        show_109(
             Ptr::<i8>::from_string_literal(b"bern"),
             {
                 let __v: Value<std_bernoulli_distribution> =
@@ -8093,12 +8212,12 @@ pub fn all_162(
         )
     };
 }
-pub fn all_163(
+pub fn all_165(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
 ) {
     let g = g.as_pointer();
     {
-        show_108(
+        show_110(
             Ptr::<i8>::from_string_literal(b"uint"),
             {
                 let __v: Value<std_uniform_int_distribution_int_> =
@@ -8110,7 +8229,7 @@ pub fn all_163(
         )
     };
     {
-        show_109(
+        show_111(
             Ptr::<i8>::from_string_literal(b"u8"),
             {
                 let __v: Value<std_uniform_int_distribution_unsigned_short_> =
@@ -8126,7 +8245,7 @@ pub fn all_163(
         )
     };
     {
-        show_110(
+        show_112(
             Ptr::<i8>::from_string_literal(b"i64"),
             {
                 let __v: Value<std_uniform_int_distribution_long_long_> =
@@ -8135,34 +8254,6 @@ pub fn all_163(
                     __v.as_pointer(),
                     -1000000000000_i64,
                     1000000000000_i64,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_111(
-            Ptr::<i8>::from_string_literal(b"full"),
-            {
-                let __v: Value<std_uniform_int_distribution_unsigned_long_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_int_distribution_unsigned_long_::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_112(
-            Ptr::<i8>::from_string_literal(b"real"),
-            {
-                let __v: Value<std_uniform_real_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_real_distribution_double_::constructor_2(
-                    __v.as_pointer(),
-                    -1_i32 as f64,
-                    1_f64,
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
@@ -8171,322 +8262,6 @@ pub fn all_163(
     };
     {
         show_113(
-            Ptr::<i8>::from_string_literal(b"realf"),
-            {
-                let __v: Value<std_uniform_real_distribution_float_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_real_distribution_float_::constructor_2(__v.as_pointer(), 0_f32, 3_f32);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_114(
-            Ptr::<i8>::from_string_literal(b"exp"),
-            {
-                let __v: Value<std_exponential_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_exponential_distribution_double_::constructor_2(__v.as_pointer(), 2_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_115(
-            Ptr::<i8>::from_string_literal(b"norm"),
-            {
-                let __v: Value<std_normal_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_normal_distribution_double_::constructor_2(__v.as_pointer(), 5_f64, 2_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_116(
-            Ptr::<i8>::from_string_literal(b"normf"),
-            {
-                let __v: Value<std_normal_distribution_float_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_normal_distribution_float_::constructor_2(__v.as_pointer(), 5_f32, 2_f32);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_117(
-            Ptr::<i8>::from_string_literal(b"logn"),
-            {
-                let __v: Value<std_lognormal_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_lognormal_distribution_double_::constructor_2(
-                    __v.as_pointer(),
-                    0.5_f64,
-                    0.25_f64,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_118(
-            Ptr::<i8>::from_string_literal(b"gamma"),
-            {
-                let __v: Value<std_gamma_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_gamma_distribution_double_::constructor_2(__v.as_pointer(), 2.5_f64, 1.5_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_118(
-            Ptr::<i8>::from_string_literal(b"gamma2"),
-            {
-                let __v: Value<std_gamma_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_gamma_distribution_double_::constructor_2(__v.as_pointer(), 0.5_f64, 1_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_119(
-            Ptr::<i8>::from_string_literal(b"chi"),
-            {
-                let __v: Value<std_chi_squared_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_chi_squared_distribution_double_::constructor_2(__v.as_pointer(), 3_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_120(
-            Ptr::<i8>::from_string_literal(b"cauchy"),
-            {
-                let __v: Value<std_cauchy_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_cauchy_distribution_double_::constructor_2(__v.as_pointer(), 0_f64, 1_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_121(
-            Ptr::<i8>::from_string_literal(b"fisher"),
-            {
-                let __v: Value<std_fisher_f_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_fisher_f_distribution_double_::constructor_2(__v.as_pointer(), 3_f64, 4_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_122(
-            Ptr::<i8>::from_string_literal(b"student"),
-            {
-                let __v: Value<std_student_t_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_student_t_distribution_double_::constructor_2(__v.as_pointer(), 5_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_123(
-            Ptr::<i8>::from_string_literal(b"weibull"),
-            {
-                let __v: Value<std_weibull_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_weibull_distribution_double_::constructor_2(__v.as_pointer(), 2_f64, 3_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_124(
-            Ptr::<i8>::from_string_literal(b"ev"),
-            {
-                let __v: Value<std_extreme_value_distribution_double_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_extreme_value_distribution_double_::constructor_2(
-                    __v.as_pointer(),
-                    1_f64,
-                    2_f64,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_125(
-            Ptr::<i8>::from_string_literal(b"geo"),
-            {
-                let __v: Value<std_geometric_distribution_int_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_geometric_distribution_int_::constructor_2(__v.as_pointer(), 0.2_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_126(
-            Ptr::<i8>::from_string_literal(b"poisson"),
-            {
-                let __v: Value<std_poisson_distribution_int_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_poisson_distribution_int_::constructor_2(__v.as_pointer(), 4.5_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_126(
-            Ptr::<i8>::from_string_literal(b"poisson2"),
-            {
-                let __v: Value<std_poisson_distribution_int_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_poisson_distribution_int_::constructor_2(__v.as_pointer(), 50_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_127(
-            Ptr::<i8>::from_string_literal(b"binom"),
-            {
-                let __v: Value<std_binomial_distribution_int_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_binomial_distribution_int_::constructor_2(__v.as_pointer(), 10, 0.3_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_128(
-            Ptr::<i8>::from_string_literal(b"negb"),
-            {
-                let __v: Value<std_negative_binomial_distribution_int_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_negative_binomial_distribution_int_::constructor_2(
-                    __v.as_pointer(),
-                    5,
-                    0.5_f64,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        temporary!(__tmp_27: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_26: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_25: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_25,
-                std_discrete_distribution_int_::constructor_3(
-                    __tmp_25.as_pointer(),
-                    ParameterObject::bind(temporary!(
-                        __tmp_26 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            temporary!(
-                                __tmp_27 = Rc::new(RefCell::new(Box::<[_]>::from([
-                                    1_f64, 5_f64, 2_f64, 0_f64, 3_f64,
-                                ])))
-                            )
-                            .decay(),
-                            5
-                        )))
-                    ))
-                )
-            );
-            show_129(
-                Ptr::<i8>::from_string_literal(b"disc"),
-                ParameterObject::bind(__tmp_25.as_pointer()),
-                LvalueRef::bind((g).clone()),
-            )
-        }
-    };
-    {
-        show_130(
-            Ptr::<i8>::from_string_literal(b"bern"),
-            {
-                let __v: Value<std_bernoulli_distribution> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_bernoulli_distribution::constructor_2(__v.as_pointer(), 0.7_f64);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-}
-pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>) {
-    let g = g.as_pointer();
-    {
-        show_131(
-            Ptr::<i8>::from_string_literal(b"uint"),
-            {
-                let __v: Value<std_uniform_int_distribution_int_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_int_distribution_int_::constructor_2(__v.as_pointer(), -5_i32, 100);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_132(
-            Ptr::<i8>::from_string_literal(b"u8"),
-            {
-                let __v: Value<std_uniform_int_distribution_unsigned_short_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_int_distribution_unsigned_short_::constructor_2(
-                    __v.as_pointer(),
-                    0_u16,
-                    65535_u16,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_133(
-            Ptr::<i8>::from_string_literal(b"i64"),
-            {
-                let __v: Value<std_uniform_int_distribution_long_long_> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_uniform_int_distribution_long_long_::constructor_2(
-                    __v.as_pointer(),
-                    -1000000000000_i64,
-                    1000000000000_i64,
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            LvalueRef::bind((g).clone()),
-        )
-    };
-    {
-        show_134(
             Ptr::<i8>::from_string_literal(b"full"),
             {
                 let __v: Value<std_uniform_int_distribution_unsigned_long_> =
@@ -8498,7 +8273,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_135(
+        show_114(
             Ptr::<i8>::from_string_literal(b"real"),
             {
                 let __v: Value<std_uniform_real_distribution_double_> =
@@ -8514,7 +8289,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_136(
+        show_115(
             Ptr::<i8>::from_string_literal(b"realf"),
             {
                 let __v: Value<std_uniform_real_distribution_float_> =
@@ -8526,7 +8301,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_137(
+        show_116(
             Ptr::<i8>::from_string_literal(b"exp"),
             {
                 let __v: Value<std_exponential_distribution_double_> =
@@ -8538,7 +8313,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_138(
+        show_117(
             Ptr::<i8>::from_string_literal(b"norm"),
             {
                 let __v: Value<std_normal_distribution_double_> =
@@ -8550,7 +8325,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_139(
+        show_118(
             Ptr::<i8>::from_string_literal(b"normf"),
             {
                 let __v: Value<std_normal_distribution_float_> =
@@ -8562,7 +8337,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_140(
+        show_119(
             Ptr::<i8>::from_string_literal(b"logn"),
             {
                 let __v: Value<std_lognormal_distribution_double_> =
@@ -8578,7 +8353,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_141(
+        show_120(
             Ptr::<i8>::from_string_literal(b"gamma"),
             {
                 let __v: Value<std_gamma_distribution_double_> =
@@ -8590,7 +8365,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_141(
+        show_120(
             Ptr::<i8>::from_string_literal(b"gamma2"),
             {
                 let __v: Value<std_gamma_distribution_double_> =
@@ -8602,7 +8377,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_142(
+        show_121(
             Ptr::<i8>::from_string_literal(b"chi"),
             {
                 let __v: Value<std_chi_squared_distribution_double_> =
@@ -8614,7 +8389,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_143(
+        show_122(
             Ptr::<i8>::from_string_literal(b"cauchy"),
             {
                 let __v: Value<std_cauchy_distribution_double_> =
@@ -8626,7 +8401,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_144(
+        show_123(
             Ptr::<i8>::from_string_literal(b"fisher"),
             {
                 let __v: Value<std_fisher_f_distribution_double_> =
@@ -8638,7 +8413,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_145(
+        show_124(
             Ptr::<i8>::from_string_literal(b"student"),
             {
                 let __v: Value<std_student_t_distribution_double_> =
@@ -8650,7 +8425,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_146(
+        show_125(
             Ptr::<i8>::from_string_literal(b"weibull"),
             {
                 let __v: Value<std_weibull_distribution_double_> =
@@ -8662,7 +8437,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_147(
+        show_126(
             Ptr::<i8>::from_string_literal(b"ev"),
             {
                 let __v: Value<std_extreme_value_distribution_double_> =
@@ -8678,7 +8453,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_148(
+        show_127(
             Ptr::<i8>::from_string_literal(b"geo"),
             {
                 let __v: Value<std_geometric_distribution_int_> =
@@ -8690,7 +8465,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_149(
+        show_128(
             Ptr::<i8>::from_string_literal(b"poisson"),
             {
                 let __v: Value<std_poisson_distribution_int_> =
@@ -8702,7 +8477,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_149(
+        show_128(
             Ptr::<i8>::from_string_literal(b"poisson2"),
             {
                 let __v: Value<std_poisson_distribution_int_> =
@@ -8714,7 +8489,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_150(
+        show_129(
             Ptr::<i8>::from_string_literal(b"binom"),
             {
                 let __v: Value<std_binomial_distribution_int_> =
@@ -8726,7 +8501,7 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        show_151(
+        show_130(
             Ptr::<i8>::from_string_literal(b"negb"),
             {
                 let __v: Value<std_negative_binomial_distribution_int_> =
@@ -8742,18 +8517,18 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
         )
     };
     {
-        temporary!(__tmp_30: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_29: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_28: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_31: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_30: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_29: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_28,
+                __tmp_29,
                 std_discrete_distribution_int_::constructor_3(
-                    __tmp_28.as_pointer(),
+                    __tmp_29.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_29 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        __tmp_30 = Rc::new(RefCell::new(CxxInitializerList::new(
                             temporary!(
-                                __tmp_30 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                __tmp_31 = Rc::new(RefCell::new(Box::<[_]>::from([
                                     1_f64, 5_f64, 2_f64, 0_f64, 3_f64,
                                 ])))
                             )
@@ -8763,15 +8538,359 @@ pub fn all_164(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271_
                     ))
                 )
             );
-            show_152(
+            show_131(
                 Ptr::<i8>::from_string_literal(b"disc"),
-                ParameterObject::bind(__tmp_28.as_pointer()),
+                ParameterObject::bind(__tmp_29.as_pointer()),
                 LvalueRef::bind((g).clone()),
             )
         }
     };
     {
+        show_132(
+            Ptr::<i8>::from_string_literal(b"bern"),
+            {
+                let __v: Value<std_bernoulli_distribution> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_bernoulli_distribution::constructor_2(__v.as_pointer(), 0.7_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+}
+pub fn all_166(g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>) {
+    let g = g.as_pointer();
+    {
+        show_133(
+            Ptr::<i8>::from_string_literal(b"uint"),
+            {
+                let __v: Value<std_uniform_int_distribution_int_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_int_distribution_int_::constructor_2(__v.as_pointer(), -5_i32, 100);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_134(
+            Ptr::<i8>::from_string_literal(b"u8"),
+            {
+                let __v: Value<std_uniform_int_distribution_unsigned_short_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_int_distribution_unsigned_short_::constructor_2(
+                    __v.as_pointer(),
+                    0_u16,
+                    65535_u16,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_135(
+            Ptr::<i8>::from_string_literal(b"i64"),
+            {
+                let __v: Value<std_uniform_int_distribution_long_long_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_int_distribution_long_long_::constructor_2(
+                    __v.as_pointer(),
+                    -1000000000000_i64,
+                    1000000000000_i64,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_136(
+            Ptr::<i8>::from_string_literal(b"full"),
+            {
+                let __v: Value<std_uniform_int_distribution_unsigned_long_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_int_distribution_unsigned_long_::constructor_1(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_137(
+            Ptr::<i8>::from_string_literal(b"real"),
+            {
+                let __v: Value<std_uniform_real_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_real_distribution_double_::constructor_2(
+                    __v.as_pointer(),
+                    -1_i32 as f64,
+                    1_f64,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_138(
+            Ptr::<i8>::from_string_literal(b"realf"),
+            {
+                let __v: Value<std_uniform_real_distribution_float_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_uniform_real_distribution_float_::constructor_2(__v.as_pointer(), 0_f32, 3_f32);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_139(
+            Ptr::<i8>::from_string_literal(b"exp"),
+            {
+                let __v: Value<std_exponential_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_exponential_distribution_double_::constructor_2(__v.as_pointer(), 2_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_140(
+            Ptr::<i8>::from_string_literal(b"norm"),
+            {
+                let __v: Value<std_normal_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_normal_distribution_double_::constructor_2(__v.as_pointer(), 5_f64, 2_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_141(
+            Ptr::<i8>::from_string_literal(b"normf"),
+            {
+                let __v: Value<std_normal_distribution_float_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_normal_distribution_float_::constructor_2(__v.as_pointer(), 5_f32, 2_f32);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_142(
+            Ptr::<i8>::from_string_literal(b"logn"),
+            {
+                let __v: Value<std_lognormal_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_lognormal_distribution_double_::constructor_2(
+                    __v.as_pointer(),
+                    0.5_f64,
+                    0.25_f64,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_143(
+            Ptr::<i8>::from_string_literal(b"gamma"),
+            {
+                let __v: Value<std_gamma_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_gamma_distribution_double_::constructor_2(__v.as_pointer(), 2.5_f64, 1.5_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_143(
+            Ptr::<i8>::from_string_literal(b"gamma2"),
+            {
+                let __v: Value<std_gamma_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_gamma_distribution_double_::constructor_2(__v.as_pointer(), 0.5_f64, 1_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_144(
+            Ptr::<i8>::from_string_literal(b"chi"),
+            {
+                let __v: Value<std_chi_squared_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_chi_squared_distribution_double_::constructor_2(__v.as_pointer(), 3_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_145(
+            Ptr::<i8>::from_string_literal(b"cauchy"),
+            {
+                let __v: Value<std_cauchy_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_cauchy_distribution_double_::constructor_2(__v.as_pointer(), 0_f64, 1_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_146(
+            Ptr::<i8>::from_string_literal(b"fisher"),
+            {
+                let __v: Value<std_fisher_f_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_fisher_f_distribution_double_::constructor_2(__v.as_pointer(), 3_f64, 4_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_147(
+            Ptr::<i8>::from_string_literal(b"student"),
+            {
+                let __v: Value<std_student_t_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_student_t_distribution_double_::constructor_2(__v.as_pointer(), 5_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_148(
+            Ptr::<i8>::from_string_literal(b"weibull"),
+            {
+                let __v: Value<std_weibull_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_weibull_distribution_double_::constructor_2(__v.as_pointer(), 2_f64, 3_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_149(
+            Ptr::<i8>::from_string_literal(b"ev"),
+            {
+                let __v: Value<std_extreme_value_distribution_double_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_extreme_value_distribution_double_::constructor_2(
+                    __v.as_pointer(),
+                    1_f64,
+                    2_f64,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_150(
+            Ptr::<i8>::from_string_literal(b"geo"),
+            {
+                let __v: Value<std_geometric_distribution_int_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_geometric_distribution_int_::constructor_2(__v.as_pointer(), 0.2_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_151(
+            Ptr::<i8>::from_string_literal(b"poisson"),
+            {
+                let __v: Value<std_poisson_distribution_int_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_poisson_distribution_int_::constructor_2(__v.as_pointer(), 4.5_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_151(
+            Ptr::<i8>::from_string_literal(b"poisson2"),
+            {
+                let __v: Value<std_poisson_distribution_int_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_poisson_distribution_int_::constructor_2(__v.as_pointer(), 50_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        show_152(
+            Ptr::<i8>::from_string_literal(b"binom"),
+            {
+                let __v: Value<std_binomial_distribution_int_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_binomial_distribution_int_::constructor_2(__v.as_pointer(), 10, 0.3_f64);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
         show_153(
+            Ptr::<i8>::from_string_literal(b"negb"),
+            {
+                let __v: Value<std_negative_binomial_distribution_int_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_negative_binomial_distribution_int_::constructor_2(
+                    __v.as_pointer(),
+                    5,
+                    0.5_f64,
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((g).clone()),
+        )
+    };
+    {
+        temporary!(__tmp_34: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_33: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_32: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(
+                __tmp_32,
+                std_discrete_distribution_int_::constructor_3(
+                    __tmp_32.as_pointer(),
+                    ParameterObject::bind(temporary!(
+                        __tmp_33 = Rc::new(RefCell::new(CxxInitializerList::new(
+                            temporary!(
+                                __tmp_34 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                    1_f64, 5_f64, 2_f64, 0_f64, 3_f64,
+                                ])))
+                            )
+                            .decay(),
+                            5
+                        )))
+                    ))
+                )
+            );
+            show_154(
+                Ptr::<i8>::from_string_literal(b"disc"),
+                ParameterObject::bind(__tmp_32.as_pointer()),
+                LvalueRef::bind((g).clone()),
+            )
+        }
+    };
+    {
+        show_155(
             Ptr::<i8>::from_string_literal(b"bern"),
             {
                 let __v: Value<std_bernoulli_distribution> =
@@ -8789,52 +8908,52 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        engines_154(Ptr::<i8>::from_string_literal(b"mt"))
+        engines_156(Ptr::<i8>::from_string_literal(b"mt"))
     };
     {
-        engines_155(Ptr::<i8>::from_string_literal(b"mt64"))
+        engines_157(Ptr::<i8>::from_string_literal(b"mt64"))
     };
     {
-        engines_156(Ptr::<i8>::from_string_literal(b"min0"))
+        engines_158(Ptr::<i8>::from_string_literal(b"min0"))
     };
     {
-        engines_157(Ptr::<i8>::from_string_literal(b"min"))
+        engines_159(Ptr::<i8>::from_string_literal(b"min"))
     };
     {
-        engines_158(Ptr::<i8>::from_string_literal(b"r24b"))
+        engines_160(Ptr::<i8>::from_string_literal(b"r24b"))
     };
     {
-        engines_159(Ptr::<i8>::from_string_literal(b"r24"))
+        engines_161(Ptr::<i8>::from_string_literal(b"r24"))
     };
     {
-        engines_160(Ptr::<i8>::from_string_literal(b"r48"))
+        engines_162(Ptr::<i8>::from_string_literal(b"r48"))
     };
     {
-        engines_161(Ptr::<i8>::from_string_literal(b"knuth"))
+        engines_163(Ptr::<i8>::from_string_literal(b"knuth"))
     };
     object!(a, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(1_u64 ));
     {
-        all_162(LvalueRef::bind(a.as_pointer()))
+        all_164(LvalueRef::bind(a.as_pointer()))
     };
     object!(b, std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::constructor_2(2_u64 ));
     {
-        all_163(LvalueRef::bind(b.as_pointer()))
+        all_165(LvalueRef::bind(b.as_pointer()))
     };
     object!(
         c,
         std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::constructor_2(3_u64)
     );
     {
-        all_164(LvalueRef::bind(c.as_pointer()))
+        all_166(LvalueRef::bind(c.as_pointer()))
     };
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_32: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_31: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_36: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_35: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_31 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_32 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_35 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_36 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -8853,27 +8972,27 @@ fn main_0() -> i32 {
         (101_usize,)
     ));
     {
-        temporary!(__tmp_33: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_34: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_37: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_38: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_33 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_34 = Rc::new(RefCell::new((v).end())));
-            iota_165(
-                ParameterObject::bind(__tmp_33.as_pointer()),
-                ParameterObject::bind(__tmp_34.as_pointer()),
+            temporary!(__tmp_37 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_38 = Rc::new(RefCell::new((v).end())));
+            iota_167(
+                ParameterObject::bind(__tmp_37.as_pointer()),
+                ParameterObject::bind(__tmp_38.as_pointer()),
                 0,
             )
         }
     };
     {
-        temporary!(__tmp_35: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_36: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_39: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_40: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_35 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_36 = Rc::new(RefCell::new((v).end())));
-            shuffle_166(
-                ParameterObject::bind(__tmp_35.as_pointer()),
-                ParameterObject::bind(__tmp_36.as_pointer()),
+            temporary!(__tmp_39 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_40 = Rc::new(RefCell::new((v).end())));
+            shuffle_168(
+                ParameterObject::bind(__tmp_39.as_pointer()),
+                ParameterObject::bind(__tmp_40.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
         }
@@ -8894,35 +9013,35 @@ fn main_0() -> i32 {
     }
     printf!(b"\n");
     {
-        temporary!(__tmp_37: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_39: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_38: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_41: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_43: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_42: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_37 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_38, {
+            temporary!(__tmp_41 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_42, {
                 let __n: Value<isize> = Rc::new(RefCell::new(10_isize));
                 Addition::addition(
-                    __tmp_38.as_pointer(),
-                    (temporary!(__tmp_39 = Rc::new(RefCell::new((v).begin())))).bind_lvalue_const(),
+                    __tmp_42.as_pointer(),
+                    (temporary!(__tmp_43 = Rc::new(RefCell::new((v).begin())))).bind_lvalue_const(),
                     __n.as_pointer().bind_lvalue_const(),
                 )
             });
-            shuffle_167(
-                ParameterObject::bind(__tmp_37.as_pointer()),
-                ParameterObject::bind(__tmp_38.as_pointer()),
+            shuffle_169(
+                ParameterObject::bind(__tmp_41.as_pointer()),
+                ParameterObject::bind(__tmp_42.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
         }
     };
     {
-        temporary!(__tmp_40: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_41: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_44: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_45: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_40 = Rc::new(RefCell::new((v).begin())));
-            temporary!(__tmp_41 = Rc::new(RefCell::new((v).end())));
-            shuffle_168(
-                ParameterObject::bind(__tmp_40.as_pointer()),
-                ParameterObject::bind(__tmp_41.as_pointer()),
+            temporary!(__tmp_44 = Rc::new(RefCell::new((v).begin())));
+            temporary!(__tmp_45 = Rc::new(RefCell::new((v).end())));
+            shuffle_170(
+                ParameterObject::bind(__tmp_44.as_pointer()),
+                ParameterObject::bind(__tmp_45.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
         }
@@ -8943,7 +9062,7 @@ fn main_0() -> i32 {
         }
     }
     printf!(b"%ld\n", h);
-    let dice : Value<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new({ temporary!(__tmp_42: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_43: Value<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_42, std_uniform_int_distribution_int_::constructor_2(__tmp_42.as_pointer(), 1 , 6 ) ); temporary!(__tmp_43 = Rc::new(RefCell::new(  { ref_169 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))); bind_15 ( RvalueRef ::bind ( __tmp_42.as_pointer() ) , RvalueRef ::bind ( __tmp_43.as_pointer() ) , ) }   } )) ;
+    let dice : Value<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new({ temporary!(__tmp_46: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_47: Value<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_46, std_uniform_int_distribution_int_::constructor_2(__tmp_46.as_pointer(), 1 , 6 ) ); temporary!(__tmp_47 = Rc::new(RefCell::new(  { ref_171 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))); bind_16 ( RvalueRef ::bind ( __tmp_46.as_pointer() ) , RvalueRef ::bind ( __tmp_47.as_pointer() ) , ) }   } )) ;
     printf!(
         b"%d %d\n",
         {
@@ -8956,11 +9075,11 @@ fn main_0() -> i32 {
     let rd: Value<std_random_device> = Rc::new(RefCell::new(<std_random_device>::default()));
     object!(r, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_2(  ( { std_random_device :: operator_call ( LvalueRef::bind(rd .as_pointer() ) , ) } ) as u64   ));
     {
-        temporary!(__tmp_44: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_48: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             (({
-                std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(temporary!(__tmp_44, std_uniform_int_distribution_int_::constructor_2(__tmp_44.as_pointer(), 0 , 9 ) )) , LvalueRef ::bind ( r .as_pointer() ) , )
+                std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(temporary!(__tmp_48, std_uniform_int_distribution_int_::constructor_2(__tmp_48.as_pointer(), 0 , 9 ) )) , LvalueRef ::bind ( r .as_pointer() ) , )
             }) < 10) as i32
         )
     };
@@ -8969,7 +9088,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d",
         ({
-            operator_eq_42(
+            operator_eq_43(
                 LvalueRef::bind(c1.as_pointer()),
                 LvalueRef::bind(c2.as_pointer()),
             )
@@ -8979,7 +9098,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d\n",
         ({
-            operator_eq_42(
+            operator_eq_43(
                 LvalueRef::bind(c1.as_pointer()),
                 LvalueRef::bind(c2.as_pointer()),
             )
@@ -8987,7 +9106,7 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn iter_swap_170(
+pub fn iter_swap_172(
     a: ParameterObject<RandomAccessIterator<i32>>,
     b: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -8998,7 +9117,7 @@ pub fn iter_swap_170(
         ((Indirection::indirection(((b).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
     );
 }
-pub fn iota_165(
+pub fn iota_167(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut value: i32,
@@ -9018,7 +9137,7 @@ pub fn iota_165(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn shuffle_166(
+pub fn shuffle_168(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
@@ -9045,72 +9164,7 @@ pub fn shuffle_166(
     let mut i: u64 = 1_u64;
     if (generated).wrapping_div(size) >= size {
         if (size).wrapping_rem(2_u64) == 0_u64 {
-            let mut j: u64 = { __random_up_to_6(LvalueRef::bind((g).clone()), 1_u64) };
-            {
-                temporary!(__tmp_45: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_46: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    temporary!(__tmp_45, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
-                        Addition::addition(
-                            __tmp_45.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    temporary!(__tmp_46, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(j as isize));
-                        Addition::addition(
-                            __tmp_46.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    iter_swap_170(
-                        ParameterObject::bind(__tmp_45.as_pointer()),
-                        ParameterObject::bind(__tmp_46.as_pointer()),
-                    )
-                }
-            };
-            i.prefix_inc();
-        }
-        'loop_: while i < size {
-            let mut x: u64 = {
-                __random_up_to_6(
-                    LvalueRef::bind((g).clone()),
-                    (((i).wrapping_add(1_u64)).wrapping_mul((i).wrapping_add(2_u64)))
-                        .wrapping_sub(1_u64),
-                )
-            };
-            {
-                temporary!(__tmp_47: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_48: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    temporary!(__tmp_47, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
-                        Addition::addition(
-                            __tmp_47.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    temporary!(__tmp_48, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(
-                            ((x).wrapping_div((i).wrapping_add(2_u64))) as isize,
-                        ));
-                        Addition::addition(
-                            __tmp_48.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    iter_swap_170(
-                        ParameterObject::bind(__tmp_47.as_pointer()),
-                        ParameterObject::bind(__tmp_48.as_pointer()),
-                    )
-                }
-            };
-            i.prefix_inc();
+            let mut j: u64 = { __random_up_to_7(LvalueRef::bind((g).clone()), 1_u64) };
             {
                 temporary!(__tmp_49: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_50: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9124,16 +9178,14 @@ pub fn shuffle_166(
                         )
                     });
                     temporary!(__tmp_50, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(
-                            ((x).wrapping_rem((i).wrapping_add(1_u64))) as isize,
-                        ));
+                        let __n: Value<isize> = Rc::new(RefCell::new(j as isize));
                         Addition::addition(
                             __tmp_50.as_pointer(),
                             ((first).clone()).bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
-                    iter_swap_170(
+                    iter_swap_172(
                         ParameterObject::bind(__tmp_49.as_pointer()),
                         ParameterObject::bind(__tmp_50.as_pointer()),
                     )
@@ -9141,10 +9193,14 @@ pub fn shuffle_166(
             };
             i.prefix_inc();
         }
-        return;
-    }
-    'loop_: while i < size {
-        'for_body: {
+        'loop_: while i < size {
+            let mut x: u64 = {
+                __random_up_to_7(
+                    LvalueRef::bind((g).clone()),
+                    (((i).wrapping_add(1_u64)).wrapping_mul((i).wrapping_add(2_u64)))
+                        .wrapping_sub(1_u64),
+                )
+            };
             {
                 temporary!(__tmp_51: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_52: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9159,7 +9215,7 @@ pub fn shuffle_166(
                     });
                     temporary!(__tmp_52, {
                         let __n: Value<isize> = Rc::new(RefCell::new(
-                            ({ __random_up_to_6(LvalueRef::bind((g).clone()), i) }) as isize,
+                            ((x).wrapping_div((i).wrapping_add(2_u64))) as isize,
                         ));
                         Addition::addition(
                             __tmp_52.as_pointer(),
@@ -9167,9 +9223,72 @@ pub fn shuffle_166(
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
-                    iter_swap_170(
+                    iter_swap_172(
                         ParameterObject::bind(__tmp_51.as_pointer()),
                         ParameterObject::bind(__tmp_52.as_pointer()),
+                    )
+                }
+            };
+            i.prefix_inc();
+            {
+                temporary!(__tmp_53: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_54: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_53, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
+                        Addition::addition(
+                            __tmp_53.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    temporary!(__tmp_54, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(
+                            ((x).wrapping_rem((i).wrapping_add(1_u64))) as isize,
+                        ));
+                        Addition::addition(
+                            __tmp_54.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    iter_swap_172(
+                        ParameterObject::bind(__tmp_53.as_pointer()),
+                        ParameterObject::bind(__tmp_54.as_pointer()),
+                    )
+                }
+            };
+            i.prefix_inc();
+        }
+        return;
+    }
+    'loop_: while i < size {
+        'for_body: {
+            {
+                temporary!(__tmp_55: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_56: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_55, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
+                        Addition::addition(
+                            __tmp_55.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    temporary!(__tmp_56, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(
+                            ({ __random_up_to_7(LvalueRef::bind((g).clone()), i) }) as isize,
+                        ));
+                        Addition::addition(
+                            __tmp_56.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    iter_swap_172(
+                        ParameterObject::bind(__tmp_55.as_pointer()),
+                        ParameterObject::bind(__tmp_56.as_pointer()),
                     )
                 }
             };
@@ -9177,7 +9296,7 @@ pub fn shuffle_166(
         i.prefix_inc();
     }
 }
-pub fn shuffle_167(
+pub fn shuffle_169(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     g: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
@@ -9210,72 +9329,7 @@ pub fn shuffle_167(
     let mut i: u64 = 1_u64;
     if (generated).wrapping_div(size) >= size {
         if (size).wrapping_rem(2_u64) == 0_u64 {
-            let mut j: u64 = { __random_up_to_10(LvalueRef::bind((g).clone()), 1_u64) };
-            {
-                temporary!(__tmp_53: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_54: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    temporary!(__tmp_53, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
-                        Addition::addition(
-                            __tmp_53.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    temporary!(__tmp_54, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(j as isize));
-                        Addition::addition(
-                            __tmp_54.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    iter_swap_170(
-                        ParameterObject::bind(__tmp_53.as_pointer()),
-                        ParameterObject::bind(__tmp_54.as_pointer()),
-                    )
-                }
-            };
-            i.prefix_inc();
-        }
-        'loop_: while i < size {
-            let mut x: u64 = {
-                __random_up_to_10(
-                    LvalueRef::bind((g).clone()),
-                    (((i).wrapping_add(1_u64)).wrapping_mul((i).wrapping_add(2_u64)))
-                        .wrapping_sub(1_u64),
-                )
-            };
-            {
-                temporary!(__tmp_55: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_56: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    temporary!(__tmp_55, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
-                        Addition::addition(
-                            __tmp_55.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    temporary!(__tmp_56, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(
-                            ((x).wrapping_div((i).wrapping_add(2_u64))) as isize,
-                        ));
-                        Addition::addition(
-                            __tmp_56.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    iter_swap_170(
-                        ParameterObject::bind(__tmp_55.as_pointer()),
-                        ParameterObject::bind(__tmp_56.as_pointer()),
-                    )
-                }
-            };
-            i.prefix_inc();
+            let mut j: u64 = { __random_up_to_11(LvalueRef::bind((g).clone()), 1_u64) };
             {
                 temporary!(__tmp_57: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_58: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9289,16 +9343,14 @@ pub fn shuffle_167(
                         )
                     });
                     temporary!(__tmp_58, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(
-                            ((x).wrapping_rem((i).wrapping_add(1_u64))) as isize,
-                        ));
+                        let __n: Value<isize> = Rc::new(RefCell::new(j as isize));
                         Addition::addition(
                             __tmp_58.as_pointer(),
                             ((first).clone()).bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
-                    iter_swap_170(
+                    iter_swap_172(
                         ParameterObject::bind(__tmp_57.as_pointer()),
                         ParameterObject::bind(__tmp_58.as_pointer()),
                     )
@@ -9306,10 +9358,14 @@ pub fn shuffle_167(
             };
             i.prefix_inc();
         }
-        return;
-    }
-    'loop_: while i < size {
-        'for_body: {
+        'loop_: while i < size {
+            let mut x: u64 = {
+                __random_up_to_11(
+                    LvalueRef::bind((g).clone()),
+                    (((i).wrapping_add(1_u64)).wrapping_mul((i).wrapping_add(2_u64)))
+                        .wrapping_sub(1_u64),
+                )
+            };
             {
                 temporary!(__tmp_59: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_60: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9324,7 +9380,7 @@ pub fn shuffle_167(
                     });
                     temporary!(__tmp_60, {
                         let __n: Value<isize> = Rc::new(RefCell::new(
-                            ({ __random_up_to_10(LvalueRef::bind((g).clone()), i) }) as isize,
+                            ((x).wrapping_div((i).wrapping_add(2_u64))) as isize,
                         ));
                         Addition::addition(
                             __tmp_60.as_pointer(),
@@ -9332,9 +9388,72 @@ pub fn shuffle_167(
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
-                    iter_swap_170(
+                    iter_swap_172(
                         ParameterObject::bind(__tmp_59.as_pointer()),
                         ParameterObject::bind(__tmp_60.as_pointer()),
+                    )
+                }
+            };
+            i.prefix_inc();
+            {
+                temporary!(__tmp_61: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_62: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_61, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
+                        Addition::addition(
+                            __tmp_61.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    temporary!(__tmp_62, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(
+                            ((x).wrapping_rem((i).wrapping_add(1_u64))) as isize,
+                        ));
+                        Addition::addition(
+                            __tmp_62.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    iter_swap_172(
+                        ParameterObject::bind(__tmp_61.as_pointer()),
+                        ParameterObject::bind(__tmp_62.as_pointer()),
+                    )
+                }
+            };
+            i.prefix_inc();
+        }
+        return;
+    }
+    'loop_: while i < size {
+        'for_body: {
+            {
+                temporary!(__tmp_63: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_64: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_63, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
+                        Addition::addition(
+                            __tmp_63.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    temporary!(__tmp_64, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(
+                            ({ __random_up_to_11(LvalueRef::bind((g).clone()), i) }) as isize,
+                        ));
+                        Addition::addition(
+                            __tmp_64.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    iter_swap_172(
+                        ParameterObject::bind(__tmp_63.as_pointer()),
+                        ParameterObject::bind(__tmp_64.as_pointer()),
                     )
                 }
             };
@@ -9342,7 +9461,7 @@ pub fn shuffle_167(
         i.prefix_inc();
     }
 }
-pub fn shuffle_168(
+pub fn shuffle_170(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
@@ -9369,72 +9488,7 @@ pub fn shuffle_168(
     let mut i: u64 = 1_u64;
     if (generated).wrapping_div(size) >= size {
         if (size).wrapping_rem(2_u64) == 0_u64 {
-            let mut j: u64 = { __random_up_to_8(LvalueRef::bind((g).clone()), 1_u64) };
-            {
-                temporary!(__tmp_61: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_62: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    temporary!(__tmp_61, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
-                        Addition::addition(
-                            __tmp_61.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    temporary!(__tmp_62, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(j as isize));
-                        Addition::addition(
-                            __tmp_62.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    iter_swap_170(
-                        ParameterObject::bind(__tmp_61.as_pointer()),
-                        ParameterObject::bind(__tmp_62.as_pointer()),
-                    )
-                }
-            };
-            i.prefix_inc();
-        }
-        'loop_: while i < size {
-            let mut x: u64 = {
-                __random_up_to_8(
-                    LvalueRef::bind((g).clone()),
-                    (((i).wrapping_add(1_u64)).wrapping_mul((i).wrapping_add(2_u64)))
-                        .wrapping_sub(1_u64),
-                )
-            };
-            {
-                temporary!(__tmp_63: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_64: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    temporary!(__tmp_63, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
-                        Addition::addition(
-                            __tmp_63.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    temporary!(__tmp_64, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(
-                            ((x).wrapping_div((i).wrapping_add(2_u64))) as isize,
-                        ));
-                        Addition::addition(
-                            __tmp_64.as_pointer(),
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                    });
-                    iter_swap_170(
-                        ParameterObject::bind(__tmp_63.as_pointer()),
-                        ParameterObject::bind(__tmp_64.as_pointer()),
-                    )
-                }
-            };
-            i.prefix_inc();
+            let mut j: u64 = { __random_up_to_9(LvalueRef::bind((g).clone()), 1_u64) };
             {
                 temporary!(__tmp_65: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_66: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9448,16 +9502,14 @@ pub fn shuffle_168(
                         )
                     });
                     temporary!(__tmp_66, {
-                        let __n: Value<isize> = Rc::new(RefCell::new(
-                            ((x).wrapping_rem((i).wrapping_add(1_u64))) as isize,
-                        ));
+                        let __n: Value<isize> = Rc::new(RefCell::new(j as isize));
                         Addition::addition(
                             __tmp_66.as_pointer(),
                             ((first).clone()).bind_lvalue_const(),
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
-                    iter_swap_170(
+                    iter_swap_172(
                         ParameterObject::bind(__tmp_65.as_pointer()),
                         ParameterObject::bind(__tmp_66.as_pointer()),
                     )
@@ -9465,10 +9517,14 @@ pub fn shuffle_168(
             };
             i.prefix_inc();
         }
-        return;
-    }
-    'loop_: while i < size {
-        'for_body: {
+        'loop_: while i < size {
+            let mut x: u64 = {
+                __random_up_to_9(
+                    LvalueRef::bind((g).clone()),
+                    (((i).wrapping_add(1_u64)).wrapping_mul((i).wrapping_add(2_u64)))
+                        .wrapping_sub(1_u64),
+                )
+            };
             {
                 temporary!(__tmp_67: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_68: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9483,7 +9539,7 @@ pub fn shuffle_168(
                     });
                     temporary!(__tmp_68, {
                         let __n: Value<isize> = Rc::new(RefCell::new(
-                            ({ __random_up_to_8(LvalueRef::bind((g).clone()), i) }) as isize,
+                            ((x).wrapping_div((i).wrapping_add(2_u64))) as isize,
                         ));
                         Addition::addition(
                             __tmp_68.as_pointer(),
@@ -9491,26 +9547,103 @@ pub fn shuffle_168(
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     });
-                    iter_swap_170(
+                    iter_swap_172(
                         ParameterObject::bind(__tmp_67.as_pointer()),
                         ParameterObject::bind(__tmp_68.as_pointer()),
+                    )
+                }
+            };
+            i.prefix_inc();
+            {
+                temporary!(__tmp_69: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_70: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_69, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
+                        Addition::addition(
+                            __tmp_69.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    temporary!(__tmp_70, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(
+                            ((x).wrapping_rem((i).wrapping_add(1_u64))) as isize,
+                        ));
+                        Addition::addition(
+                            __tmp_70.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    iter_swap_172(
+                        ParameterObject::bind(__tmp_69.as_pointer()),
+                        ParameterObject::bind(__tmp_70.as_pointer()),
+                    )
+                }
+            };
+            i.prefix_inc();
+        }
+        return;
+    }
+    'loop_: while i < size {
+        'for_body: {
+            {
+                temporary!(__tmp_71: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_72: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_71, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(i as isize));
+                        Addition::addition(
+                            __tmp_71.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    temporary!(__tmp_72, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(
+                            ({ __random_up_to_9(LvalueRef::bind((g).clone()), i) }) as isize,
+                        ));
+                        Addition::addition(
+                            __tmp_72.as_pointer(),
+                            ((first).clone()).bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    iter_swap_172(
+                        ParameterObject::bind(__tmp_71.as_pointer()),
+                        ParameterObject::bind(__tmp_72.as_pointer()),
                     )
                 }
             };
         }
         i.prefix_inc();
     }
-}pub fn ref_169 ( object: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >, ) -> Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_>{
+}pub fn ref_171 ( object: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >, ) -> Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_>{
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::copy_assign is never defined") } }
 impl MoveAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {
-    let _ = default_seed_19.with(|_| ());
-    let _ = default_seed_23.with(|_| ());
-    let _ = default_seed_41.with(|_| ());
-    let _ = default_seed_56.with(|_| ());
-    let _ = default_seed_60.with(|_| ());
-    let _ = default_seed_64.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = default_seed_20.with(|_| ());
+    let _ = default_seed_24.with(|_| ());
+    let _ = default_seed_42.with(|_| ());
+    let _ = default_seed_57.with(|_| ());
+    let _ = default_seed_61.with(|_| ());
+    let _ = default_seed_65.with(|_| ());
 }

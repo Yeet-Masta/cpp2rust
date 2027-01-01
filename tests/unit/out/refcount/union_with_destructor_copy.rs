@@ -30,7 +30,7 @@ impl Destructible for T {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(CppRecord, Memberwise, MoveAssignable)]
+#[derive(CppRecord, Clone, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct U {

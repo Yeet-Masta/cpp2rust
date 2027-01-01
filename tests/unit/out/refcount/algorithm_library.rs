@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -53,7 +57,7 @@ impl IteratorTraits for std_back_insert_iterator_std_vector_int__std_allocator_i
     type Reference = ();
     type IteratorCategory = OutputIteratorTag;
 }
-pub fn back_inserter_0(
+pub fn back_inserter_1(
     container: LvalueRef<CxxVector<i32>>,
 ) -> std_back_insert_iterator_std_vector_int__std_allocator_int___ {
     let container = container.as_pointer();
@@ -137,7 +141,7 @@ pub struct std_allocator_arg_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_mapped {}
-pub fn __cpp2rust_new_node_1(
+pub fn __cpp2rust_new_node_2(
     allocator: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
     args_1: RvalueRef<std___cpp2rust_mapped>,
     args_2: RvalueRef<i32>,
@@ -158,7 +162,7 @@ pub fn __cpp2rust_new_node_1(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_2(
+pub fn __cpp2rust_new_node_3(
     allocator: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
     args: LvalueRef<Const<(Value<i32>, Value<i32>)>>,
 ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__int__> {
@@ -176,7 +180,7 @@ pub fn __cpp2rust_new_node_2(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_3(
+pub fn __cpp2rust_new_node_4(
     allocator: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
     args: RvalueRef<(Value<i32>, Value<i32>)>,
 ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__int__> {
@@ -194,7 +198,7 @@ pub fn __cpp2rust_new_node_3(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_4(
+pub fn __cpp2rust_delete_5(
     allocator: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
     mut object: Ptr<std___cpp2rust_tree_node_std_pair_const_int__int__>,
 ) {
@@ -203,7 +207,7 @@ pub fn __cpp2rust_delete_4(
         object.delete();
     }
 }
-pub fn __cpp2rust_copied_5(
+pub fn __cpp2rust_copied_6(
     __return: Ptr<CxxAllocator<(Value<i32>, Value<i32>)>>,
     allocator: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
 ) {
@@ -214,7 +218,7 @@ pub fn __cpp2rust_copied_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_6(
+pub fn __cpp2rust_same_allocator_7(
     a: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
     b: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
 ) -> bool {
@@ -225,7 +229,7 @@ pub fn __cpp2rust_same_allocator_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_7(
+pub fn __cpp2rust_takes_memory_8(
     a: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
     b: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
 ) -> bool {
@@ -236,7 +240,7 @@ pub fn __cpp2rust_takes_memory_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_move_allocator_8(
+pub fn __cpp2rust_move_allocator_9(
     allocator: LvalueRef<CxxAllocator<(Value<i32>, Value<i32>)>>,
     other: LvalueRef<CxxAllocator<(Value<i32>, Value<i32>)>>,
 ) {
@@ -244,7 +248,7 @@ pub fn __cpp2rust_move_allocator_8(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_copy_allocator_9(
+pub fn __cpp2rust_copy_allocator_10(
     allocator: LvalueRef<CxxAllocator<(Value<i32>, Value<i32>)>>,
     other: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,
 ) {
@@ -295,7 +299,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_
   { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_4 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_5 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } { let __p = field!(this , __allocator_).cloned() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
@@ -384,7 +388,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__int__ {
     #[byte_size(8)]
     pub value: (Value<i32>, Value<i32>),
 }
-pub fn __cpp2rust_tree_next_10(
+pub fn __cpp2rust_tree_next_11(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if !((field!(link, right).cloned()).is_null()) {
@@ -405,7 +409,7 @@ pub fn __cpp2rust_tree_next_10(
         (link).clone()
     };
 }
-pub fn __cpp2rust_tree_previous_11(
+pub fn __cpp2rust_tree_previous_12(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if (field!(link, red).read())
@@ -428,7 +432,7 @@ pub fn __cpp2rust_tree_previous_11(
     }
     return parent;
 }
-pub fn __cpp2rust_tree_replace_12(
+pub fn __cpp2rust_tree_replace_13(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut from: Ptr<std___cpp2rust_tree_link>,
     mut to: Ptr<std___cpp2rust_tree_link>,
@@ -445,7 +449,7 @@ pub fn __cpp2rust_tree_replace_12(
         field!(to, parent).write((parent).clone());
     }
 }
-pub fn __cpp2rust_tree_rotate_left_13(
+pub fn __cpp2rust_tree_rotate_left_14(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -454,11 +458,11 @@ pub fn __cpp2rust_tree_rotate_left_13(
     if !((field!(up, left).cloned()).is_null()) {
         field!(field!(up, left).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_12((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_13((header).clone(), (link).clone(), (up).clone()) });
     field!(up, left).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_rotate_right_14(
+pub fn __cpp2rust_tree_rotate_right_15(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -467,11 +471,11 @@ pub fn __cpp2rust_tree_rotate_right_14(
     if !((field!(up, right).cloned()).is_null()) {
         field!(field!(up, right).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_12((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_13((header).clone(), (link).clone(), (up).clone()) });
     field!(up, right).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_insert_15(
+pub fn __cpp2rust_tree_insert_16(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut parent: Ptr<std___cpp2rust_tree_link>,
     mut left: bool,
@@ -517,7 +521,7 @@ pub fn __cpp2rust_tree_insert_15(
         if parent_left {
             if { (link).clone() } == { field!(parent, right).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_left_13((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_left_14((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -525,12 +529,12 @@ pub fn __cpp2rust_tree_insert_15(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_right_14((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_right_15((header).clone(), (grandparent).clone())
             };
         } else {
             if { (link).clone() } == { field!(parent, left).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_right_14((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_right_15((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -538,7 +542,7 @@ pub fn __cpp2rust_tree_insert_15(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_left_13((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_left_14((header).clone(), (grandparent).clone())
             };
         }
     }
@@ -587,7 +591,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_> {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_next_10(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_11(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -598,7 +602,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
         let this = this.as_pointer();
         let mut old: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ =
             (*this.upgrade().deref()).clone();
-        let __rhs = { __cpp2rust_tree_next_10(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_11(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -606,7 +610,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_> {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_previous_11(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_previous_12(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -654,7 +658,7 @@ impl IteratorTraits for std___cpp2rust_tree_iterator_std_pair_const_int__int___t
     type Reference = LvalueRef<Const<(Value<i32>, Value<i32>)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_ne_16(
+pub fn operator_ne_17(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>>,
 ) -> bool {
@@ -681,7 +685,7 @@ pub struct std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key
     allocator_: CxxAllocator<(Value<i32>, Value<i32>)>,
 }
 impl std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_int_ >::default() ); field!(this, allocator_).write(CxxAllocator::zero_init() );   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
-} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_5 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_6 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_12(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >, ) { let other = other.as_pointer(); field!(this, header_).write(field!(other, header_).cloned() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, compare_).write(field!(other, compare_).read() ); field!(this, allocator_).write(Default::default() ); let __rhs = Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ;
@@ -695,8 +699,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
 } pub fn lower_bound_58 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::constructor_2(__v.as_pointer(),   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__lower_bound_79_int ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_4 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
+} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 ;
 return ;
@@ -704,7 +708,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_0: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_16 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } { 'for_body: { { temporary!(__tmp_1: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
+'loop_: while { temporary!(__tmp_0: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_17 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } { 'for_body: { { temporary!(__tmp_1: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__new_75_struct_std_pair_const_int__int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).as_pointer() ) , ) }   , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
@@ -725,12 +729,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return parent ;
-} previous =   { __cpp2rust_tree_previous_11 ( (parent ).clone() , ) }   ;
+} previous =   { __cpp2rust_tree_previous_12 ( (parent ).clone() , ) }   ;
 } return if   { std_less_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-  { __cpp2rust_tree_insert_15 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
+  { __cpp2rust_tree_insert_16 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -783,9 +787,9 @@ field!(field!(this , header_).cloned() , left) .write( field!(field!(this , head
 } field!(field!(this , header_).cloned() , right) .write( field!(field!(this , header_).cloned() , parent).cloned() ) ;
 'loop_: while ! ( ( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ).is_null() ) { field!(field!(this , header_).cloned() , right) .write( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ) ;
 } field!(this , size_) .write( field!(other, size_).read() ) ;
-} fn __new_75_struct_std___cpp2rust_mapped_int ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<i32 >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); return   { __cpp2rust_new_node_1 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
-} fn __new_75_const_struct_std_pair_const_int__int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<i32>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_2 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_75_struct_std_pair_const_int__int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<i32>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_75_struct_std___cpp2rust_mapped_int ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<i32 >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); return   { __cpp2rust_new_node_2 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
+} fn __new_75_const_struct_std_pair_const_int__int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<i32>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_75_struct_std_pair_const_int__int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<i32>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__int__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_4 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __lower_bound_79_int ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
@@ -803,12 +807,12 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , compare_) .write( field!(other, compare_).read() ) ;
-  { __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { __cpp2rust_copy_allocator_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
-if   { __cpp2rust_takes_memory_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+if   { __cpp2rust_takes_memory_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 } else {   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
@@ -931,7 +935,7 @@ impl P {
         field!(this, n).write(vec![0]);
     }
 }
-pub fn pr_18(mut t: Ptr<i8>, c: LvalueRef<Const<CxxVector<i32>>>) {
+pub fn pr_19(mut t: Ptr<i8>, c: LvalueRef<Const<CxxVector<i32>>>) {
     let c = c.const_cast();
     printf!(b"%s:", (t).clone());
     {
@@ -951,7 +955,7 @@ pub fn pr_18(mut t: Ptr<i8>, c: LvalueRef<Const<CxxVector<i32>>>) {
     }
     printf!(b"\n");
 }
-pub fn odd_19(mut x: i32) -> bool {
+pub fn odd_20(mut x: i32) -> bool {
     return (x % 2) != 0;
 }
 pub fn main() {
@@ -991,7 +995,7 @@ fn main_0() -> i32 {
                     )
                 });
                 temporary!(__tmp_9 = Rc::new(RefCell::new((*v.borrow()).end())));
-                rotate_20(
+                rotate_21(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_6.as_pointer()),
                     ParameterObject::bind(__tmp_7.as_pointer()),
@@ -1001,7 +1005,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"rot"),
             LvalueRef::bind(v.as_pointer()),
         )
@@ -1012,11 +1016,11 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_10 = Rc::new(RefCell::new((*v.borrow()).begin())));
             temporary!(__tmp_11 = Rc::new(RefCell::new((*v.borrow()).end())));
-            partition_21(
+            partition_22(
                 m.clone(),
                 ParameterObject::bind(__tmp_10.as_pointer()),
                 ParameterObject::bind(__tmp_11.as_pointer()),
-                FnPtr::<fn(i32) -> bool>::new(odd_19),
+                FnPtr::<fn(i32) -> bool>::new(odd_20),
             )
         }
     });
@@ -1079,17 +1083,17 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_16 = Rc::new(RefCell::new((*v.borrow()).begin())));
                 temporary!(__tmp_17 = Rc::new(RefCell::new((*v.borrow()).end())));
-                stable_partition_22(
+                stable_partition_23(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_16.as_pointer()),
                     ParameterObject::bind(__tmp_17.as_pointer()),
-                    FnPtr::<fn(i32) -> bool>::new(odd_19),
+                    FnPtr::<fn(i32) -> bool>::new(odd_20),
                 )
             };
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"sp"),
             LvalueRef::bind(v.as_pointer()),
         )
@@ -1100,7 +1104,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_18 = Rc::new(RefCell::new((*v.borrow()).begin())));
             temporary!(__tmp_19 = Rc::new(RefCell::new((*v.borrow()).end())));
-            make_heap_23(
+            make_heap_24(
                 ParameterObject::bind(__tmp_18.as_pointer()),
                 ParameterObject::bind(__tmp_19.as_pointer()),
             )
@@ -1113,7 +1117,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_20 = Rc::new(RefCell::new((*v.borrow()).begin())));
             temporary!(__tmp_21 = Rc::new(RefCell::new((*v.borrow()).end())));
-            push_heap_24(
+            push_heap_25(
                 ParameterObject::bind(__tmp_20.as_pointer()),
                 ParameterObject::bind(__tmp_21.as_pointer()),
             )
@@ -1126,7 +1130,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_22 = Rc::new(RefCell::new((*v.borrow()).begin())));
             temporary!(__tmp_23 = Rc::new(RefCell::new((*v.borrow()).end())));
-            pop_heap_25(
+            pop_heap_26(
                 ParameterObject::bind(__tmp_22.as_pointer()),
                 ParameterObject::bind(__tmp_23.as_pointer()),
             )
@@ -1140,14 +1144,14 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_24 = Rc::new(RefCell::new((*v.borrow()).begin())));
             temporary!(__tmp_25 = Rc::new(RefCell::new((*v.borrow()).end())));
-            sort_heap_26(
+            sort_heap_27(
                 ParameterObject::bind(__tmp_24.as_pointer()),
                 ParameterObject::bind(__tmp_25.as_pointer()),
             )
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"heap"),
             LvalueRef::bind(v.as_pointer()),
         )
@@ -1181,17 +1185,17 @@ fn main_0() -> i32 {
             temporary!(__tmp_27 = Rc::new(RefCell::new((*a.borrow()).end())));
             temporary!(__tmp_28 = Rc::new(RefCell::new((b).begin())));
             temporary!(__tmp_29 = Rc::new(RefCell::new((b).end())));
-            set_union_27(
+            set_union_28(
                 ParameterObject::bind(__tmp_26.as_pointer()),
                 ParameterObject::bind(__tmp_27.as_pointer()),
                 ParameterObject::bind(__tmp_28.as_pointer()),
                 ParameterObject::bind(__tmp_29.as_pointer()),
-                { back_inserter_0(LvalueRef::bind(o.as_pointer())) },
+                { back_inserter_1(LvalueRef::bind(o.as_pointer())) },
             )
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"un"),
             LvalueRef::bind(o.as_pointer()),
         )
@@ -1207,17 +1211,17 @@ fn main_0() -> i32 {
             temporary!(__tmp_31 = Rc::new(RefCell::new((*a.borrow()).end())));
             temporary!(__tmp_32 = Rc::new(RefCell::new((b).begin())));
             temporary!(__tmp_33 = Rc::new(RefCell::new((b).end())));
-            set_intersection_28(
+            set_intersection_29(
                 ParameterObject::bind(__tmp_30.as_pointer()),
                 ParameterObject::bind(__tmp_31.as_pointer()),
                 ParameterObject::bind(__tmp_32.as_pointer()),
                 ParameterObject::bind(__tmp_33.as_pointer()),
-                { back_inserter_0(LvalueRef::bind(o.as_pointer())) },
+                { back_inserter_1(LvalueRef::bind(o.as_pointer())) },
             )
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"in"),
             LvalueRef::bind(o.as_pointer()),
         )
@@ -1233,17 +1237,17 @@ fn main_0() -> i32 {
             temporary!(__tmp_35 = Rc::new(RefCell::new((*a.borrow()).end())));
             temporary!(__tmp_36 = Rc::new(RefCell::new((b).begin())));
             temporary!(__tmp_37 = Rc::new(RefCell::new((b).end())));
-            merge_29(
+            merge_30(
                 ParameterObject::bind(__tmp_34.as_pointer()),
                 ParameterObject::bind(__tmp_35.as_pointer()),
                 ParameterObject::bind(__tmp_36.as_pointer()),
                 ParameterObject::bind(__tmp_37.as_pointer()),
-                { back_inserter_0(LvalueRef::bind(o.as_pointer())) },
+                { back_inserter_1(LvalueRef::bind(o.as_pointer())) },
             )
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"mg"),
             LvalueRef::bind(o.as_pointer()),
         )
@@ -1255,10 +1259,10 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_38 = Rc::new(RefCell::new((*v.borrow()).begin())));
             temporary!(__tmp_39 = Rc::new(RefCell::new((*v.borrow()).end())));
-            copy_if_30(
+            copy_if_31(
                 ParameterObject::bind(__tmp_38.as_pointer()),
                 ParameterObject::bind(__tmp_39.as_pointer()),
-                { back_inserter_0(LvalueRef::bind(o.as_pointer())) },
+                { back_inserter_1(LvalueRef::bind(o.as_pointer())) },
                 FnPtr::<fn(i32) -> bool>::new(|mut x: i32| -> bool {
                     {
                         return x > 5;
@@ -1268,7 +1272,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"ci"),
             LvalueRef::bind(o.as_pointer()),
         )
@@ -1276,7 +1280,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([3, 1, 2])));
     let mut __do_while = true;
     'loop_: while __do_while
-        || ({ next_permutation_31(arr.decay(), arr.decay().offset((3) as isize)) })
+        || ({ next_permutation_32(arr.decay(), arr.decay().offset((3) as isize)) })
     {
         __do_while = false;
         printf!(
@@ -1336,7 +1340,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_41 = Rc::new(RefCell::new((*ps.borrow()).begin())));
             temporary!(__tmp_42 = Rc::new(RefCell::new((*ps.borrow()).end())));
-            sort_32(
+            sort_33(
                 ParameterObject::bind(__tmp_41.as_pointer()),
                 ParameterObject::bind(__tmp_42.as_pointer()),
                 {
@@ -1374,7 +1378,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_43 = Rc::new(RefCell::new((*ps.borrow()).begin())));
             temporary!(__tmp_44 = Rc::new(RefCell::new((*ps.borrow()).end())));
-            find_if_33(
+            find_if_34(
                 it.clone(),
                 ParameterObject::bind(__tmp_43.as_pointer()),
                 ParameterObject::bind(__tmp_44.as_pointer()),
@@ -1412,7 +1416,7 @@ fn main_0() -> i32 {
                 )
             });
             temporary!(__tmp_48 = Rc::new(RefCell::new((*ps.borrow()).end())));
-            partial_sort_34(
+            partial_sort_35(
                 ParameterObject::bind(__tmp_45.as_pointer()),
                 ParameterObject::bind(__tmp_46.as_pointer()),
                 ParameterObject::bind(__tmp_48.as_pointer()),
@@ -1438,7 +1442,7 @@ fn main_0() -> i32 {
                     ((temporary!(__tmp_50, {
                         temporary!(__tmp_51 = Rc::new(RefCell::new((*ps.borrow()).begin())));
                         temporary!(__tmp_52 = Rc::new(RefCell::new((*ps.borrow()).end())));
-                        remove_if_35(
+                        remove_if_36(
                             __tmp_50.as_pointer(),
                             ParameterObject::bind(__tmp_51.as_pointer()),
                             ParameterObject::bind(__tmp_52.as_pointer()),
@@ -1486,7 +1490,7 @@ fn main_0() -> i32 {
                     (s.decay()).to_last()
                 )))
             );
-            reverse_36(
+            reverse_37(
                 ParameterObject::bind(__tmp_54.as_pointer()),
                 ParameterObject::bind(__tmp_55.as_pointer()),
             )
@@ -1506,7 +1510,7 @@ fn main_0() -> i32 {
             );
             temporary!(__tmp_58 = Rc::new(RefCell::new('l' as i8)));
             temporary!(__tmp_59 = Rc::new(RefCell::new('L' as i8)));
-            replace_37(
+            replace_38(
                 ParameterObject::bind(__tmp_56.as_pointer()),
                 ParameterObject::bind(__tmp_57.as_pointer()),
                 LvalueRef::bind(__tmp_58.as_pointer()),
@@ -1529,7 +1533,7 @@ fn main_0() -> i32 {
                     )))
                 );
                 temporary!(__tmp_62 = Rc::new(RefCell::new('L' as i8)));
-                count_38(
+                count_39(
                     ParameterObject::bind(__tmp_60.as_pointer()),
                     ParameterObject::bind(__tmp_61.as_pointer()),
                     LvalueRef::bind(__tmp_62.as_pointer()),
@@ -1551,7 +1555,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            accumulate_39(
+            accumulate_40(
                 j.clone(),
                 ParameterObject::bind(__tmp_63.as_pointer()),
                 ParameterObject::bind(__tmp_64.as_pointer()),
@@ -1596,7 +1600,7 @@ fn main_0() -> i32 {
                         3
                     )))
                 );
-                min_40(ParameterObject::bind(__tmp_66.as_pointer()))
+                min_41(ParameterObject::bind(__tmp_66.as_pointer()))
             },
             {
                 temporary!(
@@ -1606,13 +1610,13 @@ fn main_0() -> i32 {
                         3
                     )))
                 );
-                max_41(ParameterObject::bind(__tmp_68.as_pointer()))
+                max_42(ParameterObject::bind(__tmp_68.as_pointer()))
             },
             ({
                 temporary!(__tmp_70 = Rc::new(RefCell::new(15)));
                 temporary!(__tmp_71 = Rc::new(RefCell::new(0)));
                 temporary!(__tmp_72 = Rc::new(RefCell::new(10)));
-                clamp_42(
+                clamp_43(
                     LvalueRef::bind(__tmp_70.as_pointer()),
                     LvalueRef::bind(__tmp_71.as_pointer()),
                     LvalueRef::bind(__tmp_72.as_pointer()),
@@ -1622,7 +1626,7 @@ fn main_0() -> i32 {
             .read()
         )
     };
-    printf!(b"%d %d\n", { gcd_43(12, 18,) }, { lcm_44(4, 6,) });
+    printf!(b"%d %d\n", { gcd_44(12, 18,) }, { lcm_45(4, 6,) });
     object!(
         mm,
         (
@@ -1635,7 +1639,7 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_73 = Rc::new(RefCell::new((*a.borrow()).begin())));
                 temporary!(__tmp_74 = Rc::new(RefCell::new((*a.borrow()).end())));
-                minmax_element_45(
+                minmax_element_46(
                     mm.clone(),
                     ParameterObject::bind(__tmp_73.as_pointer()),
                     ParameterObject::bind(__tmp_74.as_pointer()),
@@ -1668,7 +1672,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_75 = Rc::new(RefCell::new((*a.borrow()).begin())));
                 temporary!(__tmp_76 = Rc::new(RefCell::new((*a.borrow()).end())));
                 temporary!(__tmp_77 = Rc::new(RefCell::new((b).begin())));
-                inner_product_46(
+                inner_product_47(
                     ParameterObject::bind(__tmp_75.as_pointer()),
                     ParameterObject::bind(__tmp_76.as_pointer()),
                     ParameterObject::bind(__tmp_77.as_pointer()),
@@ -1679,7 +1683,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_78 = Rc::new(RefCell::new((*a.borrow()).begin())));
                 temporary!(__tmp_79 = Rc::new(RefCell::new((*a.borrow()).end())));
                 temporary!(__tmp_80 = Rc::new(RefCell::new((b).begin())));
-                equal_47(
+                equal_48(
                     ParameterObject::bind(__tmp_78.as_pointer()),
                     ParameterObject::bind(__tmp_79.as_pointer()),
                     ParameterObject::bind(__tmp_80.as_pointer()),
@@ -1689,7 +1693,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_81 = Rc::new(RefCell::new((*a.borrow()).begin())));
                 temporary!(__tmp_82 = Rc::new(RefCell::new((*a.borrow()).end())));
                 temporary!(__tmp_83 = Rc::new(RefCell::new(5)));
-                binary_search_48(
+                binary_search_49(
                     ParameterObject::bind(__tmp_81.as_pointer()),
                     ParameterObject::bind(__tmp_82.as_pointer()),
                     LvalueRef::bind(__tmp_83.as_pointer()),
@@ -1711,7 +1715,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_84 = Rc::new(RefCell::new((*o.borrow()).begin())));
                 temporary!(__tmp_85 = Rc::new(RefCell::new((*o.borrow()).end())));
                 temporary!(__tmp_86 = Rc::new(RefCell::new(7)));
-                equal_range_49(
+                equal_range_50(
                     er.clone(),
                     ParameterObject::bind(__tmp_84.as_pointer()),
                     ParameterObject::bind(__tmp_85.as_pointer()),
@@ -1740,7 +1744,7 @@ fn main_0() -> i32 {
                         (({ (*er.borrow()).1.as_pointer() }).bind_lvalue_const(),)
                     )
                 );
-                distance_50(
+                distance_51(
                     ParameterObject::bind(__tmp_87.as_pointer()),
                     ParameterObject::bind(__tmp_88.as_pointer()),
                 )
@@ -1761,7 +1765,7 @@ fn main_0() -> i32 {
     };
     let mi: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_> = Rc::new(
         RefCell::new({
-            find_if_51(
+            find_if_52(
                 {
                     std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(mp .as_pointer() , __base) ) , )
                 },
@@ -1795,7 +1799,7 @@ fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_91: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d\n" ,  *(  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(  { next_52 (   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(mp .as_pointer() , __base) ) , ) }   , 1_isize , ) }   )))) , ) } ) .upgrade().deref()   ).1.borrow()  )
+        printf!( b"%d\n" ,  *(  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_91 = Rc::new(RefCell::new(  { next_53 (   { std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(field_ptr!(mp .as_pointer() , __base) ) , ) }   , 1_isize , ) }   )))) , ) } ) .upgrade().deref()   ).1.borrow()  )
     };
     object!(f, CxxVector<i32>, |f| CxxVector::construct(
         f.clone(),
@@ -1810,7 +1814,7 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_92 = Rc::new(RefCell::new((*f.borrow()).begin())));
                 temporary!(__tmp_93 = Rc::new(RefCell::new(9)));
-                fill_n_53(
+                fill_n_54(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_92.as_pointer()),
                     2,
@@ -1835,7 +1839,7 @@ fn main_0() -> i32 {
                 )
             });
             temporary!(__tmp_96 = Rc::new(RefCell::new((*f.borrow()).end())));
-            generate_54(
+            generate_55(
                 ParameterObject::bind(__tmp_94.as_pointer()),
                 ParameterObject::bind(__tmp_96.as_pointer()),
                 lambda!(
@@ -1850,7 +1854,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"fg"),
             LvalueRef::bind(f.as_pointer()),
         )
@@ -1866,7 +1870,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_97 = Rc::new(RefCell::new((*f.borrow()).begin())));
                 temporary!(__tmp_98 = Rc::new(RefCell::new((*f.borrow()).end())));
                 temporary!(__tmp_99 = Rc::new(RefCell::new((*f.borrow()).begin())));
-                partial_sum_55(
+                partial_sum_56(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_97.as_pointer()),
                     ParameterObject::bind(__tmp_98.as_pointer()),
@@ -1876,7 +1880,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"ps"),
             LvalueRef::bind(f.as_pointer()),
         )
@@ -1889,7 +1893,7 @@ fn main_0() -> i32 {
             ({
                 temporary!(__tmp_100 = Rc::new(RefCell::new((*f.borrow()).begin())));
                 temporary!(__tmp_101 = Rc::new(RefCell::new((*f.borrow()).end())));
-                is_sorted_56(
+                is_sorted_57(
                     ParameterObject::bind(__tmp_100.as_pointer()),
                     ParameterObject::bind(__tmp_101.as_pointer()),
                 )
@@ -1913,7 +1917,7 @@ fn main_0() -> i32 {
                 )
             });
             temporary!(__tmp_105 = Rc::new(RefCell::new((*v.borrow()).end())));
-            nth_element_57(
+            nth_element_58(
                 ParameterObject::bind(__tmp_102.as_pointer()),
                 ParameterObject::bind(__tmp_103.as_pointer()),
                 ParameterObject::bind(__tmp_105.as_pointer()),
@@ -1932,7 +1936,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_106 = Rc::new(RefCell::new((*a.borrow()).begin())));
                 temporary!(__tmp_107 = Rc::new(RefCell::new((*a.borrow()).end())));
                 temporary!(__tmp_108 = Rc::new(RefCell::new((b).begin())));
-                swap_ranges_58(
+                swap_ranges_59(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_106.as_pointer()),
                     ParameterObject::bind(__tmp_107.as_pointer()),
@@ -1942,7 +1946,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_18(
+        pr_19(
             Ptr::<i8>::from_string_literal(b"sr"),
             LvalueRef::bind(a.as_pointer()),
         )
@@ -1959,7 +1963,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_110 = Rc::new(RefCell::new((*a.borrow()).end())));
                 temporary!(__tmp_111 = Rc::new(RefCell::new((b).begin())));
                 temporary!(__tmp_112 = Rc::new(RefCell::new((b).end())));
-                lexicographical_compare_59(
+                lexicographical_compare_60(
                     ParameterObject::bind(__tmp_109.as_pointer()),
                     ParameterObject::bind(__tmp_110.as_pointer()),
                     ParameterObject::bind(__tmp_111.as_pointer()),
@@ -1970,7 +1974,7 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn advance_by_60(
+pub fn advance_by_61(
     it: LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
     mut n: i64,
     _a2: BidirectionalIteratorTag,
@@ -1994,7 +1998,7 @@ pub fn advance_by_60(
         n.prefix_inc();
     }
 }
-pub fn advance_by_61(
+pub fn advance_by_62(
     it: LvalueRef<RandomAccessIterator<i32>>,
     mut n: i64,
     _a2: RandomAccessIteratorTag,
@@ -2010,22 +2014,22 @@ pub fn advance_by_61(
         .as_pointer()
     };
 }
-pub fn advance_62(it: LvalueRef<RandomAccessIterator<i32>>, mut n: i64) {
+pub fn advance_63(it: LvalueRef<RandomAccessIterator<i32>>, mut n: i64) {
     let it = it.as_pointer();
     {
-        advance_by_61(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag)
+        advance_by_62(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag)
     };
 }
-pub fn advance_63(
+pub fn advance_64(
     it: LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
     mut n: i64,
 ) {
     let it = it.as_pointer();
     {
-        advance_by_60(LvalueRef::bind((it).clone()), n, BidirectionalIteratorTag)
+        advance_by_61(LvalueRef::bind((it).clone()), n, BidirectionalIteratorTag)
     };
 }
-pub fn distance_between_64(
+pub fn distance_between_65(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     _a2: RandomAccessIteratorTag,
@@ -2043,7 +2047,7 @@ pub fn distance_between_64(
         __r.as_pointer().read()
     };
 }
-pub fn distance_50(
+pub fn distance_51(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> isize {
@@ -2067,7 +2071,7 @@ pub fn distance_50(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            distance_between_64(
+            distance_between_65(
                 ParameterObject::bind(__tmp_113.as_pointer()),
                 ParameterObject::bind(__tmp_114.as_pointer()),
                 RandomAccessIteratorTag,
@@ -2075,18 +2079,18 @@ pub fn distance_50(
         };
     };
 }
-pub fn next_52(
+pub fn next_53(
     it: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
     mut n: isize,
 ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     let it: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_> =
         Rc::new(RefCell::new(it));
     {
-        advance_63(LvalueRef::bind(it.as_pointer()), n as i64)
+        advance_64(LvalueRef::bind(it.as_pointer()), n as i64)
     };
     return (*it.borrow()).clone();
 }
-pub fn find_if_33(
+pub fn find_if_34(
     __return: Ptr<RandomAccessIterator<P>>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -2108,7 +2112,7 @@ pub fn find_if_33(
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
-pub fn find_if_51(
+pub fn find_if_52(
     first: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
     last: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
     pred: FnPtr<fn(LvalueRef<Const<(Value<i32>, Value<i32>)>>) -> bool>,
@@ -2120,7 +2124,7 @@ pub fn find_if_51(
     let pred: Value<FnPtr<fn(LvalueRef<Const<(Value<i32>, Value<i32>)>>) -> bool>> =
         Rc::new(RefCell::new(pred));
     'loop_: while ({
-        operator_ne_16(
+        operator_ne_17(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -2140,7 +2144,7 @@ pub fn find_if_51(
     }
     return (*first.borrow()).clone();
 }
-pub fn count_38(
+pub fn count_39(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
     value: LvalueRef<Const<i8>>,
@@ -2167,7 +2171,7 @@ pub fn count_38(
     }
     return n;
 }
-pub fn equal_47(
+pub fn equal_48(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -2195,7 +2199,7 @@ pub fn equal_47(
     }
     return true;
 }
-pub fn copy_if_30(
+pub fn copy_if_31(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     out: std_back_insert_iterator_std_vector_int__std_allocator_int___,
@@ -2228,7 +2232,7 @@ pub fn copy_if_30(
     }
     return (*out.borrow()).clone();
 }
-pub fn iter_swap_65(
+pub fn iter_swap_66(
     a: ParameterObject<RandomAccessIterator<i32>>,
     b: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -2239,10 +2243,10 @@ pub fn iter_swap_65(
         ((Indirection::indirection(((b).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
     );
 }
-pub fn iter_swap_66(mut a: Ptr<i32>, mut b: Ptr<i32>) {
+pub fn iter_swap_67(mut a: Ptr<i32>, mut b: Ptr<i32>) {
     swap(((a).clone()).bind_lvalue(), ((b).clone()).bind_lvalue());
 }
-pub fn iter_swap_67(
+pub fn iter_swap_68(
     a: ParameterObject<RandomAccessIterator<i8>>,
     b: ParameterObject<RandomAccessIterator<i8>>,
 ) {
@@ -2253,7 +2257,7 @@ pub fn iter_swap_67(
         ((Indirection::indirection(((b).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
     );
 }
-pub fn iter_swap_68(
+pub fn iter_swap_69(
     a: ParameterObject<RandomAccessIterator<P>>,
     b: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -2264,7 +2268,7 @@ pub fn iter_swap_68(
         ((Indirection::indirection(((b).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
     );
 }
-pub fn swap_ranges_58(
+pub fn swap_ranges_59(
     __return: Ptr<RandomAccessIterator<i32>>,
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
@@ -2296,7 +2300,7 @@ pub fn swap_ranges_58(
                             (((first2).clone()).bind_lvalue_const(),)
                         )
                     );
-                    iter_swap_65(
+                    iter_swap_66(
                         ParameterObject::bind(__tmp_115.as_pointer()),
                         ParameterObject::bind(__tmp_116.as_pointer()),
                     )
@@ -2309,7 +2313,7 @@ pub fn swap_ranges_58(
     Constructor::construct(__return.clone(), (((first2).clone()).bind_rvalue(),));
     return;
 }
-pub fn replace_37(
+pub fn replace_38(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
     old_value: LvalueRef<Const<i8>>,
@@ -2338,7 +2342,7 @@ pub fn replace_37(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn fill_n_53(
+pub fn fill_n_54(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut n: i32,
@@ -2361,7 +2365,7 @@ pub fn fill_n_53(
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
-pub fn generate_54(
+pub fn generate_55(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     gen_: FnPtr<fn() -> i32>,
@@ -2382,7 +2386,7 @@ pub fn generate_54(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn remove_if_35(
+pub fn remove_if_36(
     __return: Ptr<RandomAccessIterator<P>>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -2438,17 +2442,17 @@ pub fn remove_if_35(
     Constructor::construct(__return.clone(), ((out.as_pointer()).bind_rvalue(),));
     return;
 }
-pub fn reverse_69(mut first: Ptr<i32>, mut last: Ptr<i32>) {
+pub fn reverse_70(mut first: Ptr<i32>, mut last: Ptr<i32>) {
     'loop_: while { (first).clone() } != { (last).clone() } {
         last.prefix_dec();
         if { (first).clone() } == { (last).clone() } {
             return;
         }
-        ({ iter_swap_66((first).clone(), (last).clone()) });
+        ({ iter_swap_67((first).clone(), (last).clone()) });
         first.prefix_inc();
     }
 }
-pub fn reverse_36(
+pub fn reverse_37(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
 ) {
@@ -2483,7 +2487,7 @@ pub fn reverse_36(
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                iter_swap_67(
+                iter_swap_68(
                     ParameterObject::bind(__tmp_117.as_pointer()),
                     ParameterObject::bind(__tmp_118.as_pointer()),
                 )
@@ -2492,7 +2496,7 @@ pub fn reverse_36(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn rotate_20(
+pub fn rotate_21(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     middle: ParameterObject<RandomAccessIterator<i32>>,
@@ -2558,7 +2562,7 @@ pub fn rotate_20(
                                 ((read.as_pointer()).bind_lvalue_const(),)
                             )
                         );
-                        iter_swap_65(
+                        iter_swap_66(
                             ParameterObject::bind(__tmp_119.as_pointer()),
                             ParameterObject::bind(__tmp_120.as_pointer()),
                         )
@@ -2598,7 +2602,7 @@ pub fn rotate_20(
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                rotate_20(
+                rotate_21(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_121.as_pointer()),
                     ParameterObject::bind(__tmp_122.as_pointer()),
@@ -2610,7 +2614,7 @@ pub fn rotate_20(
     Constructor::construct(__return.clone(), ((write.as_pointer()).bind_rvalue(),));
     return;
 }
-pub fn partition_21(
+pub fn partition_22(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2672,7 +2676,7 @@ pub fn partition_21(
                                 ((it.as_pointer()).bind_lvalue_const(),)
                             )
                         );
-                        iter_swap_65(
+                        iter_swap_66(
                             ParameterObject::bind(__tmp_124.as_pointer()),
                             ParameterObject::bind(__tmp_125.as_pointer()),
                         )
@@ -2686,7 +2690,7 @@ pub fn partition_21(
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
-pub fn stable_partition_22(
+pub fn stable_partition_23(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2763,7 +2767,7 @@ pub fn stable_partition_22(
                                     ((next.as_pointer()).bind_lvalue_const(),)
                                 )
                             );
-                            rotate_20(
+                            rotate_21(
                                 __v.as_pointer(),
                                 ParameterObject::bind(__tmp_126.as_pointer()),
                                 ParameterObject::bind(__tmp_127.as_pointer()),
@@ -2780,7 +2784,7 @@ pub fn stable_partition_22(
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
-pub fn is_sorted_until_70(
+pub fn is_sorted_until_71(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2824,7 +2828,7 @@ pub fn is_sorted_until_70(
     Constructor::construct(__return.clone(), (((last).clone()).bind_rvalue(),));
     return;
 }
-pub fn is_sorted_56(
+pub fn is_sorted_57(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> bool {
@@ -2850,7 +2854,7 @@ pub fn is_sorted_56(
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                is_sorted_until_70(
+                is_sorted_until_71(
                     __tmp_129.as_pointer(),
                     ParameterObject::bind(__tmp_130.as_pointer()),
                     ParameterObject::bind(__tmp_131.as_pointer()),
@@ -2861,7 +2865,7 @@ pub fn is_sorted_56(
         )
     };
 }
-pub fn lower_bound_71(
+pub fn lower_bound_72(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2888,7 +2892,7 @@ pub fn lower_bound_71(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            distance_50(
+            distance_51(
                 ParameterObject::bind(__tmp_132.as_pointer()),
                 ParameterObject::bind(__tmp_133.as_pointer()),
             )
@@ -2900,7 +2904,7 @@ pub fn lower_bound_71(
             Constructor::construct(middle.clone(), (((first).clone()).bind_lvalue_const(),))
         });
         {
-            advance_62(LvalueRef::bind(middle.as_pointer()), half as i64)
+            advance_63(LvalueRef::bind(middle.as_pointer()), half as i64)
         };
         if {
             (Indirection::indirection((middle.as_pointer()).bind_lvalue_const()))
@@ -2922,7 +2926,7 @@ pub fn lower_bound_71(
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
-pub fn upper_bound_72(
+pub fn upper_bound_73(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2949,7 +2953,7 @@ pub fn upper_bound_72(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            distance_50(
+            distance_51(
                 ParameterObject::bind(__tmp_134.as_pointer()),
                 ParameterObject::bind(__tmp_135.as_pointer()),
             )
@@ -2961,7 +2965,7 @@ pub fn upper_bound_72(
             Constructor::construct(middle.clone(), (((first).clone()).bind_lvalue_const(),))
         });
         {
-            advance_62(LvalueRef::bind(middle.as_pointer()), half as i64)
+            advance_63(LvalueRef::bind(middle.as_pointer()), half as i64)
         };
         if { value.read() } < {
             (Indirection::indirection((middle.as_pointer()).bind_lvalue_const()))
@@ -2982,7 +2986,7 @@ pub fn upper_bound_72(
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));
     return;
 }
-pub fn equal_range_49(
+pub fn equal_range_50(
     __return: Ptr<(
         Value<RandomAccessIterator<i32>>,
         Value<RandomAccessIterator<i32>>,
@@ -2994,12 +2998,12 @@ pub fn equal_range_49(
     let first = first.as_pointer();
     let last = last.as_pointer();
     let value = value.const_cast();
-    __return .write ( { temporary!(__tmp_136: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_137: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_138: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_139: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(Rc::new(RefCell::new( { let __v: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { temporary!(__tmp_136, Constructor::construct( __tmp_136.as_pointer() , (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_137, Constructor::construct( __tmp_137.as_pointer() , (((last ).clone()).bind_lvalue_const(),)) ); lower_bound_71 ( __v.as_pointer() , ParameterObject::bind(__tmp_136.as_pointer()) , ParameterObject::bind(__tmp_137.as_pointer()) , LvalueRef ::bind ( (value ).clone() ) , ) }   ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() }  )), Rc::new(RefCell::new( { let __v: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { temporary!(__tmp_138, Constructor::construct( __tmp_138.as_pointer() , (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_139, Constructor::construct( __tmp_139.as_pointer() , (((last ).clone()).bind_lvalue_const(),)) ); upper_bound_72 ( __v.as_pointer() , ParameterObject::bind(__tmp_138.as_pointer()) , ParameterObject::bind(__tmp_139.as_pointer()) , LvalueRef ::bind ( (value ).clone() ) , ) }   ;
+    __return .write ( { temporary!(__tmp_136: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_137: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_138: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_139: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(Rc::new(RefCell::new( { let __v: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { temporary!(__tmp_136, Constructor::construct( __tmp_136.as_pointer() , (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_137, Constructor::construct( __tmp_137.as_pointer() , (((last ).clone()).bind_lvalue_const(),)) ); lower_bound_72 ( __v.as_pointer() , ParameterObject::bind(__tmp_136.as_pointer()) , ParameterObject::bind(__tmp_137.as_pointer()) , LvalueRef ::bind ( (value ).clone() ) , ) }   ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() }  )), Rc::new(RefCell::new( { let __v: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { temporary!(__tmp_138, Constructor::construct( __tmp_138.as_pointer() , (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_139, Constructor::construct( __tmp_139.as_pointer() , (((last ).clone()).bind_lvalue_const(),)) ); upper_bound_73 ( __v.as_pointer() , ParameterObject::bind(__tmp_138.as_pointer()) , ParameterObject::bind(__tmp_139.as_pointer()) , LvalueRef ::bind ( (value ).clone() ) , ) }   ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() }  ))) } ) ;
     return;
 }
-pub fn binary_search_48(
+pub fn binary_search_49(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     value: LvalueRef<Const<i32>>,
@@ -3025,7 +3029,7 @@ pub fn binary_search_48(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            lower_bound_71(
+            lower_bound_72(
                 it.clone(),
                 ParameterObject::bind(__tmp_140.as_pointer()),
                 ParameterObject::bind(__tmp_141.as_pointer()),
@@ -3042,7 +3046,7 @@ pub fn binary_search_48(
             .read()
     }));
 }
-pub fn merge_29(
+pub fn merge_30(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -3087,7 +3091,7 @@ pub fn merge_29(
     }
     return (*out.borrow()).clone();
 }
-pub fn set_union_27(
+pub fn set_union_28(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -3144,7 +3148,7 @@ pub fn set_union_27(
     }
     return (*out.borrow()).clone();
 }
-pub fn set_intersection_28(
+pub fn set_intersection_29(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -3191,7 +3195,7 @@ pub fn set_intersection_28(
     }
     return (*out.borrow()).clone();
 }
-pub fn push_heap_24(
+pub fn push_heap_25(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3252,7 +3256,7 @@ pub fn push_heap_24(
         child = parent;
     }
 }
-pub fn sift_down_73(
+pub fn sift_down_74(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3329,7 +3333,7 @@ pub fn sift_down_73(
         parent = child;
     }
 }
-pub fn sift_down_74(first: ParameterObject<RandomAccessIterator<P>>, mut parent: i64, mut n: i64) {
+pub fn sift_down_75(first: ParameterObject<RandomAccessIterator<P>>, mut parent: i64, mut n: i64) {
     let first = first.as_pointer();
     'loop_: while true {
         let mut child: i64 = (2_i64 * parent) + 1_i64;
@@ -3405,7 +3409,7 @@ pub fn sift_down_74(first: ParameterObject<RandomAccessIterator<P>>, mut parent:
         parent = child;
     }
 }
-pub fn pop_heap_25(
+pub fn pop_heap_26(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3451,7 +3455,7 @@ pub fn pop_heap_25(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                sift_down_73(
+                sift_down_74(
                     ParameterObject::bind(__tmp_142.as_pointer()),
                     (n - n) as i64,
                     n as i64,
@@ -3460,7 +3464,7 @@ pub fn pop_heap_25(
         };
     }
 }
-pub fn pop_heap_75(
+pub fn pop_heap_76(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -3506,7 +3510,7 @@ pub fn pop_heap_75(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                sift_down_74(
+                sift_down_75(
                     ParameterObject::bind(__tmp_143.as_pointer()),
                     (n - n) as i64,
                     n as i64,
@@ -3515,7 +3519,7 @@ pub fn pop_heap_75(
         };
     }
 }
-pub fn make_heap_23(
+pub fn make_heap_24(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3544,7 +3548,7 @@ pub fn make_heap_23(
                             (((first).clone()).bind_lvalue_const(),)
                         )
                     );
-                    sift_down_73(
+                    sift_down_74(
                         ParameterObject::bind(__tmp_144.as_pointer()),
                         i as i64,
                         n as i64,
@@ -3554,7 +3558,7 @@ pub fn make_heap_23(
         }
     }
 }
-pub fn make_heap_76(
+pub fn make_heap_77(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -3583,7 +3587,7 @@ pub fn make_heap_76(
                             (((first).clone()).bind_lvalue_const(),)
                         )
                     );
-                    sift_down_74(
+                    sift_down_75(
                         ParameterObject::bind(__tmp_145.as_pointer()),
                         i as i64,
                         n as i64,
@@ -3593,7 +3597,7 @@ pub fn make_heap_76(
         }
     }
 }
-pub fn sort_heap_26(
+pub fn sort_heap_27(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3628,7 +3632,7 @@ pub fn sort_heap_26(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    pop_heap_25(
+                    pop_heap_26(
                         ParameterObject::bind(__tmp_146.as_pointer()),
                         ParameterObject::bind(__tmp_147.as_pointer()),
                     )
@@ -3638,7 +3642,7 @@ pub fn sort_heap_26(
         PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn sort_heap_77(
+pub fn sort_heap_78(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -3673,7 +3677,7 @@ pub fn sort_heap_77(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    pop_heap_75(
+                    pop_heap_76(
                         ParameterObject::bind(__tmp_148.as_pointer()),
                         ParameterObject::bind(__tmp_149.as_pointer()),
                     )
@@ -3683,7 +3687,7 @@ pub fn sort_heap_77(
         PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn sort_32(
+pub fn sort_33(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     comp: FnPtr<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>,
@@ -3717,7 +3721,7 @@ pub fn sort_32(
         )
     };
 }
-pub fn partial_sort_34(
+pub fn partial_sort_35(
     first: ParameterObject<RandomAccessIterator<P>>,
     middle: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -3743,7 +3747,7 @@ pub fn partial_sort_34(
                     (((middle).clone()).bind_lvalue_const(),)
                 )
             );
-            make_heap_76(
+            make_heap_77(
                 ParameterObject::bind(__tmp_152.as_pointer()),
                 ParameterObject::bind(__tmp_153.as_pointer()),
             )
@@ -3789,7 +3793,7 @@ pub fn partial_sort_34(
                                     (((first).clone()).bind_lvalue_const(),)
                                 )
                             );
-                            iter_swap_68(
+                            iter_swap_69(
                                 ParameterObject::bind(__tmp_154.as_pointer()),
                                 ParameterObject::bind(__tmp_155.as_pointer()),
                             )
@@ -3805,7 +3809,7 @@ pub fn partial_sort_34(
                                     (((first).clone()).bind_lvalue_const(),)
                                 )
                             );
-                            sift_down_74(
+                            sift_down_75(
                                 ParameterObject::bind(__tmp_156.as_pointer()),
                                 ({
                                     let __r: Value<isize> = Rc::new(RefCell::new(0));
@@ -3851,14 +3855,14 @@ pub fn partial_sort_34(
                     (((middle).clone()).bind_lvalue_const(),)
                 )
             );
-            sort_heap_77(
+            sort_heap_78(
                 ParameterObject::bind(__tmp_157.as_pointer()),
                 ParameterObject::bind(__tmp_158.as_pointer()),
             )
         }
     };
 }
-pub fn nth_element_57(
+pub fn nth_element_58(
     first: ParameterObject<RandomAccessIterator<i32>>,
     nth: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -3907,7 +3911,7 @@ pub fn nth_element_57(
         }
     };
 }
-pub fn min_40(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
+pub fn min_41(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     let list = list.as_pointer();
     let mut result: Ptr<i32> = { (*list.upgrade().deref()).begin() };
     {
@@ -3923,7 +3927,7 @@ pub fn min_40(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     }
     return result.read();
 }
-pub fn max_41(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
+pub fn max_42(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     let list = list.as_pointer();
     let mut result: Ptr<i32> = { (*list.upgrade().deref()).begin() };
     {
@@ -3939,7 +3943,7 @@ pub fn max_41(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     }
     return result.read();
 }
-pub fn clamp_42(
+pub fn clamp_43(
     value: LvalueRef<Const<i32>>,
     low: LvalueRef<Const<i32>>,
     high: LvalueRef<Const<i32>>,
@@ -3957,7 +3961,7 @@ pub fn clamp_42(
         }
     });
 }
-pub fn minmax_element_45(
+pub fn minmax_element_46(
     __return: Ptr<(
         Value<RandomAccessIterator<i32>>,
         Value<RandomAccessIterator<i32>>,
@@ -4021,7 +4025,7 @@ pub fn minmax_element_45(
     ));
     return;
 }
-pub fn lexicographical_compare_59(
+pub fn lexicographical_compare_60(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -4063,7 +4067,7 @@ pub fn lexicographical_compare_59(
     }
     return false;
 }
-pub fn next_permutation_31(mut first: Ptr<i32>, mut last: Ptr<i32>) -> bool {
+pub fn next_permutation_32(mut first: Ptr<i32>, mut last: Ptr<i32>) -> bool {
     if { (first).clone() } == { (last).clone() } {
         return false;
     }
@@ -4078,17 +4082,17 @@ pub fn next_permutation_31(mut first: Ptr<i32>, mut last: Ptr<i32>) -> bool {
             'loop_: while !({ i.read() } < { j.read() }) {
                 j.prefix_dec();
             }
-            ({ iter_swap_66((i).clone(), (j).clone()) });
+            ({ iter_swap_67((i).clone(), (j).clone()) });
             {
-                reverse_69((next).clone(), (last).clone())
+                reverse_70((next).clone(), (last).clone())
             };
             return true;
         }
     }
-    ({ reverse_69((first).clone(), (last).clone()) });
+    ({ reverse_70((first).clone(), (last).clone()) });
     return false;
 }
-pub fn accumulate_39(
+pub fn accumulate_40(
     __return: Ptr<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -4137,7 +4141,7 @@ pub fn accumulate_39(
     __return.write(init.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     return;
 }
-pub fn inner_product_46(
+pub fn inner_product_47(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -4164,7 +4168,7 @@ pub fn inner_product_46(
     }
     return init;
 }
-pub fn partial_sum_55(
+pub fn partial_sum_56(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -4207,7 +4211,7 @@ pub fn partial_sum_55(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn gcd_43(mut m: i32, mut n: i32) -> i32 {
+pub fn gcd_44(mut m: i32, mut n: i32) -> i32 {
     let mut a: i32 = if m < 0 { -(m as i32) } else { m as i32 };
     let mut b: i32 = if n < 0 { -(n as i32) } else { n as i32 };
     'loop_: while b != 0 {
@@ -4217,13 +4221,13 @@ pub fn gcd_43(mut m: i32, mut n: i32) -> i32 {
     }
     return a;
 }
-pub fn lcm_44(mut m: i32, mut n: i32) -> i32 {
+pub fn lcm_45(mut m: i32, mut n: i32) -> i32 {
     if (m == 0) || (n == 0) {
         return 0;
     }
     let mut a: i32 = if m < 0 { -(m as i32) } else { m as i32 };
     let mut b: i32 = if n < 0 { -(n as i32) } else { n as i32 };
-    return (a / ({ gcd_43(a, b) })) * b;
+    return (a / ({ gcd_44(a, b) })) * b;
 }
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
@@ -4291,4 +4295,19 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

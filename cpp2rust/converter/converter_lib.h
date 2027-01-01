@@ -792,10 +792,6 @@ bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
 std::optional<std::pair<clang::QualType, uint64_t>>
 GetStdArray(clang::QualType type);
 
-// Whether field is a member of a union with a non-trivial copy or destructor,
-// which is constructed and destroyed as an object rather than by its bytes.
-bool IsObjectInUnion(const clang::FieldDecl *field);
-
 // Whether type is a scalar, or a class or array of nothing but those, without a
 // destructor, whatever its copies do.
 bool IsPlainData(clang::QualType type);

@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn test_0() {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn test_1() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let alias: *mut i32 = &mut x;
@@ -17,7 +19,7 @@ pub unsafe fn test_0() {
     y = 9;
     assert!((*alias) == (2));
 }
-pub unsafe fn test_1() {
+pub unsafe fn test_2() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let mut pointer: *mut i32 = &mut x as *mut i32;
@@ -28,17 +30,17 @@ pub unsafe fn test_1() {
     assert!((y) == (7));
     assert!((x) == (1));
 }
-pub unsafe fn assign_through_2(target: LvalueRef<i32>, mut value: i32) {
+pub unsafe fn assign_through_3(target: LvalueRef<i32>, mut value: i32) {
     let target = target.as_ptr() as *mut i32;
     (*target) = value;
 }
-pub unsafe fn as_lvalue_reference_3(target: LvalueRef<i32>) -> LvalueRef<i32> {
+pub unsafe fn as_lvalue_reference_4(target: LvalueRef<i32>) -> LvalueRef<i32> {
     let target = target.as_ptr() as *mut i32;
     return LvalueRef::bind(target);
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_5() {
     let mut x: i32 = 1;
-    assign_through_2(LvalueRef::bind(&mut x), 5);
+    assign_through_3(LvalueRef::bind(&mut x), 5);
     assert!((x) == (5));
     let lvalue_of_lvalue: *mut i32 = &mut x;
     let rvalue_of_lvalue: *mut i32 = &mut x;
@@ -52,22 +54,22 @@ pub unsafe fn test_4() {
     assert!((lvalue_of_lvalue) == (&mut x as *mut i32));
     assert!((rvalue_of_lvalue) == (&mut x as *mut i32));
     assert!((lvalue_of_rvalue) == (&mut x as *mut i32));
-    (*((as_lvalue_reference_3(LvalueRef::bind(&mut x))).as_ptr() as *mut i32)) = 9;
+    (*((as_lvalue_reference_4(LvalueRef::bind(&mut x))).as_ptr() as *mut i32)) = 9;
     assert!((x) == (9));
 }
-pub unsafe fn take_5(value: RvalueRef<i32>) -> i32 {
+pub unsafe fn take_6(value: RvalueRef<i32>) -> i32 {
     let value = value.as_ptr() as *mut i32;
     return *value;
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_7() {
     let mut x: i32 = 4;
-    assert!((take_5(RvalueRef::bind(&mut x),)) == (4));
+    assert!((take_6(RvalueRef::bind(&mut x),)) == (4));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(__tmp_0 = 11);
-                take_5(RvalueRef::bind(&mut __tmp_0))
+                take_6(RvalueRef::bind(&mut __tmp_0))
             }) == (11)
         )
     };
@@ -79,10 +81,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_0();
     test_1();
-    test_4();
-    test_6();
+    test_2();
+    test_5();
+    test_7();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

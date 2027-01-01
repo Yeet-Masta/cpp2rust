@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -390,7 +394,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({ type_info_of_0(Ptr::<i8>::from_string_literal(b"PFiR4BaseiE")) }).const_cast(),
+            ({ type_info_of_1(Ptr::<i8>::from_string_literal(b"PFiR4BaseiE")) }).const_cast(),
         );
     }
     pub fn constructor_4(
@@ -668,15 +672,15 @@ impl D2 {
         field!(this, k).write({ (*_a0.upgrade().deref()).k });
     }
 }
-pub fn apply_1(b: LvalueRef<Base>, mut x: i32) -> i32 {
+pub fn apply_2(b: LvalueRef<Base>, mut x: i32) -> i32 {
     let b = b.as_pointer();
     return { Base::f_virtual(LvalueRef::bind((b).clone()), x) };
 }
-pub fn viaD_2(d: LvalueRef<D1>, mut x: i32) -> i32 {
+pub fn viaD_3(d: LvalueRef<D1>, mut x: i32) -> i32 {
     let d = d.as_pointer();
     return ({ D1::f_virtual(LvalueRef::bind((d).clone()), x) }) + 100;
 }
-pub fn cb_3(s: LvalueRef<Const<Vec<i8>>>) -> i32 {
+pub fn cb_4(s: LvalueRef<Const<Vec<i8>>>) -> i32 {
     let s = s.const_cast();
     return ((*s.upgrade().deref()).len() - 1) as i32;
 }
@@ -688,15 +692,15 @@ pub fn cb_3(s: LvalueRef<Const<Vec<i8>>>) -> i32 {
 pub struct Reg {}
 impl Reg {
     pub fn all() -> LvalueRef<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> {
-        let _ = v_4.with(|_| ());
-        return LvalueRef::bind(v_4.with(|v| v.as_pointer()));
+        let _ = v_5.with(|_| ());
+        return LvalueRef::bind(v_5.with(|v| v.as_pointer()));
     }
     pub fn constructor_1(this: Ptr<Self>, mut f: FnPtr<fn(LvalueRef<Base>, i32) -> i32>) {
         CxxVector::push_back((({ Reg::all() }).as_pointer()).bind_lvalue(), (f).clone());
     }
 }
 thread_local!(
-    static v_4: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> = {
+    static v_5: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> = {
         let __static: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> =
             Rc::new(RefCell::new({
                 let __v: Value<CxxVector<FnPtr<fn(LvalueRef<Base>, i32) -> i32>>> =
@@ -706,24 +710,24 @@ thread_local!(
             }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                v_4.with(Value::clone).as_pointer(),
+                v_5.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 thread_local!(
-    pub static r1_5: Value<Reg> = Rc::new(RefCell::new({
+    pub static r1_6: Value<Reg> = Rc::new(RefCell::new({
         let __v: Value<Reg> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Reg::constructor_1(
             __v.as_pointer(),
-            FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(apply_1),
+            FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(apply_2),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
-    pub static r2_6: Value<Reg> = Rc::new(RefCell::new({
+    pub static r2_7: Value<Reg> = Rc::new(RefCell::new({
         let __v: Value<Reg> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Reg::constructor_1(
             __v.as_pointer(),
@@ -739,7 +743,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-pub fn ref_out_7(a: LvalueRef<i32>, b: LvalueRef<Const<i32>>) {
+pub fn ref_out_8(a: LvalueRef<i32>, b: LvalueRef<Const<i32>>) {
     let a = a.as_pointer();
     let b = b.const_cast();
     {
@@ -747,7 +751,7 @@ pub fn ref_out_7(a: LvalueRef<i32>, b: LvalueRef<Const<i32>>) {
         a.with_mut(|__v| *__v = *__v + __rhs)
     };
 }
-pub fn pick_8(a: LvalueRef<i32>, b: LvalueRef<i32>) -> LvalueRef<i32> {
+pub fn pick_9(a: LvalueRef<i32>, b: LvalueRef<i32>) -> LvalueRef<i32> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     return LvalueRef::bind(if ({ a.read() } > { b.read() }) {
@@ -766,12 +770,12 @@ pub struct W {
     pub v: i32,
 }
 thread_local!(
-    pub static swaps_9: Value<i32> = Rc::new(RefCell::new(0));
+    pub static swaps_10: Value<i32> = Rc::new(RefCell::new(0));
 );
-pub fn swap_10(a: LvalueRef<W>, b: LvalueRef<W>) {
+pub fn swap_11(a: LvalueRef<W>, b: LvalueRef<W>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
-    (*swaps_9.with(Value::clone).borrow_mut()).prefix_inc();
+    (*swaps_10.with(Value::clone).borrow_mut()).prefix_inc();
     let mut t: i32 = field!(a, v).read();
     field!(a, v).write(field!(b, v).read());
     field!(b, v).write(t);
@@ -801,7 +805,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_1 = Rc::new(RefCell::new((ws).begin())));
             temporary!(__tmp_2 = Rc::new(RefCell::new((ws).end())));
-            reverse_11(
+            reverse_12(
                 ParameterObject::bind(__tmp_1.as_pointer()),
                 ParameterObject::bind(__tmp_2.as_pointer()),
             )
@@ -821,7 +825,7 @@ fn main_0() -> i32 {
                     __n.as_pointer().bind_lvalue_const(),
                 )
             });
-            iter_swap_12(
+            iter_swap_13(
                 ParameterObject::bind(__tmp_3.as_pointer()),
                 ParameterObject::bind(__tmp_4.as_pointer()),
             )
@@ -831,7 +835,7 @@ fn main_0() -> i32 {
         b"%d %d %d\n",
         field!((ws).element(0_usize), v).read(),
         field!((ws).element(2_usize), v).read(),
-        swaps_9.with(|rc| *rc.borrow())
+        swaps_10.with(|rc| *rc.borrow())
     );
     object!(d, D2::constructor_1(3));
     {
@@ -855,11 +859,11 @@ fn main_0() -> i32 {
         }
     }
     let mut g: FnPtr<fn(LvalueRef<Base>, i32) -> i32> =
-        FnPtr::<fn(LvalueRef<D1>, i32) -> i32>::new(viaD_2)
+        FnPtr::<fn(LvalueRef<D1>, i32) -> i32>::new(viaD_3)
             .cast::<fn(LvalueRef<Base>, i32) -> i32>();
     printf!(b"%d\n", (!((g).is_null())) as i32);
     let mut v: FnPtr<fn(LvalueRef<i32>, LvalueRef<Const<i32>>)> =
-        FnPtr::<fn(LvalueRef<i32>, LvalueRef<Const<i32>>)>::new(ref_out_7);
+        FnPtr::<fn(LvalueRef<i32>, LvalueRef<Const<i32>>)>::new(ref_out_8);
     let a: Value<i32> = Rc::new(RefCell::new(1));
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -874,7 +878,7 @@ fn main_0() -> i32 {
     printf!(b"%d\n", *a.borrow());
     let b: Value<i32> = Rc::new(RefCell::new(9));
     let mut pk: FnPtr<fn(LvalueRef<i32>, LvalueRef<i32>) -> LvalueRef<i32>> =
-        FnPtr::<fn(LvalueRef<i32>, LvalueRef<i32>) -> LvalueRef<i32>>::new(pick_8);
+        FnPtr::<fn(LvalueRef<i32>, LvalueRef<i32>) -> LvalueRef<i32>>::new(pick_9);
     ({
         pk.call(
             LvalueRef::bind(a.as_pointer()),
@@ -885,7 +889,7 @@ fn main_0() -> i32 {
     .write(0);
     printf!(b"%d %d\n", *a.borrow(), *b.borrow());
     let mut cc: FnPtr<fn(LvalueRef<Const<Vec<i8>>>) -> i32> =
-        FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> i32>::new(cb_3);
+        FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> i32>::new(cb_4);
     {
         temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%d\n", {
@@ -902,7 +906,7 @@ fn main_0() -> i32 {
     object!(
         ff,
         std_function_int__Base_ref__int__::constructor_5_1(
-            FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(apply_1)
+            FnPtr::<fn(LvalueRef<Base>, i32) -> i32>::new(apply_2)
         )
     );
     object!(d1, D1::constructor_1());
@@ -913,7 +917,7 @@ fn main_0() -> i32 {
             1,
         )
     });
-    let mut vp: AnyPtr = (FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> i32>::new(cb_3)).to_any();
+    let mut vp: AnyPtr = (FnPtr::<fn(LvalueRef<Const<Vec<i8>>>) -> i32>::new(cb_4)).to_any();
     let mut back: FnPtr<fn(LvalueRef<Const<Vec<i8>>>) -> i32> = vp
         .cast_fn::<fn(LvalueRef<Const<Vec<i8>>>) -> i32>()
         .expect("ub:wrong fn type");
@@ -981,7 +985,7 @@ fn main_0() -> i32 {
                     }
                 }
             );
-            iter_swap_13(
+            iter_swap_14(
                 ParameterObject::bind(__tmp_13.as_pointer()),
                 ParameterObject::bind(__tmp_14.as_pointer()),
             )
@@ -1046,14 +1050,14 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn iter_swap_12(
+pub fn iter_swap_13(
     a: ParameterObject<RandomAccessIterator<W>>,
     b: ParameterObject<RandomAccessIterator<W>>,
 ) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     {
-        swap_10(
+        swap_11(
             LvalueRef::bind(
                 (Indirection::indirection(((a).clone()).bind_lvalue_const())).as_pointer(),
             ),
@@ -1063,7 +1067,7 @@ pub fn iter_swap_12(
         )
     };
 }
-pub fn iter_swap_13(
+pub fn iter_swap_14(
     a: ParameterObject<RandomAccessIterator<bool>>,
     b: ParameterObject<RandomAccessIterator<bool>>,
 ) {
@@ -1079,7 +1083,7 @@ pub fn iter_swap_13(
         (__tmp_19).write(__value);
     };
 }
-pub fn reverse_11(
+pub fn reverse_12(
     first: ParameterObject<RandomAccessIterator<W>>,
     last: ParameterObject<RandomAccessIterator<W>>,
 ) {
@@ -1114,7 +1118,7 @@ pub fn reverse_11(
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                iter_swap_12(
+                iter_swap_13(
                     ParameterObject::bind(__tmp_20.as_pointer()),
                     ParameterObject::bind(__tmp_21.as_pointer()),
                 )
@@ -1123,12 +1127,12 @@ pub fn reverse_11(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
+pub fn type_info_of_1(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_14> = (*first_15.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_15> = (*first_16.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1156,31 +1160,31 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_14 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_15 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_15.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_16.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_15.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_15.with(Value::clone).borrow(), info));
+    first_16.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_16.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_14 {
+pub struct Node_15 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_14>,
+    pub next: Ptr<Node_15>,
 }
 thread_local!(
-    static first_15: Value<Ptr<Node_14>> = Rc::new(RefCell::new(Ptr::<Node_14>::null()));
+    static first_16: Value<Ptr<Node_15>> = Rc::new(RefCell::new(Ptr::<Node_15>::null()));
 );
 impl Constructor<(LvalueRef<Const<Self>>,)> for W {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
@@ -1196,6 +1200,19 @@ impl Constructor<(RvalueRef<Self>,)> for W {
         __return.write(args.read());
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__Base_ref__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__Base_ref__int__::copy_assign is never defined")
@@ -1207,7 +1224,8 @@ impl MoveAssignable for std_function_int__Base_ref__int__ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = r1_5.with(|_| ());
-    let _ = r2_6.with(|_| ());
-    let _ = swaps_9.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = r1_6.with(|_| ());
+    let _ = r2_7.with(|_| ());
+    let _ = swaps_10.with(|_| ());
 }

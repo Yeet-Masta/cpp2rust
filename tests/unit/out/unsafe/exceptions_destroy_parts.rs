@@ -88,6 +88,8 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -161,7 +163,7 @@ impl Destructible for std_unique_ptr_Mem__std_default_delete_Mem__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_0(__return: *mut std_unique_ptr_Mem__std_default_delete_Mem__) {
+pub unsafe fn make_unique_1(__return: *mut std_unique_ptr_Mem__std_default_delete_Mem__) {
     std_unique_ptr_Mem__std_default_delete_Mem__::constructor_3_1(__return, {
         let __p: *mut Mem = Box::leak(Box::new(<Mem>::zero_init()));
         Mem::constructor_1(__p);
@@ -573,38 +575,14 @@ impl Ag2 {
         });
     }
 }
-pub unsafe fn f_2(_a0: ParameterObject<X>, _a1: ParameterObject<X>) {
+pub unsafe fn f_3(_a0: ParameterObject<X>, _a1: ParameterObject<X>) {
     let _a0 = _a0.as_ptr() as *mut X;
     let _a1 = _a1.as_ptr() as *mut X;
 }
-pub unsafe fn g_3(_a0: LvalueRef<Const<X>>, _a1: LvalueRef<Const<X>>) -> i32 {
+pub unsafe fn g_4(_a0: LvalueRef<Const<X>>, _a1: LvalueRef<Const<X>>) -> i32 {
     let _a0 = _a0.as_ptr() as *const X;
     let _a1 = _a1.as_ptr() as *const X;
     return 0;
-}
-pub unsafe fn t_4(mut f: FnPtr<fn()>) {
-    match ::libcc2rs::catch::<()>(&["i", "St9exception"], || unsafe {
-        f.call();
-        libc::printf(c"ok\n".as_ptr() as *const libc::c_char);
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<*mut i32>("i") {
-                let mut i: i32 = *__thrown;
-                libc::printf(c"| %d\n".as_ptr() as *const libc::c_char, i);
-            } else if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
-                let e: *mut std_exception = __thrown;
-                libc::printf(
-                    c"| %s\n".as_ptr() as *const libc::c_char,
-                    std_exception::what_virtual(LvalueRef::bind(&raw const (*e))),
-                );
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
 }
 pub unsafe fn t_5(mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["i", "St9exception"], || unsafe {
@@ -942,6 +920,30 @@ pub unsafe fn t_18(mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
+pub unsafe fn t_19(mut f: FnPtr<fn()>) {
+    match ::libcc2rs::catch::<()>(&["i", "St9exception"], || unsafe {
+        f.call();
+        libc::printf(c"ok\n".as_ptr() as *const libc::c_char);
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<*mut i32>("i") {
+                let mut i: i32 = *__thrown;
+                libc::printf(c"| %d\n".as_ptr() as *const libc::c_char, i);
+            } else if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
+                let e: *mut std_exception = __thrown;
+                libc::printf(
+                    c"| %s\n".as_ptr() as *const libc::c_char,
+                    std_exception::what_virtual(LvalueRef::bind(&raw const (*e))),
+                );
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -1177,7 +1179,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    t_4(FnPtr::<fn()>::new(|| unsafe {
+    t_5(FnPtr::<fn()>::new(|| unsafe {
         let mut a: [X; 3] = ZeroInitialization::zero_init();
         {
             let mut _elements = ::libcc2rs::ElementsGuard::new({
@@ -1195,7 +1197,7 @@ unsafe fn main_0() -> i32 {
         };
         let _dtor_a = DestroyGuard::new(&raw mut a);
     }));
-    t_5(FnPtr::<fn()>::new(|| unsafe {
+    t_6(FnPtr::<fn()>::new(|| unsafe {
         let mut a: [[X; 2]; 2] = ZeroInitialization::zero_init();
         {
             let mut _elements = ::libcc2rs::ElementsGuard::new({
@@ -1233,7 +1235,7 @@ unsafe fn main_0() -> i32 {
         };
         let _dtor_a = DestroyGuard::new(&raw mut a);
     }));
-    t_6(FnPtr::<fn()>::new(|| unsafe {
+    t_7(FnPtr::<fn()>::new(|| unsafe {
         object!(a, Ag, |a| {
             X::constructor_1(&raw mut (*a).a, 1);
             let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1251,7 +1253,7 @@ unsafe fn main_0() -> i32 {
             });
         });
     }));
-    t_7(FnPtr::<fn()>::new(|| unsafe {
+    t_8(FnPtr::<fn()>::new(|| unsafe {
         object!(a, Ag2, |a| {
             {
                 let mut _elements = ::libcc2rs::ElementsGuard::new({
@@ -1288,7 +1290,7 @@ unsafe fn main_0() -> i32 {
             });
         });
     }));
-    t_8(FnPtr::<fn()>::new(|| unsafe {
+    t_9(FnPtr::<fn()>::new(|| unsafe {
         object!(a, Ag2, |a| {
             {
                 let mut _elements = ::libcc2rs::ElementsGuard::new({
@@ -1325,32 +1327,32 @@ unsafe fn main_0() -> i32 {
             });
         });
     }));
-    t_9(FnPtr::<fn()>::new(|| unsafe {
+    t_10(FnPtr::<fn()>::new(|| unsafe {
         {
             temporary!(__tmp_4: X = ZeroInitialization::zero_init());
             temporary!(__tmp_5: X = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_4, X::constructor_1(&raw mut __tmp_4, 1));
                 temporary!(__tmp_5, X::constructor_1(&raw mut __tmp_5, 2));
-                f_2(
+                f_3(
                     ParameterObject::bind(&mut __tmp_4),
                     ParameterObject::bind(&mut __tmp_5),
                 )
             }
         };
     }));
-    t_10(FnPtr::<fn()>::new(|| unsafe {
+    t_11(FnPtr::<fn()>::new(|| unsafe {
         {
             temporary!(__tmp_6: X = ZeroInitialization::zero_init());
             temporary!(__tmp_7: X = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_6, X::constructor_1(&raw mut __tmp_6, 1));
                 temporary!(__tmp_7, X::constructor_1(&raw mut __tmp_7, 3));
-                g_3(LvalueRef::bind(&mut __tmp_6), LvalueRef::bind(&mut __tmp_7))
+                g_4(LvalueRef::bind(&mut __tmp_6), LvalueRef::bind(&mut __tmp_7))
             }
         };
     }));
-    t_11(FnPtr::<fn()>::new(|| unsafe {
+    t_12(FnPtr::<fn()>::new(|| unsafe {
         object!(x, X::constructor_1(5));
         let mut y: [X; 2] = ZeroInitialization::zero_init();
         {
@@ -1367,16 +1369,16 @@ unsafe fn main_0() -> i32 {
         };
         let _dtor_y = DestroyGuard::new(&raw mut y);
     }));
-    t_12(FnPtr::<fn()>::new(|| unsafe {
+    t_13(FnPtr::<fn()>::new(|| unsafe {
         object!(m, Mem::constructor_1());
     }));
-    t_13(FnPtr::<fn()>::new(|| unsafe {
+    t_14(FnPtr::<fn()>::new(|| unsafe {
         object!(d, Dt::constructor_1());
     }));
-    t_14(FnPtr::<fn()>::new(|| unsafe {
+    t_15(FnPtr::<fn()>::new(|| unsafe {
         object!(d, Dm::constructor_1());
     }));
-    t_15(FnPtr::<fn()>::new(|| unsafe {
+    t_16(FnPtr::<fn()>::new(|| unsafe {
         let mut p: *mut X = libcc2rs::leak_array(Box::leak(Box::new({
             let mut __v: [X; 3] = ZeroInitialization::zero_init();
             {
@@ -1406,19 +1408,19 @@ unsafe fn main_0() -> i32 {
             }
         };
     }));
-    t_16(FnPtr::<fn()>::new(|| unsafe {
+    t_17(FnPtr::<fn()>::new(|| unsafe {
         object!(p, std_unique_ptr_Mem__std_default_delete_Mem__, |p| {
-            make_unique_0(p)
+            make_unique_1(p)
         });
     }));
-    t_17(FnPtr::<fn()>::new(|| unsafe {
+    t_18(FnPtr::<fn()>::new(|| unsafe {
         object!(v, CxxVector<X>, |v| Constructor::construct(v, ()));
-        throwing_vector_reserve_19(LvalueRef::bind(&mut v), 4_usize);
+        throwing_vector_reserve_20(LvalueRef::bind(&mut v), 4_usize);
         &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), (<RvalueRef<i32>>::bind(&mut (1)),));
         &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), (<RvalueRef<i32>>::bind(&mut (2)),));
         &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), (<RvalueRef<i32>>::bind(&mut (3)),));
     }));
-    t_18(FnPtr::<fn()>::new(|| unsafe {
+    t_19(FnPtr::<fn()>::new(|| unsafe {
         object!(x, X::constructor_1(5));
         let mut l: FnPtr<fn() -> i32> = lambda!(
             {
@@ -1438,7 +1440,7 @@ unsafe fn main_0() -> i32 {
     }));
     return 0;
 }
-pub unsafe fn throwing___throw_length_error_20(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_21(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -1457,10 +1459,10 @@ pub unsafe fn throwing___throw_length_error_20(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing_vector_reserve_19(self_: LvalueRef<CxxVector<X>>, mut n: usize) {
+pub unsafe fn throwing_vector_reserve_20(self_: LvalueRef<CxxVector<X>>, mut n: usize) {
     let self_ = self_.as_ptr() as *mut CxxVector<X>;
     if (n) > ((*self_).max_size()) {
-        throwing___throw_length_error_20(c"vector::reserve".as_ptr());
+        throwing___throw_length_error_21(c"vector::reserve".as_ptr());
     }
     CxxVector::reserve((self_).bind_lvalue(), n);
 }
@@ -1495,9 +1497,13 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for X {
         X::constructor_2(__return, LvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Mem__std_default_delete_Mem__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Mem__std_default_delete_Mem__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

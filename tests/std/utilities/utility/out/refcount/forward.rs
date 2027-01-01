@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn test_0() {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn test_1() {
     let mut source: i32 = 1;
     let mut target: i32 = source;
     assert!(target == 1);
@@ -23,7 +27,7 @@ pub struct p9_move_trivially_copyable_Point {
     #[offset(4)]
     pub y: i32,
 }
-pub fn test_1() {
+pub fn test_2() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
     let mut target: p9_move_trivially_copyable_Point = source;
@@ -69,7 +73,7 @@ impl p10_move_constructor_A {
         field!(other, value).write(0);
     }
 }
-pub fn test_2() {
+pub fn test_3() {
     object!(source, p10_move_constructor_A::constructor_1(1));
     object!(
         target,
@@ -91,13 +95,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_0()
-    };
-    {
         test_1()
     };
     {
         test_2()
+    };
+    {
+        test_3()
     };
     return 0;
 }
@@ -115,4 +119,19 @@ impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
         p10_move_constructor_A::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

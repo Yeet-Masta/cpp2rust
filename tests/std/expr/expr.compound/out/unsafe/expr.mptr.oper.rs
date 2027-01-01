@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -16,7 +18,7 @@ pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn test_0() {
+pub unsafe fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p3_arrow_star_HasTwoInts,
         second
@@ -45,37 +47,37 @@ pub unsafe fn test_0() {
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
-pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut object_stamp_2: std::cell::LazyCell<i32> =
+pub static mut sequence_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut object_stamp_3: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut member_stamp_3: std::cell::LazyCell<i32> =
+pub static mut member_stamp_4: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_first_HasValue> =
+pub static mut object_5: std::cell::LazyCell<p4_object_expression_sequenced_first_HasValue> =
     std::cell::LazyCell::new(|| unsafe {
         p4_object_expression_sequenced_first_HasValue { value: 7 }
     });
-pub unsafe fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) =
-        *(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc();
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4)));
+pub unsafe fn select_object_6() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_3)) =
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_2)).prefix_inc();
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_5)));
 }
-pub unsafe fn select_member_6() -> DataMemberPointer {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) =
-        *(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc();
+pub unsafe fn select_member_7() -> DataMemberPointer {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_4)) =
+        *(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_2)).prefix_inc();
     return DataMemberPointer::from_offset(::std::mem::offset_of!(
         p4_object_expression_sequenced_first_HasValue,
         value
     ) as isize);
 }
-pub unsafe fn test_7() {
+pub unsafe fn test_8() {
     assert!(
-        (*((select_object_5()).as_ptr() as *mut p4_object_expression_sequenced_first_HasValue)
-            .wrapping_byte_offset((select_member_6()).offset())
+        (*((select_object_6()).as_ptr() as *mut p4_object_expression_sequenced_first_HasValue)
+            .wrapping_byte_offset((select_member_7()).offset())
             .cast::<i32>())
             == (7)
     );
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) == (1));
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_3)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_4)) == (2));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -86,7 +88,7 @@ pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn test_8() {
+pub unsafe fn test_9() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p6_data_member_of_lvalue_is_lvalue_HasTwoInts,
         second
@@ -109,8 +111,8 @@ pub unsafe fn test_8() {
     assert!((obj.second) == (5));
     assert!((obj.first) == (3));
 }
-pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copyCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut moveCount_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -124,14 +126,14 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = _a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_10)).prefix_inc();
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = _a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_11)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -163,7 +165,7 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
         );
     }
 }
-pub unsafe fn test_11() {
+pub unsafe fn test_12() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,
         member
@@ -178,8 +180,8 @@ pub unsafe fn test_11() {
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1));
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_10)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_11)) == (0));
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
@@ -188,8 +190,8 @@ pub unsafe fn test_11() {
                 .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
         ))
     );
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1));
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_10)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_11)) == (1));
 }
 pub fn main() {
     unsafe {
@@ -198,17 +200,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_0();
-    test_7();
+    test_1();
     test_8();
-    test_11();
+    test_9();
+    test_12();
     return 0;
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const sequence_1);
-    std::cell::LazyCell::force(&*&raw const object_stamp_2);
-    std::cell::LazyCell::force(&*&raw const member_stamp_3);
-    std::cell::LazyCell::force(&*&raw const object_4);
-    std::cell::LazyCell::force(&*&raw const copyCount_9);
-    std::cell::LazyCell::force(&*&raw const moveCount_10);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const sequence_2);
+    std::cell::LazyCell::force(&*&raw const object_stamp_3);
+    std::cell::LazyCell::force(&*&raw const member_stamp_4);
+    std::cell::LazyCell::force(&*&raw const object_5);
+    std::cell::LazyCell::force(&*&raw const copyCount_10);
+    std::cell::LazyCell::force(&*&raw const moveCount_11);
 }

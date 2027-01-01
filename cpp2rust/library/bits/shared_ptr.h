@@ -572,6 +572,21 @@ template <class T>
 shared_ptr<T> make_shared_for_overwrite(size_t size) {
   return shared_ptr<T>(new remove_cv_t<remove_extent_t<T>>[size]);
 }
+template <class T>
+  requires is_bounded_array_v<T>
+shared_ptr<T> make_shared_for_overwrite() {
+  return shared_ptr<T>(new remove_cv_t<remove_extent_t<T>>[extent_v<T>]);
+}
+template <class T, class A>
+  requires(!is_unbounded_array_v<T>)
+shared_ptr<T> allocate_shared_for_overwrite(const A &) {
+  return std::make_shared_for_overwrite<T>();
+}
+template <class T, class A>
+  requires is_unbounded_array_v<T>
+shared_ptr<T> allocate_shared_for_overwrite(const A &, size_t size) {
+  return std::make_shared_for_overwrite<T>(size);
+}
 #endif
 
 template <class T, class U>

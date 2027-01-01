@@ -6,6 +6,26 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_in_place_type_t_Sq_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_in_place_type_t_Named_ {}
+thread_local!(
+    pub static in_place_type_0: Value<std_in_place_type_t_Sq_> =
+        Rc::new(RefCell::new(<std_in_place_type_t_Sq_>::default()));
+);
+thread_local!(
+    pub static in_place_type_1: Value<std_in_place_type_t_Named_> =
+        Rc::new(RefCell::new(<std_in_place_type_t_Named_>::default()));
+);
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
@@ -337,9 +357,8 @@ impl Destructible for Named {
     }
 }
 impl Holder {
-    pub fn constructor_1_1(this: Ptr<Self>, _a0: Tag<Sq>, a: RvalueRef<f64>) {
+    pub fn constructor_1_1(this: Ptr<Self>, mut _a0: std_in_place_type_t_Sq_, a: RvalueRef<f64>) {
         let a = a.as_pointer();
-        let _a0: Value<Tag<Sq>> = Rc::new(RefCell::new(_a0));
         field!(this, b_).write((0..64).map(|_| 0_u8).collect::<Box<[u8]>>());
         field!(this, p_).write(
             ({
@@ -352,8 +371,7 @@ impl Holder {
     }
 }
 impl Holder {
-    pub fn constructor_1_2(this: Ptr<Self>, _a0: Tag<Named>, a: Ptr<i8>) {
-        let _a0: Value<Tag<Named>> = Rc::new(RefCell::new(_a0));
+    pub fn constructor_1_2(this: Ptr<Self>, mut _a0: std_in_place_type_t_Named_, a: Ptr<i8>) {
         field!(this, b_).write((0..64).map(|_| 0_u8).collect::<Box<[u8]>>());
         field!(this, p_).write({ temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));({ let __p = ((array_field_ptr!(this , b_) ).to_any() ).reinterpret_cast::<Named >(); Named::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_0 = Rc::new(RefCell::new({let mut __bytes = (a ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) } );
@@ -473,7 +491,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_84_26_()
     -> Ptr<Fn_std_basic_string_char___int___Ops> {
-        return o_2.with(|v| v.as_pointer());
+        return o_4.with(|v| v.as_pointer());
     }
 }
 impl Destructible for Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ {
@@ -564,10 +582,10 @@ impl Fn_int__int__ {
         };
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_92_15_() -> Ptr<Fn_int__int___Ops> {
-        return o_3.with(|v| v.as_pointer());
+        return o_5.with(|v| v.as_pointer());
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_93_15_() -> Ptr<Fn_int__int___Ops> {
-        return o_4.with(|v| v.as_pointer());
+        return o_6.with(|v| v.as_pointer());
     }
 }
 impl Destructible for Fn_int__int__ {
@@ -581,7 +599,7 @@ impl Destructible for Fn_int__int__ {
     }
 }
 thread_local!(
-    static o_2: Value<Fn_std_basic_string_char___int___Ops> =
+    static o_4: Value<Fn_std_basic_string_char___int___Ops> =
         Rc::new(RefCell::new(Fn_std_basic_string_char___int___Ops {
             call: FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
                 |__return: Ptr<Vec<i8>>, mut p: AnyPtr, mut a: i32| {
@@ -617,7 +635,7 @@ thread_local!(
         }));
 );
 thread_local!(
-    static o_3: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
+    static o_5: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return {
@@ -651,7 +669,7 @@ thread_local!(
     }));
 );
 thread_local!(
-    static o_4: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
+    static o_6: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return {
@@ -690,13 +708,16 @@ fn main_0() -> i32 {
             temporary!(__tmp_1: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Holder::constructor_1_1(
                 a.clone(),
-                Tag::new(),
+                in_place_type_0.with(|rc| *rc.borrow()),
                 RvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(3_f64)))),
             )
         });
         object!(
             b,
-            Holder::constructor_1_2(Tag::new(), Ptr::<i8>::from_string_literal(b"abc"))
+            Holder::constructor_1_2(
+                in_place_type_1.with(|rc| *rc.borrow()),
+                Ptr::<i8>::from_string_literal(b"abc")
+            )
         );
         {
             match (
@@ -998,7 +1019,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Fn_int__int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-pub struct anon_1 {}
+pub struct anon_3 {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1014,10 +1035,13 @@ impl std_aligned_storage_48__16__type {
     pub fn __data(this: Ptr<Self>) -> Ptr<u8> {
         this.reinterpret_cast()
     }
-    pub fn __align(this: Ptr<Self>) -> Ptr<anon_1> {
+    pub fn __align(this: Ptr<Self>) -> Ptr<anon_3> {
         this.reinterpret_cast()
     }
 }
 libcc2rs::foreign_struct!(std_aligned_storage_48__16__type);
-libcc2rs::foreign_struct!(anon_1);
-pub fn __cpp2rust_init_globals() {}
+libcc2rs::foreign_struct!(anon_3);
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_type_0.with(|_| ());
+    let _ = in_place_type_1.with(|_| ());
+}

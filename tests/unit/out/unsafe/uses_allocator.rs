@@ -4380,6 +4380,16 @@ impl S_120 {
         this.write(unsafe { std::mem::zeroed() });
     }
 }
+pub static mut __is_ratio_v_121: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_122: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_123: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_124: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __is_ratio_v_125: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4759,7 +4769,7 @@ pub unsafe fn more_119() {
         }
     };
 }
-pub unsafe fn raw_address_121(object: LvalueRef<T>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_126(object: LvalueRef<T>) -> *mut ::libc::c_void {
     let object = object.as_ptr() as *mut T;
     return ((object) as *const ::libc::c_void).cast_mut();
 }
@@ -4774,7 +4784,7 @@ pub unsafe fn construct_at_118(
     let args_3 = args_3.as_ptr() as *mut i32;
     {
         return {
-            let __p: *mut T = (raw_address_121(LvalueRef::bind(&mut (*location)))).cast();
+            let __p: *mut T = (raw_address_126(LvalueRef::bind(&mut (*location)))).cast();
             T::constructor_1(__p, *args_1, LvalueRef::bind(args_2), *args_3);
             __p
         };
@@ -4803,7 +4813,7 @@ pub unsafe fn allocator_traits_deallocate_93(
         size,
     );
 }
-pub unsafe fn __allocator_construct_122(
+pub unsafe fn __allocator_construct_127(
     mut _a0: i32,
     allocator: LvalueRef<std_pmr_polymorphic_allocator_char_>,
     mut object: *mut libc::c_char,
@@ -4819,7 +4829,7 @@ pub unsafe fn allocator_traits_construct_92(
     mut object: *mut libc::c_char,
 ) {
     let allocator = allocator.as_ptr() as *mut std_pmr_polymorphic_allocator_char_;
-    __allocator_construct_122(0, LvalueRef::bind(allocator), object);
+    __allocator_construct_127(0, LvalueRef::bind(allocator), object);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -4845,7 +4855,7 @@ pub struct cpp2rust_library_pair_indexes_0__1__2_ {
 pub struct cpp2rust_library_pair_indexes_0__1_ {
     __empty: EmptyObject,
 }
-pub unsafe fn pair_piecewise_123(
+pub unsafe fn pair_piecewise_128(
     __return: *mut (i32, T),
     first: LvalueRef<std_tuple_int_refref_>,
     second: LvalueRef<std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_>,
@@ -4866,7 +4876,7 @@ pub unsafe fn pair_piecewise_123(
     };
     return;
 }
-pub unsafe fn pair_piecewise_124(
+pub unsafe fn pair_piecewise_129(
     __return: *mut (i32, Vec<libc::c_char>),
     first: LvalueRef<std_tuple_int_refref_>,
     second: LvalueRef<std_tuple_int_refref__char_refref_>,
@@ -4898,7 +4908,7 @@ pub unsafe fn pair_construct_56(
     mut first: std_tuple_int_refref_,
     mut second: std_tuple_std_allocator_arg_t__const_std_allocator_int__ref__int_refref_,
 ) {
-    pair_piecewise_123(
+    pair_piecewise_128(
         __return,
         LvalueRef::bind(&mut first),
         LvalueRef::bind(&mut second),
@@ -4913,7 +4923,7 @@ pub unsafe fn pair_construct_102(
     mut first: std_tuple_int_refref_,
     mut second: std_tuple_int_refref__char_refref_,
 ) {
-    pair_piecewise_124(
+    pair_piecewise_129(
         __return,
         LvalueRef::bind(&mut first),
         LvalueRef::bind(&mut second),
@@ -5096,4 +5106,9 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const value_4);
     std::cell::LazyCell::force(&*&raw const npos_87);
     std::cell::LazyCell::force(&*&raw const memory_order_seq_cst_94);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_121);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_122);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_123);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_124);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_125);
 }

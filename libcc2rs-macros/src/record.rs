@@ -34,6 +34,16 @@ pub fn is_object(field: &Field) -> bool {
         .any(|attr| attr.path().is_ident("object"))
 }
 
+// The libcc2rs::ActiveMember of a union that has several objects, which says
+// where to search first for what may be in more than one of them. It isn't a
+// member of the union.
+fn is_active_member(field: &Field) -> bool {
+    field
+        .ident
+        .as_ref()
+        .is_some_and(|ident| ident == "__active")
+}
+
 // The value of an expression that is a number.
 fn number(expr: &Expr) -> Option<usize> {
     match expr {
@@ -52,9 +62,17 @@ fn record_fields(input: &DeriveInput) -> Vec<&Field> {
         );
     };
     match &data.fields {
-        Fields::Named(fields) => fields.named.iter().collect(),
+        Fields::Named(fields) => fields
+            .named
+            .iter()
+            .filter(|field| !is_active_member(field))
+            .collect(),
         _ => Vec::new(),
     }
+}
+
+fn has_active_member(input: &DeriveInput) -> bool {
+    matches!(&input.data, Data::Struct(data) if data.fields.iter().any(is_active_member))
 }
 
 pub fn expand(input: TokenStream) -> TokenStream {
@@ -146,7 +164,7 @@ pub fn searches(input: &DeriveInput) -> TokenStream2 {
     // The field that contains a byte is one that starts before it, usually
     // the last one, as fields are usually declared in the order of their
     // offsets.
-    let locate = search_fields(&fields, &|field, start| {
+    let search_locate = |field: &Field, start: &Expr| {
         let ident = &field.ident;
         quote! {
             if let field @ ::core::option::Option::Some(_) =
@@ -155,8 +173,9 @@ pub fn searches(input: &DeriveInput) -> TokenStream2 {
                 return field;
             }
         }
-    });
-    let locate_mut = search_fields(&fields, &|field, start| {
+    };
+    let locate = search_fields(&fields, &search_locate);
+    let search_locate_mut = |field: &Field, start: &Expr| {
         let ident = &field.ident;
         quote! {
             if let field @ ::core::option::Option::Some(_) =
@@ -165,24 +184,55 @@ pub fn searches(input: &DeriveInput) -> TokenStream2 {
                 return field;
             }
         }
-    });
-    let with_arrays: Vec<_> = fields
-        .into_iter()
-        .filter(|(field, _)| may_have_array(&field.ty))
-        .collect();
-    let len_at = (!with_arrays.is_empty()).then(|| {
-        let searches = search_fields(&with_arrays, &|field, start| {
-            let ident = &field.ident;
+    };
+    let locate_mut = search_fields(&fields, &search_locate_mut);
+    let search_len_at = |field: &Field, start: &Expr| {
+        let ident = &field.ident;
+        quote! {
+            if let len @ ::core::option::Option::Some(_) =
+                ::libcc2rs::__field::len_at(&self.#ident, #start, offset)
+            {
+                return len;
+            }
+        }
+    };
+    // The object in use of a union that has several.
+    let in_active = |search: &dyn Fn(&Field, &Expr) -> TokenStream2| {
+        has_active_member(input).then(|| {
+            let objects = fields.iter().filter(|(field, _)| is_object(field));
+            let searches = objects.zip(1u8..).map(|((field, start), index)| {
+                let search = search(field, start);
+                quote! { #index => { #search } }
+            });
             quote! {
-                if let len @ ::core::option::Option::Some(_) =
-                    ::libcc2rs::__field::len_at(&self.#ident, #start, offset)
-                {
-                    return len;
+                match self.__active.get() {
+                    #(#searches)*
+                    _ => {}
                 }
             }
-        });
+        })
+    };
+    let locate_active = in_active(&search_locate);
+    // Found first, as a borrow that may be returned lasts until the end.
+    let locate_active_mut = in_active(&|field, start| {
+        let ident = &field.ident;
+        quote! {
+            if ::libcc2rs::__field::locate(&self.#ident, #start, offset, ty).is_some() {
+                return ::libcc2rs::__field::locate_mut(&mut self.#ident, #start, offset, ty);
+            }
+        }
+    });
+    let len_at_active = in_active(&search_len_at);
+    let with_arrays: Vec<_> = fields
+        .iter()
+        .filter(|(field, _)| may_have_array(&field.ty))
+        .cloned()
+        .collect();
+    let len_at = (!with_arrays.is_empty()).then(|| {
+        let searches = search_fields(&with_arrays, &search_len_at);
         quote! {
             fn len_at(&self, offset: usize) -> ::core::option::Option<usize> {
+                #len_at_active
                 #searches
                 ::core::option::Option::None
             }
@@ -198,6 +248,7 @@ pub fn searches(input: &DeriveInput) -> TokenStream2 {
             if offset == 0 && ty == ::std::any::TypeId::of::<Self>() {
                 return ::core::option::Option::Some(self);
             }
+            #locate_active
             #locate
             ::core::option::Option::None
         }
@@ -211,6 +262,7 @@ pub fn searches(input: &DeriveInput) -> TokenStream2 {
             if offset == 0 && ty == ::std::any::TypeId::of::<Self>() {
                 return ::core::option::Option::Some(self);
             }
+            #locate_active_mut
             #locate_mut
             ::core::option::Option::None
         }

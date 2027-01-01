@@ -53,25 +53,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_4 = (v).begin()))
-                .bind_parameter_object()
-                .as_ptr();
-            let __last = (temporary!(__tmp_5 = (v).end()))
-                .bind_parameter_object()
-                .as_ptr();
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                __last.bind_lvalue_const(),
-                __first.bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> LvalueRef<i32> {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-            };
-            for __i in (1..__n).rev() {
-                let __j = libc::rand() as isize % (__i + 1);
-                Swappable::swap(__at(__i), __at(__j));
-            }
+            temporary!(__tmp_4 = (v).begin());
+            temporary!(__tmp_5 = (v).end());
+            random_shuffle_0(
+                ParameterObject::bind(&mut __tmp_4),
+                ParameterObject::bind(&mut __tmp_5),
+            )
         }
     };
     {
@@ -120,5 +107,89 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*(v).element(0_usize)) == (4)) && ((*(v).element(1_usize)) == (7)));
     return 0;
+}
+pub unsafe fn iter_swap_1(
+    a: ParameterObject<RandomAccessIterator<i32>>,
+    b: ParameterObject<RandomAccessIterator<i32>>,
+) {
+    let a = a.as_ptr() as *mut RandomAccessIterator<i32>;
+    let b = b.as_ptr() as *mut RandomAccessIterator<i32>;
+    swap(
+        ((Indirection::indirection((a).bind_lvalue_const())).as_ptr() as *mut i32).bind_lvalue(),
+        ((Indirection::indirection((b).bind_lvalue_const())).as_ptr() as *mut i32).bind_lvalue(),
+    );
+}
+pub unsafe fn random_shuffle_0(
+    first: ParameterObject<RandomAccessIterator<i32>>,
+    last: ParameterObject<RandomAccessIterator<i32>>,
+) {
+    let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
+    if Cpp17EqualityComparable::is_equal((first).bind_lvalue_const(), (last).bind_lvalue_const()) {
+        return;
+    }
+    {
+        object!(it, RandomAccessIterator<i32>, |it| Addition::addition(
+            it,
+            (first).bind_lvalue_const(),
+            (&(1_isize)).bind_lvalue_const()
+        ));
+        'loop_: while NotEqualComparable::is_not_equal(
+            (&mut it).bind_lvalue_const(),
+            (last).bind_lvalue_const(),
+        ) {
+            'for_body: {
+                object!(
+                    other,
+                    RandomAccessIterator<i32>,
+                    |other| Addition::addition(
+                        other,
+                        (first).bind_lvalue_const(),
+                        (&(((libcc2rs::c_rand()) as isize)
+                            % (({
+                                let mut __r: isize = 0;
+                                Subtraction::subtraction(
+                                    &raw mut __r,
+                                    (&mut it).bind_lvalue_const(),
+                                    (first).bind_lvalue_const(),
+                                );
+                                __r
+                            }) + (1_isize))))
+                            .bind_lvalue_const()
+                    )
+                );
+                if NotEqualComparable::is_not_equal(
+                    (&mut it).bind_lvalue_const(),
+                    (&mut other).bind_lvalue_const(),
+                ) {
+                    {
+                        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_9: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+                        {
+                            temporary!(
+                                __tmp_8,
+                                Constructor::construct(
+                                    &raw mut __tmp_8,
+                                    ((&mut it).bind_lvalue_const(),)
+                                )
+                            );
+                            temporary!(
+                                __tmp_9,
+                                Constructor::construct(
+                                    &raw mut __tmp_9,
+                                    ((&mut other).bind_lvalue_const(),)
+                                )
+                            );
+                            iter_swap_1(
+                                ParameterObject::bind(&mut __tmp_8),
+                                ParameterObject::bind(&mut __tmp_9),
+                            )
+                        }
+                    };
+                }
+            }
+            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
+        }
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

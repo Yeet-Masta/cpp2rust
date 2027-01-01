@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
@@ -33,7 +37,7 @@ impl Destructible for T {
         printf!(b"-%d ", field!(this, v).read());
     }
 }
-pub fn f_0(mut x: i32) -> i32 {
+pub fn f_1(mut x: i32) -> i32 {
     goto_block!({
         '__entry: {
             {
@@ -95,7 +99,7 @@ pub fn f_0(mut x: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub fn g_1(mut n: i32) -> i32 {
+pub fn g_2(mut n: i32) -> i32 {
     let k: Value<i32> = Rc::new(RefCell::new(0_i32));
     goto_block!({
         '__entry: {
@@ -124,7 +128,7 @@ pub fn g_1(mut n: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub fn h_2(mut n: i32) -> i32 {
+pub fn h_3(mut n: i32) -> i32 {
     let k: Value<i32> = Rc::new(RefCell::new(0_i32));
     let a: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
     let mut _dtor_a = None;
@@ -164,7 +168,7 @@ pub fn h_2(mut n: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub fn two_3(mut n: i32) -> i32 {
+pub fn two_4(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             match ::libcc2rs::catch::<()>(&["..."], || {
@@ -222,10 +226,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    printf!(b"%d %d %d\n", { f_0(1,) }, { f_0(7,) }, { f_0(8,) });
-    printf!(b"%d\n", { g_1(3,) });
-    printf!(b"%d\n", { h_2(3,) });
-    printf!(b"%d %d %d\n", { two_3(0,) }, { two_3(1,) }, { two_3(2,) });
+    printf!(b"%d %d %d\n", { f_1(1,) }, { f_1(7,) }, { f_1(8,) });
+    printf!(b"%d\n", { g_2(3,) });
+    printf!(b"%d\n", { h_3(3,) });
+    printf!(b"%d %d %d\n", { two_4(0,) }, { two_4(1,) }, { two_4(2,) });
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

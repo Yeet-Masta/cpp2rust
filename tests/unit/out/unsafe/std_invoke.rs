@@ -189,6 +189,8 @@ pub unsafe fn __invoke_13(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i
     }
     panic!("ub: non-void function does not return a value")
 }
+pub static mut in_place_index_14: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -218,7 +220,7 @@ impl F {
         return (x) * (2);
     }
 }
-pub unsafe fn twice_14(mut x: i32) -> i32 {
+pub unsafe fn twice_15(mut x: i32) -> i32 {
     return (2) * (x);
 }
 pub fn main() {
@@ -237,7 +239,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(
                     __tmp_0 = DataMemberPointer::from_offset(::std::mem::offset_of!(H, b) as isize)
                 );
-                invoke_15(RvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut r))
+                invoke_16(RvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut r))
             })
             .as_ptr() as *mut i32))
                 == (2)
@@ -254,7 +256,7 @@ unsafe fn main_0() -> i32 {
                     ))
                 );
                 temporary!(__tmp_2 = 3);
-                invoke_16(
+                invoke_17(
                     RvalueRef::bind(&mut __tmp_1),
                     LvalueRef::bind(&mut r),
                     RvalueRef::bind(&mut __tmp_2),
@@ -274,7 +276,7 @@ unsafe fn main_0() -> i32 {
                     ))
                 );
                 temporary!(__tmp_4 = 3);
-                invoke_17(
+                invoke_18(
                     RvalueRef::bind(&mut __tmp_3),
                     LvalueRef::bind(&mut p),
                     RvalueRef::bind(&mut __tmp_4),
@@ -287,8 +289,8 @@ unsafe fn main_0() -> i32 {
         assert!(
             ({
                 temporary!(__tmp_5 = 4);
-                invoke_18(
-                    Some(twice_14 as unsafe fn(i32) -> i32),
+                invoke_19(
+                    Some(twice_15 as unsafe fn(i32) -> i32),
                     RvalueRef::bind(&mut __tmp_5),
                 )
             }) == (8)
@@ -301,7 +303,7 @@ unsafe fn main_0() -> i32 {
             ({
                 temporary!(__tmp_6 = <F>::default());
                 temporary!(__tmp_7 = 4);
-                invoke_19(RvalueRef::bind(&mut __tmp_6), RvalueRef::bind(&mut __tmp_7))
+                invoke_20(RvalueRef::bind(&mut __tmp_6), RvalueRef::bind(&mut __tmp_7))
             }) == (8)
         )
     };
@@ -310,9 +312,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
-                temporary!(__tmp_8 = Some(twice_14 as unsafe fn(i32) -> i32));
+                temporary!(__tmp_8 = Some(twice_15 as unsafe fn(i32) -> i32));
                 temporary!(__tmp_9 = 4);
-                invoke_20(RvalueRef::bind(&mut __tmp_8), RvalueRef::bind(&mut __tmp_9))
+                invoke_21(RvalueRef::bind(&mut __tmp_8), RvalueRef::bind(&mut __tmp_9))
             }) == (8)
         )
     };
@@ -324,7 +326,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_10 =
                         DataMemberPointer::from_offset(::std::mem::offset_of!(H, a) as isize)
                 );
-                invoke_21(RvalueRef::bind(&mut __tmp_10), LvalueRef::bind(&mut p))
+                invoke_22(RvalueRef::bind(&mut __tmp_10), LvalueRef::bind(&mut p))
             })
             .as_ptr() as *mut i32))
                 == (1)
@@ -336,7 +338,7 @@ unsafe fn main_0() -> i32 {
             temporary!(
                 __tmp_11 = DataMemberPointer::from_offset(::std::mem::offset_of!(H, a) as isize)
             );
-            invoke_22(RvalueRef::bind(&mut __tmp_11), LvalueRef::bind(&mut h))
+            invoke_23(RvalueRef::bind(&mut __tmp_11), LvalueRef::bind(&mut h))
         })
         .as_ptr() as *mut i32)) = 7
     };
@@ -354,7 +356,7 @@ unsafe fn main_0() -> i32 {
                     })
                 );
                 temporary!(__tmp_13 = 3);
-                invoke_23(
+                invoke_24(
                     RvalueRef::bind(&mut __tmp_12),
                     RvalueRef::bind(&mut __tmp_13),
                 )
@@ -363,7 +365,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn invoke_15(
+pub unsafe fn invoke_16(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
@@ -373,7 +375,7 @@ pub unsafe fn invoke_15(
         (__invoke_5(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn invoke_16(
+pub unsafe fn invoke_17(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>>,
     args_1: LvalueRef<*mut H>,
     args_2: RvalueRef<i32>,
@@ -387,7 +389,7 @@ pub unsafe fn invoke_16(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_17(
+pub unsafe fn invoke_18(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<H>, i32) -> i32>>>,
     args_1: LvalueRef<*mut H>,
     args_2: RvalueRef<i32>,
@@ -401,21 +403,21 @@ pub unsafe fn invoke_17(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_18(f: Option<unsafe fn(i32) -> i32>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_19(f: Option<unsafe fn(i32) -> i32>, args: RvalueRef<i32>) -> i32 {
     let args = args.as_ptr() as *mut i32;
     return __invoke_8(f, RvalueRef::bind(args));
 }
-pub unsafe fn invoke_19(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_20(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_ptr() as *mut F;
     let args = args.as_ptr() as *mut i32;
     return __invoke_9(RvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn invoke_20(f: RvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_21(f: RvalueRef<Option<unsafe fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_ptr() as *mut Option<unsafe fn(i32) -> i32>;
     let args = args.as_ptr() as *mut i32;
     return __invoke_10(RvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn invoke_21(
+pub unsafe fn invoke_22(
     f: RvalueRef<DataMemberPointer>,
     args: LvalueRef<*mut H>,
 ) -> LvalueRef<i32> {
@@ -425,16 +427,20 @@ pub unsafe fn invoke_21(
         (__invoke_11(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn invoke_22(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueRef<i32> {
+pub unsafe fn invoke_23(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueRef<i32> {
     let f = f.as_ptr() as *mut DataMemberPointer;
     let args = args.as_ptr() as *mut H;
     return LvalueRef::bind(
         (__invoke_12(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn invoke_23(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub unsafe fn invoke_24(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
     let args = args.as_ptr() as *mut i32;
     return __invoke_13(RvalueRef::bind(f), RvalueRef::bind(args));
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_14);
+}

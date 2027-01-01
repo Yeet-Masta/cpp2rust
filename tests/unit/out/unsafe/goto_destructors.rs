@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -88,7 +90,7 @@ impl Destructible for std_unique_ptr_T__std_default_delete_T__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_0(
+pub unsafe fn make_unique_1(
     __return: *mut std_unique_ptr_T__std_default_delete_T__,
     args: RvalueRef<i32>,
 ) {
@@ -212,7 +214,7 @@ impl Destructible for M {
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).t));
     }
 }
-pub unsafe fn loops_1(mut n: i32) {
+pub unsafe fn loops_2(mut n: i32) {
     goto_block!({
         '__entry: {
             {
@@ -271,7 +273,7 @@ pub unsafe fn loops_1(mut n: i32) {
         }
     });
 }
-pub unsafe fn sw_2(mut n: i32) -> i32 {
+pub unsafe fn sw_3(mut n: i32) -> i32 {
     let mut p: std_unique_ptr_T__std_default_delete_T__ =
         unsafe { <std_unique_ptr_T__std_default_delete_T__>::zero_init() };
     let mut _dtor_p = None;
@@ -286,7 +288,7 @@ pub unsafe fn sw_2(mut n: i32) -> i32 {
                         ZeroInitialization::zero_init();
                     {
                         temporary!(__tmp_0 = 5);
-                        make_unique_0(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
+                        make_unique_1(&raw mut __v, RvalueRef::bind(&mut __tmp_0))
                     };
                     __v
                 }
@@ -365,7 +367,7 @@ pub unsafe fn sw_2(mut n: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn thrower_3(mut n: i32) {
+pub unsafe fn thrower_4(mut n: i32) {
     let mut a: T = unsafe { <T>::zero_init() };
     let mut _dtor_a = None;
     let mut i: i32 = 0_i32;
@@ -402,7 +404,7 @@ pub unsafe fn thrower_3(mut n: i32) {
         }
     });
 }
-pub unsafe fn trying_4(mut n: i32) -> i32 {
+pub unsafe fn trying_5(mut n: i32) -> i32 {
     let mut a: T = unsafe { <T>::zero_init() };
     let mut _dtor_a = None;
     let mut b: T = unsafe { <T>::zero_init() };
@@ -458,15 +460,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    loops_1(1);
-    loops_1(4);
+    loops_2(1);
+    loops_2(4);
     {
         let mut i: i32 = 0;
         'loop_: while (i) < (4) {
             'for_body: {
                 {
                     {
-                        let mut __tmp_1 = { sw_2(i) };
+                        let mut __tmp_1 = { sw_3(i) };
                         (*libcc2rs::cout_unsafe()).put(__tmp_1);
                     };
                     {
@@ -484,7 +486,7 @@ unsafe fn main_0() -> i32 {
         (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
-        thrower_3(2);
+        thrower_4(2);
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -507,7 +509,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_2 = { trying_4(2) };
+            let mut __tmp_2 = { trying_5(2) };
             (*libcc2rs::cout_unsafe()).put(__tmp_2);
         };
         {
@@ -559,9 +561,13 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_T__std_default_delete_T__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_T__std_default_delete_T__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

@@ -9,6 +9,16 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_in_place_t {}
+thread_local!(
+    pub static in_place_0: Value<std_in_place_t> =
+        Rc::new(RefCell::new(<std_in_place_t>::default()));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(1)]
 pub struct std_nullopt_t {}
@@ -18,34 +28,37 @@ impl std_nullopt_t {
 impl std_optional_int_ {
     pub fn constructor_6_1(this: Ptr<Self>, value: RvalueRef<i32>) {
         let value = value.as_pointer();
-        field!(this, value_).write(Ptr::alloc(value.read()));
+        std_cpp2rust_optional_storage_int__true_::constructor_2_1(
+            field_ptr!(this, __base),
+            in_place_0.with(|rc| *rc.borrow()),
+            RvalueRef::bind((value).clone()),
+        );
     }
 }
+thread_local!(
+    static trivial__2: Value<bool> = Rc::new(RefCell::new(true));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(CppRecord)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_optional_int_ {
     #[offset(0)]
     #[byte_size(8)]
-    value_: Ptr<i32>,
+    pub __base: std_cpp2rust_optional_storage_int__true_,
 }
 impl std_optional_int_ {
-    pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
+    pub fn operator_deref_25(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(field!(this, value_).cloned());
+        return LvalueRef::bind(
+            (anon_1::value_(field_ptr!(field_ptr!(this, __base), anon_1))).clone(),
+        );
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((field!(this, value_).cloned()).is_null());
-    }
-}
-impl Destructible for std_optional_int_ {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        field!(this, value_).cloned().delete();
+        return field!(field!(this, __base), has_value_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -53,8 +66,69 @@ impl Destructible for std_optional_int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(1)]
-pub struct std_cpp2rust_optional_unusable {}
-impl std_cpp2rust_optional_unusable {}
+pub struct std_cpp2rust_optional_unusable_true_ {}
+impl std_cpp2rust_optional_unusable_true_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(1)]
+pub struct std_cpp2rust_optional_unusable_false_ {}
+impl std_cpp2rust_optional_unusable_false_ {}
+thread_local!(
+    pub static cpp2rust_is_trivial_optional_3: Value<bool> =
+        Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_cpp2rust_invoke_t {}
+impl std_cpp2rust_optional_storage_int__true_ {
+    pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std_in_place_t, args: RvalueRef<i32>) {
+        let args = args.as_pointer();
+        field!(this, anon_1).write({
+            let __u: Value<anon_1> =
+                Rc::new(RefCell::new(<anon_1 as ZeroInitialization>::zero_init()));
+            anon_1::value_(__u.as_pointer()).write(args.read());
+            Rc::try_unwrap(__u).ok().unwrap().into_inner()
+        });
+        field!(this, has_value_).write(true);
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
+#[byte_size(4)]
+pub struct anon_1 {
+    #[offset(0)]
+    #[byte_size(4)]
+    #[array_len(4)]
+    __bytes: Box<[u8]>,
+}
+impl anon_1 {
+    pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
+        this.reinterpret_cast()
+    }
+    pub fn value_(this: Ptr<Self>) -> Ptr<i32> {
+        this.reinterpret_cast()
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_cpp2rust_optional_storage_int__true_ {
+    #[offset(0)]
+    #[byte_size(4)]
+    pub anon_1: anon_1,
+    #[offset(4)]
+    pub has_value_: bool,
+}
+impl std_cpp2rust_optional_storage_int__true_ {}
 impl std_optional_int_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -75,10 +149,10 @@ impl IteratorTraits for std_reverse_iterator_const_int_ptr_ {
     type IteratorCategory = RandomAccessIteratorTag;
 }
 thread_local!(
-    pub static disable_sized_range_0: Value<bool> = Rc::new(RefCell::new(false));
+    pub static disable_sized_range_9: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static dynamic_extent_10: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_7_1(this: Ptr<Self>, range: LvalueRef<CxxVector<i32>>) {
@@ -126,13 +200,13 @@ impl std_span_const_int__18446744073709551615_ {
     }
 }
 impl std_span_const_int__18446744073709551615_ {}
-pub fn add_3(mut a: i32, mut b: i32) -> i32 {
+pub fn add_12(mut a: i32, mut b: i32) -> i32 {
     return a + b;
 }
-pub fn add_4(mut a: f64, mut b: f64) -> f64 {
+pub fn add_13(mut a: f64, mut b: f64) -> f64 {
     return a + b;
 }
-pub fn lam_5(mut x: i32) -> i32 {
+pub fn lam_14(mut x: i32) -> i32 {
     return x + 1;
 }
 #[derive(TypeTraits)]
@@ -181,21 +255,21 @@ impl V {
             && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
-pub fn total_6(s: std_span_const_int__18446744073709551615_) -> i32 {
+pub fn total_15(s: std_span_const_int__18446744073709551615_) -> i32 {
     let s: Value<std_span_const_int__18446744073709551615_> = Rc::new(RefCell::new(s));
     return {
-        accumulate_7(
+        accumulate_16(
             { std_span_const_int__18446744073709551615_::begin(LvalueRef::bind(s.as_pointer())) },
             { std_span_const_int__18446744073709551615_::end(LvalueRef::bind(s.as_pointer())) },
             0,
         )
     };
 }
-pub fn sq_8(mut x: i32) -> i32 {
+pub fn sq_17(mut x: i32) -> i32 {
     return x * x;
 }
 thread_local!(
-    pub static gg_9: Value<i32> = Rc::new(RefCell::new({ sq_8(4) }));
+    pub static gg_18: Value<i32> = Rc::new(RefCell::new({ sq_17(4) }));
 );
 pub type E = i32;
 pub const E_A: E = 0;
@@ -207,9 +281,9 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d %g %d\n",
-        { add_3(1, 2,) },
-        { add_4(1.5_f64, 2_f64,) },
-        { lam_5(3,) }
+        { add_12(1, 2,) },
+        { add_13(1.5_f64, 2_f64,) },
+        { lam_14(3,) }
     );
     let x: Value<V> = Rc::new(RefCell::new(V { a: 1, b: 2 }));
     let y: Value<V> = Rc::new(RefCell::new(V { a: 1, b: 3 }));
@@ -240,7 +314,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         {
-            total_6({
+            total_15({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_const_int__18446744073709551615_::constructor_7_1(
@@ -250,7 +324,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         },
-        gg_9.with(|rc| *rc.borrow())
+        gg_18.with(|rc| *rc.borrow())
     );
     let mut e: E = E_B;
     printf!(b"%d\n", (e == E_A) as i32);
@@ -263,7 +337,7 @@ fn main_0() -> i32 {
             )
         });
         if ({ std_optional_int_::to_bool(LvalueRef::bind(o.as_pointer())) })
-            && ((({ std_optional_int_::operator_deref_26(LvalueRef::bind(o.as_pointer())) })
+            && ((({ std_optional_int_::operator_deref_25(LvalueRef::bind(o.as_pointer())) })
                 .as_pointer()
                 .read())
                 > 3)
@@ -271,7 +345,7 @@ fn main_0() -> i32 {
             printf!(b"o\n");
         }
     };
-    let mut d: D_10 = D_10 { i: 1, j: 5 };
+    let mut d: D_19 = D_19 { i: 1, j: 5 };
     printf!(b"%d%d\n", d.i, d.j);
     {
         let mut s: i32 = 0;
@@ -298,23 +372,23 @@ fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
-pub struct D_10 {
+pub struct D_19 {
     #[offset(0)]
     pub i: i32,
     #[offset(4)]
     pub j: i32,
 }
-impl D_10 {
+impl D_19 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for D_10 {
+impl Default for D_19 {
     fn default() -> Self {
-        { D_10 { i: 1, j: 2 } }
+        { D_19 { i: 1, j: 2 } }
     }
 }
-pub fn accumulate_7(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i32 {
+pub fn accumulate_16(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i32 {
     'loop_: while { (first).clone() } != { (last).clone() } {
         'for_body: {
             init = { init } + { first.read() };
@@ -323,18 +397,11 @@ pub fn accumulate_7(mut first: Ptr<i32>, mut last: Ptr<i32>, mut init: i32) -> i
     }
     return init;
 }
-impl CopyAssignable for std_optional_int_ {
-    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
-        unreachable!("std_optional_int_::copy_assign is never defined")
-    }
-}
-impl MoveAssignable for std_optional_int_ {
-    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!("std_optional_int_::move_assign is never defined")
-    }
-}
 pub fn __cpp2rust_init_globals() {
-    let _ = disable_sized_range_0.with(|_| ());
-    let _ = dynamic_extent_1.with(|_| ());
-    let _ = gg_9.with(|_| ());
+    let _ = in_place_0.with(|_| ());
+    let _ = trivial__2.with(|_| ());
+    let _ = cpp2rust_is_trivial_optional_3.with(|_| ());
+    let _ = disable_sized_range_9.with(|_| ());
+    let _ = dynamic_extent_10.with(|_| ());
+    let _ = gg_18.with(|_| ());
 }
