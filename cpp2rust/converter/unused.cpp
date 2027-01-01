@@ -220,7 +220,9 @@ private:
           type = body + 1;
           items_[index].is_trait_impl = true;
         }
-        if (IsKnown(Text(body)) && names.insert(Text(body)).second) {
+        // rustc infers the marker, which nothing else names.
+        if (IsKnown(Text(body)) && Text(body) != "OrphanRuleMarker" &&
+            names.insert(Text(body)).second) {
           impls_by_name_[Text(body)].push_back(index);
         }
       }

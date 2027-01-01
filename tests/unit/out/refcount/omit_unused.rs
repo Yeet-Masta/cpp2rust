@@ -225,6 +225,12 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
+    CxxVector::emplace_back(
+        &mut squares,
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(4))).as_pointer(),
+        ),),
+    );
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<Square> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<Square> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -278,6 +284,23 @@ fn main_0() -> i32 {
         )
     };
     0
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker> for Square {
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: Ptr<Self>,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Square::constructor_1(__p.clone(), args.read());
+            __p
+        });
+    }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Square {
     type Result = bool;

@@ -61,6 +61,7 @@ static const Callback callbacks[] = {increment};
 
 int main() {
   std::vector<Square> squares = {Square(3), Square(2)};
+  squares.emplace_back(4);
   std::sort(squares.begin(), squares.end());
   const Shape &shape = squares[0];
   std::printf("%d %d\n", shape.twice(), squares[1].side);
