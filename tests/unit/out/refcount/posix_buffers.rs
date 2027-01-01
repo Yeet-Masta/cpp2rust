@@ -303,8 +303,8 @@ pub fn visit_18(
     if (kind == (0_i32)) {
         (*files_14.with(Value::clone).borrow_mut()).postfix_inc();
         sizes_17.with(|rc| {
-            *rc.borrow_mut() += ({ (st.with(|__s| __s.st_size) as i32) } * {
-                (if (((elem!(path, at.with(|__s| __s.base)).read()) as i32) == ('a' as i32)) {
+            *rc.borrow_mut() += ({ (field!(st, st_size).read() as i32) } * {
+                (if (((elem!(path, field!(at, base).read()).read()) as i32) == ('a' as i32)) {
                     1
                 } else {
                     100
@@ -314,8 +314,8 @@ pub fn visit_18(
     } else {
         (*directories_15.with(Value::clone).borrow_mut()).postfix_inc();
     }
-    if ({ at.with(|__s| __s.level) } > { deepest_16.with(|rc| *rc.borrow()) }) {
-        deepest_16.with(|rc| *rc.borrow_mut() = at.with(|__s| __s.level));
+    if ({ field!(at, level).read() } > { deepest_16.with(|rc| *rc.borrow()) }) {
+        deepest_16.with(|rc| *rc.borrow_mut() = field!(at, level).read());
     }
     return 0;
 }
@@ -495,15 +495,15 @@ pub fn network_23() {
         libcc2rs::c_gethostbyname((Ptr::<i8>::from_string_literal(b"127.0.0.1")));
     printf!(
         b"%s %d %d\n",
-        h.with(|__s| __s.h_name.clone()),
-        h.with(|__s| __s.h_length),
-        (((elem!(h.with(|__s| __s.h_addr_list.clone()), 1).read()).is_null()) as i32)
+        field!(h, h_name).cloned(),
+        field!(h, h_length).read(),
+        (((elem!(field!(h, h_addr_list).cloned(), 1).read()).is_null()) as i32)
     );
     {
         let mut __tmp_1 = { (a.as_pointer()).to_any() };
         (__tmp_1).memcpy(
-            &((elem!(h.with(|__s| __s.h_addr_list.clone()), 0).read()).to_any()),
-            (h.with(|__s| __s.h_length) as usize),
+            &((elem!(field!(h, h_addr_list).cloned(), 0).read()).to_any()),
+            (field!(h, h_length).read() as usize),
         );
         ((__tmp_1).clone())
     };
@@ -774,7 +774,7 @@ pub fn files_and_ids_24() {
             (::std::mem::size_of::<[i8; 1024]>()),
             (found.as_pointer())
         ),
-        (*found.borrow()).with(|__s| __s.pw_name.clone()),
+        field!((*found.borrow()), pw_name).cloned(),
         ({ (*pw.borrow()).pw_uid } as i32)
     );
     printf!(
@@ -799,7 +799,7 @@ pub fn files_and_ids_24() {
             (::std::mem::size_of::<[i8; 1024]>()),
             (g.as_pointer())
         ),
-        (*g.borrow()).with(|__s| __s.gr_name.clone()),
+        field!((*g.borrow()), gr_name).cloned(),
         ((!(({ (*gr.borrow()).gr_mem.clone() }).is_null())) as i32)
     );
     let mut users: i32 = 0;

@@ -159,10 +159,10 @@ thread_local!(
 );
 pub fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>>) {
     let outer = outer.const_cast();
-    assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
-    assert!((outer.with(|__s| __s.inner.number) == 0));
-    assert!((outer.with(|__s| __s.inner.real) == 0_f64));
-    assert!(((outer.with(|__s| __s.inner.pointer.clone())).is_null()));
+    assert!(((field!(outer, letter).read() as i32) == (('\0' as i8) as i32)));
+    assert!((field!(field!(outer, inner), number).read() == 0));
+    assert!((field!(field!(outer, inner), real).read() == 0_f64));
+    assert!(((field!(field!(outer, inner), pointer).cloned()).is_null()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
@@ -176,11 +176,9 @@ pub fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>>) {
         let mut i: i32 = 0;
         'loop_: while (i < 2) {
             'for_body: {
-                assert!((array_elem!(outer, inners, i).with(|__s| __s.number) == 0));
-                assert!((array_elem!(outer, inners, i).with(|__s| __s.real) == 0_f64));
-                assert!(
-                    ((array_elem!(outer, inners, i).with(|__s| __s.pointer.clone())).is_null())
-                );
+                assert!((field!(array_elem!(outer, inners, i), number).read() == 0));
+                assert!((field!(array_elem!(outer, inners, i), real).read() == 0_f64));
+                assert!(((field!(array_elem!(outer, inners, i), pointer).cloned()).is_null()));
             }
             i.prefix_inc();
         }
@@ -358,7 +356,7 @@ impl p7_2_default_initialized_array_S {
         other: LvalueRef<Const<p7_2_default_initialized_array_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -437,7 +435,7 @@ pub fn test_23() {
         holder,
         p7_2_default_initialized_array_WithArray::constructor_1()
     );
-    assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 7));
+    assert!((field!(array_elem!(holder.as_pointer(), items, 1), value).read() == 7));
     let mut allocated: Ptr<p7_2_default_initialized_array_S> = {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(
@@ -450,7 +448,7 @@ pub fn test_23() {
         }
         __p
     };
-    assert!((elem!(allocated, 1).with(|__s| __s.value) == 7));
+    assert!((field!(elem!(allocated, 1), value).read() == 7));
     allocated.delete();
     assert!((constructed_22.with(|rc| *rc.borrow()) == 13));
 }
@@ -533,8 +531,8 @@ pub fn test_24() {
     assert!((value.five == 5));
     let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> =
         Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default());
-    assert!((heap.with(|__s| __s.zeroed) == 0));
-    assert!((heap.with(|__s| __s.five) == 5));
+    assert!((field!(heap, zeroed).read() == 0));
+    assert!((field!(heap, five).read() == 5));
     heap.delete();
     let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
         <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default();
@@ -542,8 +540,8 @@ pub fn test_24() {
     assert!((holder.member.untouched == 0));
     let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> =
         Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default());
-    assert!((heap_holder.with(|__s| __s.number) == 0));
-    assert!((heap_holder.with(|__s| __s.member.untouched) == 0));
+    assert!((field!(heap_holder, number).read() == 0));
+    assert!((field!(field!(heap_holder, member), untouched).read() == 0));
     heap_holder.delete();
 }
 pub fn main() {

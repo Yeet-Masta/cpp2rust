@@ -507,7 +507,7 @@ pub fn operator_eq_0(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.handle_) } == { b.with(|__s| __s.handle_) });
+    return ({ field!(a, handle_).read() } == { field!(b, handle_).read() });
 }
 pub fn operator_cmp_1(
     a: LvalueRef<Const<std_stacktrace_entry>>,
@@ -516,8 +516,8 @@ pub fn operator_cmp_1(
     let a = a.const_cast();
     let b = b.const_cast();
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-        &(a.with(|__s| __s.handle_)),
-        &(b.with(|__s| __s.handle_)),
+        &(field!(a, handle_).read()),
+        &(field!(b, handle_).read()),
     ));
 }
 #[derive(TypeTraits)]
@@ -536,11 +536,11 @@ impl std_stacktrace_entry {
     }
     pub fn native_handle(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.handle_);
+        return field!(this, handle_).read();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.handle_) != 0_usize);
+        return (field!(this, handle_).read() != 0_usize);
     }
     pub fn description(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();

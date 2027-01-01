@@ -275,7 +275,7 @@ impl std_variant_Circle__Sq_ {
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<std_variant_Circle__Sq_>) {
         let other = other.as_pointer();
         field!(this, __all).write(<std___cpp2rust_alternatives_0__Circle__Sq_>::default());
-        field!(this, index_).write(other.with(|__s| __s.index_));
+        field!(this, index_).write(field!(other, index_).read());
         ({
             std_variant_Circle__Sq_::__move_22_0(
                 LvalueRef::bind(this.clone()),
@@ -285,16 +285,16 @@ impl std_variant_Circle__Sq_ {
     }
     pub fn valueless_by_exception(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.index_) == (18446744073709551615 as usize));
+        return (field!(this, index_).read() == (18446744073709551615 as usize));
     }
     pub fn index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.index_);
+        return field!(this, index_).read();
     }
     fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(this, index_).read() == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({ __cpp2rust_alternative_16(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
@@ -311,7 +311,7 @@ impl std_variant_Circle__Sq_ {
     fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(this, index_).read() == (1_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({
                     __cpp2rust_alternative_17(LvalueRef::bind(field_ptr!(
@@ -343,7 +343,7 @@ impl std_variant_Circle__Sq_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(other, index_).read() == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (*(({ __cpp2rust_alternative_16(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
@@ -368,7 +368,7 @@ impl std_variant_Circle__Sq_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (other.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(other, index_).read() == (1_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (*(({
                         __cpp2rust_alternative_17(LvalueRef::bind(field_ptr!(
@@ -457,7 +457,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         field!(this, __all).write(
             <std___cpp2rust_alternatives_0__int__std_basic_string_char___double_>::default(),
         );
-        field!(this, index_).write(other.with(|__s| __s.index_));
+        field!(this, index_).write(field!(other, index_).read());
         ({
             std_variant_int__std_basic_string_char___double_::__copy_21_0(
                 LvalueRef::bind(this.clone()),
@@ -473,7 +473,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         field!(this, __all).write(
             <std___cpp2rust_alternatives_0__int__std_basic_string_char___double_>::default(),
         );
-        field!(this, index_).write(other.with(|__s| __s.index_));
+        field!(this, index_).write(field!(other, index_).read());
         ({
             std_variant_int__std_basic_string_char___double_::__move_22_0(
                 LvalueRef::bind(this.clone()),
@@ -483,11 +483,11 @@ impl std_variant_int__std_basic_string_char___double_ {
     }
     pub fn valueless_by_exception(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.index_) == (18446744073709551615 as usize));
+        return (field!(this, index_).read() == (18446744073709551615 as usize));
     }
     pub fn index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.index_);
+        return field!(this, index_).read();
     }
     pub fn swap(
         this: LvalueRef<Self>,
@@ -495,7 +495,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     ) {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        if ({ this.with(|__s| __s.index_) } == { other.with(|__s| __s.index_) }) {
+        if ({ field!(this, index_).read() } == { field!(other, index_).read() }) {
             ({
                 std_variant_int__std_basic_string_char___double_::__swap_26_0(
                     LvalueRef::bind(this.clone()),
@@ -520,7 +520,7 @@ impl std_variant_int__std_basic_string_char___double_ {
                     LvalueRef::bind((this).clone()),
                 )
             });
-            field!(other, index_).write(this.with(|__s| __s.index_));
+            field!(other, index_).write(field!(this, index_).read());
             ({
                 std_variant_int__std_basic_string_char___double_::__destroy_20_0(LvalueRef::bind(
                     this.clone(),
@@ -540,7 +540,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         value: Ptr<i8>,
     ) -> LvalueRef<std_variant_int__std_basic_string_char___double_> {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+        if (field!(this, index_).read() == (1_u64 as usize)) {
             match (
                 (({
                     __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
@@ -580,7 +580,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     ) -> LvalueRef<std_variant_int__std_basic_string_char___double_> {
         let this = this.as_pointer();
         let value = value.as_pointer();
-        if (this.with(|__s| __s.index_) == (2_u64 as usize)) {
+        if (field!(this, index_).read() == (2_u64 as usize)) {
             (({
                 __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(
                     field_ptr!(field_ptr!(this, __all), __base),
@@ -606,7 +606,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     ) -> LvalueRef<std_variant_int__std_basic_string_char___double_> {
         let this = this.as_pointer();
         let value = value.as_pointer();
-        if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
+        if (field!(this, index_).read() == (0_u64 as usize)) {
             (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
                 .as_pointer()
                 .read())
@@ -755,7 +755,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(this, index_).read() == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
@@ -776,7 +776,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(this, index_).read() == (1_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 {
                     let __p = (({
@@ -812,7 +812,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     fn __destroy_20_2(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (2_u64 as usize)) {
+            if (field!(this, index_).read() == (2_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({
                     __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(
@@ -851,7 +851,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(other, index_).read() == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (({ __cpp2rust_alternative_49(LvalueRef::bind(field_ptr!(other, __all))) })
                         .read()),
@@ -876,7 +876,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            if (other.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(other, index_).read() == (1_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (*({
                         __cpp2rust_alternative_50(LvalueRef::bind(field_ptr!(
@@ -913,7 +913,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            if (other.with(|__s| __s.index_) == (2_u64 as usize)) {
+            if (field!(other, index_).read() == (2_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (({
                         __cpp2rust_alternative_51(LvalueRef::bind(field_ptr!(
@@ -956,7 +956,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (other.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(other, index_).read() == (0_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     ((({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(other, __all))) })
                         .as_pointer()
@@ -983,7 +983,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (other.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(other, index_).read() == (1_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     (({
                         __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
@@ -1020,7 +1020,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (other.with(|__s| __s.index_) == (2_u64 as usize)) {
+            if (field!(other, index_).read() == (2_u64 as usize)) {
                 let __rhs = Ptr::alloc(
                     ((({
                         __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(
@@ -1065,7 +1065,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(this, index_).read() == (0_u64 as usize)) {
                 swap(
                     (({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(this, __all))) })
                         .as_pointer()
@@ -1093,7 +1093,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(this, index_).read() == (1_u64 as usize)) {
                 swap(
                     (({
                         __cpp2rust_alternative_47(LvalueRef::bind(field_ptr!(
@@ -1131,7 +1131,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (2_u64 as usize)) {
+            if (field!(this, index_).read() == (2_u64 as usize)) {
                 swap(
                     (({
                         __cpp2rust_alternative_48(LvalueRef::bind(field_ptr!(
@@ -1217,7 +1217,7 @@ pub struct std_variant_std_monostate__int_ {
 impl std_variant_std_monostate__int_ {
     pub fn index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.index_);
+        return field!(this, index_).read();
     }
     pub fn operator_assign_12_int_0_1_0(
         this: LvalueRef<Self>,
@@ -1225,7 +1225,7 @@ impl std_variant_std_monostate__int_ {
     ) -> LvalueRef<std_variant_std_monostate__int_> {
         let this = this.as_pointer();
         let value = value.as_pointer();
-        if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+        if (field!(this, index_).read() == (1_u64 as usize)) {
             (({
                 __cpp2rust_alternative_61(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __all),
@@ -1269,7 +1269,7 @@ impl std_variant_std_monostate__int_ {
     fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(this, index_).read() == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({ __cpp2rust_alternative_52(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
@@ -1288,7 +1288,7 @@ impl std_variant_std_monostate__int_ {
     fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(this, index_).read() == (1_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({
                     __cpp2rust_alternative_61(LvalueRef::bind(field_ptr!(
@@ -1922,19 +1922,19 @@ pub fn __cpp2rust_alternative_49(
     all: LvalueRef<Const<std___cpp2rust_alternatives_0__int__std_basic_string_char___double_>>,
 ) -> Ptr<i32> {
     let all = all.const_cast();
-    return all.with(|__s| __s.value.clone());
+    return field!(all, value).cloned();
 }
 pub fn __cpp2rust_alternative_50(
     all: LvalueRef<Const<std___cpp2rust_alternatives_1__std_basic_string_char___double_>>,
 ) -> Ptr<Vec<i8>> {
     let all = all.const_cast();
-    return all.with(|__s| __s.value.clone());
+    return field!(all, value).cloned();
 }
 pub fn __cpp2rust_alternative_51(
     all: LvalueRef<Const<std___cpp2rust_alternatives_2__double_>>,
 ) -> Ptr<f64> {
     let all = all.const_cast();
-    return all.with(|__s| __s.value.clone());
+    return field!(all, value).cloned();
 }
 impl std_variant_Circle__Sq_ {}
 impl std_variant_Circle__Sq_ {}
@@ -3159,12 +3159,12 @@ impl Area {
     pub fn operator_call_1(this: LvalueRef<Const<Self>>, c: LvalueRef<Const<Circle>>) -> f64 {
         let this = this.const_cast();
         let c = c.const_cast();
-        return ((3_f64 * c.with(|__s| __s.r)) * c.with(|__s| __s.r));
+        return ((3_f64 * field!(c, r).read()) * field!(c, r).read());
     }
     pub fn operator_call_2(this: LvalueRef<Const<Self>>, s: LvalueRef<Const<Sq>>) -> f64 {
         let this = this.const_cast();
         let s = s.const_cast();
-        return (s.with(|__s| __s.s) * s.with(|__s| __s.s));
+        return (field!(s, s).read() * field!(s, s).read());
     }
 }
 pub fn main() {

@@ -28,7 +28,7 @@ impl p1_defaulted_three_way_Version {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.major)), &(_a0.with(|__s| __s.major))),
+                    std::cmp::Ord::cmp(&(field!(this, major).read()), &(field!(_a0, major).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -37,7 +37,7 @@ impl p1_defaulted_three_way_Version {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.minor)), &(_a0.with(|__s| __s.minor))),
+                    std::cmp::Ord::cmp(&(field!(this, minor).read()), &(field!(_a0, minor).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -51,8 +51,8 @@ impl p1_defaulted_three_way_Version {
     ) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.major) } == { _a0.with(|__s| __s.major) })
-            && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
+        return ({ field!(this, major).read() } == { field!(_a0, major).read() })
+            && ({ field!(this, minor).read() } == { field!(_a0, minor).read() });
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Version>");
@@ -149,7 +149,7 @@ impl p1_user_written_three_way_Money {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.cents) } == { other.with(|__s| __s.cents) });
+        return ({ field!(this, cents).read() } == { field!(other, cents).read() });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
@@ -159,8 +159,8 @@ impl p1_user_written_three_way_Money {
         let other = other.const_cast();
         (*three_way_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.cents)),
-            &(other.with(|__s| __s.cents)),
+            &(field!(this, cents).read()),
+            &(field!(other, cents).read()),
         ));
     }
 }
@@ -248,7 +248,7 @@ impl p1_weaker_category_Temperature {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.degrees) } == { other.with(|__s| __s.degrees) });
+        return ({ field!(this, degrees).read() } == { field!(other, degrees).read() });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
@@ -257,8 +257,8 @@ impl p1_weaker_category_Temperature {
         let this = this.const_cast();
         let other = other.const_cast();
         return libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
-            &(this.with(|__s| __s.degrees)),
-            &(other.with(|__s| __s.degrees)),
+            &(field!(this, degrees).read()),
+            &(field!(other, degrees).read()),
         ));
     }
 }
@@ -323,8 +323,8 @@ impl p1_three_way_without_equality_Rank {
         let this = this.const_cast();
         let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.value)),
-            &(other.with(|__s| __s.value)),
+            &(field!(this, value).read()),
+            &(field!(other, value).read()),
         ));
     }
 }

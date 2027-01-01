@@ -120,7 +120,7 @@ impl std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_
         let this = this.as_pointer();
         let value = value.const_cast();
         {
-            let mut __tmp_0 = { this.with(|__s| __s.container_.clone()) };
+            let mut __tmp_0 = { field!(this, container_).cloned() };
             let mut __tmp_1 = { (value.read()) };
             __tmp_0.with_mut(|__b0| {
                 (*__b0).pop();
@@ -133,7 +133,7 @@ impl std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_
         let this = this.as_pointer();
         let value = value.as_pointer();
         {
-            let mut __tmp_2 = { this.with(|__s| __s.container_.clone()) };
+            let mut __tmp_2 = { field!(this, container_).cloned() };
             let mut __tmp_3 = { (value.read()) };
             __tmp_2.with_mut(|__b0| {
                 (*__b0).pop();
@@ -178,7 +178,7 @@ pub struct std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wc
     #[byte_size(8)]
     container_: Ptr<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
 }
-impl std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ { pub  fn constructor_1(this: Ptr<Self>, container: LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ >, ) { let container = container.as_pointer(); field!(this, container_).write((( container ) ).clone() ); } pub fn operator_assign_2 ( this: LvalueRef<Self> , value: LvalueRef<Const<i32 >>, ) -> LvalueRef<std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ > { let this = this.as_pointer(); let value = value.const_cast(); ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(this .with(|__s| __s . container_ .clone()) ) , (value.read()) , ) } ) ;
+impl std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ { pub  fn constructor_1(this: Ptr<Self>, container: LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ >, ) { let container = container.as_pointer(); field!(this, container_).write((( container ) ).clone() ); } pub fn operator_assign_2 ( this: LvalueRef<Self> , value: LvalueRef<Const<i32 >>, ) -> LvalueRef<std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ > { let this = this.as_pointer(); let value = value.const_cast(); ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(field!(this , container_).cloned() ) , (value.read()) , ) } ) ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } pub fn operator_deref ( this: LvalueRef<Self> , ) -> LvalueRef<std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ > { let this = this.as_pointer(); return LvalueRef ::bind ( (this ).clone() ) ;
 } pub fn operator_post_inc_6 ( this: LvalueRef<Self> , mut _a0 : i32 , ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ { let this = this.as_pointer(); return (( * this .upgrade().deref() ) ).clone() ;
@@ -206,7 +206,7 @@ impl std_back_insert_iterator_std_vector_char__std_allocator_char___ {
         let this = this.as_pointer();
         let value = value.const_cast();
         CxxVector::push_back(
-            (this.with(|__s| __s.container_.clone())).bind_lvalue(),
+            (field!(this, container_).cloned()).bind_lvalue(),
             (value.read()),
         );
         return LvalueRef::bind((this).clone());
@@ -401,8 +401,8 @@ pub fn operator_eq_3(
 ) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.ptr.clone()) } == { _a1.with(|__s| __s.ptr.clone()) })
-        && ({ _a0.with(|__s| __s.ec) } == { _a1.with(|__s| __s.ec) });
+    return ({ field!(_a0, ptr).cloned() } == { field!(_a1, ptr).cloned() })
+        && ({ field!(_a0, ec).read() } == { field!(_a1, ec).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -762,7 +762,7 @@ pub struct std___charconv_output {
 impl std___charconv_output {
     pub fn put_1(this: LvalueRef<Self>, mut c: i8) {
         let this = this.as_pointer();
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) }) {
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
             field!(this, failed).write(true);
         } else {
             field!(this, first)
@@ -782,12 +782,12 @@ impl std___charconv_output {
     pub fn result(this: LvalueRef<Const<Self>>) -> std_to_chars_result {
         let this = this.const_cast();
         return std_to_chars_result {
-            ptr: if this.with(|__s| __s.failed) {
-                this.with(|__s| __s.last.clone())
+            ptr: if field!(this, failed).read() {
+                field!(this, last).cloned()
             } else {
-                this.with(|__s| __s.first.clone())
+                field!(this, first).cloned()
             },
-            ec: if this.with(|__s| __s.failed) {
+            ec: if field!(this, failed).read() {
                 std_errc_value_too_large
             } else {
                 <std_errc>::default()
@@ -1896,25 +1896,25 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut pos: usize) -> LvalueRef<Const<i8>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((pos) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((pos) as isize));
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn substr(
         this: LvalueRef<Const<Self>>,
@@ -1922,7 +1922,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         mut n: usize,
     ) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        if (pos > this.with(|__s| __s.size_)) {
+        if (pos > field!(this, size_).read()) {
             ({
                 throwing___throw_out_of_range_37(Ptr::<i8>::from_string_literal(
                     b"basic_string_view::substr",
@@ -1934,11 +1934,11 @@ impl std_basic_string_view_char__std_char_traits_char__ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_basic_string_view_char__std_char_traits_char__::constructor_3(
                 __v.as_pointer(),
-                this.with(|__s| __s.data_.clone()).offset((pos) as isize),
-                if (n < (this.with(|__s| __s.size_)).wrapping_sub(pos)) {
+                field!(this, data_).cloned().offset((pos) as isize),
+                if (n < (field!(this, size_).read()).wrapping_sub(pos)) {
                     n
                 } else {
-                    (this.with(|__s| __s.size_)).wrapping_sub(pos)
+                    (field!(this, size_).read()).wrapping_sub(pos)
                 },
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1948,11 +1948,11 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         let c: Value<i8> = Rc::new(RefCell::new(c));
-        'loop_: while (pos < this.with(|__s| __s.size_)) {
+        'loop_: while (pos < field!(this, size_).read()) {
             'for_body: {
                 if ({
                     char_traits_eq_38(
-                        LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((pos) as isize)),
+                        LvalueRef::bind(field!(this, data_).cloned().offset((pos) as isize)),
                         LvalueRef::bind(c.as_pointer()),
                     )
                 }) {
@@ -2034,25 +2034,25 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut pos: usize) -> LvalueRef<Const<i32>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((pos) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((pos) as isize));
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn substr(
         this: LvalueRef<Const<Self>>,
@@ -2060,7 +2060,7 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
         mut n: usize,
     ) -> std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
         let this = this.const_cast();
-        if (pos > this.with(|__s| __s.size_)) {
+        if (pos > field!(this, size_).read()) {
             ({
                 throwing___throw_out_of_range_37(Ptr::<i8>::from_string_literal(
                     b"basic_string_view::substr",
@@ -2072,11 +2072,11 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_basic_string_view_wchar_t__std_char_traits_wchar_t__::constructor_3(
                 __v.as_pointer(),
-                this.with(|__s| __s.data_.clone()).offset((pos) as isize),
-                if (n < (this.with(|__s| __s.size_)).wrapping_sub(pos)) {
+                field!(this, data_).cloned().offset((pos) as isize),
+                if (n < (field!(this, size_).read()).wrapping_sub(pos)) {
                     n
                 } else {
-                    (this.with(|__s| __s.size_)).wrapping_sub(pos)
+                    (field!(this, size_).read()).wrapping_sub(pos)
                 },
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2090,13 +2090,11 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
         let this = this.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) && (i < other.size_) {
+            'loop_: while (i < field!(this, size_).read()) && (i < other.size_) {
                 'for_body: {
                     if ({
                         char_traits_lt_40(
-                            LvalueRef::bind(
-                                this.with(|__s| __s.data_.clone()).offset((i) as isize),
-                            ),
+                            LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize)),
                             LvalueRef::bind(other.data_.offset((i) as isize)),
                         )
                     }) {
@@ -2105,9 +2103,7 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
                     if ({
                         char_traits_lt_40(
                             LvalueRef::bind(other.data_.offset((i) as isize)),
-                            LvalueRef::bind(
-                                this.with(|__s| __s.data_.clone()).offset((i) as isize),
-                            ),
+                            LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize)),
                         )
                     }) {
                         return 1;
@@ -2116,10 +2112,10 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
                 i.prefix_inc();
             }
         }
-        return if (this.with(|__s| __s.size_) < other.size_) {
+        return if (field!(this, size_).read() < other.size_) {
             -1_i32
         } else {
-            if (this.with(|__s| __s.size_) > other.size_) {
+            if (field!(this, size_).read() > other.size_) {
                 1
             } else {
                 0
@@ -2130,11 +2126,11 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         let c: Value<i32> = Rc::new(RefCell::new(c));
-        'loop_: while (pos < this.with(|__s| __s.size_)) {
+        'loop_: while (pos < field!(this, size_).read()) {
             'for_body: {
                 if ({
                     char_traits_eq_41(
-                        LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((pos) as isize)),
+                        LvalueRef::bind(field!(this, data_).cloned().offset((pos) as isize)),
                         LvalueRef::bind(c.as_pointer()),
                     )
                 }) {
@@ -2299,9 +2295,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let other = other.as_pointer();
-        field!(this, data_).write(other.with(|__s| __s.data_.clone()));
-        field!(this, size_).write(other.with(|__s| __s.size_));
-        field!(this, capacity_).write(other.with(|__s| __s.capacity_));
+        field!(this, data_).write(field!(other, data_).cloned());
+        field!(this, size_).write(field!(other, size_).read());
+        field!(this, capacity_).write(field!(other, capacity_).read());
         field!(this, empty_).write(0_i32);
         field!(this, allocator_).write(Default::default());
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -2379,7 +2375,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 ({
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(this.clone()) , )
                 }),
-                this.with(|__s| __s.size_),
+                field!(this, size_).read(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -2407,7 +2403,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 LvalueRef::bind(this.clone()),
             )
         })
-        .offset((this.with(|__s| __s.size_)) as isize);
+        .offset((field!(this, size_).read()) as isize);
     }
     pub fn end_27(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
@@ -2416,11 +2412,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 LvalueRef::bind(this.clone()),
             )
         })
-        .offset((this.with(|__s| __s.size_)) as isize);
+        .offset((field!(this, size_).read()) as isize);
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
@@ -2430,17 +2426,17 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     pub fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.capacity_) > (anon_45___local as usize)) {
-            this.with(|__s| __s.capacity_)
+        return if (field!(this, capacity_).read() > (anon_45___local as usize)) {
+            field!(this, capacity_).read()
         } else {
             (anon_45___local as usize)
         };
     }
     pub fn resize_41(this: LvalueRef<Self>, mut n: usize, mut c: i32) {
         let this = this.as_pointer();
-        if (n > this.with(|__s| __s.size_)) {
+        if (n > field!(this, size_).read()) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_60 ( LvalueRef::bind(this.clone()) , ( n ) . wrapping_sub ( this .with(|__s| __s . size_ ) ) , c , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_60 ( LvalueRef::bind(this.clone()) , ( n ) . wrapping_sub ( field!(this , size_).read() ) , c , )
             });
         } else {
             ({
@@ -2465,18 +2461,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
-            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
+        if (n > (field!(this, capacity_).read()).wrapping_sub(field!(this, size_).read())) {
+            let mut old_capacity: usize = field!(this, capacity_).read();
             let mut old: Ptr<i32> = ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__grow(
                     LvalueRef::bind(this.clone()),
-                    (this.with(|__s| __s.size_)).wrapping_add(n),
+                    (field!(this, size_).read()).wrapping_add(n),
                 )
             });
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
-                    this.with(|__s| __s.data_.clone())
-                        .offset((this.with(|__s| __s.size_)) as isize),
+                    field!(this, data_)
+                        .cloned()
+                        .offset((field!(this, size_).read()) as isize),
                     (chars).clone(),
                     n,
                 )
@@ -2487,8 +2484,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         } else {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
-                    this.with(|__s| __s.data_.clone())
-                        .offset((this.with(|__s| __s.size_)) as isize),
+                    field!(this, data_)
+                        .cloned()
+                        .offset((field!(this, size_).read()) as isize),
                     (chars).clone(),
                     n,
                 )
@@ -2496,7 +2494,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -2510,7 +2508,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_pointer();
         let other = other.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , other.with(|__s| __s . size_ ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , field!(other, size_).read() , ) } ) ).as_pointer() ) ;
     }
     pub fn append_60(
         this: LvalueRef<Self>,
@@ -2519,9 +2517,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+        if (n > (field!(this, capacity_).read()).wrapping_sub(field!(this, size_).read())) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , ) } ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_add ( n ) , ) } ) , )
             });
         }
         {
@@ -2529,8 +2527,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             'loop_: while (i < n) {
                 'for_body: {
                     elem!(
-                        this.with(|__s| __s.data_.clone()),
-                        (this.with(|__s| __s.size_)).wrapping_add(i)
+                        field!(this, data_).cloned(),
+                        (field!(this, size_).read()).wrapping_add(i)
                     )
                     .write(c);
                 }
@@ -2539,7 +2537,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -2581,7 +2579,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_pointer();
         let other = other.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_82 ( LvalueRef::bind(this.clone()) , pos , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , other.with(|__s| __s . size_ ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_82 ( LvalueRef::bind(this.clone()) , pos , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , field!(other, size_).read() , ) } ) ).as_pointer() ) ;
     }
     pub fn insert_86(
         this: LvalueRef<Self>,
@@ -2621,15 +2619,16 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         if (n != 0_usize) {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
-                    this.with(|__s| __s.data_.clone()).offset((pos) as isize),
-                    this.with(|__s| __s.data_.clone())
+                    field!(this, data_).cloned().offset((pos) as isize),
+                    field!(this, data_)
+                        .cloned()
                         .offset((pos) as isize)
                         .offset((n) as isize),
-                    ((this.with(|__s| __s.size_)).wrapping_sub(pos)).wrapping_sub(n),
+                    ((field!(this, size_).read()).wrapping_sub(pos)).wrapping_sub(n),
                 )
             });
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_sub ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -2660,13 +2659,13 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         if (chars_n == 0_usize) {
             return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) } ) ).as_pointer() ) ;
         }
-        let mut size: usize = ((this.with(|__s| __s.size_)).wrapping_sub(n)).wrapping_add(chars_n);
-        let mut capacity: usize = if (size > this.with(|__s| __s.capacity_)) {
+        let mut size: usize = ((field!(this, size_).read()).wrapping_sub(n)).wrapping_add(chars_n);
+        let mut capacity: usize = if (size > field!(this, capacity_).read()) {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
             })
         } else {
-            this.with(|__s| __s.capacity_)
+            field!(this, capacity_).read()
         };
         let mut replaced: Ptr<i32> = ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
@@ -2691,10 +2690,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( field!(this , size_).read() ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
         });
         field!(this, capacity_).write(capacity);
         field!(this, data_).write((replaced).clone());
@@ -2716,8 +2715,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     pub fn data_113(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return if !(this.with(|__s| __s.data_.clone())).is_null() {
-            this.with(|__s| __s.data_.clone())
+        return if !(field!(this, data_).cloned()).is_null() {
+            field!(this, data_).cloned()
         } else {
             (field_ptr!(this, empty_))
         };
@@ -2743,31 +2742,31 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     fn __data(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        return if !(this.with(|__s| __s.data_.clone())).is_null() {
-            this.with(|__s| __s.data_.clone())
+        return if !(field!(this, data_).cloned()).is_null() {
+            field!(this, data_).cloned()
         } else {
             (field_ptr!(this, empty_))
         };
     }
     fn __check(this: LvalueRef<Const<Self>>, mut pos: usize, mut what: Ptr<i8>) {
         let this = this.const_cast();
-        if (pos > this.with(|__s| __s.size_)) {
+        if (pos > field!(this, size_).read()) {
             ({ throwing___throw_out_of_range_37((what).clone()) });
         }
     }
     fn __limit(this: LvalueRef<Const<Self>>, mut pos: usize, mut n: usize) -> usize {
         let this = this.const_cast();
-        return if (n < (this.with(|__s| __s.size_)).wrapping_sub(pos)) {
+        return if (n < (field!(this, size_).read()).wrapping_sub(pos)) {
             n
         } else {
-            (this.with(|__s| __s.size_)).wrapping_sub(pos)
+            (field!(this, size_).read()).wrapping_sub(pos)
         };
     }
     fn __set_size(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
         field!(this, size_).write(n);
-        if !(this.with(|__s| __s.data_.clone())).is_null() {
-            elem!(this.with(|__s| __s.data_.clone()), n).write(0_i32);
+        if !(field!(this, data_).cloned()).is_null() {
+            elem!(field!(this, data_).cloned(), n).write(0_i32);
         }
     }
     fn __release(this: LvalueRef<Self>) {
@@ -2822,12 +2821,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (grown).clone(),
-                this.with(|__s| __s.data_.clone()),
-                this.with(|__s| __s.size_),
+                field!(this, data_).cloned(),
+                field!(this, size_).read(),
             )
         });
         field!(this, capacity_).write(capacity);
-        let mut old: Ptr<i32> = this.with(|__s| __s.data_.clone());
+        let mut old: Ptr<i32> = field!(this, data_).cloned();
         field!(this, data_).write((grown).clone());
         return old;
     }
@@ -2842,12 +2841,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (moved).clone(),
-                this.with(|__s| __s.data_.clone()),
-                this.with(|__s| __s.size_),
+                field!(this, data_).cloned(),
+                field!(this, size_).read(),
             )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
         });
         field!(this, data_).write((moved).clone());
         field!(this, capacity_).write(n);
@@ -2911,7 +2910,7 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
         });
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
@@ -3849,11 +3848,11 @@ impl std_basic_format_parse_context_char_ {
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_begin.clone());
+        return field!(this, _M_begin).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_end.clone());
+        return field!(this, _M_end).cloned();
     }
     pub fn advance_to(this: LvalueRef<Self>, mut it: Ptr<i8>) {
         let this = this.as_pointer();
@@ -3874,7 +3873,7 @@ impl std_basic_format_parse_context_char_ {
     }
     fn _M_set_indexing(this: LvalueRef<Self>, mut indexing: i32) {
         let this = this.as_pointer();
-        if (this.with(|__s| __s._M_indexing) != 0) && (this.with(|__s| __s._M_indexing) != indexing)
+        if (field!(this, _M_indexing).read() != 0) && (field!(this, _M_indexing).read() != indexing)
         {
             ({
                 __throw_format_error_47(Ptr::<i8>::from_string_literal(
@@ -3926,11 +3925,11 @@ impl std_basic_format_parse_context_wchar_t_ {
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_begin.clone());
+        return field!(this, _M_begin).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_end.clone());
+        return field!(this, _M_end).cloned();
     }
     pub fn advance_to(this: LvalueRef<Self>, mut it: Ptr<i32>) {
         let this = this.as_pointer();
@@ -3957,7 +3956,7 @@ impl std_basic_format_parse_context_wchar_t_ {
     }
     fn _M_set_indexing(this: LvalueRef<Self>, mut indexing: i32) {
         let this = this.as_pointer();
-        if (this.with(|__s| __s._M_indexing) != 0) && (this.with(|__s| __s._M_indexing) != indexing)
+        if (field!(this, _M_indexing).read() != 0) && (field!(this, _M_indexing).read() != indexing)
         {
             ({
                 __throw_format_error_47(Ptr::<i8>::from_string_literal(
@@ -4003,7 +4002,7 @@ impl std_formatter_Point__char_ {
         let this = this.const_cast();
         let p = p.const_cast();
         let c = c.as_pointer();
-        return if ((this.with(|__s| __s.kind) as i32) == (('p' as i8) as i32)) {
+        return if ((field!(this, kind).read() as i32) == (('p' as i8) as i32)) {
             ({
                 format_to_48(
                     ({
@@ -4249,7 +4248,7 @@ impl std_formatter_Hex__char_ {
             std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::advance_to ( LvalueRef::bind((ctx ).clone()) , { ((*out.borrow()) ).clone()  } , )
         });
         let __rhs = ({
-            std_formatter_int__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , h.with(|__s| __s . v ) , LvalueRef ::bind ( (ctx ).clone() ) , )
+            std_formatter_int__char_::format_1_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , field!(h, v).read() , LvalueRef ::bind ( (ctx ).clone() ) , )
         });
         (*out.borrow_mut()) = __rhs;
         {
@@ -4368,8 +4367,9 @@ impl std_formatter_bool__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        if ((this.with(|__s| __s.__base._M_spec.type_) as i32) != (('s' as i8) as i32))
-            && ((this.with(|__s| __s.__base._M_spec.type_) as i32) != 0)
+        if ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32)
+            != (('s' as i8) as i32))
+            && ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32) != 0)
         {
             return ({
                 std___format___integer_formatter_char___s__::_M_format_value_5_unsigned_int_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , ( value as u32 ) , LvalueRef ::bind ( (context ).clone() ) , )
@@ -4458,9 +4458,11 @@ impl std_formatter_char__char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        if ((this.with(|__s| __s.__base._M_spec.type_) as i32) == (('c' as i8) as i32))
-            || ((this.with(|__s| __s.__base._M_spec.type_) as i32) == (('?' as i8) as i32))
-            || ((this.with(|__s| __s.__base._M_spec.type_) as i32) == 0)
+        if ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32)
+            == (('c' as i8) as i32))
+            || ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32)
+                == (('?' as i8) as i32))
+            || ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32) == 0)
         {
             return ({
                 std___format___integer_formatter_char___c__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_char___ ( LvalueRef::bind(field_ptr!(this , __base) ) , c , LvalueRef ::bind ( (context ).clone() ) , )
@@ -4815,11 +4817,11 @@ impl std_formatter_const_void_ptr__char_ {
                 (end).clone(),
                 ((pointer.to_int() as u64) as u128),
                 16_u32,
-                ((this.with(|__s| __s._M_spec.type_) as i32) == (('P' as i8) as i32)),
+                ((field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32)),
             )
         });
         (*begin.prefix_dec()).write(
-            if ((this.with(|__s| __s._M_spec.type_) as i32) == (('P' as i8) as i32)) {
+            if ((field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32)) {
                 ('X' as i8)
             } else {
                 ('x' as i8)
@@ -4890,8 +4892,9 @@ impl std_formatter_bool__wchar_t_ {
     }    pub fn format_1_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut value : bool , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        if ((this.with(|__s| __s.__base._M_spec.type_) as i32) != (('s' as i8) as i32))
-            && ((this.with(|__s| __s.__base._M_spec.type_) as i32) != 0)
+        if ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32)
+            != (('s' as i8) as i32))
+            && ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32) != 0)
         {
             return ({
                 std___format___integer_formatter_wchar_t___s__::_M_format_value_5_unsigned_int_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( LvalueRef::bind(field_ptr!(this , __base) ) , ( value as u32 ) , LvalueRef ::bind ( (context ).clone() ) , )
@@ -4962,9 +4965,11 @@ impl std_formatter_wchar_t__wchar_t_ {
     }    pub fn format_1_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut c : i32 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        if ((this.with(|__s| __s.__base._M_spec.type_) as i32) == (('c' as i8) as i32))
-            || ((this.with(|__s| __s.__base._M_spec.type_) as i32) == (('?' as i8) as i32))
-            || ((this.with(|__s| __s.__base._M_spec.type_) as i32) == 0)
+        if ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32)
+            == (('c' as i8) as i32))
+            || ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32)
+                == (('?' as i8) as i32))
+            || ((field!(field!(field!(this, __base), _M_spec), type_).read() as i32) == 0)
         {
             return ({
                 std___format___integer_formatter_wchar_t___c__::_M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( LvalueRef::bind(field_ptr!(this , __base) ) , c , LvalueRef ::bind ( (context ).clone() ) , )
@@ -5342,11 +5347,11 @@ impl std_formatter_const_void_ptr__wchar_t_ {
                 (end).clone(),
                 ((pointer.to_int() as u64) as u128),
                 16_u32,
-                ((this.with(|__s| __s._M_spec.type_) as i32) == (('P' as i8) as i32)),
+                ((field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32)),
             )
         });
         (*begin.prefix_dec()).write(
-            if ((this.with(|__s| __s._M_spec.type_) as i32) == (('P' as i8) as i32)) {
+            if ((field!(field!(this, _M_spec), type_).read() as i32) == (('P' as i8) as i32)) {
                 ('X' as i8)
             } else {
                 ('x' as i8)
@@ -5388,7 +5393,7 @@ impl Default for std_formatter_const_void_ptr__wchar_t_ {
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle { #[offset(0)] #[byte_size(8)] _M_object : AnyPtr , #[offset(8)] #[byte_size(8)] _M_format : FnPtr<fn(LvalueRef<std_basic_format_parse_context_wchar_t_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >,AnyPtr ,)> , }
-impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle { pub fn format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_wchar_t_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ( { this .with(|__s| __s . _M_format .clone()) .call ( LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , this .with(|__s| __s . _M_object .clone()) , ) } ) ;
+impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle { pub fn format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_wchar_t_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ( { field!(this , _M_format).cloned() .call ( LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , field!(this , _M_object).cloned() , ) } ) ;
 } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } }
 impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle { fn default() -> Self { { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle { _M_object : AnyPtr::default() , _M_format : FnPtr::<fn(LvalueRef<std_basic_format_parse_context_wchar_t_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >,AnyPtr ,)>::null() , } } } }
 #[derive(TypeTraits)]
@@ -5399,32 +5404,32 @@ impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_i
 pub struct std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { #[offset(0)] #[byte_size(4)] _M_kind : std___format___kind , #[offset(4)] _M_char : i32 , #[offset(16)] _M_signed : i128 , #[offset(32)] _M_unsigned : u128 , #[offset(48)] #[byte_size(16)] _M_real : f64 , #[offset(64)] #[byte_size(16)] _M_text : std_basic_string_view_wchar_t__std_char_traits_wchar_t__ , #[offset(80)] #[byte_size(8)] _M_pointer : AnyPtr , #[offset(88)] #[byte_size(16)] _M_handle : std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle , }
 impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn _M_format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_wchar_t_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ;
 ;
-switch! ( match this .with(|__s| __s . _M_kind ) { __v if __v == std___format___kind_none  => { ( { __invalid_arg_id_54 ( ) } ) ;
-}, __v if __v == std___format___kind_boolean  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6__Bool ( ( this .with(|__s| __s . _M_unsigned ) != 0_u128 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+switch! ( match field!(this , _M_kind).read() { __v if __v == std___format___kind_none  => { ( { __invalid_arg_id_54 ( ) } ) ;
+}, __v if __v == std___format___kind_boolean  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6__Bool ( ( field!(this , _M_unsigned).read() != 0_u128 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_character  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_wchar_t ( this .with(|__s| __s . _M_char ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_character  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_wchar_t ( field!(this , _M_char).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_integer || __v == std___format___kind_long_integer || __v == std___format___kind_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6___int128 ( this .with(|__s| __s . _M_signed ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_integer || __v == std___format___kind_long_integer || __v == std___format___kind_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6___int128 ( field!(this , _M_signed).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_unsigned_integer || __v == std___format___kind_unsigned_long_integer || __v == std___format___kind_unsigned_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_unsigned___int128 ( this .with(|__s| __s . _M_unsigned ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_integer || __v == std___format___kind_unsigned_long_integer || __v == std___format___kind_unsigned_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_unsigned___int128 ( field!(this , _M_unsigned).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_single  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_float ( ( this .with(|__s| __s . _M_real ) as f32 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_single  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_float ( ( field!(this , _M_real).read() as f32 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_double ( this .with(|__s| __s . _M_real ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_long_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_long_double ( this .with(|__s| __s . _M_real ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_long_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_long_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_c_string || __v == std___format___kind_string  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_class_std_basic_string_view_wchar_t_ ( this .with(|__s| __s . _M_text .clone()) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_c_string || __v == std___format___kind_string  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_class_std_basic_string_view_wchar_t_ ( field!(this , _M_text).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_pointer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_const_void_ptr ( this .with(|__s| __s . _M_pointer .clone()) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_pointer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__::_S_format_6_const_void_ptr ( field!(this , _M_pointer).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
 }, __v if __v == std___format___kind_handle  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle::format ( LvalueRef::bind(field_ptr!(this , _M_handle) ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
@@ -5462,22 +5467,22 @@ arg . _M_real = (value.read()) ;
 } } } } } } return arg ;
 } pub fn _M_visit_4_class__lambda_at_format_1267_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
 ;
-'switch: { match { this .with(|__s| __s . _M_kind )  } { __v if __v == std___format___kind_none  => { break 'switch ;
-}, __v if __v == std___format___kind_boolean  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call ( ( this .with(|__s| __s . _M_unsigned ) != 0_u128 ) , ) } ) ;
-}, __v if __v == std___format___kind_character  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(1) .call ( this .with(|__s| __s . _M_char ) , ) } ) ;
-}, __v if __v == std___format___kind_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(2) .call ( ( this .with(|__s| __s . _M_signed ) as i32 ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,) -> usize >(3) .call ( ( this .with(|__s| __s . _M_unsigned ) as u32 ) , ) } ) ;
-}, __v if __v == std___format___kind_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,) -> usize >(4) .call ( ( this .with(|__s| __s . _M_signed ) as i64 ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,) -> usize >(5) .call ( ( this .with(|__s| __s . _M_unsigned ) as u64 ) , ) } ) ;
-}, __v if __v == std___format___kind_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,) -> usize >(6) .call ( this .with(|__s| __s . _M_signed ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,) -> usize >(7) .call ( this .with(|__s| __s . _M_unsigned ) , ) } ) ;
-}, __v if __v == std___format___kind_single  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,) -> usize >(8) .call ( ( this .with(|__s| __s . _M_real ) as f32 ) , ) } ) ;
-}, __v if __v == std___format___kind_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(9) .call ( this .with(|__s| __s . _M_real ) , ) } ) ;
-}, __v if __v == std___format___kind_long_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(10) .call ( this .with(|__s| __s . _M_real ) , ) } ) ;
+'switch: { match { field!(this , _M_kind).read()  } { __v if __v == std___format___kind_none  => { break 'switch ;
+}, __v if __v == std___format___kind_boolean  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call ( ( field!(this , _M_unsigned).read() != 0_u128 ) , ) } ) ;
+}, __v if __v == std___format___kind_character  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(1) .call ( field!(this , _M_char).read() , ) } ) ;
+}, __v if __v == std___format___kind_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(2) .call ( ( field!(this , _M_signed).read() as i32 ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,) -> usize >(3) .call ( ( field!(this , _M_unsigned).read() as u32 ) , ) } ) ;
+}, __v if __v == std___format___kind_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,) -> usize >(4) .call ( ( field!(this , _M_signed).read() as i64 ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,) -> usize >(5) .call ( ( field!(this , _M_unsigned).read() as u64 ) , ) } ) ;
+}, __v if __v == std___format___kind_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,) -> usize >(6) .call ( field!(this , _M_signed).read() , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,) -> usize >(7) .call ( field!(this , _M_unsigned).read() , ) } ) ;
+}, __v if __v == std___format___kind_single  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,) -> usize >(8) .call ( ( field!(this , _M_real).read() as f32 ) , ) } ) ;
+}, __v if __v == std___format___kind_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(9) .call ( field!(this , _M_real).read() , ) } ) ;
+}, __v if __v == std___format___kind_long_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(10) .call ( field!(this , _M_real).read() , ) } ) ;
 }, __v if __v == std___format___kind_c_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(Ptr< i32 > ,) -> usize >(11) .call ( ( { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(field_ptr!(this , _M_text) ) , ) } ) , ) } ) ;
-}, __v if __v == std___format___kind_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ,) -> usize >(12) .call ( this .with(|__s| __s . _M_text .clone()) , ) } ) ;
-}, __v if __v == std___format___kind_pointer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,) -> usize >(13) .call ( this .with(|__s| __s . _M_pointer .clone()) , ) } ) ;
-}, __v if __v == std___format___kind_handle  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle ,) -> usize >(14) .call ( this .with(|__s| __s . _M_handle .clone()) , ) } ) ;
+}, __v if __v == std___format___kind_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ,) -> usize >(12) .call ( field!(this , _M_text).cloned() , ) } ) ;
+}, __v if __v == std___format___kind_pointer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,) -> usize >(13) .call ( field!(this , _M_pointer).cloned() , ) } ) ;
+}, __v if __v == std___format___kind_handle  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t____wchar_t___handle ,) -> usize >(14) .call ( field!(this , _M_handle).cloned() , ) } ) ;
 },  _ => {} } } ;
 return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_monostate ,) -> usize >(15) .call ( <std_monostate >::default() , ) } ) ;
 } fn _S_format_6__Bool ( mut value : bool , parse: LvalueRef<std_basic_format_parse_context_wchar_t_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_bool__wchar_t_ > = Rc::new(RefCell::new(<std_formatter_bool__wchar_t_ >::default() )) ;
@@ -5554,7 +5559,7 @@ libcc2rs::shared_static!(
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { #[offset(0)] #[byte_size(8)] _M_object : AnyPtr , #[offset(8)] #[byte_size(8)] _M_format : FnPtr<fn(LvalueRef<std_basic_format_parse_context_char_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >,AnyPtr ,)> , }
-impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { pub fn format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ( { this .with(|__s| __s . _M_format .clone()) .call ( LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , this .with(|__s| __s . _M_object .clone()) , ) } ) ;
+impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle { pub fn format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ( { field!(this , _M_format).cloned() .call ( LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , field!(this , _M_object).cloned() , ) } ) ;
 } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } fn _S_format_2_struct_Point ( parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, mut object : AnyPtr , ) { let parse = parse.as_pointer(); let context = context.as_pointer(); ;
 ;
 let formatter : Value<std_formatter_Point__char_ > = Rc::new(RefCell::new(<std_formatter_Point__char_ >::default() )) ;
@@ -5586,32 +5591,32 @@ impl Default for std_basic_format_arg_std_basic_format_context_std_back_insert_i
 pub struct std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { #[offset(0)] #[byte_size(4)] _M_kind : std___format___kind , #[offset(4)] _M_char : i8 , #[offset(16)] _M_signed : i128 , #[offset(32)] _M_unsigned : u128 , #[offset(48)] #[byte_size(16)] _M_real : f64 , #[offset(64)] #[byte_size(16)] _M_text : std_basic_string_view_char__std_char_traits_char__ , #[offset(80)] #[byte_size(8)] _M_pointer : AnyPtr , #[offset(88)] #[byte_size(16)] _M_handle : std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle , }
 impl std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn _M_format ( this: LvalueRef<Const<Self>> , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let this = this.const_cast(); let parse = parse.as_pointer(); let context = context.as_pointer(); ;
 ;
-switch! ( match this .with(|__s| __s . _M_kind ) { __v if __v == std___format___kind_none  => { ( { __invalid_arg_id_54 ( ) } ) ;
-}, __v if __v == std___format___kind_boolean  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6__Bool ( ( this .with(|__s| __s . _M_unsigned ) != 0_u128 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+switch! ( match field!(this , _M_kind).read() { __v if __v == std___format___kind_none  => { ( { __invalid_arg_id_54 ( ) } ) ;
+}, __v if __v == std___format___kind_boolean  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6__Bool ( ( field!(this , _M_unsigned).read() != 0_u128 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_character  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_char ( this .with(|__s| __s . _M_char ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_character  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_char ( field!(this , _M_char).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_integer || __v == std___format___kind_long_integer || __v == std___format___kind_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6___int128 ( this .with(|__s| __s . _M_signed ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_integer || __v == std___format___kind_long_integer || __v == std___format___kind_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6___int128 ( field!(this , _M_signed).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_unsigned_integer || __v == std___format___kind_unsigned_long_integer || __v == std___format___kind_unsigned_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_unsigned___int128 ( this .with(|__s| __s . _M_unsigned ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_integer || __v == std___format___kind_unsigned_long_integer || __v == std___format___kind_unsigned_widest_integer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_unsigned___int128 ( field!(this , _M_unsigned).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_single  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_float ( ( this .with(|__s| __s . _M_real ) as f32 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_single  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_float ( ( field!(this , _M_real).read() as f32 ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_double ( this .with(|__s| __s . _M_real ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_long_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_long_double ( this .with(|__s| __s . _M_real ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_long_real  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_long_double ( field!(this , _M_real).read() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_c_string || __v == std___format___kind_string  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_class_std_basic_string_view_char_ ( this .with(|__s| __s . _M_text .clone()) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_c_string || __v == std___format___kind_string  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_class_std_basic_string_view_char_ ( field!(this , _M_text).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_pointer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_const_void_ptr ( this .with(|__s| __s . _M_pointer .clone()) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
+}, __v if __v == std___format___kind_pointer  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_S_format_6_const_void_ptr ( field!(this , _M_pointer).cloned() , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
 return ;
 ;
 }, __v if __v == std___format___kind_handle  => { ( { std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle::format ( LvalueRef::bind(field_ptr!(this , _M_handle) ) , LvalueRef ::bind ( (parse ).clone() ) , LvalueRef ::bind ( (context ).clone() ) , ) } ) ;
@@ -5888,50 +5893,50 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } } } } } } } } return arg ;
 } pub fn _M_visit_4_class__lambda_at_format_library_cpp_138_7_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
 ;
-'switch: { match { this .with(|__s| __s . _M_kind )  } { __v if __v == std___format___kind_none  => { break 'switch ;
-}, __v if __v == std___format___kind_boolean  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,)>(0) .call ( ( this .with(|__s| __s . _M_unsigned ) != 0_u128 ) , ) } ) ;
+'switch: { match { field!(this , _M_kind).read()  } { __v if __v == std___format___kind_none  => { break 'switch ;
+}, __v if __v == std___format___kind_boolean  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,)>(0) .call ( ( field!(this , _M_unsigned).read() != 0_u128 ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_character  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i8 ,)>(1) .call ( this .with(|__s| __s . _M_char ) , ) } ) ;
+}, __v if __v == std___format___kind_character  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i8 ,)>(1) .call ( field!(this , _M_char).read() , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,)>(2) .call ( ( this .with(|__s| __s . _M_signed ) as i32 ) , ) } ) ;
+}, __v if __v == std___format___kind_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,)>(2) .call ( ( field!(this , _M_signed).read() as i32 ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_unsigned_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,)>(3) .call ( ( this .with(|__s| __s . _M_unsigned ) as u32 ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,)>(3) .call ( ( field!(this , _M_unsigned).read() as u32 ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_long_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,)>(4) .call ( ( this .with(|__s| __s . _M_signed ) as i64 ) , ) } ) ;
+}, __v if __v == std___format___kind_long_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,)>(4) .call ( ( field!(this , _M_signed).read() as i64 ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_unsigned_long_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,)>(5) .call ( ( this .with(|__s| __s . _M_unsigned ) as u64 ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_long_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,)>(5) .call ( ( field!(this , _M_unsigned).read() as u64 ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_widest_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,)>(6) .call ( this .with(|__s| __s . _M_signed ) , ) } ) ;
+}, __v if __v == std___format___kind_widest_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,)>(6) .call ( field!(this , _M_signed).read() , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_unsigned_widest_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,)>(7) .call ( this .with(|__s| __s . _M_unsigned ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_widest_integer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,)>(7) .call ( field!(this , _M_unsigned).read() , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_single  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,)>(8) .call ( ( this .with(|__s| __s . _M_real ) as f32 ) , ) } ) ;
+}, __v if __v == std___format___kind_single  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,)>(8) .call ( ( field!(this , _M_real).read() as f32 ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_real  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,)>(9) .call ( this .with(|__s| __s . _M_real ) , ) } ) ;
+}, __v if __v == std___format___kind_real  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,)>(9) .call ( field!(this , _M_real).read() , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_long_real  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,)>(10) .call ( this .with(|__s| __s . _M_real ) , ) } ) ;
+}, __v if __v == std___format___kind_long_real  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,)>(10) .call ( field!(this , _M_real).read() , ) } ) ;
 return ;
 ;
 }, __v if __v == std___format___kind_c_string  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(Ptr< i8 > ,)>(11) .call ( ( { std_basic_string_view_char__std_char_traits_char__::data ( LvalueRef::bind(field_ptr!(this , _M_text) ) , ) } ) , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_string  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_char__std_char_traits_char__ ,)>(12) .call ( this .with(|__s| __s . _M_text .clone()) , ) } ) ;
+}, __v if __v == std___format___kind_string  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_char__std_char_traits_char__ ,)>(12) .call ( field!(this , _M_text).cloned() , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_pointer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,)>(13) .call ( this .with(|__s| __s . _M_pointer .clone()) , ) } ) ;
+}, __v if __v == std___format___kind_pointer  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,)>(13) .call ( field!(this , _M_pointer).cloned() , ) } ) ;
 return ;
 ;
-}, __v if __v == std___format___kind_handle  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle ,)>(14) .call ( this .with(|__s| __s . _M_handle .clone()) , ) } ) ;
+}, __v if __v == std___format___kind_handle  => { ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle ,)>(14) .call ( field!(this , _M_handle).cloned() , ) } ) ;
 return ;
 ;
 },  _ => {} } } ;
@@ -5940,22 +5945,22 @@ return ;
 ;
 } pub fn _M_visit_4_class__lambda_at_format_1267_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
 ;
-'switch: { match { this .with(|__s| __s . _M_kind )  } { __v if __v == std___format___kind_none  => { break 'switch ;
-}, __v if __v == std___format___kind_boolean  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call ( ( this .with(|__s| __s . _M_unsigned ) != 0_u128 ) , ) } ) ;
-}, __v if __v == std___format___kind_character  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i8 ,) -> usize >(1) .call ( this .with(|__s| __s . _M_char ) , ) } ) ;
-}, __v if __v == std___format___kind_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(2) .call ( ( this .with(|__s| __s . _M_signed ) as i32 ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,) -> usize >(3) .call ( ( this .with(|__s| __s . _M_unsigned ) as u32 ) , ) } ) ;
-}, __v if __v == std___format___kind_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,) -> usize >(4) .call ( ( this .with(|__s| __s . _M_signed ) as i64 ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,) -> usize >(5) .call ( ( this .with(|__s| __s . _M_unsigned ) as u64 ) , ) } ) ;
-}, __v if __v == std___format___kind_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,) -> usize >(6) .call ( this .with(|__s| __s . _M_signed ) , ) } ) ;
-}, __v if __v == std___format___kind_unsigned_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,) -> usize >(7) .call ( this .with(|__s| __s . _M_unsigned ) , ) } ) ;
-}, __v if __v == std___format___kind_single  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,) -> usize >(8) .call ( ( this .with(|__s| __s . _M_real ) as f32 ) , ) } ) ;
-}, __v if __v == std___format___kind_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(9) .call ( this .with(|__s| __s . _M_real ) , ) } ) ;
-}, __v if __v == std___format___kind_long_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(10) .call ( this .with(|__s| __s . _M_real ) , ) } ) ;
+'switch: { match { field!(this , _M_kind).read()  } { __v if __v == std___format___kind_none  => { break 'switch ;
+}, __v if __v == std___format___kind_boolean  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call ( ( field!(this , _M_unsigned).read() != 0_u128 ) , ) } ) ;
+}, __v if __v == std___format___kind_character  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i8 ,) -> usize >(1) .call ( field!(this , _M_char).read() , ) } ) ;
+}, __v if __v == std___format___kind_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i32 ,) -> usize >(2) .call ( ( field!(this , _M_signed).read() as i32 ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u32 ,) -> usize >(3) .call ( ( field!(this , _M_unsigned).read() as u32 ) , ) } ) ;
+}, __v if __v == std___format___kind_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i64 ,) -> usize >(4) .call ( ( field!(this , _M_signed).read() as i64 ) , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_long_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u64 ,) -> usize >(5) .call ( ( field!(this , _M_unsigned).read() as u64 ) , ) } ) ;
+}, __v if __v == std___format___kind_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(i128 ,) -> usize >(6) .call ( field!(this , _M_signed).read() , ) } ) ;
+}, __v if __v == std___format___kind_unsigned_widest_integer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(u128 ,) -> usize >(7) .call ( field!(this , _M_unsigned).read() , ) } ) ;
+}, __v if __v == std___format___kind_single  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f32 ,) -> usize >(8) .call ( ( field!(this , _M_real).read() as f32 ) , ) } ) ;
+}, __v if __v == std___format___kind_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(9) .call ( field!(this , _M_real).read() , ) } ) ;
+}, __v if __v == std___format___kind_long_real  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(f64 ,) -> usize >(10) .call ( field!(this , _M_real).read() , ) } ) ;
 }, __v if __v == std___format___kind_c_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(Ptr< i8 > ,) -> usize >(11) .call ( ( { std_basic_string_view_char__std_char_traits_char__::data ( LvalueRef::bind(field_ptr!(this , _M_text) ) , ) } ) , ) } ) ;
-}, __v if __v == std___format___kind_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_char__std_char_traits_char__ ,) -> usize >(12) .call ( this .with(|__s| __s . _M_text .clone()) , ) } ) ;
-}, __v if __v == std___format___kind_pointer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,) -> usize >(13) .call ( this .with(|__s| __s . _M_pointer .clone()) , ) } ) ;
-}, __v if __v == std___format___kind_handle  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle ,) -> usize >(14) .call ( this .with(|__s| __s . _M_handle .clone()) , ) } ) ;
+}, __v if __v == std___format___kind_string  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_string_view_char__std_char_traits_char__ ,) -> usize >(12) .call ( field!(this , _M_text).cloned() , ) } ) ;
+}, __v if __v == std___format___kind_pointer  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(AnyPtr ,) -> usize >(13) .call ( field!(this , _M_pointer).cloned() , ) } ) ;
+}, __v if __v == std___format___kind_handle  => { return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle ,) -> usize >(14) .call ( field!(this , _M_handle).cloned() , ) } ) ;
 },  _ => {} } } ;
 return ( { ({ ((*visitor.upgrade().deref()) ).clone() }) .spec::<fn(std_monostate ,) -> usize >(15) .call ( <std_monostate >::default() , ) } ) ;
 } fn _S_format_6__Bool ( mut value : bool , parse: LvalueRef<std_basic_format_parse_context_char_ >, context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >, ) { let parse = parse.as_pointer(); let context = context.as_pointer(); let formatter : Value<std_formatter_bool__char_ > = Rc::new(RefCell::new(<std_formatter_bool__char_ >::default() )) ;
@@ -6021,7 +6026,7 @@ impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { #[offset(0)] #[byte_size(8)] _M_args : Ptr< std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > , #[offset(8)] _M_size : usize , }
-impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn get ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this = this.const_cast(); return if ( i < this .with(|__s| __s . _M_size ) ) { elem!(this .with(|__s| __s . _M_args .clone()) , i ) .read() } else { <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ >::default() } ;
+impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn get ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this = this.const_cast(); return if ( i < field!(this , _M_size).read() ) { elem!(field!(this , _M_args).cloned() , i ) .read() } else { <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ >::default() } ;
 } }
 impl Default for std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { fn default() -> Self { { std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { _M_args : Ptr::<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__>::null() , _M_size : 0_usize , } } } }
 impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { pub  fn constructor_2_1(this: Ptr<Self>, store: LvalueRef<Const<std___format___arg_store_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t___3_ >>, ) { let store = store.const_cast(); field!(this, _M_args).write(array_field_ptr!(store , _M_args) ); field!(this, _M_size).write(( 3_u64 as usize ) ); } }
@@ -6031,7 +6036,7 @@ impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { #[offset(0)] #[byte_size(8)] _M_args : Ptr< std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ > , #[offset(8)] _M_size : usize , }
-impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn get ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { let this = this.const_cast(); return if ( i < this .with(|__s| __s . _M_size ) ) { elem!(this .with(|__s| __s . _M_args .clone()) , i ) .read() } else { <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ >::default() } ;
+impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub fn get ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { let this = this.const_cast(); return if ( i < field!(this , _M_size).read() ) { elem!(field!(this , _M_args).cloned() , i ) .read() } else { <std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ >::default() } ;
 } }
 impl Default for std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { fn default() -> Self { { std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ { _M_args : Ptr::<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__>::null() , _M_size : 0_usize , } } } }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -6708,19 +6713,19 @@ impl std___format___spec {
         let context = context.as_pointer();
         return {
             temporary!(__tmp_29: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            if this.with(|__s| __s.width_is_arg) {
+            if field!(this, width_is_arg).read() {
                 ({
                     temporary!(
                         __tmp_29 = Rc::new(RefCell::new(
                             ({
-                                std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , this .with(|__s| __s . width ) , )
+                                std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , field!(this , width).read() , )
                             })
                         ))
                     );
                     __int_from_arg_74(LvalueRef::bind(__tmp_29.as_pointer()))
                 })
             } else {
-                this.with(|__s| __s.width)
+                field!(this, width).read()
             }
         };
     }
@@ -6732,19 +6737,19 @@ impl std___format___spec {
         let context = context.as_pointer();
         return {
             temporary!(__tmp_30: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            if this.with(|__s| __s.width_is_arg) {
+            if field!(this, width_is_arg).read() {
                 ({
                     temporary!(
                         __tmp_30 = Rc::new(RefCell::new(
                             ({
-                                std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_::arg ( LvalueRef::bind((context ).clone()) , this .with(|__s| __s . width ) , )
+                                std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_::arg ( LvalueRef::bind((context ).clone()) , field!(this , width).read() , )
                             })
                         ))
                     );
                     __int_from_arg_75(LvalueRef::bind(__tmp_30.as_pointer()))
                 })
             } else {
-                this.with(|__s| __s.width)
+                field!(this, width).read()
             }
         };
     }
@@ -6756,19 +6761,19 @@ impl std___format___spec {
         let context = context.as_pointer();
         return {
             temporary!(__tmp_31: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            if this.with(|__s| __s.precision_is_arg) {
+            if field!(this, precision_is_arg).read() {
                 ({
                     temporary!(
                         __tmp_31 = Rc::new(RefCell::new(
                             ({
-                                std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , this .with(|__s| __s . precision ) , )
+                                std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::arg ( LvalueRef::bind((context ).clone()) , field!(this , precision).read() , )
                             })
                         ))
                     );
                     __int_from_arg_74(LvalueRef::bind(__tmp_31.as_pointer()))
                 })
             } else {
-                this.with(|__s| __s.precision)
+                field!(this, precision).read()
             }
         };
     }
@@ -6780,19 +6785,19 @@ impl std___format___spec {
         let context = context.as_pointer();
         return {
             temporary!(__tmp_32: Value<std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            if this.with(|__s| __s.precision_is_arg) {
+            if field!(this, precision_is_arg).read() {
                 ({
                     temporary!(
                         __tmp_32 = Rc::new(RefCell::new(
                             ({
-                                std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_::arg ( LvalueRef::bind((context ).clone()) , this .with(|__s| __s . precision ) , )
+                                std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_::arg ( LvalueRef::bind((context ).clone()) , field!(this , precision).read() , )
                             })
                         ))
                     );
                     __int_from_arg_75(LvalueRef::bind(__tmp_32.as_pointer()))
                 })
             } else {
-                this.with(|__s| __s.precision)
+                field!(this, precision).read()
             }
         };
     }
@@ -6860,8 +6865,8 @@ impl std___format___spec_parser_char_ {
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) })
-            || (((this.with(|__s| __s.first.clone()).read()) as i32) == (('}' as i8) as i32));
+        return ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
+            || (((field!(this, first).cloned().read()) as i32) == (('}' as i8) as i32));
     }
     pub fn to_align(mut c: i8) -> i8 {
         return if ((c as i32) == (('<' as i8) as i32))
@@ -6876,15 +6881,15 @@ impl std___format___spec_parser_char_ {
     pub fn fill_and_align(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if ({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) })
-            || (((this.with(|__s| __s.first.clone()).read()) as i32) == (('{' as i8) as i32))
+            || (((field!(this, first).cloned().read()) as i32) == (('{' as i8) as i32))
         {
             return;
         }
         object!(
             text,
             std_basic_string_view_char__std_char_traits_char__::constructor_5_1(
-                this.with(|__s| __s.first.clone()),
-                this.with(|__s| __s.last.clone())
+                field!(this, first).cloned(),
+                field!(this, last).cloned()
             )
         );
         let mut c: std___format___code_point =
@@ -6928,13 +6933,11 @@ impl std___format___spec_parser_char_ {
                 _ptr.write(_ptr.read() + (size).wrapping_add(1_usize))
             };
         } else if (({
-            std___format___spec_parser_char_::to_align((this.with(|__s| __s.first.clone()).read()))
+            std___format___spec_parser_char_::to_align((field!(this, first).cloned().read()))
         }) != 0)
         {
             let __rhs = ({
-                std___format___spec_parser_char_::to_align(
-                    (this.with(|__s| __s.first.clone()).read()),
-                )
+                std___format___spec_parser_char_::to_align((field!(this, first).cloned().read()))
             });
             field!(field!(this, spec), align).write(__rhs);
             field!(this, first).with_mut(|__v| {
@@ -6945,12 +6948,11 @@ impl std___format___spec_parser_char_ {
     pub fn sign(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if (!({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) }))
-            && ((((this.with(|__s| __s.first.clone()).read()) as i32) == (('+' as i8) as i32))
-                || (((this.with(|__s| __s.first.clone()).read()) as i32) == (('-' as i8) as i32))
-                || (((this.with(|__s| __s.first.clone()).read()) as i32) == ((' ' as i8) as i32)))
+            && ((((field!(this, first).cloned().read()) as i32) == (('+' as i8) as i32))
+                || (((field!(this, first).cloned().read()) as i32) == (('-' as i8) as i32))
+                || (((field!(this, first).cloned().read()) as i32) == ((' ' as i8) as i32)))
         {
-            field!(field!(this, spec), sign)
-                .write(((this.with(|__s| __s.first.clone()).read()) as i8));
+            field!(field!(this, spec), sign).write(((field!(this, first).cloned().read()) as i8));
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -6959,7 +6961,7 @@ impl std___format___spec_parser_char_ {
     pub fn flag(this: LvalueRef<Self>, mut c: i8) -> bool {
         let this = this.as_pointer();
         if ({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) })
-            || ({ ((this.with(|__s| __s.first.clone()).read()) as i32) } != { (c as i32) })
+            || ({ ((field!(this, first).cloned().read()) as i32) } != { (c as i32) })
         {
             return false;
         }
@@ -6971,13 +6973,12 @@ impl std___format___spec_parser_char_ {
     pub fn integer(this: LvalueRef<Self>) -> usize {
         let this = this.as_pointer();
         let mut value: usize = 0_usize;
-        'loop_: while ({ this.with(|__s| __s.first.clone()) } != {
-            this.with(|__s| __s.last.clone())
-        }) && ({ __is_digit_76((this.with(|__s| __s.first.clone()).read())) })
+        'loop_: while ({ field!(this, first).cloned() } != { field!(this, last).cloned() })
+            && ({ __is_digit_76((field!(this, first).cloned().read())) })
         {
             'for_body: {
                 value = ((value).wrapping_mul(10_usize)).wrapping_add(
-                    ((((this.with(|__s| __s.first.clone()).read()) as i32) - (('0' as i8) as i32))
+                    ((((field!(this, first).cloned().read()) as i32) - (('0' as i8) as i32))
                         as usize),
                 );
                 if (value > 65535_usize) {
@@ -7002,29 +7003,29 @@ impl std___format___spec_parser_char_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         let is_arg = is_arg.as_pointer();
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) }) {
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
             return false;
         }
-        if ({ __is_digit_76((this.with(|__s| __s.first.clone()).read())) }) {
+        if ({ __is_digit_76((field!(this, first).cloned().read())) }) {
             let __rhs =
                 ({ std___format___spec_parser_char_::integer(LvalueRef::bind(this.clone())) });
             value.write(__rhs);
             return true;
         }
-        if (((this.with(|__s| __s.first.clone()).read()) as i32) != (('{' as i8) as i32)) {
+        if (((field!(this, first).cloned().read()) as i32) != (('{' as i8) as i32)) {
             return false;
         }
         is_arg.write(true);
         field!(this, first).with_mut(|__v| {
             __v.prefix_inc();
         });
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) }) {
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
             ({ __unmatched_left_brace_62() });
         }
-        if (((this.with(|__s| __s.first.clone()).read()) as i32) == (('}' as i8) as i32)) {
+        if (((field!(this, first).cloned().read()) as i32) == (('}' as i8) as i32)) {
             let __rhs = ({
                 std_basic_format_parse_context_char_::next_arg_id(LvalueRef::bind(
-                    (this.with(|__s| __s.context.clone())).clone(),
+                    (field!(this, context).cloned()).clone(),
                 ))
             });
             value.write(__rhs);
@@ -7032,8 +7033,8 @@ impl std___format___spec_parser_char_ {
             let __rhs =
                 ({ std___format___spec_parser_char_::arg_id(LvalueRef::bind(this.clone())) });
             value.write(__rhs);
-            if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) })
-                || (((this.with(|__s| __s.first.clone()).read()) as i32) != (('}' as i8) as i32))
+            if ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
+                || (((field!(this, first).cloned().read()) as i32) != (('}' as i8) as i32))
             {
                 ({ __invalid_arg_id_54() });
             }
@@ -7046,24 +7047,23 @@ impl std___format___spec_parser_char_ {
     pub fn arg_id(this: LvalueRef<Self>) -> usize {
         let this = this.as_pointer();
         let mut id: usize = 0_usize;
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) })
-            || (!({ __is_digit_76((this.with(|__s| __s.first.clone()).read())) }))
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
+            || (!({ __is_digit_76((field!(this, first).cloned().read())) }))
         {
             ({ __invalid_arg_id_54() });
         }
-        if (((this.with(|__s| __s.first.clone()).read()) as i32) == (('0' as i8) as i32)) {
+        if (((field!(this, first).cloned().read()) as i32) == (('0' as i8) as i32)) {
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
             });
         } else {
-            'loop_: while ({ this.with(|__s| __s.first.clone()) } != {
-                this.with(|__s| __s.last.clone())
-            }) && ({ __is_digit_76((this.with(|__s| __s.first.clone()).read())) })
+            'loop_: while ({ field!(this, first).cloned() } != { field!(this, last).cloned() })
+                && ({ __is_digit_76((field!(this, first).cloned().read())) })
             {
                 'for_body: {
                     id = ((id).wrapping_mul(10_usize)).wrapping_add(
-                        ((((this.with(|__s| __s.first.clone()).read()) as i32)
-                            - (('0' as i8) as i32)) as usize),
+                        ((((field!(this, first).cloned().read()) as i32) - (('0' as i8) as i32))
+                            as usize),
                     );
                     if (id > 65535_usize) {
                         ({ __invalid_arg_id_54() });
@@ -7076,7 +7076,7 @@ impl std___format___spec_parser_char_ {
         }
         ({
             std_basic_format_parse_context_char_::check_arg_id(
-                LvalueRef::bind((this.with(|__s| __s.context.clone())).clone()),
+                LvalueRef::bind((field!(this, context).cloned()).clone()),
                 id,
             )
         });
@@ -7087,7 +7087,7 @@ impl std___format___spec_parser_char_ {
         if ({ std___format___spec_parser_char_::done(LvalueRef::bind(this.clone())) }) {
             return;
         }
-        if (((this.with(|__s| __s.first.clone()).read()) as i32) == (('0' as i8) as i32)) {
+        if (((field!(this, first).cloned().read()) as i32) == (('0' as i8) as i32)) {
             ({
                 __throw_format_error_47(Ptr::<i8>::from_string_literal(
                     b"format error: width must be non-zero in format string",
@@ -7131,7 +7131,7 @@ impl std___format___spec_parser_char_ {
         }
         'loop_: while (((types.read()) as i32) != (('\0' as i8) as i32)) {
             'for_body: {
-                if ({ ((this.with(|__s| __s.first.clone()).read()) as i32) } == {
+                if ({ ((field!(this, first).cloned().read()) as i32) } == {
                     ((types.read()) as i32)
                 }) {
                     field!(field!(this, spec), type_).write((types.read()));
@@ -7186,8 +7186,8 @@ impl std___format___spec_parser_wchar_t_ {
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) })
-            || ((this.with(|__s| __s.first.clone()).read()) == (('}' as i8) as i32));
+        return ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
+            || ((field!(this, first).cloned().read()) == (('}' as i8) as i32));
     }
     pub fn to_align(mut c: i32) -> i8 {
         return if (c == (('<' as i8) as i32))
@@ -7202,15 +7202,15 @@ impl std___format___spec_parser_wchar_t_ {
     pub fn fill_and_align(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if ({ std___format___spec_parser_wchar_t_::done(LvalueRef::bind(this.clone())) })
-            || ((this.with(|__s| __s.first.clone()).read()) == (('{' as i8) as i32))
+            || ((field!(this, first).cloned().read()) == (('{' as i8) as i32))
         {
             return;
         }
         object!(
             text,
             std_basic_string_view_wchar_t__std_char_traits_wchar_t__::constructor_5_1(
-                this.with(|__s| __s.first.clone()),
-                this.with(|__s| __s.last.clone())
+                field!(this, first).cloned(),
+                field!(this, last).cloned()
             )
         );
         let mut c: std___format___code_point =
@@ -7254,15 +7254,11 @@ impl std___format___spec_parser_wchar_t_ {
                 _ptr.write(_ptr.read() + (size).wrapping_add(1_usize))
             };
         } else if (({
-            std___format___spec_parser_wchar_t_::to_align(
-                (this.with(|__s| __s.first.clone()).read()),
-            )
+            std___format___spec_parser_wchar_t_::to_align((field!(this, first).cloned().read()))
         }) != 0)
         {
             let __rhs = ({
-                std___format___spec_parser_wchar_t_::to_align(
-                    (this.with(|__s| __s.first.clone()).read()),
-                )
+                std___format___spec_parser_wchar_t_::to_align((field!(this, first).cloned().read()))
             });
             field!(field!(this, spec), align).write(__rhs);
             field!(this, first).with_mut(|__v| {
@@ -7273,12 +7269,11 @@ impl std___format___spec_parser_wchar_t_ {
     pub fn sign(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if (!({ std___format___spec_parser_wchar_t_::done(LvalueRef::bind(this.clone())) }))
-            && (((this.with(|__s| __s.first.clone()).read()) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s.first.clone()).read()) == (('-' as i8) as i32))
-                || ((this.with(|__s| __s.first.clone()).read()) == ((' ' as i8) as i32)))
+            && (((field!(this, first).cloned().read()) == (('+' as i8) as i32))
+                || ((field!(this, first).cloned().read()) == (('-' as i8) as i32))
+                || ((field!(this, first).cloned().read()) == ((' ' as i8) as i32)))
         {
-            field!(field!(this, spec), sign)
-                .write(((this.with(|__s| __s.first.clone()).read()) as i8));
+            field!(field!(this, spec), sign).write(((field!(this, first).cloned().read()) as i8));
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -7287,7 +7282,7 @@ impl std___format___spec_parser_wchar_t_ {
     pub fn flag(this: LvalueRef<Self>, mut c: i8) -> bool {
         let this = this.as_pointer();
         if ({ std___format___spec_parser_wchar_t_::done(LvalueRef::bind(this.clone())) })
-            || ({ (this.with(|__s| __s.first.clone()).read()) } != { (c as i32) })
+            || ({ (field!(this, first).cloned().read()) } != { (c as i32) })
         {
             return false;
         }
@@ -7299,13 +7294,12 @@ impl std___format___spec_parser_wchar_t_ {
     pub fn integer(this: LvalueRef<Self>) -> usize {
         let this = this.as_pointer();
         let mut value: usize = 0_usize;
-        'loop_: while ({ this.with(|__s| __s.first.clone()) } != {
-            this.with(|__s| __s.last.clone())
-        }) && ({ __is_digit_77((this.with(|__s| __s.first.clone()).read())) })
+        'loop_: while ({ field!(this, first).cloned() } != { field!(this, last).cloned() })
+            && ({ __is_digit_77((field!(this, first).cloned().read())) })
         {
             'for_body: {
                 value = ((value).wrapping_mul(10_usize)).wrapping_add(
-                    (((this.with(|__s| __s.first.clone()).read()) - (('0' as i8) as i32)) as usize),
+                    (((field!(this, first).cloned().read()) - (('0' as i8) as i32)) as usize),
                 );
                 if (value > 65535_usize) {
                     ({
@@ -7329,29 +7323,29 @@ impl std___format___spec_parser_wchar_t_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         let is_arg = is_arg.as_pointer();
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) }) {
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
             return false;
         }
-        if ({ __is_digit_77((this.with(|__s| __s.first.clone()).read())) }) {
+        if ({ __is_digit_77((field!(this, first).cloned().read())) }) {
             let __rhs =
                 ({ std___format___spec_parser_wchar_t_::integer(LvalueRef::bind(this.clone())) });
             value.write(__rhs);
             return true;
         }
-        if ((this.with(|__s| __s.first.clone()).read()) != (('{' as i8) as i32)) {
+        if ((field!(this, first).cloned().read()) != (('{' as i8) as i32)) {
             return false;
         }
         is_arg.write(true);
         field!(this, first).with_mut(|__v| {
             __v.prefix_inc();
         });
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) }) {
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
             ({ __unmatched_left_brace_62() });
         }
-        if ((this.with(|__s| __s.first.clone()).read()) == (('}' as i8) as i32)) {
+        if ((field!(this, first).cloned().read()) == (('}' as i8) as i32)) {
             let __rhs = ({
                 std_basic_format_parse_context_wchar_t_::next_arg_id(LvalueRef::bind(
-                    (this.with(|__s| __s.context.clone())).clone(),
+                    (field!(this, context).cloned()).clone(),
                 ))
             });
             value.write(__rhs);
@@ -7359,8 +7353,8 @@ impl std___format___spec_parser_wchar_t_ {
             let __rhs =
                 ({ std___format___spec_parser_wchar_t_::arg_id(LvalueRef::bind(this.clone())) });
             value.write(__rhs);
-            if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) })
-                || ((this.with(|__s| __s.first.clone()).read()) != (('}' as i8) as i32))
+            if ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
+                || ((field!(this, first).cloned().read()) != (('}' as i8) as i32))
             {
                 ({ __invalid_arg_id_54() });
             }
@@ -7373,24 +7367,22 @@ impl std___format___spec_parser_wchar_t_ {
     pub fn arg_id(this: LvalueRef<Self>) -> usize {
         let this = this.as_pointer();
         let mut id: usize = 0_usize;
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) })
-            || (!({ __is_digit_77((this.with(|__s| __s.first.clone()).read())) }))
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() })
+            || (!({ __is_digit_77((field!(this, first).cloned().read())) }))
         {
             ({ __invalid_arg_id_54() });
         }
-        if ((this.with(|__s| __s.first.clone()).read()) == (('0' as i8) as i32)) {
+        if ((field!(this, first).cloned().read()) == (('0' as i8) as i32)) {
             field!(this, first).with_mut(|__v| {
                 __v.prefix_inc();
             });
         } else {
-            'loop_: while ({ this.with(|__s| __s.first.clone()) } != {
-                this.with(|__s| __s.last.clone())
-            }) && ({ __is_digit_77((this.with(|__s| __s.first.clone()).read())) })
+            'loop_: while ({ field!(this, first).cloned() } != { field!(this, last).cloned() })
+                && ({ __is_digit_77((field!(this, first).cloned().read())) })
             {
                 'for_body: {
                     id = ((id).wrapping_mul(10_usize)).wrapping_add(
-                        (((this.with(|__s| __s.first.clone()).read()) - (('0' as i8) as i32))
-                            as usize),
+                        (((field!(this, first).cloned().read()) - (('0' as i8) as i32)) as usize),
                     );
                     if (id > 65535_usize) {
                         ({ __invalid_arg_id_54() });
@@ -7403,7 +7395,7 @@ impl std___format___spec_parser_wchar_t_ {
         }
         ({
             std_basic_format_parse_context_wchar_t_::check_arg_id(
-                LvalueRef::bind((this.with(|__s| __s.context.clone())).clone()),
+                LvalueRef::bind((field!(this, context).cloned()).clone()),
                 id,
             )
         });
@@ -7414,7 +7406,7 @@ impl std___format___spec_parser_wchar_t_ {
         if ({ std___format___spec_parser_wchar_t_::done(LvalueRef::bind(this.clone())) }) {
             return;
         }
-        if ((this.with(|__s| __s.first.clone()).read()) == (('0' as i8) as i32)) {
+        if ((field!(this, first).cloned().read()) == (('0' as i8) as i32)) {
             ({
                 __throw_format_error_47(Ptr::<i8>::from_string_literal(
                     b"format error: width must be non-zero in format string",
@@ -7459,8 +7451,7 @@ impl std___format___spec_parser_wchar_t_ {
         }
         'loop_: while (((types.read()) as i32) != (('\0' as i8) as i32)) {
             'for_body: {
-                if ({ (this.with(|__s| __s.first.clone()).read()) } == { ((types.read()) as i32) })
-                {
+                if ({ (field!(this, first).cloned().read()) } == { ((types.read()) as i32) }) {
                     field!(field!(this, spec), type_).write((types.read()));
                     field!(this, first).with_mut(|__v| {
                         __v.prefix_inc();
@@ -7689,7 +7680,7 @@ pub fn __write_number_52(
             )
         })
     });
-    if (!(spec.with(|__s| __s.align) != 0)) && (spec.with(|__s| __s.zero)) && (pads_with_zeros) {
+    if (!(field!(spec, align).read() != 0)) && (field!(spec, zero).read()) && (pads_with_zeros) {
         let mut width: usize = ({
             std___format___spec::_M_get_width_1_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind((spec ).clone()) , LvalueRef ::bind ( (context ).clone() ) , )
         });
@@ -7710,13 +7701,13 @@ pub fn __write_number_52(
             { ((*text.borrow()).len() - 1) },
             LvalueRef::bind((context).clone()),
             LvalueRef::bind((spec).clone()),
-            if (spec.with(|__s| __s.align) != 0) {
-                spec.with(|__s| __s.align)
+            if (field!(spec, align).read() != 0) {
+                field!(spec, align).read()
             } else {
                 ('>' as i8)
             },
-            if (spec.with(|__s| __s.align) != 0) {
-                spec.with(|__s| __s.fill)
+            if (field!(spec, align).read() != 0) {
+                field!(spec, fill).read()
             } else {
                 (32 as u32)
             },
@@ -7735,7 +7726,7 @@ pub fn __write_number_52(
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_1(text.clone(), ( { std_basic_string_view_char__std_char_traits_char__::begin ( LvalueRef::bind(number .as_pointer() ) , ) } ) , ( { std_basic_string_view_char__std_char_traits_char__::end ( LvalueRef::bind(number .as_pointer() ) , ) } ) , LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
         }
     );
-    if (!(spec.with(|__s| __s.align) != 0)) && (spec.with(|__s| __s.zero)) && (pads_with_zeros) {
+    if (!(field!(spec, align).read() != 0)) && (field!(spec, zero).read()) && (pads_with_zeros) {
         let mut width: usize = ({
             std___format___spec::_M_get_width_1_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_wchar_t_____wchar_t_ ( LvalueRef::bind((spec ).clone()) , LvalueRef ::bind ( (context ).clone() ) , )
         });
@@ -7763,13 +7754,13 @@ pub fn __write_number_52(
             }),
             LvalueRef::bind((context).clone()),
             LvalueRef::bind((spec).clone()),
-            if (spec.with(|__s| __s.align) != 0) {
-                spec.with(|__s| __s.align)
+            if (field!(spec, align).read() != 0) {
+                field!(spec, align).read()
             } else {
                 ('>' as i8)
             },
-            if (spec.with(|__s| __s.align) != 0) {
-                spec.with(|__s| __s.fill)
+            if (field!(spec, align).read() != 0) {
+                field!(spec, fill).read()
             } else {
                 (32 as u32)
             },
@@ -7837,12 +7828,13 @@ impl std___format___string_formatter_char_ {
         let text: Value<std_basic_string_view_char__std_char_traits_char__> =
             Rc::new(RefCell::new(text));
         let mut width: usize = 0_usize;
-        if (this.with(|__s| __s._M_spec.has_width)) || (this.with(|__s| __s._M_spec.has_precision))
+        if (field!(field!(this, _M_spec), has_width).read())
+            || (field!(field!(this, _M_spec), has_precision).read())
         {
             width = ({
                 __truncate_70(
                     LvalueRef::bind(text.as_pointer()),
-                    if this.with(|__s| __s._M_spec.has_precision) {
+                    if field!(field!(this, _M_spec), has_precision).read() {
                         ({
                             std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
                         })
@@ -7858,12 +7850,12 @@ impl std___format___string_formatter_char_ {
                 width,
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }
@@ -7928,12 +7920,13 @@ impl std___format___string_formatter_wchar_t_ {
         let text: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__> =
             Rc::new(RefCell::new(text));
         let mut width: usize = 0_usize;
-        if (this.with(|__s| __s._M_spec.has_width)) || (this.with(|__s| __s._M_spec.has_precision))
+        if (field!(field!(this, _M_spec), has_width).read())
+            || (field!(field!(this, _M_spec), has_precision).read())
         {
             width = ({
                 __truncate_71(
                     LvalueRef::bind(text.as_pointer()),
-                    if this.with(|__s| __s._M_spec.has_precision) {
+                    if field!(field!(this, _M_spec), has_precision).read() {
                         ({
                             std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_wchar_t_____wchar_t_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
                         })
@@ -7949,12 +7942,12 @@ impl std___format___string_formatter_wchar_t_ {
                 width,
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }
@@ -8063,15 +8056,15 @@ impl std___format___integer_formatter_wchar_t___c__ {
             )
         });
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((this.with(|__s| __s._M_spec.type_) as i32) == 0) {
+        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
             field!(field!(this, _M_spec), type_).write(('c' as i8));
         }
         if ((('c' as i8) as i32) != (('d' as i8) as i32))
-            && (((this.with(|__s| __s._M_spec.type_) as i32) == (('c' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.type_) as i32) == (('?' as i8) as i32)))
-            && ((this.with(|__s| __s._M_spec.sign) != 0)
-                || (this.with(|__s| __s._M_spec.alternate))
-                || (this.with(|__s| __s._M_spec.zero)))
+            && (((field!(field!(this, _M_spec), type_).read() as i32) == (('c' as i8) as i32))
+                || ((field!(field!(this, _M_spec), type_).read() as i32) == (('?' as i8) as i32)))
+            && ((field!(field!(this, _M_spec), sign).read() != 0)
+                || (field!(field!(this, _M_spec), alternate).read())
+                || (field!(field!(this, _M_spec), zero).read()))
         {
             ({
                 __throw_format_error_47(if ((('c' as i8) as i32) == (('s' as i8) as i32)) {
@@ -8100,12 +8093,12 @@ impl std___format___integer_formatter_wchar_t___c__ {
                 }),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }    pub fn _M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , c : i32 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
@@ -8119,7 +8112,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     }    pub fn _M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut negative : bool , mut value : u128 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut type_: i8 = this.with(|__s| __s._M_spec.type_);
+        let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
         if ((type_ as i32) == (('c' as i8) as i32)) {
             let mut limit: u128 = ((<i32>::MAX) as u128);
             if if negative {
@@ -8169,7 +8162,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
             )
         });
         let mut begin: Ptr<i8> = (digits).clone();
-        if (this.with(|__s| __s._M_spec.alternate))
+        if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
@@ -8180,10 +8173,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         }
         if negative {
             (*begin.prefix_dec()).write(('-' as i8));
-        } else if ((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-            || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32))
+        } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+            || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
-            (*begin.prefix_dec()).write(this.with(|__s| __s._M_spec.sign));
+            (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
         return ({
             __write_number_53(
@@ -8280,7 +8273,7 @@ impl std___format___integer_formatter_char___d__ {
             )
         });
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((this.with(|__s| __s._M_spec.type_) as i32) == 0) {
+        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
             field!(field!(this, _M_spec), type_).write(('d' as i8));
         }
         {}
@@ -8309,12 +8302,12 @@ impl std___format___integer_formatter_char___d__ {
                 }),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }
@@ -8341,7 +8334,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut type_: i8 = this.with(|__s| __s._M_spec.type_);
+        let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
         if ((type_ as i32) == (('c' as i8) as i32)) {
             let mut limit: u128 = ((<i8>::MAX) as u128);
             if if negative {
@@ -8391,7 +8384,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
             )
         });
         let mut begin: Ptr<i8> = (digits).clone();
-        if (this.with(|__s| __s._M_spec.alternate))
+        if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
@@ -8402,10 +8395,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         }
         if negative {
             (*begin.prefix_dec()).write(('-' as i8));
-        } else if ((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-            || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32))
+        } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+            || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
-            (*begin.prefix_dec()).write(this.with(|__s| __s._M_spec.sign));
+            (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
         return ({
             __write_number_52(
@@ -8536,15 +8529,15 @@ impl std___format___integer_formatter_char___s__ {
             )
         });
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((this.with(|__s| __s._M_spec.type_) as i32) == 0) {
+        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
             field!(field!(this, _M_spec), type_).write(('s' as i8));
         }
         if ((('s' as i8) as i32) != (('d' as i8) as i32))
-            && (((this.with(|__s| __s._M_spec.type_) as i32) == (('s' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.type_) as i32) == (('?' as i8) as i32)))
-            && ((this.with(|__s| __s._M_spec.sign) != 0)
-                || (this.with(|__s| __s._M_spec.alternate))
-                || (this.with(|__s| __s._M_spec.zero)))
+            && (((field!(field!(this, _M_spec), type_).read() as i32) == (('s' as i8) as i32))
+                || ((field!(field!(this, _M_spec), type_).read() as i32) == (('?' as i8) as i32)))
+            && ((field!(field!(this, _M_spec), sign).read() != 0)
+                || (field!(field!(this, _M_spec), alternate).read())
+                || (field!(field!(this, _M_spec), zero).read()))
         {
             ({
                 __throw_format_error_47(if ((('s' as i8) as i32) == (('s' as i8) as i32)) {
@@ -8579,12 +8572,12 @@ impl std___format___integer_formatter_char___s__ {
                 }),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }
@@ -8611,7 +8604,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut type_: i8 = this.with(|__s| __s._M_spec.type_);
+        let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
         if ((type_ as i32) == (('c' as i8) as i32)) {
             let mut limit: u128 = ((<i8>::MAX) as u128);
             if if negative {
@@ -8661,7 +8654,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
             )
         });
         let mut begin: Ptr<i8> = (digits).clone();
-        if (this.with(|__s| __s._M_spec.alternate))
+        if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
@@ -8672,10 +8665,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         }
         if negative {
             (*begin.prefix_dec()).write(('-' as i8));
-        } else if ((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-            || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32))
+        } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+            || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
-            (*begin.prefix_dec()).write(this.with(|__s| __s._M_spec.sign));
+            (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
         return ({
             __write_number_52(
@@ -8778,15 +8771,15 @@ impl std___format___integer_formatter_char___c__ {
             )
         });
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((this.with(|__s| __s._M_spec.type_) as i32) == 0) {
+        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
             field!(field!(this, _M_spec), type_).write(('c' as i8));
         }
         if ((('c' as i8) as i32) != (('d' as i8) as i32))
-            && (((this.with(|__s| __s._M_spec.type_) as i32) == (('c' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.type_) as i32) == (('?' as i8) as i32)))
-            && ((this.with(|__s| __s._M_spec.sign) != 0)
-                || (this.with(|__s| __s._M_spec.alternate))
-                || (this.with(|__s| __s._M_spec.zero)))
+            && (((field!(field!(this, _M_spec), type_).read() as i32) == (('c' as i8) as i32))
+                || ((field!(field!(this, _M_spec), type_).read() as i32) == (('?' as i8) as i32)))
+            && ((field!(field!(this, _M_spec), sign).read() != 0)
+                || (field!(field!(this, _M_spec), alternate).read())
+                || (field!(field!(this, _M_spec), zero).read()))
         {
             ({
                 __throw_format_error_47(if ((('c' as i8) as i32) == (('s' as i8) as i32)) {
@@ -8821,12 +8814,12 @@ impl std___format___integer_formatter_char___c__ {
                 }),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }
@@ -8853,7 +8846,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut type_: i8 = this.with(|__s| __s._M_spec.type_);
+        let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
         if ((type_ as i32) == (('c' as i8) as i32)) {
             let mut limit: u128 = ((<i8>::MAX) as u128);
             if if negative {
@@ -8903,7 +8896,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
             )
         });
         let mut begin: Ptr<i8> = (digits).clone();
-        if (this.with(|__s| __s._M_spec.alternate))
+        if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
@@ -8914,10 +8907,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         }
         if negative {
             (*begin.prefix_dec()).write(('-' as i8));
-        } else if ((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-            || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32))
+        } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+            || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
-            (*begin.prefix_dec()).write(this.with(|__s| __s._M_spec.sign));
+            (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
         return ({
             __write_number_52(
@@ -9022,15 +9015,15 @@ impl std___format___integer_formatter_wchar_t___s__ {
             )
         });
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((this.with(|__s| __s._M_spec.type_) as i32) == 0) {
+        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
             field!(field!(this, _M_spec), type_).write(('s' as i8));
         }
         if ((('s' as i8) as i32) != (('d' as i8) as i32))
-            && (((this.with(|__s| __s._M_spec.type_) as i32) == (('s' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.type_) as i32) == (('?' as i8) as i32)))
-            && ((this.with(|__s| __s._M_spec.sign) != 0)
-                || (this.with(|__s| __s._M_spec.alternate))
-                || (this.with(|__s| __s._M_spec.zero)))
+            && (((field!(field!(this, _M_spec), type_).read() as i32) == (('s' as i8) as i32))
+                || ((field!(field!(this, _M_spec), type_).read() as i32) == (('?' as i8) as i32)))
+            && ((field!(field!(this, _M_spec), sign).read() != 0)
+                || (field!(field!(this, _M_spec), alternate).read())
+                || (field!(field!(this, _M_spec), zero).read()))
         {
             ({
                 __throw_format_error_47(if ((('s' as i8) as i32) == (('s' as i8) as i32)) {
@@ -9059,12 +9052,12 @@ impl std___format___integer_formatter_wchar_t___s__ {
                 }),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }    pub fn _M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , c : i32 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
@@ -9078,7 +9071,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     }    pub fn _M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut negative : bool , mut value : u128 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut type_: i8 = this.with(|__s| __s._M_spec.type_);
+        let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
         if ((type_ as i32) == (('c' as i8) as i32)) {
             let mut limit: u128 = ((<i32>::MAX) as u128);
             if if negative {
@@ -9128,7 +9121,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
             )
         });
         let mut begin: Ptr<i8> = (digits).clone();
-        if (this.with(|__s| __s._M_spec.alternate))
+        if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
@@ -9139,10 +9132,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         }
         if negative {
             (*begin.prefix_dec()).write(('-' as i8));
-        } else if ((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-            || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32))
+        } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+            || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
-            (*begin.prefix_dec()).write(this.with(|__s| __s._M_spec.sign));
+            (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
         return ({
             __write_number_53(
@@ -9241,7 +9234,7 @@ impl std___format___integer_formatter_wchar_t___d__ {
             )
         });
         field!(this, _M_spec).write({ (*parser.borrow()).spec });
-        if ((this.with(|__s| __s._M_spec.type_) as i32) == 0) {
+        if ((field!(field!(this, _M_spec), type_).read() as i32) == 0) {
             field!(field!(this, _M_spec), type_).write(('d' as i8));
         }
         {}
@@ -9264,12 +9257,12 @@ impl std___format___integer_formatter_wchar_t___d__ {
                 }),
                 LvalueRef::bind((context).clone()),
                 LvalueRef::bind(field_ptr!(this, _M_spec)),
-                if (this.with(|__s| __s._M_spec.align) != 0) {
-                    this.with(|__s| __s._M_spec.align)
+                if (field!(field!(this, _M_spec), align).read() != 0) {
+                    field!(field!(this, _M_spec), align).read()
                 } else {
                     ('<' as i8)
                 },
-                this.with(|__s| __s._M_spec.fill),
+                field!(field!(this, _M_spec), fill).read(),
             )
         });
     }    pub fn _M_format_char_3_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , c : i32 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
@@ -9283,7 +9276,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
     }    pub fn _M_format_integer_4_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut negative : bool , mut value : u128 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut type_: i8 = this.with(|__s| __s._M_spec.type_);
+        let mut type_: i8 = field!(field!(this, _M_spec), type_).read();
         if ((type_ as i32) == (('c' as i8) as i32)) {
             let mut limit: u128 = ((<i32>::MAX) as u128);
             if if negative {
@@ -9333,7 +9326,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
             )
         });
         let mut begin: Ptr<i8> = (digits).clone();
-        if (this.with(|__s| __s._M_spec.alternate))
+        if (field!(field!(this, _M_spec), alternate).read())
             && (base != 10_u32)
             && (!((base == 8_u32) && (value == 0_u128)))
         {
@@ -9344,10 +9337,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( (context )
         }
         if negative {
             (*begin.prefix_dec()).write(('-' as i8));
-        } else if ((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-            || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32))
+        } else if ((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+            || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32))
         {
-            (*begin.prefix_dec()).write(this.with(|__s| __s._M_spec.sign));
+            (*begin.prefix_dec()).write(field!(field!(this, _M_spec), sign).read());
         }
         return ({
             __write_number_53(
@@ -9453,13 +9446,13 @@ impl std___format___float_formatter_char_ {
     }
     fn _M_type(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        return if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
-            ((((this.with(|__s| __s._M_spec.type_) as i32) - (('A' as i8) as i32))
+            ((((field!(field!(this, _M_spec), type_).read() as i32) - (('A' as i8) as i32))
                 + (('a' as i8) as i32)) as i8)
         } else {
-            this.with(|__s| __s._M_spec.type_)
+            field!(field!(this, _M_spec), type_).read()
         };
     }
     fn _M_complete(
@@ -9567,7 +9560,7 @@ impl std___format___float_formatter_char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut precision: usize = if this.with(|__s| __s._M_spec.has_precision) {
+        let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
             ({
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
             })
@@ -9582,8 +9575,8 @@ impl std___format___float_formatter_char_ {
                 (precision as i32),
             )
         }));
-        if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
@@ -9610,8 +9603,8 @@ impl std___format___float_formatter_char_ {
             }
         }
         if (!((value).is_sign_negative()))
-            && (((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32)))
+            && (((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+                || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32)))
         {
             {
                 temporary!(__tmp_41: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9634,7 +9627,7 @@ impl std___format___float_formatter_char_ {
                             __v.as_pointer(),
                             LvalueRef::bind(text.as_pointer()),
                             ParameterObject::bind(__tmp_41.as_pointer()),
-                            this.with(|__s| __s._M_spec.sign),
+                            field!(field!(this, _M_spec), sign).read(),
                         )
                     });
                 }
@@ -9645,7 +9638,7 @@ impl std___format___float_formatter_char_ {
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
             as usize);
-        if (this.with(|__s| __s._M_spec.alternate)) && ((value).is_finite()) {
+        if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
             ({
                 std___format___float_formatter_char_::_M_complete(
                     LvalueRef::bind(this.clone()),
@@ -9673,7 +9666,7 @@ impl std___format___float_formatter_char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut precision: usize = if this.with(|__s| __s._M_spec.has_precision) {
+        let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
             ({
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
             })
@@ -9688,8 +9681,8 @@ impl std___format___float_formatter_char_ {
                 (precision as i32),
             )
         }));
-        if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
@@ -9716,8 +9709,8 @@ impl std___format___float_formatter_char_ {
             }
         }
         if (!((value).is_sign_negative()))
-            && (((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32)))
+            && (((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+                || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32)))
         {
             {
                 temporary!(__tmp_42: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9740,7 +9733,7 @@ impl std___format___float_formatter_char_ {
                             __v.as_pointer(),
                             LvalueRef::bind(text.as_pointer()),
                             ParameterObject::bind(__tmp_42.as_pointer()),
-                            this.with(|__s| __s._M_spec.sign),
+                            field!(field!(this, _M_spec), sign).read(),
                         )
                     });
                 }
@@ -9751,7 +9744,7 @@ impl std___format___float_formatter_char_ {
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
             as usize);
-        if (this.with(|__s| __s._M_spec.alternate)) && ((value).is_finite()) {
+        if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
             ({
                 std___format___float_formatter_char_::_M_complete(
                     LvalueRef::bind(this.clone()),
@@ -9779,7 +9772,7 @@ impl std___format___float_formatter_char_ {
     {
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut precision: usize = if this.with(|__s| __s._M_spec.has_precision) {
+        let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
             ({
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_char_____char_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
             })
@@ -9794,8 +9787,8 @@ impl std___format___float_formatter_char_ {
                 (precision as i32),
             )
         }));
-        if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
@@ -9822,8 +9815,8 @@ impl std___format___float_formatter_char_ {
             }
         }
         if (!((value).is_sign_negative()))
-            && (((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32)))
+            && (((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+                || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32)))
         {
             {
                 temporary!(__tmp_43: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9846,7 +9839,7 @@ impl std___format___float_formatter_char_ {
                             __v.as_pointer(),
                             LvalueRef::bind(text.as_pointer()),
                             ParameterObject::bind(__tmp_43.as_pointer()),
-                            this.with(|__s| __s._M_spec.sign),
+                            field!(field!(this, _M_spec), sign).read(),
                         )
                     });
                 }
@@ -9857,7 +9850,7 @@ impl std___format___float_formatter_char_ {
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
             as usize);
-        if (this.with(|__s| __s._M_spec.alternate)) && ((value).is_finite()) {
+        if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
             ({
                 std___format___float_formatter_char_::_M_complete(
                     LvalueRef::bind(this.clone()),
@@ -9912,18 +9905,26 @@ impl std___format___float_formatter_char_ {
                     });
                     let mut begin: Ptr<i8> = (text.decay());
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
-                    let mut result: std_to_chars_result = if (this
-                        .with(|__s| __s._M_spec.has_precision))
-                        || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
-                    {
-                        ({ to_chars_29((begin).clone(), (end).clone(), value, format, precision) })
-                    } else {
-                        if ((type_ as i32) == (('a' as i8) as i32)) {
-                            ({ to_chars_28((begin).clone(), (end).clone(), value, format) })
+                    let mut result: std_to_chars_result =
+                        if (field!(field!(this, _M_spec), has_precision).read())
+                            || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
+                        {
+                            ({
+                                to_chars_29(
+                                    (begin).clone(),
+                                    (end).clone(),
+                                    value,
+                                    format,
+                                    precision,
+                                )
+                            })
                         } else {
-                            ({ to_chars_27((begin).clone(), (end).clone(), value) })
-                        }
-                    };
+                            if ((type_ as i32) == (('a' as i8) as i32)) {
+                                ({ to_chars_28((begin).clone(), (end).clone(), value, format) })
+                            } else {
+                                ({ to_chars_27((begin).clone(), (end).clone(), value) })
+                            }
+                        };
                     if (result.ec == <std_errc>::default()) {
                         {
                             let mut __tmp_44 =
@@ -9978,18 +9979,26 @@ impl std___format___float_formatter_char_ {
                     });
                     let mut begin: Ptr<i8> = (text.decay());
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
-                    let mut result: std_to_chars_result = if (this
-                        .with(|__s| __s._M_spec.has_precision))
-                        || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
-                    {
-                        ({ to_chars_32((begin).clone(), (end).clone(), value, format, precision) })
-                    } else {
-                        if ((type_ as i32) == (('a' as i8) as i32)) {
-                            ({ to_chars_31((begin).clone(), (end).clone(), value, format) })
+                    let mut result: std_to_chars_result =
+                        if (field!(field!(this, _M_spec), has_precision).read())
+                            || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
+                        {
+                            ({
+                                to_chars_32(
+                                    (begin).clone(),
+                                    (end).clone(),
+                                    value,
+                                    format,
+                                    precision,
+                                )
+                            })
                         } else {
-                            ({ to_chars_30((begin).clone(), (end).clone(), value) })
-                        }
-                    };
+                            if ((type_ as i32) == (('a' as i8) as i32)) {
+                                ({ to_chars_31((begin).clone(), (end).clone(), value, format) })
+                            } else {
+                                ({ to_chars_30((begin).clone(), (end).clone(), value) })
+                            }
+                        };
                     if (result.ec == <std_errc>::default()) {
                         {
                             let mut __tmp_45 =
@@ -10044,18 +10053,26 @@ impl std___format___float_formatter_char_ {
                     });
                     let mut begin: Ptr<i8> = (text.decay());
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
-                    let mut result: std_to_chars_result = if (this
-                        .with(|__s| __s._M_spec.has_precision))
-                        || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
-                    {
-                        ({ to_chars_35((begin).clone(), (end).clone(), value, format, precision) })
-                    } else {
-                        if ((type_ as i32) == (('a' as i8) as i32)) {
-                            ({ to_chars_34((begin).clone(), (end).clone(), value, format) })
+                    let mut result: std_to_chars_result =
+                        if (field!(field!(this, _M_spec), has_precision).read())
+                            || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
+                        {
+                            ({
+                                to_chars_35(
+                                    (begin).clone(),
+                                    (end).clone(),
+                                    value,
+                                    format,
+                                    precision,
+                                )
+                            })
                         } else {
-                            ({ to_chars_33((begin).clone(), (end).clone(), value) })
-                        }
-                    };
+                            if ((type_ as i32) == (('a' as i8) as i32)) {
+                                ({ to_chars_34((begin).clone(), (end).clone(), value, format) })
+                            } else {
+                                ({ to_chars_33((begin).clone(), (end).clone(), value) })
+                            }
+                        };
                     if (result.ec == <std_errc>::default()) {
                         {
                             let mut __tmp_46 =
@@ -10146,13 +10163,13 @@ impl std___format___float_formatter_wchar_t_ {
     }
     fn _M_type(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        return if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
-            ((((this.with(|__s| __s._M_spec.type_) as i32) - (('A' as i8) as i32))
+            ((((field!(field!(this, _M_spec), type_).read() as i32) - (('A' as i8) as i32))
                 + (('a' as i8) as i32)) as i8)
         } else {
-            this.with(|__s| __s._M_spec.type_)
+            field!(field!(this, _M_spec), type_).read()
         };
     }
     fn _M_complete(
@@ -10256,7 +10273,7 @@ impl std___format___float_formatter_wchar_t_ {
     }    pub fn _M_format_value_2_float_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut value : f32 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut precision: usize = if this.with(|__s| __s._M_spec.has_precision) {
+        let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
             ({
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_wchar_t_____wchar_t_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
             })
@@ -10271,8 +10288,8 @@ impl std___format___float_formatter_wchar_t_ {
                 (precision as i32),
             )
         }));
-        if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
@@ -10299,8 +10316,8 @@ impl std___format___float_formatter_wchar_t_ {
             }
         }
         if (!((value).is_sign_negative()))
-            && (((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32)))
+            && (((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+                || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32)))
         {
             {
                 temporary!(__tmp_49: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -10323,7 +10340,7 @@ impl std___format___float_formatter_wchar_t_ {
                             __v.as_pointer(),
                             LvalueRef::bind(text.as_pointer()),
                             ParameterObject::bind(__tmp_49.as_pointer()),
-                            this.with(|__s| __s._M_spec.sign),
+                            field!(field!(this, _M_spec), sign).read(),
                         )
                     });
                 }
@@ -10334,7 +10351,7 @@ impl std___format___float_formatter_wchar_t_ {
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
             as usize);
-        if (this.with(|__s| __s._M_spec.alternate)) && ((value).is_finite()) {
+        if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
             ({
                 std___format___float_formatter_wchar_t_::_M_complete(
                     LvalueRef::bind(this.clone()),
@@ -10356,7 +10373,7 @@ impl std___format___float_formatter_wchar_t_ {
     }    pub fn _M_format_value_2_double_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut value : f64 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut precision: usize = if this.with(|__s| __s._M_spec.has_precision) {
+        let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
             ({
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_wchar_t_____wchar_t_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
             })
@@ -10371,8 +10388,8 @@ impl std___format___float_formatter_wchar_t_ {
                 (precision as i32),
             )
         }));
-        if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
@@ -10399,8 +10416,8 @@ impl std___format___float_formatter_wchar_t_ {
             }
         }
         if (!((value).is_sign_negative()))
-            && (((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32)))
+            && (((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+                || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32)))
         {
             {
                 temporary!(__tmp_50: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -10423,7 +10440,7 @@ impl std___format___float_formatter_wchar_t_ {
                             __v.as_pointer(),
                             LvalueRef::bind(text.as_pointer()),
                             ParameterObject::bind(__tmp_50.as_pointer()),
-                            this.with(|__s| __s._M_spec.sign),
+                            field!(field!(this, _M_spec), sign).read(),
                         )
                     });
                 }
@@ -10434,7 +10451,7 @@ impl std___format___float_formatter_wchar_t_ {
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
             as usize);
-        if (this.with(|__s| __s._M_spec.alternate)) && ((value).is_finite()) {
+        if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
             ({
                 std___format___float_formatter_wchar_t_::_M_complete(
                     LvalueRef::bind(this.clone()),
@@ -10456,7 +10473,7 @@ impl std___format___float_formatter_wchar_t_ {
     }    pub fn _M_format_value_2_long_double_class_std_back_insert_iterator_class_std_basic_string_wchar_t___ ( this: LvalueRef<Const<Self>> , mut value : f64 , context: LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____wchar_t_ >, ) -> std_back_insert_iterator_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___{
         let this = this.const_cast();
         let context = context.as_pointer();
-        let mut precision: usize = if this.with(|__s| __s._M_spec.has_precision) {
+        let mut precision: usize = if field!(field!(this, _M_spec), has_precision).read() {
             ({
                 std___format___spec::_M_get_precision_2_class_std_basic_format_context_class_std_back_insert_iterator_class_std_basic_string_wchar_t_____wchar_t_ ( LvalueRef::bind(field_ptr!(this , _M_spec) ) , LvalueRef ::bind ( (context ).clone() ) , )
             })
@@ -10471,8 +10488,8 @@ impl std___format___float_formatter_wchar_t_ {
                 (precision as i32),
             )
         }));
-        if ((this.with(|__s| __s._M_spec.type_) as i32) >= (('A' as i8) as i32))
-            && ((this.with(|__s| __s._M_spec.type_) as i32) <= (('G' as i8) as i32))
+        if ((field!(field!(this, _M_spec), type_).read() as i32) >= (('A' as i8) as i32))
+            && ((field!(field!(this, _M_spec), type_).read() as i32) <= (('G' as i8) as i32))
         {
             {
                 let __begin4: Value<RandomAccessIterator<i8>> =
@@ -10499,8 +10516,8 @@ impl std___format___float_formatter_wchar_t_ {
             }
         }
         if (!((value).is_sign_negative()))
-            && (((this.with(|__s| __s._M_spec.sign) as i32) == (('+' as i8) as i32))
-                || ((this.with(|__s| __s._M_spec.sign) as i32) == ((' ' as i8) as i32)))
+            && (((field!(field!(this, _M_spec), sign).read() as i32) == (('+' as i8) as i32))
+                || ((field!(field!(this, _M_spec), sign).read() as i32) == ((' ' as i8) as i32)))
         {
             {
                 temporary!(__tmp_51: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -10523,7 +10540,7 @@ impl std___format___float_formatter_wchar_t_ {
                             __v.as_pointer(),
                             LvalueRef::bind(text.as_pointer()),
                             ParameterObject::bind(__tmp_51.as_pointer()),
-                            this.with(|__s| __s._M_spec.sign),
+                            field!(field!(this, _M_spec), sign).read(),
                         )
                     });
                 }
@@ -10534,7 +10551,7 @@ impl std___format___float_formatter_wchar_t_ {
                 || (({ (*text.borrow())[0_usize] } as i32) == (('+' as i8) as i32))
                 || (({ (*text.borrow())[0_usize] } as i32) == ((' ' as i8) as i32))))
             as usize);
-        if (this.with(|__s| __s._M_spec.alternate)) && ((value).is_finite()) {
+        if (field!(field!(this, _M_spec), alternate).read()) && ((value).is_finite()) {
             ({
                 std___format___float_formatter_wchar_t_::_M_complete(
                     LvalueRef::bind(this.clone()),
@@ -10589,18 +10606,26 @@ impl std___format___float_formatter_wchar_t_ {
                     });
                     let mut begin: Ptr<i8> = (text.decay());
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
-                    let mut result: std_to_chars_result = if (this
-                        .with(|__s| __s._M_spec.has_precision))
-                        || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
-                    {
-                        ({ to_chars_29((begin).clone(), (end).clone(), value, format, precision) })
-                    } else {
-                        if ((type_ as i32) == (('a' as i8) as i32)) {
-                            ({ to_chars_28((begin).clone(), (end).clone(), value, format) })
+                    let mut result: std_to_chars_result =
+                        if (field!(field!(this, _M_spec), has_precision).read())
+                            || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
+                        {
+                            ({
+                                to_chars_29(
+                                    (begin).clone(),
+                                    (end).clone(),
+                                    value,
+                                    format,
+                                    precision,
+                                )
+                            })
                         } else {
-                            ({ to_chars_27((begin).clone(), (end).clone(), value) })
-                        }
-                    };
+                            if ((type_ as i32) == (('a' as i8) as i32)) {
+                                ({ to_chars_28((begin).clone(), (end).clone(), value, format) })
+                            } else {
+                                ({ to_chars_27((begin).clone(), (end).clone(), value) })
+                            }
+                        };
                     if (result.ec == <std_errc>::default()) {
                         {
                             let mut __tmp_52 =
@@ -10655,18 +10680,26 @@ impl std___format___float_formatter_wchar_t_ {
                     });
                     let mut begin: Ptr<i8> = (text.decay());
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
-                    let mut result: std_to_chars_result = if (this
-                        .with(|__s| __s._M_spec.has_precision))
-                        || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
-                    {
-                        ({ to_chars_32((begin).clone(), (end).clone(), value, format, precision) })
-                    } else {
-                        if ((type_ as i32) == (('a' as i8) as i32)) {
-                            ({ to_chars_31((begin).clone(), (end).clone(), value, format) })
+                    let mut result: std_to_chars_result =
+                        if (field!(field!(this, _M_spec), has_precision).read())
+                            || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
+                        {
+                            ({
+                                to_chars_32(
+                                    (begin).clone(),
+                                    (end).clone(),
+                                    value,
+                                    format,
+                                    precision,
+                                )
+                            })
                         } else {
-                            ({ to_chars_30((begin).clone(), (end).clone(), value) })
-                        }
-                    };
+                            if ((type_ as i32) == (('a' as i8) as i32)) {
+                                ({ to_chars_31((begin).clone(), (end).clone(), value, format) })
+                            } else {
+                                ({ to_chars_30((begin).clone(), (end).clone(), value) })
+                            }
+                        };
                     if (result.ec == <std_errc>::default()) {
                         {
                             let mut __tmp_53 =
@@ -10721,18 +10754,26 @@ impl std___format___float_formatter_wchar_t_ {
                     });
                     let mut begin: Ptr<i8> = (text.decay());
                     let mut end: Ptr<i8> = begin.offset((size) as isize);
-                    let mut result: std_to_chars_result = if (this
-                        .with(|__s| __s._M_spec.has_precision))
-                        || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
-                    {
-                        ({ to_chars_35((begin).clone(), (end).clone(), value, format, precision) })
-                    } else {
-                        if ((type_ as i32) == (('a' as i8) as i32)) {
-                            ({ to_chars_34((begin).clone(), (end).clone(), value, format) })
+                    let mut result: std_to_chars_result =
+                        if (field!(field!(this, _M_spec), has_precision).read())
+                            || (((type_ as i32) != 0) && ((type_ as i32) != (('a' as i8) as i32)))
+                        {
+                            ({
+                                to_chars_35(
+                                    (begin).clone(),
+                                    (end).clone(),
+                                    value,
+                                    format,
+                                    precision,
+                                )
+                            })
                         } else {
-                            ({ to_chars_33((begin).clone(), (end).clone(), value) })
-                        }
-                    };
+                            if ((type_ as i32) == (('a' as i8) as i32)) {
+                                ({ to_chars_34((begin).clone(), (end).clone(), value, format) })
+                            } else {
+                                ({ to_chars_33((begin).clone(), (end).clone(), value) })
+                            }
+                        };
                     if (result.ec == <std_errc>::default()) {
                         {
                             let mut __tmp_54 =
@@ -11525,7 +11566,7 @@ pub struct std_basic_format_string_char__const_int_ref__const_int_ref_ {
 impl std_basic_format_string_char__const_int_ref__const_int_ref_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char_ {
@@ -11549,7 +11590,7 @@ pub struct std_basic_format_string_char_ {
 impl std_basic_format_string_char_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__int__int_ {
@@ -11581,7 +11622,7 @@ pub struct std_basic_format_string_char__int__int_ {
 impl std_basic_format_string_char__int__int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__const_char__ref_arr2arr__char_ {
@@ -11605,7 +11646,7 @@ pub struct std_basic_format_string_char__const_char__ref_arr2arr__char_ {
 impl std_basic_format_string_char__const_char__ref_arr2arr__char_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__bool__char__const_char__ref_arr4arr__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub  fn constructor_1_1(this: Ptr<Self>, text: Ptr< i8 > , ) { std_basic_string_view_char__std_char_traits_char__::constructor_4(field_ptr!(this, _M_text), (text ).clone() ) ;
@@ -11621,7 +11662,7 @@ pub struct std_basic_format_string_char__bool__char__const_char__ref_arr4arr__st
     #[byte_size(16)]
     _M_text: std_basic_string_view_char__std_char_traits_char__,
 }
-impl std_basic_format_string_char__bool__char__const_char__ref_arr4arr__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return this .with(|__s| __s . _M_text .clone()) ;
+impl std_basic_format_string_char__bool__char__const_char__ref_arr4arr__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return field!(this , _M_text).cloned() ;
 } }
 impl std_basic_format_string_char__int__int__int__int__int__int__int__int__int_ {
     pub fn constructor_1_1(this: Ptr<Self>, text: Ptr<i8>) {
@@ -11644,7 +11685,7 @@ pub struct std_basic_format_string_char__int__int__int__int__int__int__int__int_
 impl std_basic_format_string_char__int__int__int__int__int__int__int__int__int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__int__int__int__int__int__int__int__int__int__int__int_ {
@@ -11668,7 +11709,7 @@ pub struct std_basic_format_string_char__int__int__int__int__int__int__int__int_
 impl std_basic_format_string_char__int__int__int__int__int__int__int__int__int__int__int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__char__char__char__char__char_ {
@@ -11692,7 +11733,7 @@ pub struct std_basic_format_string_char__char__char__char__char__char_ {
 impl std_basic_format_string_char__char__char__char__char__char_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__bool__bool__bool__bool__bool_ {
@@ -11716,7 +11757,7 @@ pub struct std_basic_format_string_char__bool__bool__bool__bool__bool_ {
 impl std_basic_format_string_char__bool__bool__bool__bool__bool_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__long_long__unsigned_long_long__int__short_ {
@@ -11740,7 +11781,7 @@ pub struct std_basic_format_string_char__long_long__unsigned_long_long__int__sho
 impl std_basic_format_string_char__long_long__unsigned_long_long__int__short_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__unsigned_char__signed_char_ {
@@ -11764,7 +11805,7 @@ pub struct std_basic_format_string_char__unsigned_char__signed_char_ {
 impl std_basic_format_string_char__unsigned_char__signed_char_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double__float__double__double__double_ {
@@ -11788,7 +11829,7 @@ pub struct std_basic_format_string_char__double__float__double__double__double_ 
 impl std_basic_format_string_char__double__float__double__double__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double__double__double__double__double__double__double__double__double_ { pub  fn constructor_1_1(this: Ptr<Self>, text: Ptr< i8 > , ) { std_basic_string_view_char__std_char_traits_char__::constructor_4(field_ptr!(this, _M_text), (text ).clone() ) ;
@@ -11804,7 +11845,7 @@ pub struct std_basic_format_string_char__double__double__double__double__double_
     #[byte_size(16)]
     _M_text: std_basic_string_view_char__std_char_traits_char__,
 }
-impl std_basic_format_string_char__double__double__double__double__double__double__double__double__double_ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return this .with(|__s| __s . _M_text .clone()) ;
+impl std_basic_format_string_char__double__double__double__double__double__double__double__double__double_ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return field!(this , _M_text).cloned() ;
 } }
 impl std_basic_format_string_char__double__double__int__double__double__double_ {
     pub fn constructor_1_1(this: Ptr<Self>, text: Ptr<i8>) {
@@ -11827,7 +11868,7 @@ pub struct std_basic_format_string_char__double__double__int__double__double__do
 impl std_basic_format_string_char__double__double__int__double__double__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double__double__double__double__double_ {
@@ -11859,7 +11900,7 @@ pub struct std_basic_format_string_char__double__double__double__double__double_
 impl std_basic_format_string_char__double__double__double__double__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__int__int__double__int__double__int__int_ {
@@ -11883,7 +11924,7 @@ pub struct std_basic_format_string_char__int__int__double__int__double__int__int
 impl std_basic_format_string_char__int__int__double__int__double__int__int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__int__int__double__int_ {
@@ -11907,7 +11948,7 @@ pub struct std_basic_format_string_char__int__int__double__int_ {
 impl std_basic_format_string_char__int__int__double__int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr7arr__const_char__ref_arr7arr__const_char__ref_arr2arr_ { pub  fn constructor_1_1(this: Ptr<Self>, text: Ptr< i8 > , ) { std_basic_string_view_char__std_char_traits_char__::constructor_4(field_ptr!(this, _M_text), (text ).clone() ) ;
@@ -11923,7 +11964,7 @@ pub struct std_basic_format_string_char__const_char__ref_arr4arr__const_char__re
     #[byte_size(16)]
     _M_text: std_basic_string_view_char__std_char_traits_char__,
 }
-impl std_basic_format_string_char__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr7arr__const_char__ref_arr7arr__const_char__ref_arr2arr_ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return this .with(|__s| __s . _M_text .clone()) ;
+impl std_basic_format_string_char__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr4arr__const_char__ref_arr7arr__const_char__ref_arr7arr__const_char__ref_arr2arr_ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return field!(this , _M_text).cloned() ;
 } }
 impl std_basic_format_string_char__std_nullptr_t__void_ptr_ {
     pub fn constructor_1_1(this: Ptr<Self>, text: Ptr<i8>) {
@@ -11946,7 +11987,7 @@ pub struct std_basic_format_string_char__std_nullptr_t__void_ptr_ {
 impl std_basic_format_string_char__std_nullptr_t__void_ptr_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__Point__Point__Color__Color_ {
@@ -11970,7 +12011,7 @@ pub struct std_basic_format_string_char__Point__Point__Color__Color_ {
 impl std_basic_format_string_char__Point__Point__Color__Color_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__Hex__Hex_ {
@@ -11994,7 +12035,7 @@ pub struct std_basic_format_string_char__Hex__Hex_ {
 impl std_basic_format_string_char__Hex__Hex_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__const_char__ref_arr3arr__int__const_char__ref_arr7arr__const_char__ref_arr10arr_ { pub  fn constructor_1_1(this: Ptr<Self>, text: Ptr< i8 > , ) { std_basic_string_view_char__std_char_traits_char__::constructor_4(field_ptr!(this, _M_text), (text ).clone() ) ;
@@ -12010,7 +12051,7 @@ pub struct std_basic_format_string_char__const_char__ref_arr3arr__int__const_cha
     #[byte_size(16)]
     _M_text: std_basic_string_view_char__std_char_traits_char__,
 }
-impl std_basic_format_string_char__const_char__ref_arr3arr__int__const_char__ref_arr7arr__const_char__ref_arr10arr_ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return this .with(|__s| __s . _M_text .clone()) ;
+impl std_basic_format_string_char__const_char__ref_arr3arr__int__const_char__ref_arr7arr__const_char__ref_arr10arr_ { pub fn get ( this: LvalueRef<Const<Self>> , ) -> std_basic_string_view_char__std_char_traits_char__ { let this = this.const_cast(); return field!(this , _M_text).cloned() ;
 } }
 impl std_basic_format_string_char____int128__unsigned___int128_ {
     pub fn constructor_1_1(this: Ptr<Self>, text: Ptr<i8>) {
@@ -12033,7 +12074,7 @@ pub struct std_basic_format_string_char____int128__unsigned___int128_ {
 impl std_basic_format_string_char____int128__unsigned___int128_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__int__bool__double_ {
@@ -12057,7 +12098,7 @@ pub struct std_basic_format_string_char__int__bool__double_ {
 impl std_basic_format_string_char__int__bool__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__std_basic_string_view_char__std_char_traits_char___ {
@@ -12081,7 +12122,7 @@ pub struct std_basic_format_string_char__std_basic_string_view_char__std_char_tr
 impl std_basic_format_string_char__std_basic_string_view_char__std_char_traits_char___ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__int_ {
@@ -12113,7 +12154,7 @@ pub struct std_basic_format_string_char__int_ {
 impl std_basic_format_string_char__int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double_ {
@@ -12145,7 +12186,7 @@ pub struct std_basic_format_string_char__double_ {
 impl std_basic_format_string_char__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_wchar_t__int__const_wchar_t__ref_arr3arr__double_ {
@@ -12171,7 +12212,7 @@ impl std_basic_format_string_wchar_t__int__const_wchar_t__ref_arr3arr__double_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double_ref_ {
@@ -12195,7 +12236,7 @@ pub struct std_basic_format_string_char__double_ref_ {
 impl std_basic_format_string_char__double_ref_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double__double__double_ {
@@ -12219,7 +12260,7 @@ pub struct std_basic_format_string_char__double__double__double_ {
 impl std_basic_format_string_char__double__double__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 impl std_basic_format_string_char__double__double_ {
@@ -12243,7 +12284,7 @@ pub struct std_basic_format_string_char__double__double_ {
 impl std_basic_format_string_char__double__double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
-        return this.with(|__s| __s._M_text.clone());
+        return field!(this, _M_text).cloned();
     }
 }
 pub fn vformat_125(

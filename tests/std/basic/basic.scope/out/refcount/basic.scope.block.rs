@@ -91,7 +91,7 @@ pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
 impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) != 0);
+        return (field!(this, value).read() != 0);
     }
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {

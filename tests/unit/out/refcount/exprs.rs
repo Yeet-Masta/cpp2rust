@@ -76,7 +76,7 @@ fn main_0() -> i32 {
     .write(1);
     field!({ (*y.borrow()).p.clone() }, x).write(10);
     let mut p3: Ptr<Y> = (y.as_pointer());
-    field!(p3.with(|__s| __s.p.clone()), x).write(100);
+    field!(field!(p3, p).cloned(), x).write(100);
     field!(({ Y::ptr(LvalueRef::bind(y.as_pointer()),) }), x).write(1);
     field!(({ Y::ptr(LvalueRef::bind(y.as_pointer()),) }), x).write(50);
     assert!(({ (*x.borrow()).x } == 100));

@@ -162,7 +162,7 @@ impl std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void__
 field!(this, _M_length).write(n_ ); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } } pub fn base_5 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , _M_current) ) ;
-} pub fn count ( this: LvalueRef<Const<Self>> , ) -> i64 { let this = this.const_cast(); return this .with(|__s| __s . _M_length ) ;
+} pub fn count ( this: LvalueRef<Const<Self>> , ) -> i64 { let this = this.const_cast(); return field!(this , _M_length).read() ;
 } pub fn operator_deref_8 ( this: LvalueRef<Self> , ) -> RvalueRef<i32 > { let this = this.as_pointer(); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } return RvalueRef ::bind ( (( { std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator :: operator_deref ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) } ) ).as_pointer() ) ;
@@ -933,7 +933,7 @@ impl std_coroutine_handle_void_ {
     }
     pub fn address(this: LvalueRef<Const<Self>>) -> AnyPtr {
         let this = this.const_cast();
-        return this.with(|__s| __s.address_.clone());
+        return field!(this, address_).cloned();
     }
     pub fn from_address(mut address: AnyPtr) -> std_coroutine_handle_void_ {
         let mut result: std_coroutine_handle_void_ = <std_coroutine_handle_void_>::default();
@@ -942,23 +942,23 @@ impl std_coroutine_handle_void_ {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
 }
 impl Default for std_coroutine_handle_void_ {
@@ -989,9 +989,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -1016,7 +1014,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     }
     pub fn address(this: LvalueRef<Const<Self>>) -> AnyPtr {
         let this = this.const_cast();
-        return this.with(|__s| __s.address_.clone());
+        return field!(this, address_).cloned();
     }
 }
 impl Default for std_coroutine_handle_std_noop_coroutine_promise_ {
@@ -1067,30 +1065,28 @@ impl std_coroutine_handle_std_generator_int__void__void__promise_type_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_generator_int__promise_type> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<std_generator_int__promise_type>(),
         );
     }
@@ -1122,12 +1118,12 @@ impl std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_c
 ;
 result . address_ = (address ).clone() ;
 return result ;
-} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( this .with(|__s| __s . address_ .clone()) , ) } ) ;
-} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( this .with(|__s| __s . address_ .clone()) ).is_null() ) ;
-} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::resume((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_std_basic_string_char___promise_type > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((this .with(|__s| __s . address_ .clone()) )) .reinterpret_cast::<std_generator_std_basic_string_char___promise_type>() ) ;
+} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( field!(this , address_).cloned() , ) } ) ;
+} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( field!(this , address_).cloned() ).is_null() ) ;
+} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((field!(this , address_).cloned() )) ;
+} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::resume((field!(this , address_).cloned() )) ;
+} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((field!(this , address_).cloned() )) ;
+} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_std_basic_string_char___promise_type > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((field!(this , address_).cloned() )) .reinterpret_cast::<std_generator_std_basic_string_char___promise_type>() ) ;
 } }
 impl Default for std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { fn default() -> Self { { std_coroutine_handle_std_generator_std_basic_string_char__std_char_traits_char___std_allocator_char____void__void__promise_type_ { address_ : AnyPtr::default() , } } } }
 #[derive(TypeTraits)]
@@ -1148,12 +1144,12 @@ impl std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_tr
 ;
 result . address_ = (address ).clone() ;
 return result ;
-} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( this .with(|__s| __s . address_ .clone()) , ) } ) ;
-} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( this .with(|__s| __s . address_ .clone()) ).is_null() ) ;
-} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::resume((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_const_std_basic_string_char__ref__promise_type > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((this .with(|__s| __s . address_ .clone()) )) .reinterpret_cast::<std_generator_const_std_basic_string_char__ref__promise_type>() ) ;
+} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( field!(this , address_).cloned() , ) } ) ;
+} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( field!(this , address_).cloned() ).is_null() ) ;
+} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((field!(this , address_).cloned() )) ;
+} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::resume((field!(this , address_).cloned() )) ;
+} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((field!(this , address_).cloned() )) ;
+} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std_generator_const_std_basic_string_char__ref__promise_type > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((field!(this , address_).cloned() )) .reinterpret_cast::<std_generator_const_std_basic_string_char__ref__promise_type>() ) ;
 } }
 impl Default for std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { fn default() -> Self { { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_ { address_ : AnyPtr::default() , } } } }
 #[derive(TypeTraits)]
@@ -1195,30 +1191,28 @@ impl std_coroutine_handle_std_generator_int_ref__void__void__promise_type_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_generator_int_ref__promise_type> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<std_generator_int_ref__promise_type>(),
         );
     }
@@ -1266,32 +1260,30 @@ impl std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std_generator_const_int_ref__promise_type> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<std_generator_const_int_ref__promise_type>(),
         );
     }
@@ -1344,24 +1336,22 @@ impl std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ 
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std_generator_const_int_ref__int__promise_type> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<std_generator_const_int_ref__int__promise_type>(),
         );
     }
@@ -1482,7 +1472,7 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ {
         let r_ = r_.as_pointer();
         {
             temporary!(__tmp_1: Value<std_ranges_views__Take > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_ranges_views__Take :: operator_call_1_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___long ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(<std_ranges_views__Take >::default() )))) , __return.clone() , RvalueRef ::bind ( (r_ ).clone() ) , ( this .with(|__s| __s . _M_arg ) as i64 ) , )
+            std_ranges_views__Take :: operator_call_1_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___long ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(<std_ranges_views__Take >::default() )))) , __return.clone() , RvalueRef ::bind ( (r_ ).clone() ) , ( field!(this , _M_arg).read() as i64 ) , )
         };
         return;
     }
@@ -1637,7 +1627,7 @@ impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100
         return ({
             operator_eq_17(
                 LvalueRef::bind(field_ptr!(i_, _M_current)),
-                this.with(|__s| __s._M_end),
+                field!(this, _M_end).read(),
             )
         });
     }
@@ -1757,7 +1747,7 @@ impl std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100
                                 )
                             )
                         );
-                        std_ranges___find_if_fn :: operator_call_1_class_std_generator_int__Iterator_struct_std_default_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_std_generator_cpp_100_47__ ( LvalueRef::bind(find_if_18.with(|v| v.as_pointer()) ) , __tmp_2.as_pointer() , ParameterObject::bind(__tmp_3.as_pointer()) , ( { std_ranges___access__End :: operator_call_2_class_std_generator_int__ref ( LvalueRef::bind(end_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this .with(|__s| __s . _M_parent .clone()) , _M_base) ) , ) } ) , ( { ref_28 ( LvalueRef ::bind ( (( { std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . _M_parent .clone()) , _M_pred) ) , ) } ) ).as_pointer() ) , ) } ) , <std_identity >::default() , )
+                        std_ranges___find_if_fn :: operator_call_1_class_std_generator_int__Iterator_struct_std_default_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_std_generator_cpp_100_47__ ( LvalueRef::bind(find_if_18.with(|v| v.as_pointer()) ) , __tmp_2.as_pointer() , ParameterObject::bind(__tmp_3.as_pointer()) , ( { std_ranges___access__End :: operator_call_2_class_std_generator_int__ref ( LvalueRef::bind(end_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) } ) , ( { ref_28 ( LvalueRef ::bind ( (( { std_ranges___detail___box__lambda_at_std_generator_cpp_100_47__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_pred) ) , ) } ) ).as_pointer() ) , ) } ) , <std_identity >::default() , )
                     })
                 );
                 assign!(*field_ptr!(this, _M_current) = RvalueRef(__tmp_2))
@@ -1996,7 +1986,7 @@ impl Upcast<std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_vie
 impl Downcast<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___> for std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____ {  fn downcast(__p: Ptr< std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____ > ) -> Ptr< std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___>(offset_of_field!(std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___, __base))) } }
 impl std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47___ { pub  fn constructor_2(this: Ptr<Self>, base_: ParameterObject<std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__ >, mut count_: i64 , ) { let base_ = base_.as_pointer(); field!(this, __base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____ >::default() ); std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47__::constructor_5(field_ptr!(this, _M_base), RvalueRef::bind((base_ ).clone() )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, _M_base)));
- } }); field!(this, _M_count).write(count_ ); } pub fn begin_5 ( this: LvalueRef<Self> , __return: Ptr< std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ > , ) { let this = this.as_pointer(); { { temporary!(__tmp_8: Value<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::constructor_2(__return.clone(), ParameterObject::bind(temporary!(__tmp_8, std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(begin_6.with(|v| v.as_pointer()) ) , __tmp_8.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) , this .with(|__s| __s . _M_count ) ) } ;
+ } }); field!(this, _M_count).write(count_ ); } pub fn begin_5 ( this: LvalueRef<Self> , __return: Ptr< std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_ > , ) { let this = this.as_pointer(); { { temporary!(__tmp_8: Value<std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_counted_iterator_std_ranges_filter_view_std_generator_int__void__void____lambda_at_std_generator_cpp_100_47____Iterator_::constructor_2(__return.clone(), ParameterObject::bind(temporary!(__tmp_8, std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(begin_6.with(|v| v.as_pointer()) ) , __tmp_8.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) , field!(this , _M_count).read() ) } ;
 return ;
 ;
 } panic!("ub: non-void function does not return a value") } pub fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ { let this = this.as_pointer(); { return { let __v: Value<std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_take_view_std_ranges_filter_view_std_generator_int____lambda_at_std_generator_cpp_100_47_____Sentinel_false_::constructor_2(__v.as_pointer(), ( { std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_generator_int___class__lambda_at_std_generator_cpp_100_47___ref ( LvalueRef::bind(end_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) } ) ) ;
@@ -2438,7 +2428,7 @@ impl std_generator_int__promise_type {
         {
             std_generator_int__void__void_::constructor_2(
                 field_ptr!(__return.clone(), generator),
-                RvalueRef::bind((g.with(|__s| __s.range.clone())).clone()),
+                RvalueRef::bind((field!(g, range).cloned()).clone()),
             );
             let _unwind = ::libcc2rs::UnwindGuard::new({
                 let __field = field_ptr!(__return.clone(), generator);
@@ -2513,7 +2503,7 @@ impl std_generator_int__void__void_ {
         });
         std_generator_int__Iterator::constructor_1(
             __return.clone(),
-            this.with(|__s| __s.handle_.clone()),
+            field!(this, handle_).cloned(),
         );
         return;
     }
@@ -2525,7 +2515,7 @@ impl std_generator_int__void__void_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_std_generator_int__void__void__promise_type_ {
         let this = this.const_cast();
-        return this.with(|__s| __s.handle_.clone());
+        return field!(this, handle_).cloned();
     }
     fn constructor_3(
         this: Ptr<Self>,
@@ -2744,7 +2734,7 @@ impl std_generator_std_basic_string_char__std_char_traits_char___std_allocator_c
         });
         std_generator_std_basic_string_char___Iterator::constructor_1(
             __return.clone(),
-            this.with(|__s| __s.handle_.clone()),
+            field!(this, handle_).cloned(),
         );
         return;
     }
@@ -2903,7 +2893,7 @@ pub struct std_generator_const_std_basic_string_char__std_char_traits_char___std
 impl Upcast<std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__> for std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ {  fn upcast(__p: Ptr< std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ > ) -> Ptr< std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
 impl Downcast<std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_> for std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ {  fn downcast(__p: Ptr< std_ranges_view_interface_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__ > ) -> Ptr< std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_>(offset_of_field!(std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_, __base))) } }
 impl std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void_ { pub fn begin ( this: LvalueRef<Self> , __return: Ptr< std_generator_const_std_basic_string_char__ref__Iterator > , ) { let this = this.as_pointer(); ( { std_coroutine_handle_std_generator_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref__void__void__promise_type_::resume ( LvalueRef::bind(field_ptr!(this , handle_) ) , ) } ) ;
-std_generator_const_std_basic_string_char__ref__Iterator::constructor_1(__return.clone(), this .with(|__s| __s . handle_ .clone()) ) ;
+std_generator_const_std_basic_string_char__ref__Iterator::constructor_1(__return.clone(), field!(this , handle_).cloned() ) ;
 return ;
 ;
 } pub fn end ( this: LvalueRef<Const<Self>> , ) -> std_default_sentinel_t { let this = this.const_cast(); return default_sentinel_0 .with(|rc| *rc.borrow()) ;
@@ -3106,7 +3096,7 @@ impl std_generator_int_ref__void__void_ {
         });
         std_generator_int_ref__Iterator::constructor_1(
             __return.clone(),
-            this.with(|__s| __s.handle_.clone()),
+            field!(this, handle_).cloned(),
         );
         return;
     }
@@ -3435,7 +3425,7 @@ impl std_generator_const_int_ref__promise_type {
         {
             std_generator_const_int_ref__void__void_::constructor_2(
                 field_ptr!(__return.clone(), generator),
-                RvalueRef::bind((g.with(|__s| __s.range.clone())).clone()),
+                RvalueRef::bind((field!(g, range).cloned()).clone()),
             );
             let _unwind = ::libcc2rs::UnwindGuard::new({
                 let __field = field_ptr!(__return.clone(), generator);
@@ -3463,7 +3453,7 @@ impl std_generator_const_int_ref__promise_type {
                         std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
                             LvalueRef::bind(begin_6.with(|v| v.as_pointer())),
                             __tmp_16.as_pointer(),
-                            LvalueRef::bind((r.with(|__s| __s.range.clone())).clone()),
+                            LvalueRef::bind((field!(r, range).cloned()).clone()),
                         )
                     );
                     temporary!(
@@ -3471,7 +3461,7 @@ impl std_generator_const_int_ref__promise_type {
                         std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
                             LvalueRef::bind(end_7.with(|v| v.as_pointer())),
                             __tmp_17.as_pointer(),
-                            LvalueRef::bind((r.with(|__s| __s.range.clone())).clone()),
+                            LvalueRef::bind((field!(r, range).cloned()).clone()),
                         )
                     );
                     std_generator_const_int_ref__promise_type::elements_8_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( field_ptr!(__return.clone(), generator) , ParameterObject::bind(__tmp_16.as_pointer()) , ParameterObject::bind(__tmp_17.as_pointer()) , )
@@ -3726,7 +3716,7 @@ impl std_generator_const_int_ref__void__void_ {
         });
         std_generator_const_int_ref__Iterator::constructor_1(
             __return.clone(),
-            this.with(|__s| __s.handle_.clone()),
+            field!(this, handle_).cloned(),
         );
         return;
     }
@@ -3738,7 +3728,7 @@ impl std_generator_const_int_ref__void__void_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_std_generator_const_int_ref__void__void__promise_type_ {
         let this = this.const_cast();
-        return this.with(|__s| __s.handle_.clone());
+        return field!(this, handle_).cloned();
     }
     fn constructor_3(
         this: Ptr<Self>,
@@ -3964,7 +3954,7 @@ impl std_generator_const_int_ref__int__void_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_std_generator_const_int_ref__int__void__promise_type_ {
         let this = this.const_cast();
-        return this.with(|__s| __s.handle_.clone());
+        return field!(this, handle_).cloned();
     }
     fn constructor_3(
         this: Ptr<Self>,
@@ -4051,9 +4041,8 @@ impl std___generator_promise_int_refref__Final {
                 })
             };
         }
-        field!(promise.with(|__s| __s.root_.clone()), top_)
-            .write(promise.with(|__s| __s.parent_.clone()));
-        return promise.with(|__s| __s.parent_.clone());
+        field!(field!(promise, root_).cloned(), top_).write(field!(promise, parent_).cloned());
+        return field!(promise, parent_).cloned();
     }
 }
 #[derive(TypeTraits)]
@@ -4111,7 +4100,7 @@ impl std___generator_promise_int_refref_ {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
     pub fn nest(
         this: LvalueRef<Self>,
@@ -4127,13 +4116,13 @@ impl std___generator_promise_int_refref_ {
     pub fn rethrow(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if !((*this.upgrade().deref()).exception_).is_null() {
-            libcc2rs::rethrow_exception((this.with(|__s| __s.exception_.clone())));
+            libcc2rs::rethrow_exception((field!(this, exception_).cloned()));
         }
     }
     pub fn root(this: LvalueRef<Self>) -> Ptr<std___generator_promise_int_refref_> {
         let this = this.as_pointer();
-        return if !(this.with(|__s| __s.root_.clone())).is_null() {
-            this.with(|__s| __s.root_.clone())
+        return if !(field!(this, root_).cloned()).is_null() {
+            field!(this, root_).cloned()
         } else {
             (this).clone()
         };
@@ -4210,9 +4199,8 @@ impl std___generator_promise_std_basic_string_char__refref__Final {
                 })
             };
         }
-        field!(promise.with(|__s| __s.root_.clone()), top_)
-            .write(promise.with(|__s| __s.parent_.clone()));
-        return promise.with(|__s| __s.parent_.clone());
+        field!(field!(promise, root_).cloned(), top_).write(field!(promise, parent_).cloned());
+        return field!(promise, parent_).cloned();
     }
 }
 #[derive(TypeTraits)]
@@ -4229,8 +4217,8 @@ impl std___generator_promise_std_basic_string_char__std_char_traits_char___std_a
 field!(this , exception_) .write( __rhs ) ;
 } pub fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this = this.as_pointer(); field!(this , top_) .write( (handle ).clone() ) ;
 } pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); ( { std_coroutine_handle_void_::resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) } ) ;
-} pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return this .with(|__s| __s . value_ .clone()) ;
-} pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > { let this = this.as_pointer(); return if ! ( this .with(|__s| __s . root_ .clone()) ).is_null() { this .with(|__s| __s . root_ .clone()) } else { (this ).clone() } ;
+} pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return field!(this , value_).cloned() ;
+} pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > { let this = this.as_pointer(); return if ! ( field!(this , root_).cloned() ).is_null() { field!(this , root_).cloned() } else { (this ).clone() } ;
 } pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(( { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::root ( LvalueRef::bind(this.clone()) , ) } ) , value_) .write( (value ).clone() ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ >, ) { let _a0 = _a0.as_pointer(); field!(this, value_).write({ (*_a0.upgrade().deref()) . value_ .clone() } ); field!(this, root_).write({ (*_a0.upgrade().deref()) . root_ .clone() } ); field!(this, top_).write({ (*_a0.upgrade().deref()) . top_ .clone() } ); field!(this, parent_).write({ (*_a0.upgrade().deref()) . parent_ .clone() } ); field!(this, exception_).write(field!(_a0, exception_).with_mut(|__b0| ::std::mem::take(__b0)) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, value_).write(Ptr::<Vec<i8>>::null() ); field!(this, root_).write(Ptr::<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_>::null() ); field!(this, top_).write(<std_coroutine_handle_void_ >::default() ); field!(this, parent_).write(<std_coroutine_handle_void_ >::default() ); field!(this, exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
@@ -4270,9 +4258,8 @@ impl std___generator_promise_const_std_basic_string_char__ref__Final {
                 })
             };
         }
-        field!(promise.with(|__s| __s.root_.clone()), top_)
-            .write(promise.with(|__s| __s.parent_.clone()));
-        return promise.with(|__s| __s.parent_.clone());
+        field!(field!(promise, root_).cloned(), top_).write(field!(promise, parent_).cloned());
+        return field!(promise, parent_).cloned();
     }
 }
 #[derive(TypeTraits)]
@@ -4289,8 +4276,8 @@ impl std___generator_promise_const_std_basic_string_char__std_char_traits_char__
 field!(this , exception_) .write( __rhs ) ;
 } pub fn start ( this: LvalueRef<Self> , mut handle : std_coroutine_handle_void_ , ) { let this = this.as_pointer(); field!(this , top_) .write( (handle ).clone() ) ;
 } pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); ( { std_coroutine_handle_void_::resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) } ) ;
-} pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return this .with(|__s| __s . value_ .clone()) ;
-} pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > { let this = this.as_pointer(); return if ! ( this .with(|__s| __s . root_ .clone()) ).is_null() { this .with(|__s| __s . root_ .clone()) } else { (this ).clone() } ;
+} pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return field!(this , value_).cloned() ;
+} pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > { let this = this.as_pointer(); return if ! ( field!(this , root_).cloned() ).is_null() { field!(this , root_).cloned() } else { (this ).clone() } ;
 } pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(( { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::root ( LvalueRef::bind(this.clone()) , ) } ) , value_) .write( (value ).clone() ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ >, ) { let _a0 = _a0.as_pointer(); field!(this, value_).write({ (*_a0.upgrade().deref()) . value_ .clone() } ); field!(this, root_).write({ (*_a0.upgrade().deref()) . root_ .clone() } ); field!(this, top_).write({ (*_a0.upgrade().deref()) . top_ .clone() } ); field!(this, parent_).write({ (*_a0.upgrade().deref()) . parent_ .clone() } ); field!(this, exception_).write(field!(_a0, exception_).with_mut(|__b0| ::std::mem::take(__b0)) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, value_).write(Ptr::<Vec<i8>>::null() ); field!(this, root_).write(Ptr::<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_>::null() ); field!(this, top_).write(<std_coroutine_handle_void_ >::default() ); field!(this, parent_).write(<std_coroutine_handle_void_ >::default() ); field!(this, exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
@@ -4339,9 +4326,8 @@ impl std___generator_promise_int_ref__Final {
                 })
             };
         }
-        field!(promise.with(|__s| __s.root_.clone()), top_)
-            .write(promise.with(|__s| __s.parent_.clone()));
-        return promise.with(|__s| __s.parent_.clone());
+        field!(field!(promise, root_).cloned(), top_).write(field!(promise, parent_).cloned());
+        return field!(promise, parent_).cloned();
     }
 }
 #[derive(TypeTraits)]
@@ -4397,12 +4383,12 @@ impl std___generator_promise_int_ref_ {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
     pub fn root(this: LvalueRef<Self>) -> Ptr<std___generator_promise_int_ref_> {
         let this = this.as_pointer();
-        return if !(this.with(|__s| __s.root_.clone())).is_null() {
-            this.with(|__s| __s.root_.clone())
+        return if !(field!(this, root_).cloned()).is_null() {
+            field!(this, root_).cloned()
         } else {
             (this).clone()
         };
@@ -4481,9 +4467,8 @@ impl std___generator_promise_const_int_ref__Final {
                 })
             };
         }
-        field!(promise.with(|__s| __s.root_.clone()), top_)
-            .write(promise.with(|__s| __s.parent_.clone()));
-        return promise.with(|__s| __s.parent_.clone());
+        field!(field!(promise, root_).cloned(), top_).write(field!(promise, parent_).cloned());
+        return field!(promise, parent_).cloned();
     }
     pub fn await_suspend_2_struct_std_generator_const_int_ref__int__promise_type(
         this: LvalueRef<Const<Self>>,
@@ -4516,9 +4501,8 @@ impl std___generator_promise_const_int_ref__Final {
                 })
             };
         }
-        field!(promise.with(|__s| __s.root_.clone()), top_)
-            .write(promise.with(|__s| __s.parent_.clone()));
-        return promise.with(|__s| __s.parent_.clone());
+        field!(field!(promise, root_).cloned(), top_).write(field!(promise, parent_).cloned());
+        return field!(promise, parent_).cloned();
     }
 }
 #[derive(TypeTraits)]
@@ -4576,7 +4560,7 @@ impl std___generator_promise_const_int_ref_ {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
     pub fn nest(
         this: LvalueRef<Self>,
@@ -4592,13 +4576,13 @@ impl std___generator_promise_const_int_ref_ {
     pub fn rethrow(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if !((*this.upgrade().deref()).exception_).is_null() {
-            libcc2rs::rethrow_exception((this.with(|__s| __s.exception_.clone())));
+            libcc2rs::rethrow_exception((field!(this, exception_).cloned()));
         }
     }
     pub fn root(this: LvalueRef<Self>) -> Ptr<std___generator_promise_const_int_ref_> {
         let this = this.as_pointer();
-        return if !(this.with(|__s| __s.root_.clone())).is_null() {
-            this.with(|__s| __s.root_.clone())
+        return if !(field!(this, root_).cloned()).is_null() {
+            field!(this, root_).cloned()
         } else {
             (this).clone()
         };
@@ -5287,9 +5271,9 @@ pub fn walk_55(__return: Ptr<std_generator_int__void__void_>, mut t: Ptr<Tree_>)
                         })
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { if ! ( t ).is_null() { { temporary!(__tmp_64: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_63: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_62: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_62, ( { temporary!(__tmp_63 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_64, ( { walk_55 ( __tmp_64.as_pointer() , t .with(|__s| __s . l .clone()) , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_62.as_pointer() , ParameterObject::bind(__tmp_63.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_65: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { if ! ( t ).is_null() { { temporary!(__tmp_64: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_63: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_62: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_18: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_62, ( { temporary!(__tmp_63 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_64, ( { walk_55 ( __tmp_64.as_pointer() , field!(t , l).cloned() , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_62.as_pointer() , ParameterObject::bind(__tmp_63.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_18 = __awaiter_18.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_65: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_65 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_18 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_18 ).clone()) , ) } ) } } ;
 { temporary!(__tmp_66: Value<std_generator_int__promise_type_Copy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_19: Ptr< std_generator_int__promise_type_Copy >  = temporary!(__tmp_66 = Rc::new(RefCell::new(( { std_generator_int__promise_type::yield_value_3 ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( field_ptr!(t , v) ) , ) } ) ))) ;if !(( { std_generator_int__promise_type_Copy::await_ready ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_19 = __awaiter_19.clone();let __frame = __frame.clone(); move ||  { ( { std_generator_int__promise_type_Copy::await_suspend ( LvalueRef::bind((__awaiter_19 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Copy::await_resume ( LvalueRef::bind((__awaiter_19 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_69: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_68: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_67: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_20: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_67, ( { temporary!(__tmp_68 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_69, ( { walk_55 ( __tmp_69.as_pointer() , t .with(|__s| __s . r .clone()) , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_67.as_pointer() , ParameterObject::bind(__tmp_68.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_20 = __awaiter_20.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_70: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_70 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_20 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) } } ;
+{ temporary!(__tmp_69: Value<std_generator_int__void__void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_68: Value<std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_67: Value<std_generator_int__promise_type_Nested_std_generator_int__void__void__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_20: Ptr< std_generator_int__promise_type_Nested_std_generator_int__void__void__ >  = temporary!(__tmp_67, ( { temporary!(__tmp_68 = Rc::new(RefCell::new(std_ranges_elements_of_std_generator_int__void__void__refref__std_allocator_std_byte__ { range : temporary!(__tmp_69, ( { walk_55 ( __tmp_69.as_pointer() , field!(t , r).cloned() , ) } ) ) , allocator : CxxAllocator::zero_init() , } ))); std_generator_int__promise_type::yield_value_4_int_void_void_class_std_allocator_enum_std_byte_ ( LvalueRef::bind((__promise ).clone()) , __tmp_67.as_pointer() , ParameterObject::bind(__tmp_68.as_pointer()) , ) } ) ) ;if !(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_ready ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_20 = __awaiter_20.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_70: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_70 = Rc::new(RefCell::new(( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_suspend ( LvalueRef::bind((__awaiter_20 ).clone()) , ( { std_coroutine_handle_std_generator_int__void__void__promise_type_::from_address ( __frame.clone() , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_generator_int__promise_type_Nested_std_generator_int__void__void__::await_resume ( LvalueRef::bind((__awaiter_20 ).clone()) , ) } ) } } ;
 } } ( { std___generator_promise_int_refref_::return_void ( LvalueRef::bind(field_ptr!(__promise , __base) ) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;

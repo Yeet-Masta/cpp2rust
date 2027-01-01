@@ -76,7 +76,7 @@ fn main_0() -> i32 {
         .offset(-((8_usize) as isize))
         .reinterpret_cast::<item>();
     field!(back, a).write(7);
-    printf!(b"%d\n", s.with(|__s| __s.a));
+    printf!(b"%d\n", field!(s, a).read());
     let bytes: Value<Box<[u8]>> =
         Rc::new(RefCell::new((0..6).map(|_| 0_u8).collect::<Box<[u8]>>()));
     ({ fill_0((bytes.decay()).to_any(), 3_usize, 2_usize, 5) });

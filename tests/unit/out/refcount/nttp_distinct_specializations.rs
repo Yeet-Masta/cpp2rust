@@ -20,7 +20,7 @@ pub struct S_2_ {
 impl S_2_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) - this.with(|__s| __s.w));
+        return (field!(this, v).read() - field!(this, w).read());
     }
 }
 #[derive(TypeTraits)]
@@ -35,7 +35,7 @@ pub struct S_1_ {
 impl S_1_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) * 1);
+        return (field!(this, v).read() * 1);
     }
 }
 #[derive(TypeTraits)]
@@ -50,7 +50,7 @@ pub struct S_3_ {
 impl S_3_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) * 3);
+        return (field!(this, v).read() * 3);
     }
 }
 pub fn scale_0(mut x: i32) -> i32 {

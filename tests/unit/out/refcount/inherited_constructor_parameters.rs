@@ -29,12 +29,12 @@ impl M {
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<M>) {
         let o = o.as_pointer();
         field!(this, s).write(field!(o, s).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, moves).write((field!(o, moves).read() + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
         let o = o.const_cast();
         field!(this, s).write(((*o.upgrade().deref()).s).clone());
-        field!(this, moves).write((o.with(|__s| __s.moves) + 100));
+        field!(this, moves).write((field!(o, moves).read() + 100));
     }
 }
 #[derive(TypeTraits)]
@@ -54,12 +54,12 @@ impl B {
     pub fn constructor_1(this: Ptr<Self>, x: ParameterObject<M>) {
         let x = x.as_pointer();
         field!(this, s).write(((*x.upgrade().deref()).s).clone());
-        field!(this, m).write(x.with(|__s| __s.moves));
+        field!(this, m).write(field!(x, moves).read());
     }
     pub fn constructor_2(this: Ptr<Self>, mut a: i32, y: ParameterObject<M>) {
         let y = y.as_pointer();
         field!(this, s).write(((*y.upgrade().deref()).s).clone());
-        field!(this, m).write((y.with(|__s| __s.moves) + a));
+        field!(this, m).write((field!(y, moves).read() + a));
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<B>) {
         let _a0 = _a0.as_pointer();
@@ -163,7 +163,7 @@ impl T {
 impl Destructible for T {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~T%d ", this.with(|__s| __s.n));
+        printf!(b"~T%d ", field!(this, n).read());
     }
 }
 pub fn go_2(mut k: i32) -> i32 {

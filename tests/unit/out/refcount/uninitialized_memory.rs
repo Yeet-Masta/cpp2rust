@@ -196,12 +196,12 @@ impl cpp2rust_library_ConstructedRange_T_ptr_ {
 impl Destructible for cpp2rust_library_ConstructedRange_T_ptr_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !(this.with(|__s| __s.done)) {
-            'loop_: while ({ this.with(|__s| __s.first.clone()) } != {
-                (this.with(|__s| __s.current.clone()).read())
+        if !(field!(this, done).read()) {
+            'loop_: while ({ field!(this, first).cloned() } != {
+                (field!(this, current).cloned().read())
             }) {
                 'for_body: {
-                    ({ destroy_object_15((this.with(|__s| __s.first.clone()))) });
+                    ({ destroy_object_15((field!(this, first).cloned())) });
                 }
                 field!(this, first).with_mut(|__v| {
                     __v.prefix_inc();
@@ -233,12 +233,12 @@ impl cpp2rust_library_ConstructedRange_int_ptr_ {
 impl Destructible for cpp2rust_library_ConstructedRange_int_ptr_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !(this.with(|__s| __s.done)) {
-            'loop_: while ({ this.with(|__s| __s.first.clone()) } != {
-                (this.with(|__s| __s.current.clone()).read())
+        if !(field!(this, done).read()) {
+            'loop_: while ({ field!(this, first).cloned() } != {
+                (field!(this, current).cloned().read())
             }) {
                 'for_body: {
-                    ({ destroy_object_16((this.with(|__s| __s.first.clone()))) });
+                    ({ destroy_object_16((field!(this, first).cloned())) });
                 }
                 field!(this, first).with_mut(|__v| {
                     __v.prefix_inc();

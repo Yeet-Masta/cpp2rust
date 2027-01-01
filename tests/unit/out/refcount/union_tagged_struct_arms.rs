@@ -89,11 +89,11 @@ fn main_0() -> i32 {
         .write(items_4.with(|v| v.decay()));
     field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), count).write(3_i64);
     field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), cursor).write(1_i64);
-    assert!((anon_0::list(field_ptr!(p_list.as_pointer(), v)).with(|__s| __s.count) == 3_i64));
+    assert!((field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), count).read() == 3_i64));
     assert!(
         (((elem!(
             (elem!(
-                anon_0::list(field_ptr!(p_list.as_pointer(), v)).with(|__s| __s.items.clone()),
+                field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), items).cloned(),
                 1
             )
             .read()),
@@ -110,8 +110,8 @@ fn main_0() -> i32 {
     field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), curr).write(('m' as i32));
     field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), step).write(1_u8);
     assert!(
-        ((anon_0::letters(field_ptr!(p_letters.as_pointer(), v)).with(|__s| __s.hi)
-            - anon_0::letters(field_ptr!(p_letters.as_pointer(), v)).with(|__s| __s.lo))
+        ((field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), hi).read()
+            - field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), lo).read())
             == 25)
     );
     let p_integers: Value<Branch> = <Value<Branch>>::default();
@@ -135,9 +135,16 @@ fn main_0() -> i32 {
     )
     .write(3);
     assert!(
-        (anon_0::integers(field_ptr!(p_integers.as_pointer(), v)).with(|__s| __s.hi) == 100_i64)
+        (field!(anon_0::integers(field_ptr!(p_integers.as_pointer(), v)), hi).read() == 100_i64)
     );
-    assert!((anon_0::integers(field_ptr!(p_integers.as_pointer(), v)).with(|__s| __s.width) == 3));
+    assert!(
+        (field!(
+            anon_0::integers(field_ptr!(p_integers.as_pointer(), v)),
+            width
+        )
+        .read()
+            == 3)
+    );
     return 0;
 }
 thread_local!(

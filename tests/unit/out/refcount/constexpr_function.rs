@@ -33,7 +33,7 @@ pub struct Flag {
 impl Flag {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) != 0);
+        return (field!(this, v).read() != 0);
     }
 }
 pub fn use_4(f: Flag) -> i32 {
@@ -65,7 +65,7 @@ pub struct P {
 impl P {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
 }
 pub fn main() {

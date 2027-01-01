@@ -72,7 +72,7 @@ impl std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Edge>) {
         let this = this.as_pointer();
-        let mut old: Ptr<Edge> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<Edge> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -147,7 +147,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        let mut old: Ptr<i32> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -226,13 +226,14 @@ impl std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Edge> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            this.with(|__s| __s.data_.pointer_.clone())
+            field!(field!(this, data_), pointer_)
+                .cloned()
                 .offset((i) as isize),
         );
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<Edge> {
         let this = this.as_pointer();
-        let mut p: Ptr<Edge> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<Edge> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<Edge>::null());
         return p;
     }
@@ -240,11 +241,11 @@ impl std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
 impl Destructible for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -308,13 +309,14 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            this.with(|__s| __s.data_.pointer_.clone())
+            field!(field!(this, data_), pointer_)
+                .cloned()
                 .offset((i) as isize),
         );
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<i32> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
         return p;
     }
@@ -322,11 +324,11 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
 impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -402,15 +404,8 @@ pub fn partition_2(
         'loop_: while (i <= end) {
             'for_body: {
                 if ({
-                    ({
-                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                            LvalueRef::bind((arr).clone()),
-                            (i as usize),
-                        )
-                    })
-                    .as_pointer()
-                    .with(|__s| __s.weight)
-                } <= { pivot.with(|__s| __s.weight) })
+                    field!((( { std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ :: operator_index ( LvalueRef::bind((arr ).clone()) , ( i as usize ) , ) } ) ).as_pointer(), weight).read()
+                } <= { field!(pivot, weight).read() })
                 {
                     count.postfix_inc();
                 }
@@ -420,56 +415,74 @@ pub fn partition_2(
     }
     let mut pidx: i32 = (start + count);
     let mut tmp: Edge = Edge {
-        u: ({
-            std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                LvalueRef::bind((arr).clone()),
-                (pidx as usize),
-            )
-        })
-        .as_pointer()
-        .with(|__s| __s.u),
-        v: ({
-            std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                LvalueRef::bind((arr).clone()),
-                (pidx as usize),
-            )
-        })
-        .as_pointer()
-        .with(|__s| __s.v),
-        weight: ({
-            std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                LvalueRef::bind((arr).clone()),
-                (pidx as usize),
-            )
-        })
-        .as_pointer()
-        .with(|__s| __s.weight),
+        u: field!(
+            ({
+                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                    LvalueRef::bind((arr).clone()),
+                    (pidx as usize),
+                )
+            })
+            .as_pointer(),
+            u
+        )
+        .read(),
+        v: field!(
+            ({
+                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                    LvalueRef::bind((arr).clone()),
+                    (pidx as usize),
+                )
+            })
+            .as_pointer(),
+            v
+        )
+        .read(),
+        weight: field!(
+            ({
+                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                    LvalueRef::bind((arr).clone()),
+                    (pidx as usize),
+                )
+            })
+            .as_pointer(),
+            weight
+        )
+        .read(),
     };
     let __rhs = Edge {
-        u: ({
-            std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                LvalueRef::bind((arr).clone()),
-                (start as usize),
-            )
-        })
-        .as_pointer()
-        .with(|__s| __s.u),
-        v: ({
-            std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                LvalueRef::bind((arr).clone()),
-                (start as usize),
-            )
-        })
-        .as_pointer()
-        .with(|__s| __s.v),
-        weight: ({
-            std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                LvalueRef::bind((arr).clone()),
-                (start as usize),
-            )
-        })
-        .as_pointer()
-        .with(|__s| __s.weight),
+        u: field!(
+            ({
+                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                    LvalueRef::bind((arr).clone()),
+                    (start as usize),
+                )
+            })
+            .as_pointer(),
+            u
+        )
+        .read(),
+        v: field!(
+            ({
+                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                    LvalueRef::bind((arr).clone()),
+                    (start as usize),
+                )
+            })
+            .as_pointer(),
+            v
+        )
+        .read(),
+        weight: field!(
+            ({
+                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                    LvalueRef::bind((arr).clone()),
+                    (start as usize),
+                )
+            })
+            .as_pointer(),
+            weight
+        )
+        .read(),
     };
     ({
         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
@@ -495,83 +508,107 @@ pub fn partition_2(
     let mut j: i32 = end;
     'loop_: while (i < pidx) && (j > pidx) {
         'loop_: while ({
-            ({
-                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                    LvalueRef::bind((arr).clone()),
-                    (i as usize),
-                )
-            })
-            .as_pointer()
-            .with(|__s| __s.weight)
-        } <= { pivot.with(|__s| __s.weight) })
+            field!(
+                ({
+                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                        LvalueRef::bind((arr).clone()),
+                        (i as usize),
+                    )
+                })
+                .as_pointer(),
+                weight
+            )
+            .read()
+        } <= { field!(pivot, weight).read() })
         {
             i.prefix_inc();
         }
         'loop_: while ({
-            ({
-                std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                    LvalueRef::bind((arr).clone()),
-                    (j as usize),
-                )
-            })
-            .as_pointer()
-            .with(|__s| __s.weight)
-        } > { pivot.with(|__s| __s.weight) })
+            field!(
+                ({
+                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                        LvalueRef::bind((arr).clone()),
+                        (j as usize),
+                    )
+                })
+                .as_pointer(),
+                weight
+            )
+            .read()
+        } > { field!(pivot, weight).read() })
         {
             j.prefix_dec();
         }
         if (i < pidx) && (j > pidx) {
             tmp = Edge {
-                u: ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind((arr).clone()),
-                        (i as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.u),
-                v: ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind((arr).clone()),
-                        (i as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.v),
-                weight: ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind((arr).clone()),
-                        (i as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.weight),
+                u: field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind((arr).clone()),
+                            (i as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    u
+                )
+                .read(),
+                v: field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind((arr).clone()),
+                            (i as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    v
+                )
+                .read(),
+                weight: field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind((arr).clone()),
+                            (i as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    weight
+                )
+                .read(),
             };
             let __rhs = Edge {
-                u: ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind((arr).clone()),
-                        (j as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.u),
-                v: ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind((arr).clone()),
-                        (j as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.v),
-                weight: ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind((arr).clone()),
-                        (j as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.weight),
+                u: field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind((arr).clone()),
+                            (j as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    u
+                )
+                .read(),
+                v: field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind((arr).clone()),
+                            (j as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    v
+                )
+                .read(),
+                weight: field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind((arr).clone()),
+                            (j as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    weight
+                )
+                .read(),
             };
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
@@ -632,7 +669,7 @@ impl DisjointSet {
         let this = this.as_pointer();
         {
             let mut i: i32 = 0;
-            'loop_: while (i < this.with(|__s| __s.n)) {
+            'loop_: while (i < field!(this, n).read()) {
                 'for_body: {
                     ({
                         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
@@ -843,54 +880,63 @@ pub fn MSTKruskal_4(graph: LvalueRef<Graph>) -> f64 {
         quicksort_3(
             LvalueRef::bind(field_ptr!(graph, edges)),
             0,
-            (graph.with(|__s| __s.E) - 1),
+            (field!(graph, E).read() - 1),
         )
     });
     object!(set, (DisjointSet), |set| {
         ({
             make_unique_0(
                 field_ptr!(set.clone(), rank),
-                (graph.with(|__s| __s.V) as usize),
+                (field!(graph, V).read() as usize),
             )
         });
         ({
             make_unique_0(
                 field_ptr!(set.clone(), parent),
-                (graph.with(|__s| __s.V) as usize),
+                (field!(graph, V).read() as usize),
             )
         });
-        (field_ptr!(set.clone(), n)).write(graph.with(|__s| __s.V));
+        (field_ptr!(set.clone(), n)).write(field!(graph, V).read());
     });
     ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { graph.with(|__s| __s.E) }) {
+        'loop_: while ({ i } < { field!(graph, E).read() }) {
             'for_body: {
-                let mut x: i32 = ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind(field_ptr!(graph, edges)),
-                        (i as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.u);
-                let mut y: i32 = ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind(field_ptr!(graph, edges)),
-                        (i as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.v);
-                let mut w: f64 = ({
-                    std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
-                        LvalueRef::bind(field_ptr!(graph, edges)),
-                        (i as usize),
-                    )
-                })
-                .as_pointer()
-                .with(|__s| __s.weight);
+                let mut x: i32 = field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind(field_ptr!(graph, edges)),
+                            (i as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    u
+                )
+                .read();
+                let mut y: i32 = field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind(field_ptr!(graph, edges)),
+                            (i as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    v
+                )
+                .read();
+                let mut w: f64 = field!(
+                    ({
+                        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
+                            LvalueRef::bind(field_ptr!(graph, edges)),
+                            (i as usize),
+                        )
+                    })
+                    .as_pointer(),
+                    weight
+                )
+                .read();
                 if (({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
                     != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) }))
                 {

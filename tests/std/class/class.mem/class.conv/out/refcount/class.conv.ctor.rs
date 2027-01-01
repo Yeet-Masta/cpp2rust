@@ -12,7 +12,7 @@ impl p1_template_constructor_from_own_type_Probe {
         u: LvalueRef<p1_template_constructor_from_own_type_Probe>,
     ) {
         let u = u.as_pointer();
-        field!(this, value).write((u.with(|__s| __s.value) + 1));
+        field!(this, value).write((field!(u, value).read() + 1));
     }
 }
 #[derive(TypeTraits)]

@@ -28,7 +28,7 @@ impl std_back_insert_iterator_std_vector_char__std_allocator_char___ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         CxxVector::push_back(
-            (this.with(|__s| __s.container_.clone())).bind_lvalue(),
+            (field!(this, container_).cloned()).bind_lvalue(),
             (value.read()),
         );
         return LvalueRef::bind((this).clone());
@@ -116,15 +116,16 @@ impl std_istreambuf_iterator_char__std_char_traits_char__ {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return ((this
-            .with(|__s| __s.buffer_.clone())
+        return ((field!(this, buffer_)
+            .cloned()
             .with_mut(|__v: &mut Stream| __v.buffer_peek())) as i8);
     }
     pub fn operator_inc_6(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_istreambuf_iterator_char__std_char_traits_char__> {
         let this = this.as_pointer();
-        this.with(|__s| __s.buffer_.clone())
+        field!(this, buffer_)
+            .cloned()
             .with_mut(|__v: &mut Stream| __v.buffer_next());
         return LvalueRef::bind((this).clone());
     }
@@ -138,10 +139,10 @@ impl std_istreambuf_iterator_char__std_char_traits_char__ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_istreambuf_iterator_char____proxy::constructor_1(
                 __v.as_pointer(),
-                ((this
-                    .with(|__s| __s.buffer_.clone())
+                ((field!(this, buffer_)
+                    .cloned()
                     .with_mut(|__v: &mut Stream| __v.buffer_next())) as i8),
-                this.with(|__s| __s.buffer_.clone()),
+                field!(this, buffer_).cloned(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -168,9 +169,9 @@ impl std_istreambuf_iterator_char__std_char_traits_char__ {
     }
     pub fn __at_end(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.buffer_.clone())).is_null())
-            || (this
-                .with(|__s| __s.buffer_.clone())
+        return ((field!(this, buffer_).cloned()).is_null())
+            || (field!(this, buffer_)
+                .cloned()
                 .with_mut(|__v: &mut Stream| __v.buffer_peek())
                 == (-1_i32 as i32));
     }
@@ -233,16 +234,16 @@ impl std_ostreambuf_iterator_char__std_char_traits_char__ {
     pub fn constructor_1(this: Ptr<Self>, stream: LvalueRef<Stream>) {
         let stream = stream.as_pointer();
         field!(this, buffer_).write(BufferPointer::buffer(&(stream)));
-        field!(this, failed_).write((this.with(|__s| __s.buffer_.clone())).is_null());
+        field!(this, failed_).write((field!(this, buffer_).cloned()).is_null());
     }
     pub fn operator_assign_3(
         this: LvalueRef<Self>,
         mut value: i8,
     ) -> LvalueRef<std_ostreambuf_iterator_char__std_char_traits_char__> {
         let this = this.as_pointer();
-        if (!(this.with(|__s| __s.failed_)))
-            && (if this
-                .with(|__s| __s.buffer_.clone())
+        if (!(field!(this, failed_).read()))
+            && (if field!(this, buffer_)
+                .cloned()
                 .with_mut(|__v: &mut Stream| __v.buffer_write(&[(value) as u8]))
                 == 1
             {
@@ -297,7 +298,7 @@ impl CoutRedirect {
 impl Destructible for CoutRedirect {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        BufferPointer::set_buffer(&(libcc2rs::cout()), (this.with(|__s| __s.old.clone())));
+        BufferPointer::set_buffer(&(libcc2rs::cout()), (field!(this, old).cloned()));
     }
 }
 pub fn say_3(mut n: i32) {

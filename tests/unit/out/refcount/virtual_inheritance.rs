@@ -102,24 +102,24 @@ impl A {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<A>>) {
         let o = o.const_cast();
         field!(this, __vptr).write(VPtr::new(&A::__VTABLE_0));
-        field!(this, a).write(o.with(|__s| __s.a));
+        field!(this, a).write(field!(o, a).read());
         field!(this, s).write(((*o.upgrade().deref()).s).clone());
         printf!(b"cA ");
     }
     pub fn f(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a);
+        return field!(this, a).read();
     }
     pub fn g(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (10 * this.with(|__s| __s.a));
+        return (10 * field!(this, a).read());
     }
 }
 impl CopyAssignable for A {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<A>>) -> LvalueRef<A> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, a).write(o.with(|__s| __s.a));
+        field!(this, a).write(field!(o, a).read());
         printf!(b"=A ");
         return LvalueRef::bind((this).clone());
     }
@@ -128,7 +128,7 @@ impl Destructible for A {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, __vptr).write(VPtr::new(&A::__VTABLE_0));
-        printf!(b"~A%d ", this.with(|__s| __s.a));
+        printf!(b"~A%d ", field!(this, a).read());
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));
     }
     fn delete_object(this: Ptr<Self>) {
@@ -250,13 +250,13 @@ impl B {
         field!(this, b).write(2);
         printf!(
             b"B%d%d ",
-            this.with(|__s| __s.__vbase_ptr.clone()).with(|__s| __s.a),
+            field!(field!(this, __vbase_ptr).cloned(), a).read(),
             ({ B::f_virtual(LvalueRef::bind(this.clone()),) })
         );
     }
     pub fn f(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (100 + this.with(|__s| __s.b));
+        return (100 + field!(this, b).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<B>>) {
         Self::constructor_3_base(this, true, _a0)
@@ -271,7 +271,7 @@ impl B {
         if __complete {
             A::constructor_2(
                 this.clone().with(|__s| __s.__vbase_ptr.clone()),
-                LvalueRef::bind(_a0.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(_a0, __vbase_ptr).cloned()),
             );
         }
         VirtualBase::set_owner(
@@ -279,7 +279,7 @@ impl B {
             this.clone(),
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&B::__VTABLE_0));
-        field!(this, b).write(_a0.with(|__s| __s.b));
+        field!(this, b).write(field!(_a0, b).read());
     }
 }
 impl Destructible for B {
@@ -446,17 +446,17 @@ impl C {
         field!(this, c).write(3);
         printf!(
             b"C%d ",
-            ({ A::f_virtual(LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),) })
+            ({ A::f_virtual(LvalueRef::bind(field!(this, __vbase_ptr).cloned()),) })
         );
     }
     pub fn g(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return ((200 + this.with(|__s| __s.c))
-            + this.with(|__s| __s.__vbase_ptr.clone()).with(|__s| __s.a));
+        return ((200 + field!(this, c).read())
+            + field!(field!(this, __vbase_ptr).cloned(), a).read());
     }
     pub fn h(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.c);
+        return field!(this, c).read();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<C>>) {
         Self::constructor_3_base(this, true, _a0)
@@ -471,7 +471,7 @@ impl C {
         if __complete {
             A::constructor_2(
                 this.clone().with(|__s| __s.__vbase_ptr.clone()),
-                LvalueRef::bind(_a0.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(_a0, __vbase_ptr).cloned()),
             );
         }
         VirtualBase::set_owner(
@@ -480,7 +480,7 @@ impl C {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&C::__VTABLE_0));
         field!(this, __vptr).write(VPtr::new(&C::__VTABLE_1));
-        field!(this, c).write(_a0.with(|__s| __s.c));
+        field!(this, c).write(field!(_a0, c).read());
     }
 }
 impl Destructible for C {
@@ -725,7 +725,7 @@ impl D {
     }
     pub fn h(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (this.with(|__s| __s.d) + this.with(|__s| __s.__base.b));
+        return (field!(this, d).read() + field!(field!(this, __base), b).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<D>>) {
         Self::constructor_4_base(this, true, _a0)
@@ -740,7 +740,7 @@ impl D {
         if __complete {
             A::constructor_2(
                 this.clone().with(|__s| __s.__vbase_ptr.clone()),
-                LvalueRef::bind(_a0.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(_a0, __vbase_ptr).cloned()),
             );
         }
         (field_ptr!((field_ptr!(this, __base)), __vbase_ptr))
@@ -763,7 +763,7 @@ impl D {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&D::__VTABLE_0));
         field!(field!(this, __base_1), __vptr).write(VPtr::new(&D::__VTABLE_1));
-        field!(this, d).write(_a0.with(|__s| __s.d));
+        field!(this, d).write(field!(_a0, d).read());
     }
 }
 impl Destructible for D {
@@ -1002,7 +1002,7 @@ impl E {
         if __complete {
             A::constructor_2(
                 this.clone().with(|__s| __s.__vbase_ptr.clone()),
-                LvalueRef::bind(_a0.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(_a0, __vbase_ptr).cloned()),
             );
         }
         (field_ptr!((field_ptr!(this, __base)), __vbase_ptr))
@@ -1018,7 +1018,7 @@ impl E {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&E::__VTABLE_0));
         field!(field!(field!(this, __base), __base_1), __vptr).write(VPtr::new(&E::__VTABLE_1));
-        field!(this, e).write(_a0.with(|__s| __s.e));
+        field!(this, e).write(field!(_a0, e).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<E>) {
         Self::constructor_3_base(this, true, _a0)
@@ -1102,17 +1102,17 @@ fn main_0() -> i32 {
         let a: Ptr<A> = { (*d.borrow()).__vbase_ptr.clone() };
         printf!(
             b"\n%d %d %d %d %d\n",
-            { (*b.with(|__s| __s.__vbase_ptr.clone()).upgrade().deref()).a },
-            { (*c.with(|__s| __s.__vbase_ptr.clone()).upgrade().deref()).a },
-            a.with(|__s| __s.a),
+            { (*field!(b, __vbase_ptr).cloned().upgrade().deref()).a },
+            { (*field!(c, __vbase_ptr).cloned().upgrade().deref()).a },
+            field!(a, a).read(),
             ({ use_0(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) }),
             ({ C::h_virtual(LvalueRef::bind((c).clone()),) })
         );
-        field!(b.with(|__s| __s.__vbase_ptr.clone()), a).write(9);
+        field!(field!(b, __vbase_ptr).cloned(), a).write(9);
         printf!(
             b"%d %d\n",
-            { (*c.with(|__s| __s.__vbase_ptr.clone()).upgrade().deref()).a },
-            (({ (field_ptr!(c.with(|__s| __s.__vbase_ptr.clone()), a)) } == { (field_ptr!(a, a)) })
+            { (*field!(c, __vbase_ptr).cloned().upgrade().deref()).a },
+            (({ (field_ptr!(field!(c, __vbase_ptr).cloned(), a)) } == { (field_ptr!(a, a)) })
                 as i32)
         );
     }
@@ -1175,9 +1175,9 @@ fn main_0() -> i32 {
         };
         printf!(
             b"%d %d %d\n",
-            c.with(|__s| __s.c),
-            b.with(|__s| __s.b),
-            e.with(|__s| __s.e)
+            field!(c, c).read(),
+            field!(b, b).read(),
+            field!(e, e).read()
         );
         {
             let __p = (p).clone();

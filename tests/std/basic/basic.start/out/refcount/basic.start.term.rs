@@ -23,13 +23,13 @@ impl Tracker {
     }
     pub fn touch(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        printf!(b"touch %d\n", this.with(|__s| __s.tag));
+        printf!(b"touch %d\n", field!(this, tag).read());
     }
 }
 impl Destructible for Tracker {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"destroy %d\n", this.with(|__s| __s.tag));
+        printf!(b"destroy %d\n", field!(this, tag).read());
     }
 }
 #[derive(TypeTraits)]
@@ -118,10 +118,7 @@ thread_local!(
             let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Tracker::constructor_1(
                 __v.as_pointer(),
-                (({ local_static_during_global_init_4() })
-                    .const_cast()
-                    .with(|__s| __s.tag)
-                    + 1),
+                (field!(({ local_static_during_global_init_4() }).const_cast(), tag).read() + 1),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));

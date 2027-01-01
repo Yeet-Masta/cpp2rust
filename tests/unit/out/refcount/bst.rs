@@ -64,17 +64,17 @@ pub struct std_unique_ptr_node_t__std_default_delete_node_t__ {
 impl std_unique_ptr_node_t__std_default_delete_node_t__ {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<node_t> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+        return LvalueRef::bind(field!(field!(this, data_), pointer_).cloned());
     }
 }
 impl Destructible for std_unique_ptr_node_t__std_default_delete_node_t__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_node_t_ptr__std_default_delete_node_t___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -107,15 +107,14 @@ pub struct node_t {
     pub value: i32,
 }
 pub fn find_1(mut node: Ptr<node_t>, mut value: i32) -> Ptr<node_t> {
-    if ({ value } < { node.with(|__s| __s.value) })
-        && (!((node.with(|__s| __s.left.clone())).is_null()))
+    if ({ value } < { field!(node, value).read() }) && (!((field!(node, left).cloned()).is_null()))
     {
-        return ({ find_1(node.with(|__s| __s.left.clone()), value) });
-    } else if ({ value } > { node.with(|__s| __s.value) })
-        && (!((node.with(|__s| __s.right.clone())).is_null()))
+        return ({ find_1(field!(node, left).cloned(), value) });
+    } else if ({ value } > { field!(node, value).read() })
+        && (!((field!(node, right).cloned()).is_null()))
     {
-        return ({ find_1(node.with(|__s| __s.right.clone()), value) });
-    } else if ({ value } == { node.with(|__s| __s.value) }) {
+        return ({ find_1(field!(node, right).cloned(), value) });
+    } else if ({ value } == { field!(node, value).read() }) {
         return node;
     }
     return Ptr::<node_t>::null();
@@ -124,11 +123,11 @@ pub fn insert_2(mut node: Ptr<node_t>, mut new_node: Ptr<node_t>) -> Ptr<node_t>
     if (node).is_null() {
         return new_node;
     }
-    if ({ new_node.with(|__s| __s.value) } < { node.with(|__s| __s.value) }) {
-        let __rhs = ({ insert_2(node.with(|__s| __s.left.clone()), (new_node).clone()) });
+    if ({ field!(new_node, value).read() } < { field!(node, value).read() }) {
+        let __rhs = ({ insert_2(field!(node, left).cloned(), (new_node).clone()) });
         field!(node, left).write(__rhs);
-    } else if ({ new_node.with(|__s| __s.value) } > { node.with(|__s| __s.value) }) {
-        let __rhs = ({ insert_2(node.with(|__s| __s.right.clone()), (new_node).clone()) });
+    } else if ({ field!(new_node, value).read() } > { field!(node, value).read() }) {
+        let __rhs = ({ insert_2(field!(node, right).cloned(), (new_node).clone()) });
         field!(node, right).write(__rhs);
     }
     return node;
@@ -274,11 +273,11 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ((({ find_1((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
-            && (({ find_1((ptr1).clone(), 1,) }).with(|__s| __s.value) == 1)
-            && (({ find_1((ptr1).clone(), 2,) }).with(|__s| __s.value) == 2)
-            && (({ find_1((ptr1).clone(), 3,) }).with(|__s| __s.value) == 3)
-            && (({ find_1((ptr1).clone(), 4,) }).with(|__s| __s.value) == 4)
+        ((field!(({ find_1((ptr1).clone(), 0,) }), value).read() == 0)
+            && (field!(({ find_1((ptr1).clone(), 1,) }), value).read() == 1)
+            && (field!(({ find_1((ptr1).clone(), 2,) }), value).read() == 2)
+            && (field!(({ find_1((ptr1).clone(), 3,) }), value).read() == 3)
+            && (field!(({ find_1((ptr1).clone(), 4,) }), value).read() == 4)
             && (({ find_1((ptr1).clone(), 5,) }).is_null()))
     );
     return 0;

@@ -27,7 +27,7 @@ impl p4_2_elements_from_initializer_clauses_S {
         other: LvalueRef<Const<p4_2_elements_from_initializer_clauses_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -96,7 +96,7 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
         _a0: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Mixed>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, number).write(_a0.with(|__s| __s.number));
+        field!(this, number).write(field!(_a0, number).read());
         p4_2_elements_from_initializer_clauses_S::constructor_2(
             field_ptr!(this, object),
             LvalueRef::bind(field_ptr!(_a0, object)),
@@ -237,7 +237,9 @@ pub fn make_braced_2(__return: Ptr<p4_2_elements_from_initializer_clauses_Pair>,
 }
 pub fn sum_3(pair: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Pair>>) -> i32 {
     let pair = pair.const_cast();
-    return ({ pair.with(|__s| __s.first.value) } + { pair.with(|__s| __s.second.value) });
+    return ({ field!(field!(pair, first), value).read() } + {
+        field!(field!(pair, second), value).read()
+    });
 }
 pub fn test_4() {
     object!(
@@ -289,17 +291,23 @@ pub fn test_4() {
     {
         temporary!(__tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(__tmp_0, {
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    field_ptr!(__tmp_0.as_pointer(), first),
-                    9,
-                );
-                p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    field_ptr!(__tmp_0.as_pointer(), second),
-                    10,
-                );
-            })
-            .with(|__s| __s.second.value)
+            (field!(
+                field!(
+                    temporary!(__tmp_0, {
+                        p4_2_elements_from_initializer_clauses_S::constructor_1(
+                            field_ptr!(__tmp_0.as_pointer(), first),
+                            9,
+                        );
+                        p4_2_elements_from_initializer_clauses_S::constructor_1(
+                            field_ptr!(__tmp_0.as_pointer(), second),
+                            10,
+                        );
+                    }),
+                    second
+                ),
+                value
+            )
+            .read()
                 == 10)
         )
     };
@@ -430,7 +438,7 @@ pub fn test_4() {
         };
         __p
     };
-    assert!((allocated.with(|__s| __s.second.value) == 28));
+    assert!((field!(field!(allocated, second), value).read() == 28));
     allocated.delete();
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
 }
@@ -455,7 +463,7 @@ impl p4_2_array_elements_from_initializer_clauses_S {
         other: LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
         (*copies_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -552,7 +560,7 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
     }
 }
 pub fn second_of_6(items: Ptr<p4_2_array_elements_from_initializer_clauses_S>) -> i32 {
-    return elem!(items, 1).with(|__s| __s.value);
+    return field!(elem!(items, 1), value).read();
 }
 pub fn test_7() {
     let items: Value<Box<[p4_2_array_elements_from_initializer_clauses_S]>> = Rc::new(
@@ -658,8 +666,8 @@ pub fn test_7() {
             };
         }
     );
-    assert!((array_elem!(holder.as_pointer(), items, 0).with(|__s| __s.value) == 13));
-    assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 14));
+    assert!((field!(array_elem!(holder.as_pointer(), items, 0), value).read() == 13));
+    assert!((field!(array_elem!(holder.as_pointer(), items, 1), value).read() == 14));
     {
         temporary!(__tmp_5: Value<Box<[ p4_2_array_elements_from_initializer_clauses_S ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
@@ -701,7 +709,7 @@ impl p5_2_remaining_elements_from_empty_list_S {
         other: LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
         (*copies_8.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

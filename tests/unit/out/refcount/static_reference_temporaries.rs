@@ -518,26 +518,26 @@ impl std_error_condition {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_);
+        return field!(this, value_).read();
     }
     pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+        return LvalueRef::bind(field!(this, category_).cloned());
     }
     pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         ({
             std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                LvalueRef::bind(field!(this, category_).cloned()),
                 __return.clone(),
-                this.with(|__s| __s.value_),
+                field!(this, value_).read(),
             )
         });
         return;
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
+        return (field!(this, value_).read() != 0);
     }
 }
 impl Default for std_error_condition {
@@ -597,18 +597,18 @@ impl std_error_code {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_);
+        return field!(this, value_).read();
     }
     pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+        return LvalueRef::bind(field!(this, category_).cloned());
     }
     pub fn default_error_condition(this: LvalueRef<Const<Self>>) -> std_error_condition {
         let this = this.const_cast();
         return ({
             std_error_category::default_error_condition_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
-                this.with(|__s| __s.value_),
+                LvalueRef::bind(field!(this, category_).cloned()),
+                field!(this, value_).read(),
             )
         });
     }
@@ -616,16 +616,16 @@ impl std_error_code {
         let this = this.const_cast();
         ({
             std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                LvalueRef::bind(field!(this, category_).cloned()),
                 __return.clone(),
-                this.with(|__s| __s.value_),
+                field!(this, value_).read(),
             )
         });
         return;
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
+        return (field!(this, value_).read() != 0);
     }
 }
 impl Default for std_error_code {
@@ -1379,7 +1379,7 @@ impl std_system_error {
         });
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write(_a0.with(|__s| __s.code_.clone()));
+        field!(this, code_).write(field!(_a0, code_).cloned());
     }
     pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
         let _a0 = _a0.as_pointer();
@@ -1505,15 +1505,15 @@ pub struct std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___c
 impl std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ {
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_thread_main> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<std___cpp2rust_thread_main> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<std___cpp2rust_thread_main> {
         let this = this.as_pointer();
-        let mut p: Ptr<std___cpp2rust_thread_main> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<std___cpp2rust_thread_main> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<std___cpp2rust_thread_main>::null());
         return p;
     }
@@ -1524,9 +1524,9 @@ impl Destructible
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
-                std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_std___cpp2rust_thread_main_ptr__std_default_delete_std___cpp2rust_thread_main___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<std___cpp2rust_thread_main>::null());
@@ -1755,7 +1755,7 @@ impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_1
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__::__VTABLE_0));
         field!(this, f_).write((*_a0.upgrade().deref()).f_.copy_from());
-        field!(this, args_).write(_a0.with(|__s| __s.args_));
+        field!(this, args_).write(field!(_a0, args_).read());
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -1875,7 +1875,7 @@ impl std_thread {
     }
     pub fn joinable(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !({ operator_eq_8(this.with(|__s| __s.id_), <std_thread_id>::default()) });
+        return !({ operator_eq_8(field!(this, id_).read(), <std_thread_id>::default()) });
     }
     pub fn join(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -1883,7 +1883,7 @@ impl std_thread {
             __cpp2rust_check_thread_6(
                 if ({ std_thread::joinable(LvalueRef::bind(this.clone())) }) {
                     libcc2rs::c_pthread_join(
-                        (this.with(|__s| __s.id_.thread_)),
+                        (field!(field!(this, id_), thread_).read()),
                         (Ptr::<AnyPtr>::null()),
                     )
                 } else {
@@ -1899,7 +1899,7 @@ impl std_thread {
         ({
             __cpp2rust_check_thread_6(
                 if ({ std_thread::joinable(LvalueRef::bind(this.clone())) }) {
-                    libcc2rs::c_pthread_detach((this.with(|__s| __s.id_.thread_)))
+                    libcc2rs::c_pthread_detach((field!(field!(this, id_), thread_).read()))
                 } else {
                     libc::EINVAL
                 },
@@ -1910,11 +1910,11 @@ impl std_thread {
     }
     pub fn get_id(this: LvalueRef<Const<Self>>) -> std_thread_id {
         let this = this.const_cast();
-        return this.with(|__s| __s.id_);
+        return field!(this, id_).read();
     }
     pub fn native_handle(this: LvalueRef<Self>) -> u64 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.id_.thread_);
+        return field!(field!(this, id_), thread_).read();
     }
     pub fn hardware_concurrency() -> u32 {
         return ((libcc2rs::c_sysconf(((84_u32) as i32))) as u32);
@@ -2182,7 +2182,7 @@ impl D {
     }
     pub fn n(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) + ((((*this.upgrade().deref()).s).len() - 1) as i32));
+        return (field!(this, v).read() + ((((*this.upgrade().deref()).s).len() - 1) as i32));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<D>>) {
         let _a0 = _a0.const_cast();
@@ -2197,7 +2197,7 @@ impl D {
             }
         });
         field!(field!(this, __base), __vptr).write(VPtr::new(&D::__VTABLE_0));
-        field!(this, v).write(_a0.with(|__s| __s.v));
+        field!(this, v).write(field!(_a0, v).read());
         field!(this, s).write(((*_a0.upgrade().deref()).s).clone());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -2214,7 +2214,7 @@ impl Destructible for D {
         field!(field!(this, __base), __vptr).write(VPtr::new(&D::__VTABLE_0));
         printf!(
             b"~D%d %s\n",
-            this.with(|__s| __s.v),
+            field!(this, v).read(),
             (field_ref!(this, s).decay())
         );
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));

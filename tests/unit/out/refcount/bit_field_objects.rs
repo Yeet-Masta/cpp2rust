@@ -68,17 +68,17 @@ pub struct std_unique_ptr_Agg__std_default_delete_Agg__ {
 impl std_unique_ptr_Agg__std_default_delete_Agg__ {
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Agg> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
 }
 impl Destructible for std_unique_ptr_Agg__std_default_delete_Agg__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -315,8 +315,8 @@ impl Cmp {
         {
             let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                    &(this.with(|__s| __s.a) as i32),
-                    &(_a0.with(|__s| __s.a) as i32),
+                    &(field!(this, a).read() as i32),
+                    &(field!(_a0, a).read() as i32),
                 )),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -326,7 +326,7 @@ impl Cmp {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.b)), &(_a0.with(|__s| __s.b))),
+                    std::cmp::Ord::cmp(&(field!(this, b).read()), &(field!(_a0, b).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -337,8 +337,8 @@ impl Cmp {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ (this.with(|__s| __s.a) as i32) } == { (_a0.with(|__s| __s.a) as i32) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+        return ({ (field!(this, a).read() as i32) } == { (field!(_a0, a).read() as i32) })
+            && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
 libcc2rs::shared_static!(
@@ -390,9 +390,11 @@ fn main_0() -> i32 {
     {
         match (
             {
-                (((({ pick_2(LvalueRef::bind(i.as_pointer())) })
-                    .as_pointer()
-                    .with(|__s| __s.id) as i32)
+                (((field!(
+                    ({ pick_2(LvalueRef::bind(i.as_pointer()),) }).as_pointer(),
+                    id
+                )
+                .read() as i32)
                     + 1) as u32)
             },
             { ({ pick_2(LvalueRef::bind(i.as_pointer())) }).as_pointer() },
@@ -470,18 +472,24 @@ fn main_0() -> i32 {
             t
         )
         .decay()),
-        (({
-            std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
-                p.as_pointer(),
-            ))
-        })
-        .with(|__s| __s.a) as i32),
-        (({
-            std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
-                p.as_pointer(),
-            ))
-        })
-        .with(|__s| __s.b) as i32)
+        (field!(
+            ({
+                std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
+                    p.as_pointer(),
+                ))
+            }),
+            a
+        )
+        .read() as i32),
+        (field!(
+            ({
+                std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
+                    p.as_pointer(),
+                ))
+            }),
+            b
+        )
+        .read() as i32)
     );
     let o: Value<Outer> = Rc::new(RefCell::new(Outer {
         k: 1,
@@ -522,9 +530,9 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %d %zu\n",
-        (array_elem!(o.as_pointer(), in_, 0).with(|__s| __s.p) as i32),
-        (array_elem!(o.as_pointer(), in_, 1).with(|__s| __s.q) as i32),
-        (array_elem!(o.as_pointer(), in_, 1).with(|__s| __s.p) as i32),
+        (field!(array_elem!(o.as_pointer(), in_, 0), p).read() as i32),
+        (field!(array_elem!(o.as_pointer(), in_, 1), q).read() as i32),
+        (field!(array_elem!(o.as_pointer(), in_, 1), p).read() as i32),
         24usize
     );
     printf!(b"%zu %zu %zu %zu\n", 8usize, 4usize, 24usize, 4usize);
@@ -622,8 +630,8 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%u %d\n",
-        ((v).element((1_usize)).with(|__s| __s.id) as i32),
-        (v).element((0_usize)).with(|__s| __s.prio)
+        (field!((v).element((1_usize)), id).read() as i32),
+        field!((v).element((0_usize)), prio).read()
     );
     let f: Value<FnPtr<fn() -> u32>> = Rc::new(RefCell::new(lambda!(
         {

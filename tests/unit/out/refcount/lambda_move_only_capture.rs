@@ -19,7 +19,7 @@ impl Owner {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Owner>) {
         let o = o.as_pointer();
-        field!(this, p).write(o.with(|__s| __s.p.clone()));
+        field!(this, p).write(field!(o, p).cloned());
         field!(o, p).write(Ptr::<i32>::null());
     }
     pub fn take(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
@@ -42,7 +42,7 @@ impl Owner {
 impl Destructible for Owner {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.p.clone()).delete();
+        field!(this, p).cloned().delete();
     }
 }
 pub fn main() {

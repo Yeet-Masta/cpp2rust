@@ -22,7 +22,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -38,7 +38,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -79,8 +79,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -109,12 +109,12 @@ pub struct std_function_int__int__ {
 impl std_function_int__int__ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut args: i32) -> i32 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_int__int_::call_virtual(
-                LvalueRef::bind(this.with(|__s| __s.callable_.clone())),
+                LvalueRef::bind(field!(this, callable_).cloned()),
                 args,
             )
         });
@@ -128,7 +128,7 @@ impl std_function_int__int__ {
         let mut callable: Ptr<std___cpp2rust_callable_base_int__int_> =
             ({ std_function_int__int__::make_17_struct_Tag(RvalueRef::bind((f).clone())) });
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -142,7 +142,7 @@ impl std_function_int__int__ {
         let this = this.as_pointer();
         {
             let mut found: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_> = {
-                let __p = this.with(|__s| __s.callable_.clone());
+                let __p = field!(this, callable_).cloned();
                 if __p.is_null() {
                     Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null()
                 } else {
@@ -173,7 +173,7 @@ impl std_function_int__int__ {
         let this = this.as_pointer();
         {
             let mut found: Ptr<std___cpp2rust_callable_Tag__int__int_> = {
-                let __p = this.with(|__s| __s.callable_.clone());
+                let __p = field!(this, callable_).cloned();
                 if __p.is_null() {
                     Ptr::<std___cpp2rust_callable_Tag__int__int_>::null()
                 } else {
@@ -230,7 +230,7 @@ impl Destructible for std_function_int__int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -543,7 +543,7 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
     pub fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this = this.as_pointer();
         {
-            return ({ this.with(|__s| __s.f_.clone()).call(args) });
+            return ({ field!(this, f_).cloned().call(args) });
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -574,7 +574,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__ptr__int___int__int_::__VTABLE_0,
         ));
-        field!(this, f_).write(_a0.with(|__s| __s.f_.clone()));
+        field!(this, f_).write(field!(_a0, f_).cloned());
     }
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -794,7 +794,7 @@ impl std___cpp2rust_callable_Tag__int__int_ {
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___cpp2rust_callable_Tag__int__int_::__VTABLE_0,
         ));
-        field!(this, f_).write(_a0.with(|__s| __s.f_));
+        field!(this, f_).write(field!(_a0, f_).read());
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_callable_Tag__int__int_>) {
         let _a0 = _a0.as_pointer();
@@ -854,21 +854,21 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     fn __length(mut chars: Ptr<i8>) -> usize {
         let mut n: usize = 0_usize;
@@ -976,7 +976,7 @@ pub fn operator_shl_8(
     let stream = stream.as_pointer();
     let put = put.const_cast();
     let format: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = (put.with(|__s| __s.format.clone())).to_c_bytes();
+        let mut __bytes = (field!(put, format).cloned()).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -998,7 +998,7 @@ pub fn operator_shl_8(
         let mut __tmp_4 = { (text.decay().offset(0_usize)) };
         let mut __tmp_5 = { ((*text.borrow()).len() - 1) };
         let mut __tmp_6 = { (format.decay()) };
-        let __dt = (put.with(|__s| __s.time.clone())).with(|__tm| __tm.to_civil());
+        let __dt = (field!(put, time).cloned()).with(|__tm| __tm.to_civil());
         let __text = match __dt {
             Ok(__d) => (__tmp_6).with_c_bytes(|__fmt| {
                 __fmt
@@ -1033,7 +1033,7 @@ pub fn operator_shl_8(
             let mut __tmp_8 = { (text.decay().offset(0_usize)) };
             let mut __tmp_9 = { ((*text.borrow()).len() - 1) };
             let mut __tmp_10 = { (format.decay()) };
-            let __dt = (put.with(|__s| __s.time.clone())).with(|__tm| __tm.to_civil());
+            let __dt = (field!(put, time).cloned()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => (__tmp_10).with_c_bytes(|__fmt| {
                     __fmt
@@ -1219,7 +1219,7 @@ impl std___cpp2rust_time_reader {
                 if (libcc2rs::ctype::isspace((((format.read()) as u8) as i32)) != 0) {
                     ({
                         __cpp2rust_skip_spaces_10(LvalueRef::bind(
-                            (this.with(|__s| __s.stream.clone())).clone(),
+                            (field!(this, stream).cloned()).clone(),
                         ))
                     });
                     break 'for_body;
@@ -1227,15 +1227,16 @@ impl std___cpp2rust_time_reader {
                 if (((format.read()) as i32) != (('%' as i8) as i32)) {
                     if ({
                         libcc2rs::ctype::tolower(
-                            (this
-                                .with(|__s| __s.stream.clone())
+                            (field!(this, stream)
+                                .cloned()
                                 .with_mut(|__v: &mut Stream| __v.peek())),
                         )
                     } != { libcc2rs::ctype::tolower((((format.read()) as u8) as i32)) })
                     {
                         return false;
                     }
-                    this.with(|__s| __s.stream.clone())
+                    field!(this, stream)
+                        .cloned()
                         .with_mut(|__v: &mut Stream| __v.get());
                     break 'for_body;
                 }
@@ -1250,13 +1251,10 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('a' as i8) as i32) || __v == (('A' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_name_12(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 days_14.with(|v| v.decay()),
                                 7,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_wday
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_wday)),
                             )
                         });
                         break;
@@ -1267,13 +1265,10 @@ impl std___cpp2rust_time_reader {
                     {
                         good = ({
                             __cpp2rust_get_name_12(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 months_13.with(|v| v.decay()),
                                 12,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_mon
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_mon)),
                             )
                         });
                         break;
@@ -1290,19 +1285,16 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('d' as i8) as i32) || __v == (('e' as i8) as i32) => {
                         ({
                             __cpp2rust_skip_spaces_10(LvalueRef::bind(
-                                (this.with(|__s| __s.stream.clone())).clone(),
+                                (field!(this, stream).cloned()).clone(),
                             ))
                         });
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 1,
                                 31,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_mday
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_mday)),
                             )
                         });
                         break;
@@ -1328,14 +1320,11 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('H' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 0,
                                 23,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_hour
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_hour)),
                             )
                         });
                         field!(this, half_day).write(false);
@@ -1344,14 +1333,14 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('I' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 1,
                                 12,
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         });
-                        field!(this.with(|__s| __s.time.clone()), tm_hour)
+                        field!(field!(this, time).cloned(), tm_hour)
                             .write({ ((*value.borrow()) % 12) });
                         field!(this, half_day).write(true);
                         break;
@@ -1359,42 +1348,39 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('j' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 3,
                                 1,
                                 366,
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         });
-                        field!(this.with(|__s| __s.time.clone()), tm_yday)
+                        field!(field!(this, time).cloned(), tm_yday)
                             .write({ ((*value.borrow()) - 1) });
                         break;
                     }
                     __v if __v == (('m' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 1,
                                 12,
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         });
-                        field!(this.with(|__s| __s.time.clone()), tm_mon)
+                        field!(field!(this, time).cloned(), tm_mon)
                             .write({ ((*value.borrow()) - 1) });
                         break;
                     }
                     __v if __v == (('M' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 0,
                                 59,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_min
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_min)),
                             )
                         });
                         break;
@@ -1402,7 +1388,7 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('n' as i8) as i32) || __v == (('t' as i8) as i32) => {
                         ({
                             __cpp2rust_skip_spaces_10(LvalueRef::bind(
-                                (this.with(|__s| __s.stream.clone())).clone(),
+                                (field!(this, stream).cloned()).clone(),
                             ))
                         });
                         break;
@@ -1410,7 +1396,7 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('p' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_name_12(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 halves_15.with(|v| v.decay()),
                                 2,
                                 LvalueRef::bind(value.as_pointer()),
@@ -1440,14 +1426,11 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('S' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 0,
                                 60,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_sec
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_sec)),
                             )
                         });
                         break;
@@ -1464,14 +1447,11 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('w' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 1,
                                 0,
                                 6,
-                                LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.time.clone()),
-                                    tm_wday
-                                )),
+                                LvalueRef::bind(field_ptr!(field!(this, time).cloned(), tm_wday)),
                             )
                         });
                         break;
@@ -1479,14 +1459,14 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('y' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 2,
                                 0,
                                 99,
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         });
-                        field!(this.with(|__s| __s.time.clone()), tm_year).write({
+                        field!(field!(this, time).cloned(), tm_year).write({
                             if ((*value.borrow()) < 69) {
                                 ((*value.borrow()) + 100)
                             } else {
@@ -1498,23 +1478,24 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('Y' as i8) as i32) => {
                         good = ({
                             __cpp2rust_get_number_11(
-                                LvalueRef::bind((this.with(|__s| __s.stream.clone())).clone()),
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
                                 4,
                                 0,
                                 9999,
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         });
-                        field!(this.with(|__s| __s.time.clone()), tm_year)
+                        field!(field!(this, time).cloned(), tm_year)
                             .write({ ((*value.borrow()) - 1900) });
                         break;
                     }
                     __v if __v == (('%' as i8) as i32) => {
-                        good = (this
-                            .with(|__s| __s.stream.clone())
+                        good = (field!(this, stream)
+                            .cloned()
                             .with_mut(|__v: &mut Stream| __v.peek())
                             == (('%' as i8) as i32));
-                        this.with(|__s| __s.stream.clone())
+                        field!(this, stream)
+                            .cloned()
                             .with_mut(|__v: &mut Stream| __v.get());
                         break;
                     }
@@ -1548,18 +1529,18 @@ pub fn operator_shr_16(
         reader,
         std___cpp2rust_time_reader::constructor_1(
             LvalueRef::bind((stream).clone()),
-            LvalueRef::bind(get.with(|__s| __s.time.clone()))
+            LvalueRef::bind(field!(get, time).cloned())
         )
     );
     let mut good: bool = ({
         std___cpp2rust_time_reader::read(
             LvalueRef::bind(reader.as_pointer()),
-            get.with(|__s| __s.format.clone()),
+            field!(get, format).cloned(),
         )
     });
     if ({ (*reader.borrow()).half_day }) && ({ (*reader.borrow()).afternoon }) {
         {
-            field!(get.with(|__s| __s.time.clone()), tm_hour).with_mut(|__v| *__v = *__v + 12)
+            field!(field!(get, time).cloned(), tm_hour).with_mut(|__v| *__v = *__v + 12)
         };
     }
     if !(good) {
@@ -1704,9 +1685,9 @@ pub fn operator_shl_19(
     ({
         __cpp2rust_put_quoted_17(
             LvalueRef::bind((stream).clone()),
-            LvalueRef::bind(quoted.with(|__s| __s.string.clone())),
-            quoted.with(|__s| __s.delimiter),
-            quoted.with(|__s| __s.escape),
+            LvalueRef::bind(field!(quoted, string).cloned()),
+            field!(quoted, delimiter).read(),
+            field!(quoted, escape).read(),
         )
     });
     return LvalueRef::bind((stream).clone());
@@ -1722,17 +1703,17 @@ pub fn operator_shr_20(
     }
     if (!((*stream.upgrade().deref()).is_good()))
         || ({ stream.with_mut(|__v: &mut Stream| __v.peek()) } != {
-            (quoted.with(|__s| __s.delimiter) as i32)
+            (field!(quoted, delimiter).read() as i32)
         })
     {
-        quoted.with(|__s| __s.string.clone()).with_mut(|__b0| {
+        field!(quoted, string).cloned().with_mut(|__b0| {
             stream.with_mut(|__v: &mut Stream| __v.extract_string(__b0));
         });
         return LvalueRef::bind((stream).clone());
     }
     stream.with_mut(|__v: &mut Stream| __v.get());
     {
-        let mut __tmp_16 = { quoted.with(|__s| __s.string.clone()) };
+        let mut __tmp_16 = { field!(quoted, string).cloned() };
         __tmp_16.with_mut(|__b0| {
             (*__b0).clear();
             (*__b0).push(0)
@@ -1746,9 +1727,9 @@ pub fn operator_shr_20(
     .upgrade()
     .deref())
     .is_failed())
-        && ({ (c as i32) } != { (quoted.with(|__s| __s.delimiter) as i32) })
+        && ({ (c as i32) } != { (field!(quoted, delimiter).read() as i32) })
     {
-        if ({ (c as i32) } == { (quoted.with(|__s| __s.escape) as i32) })
+        if ({ (c as i32) } == { (field!(quoted, escape).read() as i32) })
             && ((*{
                 stream.with_mut(|__v: &mut Stream| __v.get_char((&mut c)));
                 (stream).clone()
@@ -1760,7 +1741,7 @@ pub fn operator_shr_20(
             break;
         }
         {
-            let mut __tmp_17 = { quoted.with(|__s| __s.string.clone()) };
+            let mut __tmp_17 = { field!(quoted, string).cloned() };
             let mut __tmp_18 = { c };
             __tmp_17.with_mut(|__b0| {
                 (*__b0).pop();
@@ -1796,7 +1777,7 @@ pub fn operator_shl_21(
         ({
             temporary!(
                 __tmp_19 = Rc::new(RefCell::new({
-                    let mut __bytes = (quoted.with(|__s| __s.string.clone())).to_c_bytes();
+                    let mut __bytes = (field!(quoted, string).cloned()).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
@@ -1804,8 +1785,8 @@ pub fn operator_shl_21(
             __cpp2rust_put_quoted_17(
                 LvalueRef::bind((stream).clone()),
                 LvalueRef::bind(__tmp_19.as_pointer()),
-                quoted.with(|__s| __s.delimiter),
-                quoted.with(|__s| __s.escape),
+                field!(quoted, delimiter).read(),
+                field!(quoted, escape).read(),
             )
         })
     };
@@ -1874,8 +1855,8 @@ pub fn operator_shl_24(
         __cpp2rust_put_quoted_18(
             LvalueRef::bind((stream).clone()),
             LvalueRef::bind(field_ptr!(quoted, string)),
-            quoted.with(|__s| __s.delimiter),
-            quoted.with(|__s| __s.escape),
+            field!(quoted, delimiter).read(),
+            field!(quoted, escape).read(),
         )
     });
     return LvalueRef::bind((stream).clone());
@@ -1939,7 +1920,7 @@ pub struct Tag_ {
 impl Tag_ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = this.const_cast();
-        return (x + this.with(|__s| __s.v));
+        return (x + field!(this, v).read());
     }
 }
 pub fn main() {
@@ -2618,8 +2599,13 @@ fn main_0() -> i32 {
                 libcc2rs::cout()
             },
             {
-                ({ std_function_int__int__::target_16_struct_Tag(LvalueRef::bind((cf).clone())) })
-                    .with(|__s| __s.v)
+                field!(
+                    ({
+                        std_function_int__int__::target_16_struct_Tag(LvalueRef::bind((cf).clone()))
+                    }),
+                    v
+                )
+                .read()
             },
         ) {
             (__tmp_69, mut __tmp_71) => {
@@ -2741,7 +2727,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

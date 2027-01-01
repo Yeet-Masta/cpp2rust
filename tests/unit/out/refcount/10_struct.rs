@@ -33,13 +33,13 @@ pub struct Graph {
 impl Graph {
     pub fn push(this: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
         let this = this.const_cast();
-        elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
+        elem!(field!(this, adj).cloned(), src).write(Ptr::alloc(GraphNode {
             dst: dst,
-            next: (elem!(this.with(|__s| __s.adj.clone()), src).read()),
+            next: (elem!(field!(this, adj).cloned(), src).read()),
         }));
-        elem!(this.with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
+        elem!(field!(this, adj).cloned(), dst).write(Ptr::alloc(GraphNode {
             dst: src,
-            next: (elem!(this.with(|__s| __s.adj.clone()), dst).read()),
+            next: (elem!(field!(this, adj).cloned(), dst).read()),
         }));
     }
 }

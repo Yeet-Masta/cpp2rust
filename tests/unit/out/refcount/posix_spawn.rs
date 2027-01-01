@@ -204,7 +204,7 @@ pub fn sigismember_6(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
-    return ((({ (array_elem!(set, __val, 0).read()) } >> { (sig - 1) }) & 1_u64) as i32);
+    return ((({ array_elem!(set, __val, 0).read() } >> { (sig - 1) }) & 1_u64) as i32);
 }
 pub fn pthread_sigmask_7(
     mut how: i32,
@@ -216,7 +216,7 @@ pub fn pthread_sigmask_7(
         let (__mask, __error) = libcc2rs::signal_mask(
             (if !(set).is_null() { how } else { -1_i32 }),
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),
@@ -244,12 +244,12 @@ pub fn sigprocmask_8(
 }
 pub fn sigaction_9(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
-        act.with(|__s| __s.sa_flags)
+        field!(act, sa_flags).read()
     } else {
         0
     }));
     let mask: Value<u64> = Rc::new(RefCell::new(if !(act).is_null() {
-        (array_elem!(field_ptr!(act, sa_mask), __val, 0).read())
+        array_elem!(field_ptr!(act, sa_mask), __val, 0).read()
     } else {
         0_u64
     }));
@@ -263,7 +263,7 @@ pub fn sigaction_9(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
             __cpp2rust_actions_1.with(|rc| rc.borrow()[__idx0].clone())
         });
     }
-    if ((!(act).is_null()) && ((act.with(|__s| __s.sa_flags) & 4) != 0)) {
+    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
         if ((sig > 0) && (sig < 65)) {
             (*__cpp2rust_actions_1.with(Value::clone).borrow_mut())[(sig) as usize] =
                 (anon_0::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
@@ -377,7 +377,7 @@ pub fn posix_spawnattr_getflags_13(
     mut attr: Ptr<posix_spawnattr_t_struct>,
     mut flags: Ptr<i16>,
 ) -> i32 {
-    flags.write(attr.with(|__s| __s.__flags));
+    flags.write(field!(attr, __flags).read());
     return 0;
 }
 pub fn posix_spawnattr_setflags_14(mut attr: Ptr<posix_spawnattr_t_struct>, mut flags: i16) -> i32 {
@@ -407,18 +407,17 @@ pub fn posix_spawn_file_actions_destroy_17(
 ) -> i32 {
     {
         let mut i: i32 = 0;
-        'loop_: while ({ i } < { actions.with(|__s| __s.__used) }) {
+        'loop_: while ({ i } < { field!(actions, __used).read() }) {
             'for_body: {
                 libcc2rs::c_free(
-                    ((elem!(actions.with(|__s| __s.__actions.clone()), i)
-                        .with(|__s| __s.__path.clone()))
-                    .to_any()),
+                    ((field!(elem!(field!(actions, __actions).cloned(), i), __path).cloned())
+                        .to_any()),
                 );
             }
             i.prefix_inc();
         }
     }
-    libcc2rs::c_free(((actions.with(|__s| __s.__actions.clone())).to_any()));
+    libcc2rs::c_free(((field!(actions, __actions).cloned()).to_any()));
     return 0;
 }
 pub fn __cpp2rust_add_action_18(
@@ -433,8 +432,8 @@ pub fn __cpp2rust_add_action_18(
     if ((fd < 0) || (new_fd < 0)) {
         return libc::EBADF;
     }
-    if ({ actions.with(|__s| __s.__used) } == { actions.with(|__s| __s.__allocated) }) {
-        let mut count: i32 = (actions.with(|__s| __s.__allocated) + 8);
+    if ({ field!(actions, __used).read() } == { field!(actions, __allocated).read() }) {
+        let mut count: i32 = (field!(actions, __allocated).read() + 8);
         let mut larger: Ptr<__spawn_action> =
             libcc2rs::c_calloc((count as usize), (32usize)).reinterpret_cast::<__spawn_action>();
         if !(!(larger).is_null()) {
@@ -442,15 +441,14 @@ pub fn __cpp2rust_add_action_18(
         }
         {
             let mut i: i32 = 0;
-            'loop_: while ({ i } < { actions.with(|__s| __s.__used) }) {
+            'loop_: while ({ i } < { field!(actions, __used).read() }) {
                 'for_body: {
-                    elem!(larger, i)
-                        .write(elem!(actions.with(|__s| __s.__actions.clone()), i).read());
+                    elem!(larger, i).write(elem!(field!(actions, __actions).cloned(), i).read());
                 }
                 i.prefix_inc();
             }
         }
-        libcc2rs::c_free(((actions.with(|__s| __s.__actions.clone())).to_any()));
+        libcc2rs::c_free(((field!(actions, __actions).cloned()).to_any()));
         field!(actions, __actions).write((larger).clone());
         field!(actions, __allocated).write(count);
     }
@@ -461,8 +459,8 @@ pub fn __cpp2rust_add_action_18(
             return libc::ENOMEM;
         }
     }
-    let mut action: Ptr<__spawn_action> = (actions
-        .with(|__s| __s.__actions.clone())
+    let mut action: Ptr<__spawn_action> = (field!(actions, __actions)
+        .cloned()
         .offset((field!(actions, __used).with_mut(|__v| __v.postfix_inc())) as isize));
     field!(action, __kind).write(kind);
     field!(action, __fd).write(fd);
@@ -521,14 +519,14 @@ pub fn posix_spawn_file_actions_addchdir_np_22(
     return ({ __cpp2rust_add_action_18(actions, (('C' as i32) as i8), 0, 0, path, 0, 0_u32) });
 }
 pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: Ptr<i32>) -> i32 {
-    let mut used: i32 = if ((action.with(|__s| __s.__kind) as i32) == ('d' as i32)) {
-        action.with(|__s| __s.__new_fd)
+    let mut used: i32 = if ((field!(action, __kind).read() as i32) == ('d' as i32)) {
+        field!(action, __new_fd).read()
     } else {
-        action.with(|__s| __s.__fd)
+        field!(action, __fd).read()
     };
     if (({ used } == { (status_fd.read()) })
-        && ((action.with(|__s| __s.__kind) as i32) != ('f' as i32))
-        && ((action.with(|__s| __s.__kind) as i32) != ('C' as i32)))
+        && ((field!(action, __kind).read() as i32) != ('f' as i32))
+        && ((field!(action, __kind).read() as i32) != ('C' as i32)))
     {
         let mut moved: i32 = libcc2rs::c_fcntl(
             (status_fd.read()),
@@ -542,20 +540,20 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
         status_fd.write(moved);
     }
     'switch: {
-        match { (action.with(|__s| __s.__kind) as i32) } {
+        match { (field!(action, __kind).read() as i32) } {
             __v if __v == ('o' as i32) => {
-                FdRegistry::close((action.with(|__s| __s.__fd)));
+                FdRegistry::close((field!(action, __fd).read()));
                 let mut fd: i32 = libcc2rs::c_openat(
                     ::libc::AT_FDCWD,
-                    (action.with(|__s| __s.__path.clone())),
-                    (action.with(|__s| __s.__flags)),
-                    &Box::<[VaArg]>::from([(action.with(|__s| __s.__mode)).into()]),
+                    (field!(action, __path).cloned()),
+                    (field!(action, __flags).read()),
+                    &Box::<[VaArg]>::from([(field!(action, __mode).read()).into()]),
                 );
                 if (fd < 0) {
                     return 0;
                 }
-                if ({ fd } != { action.with(|__s| __s.__fd) }) {
-                    if (libcc2rs::c_dup2((fd), (action.with(|__s| __s.__fd))) < 0) {
+                if ({ fd } != { field!(action, __fd).read() }) {
+                    if (libcc2rs::c_dup2((fd), (field!(action, __fd).read())) < 0) {
                         return 0;
                     }
                     FdRegistry::close((fd));
@@ -563,33 +561,33 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
                 return 1;
             }
             __v if __v == ('c' as i32) => {
-                FdRegistry::close((action.with(|__s| __s.__fd)));
+                FdRegistry::close((field!(action, __fd).read()));
                 return 1;
             }
             __v if __v == ('d' as i32) => {
-                if ({ action.with(|__s| __s.__fd) } == { action.with(|__s| __s.__new_fd) }) {
+                if ({ field!(action, __fd).read() } == { field!(action, __new_fd).read() }) {
                     let mut flags: i32 = libcc2rs::c_fcntl(
-                        (action.with(|__s| __s.__fd)),
+                        (field!(action, __fd).read()),
                         (1),
                         &Box::<[VaArg]>::from([]),
                     );
                     return (((flags >= 0)
                         && (libcc2rs::c_fcntl(
-                            (action.with(|__s| __s.__fd)),
+                            (field!(action, __fd).read()),
                             (2),
                             &Box::<[VaArg]>::from([(flags & !1).into()]),
                         ) == 0)) as i32);
                 }
                 return ((libcc2rs::c_dup2(
-                    (action.with(|__s| __s.__fd)),
-                    (action.with(|__s| __s.__new_fd)),
+                    (field!(action, __fd).read()),
+                    (field!(action, __new_fd).read()),
                 ) >= 0) as i32);
             }
             __v if __v == ('C' as i32) => {
-                return ((libcc2rs::c_chdir((action.with(|__s| __s.__path.clone()))) == 0) as i32);
+                return ((libcc2rs::c_chdir((field!(action, __path).cloned())) == 0) as i32);
             }
             __v if __v == ('f' as i32) => {
-                return ((({ fchdir_foreign(action.with(|__s| __s.__fd)) }) == 0) as i32);
+                return ((({ fchdir_foreign(field!(action, __fd).read()) }) == 0) as i32);
             }
             _ => {
                 let mut limit: i64 = libcc2rs::c_sysconf((4_i32));
@@ -597,7 +595,7 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
                     limit = 65536_i64;
                 }
                 {
-                    let mut fd: i32 = action.with(|__s| __s.__fd);
+                    let mut fd: i32 = field!(action, __fd).read();
                     'loop_: while ((fd as i64) < limit) {
                         'for_body: {
                             if ({ fd } != { (status_fd.read()) }) {
@@ -624,7 +622,7 @@ pub fn __cpp2rust_spawn_child_24(
 ) {
     let status_fd: Value<i32> = Rc::new(RefCell::new(status_fd));
     let mut flags: i32 = if !(attr).is_null() {
-        (attr.with(|__s| __s.__flags) as i32)
+        (field!(attr, __flags).read() as i32)
     } else {
         0
     };
@@ -657,7 +655,7 @@ pub fn __cpp2rust_spawn_child_24(
     }
     if ((flags & 32) != 0) {
         is_ready = ((({
-            sched_setscheduler_foreign(0, attr.with(|__s| __s.__policy), (field_ptr!(attr, __sp)))
+            sched_setscheduler_foreign(0, field!(attr, __policy).read(), (field_ptr!(attr, __sp)))
         }) >= 0) as i32);
     } else if ((flags & 16) != 0) {
         is_ready = ((({ sched_setparam_foreign(0, (field_ptr!(attr, __sp))) }) == 0) as i32);
@@ -666,7 +664,7 @@ pub fn __cpp2rust_spawn_child_24(
         is_ready = ((({ setsid_foreign() }) >= 0) as i32);
     }
     if ((is_ready != 0) && ((flags & 2) != 0)) {
-        is_ready = ((({ setpgid_foreign(0, attr.with(|__s| __s.__pgrp)) }) == 0) as i32);
+        is_ready = ((({ setpgid_foreign(0, field!(attr, __pgrp).read()) }) == 0) as i32);
     }
     if ((is_ready != 0) && ((flags & 1) != 0)) {
         is_ready = (((({ seteuid_foreign(nix::unistd::getuid().as_raw()) }) == 0)
@@ -677,14 +675,12 @@ pub fn __cpp2rust_spawn_child_24(
         let mut i: i32 = 0;
         'loop_: while ((is_ready != 0)
             && (!(actions).is_null())
-            && ({ i } < { actions.with(|__s| __s.__used) }))
+            && ({ i } < { field!(actions, __used).read() }))
         {
             'for_body: {
                 is_ready = ({
                     __cpp2rust_do_action_23(
-                        (actions
-                            .with(|__s| __s.__actions.clone())
-                            .offset((i) as isize)),
+                        (field!(actions, __actions).cloned().offset((i) as isize)),
                         (status_fd.as_pointer()),
                     )
                 });
@@ -694,7 +690,7 @@ pub fn __cpp2rust_spawn_child_24(
     }
     if (is_ready != 0) {
         if ((flags & 8) != 0) {
-            (*mask.borrow_mut()) = attr.with(|__s| __s.__ss.clone());
+            (*mask.borrow_mut()) = field!(attr, __ss).cloned();
         }
         ({ sigprocmask_8(2, (mask.as_pointer()), Ptr::<__sigset_t_struct>::null()) });
         if (search != 0) {

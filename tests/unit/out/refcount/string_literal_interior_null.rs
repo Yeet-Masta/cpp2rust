@@ -35,10 +35,11 @@ fn main_0() -> i32 {
     assert!((a == 1));
     let mut high: i32 = ({ sum_bytes_0(Ptr::<i8>::from_string_literal(b"\xc2\0A"), 3_u32) });
     assert!((high == (194 + 65)));
-    let mut c: i32 = ((b"\r\n.\r\n"[(0) as usize] as i32) + (b"\r\n.\r\n"[(3) as usize] as i32));
+    let mut c: i32 =
+        ((b"\r\n.\r\n"[(0) as usize] as i8 as i32) + (b"\r\n.\r\n"[(3) as usize] as i8 as i32));
     assert!((c == ((('\r' as i8) as i32) + (('\r' as i8) as i32))));
     let mut idx: i32 = 1;
-    let mut d: i32 = (b"abcd"[(idx) as usize] as i32);
+    let mut d: i32 = (b"abcd"[(idx) as usize] as i8 as i32);
     assert!((d == (('b' as i8) as i32)));
     return 0;
 }

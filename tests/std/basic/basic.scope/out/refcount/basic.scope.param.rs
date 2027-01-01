@@ -20,11 +20,11 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
         field!(this, amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));
-        assert!((this.with(|__s| __s.amount) == 5));
+        assert!((field!(this, amount).read() == 5));
     }
     pub fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.amount) + amount);
+        return (field!(this, amount).read() + amount);
     }
 }
 pub fn test_0() {

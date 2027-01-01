@@ -48,20 +48,21 @@ fn main_0() -> i32 {
     let mut q: Ptr<S> = (p).clone();
     field!(field!(p, in_), x).write(1);
     field!(field!(p, in_), y).write(2);
-    field!(p, total).write(({ q.with(|__s| __s.in_.x) } + { q.with(|__s| __s.in_.y) }));
-    assert!((q.with(|__s| __s.total) == 3));
+    field!(p, total)
+        .write(({ field!(field!(q, in_), x).read() } + { field!(field!(q, in_), y).read() }));
+    assert!((field!(q, total).read() == 3));
     let mut ip: Ptr<In> = (field_ptr!(p, in_));
-    field!(ip, x).write((p.with(|__s| __s.total) + 1));
-    assert!(((q.with(|__s| __s.in_.x) == 4) && (q.with(|__s| __s.in_.y) == 2)));
-    array_elem!(p, arr, p.with(|__s| __s.n)).write(p.with(|__s| __s.total));
+    field!(ip, x).write((field!(p, total).read() + 1));
+    assert!(((field!(field!(q, in_), x).read() == 4) && (field!(field!(q, in_), y).read() == 2)));
+    array_elem!(p, arr, field!(p, n).read()).write(field!(p, total).read());
     {
         field!(p, n).with_mut(|__v| *__v = *__v + 1)
     };
-    array_elem!(p, arr, p.with(|__s| __s.n)).write(q.with(|__s| __s.in_.x));
+    array_elem!(p, arr, field!(p, n).read()).write(field!(field!(q, in_), x).read());
     assert!(
-        (((array_elem!(q, arr, 0).read()) == 3)
-            && ((array_elem!(q, arr, 1).read()) == 4)
-            && (q.with(|__s| __s.n) == 1))
+        ((array_elem!(q, arr, 0).read() == 3)
+            && (array_elem!(q, arr, 1).read() == 4)
+            && (field!(q, n).read() == 1))
     );
     libcc2rs::c_free(((p).to_any()));
     let s: Value<Node> = <Value<Node>>::default();

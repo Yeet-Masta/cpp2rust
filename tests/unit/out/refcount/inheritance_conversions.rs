@@ -22,28 +22,28 @@ impl T {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<T>>) {
         let o = o.const_cast();
-        field!(this, n).write(o.with(|__s| __s.n.clone()));
-        printf!(b"c%s ", this.with(|__s| __s.n.clone()));
+        field!(this, n).write(field!(o, n).cloned());
+        printf!(b"c%s ", field!(this, n).cloned());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<T>) {
         let o = o.as_pointer();
-        field!(this, n).write(o.with(|__s| __s.n.clone()));
-        printf!(b"m%s ", this.with(|__s| __s.n.clone()));
+        field!(this, n).write(field!(o, n).cloned());
+        printf!(b"m%s ", field!(this, n).cloned());
     }
 }
 impl CopyAssignable for T {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<T>>) -> LvalueRef<T> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        printf!(b"=%s ", o.with(|__s| __s.n.clone()));
-        field!(this, n).write(o.with(|__s| __s.n.clone()));
+        printf!(b"=%s ", field!(o, n).cloned());
+        field!(this, n).write(field!(o, n).cloned());
         return LvalueRef::bind((this).clone());
     }
 }
 impl Destructible for T {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"-%s ", this.with(|__s| __s.n.clone()));
+        printf!(b"-%s ", field!(this, n).cloned());
     }
 }
 #[derive(TypeTraits)]
@@ -147,7 +147,7 @@ impl Y {
             LvalueRef::bind(field_ptr!(o, __base)),
         );
         T::constructor_2(field_ptr!(this, k), LvalueRef::bind(field_ptr!(o, k)));
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
     }
 }
 #[derive(TypeTraits)]

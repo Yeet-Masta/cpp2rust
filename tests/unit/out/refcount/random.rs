@@ -42,14 +42,14 @@ impl Pair {
             __v.prefix_inc();
         });
         array_elem!(this, a, 4).write(1);
-        this.with(|__s| __s.r.clone()).write(1);
+        field!(this, r).cloned().write(1);
         field!(this, p).write(Ptr::<i32>::null());
         field!(this, pair).write(Ptr::<Pair>::null());
         array_elem!(this, ap, 0).write(Ptr::<i32>::null());
     }
     pub fn as_val(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.x);
+        return field!(this, x).read();
     }
     pub fn as_ref(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
@@ -126,8 +126,8 @@ fn main_0() -> i32 {
     let ry1: Ptr<Pair> = y1.as_pointer();
     let py1: Value<Ptr<Pair>> = Rc::new(RefCell::new((y1.as_pointer())));
     let y2: Value<Pair> = Rc::new(RefCell::new(Pair {
-        x: ry1.with(|__s| __s.x),
-        y: ry1.with(|__s| __s.y),
+        x: field!(ry1, x).read(),
+        y: field!(ry1, y).read(),
         a: Box::<[_]>::from([
             (array_elem!(ry1, a, 0).read()),
             (array_elem!(ry1, a, 1).read()),
@@ -135,9 +135,9 @@ fn main_0() -> i32 {
             (array_elem!(ry1, a, 3).read()),
             (array_elem!(ry1, a, 4).read()),
         ]),
-        r: (ry1.with(|__s| __s.r.clone())).clone(),
-        p: ry1.with(|__s| __s.p.clone()),
-        pair: ry1.with(|__s| __s.pair.clone()),
+        r: (field!(ry1, r).cloned()).clone(),
+        p: field!(ry1, p).cloned(),
+        pair: field!(ry1, pair).cloned(),
         ap: Box::<[_]>::from([
             (array_elem!(ry1, ap, 0).read()),
             (array_elem!(ry1, ap, 1).read()),
@@ -146,21 +146,21 @@ fn main_0() -> i32 {
     let ry2: Ptr<Pair> = (ry1).clone();
     let mut py2: Ptr<Pair> = (ry1).clone();
     let y3: Value<Pair> = Rc::new(RefCell::new(Pair {
-        x: (*py1.borrow()).with(|__s| __s.x),
-        y: (*py1.borrow()).with(|__s| __s.y),
+        x: field!((*py1.borrow()), x).read(),
+        y: field!((*py1.borrow()), y).read(),
         a: Box::<[_]>::from([
-            (array_elem!((*py1.borrow()), a, 0).read()),
-            (array_elem!((*py1.borrow()), a, 1).read()),
-            (array_elem!((*py1.borrow()), a, 2).read()),
-            (array_elem!((*py1.borrow()), a, 3).read()),
-            (array_elem!((*py1.borrow()), a, 4).read()),
+            array_elem!((*py1.borrow()), a, 0).read(),
+            array_elem!((*py1.borrow()), a, 1).read(),
+            array_elem!((*py1.borrow()), a, 2).read(),
+            array_elem!((*py1.borrow()), a, 3).read(),
+            array_elem!((*py1.borrow()), a, 4).read(),
         ]),
-        r: ((*py1.borrow()).with(|__s| __s.r.clone())).clone(),
-        p: (*py1.borrow()).with(|__s| __s.p.clone()),
-        pair: (*py1.borrow()).with(|__s| __s.pair.clone()),
+        r: (field!((*py1.borrow()), r).cloned()).clone(),
+        p: field!((*py1.borrow()), p).cloned(),
+        pair: field!((*py1.borrow()), pair).cloned(),
         ap: Box::<[_]>::from([
-            (array_elem!((*py1.borrow()), ap, 0).read()),
-            (array_elem!((*py1.borrow()), ap, 1).read()),
+            array_elem!((*py1.borrow()), ap, 0).cloned(),
+            array_elem!((*py1.borrow()), ap, 1).cloned(),
         ]),
     }));
     let ry3: Ptr<Pair> = (*py1.borrow()).clone();
@@ -244,17 +244,13 @@ fn main_0() -> i32 {
     (*x1.borrow_mut()).prefix_inc();
     (*y1.borrow_mut()).x.postfix_inc();
     field!({ (*y1.borrow()).pair.clone() }, pair).write((y2.as_pointer()));
-    field!(
-        { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),
-        x
-    )
-    .write(10);
+    field!(field!({ (*y1.borrow()).pair.clone() }, pair).cloned(), x).write(10);
     ({ Pair::method(LvalueRef::bind(y1.as_pointer())) });
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
     ({
         Pair::method(LvalueRef::bind(
-            { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),
+            field!({ (*y1.borrow()).pair.clone() }, pair).cloned(),
         ))
     });
     let mut x: X1 = <X1>::default();

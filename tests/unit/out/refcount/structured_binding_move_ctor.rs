@@ -29,14 +29,14 @@ impl Movable_ {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Movable_>>) {
         let other = other.const_cast();
-        field!(this, x).write(other.with(|__s| __s.x));
-        field!(this, y).write(other.with(|__s| __s.y));
+        field!(this, x).write(field!(other, x).read());
+        field!(this, y).write(field!(other, y).read());
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable_>) {
         let other = other.as_pointer();
-        field!(this, x).write(other.with(|__s| __s.x));
-        field!(this, y).write(other.with(|__s| __s.y));
+        field!(this, x).write(field!(other, x).read());
+        field!(this, y).write(field!(other, y).read());
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();

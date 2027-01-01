@@ -223,7 +223,7 @@ impl p6_member_function_call_AccumulatesCalls {
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
-        return this.with(|__s| __s.total);
+        return field!(this, total).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());

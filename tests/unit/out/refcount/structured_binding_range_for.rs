@@ -45,7 +45,7 @@ fn main_0() -> i32 {
         ) {
             let __decomp_0: Ptr<Pair> = (*__begin1.borrow()).clone();
             {
-                let __rhs = __decomp_0.with(|__s| __s.second);
+                let __rhs = field!(__decomp_0, second).read();
                 field!(__decomp_0, first).with_mut(|__v| *__v = *__v + __rhs)
             };
         }
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let __decomp_2: Ptr<Pair> = (*__begin1.borrow()).clone();
-            sum += (__decomp_2.with(|__s| __s.first) * __decomp_2.with(|__s| __s.second));
+            sum += (field!(__decomp_2, first).read() * field!(__decomp_2, second).read());
         }
     }
     assert!((sum == (((3 * 2) + (7 * 4)) + (11 * 6))));

@@ -263,6 +263,11 @@ impl CFile {
 
 impl crate::ByteRepr for CFile {
     const IS_OBJECT: bool = true;
+
+    // sizeof(FILE).
+    fn byte_size() -> usize {
+        std::mem::size_of::<libc::FILE>().max(216)
+    }
 }
 
 // The stream isn't borrowed while other threads run.

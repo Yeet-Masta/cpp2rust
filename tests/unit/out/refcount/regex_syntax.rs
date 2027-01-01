@@ -117,7 +117,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -133,7 +133,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -174,8 +174,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -328,7 +328,7 @@ pub fn operator_eq_5(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.size_) } == { b.with(|__s| __s.size_) })
+    return ({ field!(a, size_).read() } == { field!(b, size_).read() })
         && (({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::compare_147(
                 LvalueRef::bind((a).clone()),
@@ -425,7 +425,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 ({
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , )
                 }),
-                other.with(|__s| __s.size_),
+                field!(other, size_).read(),
             )
         });
     }
@@ -437,9 +437,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let other = other.as_pointer();
-        field!(this, data_).write(other.with(|__s| __s.data_.clone()));
-        field!(this, size_).write(other.with(|__s| __s.size_));
-        field!(this, capacity_).write(other.with(|__s| __s.capacity_));
+        field!(this, data_).write(field!(other, data_).cloned());
+        field!(this, size_).write(field!(other, size_).read());
+        field!(this, capacity_).write(field!(other, capacity_).read());
         field!(this, empty_).write(0_i32);
         field!(this, allocator_).write(Default::default());
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -519,7 +519,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 LvalueRef::bind(this.clone()),
             )
         })
-        .offset((this.with(|__s| __s.size_)) as isize);
+        .offset((field!(this, size_).read()) as isize);
     }
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
@@ -529,8 +529,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     pub fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.capacity_) > (anon_7___local as usize)) {
-            this.with(|__s| __s.capacity_)
+        return if (field!(this, capacity_).read() > (anon_7___local as usize)) {
+            field!(this, capacity_).read()
         } else {
             (anon_7___local as usize)
         };
@@ -542,18 +542,19 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
-            let mut old_capacity: usize = this.with(|__s| __s.capacity_);
+        if (n > (field!(this, capacity_).read()).wrapping_sub(field!(this, size_).read())) {
+            let mut old_capacity: usize = field!(this, capacity_).read();
             let mut old: Ptr<i32> = ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__grow(
                     LvalueRef::bind(this.clone()),
-                    (this.with(|__s| __s.size_)).wrapping_add(n),
+                    (field!(this, size_).read()).wrapping_add(n),
                 )
             });
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
-                    this.with(|__s| __s.data_.clone())
-                        .offset((this.with(|__s| __s.size_)) as isize),
+                    field!(this, data_)
+                        .cloned()
+                        .offset((field!(this, size_).read()) as isize),
                     (chars).clone(),
                     n,
                 )
@@ -564,8 +565,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         } else {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
-                    this.with(|__s| __s.data_.clone())
-                        .offset((this.with(|__s| __s.size_)) as isize),
+                    field!(this, data_)
+                        .cloned()
+                        .offset((field!(this, size_).read()) as isize),
                     (chars).clone(),
                     n,
                 )
@@ -573,7 +575,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -587,7 +589,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     {
         let this = this.as_pointer();
         let other = other.const_cast();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , other.with(|__s| __s . size_ ) , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_56 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , field!(other, size_).read() , ) } ) ).as_pointer() ) ;
     }
     pub fn append_60(
         this: LvalueRef<Self>,
@@ -596,9 +598,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        if (n > (this.with(|__s| __s.capacity_)).wrapping_sub(this.with(|__s| __s.size_))) {
+        if (n > (field!(this, capacity_).read()).wrapping_sub(field!(this, size_).read())) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , ) } ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__reallocate ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_add ( n ) , ) } ) , )
             });
         }
         {
@@ -606,8 +608,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             'loop_: while (i < n) {
                 'for_body: {
                     elem!(
-                        this.with(|__s| __s.data_.clone()),
-                        (this.with(|__s| __s.size_)).wrapping_add(i)
+                        field!(this, data_).cloned(),
+                        (field!(this, size_).read()).wrapping_add(i)
                     )
                     .write(c);
                 }
@@ -616,7 +618,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         if (n != 0_usize) {
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_add ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_add ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -643,7 +645,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         return LvalueRef::bind(if (this == (other)) {
             (this).clone()
         } else {
-            ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , other.with(|__s| __s . size_ ) , ) } ) ).as_pointer() )
+            ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this.clone()) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , ) } ) , field!(other, size_).read() , ) } ) ).as_pointer() )
         });
     }
     pub fn assign_74(
@@ -653,7 +655,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     ) -> LvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>
     {
         let this = this.as_pointer();
-        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::replace_96 ( LvalueRef::bind(this.clone()) , 0_usize , this .with(|__s| __s . size_ ) , chars , n , ) } ) ).as_pointer() ) ;
+        return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::replace_96 ( LvalueRef::bind(this.clone()) , 0_usize , field!(this , size_).read() , chars , n , ) } ) ).as_pointer() ) ;
     }
     pub fn erase_93(
         this: LvalueRef<Self>,
@@ -679,15 +681,16 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         if (n != 0_usize) {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
-                    this.with(|__s| __s.data_.clone()).offset((pos) as isize),
-                    this.with(|__s| __s.data_.clone())
+                    field!(this, data_).cloned().offset((pos) as isize),
+                    field!(this, data_)
+                        .cloned()
                         .offset((pos) as isize)
                         .offset((n) as isize),
-                    ((this.with(|__s| __s.size_)).wrapping_sub(pos)).wrapping_sub(n),
+                    ((field!(this, size_).read()).wrapping_sub(pos)).wrapping_sub(n),
                 )
             });
             ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( n ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__set_size ( LvalueRef::bind(this.clone()) , ( field!(this , size_).read() ) . wrapping_sub ( n ) , )
             });
         }
         return LvalueRef::bind((this).clone());
@@ -718,13 +721,13 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         if (chars_n == 0_usize) {
             return LvalueRef ::bind ( (( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) } ) ).as_pointer() ) ;
         }
-        let mut size: usize = ((this.with(|__s| __s.size_)).wrapping_sub(n)).wrapping_add(chars_n);
-        let mut capacity: usize = if (size > this.with(|__s| __s.capacity_)) {
+        let mut size: usize = ((field!(this, size_).read()).wrapping_sub(n)).wrapping_add(chars_n);
+        let mut capacity: usize = if (size > field!(this, capacity_).read()) {
             ({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__next_capacity ( LvalueRef::bind(this.clone()) , size , )
             })
         } else {
-            this.with(|__s| __s.capacity_)
+            field!(this, capacity_).read()
         };
         let mut replaced: Ptr<i32> = ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__allocate(
@@ -749,10 +752,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( this .with(|__s| __s . size_ ) ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy ( replaced . offset ( ( pos ) as isize ) . offset ( ( chars_n ) as isize ) , ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_114 ( LvalueRef::bind(this.clone()) , ) } ) . offset ( ( pos ) as isize ) . offset ( ( n ) as isize ) , ( ( field!(this , size_).read() ) . wrapping_sub ( pos ) ) . wrapping_sub ( n ) , )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
         });
         field!(this, capacity_).write(capacity);
         field!(this, data_).write((replaced).clone());
@@ -774,8 +777,8 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     pub fn data_113(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return if !(this.with(|__s| __s.data_.clone())).is_null() {
-            this.with(|__s| __s.data_.clone())
+        return if !(field!(this, data_).cloned()).is_null() {
+            field!(this, data_).cloned()
         } else {
             (field_ptr!(this, empty_))
         };
@@ -802,11 +805,11 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                 ({
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind(this.clone()) , )
                 }),
-                this.with(|__s| __s.size_),
+                field!(this, size_).read(),
                 ({
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::data_113 ( LvalueRef::bind((other ).clone()) , )
                 }),
-                other.with(|__s| __s.size_),
+                field!(other, size_).read(),
             )
         });
     }
@@ -854,31 +857,31 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     fn __data(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        return if !(this.with(|__s| __s.data_.clone())).is_null() {
-            this.with(|__s| __s.data_.clone())
+        return if !(field!(this, data_).cloned()).is_null() {
+            field!(this, data_).cloned()
         } else {
             (field_ptr!(this, empty_))
         };
     }
     fn __check(this: LvalueRef<Const<Self>>, mut pos: usize, mut what: Ptr<i8>) {
         let this = this.const_cast();
-        if (pos > this.with(|__s| __s.size_)) {
+        if (pos > field!(this, size_).read()) {
             ({ throwing___throw_out_of_range_9((what).clone()) });
         }
     }
     fn __limit(this: LvalueRef<Const<Self>>, mut pos: usize, mut n: usize) -> usize {
         let this = this.const_cast();
-        return if (n < (this.with(|__s| __s.size_)).wrapping_sub(pos)) {
+        return if (n < (field!(this, size_).read()).wrapping_sub(pos)) {
             n
         } else {
-            (this.with(|__s| __s.size_)).wrapping_sub(pos)
+            (field!(this, size_).read()).wrapping_sub(pos)
         };
     }
     fn __set_size(this: LvalueRef<Self>, mut n: usize) {
         let this = this.as_pointer();
         field!(this, size_).write(n);
-        if !(this.with(|__s| __s.data_.clone())).is_null() {
-            elem!(this.with(|__s| __s.data_.clone()), n).write(0_i32);
+        if !(field!(this, data_).cloned()).is_null() {
+            elem!(field!(this, data_).cloned(), n).write(0_i32);
         }
     }
     fn __release(this: LvalueRef<Self>) {
@@ -933,12 +936,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (grown).clone(),
-                this.with(|__s| __s.data_.clone()),
-                this.with(|__s| __s.size_),
+                field!(this, data_).cloned(),
+                field!(this, size_).read(),
             )
         });
         field!(this, capacity_).write(capacity);
-        let mut old: Ptr<i32> = this.with(|__s| __s.data_.clone());
+        let mut old: Ptr<i32> = field!(this, data_).cloned();
         field!(this, data_).write((grown).clone());
         return old;
     }
@@ -953,12 +956,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         ({
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__copy(
                 (moved).clone(),
-                this.with(|__s| __s.data_.clone()),
-                this.with(|__s| __s.size_),
+                field!(this, data_).cloned(),
+                field!(this, size_).read(),
             )
         });
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
         });
         field!(this, data_).write((moved).clone());
         field!(this, capacity_).write(n);
@@ -1005,7 +1008,7 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
         });
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
@@ -1030,7 +1033,7 @@ impl CopyAssignable
                 )
             }) {
                 ({
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . data_ .clone()) , this .with(|__s| __s . capacity_ ) , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__deallocate ( LvalueRef::bind(this.clone()) , field!(this , data_).cloned() , field!(this , capacity_).read() , )
                 });
                 ({
                     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::__release ( LvalueRef::bind(this.clone()) , )
@@ -1782,17 +1785,17 @@ impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {
         >,
     ) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
     pub fn constructor_11(
         this: Ptr<Self>,
         other: RvalueRef<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>,
     ) {
         let other = other.as_pointer();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
         field!(other, pointer_)
             .write(Ptr::<std___cpp2rust_regex_automaton_std_regex_traits_char__>::null());
         field!(other, block_).write(Ptr::<std___control_block>::null());
@@ -1816,17 +1819,17 @@ impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std___cpp2rust_regex_automaton_std_regex_traits_char__> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.pointer_.clone()));
+        return LvalueRef::bind(field!(this, pointer_).cloned());
     }
     pub fn operator_arrow(
         this: LvalueRef<Const<Self>>,
     ) -> Ptr<std___cpp2rust_regex_automaton_std_regex_traits_char__> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.pointer_.clone())).is_null());
+        return !((field!(this, pointer_).cloned()).is_null());
     }
     fn __new_block_39_struct_std___cpp2rust_regex_automaton_class_std_regex_traits_char___(
         mut p: Ptr<std___cpp2rust_regex_automaton_std_regex_traits_char__>,
@@ -1880,7 +1883,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 impl Destructible for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl CopyAssignable for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {
@@ -1948,17 +1951,17 @@ impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ {
         >,
     ) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
     pub fn constructor_11(
         this: Ptr<Self>,
         other: RvalueRef<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___>,
     ) {
         let other = other.as_pointer();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
         field!(other, pointer_).write(Ptr::<
             std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__,
         >::null());
@@ -1983,17 +1986,17 @@ impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ {
         this: LvalueRef<Const<Self>>,
     ) -> LvalueRef<std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.pointer_.clone()));
+        return LvalueRef::bind(field!(this, pointer_).cloned());
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.pointer_.clone())).is_null());
+        return !((field!(this, pointer_).cloned()).is_null());
     }
 }
 impl Destructible for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl CopyAssignable for std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___ {
@@ -2122,13 +2125,13 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((block.with(|__s| __s.uses) + 1_i64));
+            field!(block, uses).write((field!(block, uses).read() + 1_i64));
         }
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((block.with(|__s| __s.uses) - 1_i64));
-            if (block.with(|__s| __s.uses) == 0_i64) {
+            field!(block, uses).write((field!(block, uses).read() - 1_i64));
+            if (field!(block, uses).read() == 0_i64) {
                 ({ std___control_block::dispose_virtual(LvalueRef::bind((block).clone())) });
                 ({ std___control_block::release_weak((block).clone()) });
             }
@@ -2136,13 +2139,13 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) + 1_i64));
+            field!(block, weak_uses).write((field!(block, weak_uses).read() + 1_i64));
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) - 1_i64));
-            if (block.with(|__s| __s.weak_uses) == 0_i64) {
+            field!(block, weak_uses).write((field!(block, weak_uses).read() - 1_i64));
+            if (field!(block, weak_uses).read() == 0_i64) {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -2157,8 +2160,8 @@ impl std___control_block {
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___control_block>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
-        field!(this, uses).write(_a0.with(|__s| __s.uses));
-        field!(this, weak_uses).write(_a0.with(|__s| __s.weak_uses));
+        field!(this, uses).write(field!(_a0, uses).read());
+        field!(this, weak_uses).write(field!(_a0, weak_uses).read());
     }
 }
 impl Destructible for std___control_block {
@@ -2307,7 +2310,7 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___
     pub fn dispose(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.pointer_.clone());
+            let __p = field!(this, pointer_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -2332,7 +2335,7 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___
             }
         });
         field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___::__VTABLE_0));
-        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
+        field!(this, pointer_).write(field!(_a0, pointer_).cloned());
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -2935,7 +2938,7 @@ impl std_regex_error {
     }
     pub fn code(this: LvalueRef<Const<Self>>) -> std_regex_constants_error_type {
         let this = this.const_cast();
-        return this.with(|__s| __s.code_);
+        return field!(this, code_).read();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_regex_error>>) {
         let _a0 = _a0.const_cast();
@@ -2951,7 +2954,7 @@ impl std_regex_error {
         });
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_regex_error::__VTABLE_0));
-        field!(this, code_).write(_a0.with(|__s| __s.code_));
+        field!(this, code_).write(field!(_a0, code_).read());
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_regex_error>) {
         let _a0 = _a0.as_pointer();
@@ -3534,9 +3537,9 @@ pub struct std___cpp2rust_regex_state {
 impl std___cpp2rust_regex_state {
     pub fn has_alt(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.opcode) == std___cpp2rust_regex_opcode_alternative)
-            || (this.with(|__s| __s.opcode) == std___cpp2rust_regex_opcode_repeat)
-            || (this.with(|__s| __s.opcode) == std___cpp2rust_regex_opcode_lookahead);
+        return (field!(this, opcode).read() == std___cpp2rust_regex_opcode_alternative)
+            || (field!(this, opcode).read() == std___cpp2rust_regex_opcode_repeat)
+            || (field!(this, opcode).read() == std___cpp2rust_regex_opcode_lookahead);
     }
 }
 pub type std___cpp2rust_regex_matcher_kind = i32;
@@ -3653,7 +3656,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         let traits = traits.const_cast();
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (1 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -3665,7 +3668,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         }
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (8 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -3819,7 +3822,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                 { (name.decay()).offset(((*name.upgrade().deref()).len() - 1) as isize) },
                 ((({
                     operator_bitand_27(
-                        this.with(|__s| __s.flags),
+                        field!(this, flags).read(),
                         (1 as std_regex_constants_syntax_option_type),
                     )
                 }) as u32)
@@ -3901,7 +3904,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         let mut last: i8 = (({ ((*this.upgrade().deref()).range_lasts).element((i)) }).read());
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (1 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -3914,7 +3917,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
         }
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (8 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -4020,7 +4023,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
             std_regex_traits_char_::isctype(
                 LvalueRef::bind((traits).clone()),
                 c,
-                this.with(|__s| __s.classes),
+                field!(this, classes).read(),
             )
         }) {
             return true;
@@ -4102,7 +4105,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                                         LvalueRef::bind((traits).clone()),
                                     )
                                 }) as i32)
-                            } != { (this.with(|__s| __s.negated) as i32) }),
+                            } != { (field!(this, negated).read() as i32) }),
                         );
                     }
                     i.prefix_inc();
@@ -4120,7 +4123,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
     ) -> bool {
         let this = this.const_cast();
         let traits = traits.const_cast();
-        if (this.with(|__s| __s.kind) == std___cpp2rust_regex_matcher_kind_character) {
+        if (field!(this, kind).read() == std___cpp2rust_regex_matcher_kind_character) {
             return ({
                 (({
                     std___cpp2rust_regex_matcher_std_regex_traits_char__::translate(
@@ -4129,12 +4132,12 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                         LvalueRef::bind((traits).clone()),
                     )
                 }) as i32)
-            } == { (this.with(|__s| __s.character) as i32) });
+            } == { (field!(this, character).read() as i32) });
         }
-        if (this.with(|__s| __s.kind) == std___cpp2rust_regex_matcher_kind_any_ecma) {
+        if (field!(this, kind).read() == std___cpp2rust_regex_matcher_kind_any_ecma) {
             return !({ std___cpp2rust_regex_matcher_std_regex_traits_char__::ends_line_10(c) });
         }
-        if (this.with(|__s| __s.kind) == std___cpp2rust_regex_matcher_kind_any_posix) {
+        if (field!(this, kind).read() == std___cpp2rust_regex_matcher_kind_any_posix) {
             return ((c as i32) != (0_i8 as i32));
         }
         if !(((*this.upgrade().deref()).cache).empty()) {
@@ -4150,7 +4153,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_char__ {
                     LvalueRef::bind((traits).clone()),
                 )
             }) as i32)
-        } != { (this.with(|__s| __s.negated) as i32) });
+        } != { (field!(this, negated).read() as i32) });
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -4281,7 +4284,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         let traits = traits.const_cast();
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (1 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -4293,7 +4296,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         }
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (8 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -4317,7 +4320,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         let mut last: i32 = (({ ((*this.upgrade().deref()).range_lasts).element((i)) }).read());
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (1 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -4329,7 +4332,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
         }
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags),
+                field!(this, flags).read(),
                 (8 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -4472,7 +4475,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
             std_regex_traits_wchar_t_::isctype(
                 LvalueRef::bind((traits).clone()),
                 c,
-                this.with(|__s| __s.classes),
+                field!(this, classes).read(),
             )
         }) {
             return true;
@@ -4550,7 +4553,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
     ) -> bool {
         let this = this.const_cast();
         let traits = traits.const_cast();
-        if (this.with(|__s| __s.kind) == std___cpp2rust_regex_matcher_kind_character) {
+        if (field!(this, kind).read() == std___cpp2rust_regex_matcher_kind_character) {
             return ({
                 ({
                     std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::translate(
@@ -4559,12 +4562,12 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                         LvalueRef::bind((traits).clone()),
                     )
                 })
-            } == { this.with(|__s| __s.character) });
+            } == { field!(this, character).read() });
         }
-        if (this.with(|__s| __s.kind) == std___cpp2rust_regex_matcher_kind_any_ecma) {
+        if (field!(this, kind).read() == std___cpp2rust_regex_matcher_kind_any_ecma) {
             return !({ std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::ends_line_11(c) });
         }
-        if (this.with(|__s| __s.kind) == std___cpp2rust_regex_matcher_kind_any_posix) {
+        if (field!(this, kind).read() == std___cpp2rust_regex_matcher_kind_any_posix) {
             return (c != 0_i32);
         }
         if !(((*this.upgrade().deref()).cache).empty()) {
@@ -4580,17 +4583,17 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                     LvalueRef::bind((traits).clone()),
                 )
             }) as i32)
-        } != { (this.with(|__s| __s.negated) as i32) });
+        } != { (field!(this, negated).read() as i32) });
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         _a0: LvalueRef<Const<std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, kind).write(_a0.with(|__s| __s.kind));
-        field!(this, flags).write(_a0.with(|__s| __s.flags));
-        field!(this, character).write(_a0.with(|__s| __s.character));
-        field!(this, negated).write(_a0.with(|__s| __s.negated));
+        field!(this, kind).write(field!(_a0, kind).read());
+        field!(this, flags).write(field!(_a0, flags).read());
+        field!(this, character).write(field!(_a0, character).read());
+        field!(this, negated).write(field!(_a0, negated).read());
         CxxVector::construct(
             (field_ptr!(this, characters)),
             ((field_ptr!(_a0, characters)).bind_lvalue_const(),),
@@ -4637,7 +4640,7 @@ impl std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__ {
                 )));
             }
         });
-        field!(this, classes).write(_a0.with(|__s| __s.classes));
+        field!(this, classes).write(field!(_a0, classes).read());
         CxxVector::construct(
             (field_ptr!(this, negated_classes)),
             ((field_ptr!(_a0, negated_classes)).bind_lvalue_const(),),
@@ -4840,12 +4843,18 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
     pub fn skip_dummies(this: LvalueRef<Const<Self>>, mut id: i64) -> i64 {
         let this = this.const_cast();
         'loop_: while (id >= 0_i64)
-            && (({ ((*this.upgrade().deref()).states).element((id as usize)) })
-                .with(|__s| __s.opcode)
+            && (field!(
+                ({ ((*this.upgrade().deref()).states).element((id as usize)) }),
+                opcode
+            )
+            .read()
                 == std___cpp2rust_regex_opcode_dummy)
         {
-            id = ({ ((*this.upgrade().deref()).states).element((id as usize)) })
-                .with(|__s| __s.next);
+            id = field!(
+                ({ ((*this.upgrade().deref()).states).element((id as usize)) }),
+                next
+            )
+            .read();
         }
         return id;
     }
@@ -4858,8 +4867,8 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
                     let __rhs = ({
                         std___cpp2rust_regex_automaton_std_regex_traits_char__::skip_dummies(
                             LvalueRef::bind(this.clone()),
-                            ({ ((*this.upgrade().deref()).states).element((i)) })
-                                .with(|__s| __s.next),
+                            field!(({ ((*this.upgrade().deref()).states).element((i)) }), next)
+                                .read(),
                         )
                     });
                     field!(({ ((*this.upgrade().deref()).states).element((i)) }), next)
@@ -4872,8 +4881,8 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
                         let __rhs = ({
                             std___cpp2rust_regex_automaton_std_regex_traits_char__::skip_dummies(
                                 LvalueRef::bind(this.clone()),
-                                ({ ((*this.upgrade().deref()).states).element((i)) })
-                                    .with(|__s| __s.alt),
+                                field!(({ ((*this.upgrade().deref()).states).element((i)) }), alt)
+                                    .read(),
                             )
                         });
                         field!(({ ((*this.upgrade().deref()).states).element((i)) }), alt)
@@ -4941,8 +4950,8 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__ {
         _a0: LvalueRef<Const<std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, flags).write(_a0.with(|__s| __s.flags));
-        field!(this, subexpressions).write(_a0.with(|__s| __s.subexpressions));
+        field!(this, flags).write(field!(_a0, flags).read());
+        field!(this, subexpressions).write(field!(_a0, subexpressions).read());
         CxxVector::construct(
             (field_ptr!(this, states)),
             ((field_ptr!(_a0, states)).bind_lvalue_const(),),
@@ -4963,7 +4972,7 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_wchar_t__ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, matchers)));
             }
         });
-        field!(this, traits).write(_a0.with(|__s| __s.traits));
+        field!(this, traits).write(field!(_a0, traits).read());
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -5105,9 +5114,9 @@ impl std___cpp2rust_regex_scanner_char_ {
         let this = this.as_pointer();
         if ({ std___cpp2rust_regex_scanner_char_::at_end(LvalueRef::bind(this.clone())) }) {
             field!(this, token).write(std___cpp2rust_regex_token_eof);
-        } else if (this.with(|__s| __s.state_) == std___cpp2rust_regex_scanner_char__state_normal) {
+        } else if (field!(this, state_).read() == std___cpp2rust_regex_scanner_char__state_normal) {
             ({ std___cpp2rust_regex_scanner_char_::scan_normal(LvalueRef::bind(this.clone())) });
-        } else if (this.with(|__s| __s.state_)
+        } else if (field!(this, state_).read()
             == std___cpp2rust_regex_scanner_char__state_in_bracket)
         {
             ({
@@ -5148,7 +5157,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         let this = this.const_cast();
         return ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -5158,7 +5167,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         let this = this.const_cast();
         return ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 ({
                     operator_bitor_28(
                         (32 as std_regex_constants_syntax_option_type),
@@ -5173,7 +5182,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         let this = this.const_cast();
         return ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (128 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -5181,12 +5190,12 @@ impl std___cpp2rust_regex_scanner_char_ {
     }
     fn at_end(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.position_) == (((*this.upgrade().deref()).text_).len() - 1));
+        return (field!(this, position_).read() == (((*this.upgrade().deref()).text_).len() - 1));
     }
     fn next_is(this: LvalueRef<Const<Self>>, mut c: i8) -> bool {
         let this = this.const_cast();
         return (!({ std___cpp2rust_regex_scanner_char_::at_end(LvalueRef::bind(this.clone())) }))
-            && (((vec_elem!(this, text_, this.with(|__s| __s.position_)).read()) as i32)
+            && (((vec_elem!(this, text_, field!(this, position_).read()).read()) as i32)
                 == ((c as i8) as i32));
     }
     fn next_is_digit(this: LvalueRef<Const<Self>>) -> bool {
@@ -5194,7 +5203,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         return (!({ std___cpp2rust_regex_scanner_char_::at_end(LvalueRef::bind(this.clone())) }))
             && ({
                 std___cpp2rust_regex_ctype::is_1(
-                    (vec_elem!(this, text_, this.with(|__s| __s.position_)).read()),
+                    (vec_elem!(this, text_, field!(this, position_).read()).read()),
                     (8 as u32),
                 )
             });
@@ -5412,7 +5421,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                     ],
                 );
             }
-            let mut c: i8 = (vec_elem!(this, text_, this.with(|__s| __s.position_)).read());
+            let mut c: i8 = (vec_elem!(this, text_, field!(this, position_).read()).read());
             if ((c as i32) == ((':' as i8) as i32)) {
                 field!(this, token).write(std___cpp2rust_regex_token_subexpr_no_group_begin);
             } else if ((c as i32) == (('=' as i8) as i32)) {
@@ -5465,7 +5474,7 @@ impl std___cpp2rust_regex_scanner_char_ {
             });
         } else if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (2 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -5551,7 +5560,7 @@ impl std___cpp2rust_regex_scanner_char_ {
             }
         } else if ((c as i32) == ((']' as i8) as i32))
             && (({ std___cpp2rust_regex_scanner_char_::is_ecma(LvalueRef::bind(this.clone())) })
-                || (!(this.with(|__s| __s.at_bracket_start_))))
+                || (!(field!(this, at_bracket_start_).read())))
         {
             field!(this, token).write(std___cpp2rust_regex_token_bracket_end);
             field!(this, state_).write(std___cpp2rust_regex_scanner_char__state_normal);
@@ -5747,7 +5756,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         let escaped: Value<i8> = Rc::new(RefCell::new(('\0' as i8)));
         if ((c as i32) == (('0' as i8) as i32))
             || ((((c as i32) != (('b' as i8) as i32))
-                || (this.with(|__s| __s.state_)
+                || (field!(this, state_).read()
                     == std___cpp2rust_regex_scanner_char__state_in_bracket))
                 && ({
                     std___cpp2rust_regex_scanner_char_::find_escape(
@@ -5873,7 +5882,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                         std___cpp2rust_regex_scanner_char_::at_end(LvalueRef::bind(this.clone()))
                     }) || (!({
                         std___cpp2rust_regex_ctype::is_1(
-                            (vec_elem!(this, text_, this.with(|__s| __s.position_)).read()),
+                            (vec_elem!(this, text_, field!(this, position_).read()).read()),
                             (16 as u32),
                         )
                     })) {
@@ -5930,7 +5939,7 @@ impl std___cpp2rust_regex_scanner_char_ {
     }
     fn eat_escape_posix(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        let mut c: i8 = (vec_elem!(this, text_, this.with(|__s| __s.position_)).read());
+        let mut c: i8 = (vec_elem!(this, text_, field!(this, position_).read()).read());
         let mut narrow: i8 = ({ std___cpp2rust_regex_ctype::narrow_7(c, ('\0' as i8)) });
         if ((narrow as i32) != (('\0' as i8) as i32))
             && (((*this.upgrade().deref()).special_).find_chars(&[(narrow)], (0_usize))
@@ -6027,9 +6036,9 @@ impl std___cpp2rust_regex_scanner_char_ {
                     && (!({
                         std___cpp2rust_regex_scanner_char_::at_end(LvalueRef::bind(this.clone()))
                     }))
-                    && (((vec_elem!(this, text_, this.with(|__s| __s.position_)).read()) as i32)
+                    && (((vec_elem!(this, text_, field!(this, position_).read()).read()) as i32)
                         >= (('0' as i8) as i32))
-                    && (((vec_elem!(this, text_, this.with(|__s| __s.position_)).read()) as i32)
+                    && (((vec_elem!(this, text_, field!(this, position_).read()).read()) as i32)
                         <= (('7' as i8) as i32))
                 {
                     'for_body: {
@@ -6092,7 +6101,7 @@ impl std___cpp2rust_regex_scanner_char_ {
         });
         'loop_: while (!({
             std___cpp2rust_regex_scanner_char_::at_end(LvalueRef::bind(this.clone()))
-        })) && (((vec_elem!(this, text_, this.with(|__s| __s.position_)).read())
+        })) && (((vec_elem!(this, text_, field!(this, position_).read()).read())
             as i32)
             != (c as i32))
         {
@@ -6113,12 +6122,12 @@ impl std___cpp2rust_regex_scanner_char_ {
             };
         }
         if ((((*this.upgrade().deref()).text_).len() - 1)
-            .wrapping_sub(this.with(|__s| __s.position_))
+            .wrapping_sub(field!(this, position_).read())
             < 2_usize)
             || (((vec_elem!(
                 this,
                 text_,
-                (this.with(|__s| __s.position_)).wrapping_add(1_usize)
+                (field!(this, position_).read()).wrapping_add(1_usize)
             )
             .read()) as i32)
                 != ((']' as i8) as i32))
@@ -6150,7 +6159,7 @@ impl std___cpp2rust_regex_scanner_char_ {
                 ],
             );
         }
-        field!(this, position_).write({ (this.with(|__s| __s.position_)).wrapping_add(2_usize) });
+        field!(this, position_).write({ (field!(this, position_).read()).wrapping_add(2_usize) });
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_regex_scanner_char_>) {
         let _a0 = _a0.as_pointer();
@@ -6537,7 +6546,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
     ) {
         let this = this.as_pointer();
         let to = to.as_pointer();
-        field!(({ ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element((( to.with(|__s| __s . end ) as usize ) )) }) , next) .write( id ) ;
+        field!(({ ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element((( field!(to, end).read() as usize ) )) }) , next) .write( id ) ;
         field!(to, end).write(id);
     }
     fn append_8(
@@ -6548,8 +6557,8 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         let this = this.as_pointer();
         let to = to.as_pointer();
         let s = s.const_cast();
-        field!(({ ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element((( to.with(|__s| __s . end ) as usize ) )) }) , next) .write( s.with(|__s| __s . start ) ) ;
-        field!(to, end).write(s.with(|__s| __s.end));
+        field!(({ ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element((( field!(to, end).read() as usize ) )) }) , next) .write( field!(s, start).read() ) ;
+        field!(to, end).write(field!(s, end).read());
     }
     fn clone(
         this: LvalueRef<Self>,
@@ -6565,7 +6574,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             (-1_i32 as i64),
         );
         object!(mut pending, (CxxVector<i64>), |pending| {
-            CxxVector::construct((pending), ((1_usize), (s.with(|__s| __s.start))))
+            CxxVector::construct((pending), ((1_usize), (field!(s, start).read())))
         });
         object!(mut originals, (CxxVector<i64>), |originals| {
             CxxVector::construct((originals), ())
@@ -6596,7 +6605,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             {
                 CxxVector::push_back((&mut pending), ({ (*state.borrow()).alt }));
             }
-            if ({ id } != { s.with(|__s| __s.end) })
+            if ({ id } != { field!(s, end).read() })
                 && ({ (*state.borrow()).next } != (-1_i32 as i64))
             {
                 CxxVector::push_back((&mut pending), ({ (*state.borrow()).next }));
@@ -6641,11 +6650,11 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             copy,
             std___cpp2rust_regex_compiler_std_regex_traits_char___sequence::constructor_2(
                 (({
-                    ((*this.upgrade().deref()).copies_).element((s.with(|__s| __s.start) as usize))
+                    ((*this.upgrade().deref()).copies_).element((field!(s, start).read() as usize))
                 })
                 .read()),
                 (({
-                    ((*this.upgrade().deref()).copies_).element((s.with(|__s| __s.end) as usize))
+                    ((*this.upgrade().deref()).copies_).element((field!(s, end).read() as usize))
                 })
                 .read())
             )
@@ -6667,7 +6676,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
     }
     fn accept(this: LvalueRef<Self>, mut token: std___cpp2rust_regex_token) -> bool {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.scanner_.token) != token) {
+        if (field!(field!(this, scanner_), token).read() != token) {
             return false;
         }
         {
@@ -7074,7 +7083,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         let this = this.as_pointer();
         return ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -7681,7 +7690,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                             __tmp_51.as_pointer(),
                             if ((({
                                 operator_bitand_27(
-                                    this.with(|__s| __s.flags_),
+                                    field!(this, flags_).read(),
                                     (16 as std_regex_constants_syntax_option_type),
                                 )
                             }) as u32)
@@ -7691,7 +7700,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                             } else {
                                 std___cpp2rust_regex_matcher_kind_any_posix
                             },
-                            this.with(|__s| __s.flags_)
+                            field!(this, flags_).read()
                         )
                     );
                     std___cpp2rust_regex_compiler_std_regex_traits_char__::push_matcher(
@@ -7709,7 +7718,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 matcher,
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::constructor_1(
                     std___cpp2rust_regex_matcher_kind_character,
-                    this.with(|__s| __s.flags_)
+                    field!(this, flags_).read()
                 )
             );
             let __rhs = ({
@@ -7758,7 +7767,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 matcher,
                 std___cpp2rust_regex_matcher_std_regex_traits_char__::constructor_1(
                     std___cpp2rust_regex_matcher_kind_bracket,
-                    this.with(|__s| __s.flags_)
+                    field!(this, flags_).read()
                 )
             );
             let __rhs = ({
@@ -7868,7 +7877,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         let this = this.as_pointer();
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (1024 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -7900,39 +7909,9 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 ],
             );
         }
-        if (index >= ({
-            std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::operator_arrow(
-                LvalueRef::bind(field_ptr!(this, automaton)),
-            )
-        })
-        .with(|__s| __s.subexpressions))
-        {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<std_regex_error as ZeroInitialization>::zero_init());
-                    std_regex_error::constructor_2(
-                        __p.clone(),
-                        (3 as std_regex_constants_error_type),
-                        Ptr::<i8>::from_string_literal(
-                            b"Back-reference index exceeds current sub-expression count.",
-                        ),
-                    );
-                    __p
-                },
-                "regex_error",
-                [
-                    ("St11regex_error", |__p| Box::new(__p)),
-                    ("St13runtime_error", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                    ("St9exception", |__p| {
-                        Box::new(
-                            (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
-                        )
-                    }),
-                ],
-            );
-        }
+        if ( index >= field!(( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) , subexpressions).read() ) { ::libcc2rs::throw({ let __p = Ptr::alloc(<std_regex_error  as ZeroInitialization>::zero_init()); std_regex_error::constructor_2(__p.clone(), (3 as std_regex_constants_error_type ) , Ptr::<i8 >::from_string_literal(b"Back-reference index exceeds current sub-expression count." ) ) ;
+__p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_error", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))), ("St9exception", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))), ]) ;
+}
         {
             let mut i: usize = 0_usize;
             'loop_: while (i < ((*this.upgrade().deref()).open_).size()) {
@@ -8059,7 +8038,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             matcher,
             std___cpp2rust_regex_matcher_std_regex_traits_char__::constructor_1(
                 std___cpp2rust_regex_matcher_kind_bracket,
-                this.with(|__s| __s.flags_)
+                field!(this, flags_).read()
             )
         );
         (*matcher.borrow_mut()).negated = negated;
@@ -8464,7 +8443,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
             last.write(std___cpp2rust_regex_compiler_std_regex_traits_char___last_item_none);
         } else if ((({
             operator_bitand_27(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -8510,8 +8489,8 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, automaton)));
             }
         });
-        field!(this, flags_).write(_a0.with(|__s| __s.flags_));
-        field!(this, scanner_).write(_a0.with(|__s| __s.scanner_.clone()));
+        field!(this, flags_).write(field!(_a0, flags_).read());
+        field!(this, scanner_).write(field!(_a0, scanner_).cloned());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -8674,7 +8653,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
         other: LvalueRef<Const<std_basic_regex_char__std_regex_traits_char__>>,
     ) {
         let other = other.const_cast();
-        field!(this, flags_).write(other.with(|__s| __s.flags_));
+        field!(this, flags_).write(field!(other, flags_).read());
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_9(
             field_ptr!(this, automaton_),
             LvalueRef::bind(field_ptr!(other, automaton_)),
@@ -8711,7 +8690,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
                 Ptr::<()>::null().to_any(),
             )
         }) {
-            ( ( ( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton_) ) , ) } ) .with(|__s| __s . subexpressions ) as u32 ) ) . wrapping_sub ( 1_u32 )
+            ( ( field!(( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton_) ) , ) } ) , subexpressions).read() as u32 ) ) . wrapping_sub ( 1_u32 )
         } else {
             0_u32
         };
@@ -8760,7 +8739,7 @@ impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
         other: LvalueRef<Const<std_basic_regex_wchar_t__std_regex_traits_wchar_t__>>,
     ) {
         let other = other.const_cast();
-        field!(this, flags_).write(other.with(|__s| __s.flags_));
+        field!(this, flags_).write(field!(other, flags_).read());
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_9(
             field_ptr!(this, automaton_),
             LvalueRef::bind(field_ptr!(other, automaton_)),
@@ -8885,7 +8864,7 @@ impl std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_
         {
             temporary!(__tmp_53: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_54: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            return if this.with(|__s| __s.matched) {
+            return if field!(this, matched).read() {
                 ({
                     temporary!(
                         __tmp_53,
@@ -8917,7 +8896,7 @@ impl std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_
             temporary!(__tmp_55: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_56: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_57: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            if this.with(|__s| __s.matched) {
+            if field!(this, matched).read() {
                 ({
                     temporary!(
                         __tmp_55,
@@ -9039,14 +9018,14 @@ pub fn __cpp2rust_regex_run_103(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::reset ( LvalueRef::bind((results ).clone()) , ParameterObject::bind(__tmp_62.as_pointer()) , ParameterObject::bind(__tmp_63.as_pointer()) , automaton.with(|__s| __s . subexpressions ) , )
+            std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::reset ( LvalueRef::bind((results ).clone()) , ParameterObject::bind(__tmp_62.as_pointer()) , ParameterObject::bind(__tmp_63.as_pointer()) , field!(automaton, subexpressions).read() , )
         })
     };
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { automaton.with(|__s| __s.subexpressions) }) {
+        'loop_: while ({ i } < { field!(automaton, subexpressions).read() }) {
             'for_body: {
-                if ({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.matched) {
+                if field!(({ ((*executor.borrow()).results).element((i)) }), matched).read() {
                     object!(match_, std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::constructor_1());
                     {
                         temporary!(__tmp_65: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -9066,9 +9045,11 @@ pub fn __cpp2rust_regex_run_103(
                                     next_104(
                                         __tmp_64.as_pointer(),
                                         ParameterObject::bind(__tmp_65.as_pointer()),
-                                        (({ ((*executor.borrow()).results).element((i)) })
-                                            .with(|__s| __s.first)
-                                            as isize),
+                                        (field!(
+                                            ({ ((*executor.borrow()).results).element((i)) }),
+                                            first
+                                        )
+                                        .read() as isize),
                                     )
                                 })
                             ))
@@ -9094,9 +9075,11 @@ pub fn __cpp2rust_regex_run_103(
                                     next_104(
                                         __tmp_66.as_pointer(),
                                         ParameterObject::bind(__tmp_67.as_pointer()),
-                                        (({ ((*executor.borrow()).results).element((i)) })
-                                            .with(|__s| __s.second)
-                                            as isize),
+                                        (field!(
+                                            ({ ((*executor.borrow()).results).element((i)) }),
+                                            second
+                                        )
+                                        .read() as isize),
                                     )
                                 })
                             ))
@@ -9237,28 +9220,28 @@ pub fn __cpp2rust_regex_run_105(
             LvalueRef::bind((results).clone()),
             (first).clone(),
             (last).clone(),
-            automaton.with(|__s| __s.subexpressions),
+            field!(automaton, subexpressions).read(),
         )
     });
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { automaton.with(|__s| __s.subexpressions) }) {
+        'loop_: while ({ i } < { field!(automaton, subexpressions).read() }) {
             'for_body: {
-                if ({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.matched) {
+                if field!(({ ((*executor.borrow()).results).element((i)) }), matched).read() {
                     let mut match_: std_sub_match_const_char_ptr_ =
                         <std_sub_match_const_char_ptr_>::default();
                     match_.first = ({
                         next_106(
                             (first).clone(),
-                            (({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.first)
+                            (field!(({ ((*executor.borrow()).results).element((i)) }), first).read()
                                 as isize),
                         )
                     });
                     match_.second = ({
                         next_106(
                             (first).clone(),
-                            (({ ((*executor.borrow()).results).element((i)) })
-                                .with(|__s| __s.second) as isize),
+                            (field!(({ ((*executor.borrow()).results).element((i)) }), second)
+                                .read() as isize),
                         )
                     });
                     match_.matched = true;
@@ -9274,20 +9257,26 @@ pub fn __cpp2rust_regex_run_105(
         field!(field!(results, prefix_), second).write((first).clone());
     } else {
         field!(field!(results, prefix_), first).write((first).clone());
-        let __rhs = ({ ((*results.upgrade().deref()).matches_).element((0_usize)) })
-            .with(|__s| __s.first.clone());
+        let __rhs = field!(
+            ({ ((*results.upgrade().deref()).matches_).element((0_usize)) }),
+            first
+        )
+        .cloned();
         field!(field!(results, prefix_), second).write(__rhs);
         field!(field!(results, prefix_), matched).write(
-            ({ results.with(|__s| __s.prefix_.first.clone()) } != {
-                results.with(|__s| __s.prefix_.second.clone())
+            ({ field!(field!(results, prefix_), first).cloned() } != {
+                field!(field!(results, prefix_), second).cloned()
             }),
         );
-        let __rhs = ({ ((*results.upgrade().deref()).matches_).element((0_usize)) })
-            .with(|__s| __s.second.clone());
+        let __rhs = field!(
+            ({ ((*results.upgrade().deref()).matches_).element((0_usize)) }),
+            second
+        )
+        .cloned();
         field!(field!(results, suffix_), first).write(__rhs);
         field!(field!(results, suffix_), matched).write(
-            ({ results.with(|__s| __s.suffix_.first.clone()) } != {
-                results.with(|__s| __s.suffix_.second.clone())
+            ({ field!(field!(results, suffix_), first).cloned() } != {
+                field!(field!(results, suffix_), second).cloned()
             }),
         );
     }
@@ -9365,28 +9354,28 @@ pub fn __cpp2rust_regex_run_107(
             LvalueRef::bind((results).clone()),
             (first).clone(),
             (last).clone(),
-            automaton.with(|__s| __s.subexpressions),
+            field!(automaton, subexpressions).read(),
         )
     });
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { automaton.with(|__s| __s.subexpressions) }) {
+        'loop_: while ({ i } < { field!(automaton, subexpressions).read() }) {
             'for_body: {
-                if ({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.matched) {
+                if field!(({ ((*executor.borrow()).results).element((i)) }), matched).read() {
                     let mut match_: std_sub_match_const_wchar_t_ptr_ =
                         <std_sub_match_const_wchar_t_ptr_>::default();
                     match_.first = ({
                         next_108(
                             (first).clone(),
-                            (({ ((*executor.borrow()).results).element((i)) }).with(|__s| __s.first)
+                            (field!(({ ((*executor.borrow()).results).element((i)) }), first).read()
                                 as isize),
                         )
                     });
                     match_.second = ({
                         next_108(
                             (first).clone(),
-                            (({ ((*executor.borrow()).results).element((i)) })
-                                .with(|__s| __s.second) as isize),
+                            (field!(({ ((*executor.borrow()).results).element((i)) }), second)
+                                .read() as isize),
                         )
                     });
                     match_.matched = true;
@@ -9402,20 +9391,26 @@ pub fn __cpp2rust_regex_run_107(
         field!(field!(results, prefix_), second).write((first).clone());
     } else {
         field!(field!(results, prefix_), first).write((first).clone());
-        let __rhs = ({ ((*results.upgrade().deref()).matches_).element((0_usize)) })
-            .with(|__s| __s.first.clone());
+        let __rhs = field!(
+            ({ ((*results.upgrade().deref()).matches_).element((0_usize)) }),
+            first
+        )
+        .cloned();
         field!(field!(results, prefix_), second).write(__rhs);
         field!(field!(results, prefix_), matched).write(
-            ({ results.with(|__s| __s.prefix_.first.clone()) } != {
-                results.with(|__s| __s.prefix_.second.clone())
+            ({ field!(field!(results, prefix_), first).cloned() } != {
+                field!(field!(results, prefix_), second).cloned()
             }),
         );
-        let __rhs = ({ ((*results.upgrade().deref()).matches_).element((0_usize)) })
-            .with(|__s| __s.second.clone());
+        let __rhs = field!(
+            ({ ((*results.upgrade().deref()).matches_).element((0_usize)) }),
+            second
+        )
+        .cloned();
         field!(field!(results, suffix_), first).write(__rhs);
         field!(field!(results, suffix_), matched).write(
-            ({ results.with(|__s| __s.suffix_.first.clone()) } != {
-                results.with(|__s| __s.suffix_.second.clone())
+            ({ field!(field!(results, suffix_), first).cloned() } != {
+                field!(field!(results, suffix_), second).cloned()
             }),
         );
     }
@@ -9468,10 +9463,10 @@ impl std_match_results_const_char_ptr__std_allocator_std_sub_match_const_char_pt
         CxxVector::assign_fill(
             (field_ptr!(this, matches_)).bind_lvalue(),
             (count),
-            (this.with(|__s| __s.unmatched_.clone())),
+            (field!(this, unmatched_).cloned()),
         );
-        field!(this, prefix_).write(this.with(|__s| __s.unmatched_.clone()));
-        field!(this, suffix_).write(this.with(|__s| __s.unmatched_.clone()));
+        field!(this, prefix_).write(field!(this, unmatched_).cloned());
+        field!(this, suffix_).write(field!(this, unmatched_).cloned());
     }
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -9544,10 +9539,10 @@ impl std_match_results_const_wchar_t_ptr__std_allocator_std_sub_match_const_wcha
         CxxVector::assign_fill(
             (field_ptr!(this, matches_)).bind_lvalue(),
             (count),
-            (this.with(|__s| __s.unmatched_.clone())),
+            (field!(this, unmatched_).cloned()),
         );
-        field!(this, prefix_).write(this.with(|__s| __s.unmatched_.clone()));
-        field!(this, suffix_).write(this.with(|__s| __s.unmatched_.clone()));
+        field!(this, prefix_).write(field!(this, unmatched_).cloned());
+        field!(this, suffix_).write(field!(this, unmatched_).cloned());
     }
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -9617,9 +9612,9 @@ CopyAssignable::copy_assign((field_ptr!(this , begin_) ).bind_lvalue(), ((first 
 CopyAssignable::copy_assign((field_ptr!(field_ptr!(this , unmatched_) , first) ).bind_lvalue(), ((last ).clone()).bind_lvalue_const()).as_pointer() ;
 CopyAssignable::copy_assign((field_ptr!(field_ptr!(this , unmatched_) , second) ).bind_lvalue(), ((last ).clone()).bind_lvalue_const()).as_pointer() ;
 field!(field!(this , unmatched_), matched) .write( false ) ;
-CxxVector::assign_fill((field_ptr!(this , matches_) ).bind_lvalue(), (count ), (this .with(|__s| __s . unmatched_ .clone()) )) ;
-field!(this , prefix_) .write( this .with(|__s| __s . unmatched_ .clone()) ) ;
-field!(this , suffix_) .write( this .with(|__s| __s . unmatched_ .clone()) ) ;
+CxxVector::assign_fill((field_ptr!(this , matches_) ).bind_lvalue(), (count ), (field!(this , unmatched_).cloned() )) ;
+field!(this , prefix_) .write( field!(this , unmatched_).cloned() ) ;
+field!(this , suffix_) .write( field!(this , unmatched_).cloned() ) ;
 } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ >, ) { let _a0 = _a0.as_pointer(); field!(this, ready_).write({ (*_a0.upgrade().deref()) . ready_  } ); Constructor::construct((field_ptr!(this, begin_)), ((field_ptr!(_a0 , begin_) ).bind_rvalue(),)) ;
 CxxVector::construct((field_ptr!(this, matches_)), ((field_ptr!(_a0 , matches_) ).bind_rvalue(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, matches_)));
@@ -9661,11 +9656,11 @@ struct std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr_
 #[derive(Clone, CppRecord, VaArg, Destructible, CopyAssignable, MoveAssignable)]
 #[byte_size(208)]
 pub struct std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__ { #[offset(0)] #[byte_size(24)] pub results : CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture> , #[offset(24)] #[byte_size(8)] automaton_ : Ptr< std___cpp2rust_regex_automaton_std_regex_traits_char__ > , #[offset(32)] #[byte_size(8)] first_ : RandomAccessIterator<i8> , #[offset(40)] #[byte_size(32)] text_ : Vec<i8> , #[offset(72)] begin_ : i64 , #[offset(80)] end_ : i64 , #[offset(88)] current_ : i64 , #[offset(96)] #[byte_size(24)] captures_ : CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture> , #[offset(120)] flags_ : std_regex_constants_match_flag_type , #[offset(124)] whole_ : bool , #[offset(125)] found_ : bool , #[offset(128)] longest_ : i64 , #[offset(136)] #[byte_size(24)] repeat_position_ : CxxVector<i64> , #[offset(160)] #[byte_size(24)] repeat_count_ : CxxVector<i32> , #[offset(184)] #[byte_size(24)] frames_ : CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame> , }
-impl std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__ { pub  fn constructor_1(this: Ptr<Self>, first: ParameterObject<RandomAccessIterator<i8> >, last: ParameterObject<RandomAccessIterator<i8> >, automaton: LvalueRef<Const<std___cpp2rust_regex_automaton_std_regex_traits_char__ >>, mut flags: std_regex_constants_match_flag_type , ) { let first = first.as_pointer(); let last = last.as_pointer(); let automaton = automaton.const_cast(); CxxVector::construct((field_ptr!(this, results)), ((automaton.with(|__s| __s . subexpressions ) ),)) ;
+impl std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__ { pub  fn constructor_1(this: Ptr<Self>, first: ParameterObject<RandomAccessIterator<i8> >, last: ParameterObject<RandomAccessIterator<i8> >, automaton: LvalueRef<Const<std___cpp2rust_regex_automaton_std_regex_traits_char__ >>, mut flags: std_regex_constants_match_flag_type , ) { let first = first.as_pointer(); let last = last.as_pointer(); let automaton = automaton.const_cast(); CxxVector::construct((field_ptr!(this, results)), ((field!(automaton, subexpressions).read() ),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, results)));
  } }); field!(this, automaton_).write((automaton ).clone() ); Constructor::construct((field_ptr!(this, first_)), (((first ).clone()).bind_lvalue_const(),)) ;
 field!(this, text_).write(vec![0] ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, text_)));
- } }); field!(this, begin_).write(0_i64 ); { temporary!(__tmp_70: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_71: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));field!(this, end_).write(( ( { temporary!(__tmp_70, Constructor::construct((__tmp_70.as_pointer()), (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_71, Constructor::construct((__tmp_71.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) ); distance_102 ( ParameterObject::bind(__tmp_70.as_pointer()) , ParameterObject::bind(__tmp_71.as_pointer()) , ) } ) as i64 ) ); } field!(this, current_).write(0_i64 ); CxxVector::construct((field_ptr!(this, captures_)), ((automaton.with(|__s| __s . subexpressions ) ),)) ;
+ } }); field!(this, begin_).write(0_i64 ); { temporary!(__tmp_70: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_71: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));field!(this, end_).write(( ( { temporary!(__tmp_70, Constructor::construct((__tmp_70.as_pointer()), (((first ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_71, Constructor::construct((__tmp_71.as_pointer()), (((last ).clone()).bind_lvalue_const(),)) ); distance_102 ( ParameterObject::bind(__tmp_70.as_pointer()) , ParameterObject::bind(__tmp_71.as_pointer()) , ) } ) as i64 ) ); } field!(this, current_).write(0_i64 ); CxxVector::construct((field_ptr!(this, captures_)), ((field!(automaton, subexpressions).read() ),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, captures_)));
  } }); field!(this, flags_).write(flags ); field!(this, whole_).write(false ); field!(this, found_).write(false ); field!(this, longest_).write(( - 1_i32 as i64 ) ); CxxVector::construct((field_ptr!(this, repeat_position_)), (({ ((*automaton.upgrade().deref()) . states ).size()  }),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, repeat_position_)));
@@ -9678,26 +9673,26 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
 } pub fn match_ ( this: LvalueRef<Self> , ) -> bool { let this = this.as_pointer(); field!(this , whole_) .write( true ) ;
 return ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::run ( LvalueRef::bind(this.clone()) , 0_i64 , ) } ) ;
 } pub fn search ( this: LvalueRef<Self> , ) -> bool { let this = this.as_pointer(); if ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::run ( LvalueRef::bind(this.clone()) , 0_i64 , ) } ) { return true ;
-} if ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (64 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
+} if ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (64 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
 } operator_bitor_assign_42 ( LvalueRef ::bind ( field_ptr!(this , flags_) ) , (128 as std_regex_constants_match_flag_type ) , ) ;
-'loop_: while ( this .with(|__s| __s . begin_ ) != this .with(|__s| __s . end_ ) ) { field!(this , begin_) .with_mut(|__v| { __v. prefix_inc (); }) ;
+'loop_: while ( field!(this , begin_).read() != field!(this , end_).read() ) { field!(this , begin_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 if ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::run ( LvalueRef::bind(this.clone()) , 0_i64 , ) } ) { return true ;
 } } return false ;
 } fn load_4 ( this: LvalueRef<Self> , _a0 : ParameterObject<RandomAccessIterator<i8> > , _a1 : RandomAccessIteratorTag , ) { let _a0 = _a0.as_pointer(); let this = this.as_pointer(); let _a1 : Value<RandomAccessIteratorTag >  = Rc::new(RefCell::new(_a1)) ;
 } fn at_6 ( this: LvalueRef<Const<Self>> , mut position : i64 , _a1 : RandomAccessIteratorTag , ) -> i8 { let this = this.const_cast(); let _a1 : Value<RandomAccessIteratorTag >  = Rc::new(RefCell::new(_a1)) ;
 return ({let __n: Value<isize> = Rc::new(RefCell::new((( position as isize ) ))); Subscripting::subscripting((field_ptr!(this , first_) ).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const()).as_pointer()} .read()) ;
 } fn at_8 ( this: LvalueRef<Const<Self>> , mut position : i64 , ) -> i8 { let this = this.const_cast(); return ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_6 ( LvalueRef::bind(this.clone()) , position , RandomAccessIteratorTag , ) } ) ;
-} fn previous ( this: LvalueRef<Const<Self>> , ) -> i8 { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) > 0_i64 ) { return ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . current_ ) - 1_i64 ) , ) } ) ;
+} fn previous ( this: LvalueRef<Const<Self>> , ) -> i8 { let this = this.const_cast(); if ( field!(this , current_).read() > 0_i64 ) { return ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , ( field!(this , current_).read() - 1_i64 ) , ) } ) ;
 } object!(it, (RandomAccessIterator<i8> ), |it| Constructor::construct((it.clone()), ((field_ptr!(this , first_) ).bind_lvalue_const(),)) ); ;
 ;
 PrefixDecrement::prefix_decrement((it .as_pointer() ).bind_lvalue()).as_pointer() ;
 return ((Indirection::indirection((it .as_pointer() ).bind_lvalue_const())).const_cast() .read()) ;
-} fn run ( this: LvalueRef<Self> , mut start : i64 , ) -> bool { let this = this.as_pointer(); field!(this , current_) .write( this .with(|__s| __s . begin_ ) ) ;
+} fn run ( this: LvalueRef<Self> , mut start : i64 , ) -> bool { let this = this.as_pointer(); field!(this , current_) .write( field!(this , begin_).read() ) ;
 field!(this , found_) .write( false ) ;
 field!(this , longest_) .write( ( - 1_i32 as i64 ) ) ;
 CopyAssignable::copy_assign((field_ptr!(this , captures_) ).bind_lvalue(), (field_ptr!(this , results) ).bind_lvalue_const()).as_pointer() ;
 ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::visit ( LvalueRef::bind(this.clone()) , start , ) } ) ;
-return this .with(|__s| __s . found_ ) ;
+return field!(this , found_).read() ;
 } fn visit ( this: LvalueRef<Self> , mut id : i64 , ) { let this = this.as_pointer(); let mut base : usize = ((*this .upgrade().deref()) . frames_ ).size() ;
 ;
 ;
@@ -9716,15 +9711,15 @@ id = ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_pt
 ;
 f . kind = kind ;
 f . id = id ;
-f . current = this .with(|__s| __s . current_ ) ;
+f . current = field!(this , current_).read() ;
 f . position = position ;
 f . count = count ;
 f . flag = flag ;
 CxxVector::push_back((field_ptr!(this , frames_) ).bind_lvalue(), (f )) ;
-} fn step ( this: LvalueRef<Self> , mut id : i64 , ) -> i64 { let this = this.as_pointer(); let mut state : std___cpp2rust_regex_state = (*({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( id as usize ) )) }) .upgrade().deref()) ;
+} fn step ( this: LvalueRef<Self> , mut id : i64 , ) -> i64 { let this = this.as_pointer(); let mut state : std___cpp2rust_regex_state = (*({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( id as usize ) )) }) .upgrade().deref()) ;
 ;
 ;
-'switch: { match { state . opcode  } { __v if __v == std___cpp2rust_regex_opcode_match  => { if ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) ) || ( ! ( ( { std___cpp2rust_regex_matcher_std_regex_traits_char__::matches ( LvalueRef::bind(({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . matchers ).element((state . index )) }) ) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , ) } ) , LvalueRef ::bind ( field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , ) } ) ) ) { return ( - 1_i32 as i64 ) ;
+'switch: { match { state . opcode  } { __v if __v == std___cpp2rust_regex_opcode_match  => { if ( ( field!(this , current_).read() == field!(this , end_).read() ) ) || ( ! ( ( { std___cpp2rust_regex_matcher_std_regex_traits_char__::matches ( LvalueRef::bind(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . matchers ).element((state . index )) }) ) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , ) } ) , LvalueRef ::bind ( field_ptr!(field!(this , automaton_).cloned() , traits) ) , ) } ) ) ) { return ( - 1_i32 as i64 ) ;
 } field!(this , current_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_repeat  => { if state . negated { ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_lazy_repeat , id , 0_i64 , 0 , false , ) } ) ;
@@ -9732,11 +9727,11 @@ return state . next ;
 } return if ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , id , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat , ) } ) { state . alt } else { state . next } ;
 }, __v if __v == std___cpp2rust_regex_opcode_alternative  => { ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative , id , 0_i64 , 0 , false , ) } ) ;
 return state . alt ;
-}, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => { ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin , ( state . index as i64 ) , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . first ) , 0 , false , ) } ) ;
-field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , first) .write( this .with(|__s| __s . current_ ) ) ;
+}, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => { ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin , ( state . index as i64 ) , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , first).read() , 0 , false , ) } ) ;
+field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , first) .write( field!(this , current_).read() ) ;
 return state . next ;
-}, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => { ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end , ( state . index as i64 ) , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . second ) , 0 , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . matched ) , ) } ) ;
-field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , second) .write( this .with(|__s| __s . current_ ) ) ;
+}, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => { ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end , ( state . index as i64 ) , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , second).read() , 0 , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , matched).read() , ) } ) ;
+field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , second) .write( field!(this , current_).read() ) ;
 field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , matched) .write( true ) ;
 return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_line_begin  => { return if ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_line_begin ( LvalueRef::bind(this.clone()) , ) } ) { state . next } else { ( - 1_i32 as i64 ) } ;
@@ -9748,23 +9743,23 @@ return state . next ;
 return ( - 1_i32 as i64 ) ;
 }, _ => { return state . next ;
 }, } } ;
-panic!("ub: non-void function does not return a value") } fn resume ( this: LvalueRef<Self> , last: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame >>, ) -> i64 { let this = this.as_pointer(); let last = last.const_cast(); 'switch: { match { last.with(|__s| __s . kind )  } { __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
-return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_lazy_repeat  => { return if ( ! ( this .with(|__s| __s . found_ ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , last.with(|__s| __s . id ) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat , ) } ) ) { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . alt ) } else { ( - 1_i32 as i64 ) } ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
+panic!("ub: non-void function does not return a value") } fn resume ( this: LvalueRef<Self> , last: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame >>, ) -> i64 { let this = this.as_pointer(); let last = last.const_cast(); 'switch: { match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, position).read() ) ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, count).read() ) ;
+return if field!(this , found_).read() { ( - 1_i32 as i64 ) } else { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() } ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_lazy_repeat  => { return if ( ! ( field!(this , found_).read() ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , field!(last, id).read() , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat , ) } ) ) { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , alt).read() } else { ( - 1_i32 as i64 ) } ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, position).read() ) ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, count).read() ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
-} ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge , last.with(|__s| __s . id ) , 0_i64 , 0 , this .with(|__s| __s . found_ ) , ) } ) ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if field!(this , found_).read() { ( - 1_i32 as i64 ) } else { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() } ;
+} ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge , field!(last, id).read() , 0_i64 , 0 , field!(this , found_).read() , ) } ) ;
 field!(this , found_) .write( false ) ;
-return ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge  => { field!(this , found_) .write( ( this .with(|__s| __s . found_ ) ) || ( last.with(|__s| __s . flag ) ) ) ;
+return field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge  => { field!(this , found_) .write( ( field!(this , found_).read() ) || ( field!(last, flag).read() ) ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin  => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , first) .write( last.with(|__s| __s . position ) ) ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin  => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , first) .write( field!(last, position).read() ) ;
 return ( - 1_i32 as i64 ) ;
-}, _ => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , second) .write( last.with(|__s| __s . position ) ) ;
-field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , matched) .write( last.with(|__s| __s . flag ) ) ;
+}, _ => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , second) .write( field!(last, position).read() ) ;
+field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , matched) .write( field!(last, flag).read() ) ;
 return ( - 1_i32 as i64 ) ;
 }, } } ;
 panic!("ub: non-void function does not return a value") } fn may_repeat ( this: LvalueRef<Self> , mut id : i64 , mut kind : std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind , ) -> bool { let this = this.as_pointer(); let mut position : i64 = (({ ((*this .upgrade().deref()) . repeat_position_ ).element((( id as usize ) )) }) .read()) ;
@@ -9773,41 +9768,41 @@ panic!("ub: non-void function does not return a value") } fn may_repeat ( this: 
 let mut count : i32 = (({ ((*this .upgrade().deref()) . repeat_count_ ).element((( id as usize ) )) }) .read()) ;
 ;
 ;
-let mut moved : bool = ( ( count == 0 ) ) || ( ( position != this .with(|__s| __s . current_ ) ) ) ;
+let mut moved : bool = ( ( count == 0 ) ) || ( ( position != field!(this , current_).read() ) ) ;
 ;
 ;
 if ( ! ( moved ) ) && ( ( count >= 2 ) ) { return false ;
 } ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , kind , id , position , count , false , ) } ) ;
-({ ((*this .upgrade().deref()) . repeat_position_ ).element((( id as usize ) )) }) .write( this .with(|__s| __s . current_ ) ) ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element((( id as usize ) )) }) .write( field!(this , current_).read() ) ;
 ({ ((*this .upgrade().deref()) . repeat_count_ ).element((( id as usize ) )) }) .write( if moved { 1 } else { ( count + 1 ) } ) ;
 return true ;
-} fn match_back_reference ( this: LvalueRef<Self> , group: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture >>, ) -> bool { let this = this.as_pointer(); let group = group.const_cast(); if ! ( group.with(|__s| __s . matched ) ) { return false ;
-} let mut length : i64 = ({ group.with(|__s| __s . second )  } - { group.with(|__s| __s . first )  }) ;
+} fn match_back_reference ( this: LvalueRef<Self> , group: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture >>, ) -> bool { let this = this.as_pointer(); let group = group.const_cast(); if ! ( field!(group, matched).read() ) { return false ;
+} let mut length : i64 = ({ field!(group, second).read()  } - { field!(group, first).read()  }) ;
 ;
 ;
-if ( length > ( this .with(|__s| __s . end_ ) - this .with(|__s| __s . current_ ) ) ) { return false ;
-} let mut icase : bool = ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (1 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ;
+if ( length > ( field!(this , end_).read() - field!(this , current_).read() ) ) { return false ;
+} let mut icase : bool = ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (1 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ;
 ;
 ;
 { let mut i : i64 = 0_i64 ;
 ;
 ;
-'loop_: while ( i < length ) { 'for_body: { let mut a : i8 = ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , ({ group.with(|__s| __s . first )  } + { i  }) , ) } ) ;
+'loop_: while ( i < length ) { 'for_body: { let mut a : i8 = ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , ({ field!(group, first).read()  } + { i  }) , ) } ) ;
 ;
 ;
-let mut b : i8 = ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . current_ ) + i ) , ) } ) ;
+let mut b : i8 = ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , ( field!(this , current_).read() + i ) , ) } ) ;
 ;
 ;
-if if icase { ({ ( ( { std_regex_traits_char_::translate_nocase ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , a , ) } ) as i32 )  } != { ( ( { std_regex_traits_char_::translate_nocase ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , b , ) } ) as i32 )  }) } else { ( ( a as i32 ) != ( b as i32 ) ) } { return false ;
+if if icase { ({ ( ( { std_regex_traits_char_::translate_nocase ( LvalueRef::bind(field_ptr!(field!(this , automaton_).cloned() , traits) ) , a , ) } ) as i32 )  } != { ( ( { std_regex_traits_char_::translate_nocase ( LvalueRef::bind(field_ptr!(field!(this , automaton_).cloned() , traits) ) , b , ) } ) as i32 )  }) } else { ( ( a as i32 ) != ( b as i32 ) ) } { return false ;
 } } i . prefix_inc () ;
 } } { field!(this , current_).with_mut(|__v| *__v = *__v + length ) } ;
 return true ;
-} fn accept ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ( ( ( this .with(|__s| __s . whole_ ) ) && ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . end_ ) ) ) ) ) || ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) ) && ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (32 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { ;
+} fn accept ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ( ( ( field!(this , whole_).read() ) && ( ( field!(this , current_).read() != field!(this , end_).read() ) ) ) ) || ( ( ( ( field!(this , current_).read() == field!(this , begin_).read() ) ) && ( ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (32 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { ;
 return ;
 ;
 } field!(this , found_) .write( true ) ;
-if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
-} else if ( this .with(|__s| __s . longest_ ) < this .with(|__s| __s . current_ ) ) { field!(this , longest_) .write( this .with(|__s| __s . current_ ) ) ;
+if ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
+} else if ( field!(this , longest_).read() < field!(this , current_).read() ) { field!(this , longest_) .write( field!(this , current_).read() ) ;
 CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
 } } fn look_ahead ( this: LvalueRef<Self> , mut start : i64 , ) -> bool { let this = this.as_pointer(); object!(results_before, (CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture> ), |results_before| CxxVector::construct((results_before.clone()), ((field_ptr!(this , results) ).bind_lvalue_const(),)) ); ;
 ;
@@ -9821,22 +9816,22 @@ object!(repeat_position_before, (CxxVector<i64> ), |repeat_position_before| CxxV
 ;
 object!(repeat_count_before, (CxxVector<i32> ), |repeat_count_before| CxxVector::construct((repeat_count_before.clone()), ((field_ptr!(this , repeat_count_) ).bind_lvalue_const(),)) ); ;
 ;
-let mut begin : i64 = this .with(|__s| __s . begin_ ) ;
+let mut begin : i64 = field!(this , begin_).read() ;
 ;
 ;
-let mut current : i64 = this .with(|__s| __s . current_ ) ;
+let mut current : i64 = field!(this , current_).read() ;
 ;
 ;
-let mut longest : i64 = this .with(|__s| __s . longest_ ) ;
+let mut longest : i64 = field!(this , longest_).read() ;
 ;
 ;
-let mut whole : bool = this .with(|__s| __s . whole_ ) ;
+let mut whole : bool = field!(this , whole_).read() ;
 ;
 ;
-let mut found : bool = this .with(|__s| __s . found_ ) ;
+let mut found : bool = field!(this , found_).read() ;
 ;
 ;
-field!(this , begin_) .write( this .with(|__s| __s . current_ ) ) ;
+field!(this , begin_) .write( field!(this , current_).read() ) ;
 field!(this , whole_) .write( false ) ;
 CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (field_ptr!(this , captures_) ).bind_lvalue_const()).as_pointer() ;
 CopyAssignable::copy_assign((field_ptr!(this , repeat_position_) ).bind_lvalue(), (repeat_position .as_pointer() ).bind_lvalue_const()).as_pointer() ;
@@ -9848,7 +9843,7 @@ CopyAssignable::copy_assign((field_ptr!(this , captures_) ).bind_lvalue(), (capt
 if matches { { let mut i : usize = 0_usize ;
 ;
 ;
-'loop_: while ( i < ((*this .upgrade().deref()) . results ).size() ) { 'for_body: { if ({ ((*this .upgrade().deref()) . results ).element((i )) }) .with(|__s| __s . matched ) { let __rhs = (*({ ((*this .upgrade().deref()) . results ).element((i )) }) .upgrade().deref()) ;
+'loop_: while ( i < ((*this .upgrade().deref()) . results ).size() ) { 'for_body: { if field!(({ ((*this .upgrade().deref()) . results ).element((i )) }) , matched).read() { let __rhs = (*({ ((*this .upgrade().deref()) . results ).element((i )) }) .upgrade().deref()) ;
 ({ ((*this .upgrade().deref()) . captures_ ).element((i )) }) .write( __rhs ) ;
 } } i . prefix_inc () ;
 } } } CopyAssignable::copy_assign((field_ptr!(this , results) ).bind_lvalue(), (results_before .as_pointer() ).bind_lvalue_const()).as_pointer() ;
@@ -9860,22 +9855,22 @@ field!(this , longest_) .write( longest ) ;
 field!(this , whole_) .write( whole ) ;
 field!(this , found_) .write( found ) ;
 return matches ;
-} fn is_multiline ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ( ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) && ( ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (2048 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ;
+} fn is_multiline ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ( ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) && ( ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (2048 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ;
 } fn ends_line ( mut c : i8 , ) -> bool { return ( ( ( c as i32 ) == ( ( '\n' as i8 ) as i32 ) ) ) || ( ( ( c as i32 ) == ( ( '\r' as i8 ) as i32 ) ) ) ;
-} fn at_line_begin ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) { if ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (1 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
-} if ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) { return true ;
+} fn at_line_begin ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( field!(this , current_).read() == field!(this , begin_).read() ) { if ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (1 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) { return false ;
+} if ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) { return true ;
 } } return ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_multiline ( LvalueRef::bind(this.clone()) , ) } ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::ends_line ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this.clone()) , ) } ) , ) } ) ) ;
-} fn at_line_end ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) { return ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (2 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) ;
-} return ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_multiline ( LvalueRef::bind(this.clone()) , ) } ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::ends_line ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , ) } ) , ) } ) ) ;
+} fn at_line_end ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( field!(this , current_).read() == field!(this , end_).read() ) { return ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (2 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) == 0_u32 ) ;
+} return ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_multiline ( LvalueRef::bind(this.clone()) , ) } ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::ends_line ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , ) } ) , ) } ) ) ;
 } fn is_word ( this: LvalueRef<Const<Self>> , mut c : i8 , ) -> bool { let this = this.const_cast(); let name : Value<Box<[ i8 ]> > = Rc::new(RefCell::new(Box::<[_]>::from( [ ( ( 'w' as i8 ) as i8 ) , ] ) )) ;
 ;
 ;
-return ( { std_regex_traits_char_::isctype ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , c , ( { std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . automaton_ .clone()) , traits) ) , name .decay() , name .decay() . offset ( ( 1 ) as isize ) , false , ) } ) , ) } ) ;
-} fn at_word_boundary ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . begin_ ) ) ) && ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (4 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) || ( ( ( ( this .with(|__s| __s . current_ ) == this .with(|__s| __s . end_ ) ) ) && ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (8 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { return false ;
-} let mut left : bool = ( ( ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . begin_ ) ) ) || ( ( ( ( ( { operator_bitand_38 ( this .with(|__s| __s . flags_ ) , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this.clone()) , ) } ) , ) } ) ) ;
+return ( { std_regex_traits_char_::isctype ( LvalueRef::bind(field_ptr!(field!(this , automaton_).cloned() , traits) ) , c , ( { std_regex_traits_char_::lookup_classname_8_const_char_ptr ( LvalueRef::bind(field_ptr!(field!(this , automaton_).cloned() , traits) ) , name .decay() , name .decay() . offset ( ( 1 ) as isize ) , false , ) } ) , ) } ) ;
+} fn at_word_boundary ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); if ( ( ( ( field!(this , current_).read() == field!(this , begin_).read() ) ) && ( ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (4 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) || ( ( ( ( field!(this , current_).read() == field!(this , end_).read() ) ) && ( ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (8 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) { return false ;
+} let mut left : bool = ( ( ( ( field!(this , current_).read() != field!(this , begin_).read() ) ) || ( ( ( ( ( { operator_bitand_38 ( field!(this , flags_).read() , (128 as std_regex_constants_match_flag_type ) , ) } ) ) as u32 ) != 0_u32 ) ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::previous ( LvalueRef::bind(this.clone()) , ) } ) , ) } ) ) ;
 ;
 ;
-let mut right : bool = ( ( this .with(|__s| __s . current_ ) != this .with(|__s| __s . end_ ) ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , ) } ) , ) } ) ) ;
+let mut right : bool = ( ( field!(this , current_).read() != field!(this , end_).read() ) ) && ( ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::is_word ( LvalueRef::bind(this.clone()) , ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , ) } ) , ) } ) ) ;
 ;
 ;
 return ( ( left as i32 ) != ( right as i32 ) ) ;
@@ -10008,7 +10003,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
         let automaton = automaton.const_cast();
         CxxVector::construct(
             (field_ptr!(this, results)),
-            ((automaton.with(|__s| __s.subexpressions)),),
+            ((field!(automaton, subexpressions).read()),),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -10030,7 +10025,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
         field!(this, current_).write(0_i64);
         CxxVector::construct(
             (field_ptr!(this, captures_)),
-            ((automaton.with(|__s| __s.subexpressions)),),
+            ((field!(automaton, subexpressions).read()),),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -10122,7 +10117,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
         }
         if ((({
             operator_bitand_38(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (64 as std_regex_constants_match_flag_type),
             )
         }) as u32)
@@ -10134,7 +10129,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
             LvalueRef::bind(field_ptr!(this, flags_)),
             (128 as std_regex_constants_match_flag_type),
         );
-        'loop_: while (this.with(|__s| __s.begin_) != this.with(|__s| __s.end_)) {
+        'loop_: while (field!(this, begin_).read() != field!(this, end_).read()) {
             field!(this, begin_).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -10156,7 +10151,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
     fn at_6(this: LvalueRef<Const<Self>>, mut position: i64, _a1: RandomAccessIteratorTag) -> i8 {
         let this = this.const_cast();
         let _a1: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a1));
-        return (elem!(this.with(|__s| __s.first_.clone()), position).read());
+        return (elem!(field!(this, first_).cloned(), position).read());
     }
     fn at_8(this: LvalueRef<Const<Self>>, mut position: i64) -> i8 {
         let this = this.const_cast();
@@ -10170,21 +10165,21 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
     }
     fn previous(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.current_) > 0_i64) {
+        if (field!(this, current_).read() > 0_i64) {
             return ({
                 std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8(
                     LvalueRef::bind(this.clone()),
-                    (this.with(|__s| __s.current_) - 1_i64),
+                    (field!(this, current_).read() - 1_i64),
                 )
             });
         }
-        let mut it: Ptr<i8> = this.with(|__s| __s.first_.clone());
+        let mut it: Ptr<i8> = field!(this, first_).cloned();
         it.prefix_dec();
         return (it.read());
     }
     fn run(this: LvalueRef<Self>, mut start: i64) -> bool {
         let this = this.as_pointer();
-        field!(this, current_).write(this.with(|__s| __s.begin_));
+        field!(this, current_).write(field!(this, begin_).read());
         field!(this, found_).write(false);
         field!(this, longest_).write((-1_i32 as i64));
         CopyAssignable::copy_assign(
@@ -10198,7 +10193,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                 start,
             )
         });
-        return this.with(|__s| __s.found_);
+        return field!(this, found_).read();
     }
     fn visit(this: LvalueRef<Self>, mut id: i64) {
         let this = this.as_pointer();
@@ -10246,7 +10241,7 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
             );
         f.kind = kind;
         f.id = id;
-        f.current = this.with(|__s| __s.current_);
+        f.current = field!(this, current_).read();
         f.position = position;
         f.count = count;
         f.flag = flag;
@@ -10255,32 +10250,28 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
     fn step(this: LvalueRef<Self>, mut id: i64) -> i64 {
         let this = this.as_pointer();
         let mut state: std___cpp2rust_regex_state = (*({
-            ((*this.with(|__s| __s.automaton_.clone()).upgrade().deref()).states)
-                .element((id as usize))
+            ((*field!(this, automaton_).cloned().upgrade().deref()).states).element((id as usize))
         })
         .upgrade()
         .deref());
         'switch: {
             match { state.opcode } {
                 __v if __v == std___cpp2rust_regex_opcode_match => {
-                    if (this.with(|__s| __s.current_) == this.with(|__s| __s.end_))
+                    if (field!(this, current_).read() == field!(this, end_).read())
                         || (!({
                             std___cpp2rust_regex_matcher_std_regex_traits_char__::matches(
                                 LvalueRef::bind(
                                     ({
-                                        ((*this
-                                            .with(|__s| __s.automaton_.clone())
-                                            .upgrade()
-                                            .deref())
-                                        .matchers)
+                                        ((*field!(this, automaton_).cloned().upgrade().deref())
+                                            .matchers)
                                             .element((state.index))
                                     }),
                                 ),
                                 ({
-                                    std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , )
+                                    std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , )
                                 }),
                                 LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.automaton_.clone()),
+                                    field!(this, automaton_).cloned(),
                                     traits
                                 )),
                             )
@@ -10316,24 +10307,24 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_begin => {
                     ({
-                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin , ( state . index as i64 ) , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . first ) , 0 , false , )
+                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin , ( state . index as i64 ) , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , first).read() , 0 , false , )
                     });
                     field!(
                         ({ ((*this.upgrade().deref()).captures_).element((state.index)) }),
                         first
                     )
-                    .write(this.with(|__s| __s.current_));
+                    .write(field!(this, current_).read());
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     ({
-                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_end , ( state . index as i64 ) , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . second ) , 0 , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . matched ) , )
+                        std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_end , ( state . index as i64 ) , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , second).read() , 0 , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , matched).read() , )
                     });
                     field!(
                         ({ ((*this.upgrade().deref()).captures_).element((state.index)) }),
                         second
                     )
-                    .write(this.with(|__s| __s.current_));
+                    .write(field!(this, current_).read());
                     field!(
                         ({ ((*this.upgrade().deref()).captures_).element((state.index)) }),
                         matched
@@ -10412,23 +10403,23 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
         let this = this.as_pointer();
         let last = last.const_cast();
         'switch: {
-            match { last.with(|__s| __s . kind )  } { __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
-return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_lazy_repeat  => { return if ( ! ( this .with(|__s| __s . found_ ) ) ) && ( ( { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , last.with(|__s| __s . id ) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat , ) } ) ) { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . alt ) } else { ( - 1_i32 as i64 ) } ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
+            match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, position).read() ) ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, count).read() ) ;
+return if field!(this , found_).read() { ( - 1_i32 as i64 ) } else { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() } ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_lazy_repeat  => { return if ( ! ( field!(this , found_).read() ) ) && ( ( { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , field!(last, id).read() , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat , ) } ) ) { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , alt).read() } else { ( - 1_i32 as i64 ) } ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, position).read() ) ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, count).read() ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
-} ( { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge , last.with(|__s| __s . id ) , 0_i64 , 0 , this .with(|__s| __s . found_ ) , ) } ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if field!(this , found_).read() { ( - 1_i32 as i64 ) } else { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() } ;
+} ( { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge , field!(last, id).read() , 0_i64 , 0 , field!(this , found_).read() , ) } ) ;
 field!(this , found_) .write( false ) ;
-return ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge  => { field!(this , found_) .write( ( this .with(|__s| __s . found_ ) ) || ( last.with(|__s| __s . flag ) ) ) ;
+return field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge  => { field!(this , found_) .write( ( field!(this , found_).read() ) || ( field!(last, flag).read() ) ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin  => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , first) .write( last.with(|__s| __s . position ) ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin  => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , first) .write( field!(last, position).read() ) ;
 return ( - 1_i32 as i64 ) ;
-}, _ => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , second) .write( last.with(|__s| __s . position ) ) ;
-field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , matched) .write( last.with(|__s| __s . flag ) ) ;
+}, _ => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , second) .write( field!(last, position).read() ) ;
+field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , matched) .write( field!(last, flag).read() ) ;
 return ( - 1_i32 as i64 ) ;
 }, }
         };
@@ -10444,7 +10435,7 @@ return ( - 1_i32 as i64 ) ;
             (({ ((*this.upgrade().deref()).repeat_position_).element((id as usize)) }).read());
         let mut count: i32 =
             (({ ((*this.upgrade().deref()).repeat_count_).element((id as usize)) }).read());
-        let mut moved: bool = (count == 0) || (position != this.with(|__s| __s.current_));
+        let mut moved: bool = (count == 0) || (position != field!(this, current_).read());
         if (!(moved)) && (count >= 2) {
             return false;
         }
@@ -10459,7 +10450,7 @@ return ( - 1_i32 as i64 ) ;
             )
         });
         ({ ((*this.upgrade().deref()).repeat_position_).element((id as usize)) })
-            .write(this.with(|__s| __s.current_));
+            .write(field!(this, current_).read());
         ({ ((*this.upgrade().deref()).repeat_count_).element((id as usize)) }).write(if moved {
             1
         } else {
@@ -10475,17 +10466,16 @@ return ( - 1_i32 as i64 ) ;
     ) -> bool {
         let this = this.as_pointer();
         let group = group.const_cast();
-        if !(group.with(|__s| __s.matched)) {
+        if !(field!(group, matched).read()) {
             return false;
         }
-        let mut length: i64 = ({ group.with(|__s| __s.second) } - { group.with(|__s| __s.first) });
-        if (length > (this.with(|__s| __s.end_) - this.with(|__s| __s.current_))) {
+        let mut length: i64 = ({ field!(group, second).read() } - { field!(group, first).read() });
+        if (length > (field!(this, end_).read() - field!(this, current_).read())) {
             return false;
         }
         let mut icase: bool = ((({
             operator_bitand_27(
-                this.with(|__s| __s.automaton_.clone())
-                    .with(|__s| __s.flags),
+                field!(field!(this, automaton_).cloned(), flags).read(),
                 (1 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -10497,13 +10487,13 @@ return ( - 1_i32 as i64 ) ;
                     let mut a: i8 = ({
                         std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8(
                             LvalueRef::bind(this.clone()),
-                            ({ group.with(|__s| __s.first) } + { i }),
+                            ({ field!(group, first).read() } + { i }),
                         )
                     });
                     let mut b: i8 = ({
                         std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8(
                             LvalueRef::bind(this.clone()),
-                            (this.with(|__s| __s.current_) + i),
+                            (field!(this, current_).read() + i),
                         )
                     });
                     if if icase {
@@ -10511,7 +10501,7 @@ return ( - 1_i32 as i64 ) ;
                             (({
                                 std_regex_traits_char_::translate_nocase(
                                     LvalueRef::bind(field_ptr!(
-                                        this.with(|__s| __s.automaton_.clone()),
+                                        field!(this, automaton_).cloned(),
                                         traits
                                     )),
                                     a,
@@ -10521,7 +10511,7 @@ return ( - 1_i32 as i64 ) ;
                             (({
                                 std_regex_traits_char_::translate_nocase(
                                     LvalueRef::bind(field_ptr!(
-                                        this.with(|__s| __s.automaton_.clone()),
+                                        field!(this, automaton_).cloned(),
                                         traits
                                     )),
                                     b,
@@ -10544,12 +10534,12 @@ return ( - 1_i32 as i64 ) ;
     }
     fn accept(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if ((this.with(|__s| __s.whole_))
-            && (this.with(|__s| __s.current_) != this.with(|__s| __s.end_)))
-            || ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
+        if ((field!(this, whole_).read())
+            && (field!(this, current_).read() != field!(this, end_).read()))
+            || ((field!(this, current_).read() == field!(this, begin_).read())
                 && ((({
                     operator_bitand_38(
-                        this.with(|__s| __s.flags_),
+                        field!(this, flags_).read(),
                         (32 as std_regex_constants_match_flag_type),
                     )
                 }) as u32)
@@ -10560,8 +10550,7 @@ return ( - 1_i32 as i64 ) ;
         field!(this, found_).write(true);
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.automaton_.clone())
-                    .with(|__s| __s.flags),
+                field!(field!(this, automaton_).cloned(), flags).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -10572,8 +10561,8 @@ return ( - 1_i32 as i64 ) ;
                 (field_ptr!(this, captures_)).bind_lvalue_const(),
             )
             .as_pointer();
-        } else if (this.with(|__s| __s.longest_) < this.with(|__s| __s.current_)) {
-            field!(this, longest_).write(this.with(|__s| __s.current_));
+        } else if (field!(this, longest_).read() < field!(this, current_).read()) {
+            field!(this, longest_).write(field!(this, current_).read());
             CopyAssignable::copy_assign(
                 (field_ptr!(this, results)).bind_lvalue(),
                 (field_ptr!(this, captures_)).bind_lvalue_const(),
@@ -10635,12 +10624,12 @@ return ( - 1_i32 as i64 ) ;
                 ((field_ptr!(this, repeat_count_)).bind_lvalue_const(),)
             )
         );
-        let mut begin: i64 = this.with(|__s| __s.begin_);
-        let mut current: i64 = this.with(|__s| __s.current_);
-        let mut longest: i64 = this.with(|__s| __s.longest_);
-        let mut whole: bool = this.with(|__s| __s.whole_);
-        let mut found: bool = this.with(|__s| __s.found_);
-        field!(this, begin_).write(this.with(|__s| __s.current_));
+        let mut begin: i64 = field!(this, begin_).read();
+        let mut current: i64 = field!(this, current_).read();
+        let mut longest: i64 = field!(this, longest_).read();
+        let mut whole: bool = field!(this, whole_).read();
+        let mut found: bool = field!(this, found_).read();
+        field!(this, begin_).write(field!(this, current_).read());
         field!(this, whole_).write(false);
         CopyAssignable::copy_assign(
             (field_ptr!(this, results)).bind_lvalue(),
@@ -10673,8 +10662,11 @@ return ( - 1_i32 as i64 ) ;
                 let mut i: usize = 0_usize;
                 'loop_: while (i < ((*this.upgrade().deref()).results).size()) {
                     'for_body: {
-                        if ({ ((*this.upgrade().deref()).results).element((i)) })
-                            .with(|__s| __s.matched)
+                        if field!(
+                            ({ ((*this.upgrade().deref()).results).element((i)) }),
+                            matched
+                        )
+                        .read()
                         {
                             let __rhs = (*({ ((*this.upgrade().deref()).results).element((i)) })
                                 .upgrade()
@@ -10712,16 +10704,14 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         return ((({
             operator_bitand_27(
-                this.with(|__s| __s.automaton_.clone())
-                    .with(|__s| __s.flags),
+                field!(field!(this, automaton_).cloned(), flags).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
             != 0_u32)
             && ((({
                 operator_bitand_27(
-                    this.with(|__s| __s.automaton_.clone())
-                        .with(|__s| __s.flags),
+                    field!(field!(this, automaton_).cloned(), flags).read(),
                     (2048 as std_regex_constants_syntax_option_type),
                 )
             }) as u32)
@@ -10732,10 +10722,10 @@ return ( - 1_i32 as i64 ) ;
     }
     fn at_line_begin(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        if (this.with(|__s| __s.current_) == this.with(|__s| __s.begin_)) {
+        if (field!(this, current_).read() == field!(this, begin_).read()) {
             if ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (1 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -10745,7 +10735,7 @@ return ( - 1_i32 as i64 ) ;
             }
             if ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (128 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -10770,10 +10760,10 @@ return ( - 1_i32 as i64 ) ;
     }
     fn at_line_end(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        if (this.with(|__s| __s.current_) == this.with(|__s| __s.end_)) {
+        if (field!(this, current_).read() == field!(this, end_).read()) {
             return ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (2 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -10788,7 +10778,7 @@ return ( - 1_i32 as i64 ) ;
                 ({
                     std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8(
                         LvalueRef::bind(this.clone()),
-                        this.with(|__s| __s.current_),
+                        field!(this, current_).read(),
                     )
                 }),
             )
@@ -10799,14 +10789,11 @@ return ( - 1_i32 as i64 ) ;
         let name: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([(('w' as i8) as i8)])));
         return ({
             std_regex_traits_char_::isctype(
-                LvalueRef::bind(field_ptr!(this.with(|__s| __s.automaton_.clone()), traits)),
+                LvalueRef::bind(field_ptr!(field!(this, automaton_).cloned(), traits)),
                 c,
                 ({
                     std_regex_traits_char_::lookup_classname_8_const_char_ptr(
-                        LvalueRef::bind(field_ptr!(
-                            this.with(|__s| __s.automaton_.clone()),
-                            traits
-                        )),
+                        LvalueRef::bind(field_ptr!(field!(this, automaton_).cloned(), traits)),
                         name.decay(),
                         name.decay().offset((1) as isize),
                         false,
@@ -10817,18 +10804,18 @@ return ( - 1_i32 as i64 ) ;
     }
     fn at_word_boundary(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        if ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
+        if ((field!(this, current_).read() == field!(this, begin_).read())
             && ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (4 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
                 != 0_u32))
-            || ((this.with(|__s| __s.current_) == this.with(|__s| __s.end_))
+            || ((field!(this, current_).read() == field!(this, end_).read())
                 && ((({
                     operator_bitand_38(
-                        this.with(|__s| __s.flags_),
+                        field!(this, flags_).read(),
                         (8 as std_regex_constants_match_flag_type),
                     )
                 }) as u32)
@@ -10836,10 +10823,10 @@ return ( - 1_i32 as i64 ) ;
         {
             return false;
         }
-        let mut left: bool = ((this.with(|__s| __s.current_) != this.with(|__s| __s.begin_))
+        let mut left: bool = ((field!(this, current_).read() != field!(this, begin_).read())
             || ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (128 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -10852,14 +10839,14 @@ return ( - 1_i32 as i64 ) ;
                     }),
                 )
             });
-        let mut right: bool = (this.with(|__s| __s.current_) != this.with(|__s| __s.end_))
+        let mut right: bool = (field!(this, current_).read() != field!(this, end_).read())
             && ({
                 std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::is_word(
                     LvalueRef::bind(this.clone()),
                     ({
                         std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::at_8(
                             LvalueRef::bind(this.clone()),
-                            this.with(|__s| __s.current_),
+                            field!(this, current_).read(),
                         )
                     }),
                 )
@@ -11069,7 +11056,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         let automaton = automaton.const_cast();
         CxxVector::construct(
             (field_ptr!(this, results)),
-            ((automaton.with(|__s| __s.subexpressions)),),
+            ((field!(automaton, subexpressions).read()),),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -11093,7 +11080,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         field!(this, current_).write(0_i64);
         CxxVector::construct(
             (field_ptr!(this, captures_)),
-            ((automaton.with(|__s| __s.subexpressions)),),
+            ((field!(automaton, subexpressions).read()),),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -11185,7 +11172,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         }
         if ((({
             operator_bitand_38(
-                this.with(|__s| __s.flags_),
+                field!(this, flags_).read(),
                 (64 as std_regex_constants_match_flag_type),
             )
         }) as u32)
@@ -11197,7 +11184,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
             LvalueRef::bind(field_ptr!(this, flags_)),
             (128 as std_regex_constants_match_flag_type),
         );
-        'loop_: while (this.with(|__s| __s.begin_) != this.with(|__s| __s.end_)) {
+        'loop_: while (field!(this, begin_).read() != field!(this, end_).read()) {
             field!(this, begin_).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -11219,7 +11206,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
     fn at_6(this: LvalueRef<Const<Self>>, mut position: i64, _a1: RandomAccessIteratorTag) -> i32 {
         let this = this.const_cast();
         let _a1: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a1));
-        return (elem!(this.with(|__s| __s.first_.clone()), position).read());
+        return (elem!(field!(this, first_).cloned(), position).read());
     }
     fn at_8(this: LvalueRef<Const<Self>>, mut position: i64) -> i32 {
         let this = this.const_cast();
@@ -11233,21 +11220,21 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
     }
     fn previous(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.current_) > 0_i64) {
+        if (field!(this, current_).read() > 0_i64) {
             return ({
                 std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8(
                     LvalueRef::bind(this.clone()),
-                    (this.with(|__s| __s.current_) - 1_i64),
+                    (field!(this, current_).read() - 1_i64),
                 )
             });
         }
-        let mut it: Ptr<i32> = this.with(|__s| __s.first_.clone());
+        let mut it: Ptr<i32> = field!(this, first_).cloned();
         it.prefix_dec();
         return (it.read());
     }
     fn run(this: LvalueRef<Self>, mut start: i64) -> bool {
         let this = this.as_pointer();
-        field!(this, current_).write(this.with(|__s| __s.begin_));
+        field!(this, current_).write(field!(this, begin_).read());
         field!(this, found_).write(false);
         field!(this, longest_).write((-1_i32 as i64));
         CopyAssignable::copy_assign(
@@ -11261,7 +11248,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                 start,
             )
         });
-        return this.with(|__s| __s.found_);
+        return field!(this, found_).read();
     }
     fn visit(this: LvalueRef<Self>, mut id: i64) {
         let this = this.as_pointer();
@@ -11304,7 +11291,7 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         let mut f : std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame = <std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame >::default() ;
         f.kind = kind;
         f.id = id;
-        f.current = this.with(|__s| __s.current_);
+        f.current = field!(this, current_).read();
         f.position = position;
         f.count = count;
         f.flag = flag;
@@ -11313,32 +11300,28 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
     fn step(this: LvalueRef<Self>, mut id: i64) -> i64 {
         let this = this.as_pointer();
         let mut state: std___cpp2rust_regex_state = (*({
-            ((*this.with(|__s| __s.automaton_.clone()).upgrade().deref()).states)
-                .element((id as usize))
+            ((*field!(this, automaton_).cloned().upgrade().deref()).states).element((id as usize))
         })
         .upgrade()
         .deref());
         'switch: {
             match { state.opcode } {
                 __v if __v == std___cpp2rust_regex_opcode_match => {
-                    if (this.with(|__s| __s.current_) == this.with(|__s| __s.end_))
+                    if (field!(this, current_).read() == field!(this, end_).read())
                         || (!({
                             std___cpp2rust_regex_matcher_std_regex_traits_wchar_t__::matches(
                                 LvalueRef::bind(
                                     ({
-                                        ((*this
-                                            .with(|__s| __s.automaton_.clone())
-                                            .upgrade()
-                                            .deref())
-                                        .matchers)
+                                        ((*field!(this, automaton_).cloned().upgrade().deref())
+                                            .matchers)
                                             .element((state.index))
                                     }),
                                 ),
                                 ({
-                                    std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , )
+                                    std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , )
                                 }),
                                 LvalueRef::bind(field_ptr!(
-                                    this.with(|__s| __s.automaton_.clone()),
+                                    field!(this, automaton_).cloned(),
                                     traits
                                 )),
                             )
@@ -11374,24 +11357,24 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_begin => {
                     ({
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin , ( state . index as i64 ) , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . first ) , 0 , false , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin , ( state . index as i64 ) , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , first).read() , 0 , false , )
                     });
                     field!(
                         ({ ((*this.upgrade().deref()).captures_).element((state.index)) }),
                         first
                     )
-                    .write(this.with(|__s| __s.current_));
+                    .write(field!(this, current_).read());
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     ({
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_end , ( state . index as i64 ) , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . second ) , 0 , ({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) .with(|__s| __s . matched ) , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_end , ( state . index as i64 ) , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , second).read() , 0 , field!(({ ((*this .upgrade().deref()) . captures_ ).element((state . index )) }) , matched).read() , )
                     });
                     field!(
                         ({ ((*this.upgrade().deref()).captures_).element((state.index)) }),
                         second
                     )
-                    .write(this.with(|__s| __s.current_));
+                    .write(field!(this, current_).read());
                     field!(
                         ({ ((*this.upgrade().deref()).captures_).element((state.index)) }),
                         matched
@@ -11472,23 +11455,23 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         let this = this.as_pointer();
         let last = last.const_cast();
         'switch: {
-            match { last.with(|__s| __s . kind )  } { __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
-return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_lazy_repeat  => { return if ( ! ( this .with(|__s| __s . found_ ) ) ) && ( ( { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::may_repeat ( LvalueRef::bind(this.clone()) , last.with(|__s| __s . id ) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat , ) } ) ) { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . alt ) } else { ( - 1_i32 as i64 ) } ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . position ) ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) .write( last.with(|__s| __s . count ) ) ;
+            match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, position).read() ) ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, count).read() ) ;
+return if field!(this , found_).read() { ( - 1_i32 as i64 ) } else { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() } ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_lazy_repeat  => { return if ( ! ( field!(this , found_).read() ) ) && ( ( { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::may_repeat ( LvalueRef::bind(this.clone()) , field!(last, id).read() , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat , ) } ) ) { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , alt).read() } else { ( - 1_i32 as i64 ) } ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, position).read() ) ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element((( field!(last, id).read() as usize ) )) }) .write( field!(last, count).read() ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( this .with(|__s| __s . automaton_ .clone()).with(|__s| __s . flags ) , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if this .with(|__s| __s . found_ ) { ( - 1_i32 as i64 ) } else { ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) } ;
-} ( { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge , last.with(|__s| __s . id ) , 0_i64 , 0 , this .with(|__s| __s . found_ ) , ) } ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_alternative  => { if ( ( ( ( { operator_bitand_27 ( field!(field!(this , automaton_).cloned(), flags).read() , (16 as std_regex_constants_syntax_option_type ) , ) } ) ) as u32 ) != 0_u32 ) { return if field!(this , found_).read() { ( - 1_i32 as i64 ) } else { field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() } ;
+} ( { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge , field!(last, id).read() , 0_i64 , 0 , field!(this , found_).read() , ) } ) ;
 field!(this , found_) .write( false ) ;
-return ({ ((*this .with(|__s| __s . automaton_ .clone()).upgrade().deref()) . states ).element((( last.with(|__s| __s . id ) as usize ) )) }) .with(|__s| __s . next ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge  => { field!(this , found_) .write( ( this .with(|__s| __s . found_ ) ) || ( last.with(|__s| __s . flag ) ) ) ;
+return field!(({ ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element((( field!(last, id).read() as usize ) )) }) , next).read() ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge  => { field!(this , found_) .write( ( field!(this , found_).read() ) || ( field!(last, flag).read() ) ) ;
 return ( - 1_i32 as i64 ) ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin  => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , first) .write( last.with(|__s| __s . position ) ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin  => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , first) .write( field!(last, position).read() ) ;
 return ( - 1_i32 as i64 ) ;
-}, _ => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , second) .write( last.with(|__s| __s . position ) ) ;
-field!(({ ((*this .upgrade().deref()) . captures_ ).element((( last.with(|__s| __s . id ) as usize ) )) }) , matched) .write( last.with(|__s| __s . flag ) ) ;
+}, _ => { field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , second) .write( field!(last, position).read() ) ;
+field!(({ ((*this .upgrade().deref()) . captures_ ).element((( field!(last, id).read() as usize ) )) }) , matched) .write( field!(last, flag).read() ) ;
 return ( - 1_i32 as i64 ) ;
 }, }
         };
@@ -11504,7 +11487,7 @@ return ( - 1_i32 as i64 ) ;
             (({ ((*this.upgrade().deref()).repeat_position_).element((id as usize)) }).read());
         let mut count: i32 =
             (({ ((*this.upgrade().deref()).repeat_count_).element((id as usize)) }).read());
-        let mut moved: bool = (count == 0) || (position != this.with(|__s| __s.current_));
+        let mut moved: bool = (count == 0) || (position != field!(this, current_).read());
         if (!(moved)) && (count >= 2) {
             return false;
         }
@@ -11519,7 +11502,7 @@ return ( - 1_i32 as i64 ) ;
             )
         });
         ({ ((*this.upgrade().deref()).repeat_position_).element((id as usize)) })
-            .write(this.with(|__s| __s.current_));
+            .write(field!(this, current_).read());
         ({ ((*this.upgrade().deref()).repeat_count_).element((id as usize)) }).write(if moved {
             1
         } else {
@@ -11537,17 +11520,16 @@ return ( - 1_i32 as i64 ) ;
     ) -> bool {
         let this = this.as_pointer();
         let group = group.const_cast();
-        if !(group.with(|__s| __s.matched)) {
+        if !(field!(group, matched).read()) {
             return false;
         }
-        let mut length: i64 = ({ group.with(|__s| __s.second) } - { group.with(|__s| __s.first) });
-        if (length > (this.with(|__s| __s.end_) - this.with(|__s| __s.current_))) {
+        let mut length: i64 = ({ field!(group, second).read() } - { field!(group, first).read() });
+        if (length > (field!(this, end_).read() - field!(this, current_).read())) {
             return false;
         }
         let mut icase: bool = ((({
             operator_bitand_27(
-                this.with(|__s| __s.automaton_.clone())
-                    .with(|__s| __s.flags),
+                field!(field!(this, automaton_).cloned(), flags).read(),
                 (1 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -11557,17 +11539,17 @@ return ( - 1_i32 as i64 ) ;
             'loop_: while (i < length) {
                 'for_body: {
                     let mut a: i32 = ({
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , ({ group.with(|__s| __s . first )  } + { i  }) , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , ({ field!(group, first).read()  } + { i  }) , )
                     });
                     let mut b: i32 = ({
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , ( this .with(|__s| __s . current_ ) + i ) , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , ( field!(this , current_).read() + i ) , )
                     });
                     if if icase {
                         ({
                             ({
                                 std_regex_traits_wchar_t_::translate_nocase(
                                     LvalueRef::bind(field_ptr!(
-                                        this.with(|__s| __s.automaton_.clone()),
+                                        field!(this, automaton_).cloned(),
                                         traits
                                     )),
                                     a,
@@ -11577,7 +11559,7 @@ return ( - 1_i32 as i64 ) ;
                             ({
                                 std_regex_traits_wchar_t_::translate_nocase(
                                     LvalueRef::bind(field_ptr!(
-                                        this.with(|__s| __s.automaton_.clone()),
+                                        field!(this, automaton_).cloned(),
                                         traits
                                     )),
                                     b,
@@ -11600,12 +11582,12 @@ return ( - 1_i32 as i64 ) ;
     }
     fn accept(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if ((this.with(|__s| __s.whole_))
-            && (this.with(|__s| __s.current_) != this.with(|__s| __s.end_)))
-            || ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
+        if ((field!(this, whole_).read())
+            && (field!(this, current_).read() != field!(this, end_).read()))
+            || ((field!(this, current_).read() == field!(this, begin_).read())
                 && ((({
                     operator_bitand_38(
-                        this.with(|__s| __s.flags_),
+                        field!(this, flags_).read(),
                         (32 as std_regex_constants_match_flag_type),
                     )
                 }) as u32)
@@ -11616,8 +11598,7 @@ return ( - 1_i32 as i64 ) ;
         field!(this, found_).write(true);
         if ((({
             operator_bitand_27(
-                this.with(|__s| __s.automaton_.clone())
-                    .with(|__s| __s.flags),
+                field!(field!(this, automaton_).cloned(), flags).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
@@ -11628,8 +11609,8 @@ return ( - 1_i32 as i64 ) ;
                 (field_ptr!(this, captures_)).bind_lvalue_const(),
             )
             .as_pointer();
-        } else if (this.with(|__s| __s.longest_) < this.with(|__s| __s.current_)) {
-            field!(this, longest_).write(this.with(|__s| __s.current_));
+        } else if (field!(this, longest_).read() < field!(this, current_).read()) {
+            field!(this, longest_).write(field!(this, current_).read());
             CopyAssignable::copy_assign(
                 (field_ptr!(this, results)).bind_lvalue(),
                 (field_ptr!(this, captures_)).bind_lvalue_const(),
@@ -11669,12 +11650,12 @@ return ( - 1_i32 as i64 ) ;
                 ((field_ptr!(this, repeat_count_)).bind_lvalue_const(),)
             )
         );
-        let mut begin: i64 = this.with(|__s| __s.begin_);
-        let mut current: i64 = this.with(|__s| __s.current_);
-        let mut longest: i64 = this.with(|__s| __s.longest_);
-        let mut whole: bool = this.with(|__s| __s.whole_);
-        let mut found: bool = this.with(|__s| __s.found_);
-        field!(this, begin_).write(this.with(|__s| __s.current_));
+        let mut begin: i64 = field!(this, begin_).read();
+        let mut current: i64 = field!(this, current_).read();
+        let mut longest: i64 = field!(this, longest_).read();
+        let mut whole: bool = field!(this, whole_).read();
+        let mut found: bool = field!(this, found_).read();
+        field!(this, begin_).write(field!(this, current_).read());
         field!(this, whole_).write(false);
         CopyAssignable::copy_assign(
             (field_ptr!(this, results)).bind_lvalue(),
@@ -11707,8 +11688,11 @@ return ( - 1_i32 as i64 ) ;
                 let mut i: usize = 0_usize;
                 'loop_: while (i < ((*this.upgrade().deref()).results).size()) {
                     'for_body: {
-                        if ({ ((*this.upgrade().deref()).results).element((i)) })
-                            .with(|__s| __s.matched)
+                        if field!(
+                            ({ ((*this.upgrade().deref()).results).element((i)) }),
+                            matched
+                        )
+                        .read()
                         {
                             let __rhs = (*({ ((*this.upgrade().deref()).results).element((i)) })
                                 .upgrade()
@@ -11746,16 +11730,14 @@ return ( - 1_i32 as i64 ) ;
         let this = this.const_cast();
         return ((({
             operator_bitand_27(
-                this.with(|__s| __s.automaton_.clone())
-                    .with(|__s| __s.flags),
+                field!(field!(this, automaton_).cloned(), flags).read(),
                 (16 as std_regex_constants_syntax_option_type),
             )
         }) as u32)
             != 0_u32)
             && ((({
                 operator_bitand_27(
-                    this.with(|__s| __s.automaton_.clone())
-                        .with(|__s| __s.flags),
+                    field!(field!(this, automaton_).cloned(), flags).read(),
                     (2048 as std_regex_constants_syntax_option_type),
                 )
             }) as u32)
@@ -11766,10 +11748,10 @@ return ( - 1_i32 as i64 ) ;
     }
     fn at_line_begin(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        if (this.with(|__s| __s.current_) == this.with(|__s| __s.begin_)) {
+        if (field!(this, current_).read() == field!(this, begin_).read()) {
             if ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (1 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -11779,7 +11761,7 @@ return ( - 1_i32 as i64 ) ;
             }
             if ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (128 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -11800,10 +11782,10 @@ return ( - 1_i32 as i64 ) ;
     }
     fn at_line_end(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        if (this.with(|__s| __s.current_) == this.with(|__s| __s.end_)) {
+        if (field!(this, current_).read() == field!(this, end_).read()) {
             return ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (2 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -11814,7 +11796,7 @@ return ( - 1_i32 as i64 ) ;
         }) && ({
             std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::ends_line(
                 ({
-                    std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , )
+                    std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , )
                 }),
             )
         });
@@ -11825,14 +11807,11 @@ return ( - 1_i32 as i64 ) ;
             Rc::new(RefCell::new(Box::<[_]>::from([(('w' as i8) as i32)])));
         return ({
             std_regex_traits_wchar_t_::isctype(
-                LvalueRef::bind(field_ptr!(this.with(|__s| __s.automaton_.clone()), traits)),
+                LvalueRef::bind(field_ptr!(field!(this, automaton_).cloned(), traits)),
                 c,
                 ({
                     std_regex_traits_wchar_t_::lookup_classname_8_const_wchar_t_ptr(
-                        LvalueRef::bind(field_ptr!(
-                            this.with(|__s| __s.automaton_.clone()),
-                            traits
-                        )),
+                        LvalueRef::bind(field_ptr!(field!(this, automaton_).cloned(), traits)),
                         name.decay(),
                         name.decay().offset((1) as isize),
                         false,
@@ -11843,18 +11822,18 @@ return ( - 1_i32 as i64 ) ;
     }
     fn at_word_boundary(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        if ((this.with(|__s| __s.current_) == this.with(|__s| __s.begin_))
+        if ((field!(this, current_).read() == field!(this, begin_).read())
             && ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (4 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
                 != 0_u32))
-            || ((this.with(|__s| __s.current_) == this.with(|__s| __s.end_))
+            || ((field!(this, current_).read() == field!(this, end_).read())
                 && ((({
                     operator_bitand_38(
-                        this.with(|__s| __s.flags_),
+                        field!(this, flags_).read(),
                         (8 as std_regex_constants_match_flag_type),
                     )
                 }) as u32)
@@ -11862,10 +11841,10 @@ return ( - 1_i32 as i64 ) ;
         {
             return false;
         }
-        let mut left: bool = ((this.with(|__s| __s.current_) != this.with(|__s| __s.begin_))
+        let mut left: bool = ((field!(this, current_).read() != field!(this, begin_).read())
             || ((({
                 operator_bitand_38(
-                    this.with(|__s| __s.flags_),
+                    field!(this, flags_).read(),
                     (128 as std_regex_constants_match_flag_type),
                 )
             }) as u32)
@@ -11878,12 +11857,12 @@ return ( - 1_i32 as i64 ) ;
                     }),
                 )
             });
-        let mut right: bool = (this.with(|__s| __s.current_) != this.with(|__s| __s.end_))
+        let mut right: bool = (field!(this, current_).read() != field!(this, end_).read())
             && ({
                 std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::is_word(
                     LvalueRef::bind(this.clone()),
                     ({
-                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . current_ ) , )
+                        std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::at_8 ( LvalueRef::bind(this.clone()) , field!(this , current_).read() , )
                     }),
                 )
             });
@@ -11906,8 +11885,8 @@ return ( - 1_i32 as i64 ) ;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, results)));
             }
         });
-        field!(this, automaton_).write((_a0.with(|__s| __s.automaton_.clone())).clone());
-        field!(this, first_).write(_a0.with(|__s| __s.first_.clone()));
+        field!(this, automaton_).write((field!(_a0, automaton_).cloned()).clone());
+        field!(this, first_).write(field!(_a0, first_).cloned());
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(
             field_ptr!(this, text_),
             LvalueRef::bind(field_ptr!(_a0, text_)),
@@ -11918,9 +11897,9 @@ return ( - 1_i32 as i64 ) ;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, text_)));
             }
         });
-        field!(this, begin_).write(_a0.with(|__s| __s.begin_));
-        field!(this, end_).write(_a0.with(|__s| __s.end_));
-        field!(this, current_).write(_a0.with(|__s| __s.current_));
+        field!(this, begin_).write(field!(_a0, begin_).read());
+        field!(this, end_).write(field!(_a0, end_).read());
+        field!(this, current_).write(field!(_a0, current_).read());
         CxxVector::construct(
             (field_ptr!(this, captures_)),
             ((field_ptr!(_a0, captures_)).bind_lvalue_const(),),
@@ -11931,10 +11910,10 @@ return ( - 1_i32 as i64 ) ;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, captures_)));
             }
         });
-        field!(this, flags_).write(_a0.with(|__s| __s.flags_));
-        field!(this, whole_).write(_a0.with(|__s| __s.whole_));
-        field!(this, found_).write(_a0.with(|__s| __s.found_));
-        field!(this, longest_).write(_a0.with(|__s| __s.longest_));
+        field!(this, flags_).write(field!(_a0, flags_).read());
+        field!(this, whole_).write(field!(_a0, whole_).read());
+        field!(this, found_).write(field!(_a0, found_).read());
+        field!(this, longest_).write(field!(_a0, longest_).read());
         CxxVector::construct(
             (field_ptr!(this, repeat_position_)),
             ((field_ptr!(_a0, repeat_position_)).bind_lvalue_const(),),
@@ -12317,7 +12296,7 @@ pub fn show_113(
                 'for_body: {
                     {
                         temporary!(__tmp_77: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        printf!( b" [%s|%td|%td|%d]" , (temporary!(__tmp_77, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast() ) , __tmp_77.as_pointer() , ) } ) ) .decay()) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::position ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::length ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( (( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast().with(|__s| __s . matched ) as i32 ) )
+                        printf!( b" [%s|%td|%td|%d]" , (temporary!(__tmp_77, ( { std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___::str ( LvalueRef::bind((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast() ) , __tmp_77.as_pointer() , ) } ) ) .decay()) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::position ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____::length ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) , ( field!((( { std_match_results___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_allocator_std_sub_match___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char_____ :: operator_index ( LvalueRef::bind(m .as_pointer() ) , i , ) } ) ).const_cast(), matched).read() as i32 ) )
                     };
                 }
                 i.prefix_inc();

@@ -39,7 +39,7 @@ pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     x.prefix_inc();
     ({ Test::update(LvalueRef::bind((t).clone()), x, y) });
     x = t.with(|__s| (__s).x);
-    y = t.with(|__s| __s.x);
+    y = field!(t, x).read();
     ({ Test::update(LvalueRef::bind((t).clone()), x, y) });
     return t;
 }
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
         ({ Test::as_ptr(LvalueRef::bind((t3).clone())) }).with_mut(|__v| *__v = *__v + 10)
     };
     assert!(
-        (({ ({ t3.with(|__s| __s.x) } + { t2.with(|__s| __s.x) }) } + { { (*t1.borrow()).x } })
+        (({ ({ field!(t3, x).read() } + { field!(t2, x).read() }) } + { { (*t1.borrow()).x } })
             == 75)
     );
     return 0;

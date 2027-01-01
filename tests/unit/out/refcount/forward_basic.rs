@@ -29,15 +29,15 @@ impl Tracked {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, moves).write(field!(o, moves).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, copies).write(field!(o, copies).read());
+        field!(this, moves).write((field!(o, moves).read() + 1));
         field!(o, v).write(0);
     }
 }

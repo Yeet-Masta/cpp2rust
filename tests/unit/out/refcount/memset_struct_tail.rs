@@ -43,12 +43,12 @@ fn main_0() -> i32 {
         );
         ((__tmp_1).clone())
     };
-    assert!((p.with(|__s| __s.keep) == 7));
+    assert!((field!(p, keep).read() == 7));
     assert!(
-        ((p.with(|__s| __s.a) == 0)
-            && (p.with(|__s| __s.b) == 0_i64)
-            && (((array_elem!(p, c, 4).read()) as i32) == 0)
-            && (p.with(|__s| __s.last) == 0))
+        ((field!(p, a).read() == 0)
+            && (field!(p, b).read() == 0_i64)
+            && ((array_elem!(p, c, 4).read() as i32) == 0)
+            && (field!(p, last).read() == 0))
     );
     field!(p, a).write(1);
     field!(p, b).write(2_i64);
@@ -62,9 +62,9 @@ fn main_0() -> i32 {
         );
         ((__tmp_2).clone())
     };
-    assert!(((p.with(|__s| __s.keep) == 7) && (p.with(|__s| __s.a) == 1)));
-    assert!(((p.with(|__s| __s.b) == 0_i64) && (((array_elem!(p, c, 0).read()) as i32) == 0)));
-    assert!((p.with(|__s| __s.last) == 3));
+    assert!(((field!(p, keep).read() == 7) && (field!(p, a).read() == 1)));
+    assert!(((field!(p, b).read() == 0_i64) && ((array_elem!(p, c, 0).read() as i32) == 0)));
+    assert!((field!(p, last).read() == 3));
     libcc2rs::c_free(((p).to_any()));
     return 0;
 }

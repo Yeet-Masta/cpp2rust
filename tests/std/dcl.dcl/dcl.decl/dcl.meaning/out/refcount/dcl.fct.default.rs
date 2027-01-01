@@ -69,7 +69,7 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
-        return this.with(|__s| __s.total);
+        return field!(this, total).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -157,7 +157,7 @@ impl p9_evaluated_each_time_called_Account {
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
-        return this.with(|__s| __s.balance);
+        return field!(this, balance).read();
     }
     pub fn set_base(mut value: i32) {
         base_15.with(|rc| *rc.borrow_mut() = value);

@@ -18,7 +18,7 @@ pub struct Counter {
 impl Counter {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.n);
+        return field!(this, n).read();
     }
     pub fn add(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
@@ -33,7 +33,7 @@ impl Counter {
     pub fn take(this: LvalueRef<Self>, mut other: Ptr<Counter>) {
         let this = this.as_pointer();
         {
-            let __rhs = other.with(|__s| __s.n);
+            let __rhs = field!(other, n).read();
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
         field!(other, n).write(0);
@@ -65,7 +65,7 @@ impl S {
         ({
             Counter::add(
                 LvalueRef::bind(field_ptr!(this, c)),
-                this.with(|__s| __s.tag),
+                field!(this, tag).read(),
             )
         });
     }
@@ -147,7 +147,7 @@ pub fn run_0(mut o: Ptr<S>) {
                 && ((({ ((*o.upgrade().deref()).v).element((0_usize)) }).read()) == 1)
         })
     );
-    assert!((o.with(|__s| __s.tag) == 1));
+    assert!((field!(o, tag).read() == 1));
 }
 pub fn main() {
     __cpp2rust_init_globals();

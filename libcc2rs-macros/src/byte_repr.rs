@@ -68,6 +68,8 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
     let mut to_bytes = Vec::new();
     let mut from_bytes = Vec::new();
     let mut assign_bytes = Vec::new();
+    let mut field_bytes = Vec::new();
+    let mut arrays = Vec::new();
     for field in &fields {
         let ident = &field.ident;
         let ty = &field.ty;
@@ -100,8 +102,23 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
         to_bytes.push(quote! {
             ::libcc2rs::ByteRepr::to_bytes(&self.#ident, &mut buf[#range]);
         });
+        let field_name = ident.as_ref().unwrap().to_string();
+        let lens = crate::initialization::array_lens(field);
+        let is_array = !lens.is_empty();
+        let lens = quote! { const { &[#(#lens as usize),*] as &[usize] } };
+        let bytes = quote! {
+            ::libcc2rs::FieldBytes { offset: #offset, size: #size, lens: #lens }
+        };
+        field_bytes.push(quote! { #field_name => #bytes, });
+        if is_array {
+            arrays.push(quote! {
+                if offset == #offset {
+                    return ::core::option::Option::Some(#bytes);
+                }
+            });
+        }
         from_bytes.push(quote! {
-            #ident: <#ty as ::libcc2rs::ByteRepr>::from_bytes(&buf[#range]),
+            #ident: <#ty as ::libcc2rs::ByteRepr>::array_from_bytes(&buf[#range], #lens),
         });
         assign_bytes.push(quote! {
             ::libcc2rs::ByteRepr::assign_bytes(&mut self.#ident, &buf[#range]);
@@ -130,6 +147,19 @@ pub fn expand(input: TokenStream, is_record: bool) -> TokenStream {
                 Self {
                     #(#from_bytes)*
                 }
+            }
+
+            fn field_bytes(name: &str) -> ::core::option::Option<::libcc2rs::FieldBytes> {
+                ::core::option::Option::Some(match name {
+                    #(#field_bytes)*
+                    _ => return ::core::option::Option::None,
+                })
+            }
+
+            #[allow(unused_variables)]
+            fn array_at(offset: usize) -> ::core::option::Option<::libcc2rs::FieldBytes> {
+                #(#arrays)*
+                ::core::option::Option::None
             }
 
             // Keeps the lengths of the arrays in the fields, which the bytes

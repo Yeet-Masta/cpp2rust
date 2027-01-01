@@ -265,7 +265,7 @@ impl Name {
                 __return.clone(),
                 ParameterObject::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new({
-                        let mut r = (this.with(|__s| __s.text.clone()));
+                        let mut r = (field!(this, text).cloned());
                         r.pop();
                         (Ptr::<i8>::from_string_literal(b"x"))
                             .with_c_str(|__s| r.extend_from_slice(__s));

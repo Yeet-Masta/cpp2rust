@@ -90,12 +90,12 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.const_cast();
-        field!(this, v).write(other.with(|__s| __s.v));
+        field!(this, v).write(field!(other, v).read());
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Counted>) {
         let other = other.as_pointer();
-        field!(this, v).write(other.with(|__s| __s.v));
+        field!(this, v).write(field!(other, v).read());
         field!(other, v).write(0);
         (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -135,8 +135,8 @@ pub fn test_5() {
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.v) == 7)
-            && ((v).element((1_usize)).with(|__s| __s.v) == 7))
+        ((field!((v).element((0_usize)), v).read() == 7)
+            && (field!((v).element((1_usize)), v).read() == 7))
     );
     CxxVector::reserve((&mut v), (8_usize));
     ({ reset_4() });
@@ -155,14 +155,14 @@ pub fn test_5() {
             && (copies_1.with(|rc| *rc.borrow()) == 1)
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
-    assert!((((v).element((3_usize)).with(|__s| __s.v) == 5) && ({ (*c.borrow()).v } == 5)));
+    assert!(((field!((v).element((3_usize)), v).read() == 5) && ({ (*c.borrow()).v } == 5)));
     CxxVector::push_back((&mut v), (c.as_pointer()).bind_rvalue());
     assert!(
         ((defaults_0.with(|rc| *rc.borrow()) == 0)
             && (copies_1.with(|rc| *rc.borrow()) == 1)
             && (moves_2.with(|rc| *rc.borrow()) == 1))
     );
-    assert!((((v).element((4_usize)).with(|__s| __s.v) == 5) && ({ (*c.borrow()).v } == 0)));
+    assert!(((field!((v).element((4_usize)), v).read() == 5) && ({ (*c.borrow()).v } == 0)));
 }
 pub fn test_6() {
     {
@@ -209,11 +209,17 @@ pub fn test_8() {
     {
         temporary!(__tmp_0: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_0,
-                Constructor::construct((__tmp_0.as_pointer()), ((*u.borrow()).get_allocator(),))
+            (field!(
+                temporary!(
+                    __tmp_0,
+                    Constructor::construct(
+                        (__tmp_0.as_pointer()),
+                        ((*u.borrow()).get_allocator(),)
+                    )
+                ),
+                id
             )
-            .with(|__s| __s.id)
+            .read()
                 == 3)
         )
     };
@@ -265,7 +271,7 @@ impl FullAlloc_int_ {
     pub fn select_on_container_copy_construction(this: LvalueRef<Const<Self>>) -> FullAlloc_int_ {
         let this = this.const_cast();
         let mut a: FullAlloc_int_ = <FullAlloc_int_>::default();
-        a.id = (this.with(|__s| __s.id) + 1);
+        a.id = (field!(this, id).read() + 1);
         return a;
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -290,7 +296,7 @@ pub struct p6_construct_member_Input {
 impl p6_construct_member_Input {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.p.clone()));
+        return LvalueRef::bind(field!(this, p).cloned());
     }
     pub fn operator_inc_2(this: LvalueRef<Self>) -> LvalueRef<p6_construct_member_Input> {
         let this = this.as_pointer();
@@ -313,7 +319,7 @@ impl p6_construct_member_Input {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } == { field!(other, p).cloned() });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -321,7 +327,7 @@ impl p6_construct_member_Input {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } != { field!(other, p).cloned() });
     }
 }
 impl IteratorTraits for p6_construct_member_Input {
@@ -425,7 +431,7 @@ pub fn test_12() {
     ));
     (*p.borrow_mut()).x = 4;
     CxxVector::push_back((&mut v), (p.as_pointer()).bind_lvalue_const());
-    assert!((((v).size() == 1_usize) && ((v).element((0_usize)).with(|__s| __s.x) == 4)));
+    assert!((((v).size() == 1_usize) && (field!((v).element((0_usize)), x).read() == 4)));
 }
 pub fn test_13() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
@@ -453,11 +459,17 @@ pub fn test_15() {
     {
         temporary!(__tmp_2: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_2,
-                Constructor::construct((__tmp_2.as_pointer()), ((*u.borrow()).get_allocator(),))
+            (field!(
+                temporary!(
+                    __tmp_2,
+                    Constructor::construct(
+                        (__tmp_2.as_pointer()),
+                        ((*u.borrow()).get_allocator(),)
+                    )
+                ),
+                id
             )
-            .with(|__s| __s.id)
+            .read()
                 == 1)
         )
     };

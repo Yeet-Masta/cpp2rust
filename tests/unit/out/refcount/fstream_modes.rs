@@ -50,15 +50,16 @@ impl std_istreambuf_iterator_char__std_char_traits_char__ {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return ((this
-            .with(|__s| __s.buffer_.clone())
+        return ((field!(this, buffer_)
+            .cloned()
             .with_mut(|__v: &mut Stream| __v.buffer_peek())) as i8);
     }
     pub fn operator_inc_6(
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_istreambuf_iterator_char__std_char_traits_char__> {
         let this = this.as_pointer();
-        this.with(|__s| __s.buffer_.clone())
+        field!(this, buffer_)
+            .cloned()
             .with_mut(|__v: &mut Stream| __v.buffer_next());
         return LvalueRef::bind((this).clone());
     }
@@ -84,9 +85,9 @@ impl std_istreambuf_iterator_char__std_char_traits_char__ {
     }
     pub fn __at_end(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.buffer_.clone())).is_null())
-            || (this
-                .with(|__s| __s.buffer_.clone())
+        return ((field!(this, buffer_).cloned()).is_null())
+            || (field!(this, buffer_)
+                .cloned()
                 .with_mut(|__v: &mut Stream| __v.buffer_peek())
                 == (-1_i32 as i32));
     }
@@ -147,14 +148,16 @@ impl std_ostream_iterator_int__char__std_char_traits_char__ {
         let value = value.const_cast();
         {
             let mut __tmp_0 = { (value.read()) };
-            this.with(|__s| __s.stream_.clone())
+            field!(this, stream_)
+                .cloned()
                 .with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
         };
-        if !((this.with(|__s| __s.delimiter_.clone())).is_null()) {
+        if !((field!(this, delimiter_).cloned()).is_null()) {
             {
-                let mut __tmp_1 = { this.with(|__s| __s.delimiter_.clone()) };
+                let mut __tmp_1 = { field!(this, delimiter_).cloned() };
                 let __bytes = (__tmp_1).to_c_u8_bytes();
-                this.with(|__s| __s.stream_.clone())
+                field!(this, stream_)
+                    .cloned()
                     .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             };
         }

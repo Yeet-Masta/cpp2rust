@@ -152,7 +152,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -168,7 +168,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -209,8 +209,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -253,12 +253,12 @@ impl std_function_int__Base_ref__int__ {
     ) -> i32 {
         let this = this.const_cast();
         let args_0 = args_0.as_pointer();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_int__Base_ref__int_::call_virtual(
-                LvalueRef::bind(this.with(|__s| __s.callable_.clone())),
+                LvalueRef::bind(field!(this, callable_).cloned()),
                 LvalueRef::bind((args_0).clone()),
                 args_1,
             )
@@ -281,7 +281,7 @@ impl Destructible for std_function_int__Base_ref__int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -623,7 +623,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_::__VTABLE_0,
         ));
-        field!(this, f_).write(_a0.with(|__s| __s.f_.clone()));
+        field!(this, f_).write(field!(_a0, f_).cloned());
     }
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -1067,7 +1067,7 @@ pub struct Other {
 impl Other {
     pub fn other(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (((x as i64) + this.with(|__s| __s.pad)) as i32);
+        return (((x as i64) + field!(this, pad).read()) as i32);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -1156,16 +1156,16 @@ impl Base {
 impl Base {
     pub fn v(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x + this.with(|__s| __s.k));
+        return (x + field!(this, k).read());
     }
     pub fn plain(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = this.const_cast();
-        return (x * this.with(|__s| __s.k));
+        return (x * field!(this, k).read());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Base>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
-        field!(this, k).write(_a0.with(|__s| __s.k));
+        field!(this, k).write(field!(_a0, k).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
@@ -1296,21 +1296,21 @@ impl Derived {
 impl Derived {
     pub fn v(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x - this.with(|__s| __s.__base_1.k));
+        return (x - field!(field!(this, __base_1), k).read());
     }
     pub fn own(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.extra);
+        return field!(this, extra).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Derived>>) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(_a0.with(|__s| __s.__base));
+        field!(this, __base).write(field!(_a0, __base).read());
         Base::constructor_2(
             field_ptr!(this, __base_1),
             LvalueRef::bind(field_ptr!(_a0, __base_1)),
         );
         field!(field!(this, __base_1), __vptr).write(VPtr::new(&Derived::__VTABLE_0));
-        field!(this, extra).write(_a0.with(|__s| __s.extra));
+        field!(this, extra).write(field!(_a0, extra).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Derived>) {
         let _a0 = _a0.as_pointer();
@@ -1470,14 +1470,14 @@ fn main_0() -> i32 {
             if !((*e.upgrade().deref()).handler).is_null() {
                 printf!(
                     b"%s %d\n",
-                    e.with(|__s| __s.name.clone()),
+                    field!(e, name).cloned(),
                     ({
                         ({ ((*e.upgrade().deref()).handler).clone() })
                             .call(LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)), 20)
                     })
                 );
             } else {
-                printf!(b"%s\n", e.with(|__s| __s.name.clone()));
+                printf!(b"%s\n", field!(e, name).cloned());
             }
         }
     }
@@ -1637,7 +1637,7 @@ pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

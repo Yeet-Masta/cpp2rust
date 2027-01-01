@@ -166,7 +166,7 @@ impl std___cpp2rust_list_iterator_int__true_ {
         other: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
     ) {
         let other = other.const_cast();
-        field!(this, __link_).write(other.with(|__s| __s.__link_.clone()));
+        field!(this, __link_).write(field!(other, __link_).cloned());
     }
 }
 #[derive(TypeTraits)]
@@ -250,7 +250,7 @@ impl std_list_int__std_allocator_int__ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std___cpp2rust_list_iterator_int__false_::constructor_2(
                 __v.as_pointer(),
-                this.with(|__s| __s.end_.clone()),
+                field!(this, end_).cloned(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -258,22 +258,21 @@ impl std_list_int__std_allocator_int__ {
     pub fn back_38(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(
-            (this
-                .with(|__s| __s.end_.clone())
-                .with(|__s| __s.previous.clone()))
-            .map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_list_node_int_>(
-                offset_of_field!(std___cpp2rust_list_node_int_, __base)
-            )),
+            (field!(field!(this, end_).cloned(), previous).cloned()).map_non_null(|__p| {
+                __p.derived_ptr::<std___cpp2rust_list_node_int_>(offset_of_field!(
+                    std___cpp2rust_list_node_int_,
+                    __base
+                ))
+            }),
             value
         ));
     }
     pub fn clear(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        let mut link: Ptr<std___cpp2rust_list_link> = this
-            .with(|__s| __s.end_.clone())
-            .with(|__s| __s.next.clone());
-        'loop_: while ({ (link).clone() } != { this.with(|__s| __s.end_.clone()) }) {
-            let mut next: Ptr<std___cpp2rust_list_link> = link.with(|__s| __s.next.clone());
+        let mut link: Ptr<std___cpp2rust_list_link> =
+            field!(field!(this, end_).cloned(), next).cloned();
+        'loop_: while ({ (link).clone() } != { field!(this, end_).cloned() }) {
+            let mut next: Ptr<std___cpp2rust_list_link> = field!(link, next).cloned();
             ({
                 std_list_int__std_allocator_int__::__delete(
                     LvalueRef::bind(this.clone()),
@@ -300,9 +299,8 @@ impl std_list_int__std_allocator_int__ {
     }
     fn __reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        field!(this.with(|__s| __s.end_.clone()), next).write(this.with(|__s| __s.end_.clone()));
-        field!(this.with(|__s| __s.end_.clone()), previous)
-            .write(this.with(|__s| __s.end_.clone()));
+        field!(field!(this, end_).cloned(), next).write(field!(this, end_).cloned());
+        field!(field!(this, end_).cloned(), previous).write(field!(this, end_).cloned());
         field!(this, size_).write(0_usize);
     }
     fn __link(
@@ -312,8 +310,8 @@ impl std_list_int__std_allocator_int__ {
     ) -> std___cpp2rust_list_iterator_int__false_ {
         let this = this.as_pointer();
         field!(link, next).write((next).clone());
-        field!(link, previous).write(next.with(|__s| __s.previous.clone()));
-        field!(next.with(|__s| __s.previous.clone()), next).write((link).clone());
+        field!(link, previous).write(field!(next, previous).cloned());
+        field!(field!(next, previous).cloned(), next).write((link).clone());
         field!(next, previous).write((link).clone());
         field!(this, size_).with_mut(|__v| {
             __v.prefix_inc();
@@ -337,8 +335,7 @@ impl std_list_int__std_allocator_int__ {
         let this = this.as_pointer();
         let first: Value<Sq> = Rc::new(RefCell::new(first));
         let last: Value<Sq> = Rc::new(RefCell::new(last));
-        let mut before: Ptr<std___cpp2rust_list_link> =
-            position.__link_.with(|__s| __s.previous.clone());
+        let mut before: Ptr<std___cpp2rust_list_link> = field!(position.__link_, previous).cloned();
         'loop_: while ({
             Sq::operator_ne(
                 LvalueRef::bind(first.as_pointer()),
@@ -373,7 +370,7 @@ impl std_list_int__std_allocator_int__ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std___cpp2rust_list_iterator_int__false_::constructor_2(
                 __v.as_pointer(),
-                before.with(|__s| __s.next.clone()),
+                field!(before, next).cloned(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -396,7 +393,7 @@ impl Destructible for std_list_int__std_allocator_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({ std_list_int__std_allocator_int__::clear(LvalueRef::bind(this.clone())) });
-        this.with(|__s| __s.end_.clone()).delete();
+        field!(this, end_).cloned().delete();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
@@ -412,7 +409,7 @@ pub struct Sq {
 impl Sq {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.i) * this.with(|__s| __s.i));
+        return (field!(this, i).read() * field!(this, i).read());
     }
     pub fn operator_inc_2(this: LvalueRef<Self>) -> LvalueRef<Sq> {
         let this = this.as_pointer();
@@ -432,12 +429,12 @@ impl Sq {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Sq>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.i) } == { o.with(|__s| __s.i) });
+        return ({ field!(this, i).read() } == { field!(o, i).read() });
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Sq>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.i) } != { o.with(|__s| __s.i) });
+        return ({ field!(this, i).read() } != { field!(o, i).read() });
     }
 }
 impl IteratorTraits for Sq {
@@ -460,7 +457,7 @@ impl Ch {
     pub fn operator_deref(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         __return.write(
-            vec![('a' as i8); (this.with(|__s| __s.i) as usize) as usize]
+            vec![('a' as i8); (field!(this, i).read() as usize) as usize]
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
@@ -486,12 +483,12 @@ impl Ch {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Ch>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.i) } == { o.with(|__s| __s.i) });
+        return ({ field!(this, i).read() } == { field!(o, i).read() });
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Ch>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.i) } != { o.with(|__s| __s.i) });
+        return ({ field!(this, i).read() } != { field!(o, i).read() });
     }
 }
 impl IteratorTraits for Ch {
@@ -513,7 +510,7 @@ pub struct Cc {
 impl Cc {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return (((('a' as i8) as i32) + this.with(|__s| __s.i)) as i8);
+        return (((('a' as i8) as i32) + field!(this, i).read()) as i8);
     }
     pub fn operator_inc_2(this: LvalueRef<Self>) -> LvalueRef<Cc> {
         let this = this.as_pointer();
@@ -533,12 +530,12 @@ impl Cc {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cc>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.i) } == { o.with(|__s| __s.i) });
+        return ({ field!(this, i).read() } == { field!(o, i).read() });
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cc>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.i) } != { o.with(|__s| __s.i) });
+        return ({ field!(this, i).read() } != { field!(o, i).read() });
     }
 }
 impl IteratorTraits for Cc {

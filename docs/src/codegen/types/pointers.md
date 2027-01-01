@@ -92,13 +92,17 @@ write copies it in. Which form is emitted follows the
 of the dereference:
 
 - An rvalue use copies the value out. A scalar or pointer pointee is `p.read()`,
-  and so is a whole record, `*p`. A field of a record pointee is copied out in a
-  closure that borrows the record for its duration: `p->x` is
-  `p.with(|__s| __s.x)`, and `p->a.b` is `p.with(|__s| __s.a.b)`; `ReadField`
-  converts the record with `record_ptr_` set, so that its dereference is emitted
-  as `__s`. When the record is not reached through a pointer, the copy is in a
-  block, `{ (*s.borrow()).x }`. In all cases the record doesn't stay borrowed
-  for the rest of the statement, which may write to it.
+  and so is a whole record, `*p`. A field of a record pointee is read through
+  the pointer, projected to the field: `p->x` is `field!(p, x).read()`, `p->a.b`
+  is `field!(field!(p, a), b).read()`, and `p->m[i][j]` is
+  `index!(index!(field!(p, m), i), j).read()`. Only that field is accessed,
+  which matters for a record in raw memory. A pointer is read with `cloned()`.
+  Another expression on a field is in a closure that borrows the record,
+  `p.with(|__s| ..)`; `ReadField` converts the record with `record_ptr_` set, so
+  that its dereference is emitted as `__s`. When the record is not reached
+  through a pointer, the copy is in a block, `{ (*s.borrow()).x }`. In all cases
+  the record doesn't stay borrowed for the rest of the statement, which may
+  write to it.
 - An address-of use prints `p` itself.
 - An lvalue use prints nothing at once. The converter records the pointer
   expression as a [pending dereference](../expressions/pending-deref.md), and

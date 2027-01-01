@@ -44,20 +44,20 @@ pub trait ObjectPtr<T: ByteRepr> {
 }
 
 impl<T: ByteRepr> ObjectPtr<T> for Value<T> {
-    #[inline(always)]
+    #[inline]
     fn object_ptr(&self) -> Ptr<T> {
         self.as_pointer()
     }
 }
 
 impl<T: ByteRepr> ObjectPtr<T> for Ptr<T> {
-    #[inline(always)]
+    #[inline]
     fn object_ptr(&self) -> Ptr<T> {
         self.clone()
     }
 }
 
-#[inline(always)]
+#[inline]
 pub fn storage<T: ZeroInitialization>() -> Value<T> {
     Rc::new(RefCell::new(T::zero_init()))
 }
@@ -156,14 +156,14 @@ impl<T: LocalObject> Drop for Local<T> {
 pub struct DestroyGuard<'a, T: Destructible>(&'a Value<T>);
 
 impl<'a, T: Destructible> DestroyGuard<'a, T> {
-    #[inline(always)]
+    #[inline]
     pub fn new(object: &'a Value<T>) -> Self {
         Self(object)
     }
 }
 
 impl<T: Destructible> Drop for DestroyGuard<'_, T> {
-    #[inline(always)]
+    #[inline]
     fn drop(&mut self) {
         T::destroy(crate::LvalueRef::bind(self.0.as_pointer()))
     }
@@ -172,14 +172,14 @@ impl<T: Destructible> Drop for DestroyGuard<'_, T> {
 pub struct DestroyGuardUnsafe<T: DestructibleUnsafe>(*mut T);
 
 impl<T: DestructibleUnsafe> DestroyGuardUnsafe<T> {
-    #[inline(always)]
+    #[inline]
     pub fn new(object: *mut T) -> Self {
         Self(object)
     }
 }
 
 impl<T: DestructibleUnsafe> Drop for DestroyGuardUnsafe<T> {
-    #[inline(always)]
+    #[inline]
     fn drop(&mut self) {
         unsafe { T::destroy(crate::LvalueRefUnsafe::bind(self.0)) }
     }

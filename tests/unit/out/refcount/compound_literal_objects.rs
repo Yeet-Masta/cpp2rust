@@ -49,12 +49,12 @@ fn main_0() -> i32 {
         (__literal3.as_pointer())
     });
     field!(s, a).with_mut(|__v| __v.postfix_inc());
-    printf!(b"%d\n", s.with(|__s| __s.a));
+    printf!(b"%d\n", field!(s, a).read());
     elem!((*g_0.with(Value::clone).borrow()), 0).with_mut(|__v| __v.postfix_inc());
     printf!(
         b"%d %s\n",
         (elem!((*g_0.with(Value::clone).borrow()), 0).read()),
-        (*gs_2.with(Value::clone).borrow()).with(|__s| __s.n.clone())
+        field!((*gs_2.with(Value::clone).borrow()), n).cloned()
     );
     let mut last: Ptr<S> = Ptr::<S>::null();
     {
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
                 if (i == 2) {
                     {
                         last = (q).clone();
-                        printf!(b"%d\n", last.with(|__s| __s.a))
+                        printf!(b"%d\n", field!(last, a).read())
                     };
                 }
             }
@@ -116,7 +116,7 @@ fn main_0() -> i32 {
     });
     'loop_: while !(pp.read()).is_null() {
         'for_body: {
-            printf!(b"%s", (pp.read()).with(|__s| __s.n.clone()));
+            printf!(b"%s", field!((pp.read()), n).cloned());
         }
         pp.postfix_inc();
     }

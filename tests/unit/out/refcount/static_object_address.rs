@@ -82,8 +82,8 @@ impl Base {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Base>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
-        field!(this, value).write(_a0.with(|__s| __s.value));
-        field!(this, self_).write(_a0.with(|__s| __s.self_.clone()));
+        field!(this, value).write(field!(_a0, value).read());
+        field!(this, self_).write(field!(_a0, self_).cloned());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
@@ -203,15 +203,10 @@ impl Derived {
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return if (this
-            .with(|__s| __s.__vbase_ptr.clone())
-            .with(|__s| __s.self_.clone())
-            == (this.with(|__s| __s.__vbase_ptr.clone())))
+        return if (field!(field!(this, __vbase_ptr).cloned(), self_).cloned()
+            == (field!(this, __vbase_ptr).cloned()))
         {
-            (this
-                .with(|__s| __s.__vbase_ptr.clone())
-                .with(|__s| __s.value)
-                + this.with(|__s| __s.added))
+            (field!(field!(this, __vbase_ptr).cloned(), value).read() + field!(this, added).read())
         } else {
             -1_i32
         };
@@ -229,7 +224,7 @@ impl Derived {
         if __complete {
             Base::constructor_2(
                 this.clone().with(|__s| __s.__vbase_ptr.clone()),
-                LvalueRef::bind(_a0.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(_a0, __vbase_ptr).cloned()),
             );
         }
         VirtualBase::set_owner(
@@ -238,7 +233,7 @@ impl Derived {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr)
             .write(VPtr::new(&Derived::__VTABLE_0));
-        field!(this, added).write(_a0.with(|__s| __s.added));
+        field!(this, added).write(field!(_a0, added).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Derived>) {
         Self::constructor_4_base(this, true, _a0)
@@ -285,14 +280,14 @@ impl List {
     }
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.next.clone()) == this);
+        return (field!(this, next).cloned() == this);
     }
     pub fn insert(this: LvalueRef<Self>, node: LvalueRef<List>) {
         let this = this.as_pointer();
         let node = node.as_pointer();
-        field!(node, next).write(this.with(|__s| __s.next.clone()));
+        field!(node, next).write(field!(this, next).cloned());
         field!(node, previous).write((this).clone());
-        field!(this.with(|__s| __s.next.clone()), previous).write((node).clone());
+        field!(field!(this, next).cloned(), previous).write((node).clone());
         field!(this, next).write((node).clone());
     }
 }
@@ -321,7 +316,7 @@ impl Buffer {
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.end.clone()) - array_field_ptr!(this, chars)) as i64;
+        return (field!(this, end).cloned() - array_field_ptr!(this, chars)) as i64;
     }
 }
 #[derive(TypeTraits)]

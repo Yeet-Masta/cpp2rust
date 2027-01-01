@@ -236,7 +236,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -252,7 +252,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -280,8 +280,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -410,13 +410,14 @@ impl std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slota
     ) -> LvalueRef<Pool_Noisy__Slot> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            this.with(|__s| __s.data_.pointer_.clone())
+            field!(field!(this, data_), pointer_)
+                .cloned()
                 .offset((i) as isize),
         );
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<Pool_Noisy__Slot> {
         let this = this.as_pointer();
-        let mut p: Ptr<Pool_Noisy__Slot> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<Pool_Noisy__Slot> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<Pool_Noisy__Slot>::null());
         return p;
     }
@@ -426,9 +427,9 @@ impl Destructible
 {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
-                std___unique_ptr_data_Pool_Noisy__Slot_ptr__std_default_delete_Pool_Noisy__Slotarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_Pool_Noisy__Slot_ptr__std_default_delete_Pool_Noisy__Slotarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Pool_Noisy__Slot>::null());
@@ -461,17 +462,17 @@ pub struct std_unique_ptr_Noisy__Pool_Noisy__Del_ {
 impl std_unique_ptr_Noisy__Pool_Noisy__Del_ {
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Noisy> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
 }
 impl Destructible for std_unique_ptr_Noisy__Pool_Noisy__Del_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Noisy_ptr__Pool_Noisy__Del__false_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -536,17 +537,15 @@ pub struct Arena {
 impl Arena {
     fn raw_(this: LvalueRef<Self>, mut n: usize, mut al: usize) -> AnyPtr {
         let this = this.as_pointer();
-        if !(this.with(|__s| __s.h_.clone())).is_null() {
+        if !(field!(this, h_).cloned()).is_null() {
             let mut o: usize = ({
-                (((this.with(|__s| __s.h_.clone()).with(|__s| __s.used)).wrapping_add(al))
+                (((field!(field!(this, h_).cloned(), used).read()).wrapping_add(al))
                     .wrapping_sub(1_usize))
             } & { !((al).wrapping_sub(1_usize)) });
-            if ({ (o).wrapping_add(n) } <= { this.with(|__s| __s.h_.clone()).with(|__s| __s.cap) })
-            {
-                field!(this.with(|__s| __s.h_.clone()), used).write((o).wrapping_add(n));
-                return (array_field_ptr!(this.with(|__s| __s.h_.clone()), data)
-                    .offset((o) as isize))
-                .to_any();
+            if ({ (o).wrapping_add(n) } <= { field!(field!(this, h_).cloned(), cap).read() }) {
+                field!(field!(this, h_).cloned(), used).write((o).wrapping_add(n));
+                return (array_field_ptr!(field!(this, h_).cloned(), data).offset((o) as isize))
+                    .to_any();
             }
         }
         let mut cap: usize = ((libcc2rs::max(((n).wrapping_add(al) as u64), (256_u64))) as usize);
@@ -569,7 +568,7 @@ impl Arena {
                 ],
             );
         }
-        field!(b, next).write(this.with(|__s| __s.h_.clone()));
+        field!(b, next).write(field!(this, h_).cloned());
         field!(b, used).write(0_usize);
         field!(b, cap).write(cap);
         field!(this, h_).write((b).clone());
@@ -617,7 +616,7 @@ impl Arena {
                         });
                     }),
                     p: (p).to_any(),
-                    next: this.with(|__s| __s.fin_.clone()),
+                    next: field!(this, fin_).cloned(),
                 });
                 __p
             };
@@ -661,25 +660,22 @@ impl Arena {
 impl Destructible for Arena {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        'loop_: while !(this.with(|__s| __s.fin_.clone())).is_null() {
+        'loop_: while !(field!(this, fin_).cloned()).is_null() {
             'for_body: {
                 ({
-                    this.with(|__s| __s.fin_.clone())
-                        .with(|__s| __s.f.clone())
-                        .call(this.with(|__s| __s.fin_.clone()).with(|__s| __s.p.clone()))
+                    field!(field!(this, fin_).cloned(), f)
+                        .cloned()
+                        .call(field!(field!(this, fin_).cloned(), p).cloned())
                 });
             }
-            field!(this, fin_).write(
-                this.with(|__s| __s.fin_.clone())
-                    .with(|__s| __s.next.clone()),
-            );
+            field!(this, fin_).write(field!(field!(this, fin_).cloned(), next).cloned());
         }
-        'loop_: while !(this.with(|__s| __s.h_.clone())).is_null() {
+        'loop_: while !(field!(this, h_).cloned()).is_null() {
             libcc2rs::c_free(
                 (({
                     exchange_1(
                         LvalueRef::bind(field_ptr!(this, h_)),
-                        LvalueRef::bind(field_ptr!(this.with(|__s| __s.h_.clone()), next)),
+                        LvalueRef::bind(field_ptr!(field!(this, h_).cloned(), next)),
                     )
                 })
                 .to_any()),
@@ -726,7 +722,7 @@ impl Destructible for Noisy {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
                     };
                     {
-                        let mut __tmp_1 = { this.with(|__s| __s.id) };
+                        let mut __tmp_1 = { field!(this, id).read() };
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
                     }
                 };
@@ -794,9 +790,8 @@ impl Pool_Noisy__Del {
         let this = this.const_cast();
         ({ <Noisy as Destructible>::destroy(LvalueRef::bind((t).clone())) });
         let mut s: Ptr<Pool_Noisy__Slot> = t.reinterpret_cast::<Pool_Noisy__Slot>();
-        Pool_Noisy__Slot::next(s.clone())
-            .write(this.with(|__s| __s.p.clone()).with(|__s| __s.free_.clone()));
-        field!(this.with(|__s| __s.p.clone()), free_).write((s).clone());
+        Pool_Noisy__Slot::next(s.clone()).write(field!(field!(this, p).cloned(), free_).cloned());
+        field!(field!(this, p).cloned(), free_).write((s).clone());
     }
 }
 #[derive(TypeTraits)]
@@ -839,7 +834,7 @@ impl Pool_Noisy_ {
     ) {
         let this = this.as_pointer();
         let a_0 = a_0.as_pointer();
-        if !(!(this.with(|__s| __s.free_.clone())).is_null()) {
+        if !(!(field!(this, free_).cloned()).is_null()) {
             {
                 temporary!(__tmp_2: Value<std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 CxxVector::push_back(
@@ -853,14 +848,14 @@ impl Pool_Noisy_ {
                 'loop_: while (i < 4) {
                     'for_body: {
                         let s : Ptr< Pool_Noisy__Slot > = (( { std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__ :: operator_index ( LvalueRef::bind(({ ((*this .upgrade().deref()) . chunks_ ).back() }) ) , ( i as usize ) , ) } ) ).as_pointer() ;
-                        Pool_Noisy__Slot::next(s.clone()).write(this.with(|__s| __s.free_.clone()));
+                        Pool_Noisy__Slot::next(s.clone()).write(field!(this, free_).cloned());
                         field!(this, free_).write((s).clone());
                     }
                     i.prefix_inc();
                 }
             }
         }
-        let mut s: Ptr<Pool_Noisy__Slot> = this.with(|__s| __s.free_.clone());
+        let mut s: Ptr<Pool_Noisy__Slot> = field!(this, free_).cloned();
         field!(this, free_).write((Pool_Noisy__Slot::next(s.clone()).read()));
         {
             temporary!(__tmp_4: Value<Pool_Noisy__Del > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1123,13 +1118,13 @@ impl Any_Model_int_ {
         return (if (16usize <= 32_usize) {
             {
                 let __p = (b).reinterpret_cast::<Any_Model_int_>();
-                Any_Model_int_::constructor_1(__p.clone(), this.with(|__s| __s.v));
+                Any_Model_int_::constructor_1(__p.clone(), field!(this, v).read());
                 __p
             }
         } else {
             {
                 let __p = Ptr::alloc(<Any_Model_int_ as ZeroInitialization>::zero_init());
-                Any_Model_int_::constructor_1(__p.clone(), this.with(|__s| __s.v));
+                Any_Model_int_::constructor_1(__p.clone(), field!(this, v).read());
                 __p
             }
         })
@@ -1148,7 +1143,7 @@ impl Any_Model_int_ {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Any_Model_int_::__VTABLE_0));
-        field!(this, v).write(_a0.with(|__s| __s.v));
+        field!(this, v).write(field!(_a0, v).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Any_Model_int_>) {
         let _a0 = _a0.as_pointer();
@@ -1357,19 +1352,19 @@ pub struct Any {
 impl Any {
     fn local(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ({ this.with(|__s| __s.p_.clone()).reinterpret_cast::<u8>() } == {
+        return ({ field!(this, p_).cloned().reinterpret_cast::<u8>() } == {
             array_field_ptr!(this, buf_)
         });
     }
     fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !(!(this.with(|__s| __s.p_.clone())).is_null()) {
+        if !(!(field!(this, p_).cloned()).is_null()) {
             return;
         }
         if ({ Any::local(LvalueRef::bind(this.clone())) }) {
         } else {
             {
-                let __p = this.with(|__s| __s.p_.clone());
+                let __p = field!(this, p_).cloned();
                 if !__p.is_null() {
                     let __p = __p.clone();
                     let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -1385,10 +1380,10 @@ impl Any {
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Any>>) {
         let o = o.const_cast();
         field!(this, buf_).write((0..32).map(|_| Default::default()).collect::<Box<[u8]>>());
-        field!(this, p_).write(if !(o.with(|__s| __s.p_.clone())).is_null() {
+        field!(this, p_).write(if !(field!(o, p_).cloned()).is_null() {
             ({
                 Any_Base::clone_virtual(
-                    LvalueRef::bind(o.with(|__s| __s.p_.clone())),
+                    LvalueRef::bind(field!(o, p_).cloned()),
                     (array_field_ptr!(this, buf_)).to_any(),
                 )
             })
@@ -1398,16 +1393,12 @@ impl Any {
     }
     pub fn get_8_class_std_basic_string_char_(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
-        return if (!(this.with(|__s| __s.p_.clone())).is_null())
+        return if (!(field!(this, p_).cloned()).is_null())
             && ({
                 std_type_info::operator_eq(
                     LvalueRef::bind(
-                        ({
-                            Any_Base::type__virtual(LvalueRef::bind(
-                                this.with(|__s| __s.p_.clone()),
-                            ))
-                        })
-                        .const_cast(),
+                        ({ Any_Base::type__virtual(LvalueRef::bind(field!(this, p_).cloned())) })
+                            .const_cast(),
                     ),
                     LvalueRef::bind(
                         ({
@@ -1419,23 +1410,19 @@ impl Any {
                     ),
                 )
             }) {
-            ( field_ref!((this .with(|__s| __s . p_ .clone()) ).map_non_null(|__p| __p.derived_ptr::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>(offset_of_field!(Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base))) , v).as_pointer() )
+            ( field_ref!((field!(this , p_).cloned() ).map_non_null(|__p| __p.derived_ptr::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>(offset_of_field!(Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base))) , v).as_pointer() )
         } else {
             Ptr::<Vec<i8>>::null()
         };
     }
     pub fn get_8_int(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        return if (!(this.with(|__s| __s.p_.clone())).is_null())
+        return if (!(field!(this, p_).cloned()).is_null())
             && ({
                 std_type_info::operator_eq(
                     LvalueRef::bind(
-                        ({
-                            Any_Base::type__virtual(LvalueRef::bind(
-                                this.with(|__s| __s.p_.clone()),
-                            ))
-                        })
-                        .const_cast(),
+                        ({ Any_Base::type__virtual(LvalueRef::bind(field!(this, p_).cloned())) })
+                            .const_cast(),
                     ),
                     LvalueRef::bind(
                         ({ type_info_of_2(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
@@ -1443,7 +1430,7 @@ impl Any {
                 )
             }) {
             (field_ptr!(
-                (this.with(|__s| __s.p_.clone())).map_non_null(|__p| __p
+                (field!(this, p_).cloned()).map_non_null(|__p| __p
                     .derived_ptr::<Any_Model_int_>(offset_of_field!(Any_Model_int_, __base))),
                 v
             ))
@@ -1458,10 +1445,10 @@ impl CopyAssignable for Any {
         let o = o.const_cast();
         if (this != (o)) {
             ({ Any::reset(LvalueRef::bind(this.clone())) });
-            let __rhs = if !(o.with(|__s| __s.p_.clone())).is_null() {
+            let __rhs = if !(field!(o, p_).cloned()).is_null() {
                 ({
                     Any_Base::clone_virtual(
-                        LvalueRef::bind(o.with(|__s| __s.p_.clone())),
+                        LvalueRef::bind(field!(o, p_).cloned()),
                         (array_field_ptr!(this, buf_)).to_any(),
                     )
                 })
@@ -1530,9 +1517,9 @@ impl Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ {
         o: LvalueRef<Const<Shared_Noisy___lambda_at_program_allocators_cpp_220_16__>>,
     ) {
         let o = o.const_cast();
-        field!(this, p_).write(o.with(|__s| __s.p_.clone()));
-        field!(this, c_).write(o.with(|__s| __s.c_.clone()));
-        field!(this.with(|__s| __s.c_.clone()), n).with_mut(|__v| {
+        field!(this, p_).write(field!(o, p_).cloned());
+        field!(this, c_).write(field!(o, c_).cloned());
+        field!(field!(this, c_).cloned(), n).with_mut(|__v| {
             __v.prefix_inc();
         });
     }
@@ -1572,25 +1559,24 @@ impl Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ {
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Noisy> {
         let this = this.const_cast();
-        return this.with(|__s| __s.p_.clone());
+        return field!(this, p_).cloned();
     }
     pub fn count(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.c_.clone()).with(|__s| __s.n);
+        return field!(field!(this, c_).cloned(), n).read();
     }
 }
 impl Destructible for Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if (!(this.with(|__s| __s.c_.clone())).is_null())
-            && (field!(this.with(|__s| __s.c_.clone()), n).with_mut(|__v| __v.prefix_dec().clone())
-                == 0)
+        if (!(field!(this, c_).cloned()).is_null())
+            && (field!(field!(this, c_).cloned(), n).with_mut(|__v| __v.prefix_dec().clone()) == 0)
         {
             ({
-                ({ ((*this.with(|__s| __s.c_.clone()).upgrade().deref()).d).clone() })
-                    .call(this.with(|__s| __s.p_.clone()))
+                ({ ((*field!(this, c_).cloned().upgrade().deref()).d).clone() })
+                    .call(field!(this, p_).cloned())
             });
-            this.with(|__s| __s.c_.clone()).delete();
+            field!(this, c_).cloned().delete();
         }
     }
 }
@@ -1755,12 +1741,15 @@ fn main_0() -> i32 {
                         libcc2rs::cout()
                     },
                     {
-                        ({
-                            std_unique_ptr_Noisy__Pool_Noisy__Del_::operator_arrow(LvalueRef::bind(
-                                x.as_pointer(),
-                            ))
-                        })
-                        .with(|__s| __s.s.clone())
+                        field!(
+                            ({
+                                std_unique_ptr_Noisy__Pool_Noisy__Del_::operator_arrow(
+                                    LvalueRef::bind(x.as_pointer()),
+                                )
+                            }),
+                            s
+                        )
+                        .cloned()
                     },
                 ) {
                     (__tmp_18, mut __tmp_20) => {
@@ -1770,12 +1759,15 @@ fn main_0() -> i32 {
                     }
                 },
                 {
-                    ({
-                        std_unique_ptr_Noisy__Pool_Noisy__Del_::operator_arrow(LvalueRef::bind(
-                            z.as_pointer(),
-                        ))
-                    })
-                    .with(|__s| __s.s.clone())
+                    field!(
+                        ({
+                            std_unique_ptr_Noisy__Pool_Noisy__Del_::operator_arrow(LvalueRef::bind(
+                                z.as_pointer(),
+                            ))
+                        }),
+                        s
+                    )
+                    .cloned()
                 },
             ) {
                 (__tmp_17, mut __tmp_21) => {
@@ -1948,12 +1940,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 },
                 {
-                    ({
-                        Shared_Noisy___lambda_at_program_allocators_cpp_220_16__::operator_arrow(
-                            LvalueRef::bind(u.as_pointer()),
-                        )
-                    })
-                    .with(|__s| __s.id)
+                    field!(( { Shared_Noisy___lambda_at_program_allocators_cpp_220_16__ :: operator_arrow ( LvalueRef::bind(u .as_pointer() ) , ) } ) , id).read()
                 },
             ) {
                 (__tmp_33, mut __tmp_35) => {
@@ -2050,7 +2037,7 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

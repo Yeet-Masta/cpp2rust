@@ -45,7 +45,7 @@ pub struct p2_implicit_conversion_function_Ratio {
 impl p2_implicit_conversion_function_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
+        return (field!(this, numerator).read() / field!(this, denominator).read());
     }
 }
 pub fn test_1() {
@@ -99,7 +99,7 @@ pub struct p2_explicit_conversion_function_Flag {
 impl p2_explicit_conversion_function_Flag {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) != 0);
+        return (field!(this, value).read() != 0);
     }
 }
 pub fn test_2() {
@@ -137,7 +137,7 @@ impl p2_conversion_function_to_class_Celsius {
         other: LvalueRef<Const<p2_conversion_function_to_class_Celsius>>,
     ) {
         let other = other.const_cast();
-        field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
+        field!(this, degrees).write((field!(other, degrees).read() + 100));
     }
 }
 #[derive(TypeTraits)]
@@ -157,7 +157,7 @@ impl p2_conversion_function_to_class_Kelvin {
         let this = this.const_cast();
         p2_conversion_function_to_class_Celsius::constructor_1(
             __return.clone(),
-            (this.with(|__s| __s.degrees) - 273),
+            (field!(this, degrees).read() - 273),
         );
         return;
     }

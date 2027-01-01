@@ -36,9 +36,9 @@ impl H_long_ {
 impl Destructible for H_long_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !(this.with(|__s| __s.p.clone())).is_null() {
-            printf!(b"~%d ", ((this.with(|__s| __s.p.clone()).read()) as i32));
-            this.with(|__s| __s.p.clone()).delete();
+        if !(field!(this, p).cloned()).is_null() {
+            printf!(b"~%d ", ((field!(this, p).cloned().read()) as i32));
+            field!(this, p).cloned().delete();
         }
     }
 }
@@ -85,9 +85,9 @@ impl H_int_ {
 impl Destructible for H_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !(this.with(|__s| __s.p.clone())).is_null() {
-            printf!(b"~%d ", ((this.with(|__s| __s.p.clone()).read()) as i32));
-            this.with(|__s| __s.p.clone()).delete();
+        if !(field!(this, p).cloned()).is_null() {
+            printf!(b"~%d ", ((field!(this, p).cloned().read()) as i32));
+            field!(this, p).cloned().delete();
         }
     }
 }
@@ -119,7 +119,7 @@ impl C {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<C>>) {
         let o = o.const_cast();
-        field!(this, p).write(Ptr::alloc(((o.with(|__s| __s.p.clone()).read()) + 100)));
+        field!(this, p).write(Ptr::alloc(((field!(o, p).cloned().read()) + 100)));
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<C>) -> LvalueRef<C> {
         let o = o.as_pointer();
@@ -134,8 +134,8 @@ impl C {
 impl Destructible for C {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~%d ", (this.with(|__s| __s.p.clone()).read()));
-        this.with(|__s| __s.p.clone()).delete();
+        printf!(b"~%d ", (field!(this, p).cloned().read()));
+        field!(this, p).cloned().delete();
     }
 }
 impl CopyAssignable for C {
@@ -306,7 +306,7 @@ pub struct Un {
 impl Un {
     pub fn g(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.a.t);
+        return field!(field!(this, a), t).read();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Un>) {
         let _a0 = _a0.as_pointer();

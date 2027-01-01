@@ -153,17 +153,17 @@ pub struct std_unique_ptr_Agg__std_default_delete_Agg__ {
 impl std_unique_ptr_Agg__std_default_delete_Agg__ {
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Agg> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
 }
 impl Destructible for std_unique_ptr_Agg__std_default_delete_Agg__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Agg_ptr__std_default_delete_Agg___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -235,7 +235,7 @@ pub struct std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_tra
 }
 impl std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ { pub  fn constructor_1(this: Ptr<Self>, iter_: LvalueRef<Const<Ptr< Vec<i8> > >>, ) { let iter_ = iter_.const_cast(); field!(this, _M_first).write((iter_.read()) ); field!(this, _M_cur).write(((iter_ ).clone()) ); } pub fn release ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); field!(this , _M_cur) .write( Ptr::<Ptr< Vec<i8> >>::null() ) ;
 } }
-impl Destructible for std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( this .with(|__s| __s . _M_cur .clone()) ).is_null() ) { std_ranges___destroy_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(destroy_10.with(|v| v.as_pointer()) ) , this .with(|__s| __s . _M_first .clone()) , ( this .with(|__s| __s . _M_cur .clone()) .read() ) , ) ;
+impl Destructible for std_ranges___detail__DestroyGuard_std_basic_string_char__std_char_traits_char___std_allocator_char___ptr_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , _M_cur).cloned() ).is_null() ) { std_ranges___destroy_fn :: operator_call_1_class_std_basic_string_char__ptr_class_std_basic_string_char__ptr ( LvalueRef::bind(destroy_10.with(|v| v.as_pointer()) ) , field!(this , _M_first).cloned() , ( field!(this , _M_cur).cloned() .read() ) , ) ;
 } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -544,7 +544,7 @@ impl Agg {
             __bytes.push(0);
             __bytes
         });
-        field!(this, c).write((this.with(|__s| __s.a) + 1));
+        field!(this, c).write((field!(this, a).read() + 1));
     }
 }
 pub fn main() {
@@ -638,7 +638,7 @@ fn main_0() -> i32 {
         });
         {
             let (__field, this) = (field_ptr!(x.clone(), c), x.clone());
-            (__field.clone()).write((this.with(|__s| __s.a) + 1));
+            (__field.clone()).write((field!(this, a).read() + 1));
         }
     });
     object!(y, (Agg), |y| {
@@ -650,7 +650,7 @@ fn main_0() -> i32 {
         });
         {
             let (__field, this) = (field_ptr!(y.clone(), c), y.clone());
-            (__field.clone()).write((this.with(|__s| __s.a) + 1));
+            (__field.clone()).write((field!(this, a).read() + 1));
         }
     });
     printf!(
@@ -674,7 +674,7 @@ fn main_0() -> i32 {
                 {
                     let (__field, this) =
                         (field_ptr!(__tmp_5.as_pointer(), c), __tmp_5.as_pointer());
-                    (__field.clone()).write((this.with(|__s| __s.a) + 1));
+                    (__field.clone()).write((field!(this, a).read() + 1));
                 }
             });
             make_unique_7(q.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
@@ -682,12 +682,15 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%d\n",
-        ({
-            std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
-                q.as_pointer(),
-            ))
-        })
-        .with(|__s| __s.c)
+        field!(
+            ({
+                std_unique_ptr_Agg__std_default_delete_Agg__::operator_arrow(LvalueRef::bind(
+                    q.as_pointer(),
+                ))
+            }),
+            c
+        )
+        .read()
     );
     return 0;
 }

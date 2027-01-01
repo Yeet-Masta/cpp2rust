@@ -22,7 +22,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -38,7 +38,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -66,8 +66,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -340,7 +340,7 @@ impl std___any_holder_int_ {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&std___any_holder_int_::__VTABLE_0));
-        field!(this, value).write(_a0.with(|__s| __s.value));
+        field!(this, value).write(field!(_a0, value).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___any_holder_int_>) {
         let _a0 = _a0.as_pointer();
@@ -706,7 +706,7 @@ impl std___any_holder_char_ {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&std___any_holder_char_::__VTABLE_0));
-        field!(this, value).write(_a0.with(|__s| __s.value));
+        field!(this, value).write(field!(_a0, value).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___any_holder_char_>) {
         let _a0 = _a0.as_pointer();
@@ -888,7 +888,7 @@ impl std___any_holder_double_ {
         );
         field!(field!(this, __base), __vptr)
             .write(VPtr::new(&std___any_holder_double_::__VTABLE_0));
-        field!(this, value).write(_a0.with(|__s| __s.value));
+        field!(this, value).write(field!(_a0, value).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___any_holder_double_>) {
         let _a0 = _a0.as_pointer();
@@ -958,25 +958,21 @@ impl std_any {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<std_any>>) {
         let other = other.const_cast();
-        field!(this, value_).write(if (other.with(|__s| __s.value_.clone())).is_null() {
+        field!(this, value_).write(if (field!(other, value_).cloned()).is_null() {
             Ptr::<std___any_value>::null()
         } else {
-            ({
-                std___any_value::clone_virtual(LvalueRef::bind(
-                    other.with(|__s| __s.value_.clone()),
-                ))
-            })
+            ({ std___any_value::clone_virtual(LvalueRef::bind(field!(other, value_).cloned())) })
         });
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<std_any>) {
         let other = other.as_pointer();
-        field!(this, value_).write(other.with(|__s| __s.value_.clone()));
+        field!(this, value_).write(field!(other, value_).cloned());
         field!(other, value_).write(Ptr::<std___any_value>::null());
     }
     pub fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -988,23 +984,21 @@ impl std_any {
     pub fn swap(this: LvalueRef<Self>, other: LvalueRef<std_any>) {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        let mut value: Ptr<std___any_value> = this.with(|__s| __s.value_.clone());
-        field!(this, value_).write(other.with(|__s| __s.value_.clone()));
+        let mut value: Ptr<std___any_value> = field!(this, value_).cloned();
+        field!(this, value_).write(field!(other, value_).cloned());
         field!(other, value_).write((value).clone());
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
-        return LvalueRef::bind(if (this.with(|__s| __s.value_.clone())).is_null() {
+        return LvalueRef::bind(if (field!(this, value_).cloned()).is_null() {
             (({ type_info_of_0(Ptr::<i8>::from_string_literal(b"v")) }).const_cast())
         } else {
-            (({
-                std___any_value::type__virtual(LvalueRef::bind(this.with(|__s| __s.value_.clone())))
-            })
-            .const_cast())
+            (({ std___any_value::type__virtual(LvalueRef::bind(field!(this, value_).cloned())) })
+                .const_cast())
         });
     }
     pub fn operator_assign_10_double_void(
@@ -1028,7 +1022,7 @@ impl std_any {
     pub fn __get_17_int(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
         let mut holder: Ptr<std___any_holder_int_> = {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if __p.is_null() {
                 Ptr::<std___any_holder_int_>::null()
             } else {
@@ -1052,7 +1046,7 @@ impl std_any {
     pub fn __get_17_char(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
         let mut holder: Ptr<std___any_holder_char_> = {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if __p.is_null() {
                 Ptr::<std___any_holder_char_>::null()
             } else {
@@ -1078,7 +1072,7 @@ impl std_any {
         let mut holder: Ptr<
             std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___,
         > = {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if __p.is_null() {
                 Ptr::<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___>::null()
             } else {
@@ -1096,7 +1090,7 @@ impl std_any {
     pub fn __get_17_double(this: LvalueRef<Const<Self>>) -> Ptr<f64> {
         let this = this.const_cast();
         let mut holder: Ptr<std___any_holder_double_> = {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if __p.is_null() {
                 Ptr::<std___any_holder_double_>::null()
             } else {
@@ -1317,7 +1311,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

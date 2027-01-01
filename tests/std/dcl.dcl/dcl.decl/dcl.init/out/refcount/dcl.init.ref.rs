@@ -36,8 +36,8 @@ pub fn test_2() {
     {
         field!(owned, count).with_mut(|__v| *__v = *__v + 1)
     };
-    assert!((kept.with(|__s| __s.count) == 3));
-    assert!((owned.with(|__s| __s.count) == 5));
+    assert!((field!(kept, count).read() == 3));
+    assert!((field!(owned, count).read() == 5));
     temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let number: Ptr<i32> = temporary!(__tmp_2 = Rc::new(RefCell::new(7)));
     temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

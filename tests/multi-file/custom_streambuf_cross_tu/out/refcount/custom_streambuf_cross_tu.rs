@@ -584,15 +584,15 @@ impl std_locale_id {
     }
     pub fn __index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        if (this.with(|__s| __s.index_) == 0_usize) {
+        if (field!(this, index_).read() == 0_usize) {
             field!(this, index_)
                 .write({ (*(*last_10.with(Value::clone).borrow_mut()).prefix_inc()) });
         }
-        return this.with(|__s| __s.index_);
+        return field!(this, index_).read();
     }
     pub fn __get_category(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.category_);
+        return field!(this, category_).read();
     }
 }
 impl Default for std_locale_id {
@@ -617,19 +617,16 @@ pub struct std_locale {
 }
 impl std_locale {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, impl__).write(
-            ({ __cpp2rust_global_locale_11() })
-                .as_pointer()
-                .with(|__s| __s.impl__.clone()),
-        );
-        field!(this.with(|__s| __s.impl__.clone()), references).with_mut(|__v| {
+        field!(this, impl__)
+            .write(field!(({ __cpp2rust_global_locale_11() }).as_pointer(), impl__).cloned());
+        field!(field!(this, impl__).cloned(), references).with_mut(|__v| {
             __v.prefix_inc();
         });
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<std_locale>>) {
         let other = other.const_cast();
-        field!(this, impl__).write(other.with(|__s| __s.impl__.clone()));
-        field!(this.with(|__s| __s.impl__.clone()), references).with_mut(|__v| {
+        field!(this, impl__).write(field!(other, impl__).cloned());
+        field!(field!(this, impl__).cloned(), references).with_mut(|__v| {
             __v.prefix_inc();
         });
     }
@@ -676,14 +673,14 @@ impl std_locale {
             let __p = Ptr::alloc(<std___cpp2rust_locale_impl as ZeroInitialization>::zero_init());
             std___cpp2rust_locale_impl::constructor_2(
                 __p.clone(),
-                LvalueRef::bind(other.with(|__s| __s.impl__.clone())),
+                LvalueRef::bind(field!(other, impl__).cloned()),
             );
             __p
         });
         ({
             std___cpp2rust_locale_impl::replace(
-                LvalueRef::bind(this.with(|__s| __s.impl__.clone())),
-                LvalueRef::bind(one.with(|__s| __s.impl__.clone())),
+                LvalueRef::bind(field!(this, impl__).cloned()),
+                LvalueRef::bind(field!(one, impl__).cloned()),
                 categories,
             )
         });
@@ -737,14 +734,14 @@ impl std___cpp2rust_c_locale {
     }
     pub fn is_valid(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return this.with(|__s| __s.is_valid_);
+        return field!(this, is_valid_).read();
     }
 }
 impl Destructible for std___cpp2rust_c_locale {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         libcc2rs::c_setlocale(
-            (this.with(|__s| __s.category_)),
+            (field!(this, category_).read()),
             (field_ref!(this, old_).decay()),
         );
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, old_)));
@@ -795,7 +792,7 @@ impl std___cpp2rust_locale_impl {
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_locale_impl>>) {
         let other = other.const_cast();
         field!(this, references).write(1_usize);
-        field!(this, is_named).write(other.with(|__s| __s.is_named));
+        field!(this, is_named).write(field!(other, is_named).read());
         CxxVector::construct(
             (field_ptr!(this, facets)),
             ((field_ptr!(other, facets)).bind_lvalue_const(),),
@@ -816,8 +813,8 @@ impl std___cpp2rust_locale_impl {
                 let it: Ptr<std___cpp2rust_locale_facet> =
                     (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                         .as_pointer();
-                if !((it.with(|__s| __s.facet.clone())).is_null()) {
-                    field!(it.with(|__s| __s.facet.clone()), references_).with_mut(|__v| {
+                if !((field!(it, facet).cloned()).is_null()) {
+                    field!(field!(it, facet).cloned(), references_).with_mut(|__v| {
                         __v.prefix_inc();
                     });
                 }
@@ -843,8 +840,11 @@ impl std___cpp2rust_locale_impl {
                 __v.prefix_inc();
             });
         }
-        let mut old: Ptr<std_locale_facet> =
-            ({ ((*this.upgrade().deref()).facets).element((index)) }).with(|__s| __s.facet.clone());
+        let mut old: Ptr<std_locale_facet> = field!(
+            ({ ((*this.upgrade().deref()).facets).element((index)) }),
+            facet
+        )
+        .cloned();
         field!(
             ({ ((*this.upgrade().deref()).facets).element((index)) }),
             facet
@@ -884,8 +884,11 @@ impl std___cpp2rust_locale_impl {
             let mut i: usize = 1_usize;
             'loop_: while (i < ((*this.upgrade().deref()).facets).size()) {
                 'for_body: {
-                    if ((({ ((*this.upgrade().deref()).facets).element((i)) })
-                        .with(|__s| __s.category)
+                    if ((field!(
+                        ({ ((*this.upgrade().deref()).facets).element((i)) }),
+                        category
+                    )
+                    .read()
                         & categories)
                         != 0)
                     {
@@ -908,8 +911,11 @@ impl std___cpp2rust_locale_impl {
             'loop_: while ({ i } < { ((*other.upgrade().deref()).facets).size() }) {
                 'for_body: {
                     if (({
-                        ({ ((*other.upgrade().deref()).facets).element((i)) })
-                            .with(|__s| __s.category)
+                        field!(
+                            ({ ((*other.upgrade().deref()).facets).element((i)) }),
+                            category
+                        )
+                        .read()
                     } & { categories })
                         != 0)
                     {
@@ -917,12 +923,21 @@ impl std___cpp2rust_locale_impl {
                             std___cpp2rust_locale_impl::set(
                                 LvalueRef::bind(this.clone()),
                                 i,
-                                ({ ((*other.upgrade().deref()).facets).element((i)) })
-                                    .with(|__s| __s.facet.clone()),
-                                ({ ((*other.upgrade().deref()).facets).element((i)) })
-                                    .with(|__s| __s.category),
-                                ({ ((*other.upgrade().deref()).facets).element((i)) })
-                                    .with(|__s| __s.is_made),
+                                field!(
+                                    ({ ((*other.upgrade().deref()).facets).element((i)) }),
+                                    facet
+                                )
+                                .cloned(),
+                                field!(
+                                    ({ ((*other.upgrade().deref()).facets).element((i)) }),
+                                    category
+                                )
+                                .read(),
+                                field!(
+                                    ({ ((*other.upgrade().deref()).facets).element((i)) }),
+                                    is_made
+                                )
+                                .read(),
                             )
                         });
                     }
@@ -931,7 +946,7 @@ impl std___cpp2rust_locale_impl {
             }
         }
         field!(this, is_named)
-            .write((this.with(|__s| __s.is_named)) && (other.with(|__s| __s.is_named)));
+            .write((field!(this, is_named).read()) && (field!(other, is_named).read()));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 6) {
@@ -973,8 +988,8 @@ impl std___cpp2rust_locale_impl {
                             .deref())));
             }
         }
-        if (!(this.with(|__s| __s.is_named))) || (same) {
-            __return.write(if this.with(|__s| __s.is_named) {
+        if (!(field!(this, is_named).read())) || (same) {
+            __return.write(if field!(this, is_named).read() {
                 (*({ ((*this.upgrade().deref()).names).element((0_usize)) })
                     .upgrade()
                     .deref())
@@ -1365,12 +1380,12 @@ impl std_locale {}
 impl Destructible for std_locale {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if (field!(this.with(|__s| __s.impl__.clone()), references)
+        if (field!(field!(this, impl__).cloned(), references)
             .with_mut(|__v| __v.prefix_dec().clone())
             == 0_usize)
         {
             {
-                let __p = this.with(|__s| __s.impl__.clone());
+                let __p = field!(this, impl__).cloned();
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                     __p.delete();
@@ -1386,22 +1401,22 @@ impl std_locale {
     ) -> LvalueRef<Const<std_locale>> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        field!(other.with(|__s| __s.impl__.clone()), references).with_mut(|__v| {
+        field!(field!(other, impl__).cloned(), references).with_mut(|__v| {
             __v.prefix_inc();
         });
-        if (field!(this.with(|__s| __s.impl__.clone()), references)
+        if (field!(field!(this, impl__).cloned(), references)
             .with_mut(|__v| __v.prefix_dec().clone())
             == 0_usize)
         {
             {
-                let __p = this.with(|__s| __s.impl__.clone());
+                let __p = field!(this, impl__).cloned();
                 if !__p.is_null() {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                     __p.delete();
                 }
             };
         }
-        field!(this, impl__).write(other.with(|__s| __s.impl__.clone()));
+        field!(this, impl__).write(field!(other, impl__).cloned());
         return LvalueRef::bind((this).clone());
     }
 }
@@ -1410,7 +1425,7 @@ impl std_locale {
         let this = this.const_cast();
         ({
             std___cpp2rust_locale_impl::name(
-                LvalueRef::bind(this.with(|__s| __s.impl__.clone())),
+                LvalueRef::bind(field!(this, impl__).cloned()),
                 __return.clone(),
             )
         });
@@ -1421,16 +1436,13 @@ impl std_locale {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_locale>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.impl__.clone()) } == {
-            other.with(|__s| __s.impl__.clone())
-        }) || ((this.with(|__s| __s.impl__.clone()).with(|__s| __s.is_named))
-            && (other
-                .with(|__s| __s.impl__.clone())
-                .with(|__s| __s.is_named))
-            && (Cpp17EqualityComparable::is_equal(
-                (field_ptr!(this.with(|__s| __s.impl__.clone()), names)).bind_lvalue_const(),
-                (field_ptr!(other.with(|__s| __s.impl__.clone()), names)).bind_lvalue_const(),
-            )));
+        return ({ field!(this, impl__).cloned() } == { field!(other, impl__).cloned() })
+            || ((field!(field!(this, impl__).cloned(), is_named).read())
+                && (field!(field!(other, impl__).cloned(), is_named).read())
+                && (Cpp17EqualityComparable::is_equal(
+                    (field_ptr!(field!(this, impl__).cloned(), names)).bind_lvalue_const(),
+                    (field_ptr!(field!(other, impl__).cloned(), names)).bind_lvalue_const(),
+                )));
     }
 }
 impl std_locale {
@@ -1486,10 +1498,13 @@ impl std_locale {
         let which = which.const_cast();
         let mut index: usize = ({ std_locale_id::__index(LvalueRef::bind((which).clone())) });
         return if ({ index } < {
-            ((*this.with(|__s| __s.impl__.clone()).upgrade().deref()).facets).size()
+            ((*field!(this, impl__).cloned().upgrade().deref()).facets).size()
         }) {
-            ({ ((*this.with(|__s| __s.impl__.clone()).upgrade().deref()).facets).element((index)) })
-                .with(|__s| __s.facet.clone())
+            field!(
+                ({ ((*field!(this, impl__).cloned().upgrade().deref()).facets).element((index)) }),
+                facet
+            )
+            .cloned()
         } else {
             Ptr::<std_locale_facet>::null()
         };
@@ -1506,7 +1521,7 @@ impl std_locale {
         let which = which.const_cast();
         ({
             std___cpp2rust_locale_impl::set(
-                LvalueRef::bind(this.with(|__s| __s.impl__.clone())),
+                LvalueRef::bind(field!(this, impl__).cloned()),
                 ({ std_locale_id::__index(LvalueRef::bind((which).clone())) }),
                 (added).clone(),
                 ({ std_locale_id::__get_category(LvalueRef::bind((which).clone())) }),
@@ -1524,8 +1539,7 @@ impl std_locale {
         }
         return LvalueRef::bind(
             ({
-                ((*this.with(|__s| __s.impl__.clone()).upgrade().deref()).names)
-                    .element((index as usize))
+                ((*field!(this, impl__).cloned().upgrade().deref()).names).element((index as usize))
             }),
         );
     }
@@ -2025,26 +2039,26 @@ impl std_error_condition {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_);
+        return field!(this, value_).read();
     }
     pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+        return LvalueRef::bind(field!(this, category_).cloned());
     }
     pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         ({
             std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                LvalueRef::bind(field!(this, category_).cloned()),
                 __return.clone(),
-                this.with(|__s| __s.value_),
+                field!(this, value_).read(),
             )
         });
         return;
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
+        return (field!(this, value_).read() != 0);
     }
 }
 impl Default for std_error_condition {
@@ -2105,18 +2119,18 @@ impl std_error_code {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_);
+        return field!(this, value_).read();
     }
     pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+        return LvalueRef::bind(field!(this, category_).cloned());
     }
     pub fn default_error_condition(this: LvalueRef<Const<Self>>) -> std_error_condition {
         let this = this.const_cast();
         return ({
             std_error_category::default_error_condition_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
-                this.with(|__s| __s.value_),
+                LvalueRef::bind(field!(this, category_).cloned()),
+                field!(this, value_).read(),
             )
         });
     }
@@ -2124,16 +2138,16 @@ impl std_error_code {
         let this = this.const_cast();
         ({
             std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                LvalueRef::bind(field!(this, category_).cloned()),
                 __return.clone(),
-                this.with(|__s| __s.value_),
+                field!(this, value_).read(),
             )
         });
         return;
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
+        return (field!(this, value_).read() != 0);
     }
 }
 impl Default for std_error_code {
@@ -2849,7 +2863,7 @@ impl std_system_error {
         );
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write(_a0.with(|__s| __s.code_.clone()));
+        field!(this, code_).write(field!(_a0, code_).cloned());
     }
     pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
         let _a0 = _a0.as_pointer();
@@ -3625,17 +3639,17 @@ impl std_ios_base {
 impl std_ios_base {
     pub fn flags_4(this: LvalueRef<Const<Self>>) -> std__Ios_Fmtflags {
         let this = this.const_cast();
-        return this.with(|__s| __s.flags_);
+        return field!(this, flags_).read();
     }
     pub fn flags_5(this: LvalueRef<Self>, mut flags: std__Ios_Fmtflags) -> std__Ios_Fmtflags {
         let this = this.as_pointer();
-        let mut old: std__Ios_Fmtflags = this.with(|__s| __s.flags_);
+        let mut old: std__Ios_Fmtflags = field!(this, flags_).read();
         field!(this, flags_).write(flags);
         return old;
     }
     pub fn setf_6(this: LvalueRef<Self>, mut flags: std__Ios_Fmtflags) -> std__Ios_Fmtflags {
         let this = this.as_pointer();
-        let mut old: std__Ios_Fmtflags = this.with(|__s| __s.flags_);
+        let mut old: std__Ios_Fmtflags = field!(this, flags_).read();
         operator_bitor_assign_35(LvalueRef::bind(field_ptr!(this, flags_)), flags);
         return old;
     }
@@ -3645,11 +3659,11 @@ impl std_ios_base {
         mut mask: std__Ios_Fmtflags,
     ) -> std__Ios_Fmtflags {
         let this = this.as_pointer();
-        let mut old: std__Ios_Fmtflags = this.with(|__s| __s.flags_);
+        let mut old: std__Ios_Fmtflags = field!(this, flags_).read();
         let __rhs = ({
             operator_bitor_33(
                 ({
-                    operator_bitand_32(this.with(|__s| __s.flags_), ({ operator_bitnot_34(mask) }))
+                    operator_bitand_32(field!(this, flags_).read(), ({ operator_bitnot_34(mask) }))
                 }),
                 ({ operator_bitand_32(flags, mask) }),
             )
@@ -3666,21 +3680,21 @@ impl std_ios_base {
     }
     pub fn precision_9(this: LvalueRef<Const<Self>>) -> isize {
         let this = this.const_cast();
-        return this.with(|__s| __s.precision_);
+        return field!(this, precision_).read();
     }
     pub fn precision_10(this: LvalueRef<Self>, mut precision: isize) -> isize {
         let this = this.as_pointer();
-        let mut old: isize = this.with(|__s| __s.precision_);
+        let mut old: isize = field!(this, precision_).read();
         field!(this, precision_).write(precision);
         return old;
     }
     pub fn width_11(this: LvalueRef<Const<Self>>) -> isize {
         let this = this.const_cast();
-        return this.with(|__s| __s.width_);
+        return field!(this, width_).read();
     }
     pub fn width_12(this: LvalueRef<Self>, mut width: isize) -> isize {
         let this = this.as_pointer();
-        let mut old: isize = this.with(|__s| __s.width_);
+        let mut old: isize = field!(this, width_).read();
         field!(this, width_).write(width);
         return old;
     }
@@ -3748,7 +3762,7 @@ impl std_ios_base {
         field!(this, callbacks_).write(Ptr::alloc(std_ios_base___callback {
             function: (function).clone(),
             index: index,
-            next: this.with(|__s| __s.callbacks_.clone()),
+            next: field!(this, callbacks_).cloned(),
         }));
     }
     fn constructor_2(this: Ptr<Self>) {
@@ -3766,58 +3780,56 @@ impl std_ios_base {
     fn __notify(this: LvalueRef<Self>, mut event: std_ios_base_event) {
         let this = this.as_pointer();
         {
-            let mut it: Ptr<std_ios_base___callback> = this.with(|__s| __s.callbacks_.clone());
+            let mut it: Ptr<std_ios_base___callback> = field!(this, callbacks_).cloned();
             'loop_: while !((it).is_null()) {
                 'for_body: {
                     ({
-                        it.with(|__s| __s.function.clone()).call(
+                        field!(it, function).cloned().call(
                             event,
                             LvalueRef::bind((this).clone()),
-                            it.with(|__s| __s.index),
+                            field!(it, index).read(),
                         )
                     });
                 }
-                it = it.with(|__s| __s.next.clone());
+                it = field!(it, next).cloned();
             }
         }
     }
     fn __forget(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        'loop_: while !((this.with(|__s| __s.callbacks_.clone())).is_null()) {
-            let mut next: Ptr<std_ios_base___callback> = this
-                .with(|__s| __s.callbacks_.clone())
-                .with(|__s| __s.next.clone());
-            this.with(|__s| __s.callbacks_.clone()).delete();
+        'loop_: while !((field!(this, callbacks_).cloned()).is_null()) {
+            let mut next: Ptr<std_ios_base___callback> =
+                field!(field!(this, callbacks_).cloned(), next).cloned();
+            field!(this, callbacks_).cloned().delete();
             field!(this, callbacks_).write((next).clone());
         }
-        'loop_: while !((this.with(|__s| __s.words_.clone())).is_null()) {
-            let mut next: Ptr<std___cpp2rust_stream_word> = this
-                .with(|__s| __s.words_.clone())
-                .with(|__s| __s.next.clone());
-            this.with(|__s| __s.words_.clone()).delete();
+        'loop_: while !((field!(this, words_).cloned()).is_null()) {
+            let mut next: Ptr<std___cpp2rust_stream_word> =
+                field!(field!(this, words_).cloned(), next).cloned();
+            field!(this, words_).cloned().delete();
             field!(this, words_).write((next).clone());
         }
     }
     fn __word(this: LvalueRef<Self>, mut index: i32) -> LvalueRef<std___cpp2rust_stream_word> {
         let this = this.as_pointer();
         {
-            let mut it: Ptr<std___cpp2rust_stream_word> = this.with(|__s| __s.words_.clone());
+            let mut it: Ptr<std___cpp2rust_stream_word> = field!(this, words_).cloned();
             'loop_: while !((it).is_null()) {
                 'for_body: {
-                    if ({ it.with(|__s| __s.index) } == { index }) {
+                    if ({ field!(it, index).read() } == { index }) {
                         return LvalueRef::bind(it);
                     }
                 }
-                it = it.with(|__s| __s.next.clone());
+                it = field!(it, next).cloned();
             }
         }
         field!(this, words_).write(Ptr::alloc(std___cpp2rust_stream_word {
             index: index,
             number: 0_i64,
             pointer: AnyPtr::default(),
-            next: this.with(|__s| __s.words_.clone()),
+            next: field!(this, words_).cloned(),
         }));
-        return LvalueRef::bind(this.with(|__s| __s.words_.clone()));
+        return LvalueRef::bind(field!(this, words_).cloned());
     }
     fn __copy_format(this: LvalueRef<Self>, other: LvalueRef<Const<std_ios_base>>) {
         let this = this.as_pointer();
@@ -3825,39 +3837,39 @@ impl std_ios_base {
         ({ std_ios_base::__forget(LvalueRef::bind(this.clone())) });
         let mut last: Ptr<Ptr<std_ios_base___callback>> = (field_ptr!(this, callbacks_));
         {
-            let mut it: Ptr<std_ios_base___callback> = other.with(|__s| __s.callbacks_.clone());
+            let mut it: Ptr<std_ios_base___callback> = field!(other, callbacks_).cloned();
             'loop_: while !((it).is_null()) {
                 'for_body: {
                     last.write(Ptr::alloc(std_ios_base___callback {
-                        function: it.with(|__s| __s.function.clone()),
-                        index: it.with(|__s| __s.index),
+                        function: field!(it, function).cloned(),
+                        index: field!(it, index).read(),
                         next: Ptr::<std_ios_base___callback>::null(),
                     }));
                     last = (field_ptr!((last.read()), next));
                 }
-                it = it.with(|__s| __s.next.clone());
+                it = field!(it, next).cloned();
             }
         }
         {
-            let mut it: Ptr<std___cpp2rust_stream_word> = other.with(|__s| __s.words_.clone());
+            let mut it: Ptr<std___cpp2rust_stream_word> = field!(other, words_).cloned();
             'loop_: while !((it).is_null()) {
                 'for_body: {
                     let word: Ptr<std___cpp2rust_stream_word> = ({
                         std_ios_base::__word(
                             LvalueRef::bind(this.clone()),
-                            it.with(|__s| __s.index),
+                            field!(it, index).read(),
                         )
                     })
                     .as_pointer();
-                    field!(word, number).write(it.with(|__s| __s.number));
-                    field!(word, pointer).write(it.with(|__s| __s.pointer.clone()));
+                    field!(word, number).write(field!(it, number).read());
+                    field!(word, pointer).write(field!(it, pointer).cloned());
                 }
-                it = it.with(|__s| __s.next.clone());
+                it = field!(it, next).cloned();
             }
         }
-        field!(this, flags_).write(other.with(|__s| __s.flags_));
-        field!(this, precision_).write(other.with(|__s| __s.precision_));
-        field!(this, width_).write(other.with(|__s| __s.width_));
+        field!(this, flags_).write(field!(other, flags_).read());
+        field!(this, precision_).write(field!(other, precision_).read());
+        field!(this, width_).write(field!(other, width_).read());
         std_locale::copy_assign(
             LvalueRef::bind(field_ptr!(this, locale_)),
             LvalueRef::bind(field_ptr!(other, locale_)),
@@ -4231,8 +4243,8 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
     pub fn sputc(this: LvalueRef<Self>, c: i8) -> i32 {
         let this = this.as_pointer();
         let c: Value<i8> = Rc::new(RefCell::new(c));
-        if ({ this.with(|__s| __s.pptr_.clone()) } != { this.with(|__s| __s.epptr_.clone()) }) {
-            this.with(|__s| __s.pptr_.clone()).write({ (*c.borrow()) });
+        if ({ field!(this, pptr_).cloned() } != { field!(this, epptr_).cloned() }) {
+            field!(this, pptr_).cloned().write({ (*c.borrow()) });
             field!(this, pptr_).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -4275,12 +4287,12 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
         field!(this, __vptr).write(VPtr::new(
             &std_basic_streambuf_char__std_char_traits_char__::__VTABLE_0,
         ));
-        field!(this, eback_).write(other.with(|__s| __s.eback_.clone()));
-        field!(this, gptr_).write(other.with(|__s| __s.gptr_.clone()));
-        field!(this, egptr_).write(other.with(|__s| __s.egptr_.clone()));
-        field!(this, pbase_).write(other.with(|__s| __s.pbase_.clone()));
-        field!(this, pptr_).write(other.with(|__s| __s.pptr_.clone()));
-        field!(this, epptr_).write(other.with(|__s| __s.epptr_.clone()));
+        field!(this, eback_).write(field!(other, eback_).cloned());
+        field!(this, gptr_).write(field!(other, gptr_).cloned());
+        field!(this, egptr_).write(field!(other, egptr_).cloned());
+        field!(this, pbase_).write(field!(other, pbase_).cloned());
+        field!(this, pptr_).write(field!(other, pptr_).cloned());
+        field!(this, epptr_).write(field!(other, epptr_).cloned());
         std_locale::constructor_2(
             field_ptr!(this, locale_),
             LvalueRef::bind(field_ptr!(other, locale_)),
@@ -4337,9 +4349,8 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
         let this = this.as_pointer();
         let mut read: isize = 0_isize;
         'loop_: while (read < n) {
-            let mut available: isize = ((this.with(|__s| __s.egptr_.clone())
-                - this.with(|__s| __s.gptr_.clone())) as i64
-                as isize);
+            let mut available: isize =
+                ((field!(this, egptr_).cloned() - field!(this, gptr_).cloned()) as i64 as isize);
             if (available > 0_isize) {
                 let mut count: isize = if (available < (n - read)) {
                     available
@@ -4349,7 +4360,7 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                 ({
                     char_traits_copy_78(
                         chars.offset((read) as isize),
-                        this.with(|__s| __s.gptr_.clone()),
+                        field!(this, gptr_).cloned(),
                         (count as usize),
                     )
                 });
@@ -4414,7 +4425,7 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
             return ({ char_traits_eof_79() });
         }
         let mut c: i32 =
-            ({ char_traits_to_int_type_77(LvalueRef::bind(this.with(|__s| __s.gptr_.clone()))) });
+            ({ char_traits_to_int_type_77(LvalueRef::bind(field!(this, gptr_).cloned())) });
         field!(this, gptr_).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -4428,9 +4439,8 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
         let this = this.as_pointer();
         let mut written: isize = 0_isize;
         'loop_: while (written < n) {
-            let mut available: isize = ((this.with(|__s| __s.epptr_.clone())
-                - this.with(|__s| __s.pptr_.clone())) as i64
-                as isize);
+            let mut available: isize =
+                ((field!(this, epptr_).cloned() - field!(this, pptr_).cloned()) as i64 as isize);
             if (available > 0_isize) {
                 let mut count: isize = if (available < (n - written)) {
                     available
@@ -4439,7 +4449,7 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                 };
                 ({
                     char_traits_copy_78(
-                        this.with(|__s| __s.pptr_.clone()),
+                        field!(this, pptr_).cloned(),
                         chars.offset((written) as isize),
                         (count as usize),
                     )
@@ -4506,12 +4516,12 @@ impl CopyAssignable for std_basic_streambuf_char__std_char_traits_char__ {
     ) -> LvalueRef<std_basic_streambuf_char__std_char_traits_char__> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        field!(this, eback_).write(other.with(|__s| __s.eback_.clone()));
-        field!(this, gptr_).write(other.with(|__s| __s.gptr_.clone()));
-        field!(this, egptr_).write(other.with(|__s| __s.egptr_.clone()));
-        field!(this, pbase_).write(other.with(|__s| __s.pbase_.clone()));
-        field!(this, pptr_).write(other.with(|__s| __s.pptr_.clone()));
-        field!(this, epptr_).write(other.with(|__s| __s.epptr_.clone()));
+        field!(this, eback_).write(field!(other, eback_).cloned());
+        field!(this, gptr_).write(field!(other, gptr_).cloned());
+        field!(this, egptr_).write(field!(other, egptr_).cloned());
+        field!(this, pbase_).write(field!(other, pbase_).cloned());
+        field!(this, pptr_).write(field!(other, pptr_).cloned());
+        field!(this, epptr_).write(field!(other, epptr_).cloned());
         std_locale::copy_assign(
             LvalueRef::bind(field_ptr!(this, locale_)),
             LvalueRef::bind(field_ptr!(other, locale_)),
@@ -4540,21 +4550,21 @@ impl std_ostreambuf_iterator_char__std_char_traits_char__ {
         field!(this, buffer_).write(
             ({
                 std_basic_ios_char__std_char_traits_char__::rdbuf_16(LvalueRef::bind(
-                    stream.with(|__s| __s.__vbase_ptr.clone()),
+                    field!(stream, __vbase_ptr).cloned(),
                 ))
             }),
         );
-        field!(this, failed_).write((this.with(|__s| __s.buffer_.clone())).is_null());
+        field!(this, failed_).write((field!(this, buffer_).cloned()).is_null());
     }
     pub fn operator_assign_4(
         this: LvalueRef<Self>,
         mut value: i8,
     ) -> LvalueRef<std_ostreambuf_iterator_char__std_char_traits_char__> {
         let this = this.as_pointer();
-        if (!(this.with(|__s| __s.failed_)))
+        if (!(field!(this, failed_).read()))
             && (({
                 std_basic_streambuf_char__std_char_traits_char__::sputc(
-                    LvalueRef::bind(this.with(|__s| __s.buffer_.clone())),
+                    LvalueRef::bind(field!(this, buffer_).cloned()),
                     value,
                 )
             }) == (-1_i32 as i32))
@@ -4577,7 +4587,7 @@ impl std_ostreambuf_iterator_char__std_char_traits_char__ {
     }
     pub fn failed(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return this.with(|__s| __s.failed_);
+        return field!(this, failed_).read();
     }
 }
 impl IteratorTraits for std_ostreambuf_iterator_char__std_char_traits_char__ {
@@ -5011,7 +5021,7 @@ impl std_ctype_char_ {
     }
     pub fn is_2(this: LvalueRef<Const<Self>>, mut kinds: u16, mut c: i8) -> bool {
         let this = this.const_cast();
-        return (({ ((elem!(this.with(|__s| __s.table_.clone()), (c as u8)).read()) as i32) } & {
+        return (({ ((elem!(field!(this, table_).cloned(), (c as u8)).read()) as i32) } & {
             (kinds as i32)
         }) != 0);
     }
@@ -5024,9 +5034,7 @@ impl std_ctype_char_ {
         let this = this.const_cast();
         'loop_: while ({ (begin).clone() } != { (end).clone() }) {
             'for_body: {
-                kinds.write(
-                    (elem!(this.with(|__s| __s.table_.clone()), ((begin.read()) as u8)).read()),
-                );
+                kinds.write((elem!(field!(this, table_).cloned(), ((begin.read()) as u8)).read()));
                 kinds.prefix_inc();
             }
             begin.prefix_inc();
@@ -5130,7 +5138,7 @@ impl std_ctype_char_ {
     }
     pub fn table(this: LvalueRef<Const<Self>>) -> Ptr<u16> {
         let this = this.const_cast();
-        return this.with(|__s| __s.table_.clone());
+        return field!(this, table_).cloned();
     }
     pub fn classic_table() -> Ptr<u16> {
         let _ = table_95.with(|_| ());
@@ -5256,8 +5264,8 @@ impl Destructible for std_ctype_char_ {
         let this = this.as_pointer();
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_0));
         field!(this, __vptr).write(VPtr::new(&std_ctype_char_::__VTABLE_1));
-        if !((this.with(|__s| __s.owned_.clone())).is_null()) {
-            this.with(|__s| __s.owned_.clone()).delete();
+        if !((field!(this, owned_).cloned()).is_null()) {
+            field!(this, owned_).cloned().delete();
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
     }
@@ -5540,7 +5548,7 @@ impl std_ctype_byname_char_ {
         field!(this, is_classic_)
             .write(({ __cpp2rust_is_classic_12(LvalueRef::bind((name).clone())) }));
         std___cpp2rust_ctype_table::constructor_1(field_ptr!(this, masks_));
-        if !(this.with(|__s| __s.is_classic_)) {
+        if !(field!(this, is_classic_).read()) {
             object!(
                 guard,
                 std___cpp2rust_c_locale::constructor_1(
@@ -5561,7 +5569,7 @@ impl std_ctype_byname_char_ {
     }
     fn do_toupper(this: LvalueRef<Const<Self>>, mut c: i8) -> i8 {
         let this = this.const_cast();
-        if this.with(|__s| __s.is_classic_) {
+        if field!(this, is_classic_).read() {
             return ({
                 std_ctype_char_::do_toupper_17(LvalueRef::bind(field_ptr!(this, __base)), c)
             });
@@ -5584,7 +5592,7 @@ impl std_ctype_byname_char_ {
     }
     fn do_tolower(this: LvalueRef<Const<Self>>, mut c: i8) -> i8 {
         let this = this.const_cast();
-        if this.with(|__s| __s.is_classic_) {
+        if field!(this, is_classic_).read() {
             return ({
                 std_ctype_char_::do_tolower_19(LvalueRef::bind(field_ptr!(this, __base)), c)
             });
@@ -5877,11 +5885,11 @@ impl std_numpunct_char_ {
     }
     fn do_decimal_point(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return this.with(|__s| __s.point_);
+        return field!(this, point_).read();
     }
     fn do_thousands_sep(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return this.with(|__s| __s.separator_);
+        return field!(this, separator_).read();
     }
     fn do_grouping(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
@@ -7794,7 +7802,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
 impl std_basic_ios_char__std_char_traits_char__ {
     pub fn clear(this: LvalueRef<Self>, mut state: std__Ios_Iostate) {
         let this = this.as_pointer();
-        let __rhs = if !((this.with(|__s| __s.buffer_.clone())).is_null()) {
+        let __rhs = if !((field!(this, buffer_).cloned()).is_null()) {
             state
         } else {
             ({ operator_bitor_39(state, (1 as std__Ios_Iostate)) })
@@ -7802,8 +7810,8 @@ impl std_basic_ios_char__std_char_traits_char__ {
         field!(field!(this, __base), state_).write(__rhs);
         if ((({
             operator_bitand_38(
-                this.with(|__s| __s.__base.exceptions_),
-                this.with(|__s| __s.__base.state_),
+                field!(field!(this, __base), exceptions_).read(),
+                field!(field!(this, __base), state_).read(),
             )
         }) as i32)
             != ((0 as std__Ios_Iostate) as i32))
@@ -7850,18 +7858,22 @@ impl std_basic_ios_char__std_char_traits_char__ {
         ({
             std_basic_ios_char__std_char_traits_char__::clear(
                 LvalueRef::bind(this.clone()),
-                ({ operator_bitor_39(this.with(|__s| __s.__base.state_), state) }),
+                ({ operator_bitor_39(field!(field!(this, __base), state_).read(), state) }),
             )
         });
     }
     pub fn good(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.__base.state_) as i32) == ((0 as std__Ios_Iostate) as i32));
+        return ((field!(field!(this, __base), state_).read() as i32)
+            == ((0 as std__Ios_Iostate) as i32));
     }
     pub fn bad(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ((({
-            operator_bitand_38(this.with(|__s| __s.__base.state_), (1 as std__Ios_Iostate))
+            operator_bitand_38(
+                field!(field!(this, __base), state_).read(),
+                (1 as std__Ios_Iostate),
+            )
         }) as i32)
             != ((0 as std__Ios_Iostate) as i32));
     }
@@ -7869,7 +7881,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
         this: LvalueRef<Const<Self>>,
     ) -> Ptr<std_basic_ostream_char__std_char_traits_char__> {
         let this = this.const_cast();
-        return this.with(|__s| __s.tie_.clone());
+        return field!(this, tie_).cloned();
     }
     pub fn tie_15(
         this: LvalueRef<Self>,
@@ -7877,7 +7889,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
     ) -> Ptr<std_basic_ostream_char__std_char_traits_char__> {
         let this = this.as_pointer();
         let mut old: Ptr<std_basic_ostream_char__std_char_traits_char__> =
-            this.with(|__s| __s.tie_.clone());
+            field!(this, tie_).cloned();
         field!(this, tie_).write((stream).clone());
         return old;
     }
@@ -7885,12 +7897,12 @@ impl std_basic_ios_char__std_char_traits_char__ {
         this: LvalueRef<Const<Self>>,
     ) -> Ptr<std_basic_streambuf_char__std_char_traits_char__> {
         let this = this.const_cast();
-        return this.with(|__s| __s.buffer_.clone());
+        return field!(this, buffer_).cloned();
     }
     pub fn fill_19(this: LvalueRef<Const<Self>>) -> i8 {
         let this = this.const_cast();
-        return if this.with(|__s| __s.has_fill_) {
-            this.with(|__s| __s.fill_)
+        return if field!(this, has_fill_).read() {
+            field!(this, fill_).read()
         } else {
             ({
                 std_basic_ios_char__std_char_traits_char__::widen(
@@ -7925,7 +7937,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
         );
         if ((({
             operator_bitand_38(
-                this.with(|__s| __s.__base.exceptions_),
+                field!(field!(this, __base), exceptions_).read(),
                 (1 as std__Ios_Iostate),
             )
         }) as i32)
@@ -8025,13 +8037,13 @@ impl std_basic_ostream_char__sentry {
         field!(this, ok_).write(false);
         if (!(({
             std_basic_ios_char__std_char_traits_char__::tie_14(LvalueRef::bind(
-                stream.with(|__s| __s.__vbase_ptr.clone()),
+                field!(stream, __vbase_ptr).cloned(),
             ))
         })
         .is_null()))
             && ({
                 std_basic_ios_char__std_char_traits_char__::good(LvalueRef::bind(
-                    stream.with(|__s| __s.__vbase_ptr.clone()),
+                    field!(stream, __vbase_ptr).cloned(),
                 ))
             })
         {
@@ -8039,7 +8051,7 @@ impl std_basic_ostream_char__sentry {
                 std_basic_ostream_char__std_char_traits_char__::flush(LvalueRef::bind(
                     ({
                         std_basic_ios_char__std_char_traits_char__::tie_14(LvalueRef::bind(
-                            stream.with(|__s| __s.__vbase_ptr.clone()),
+                            field!(stream, __vbase_ptr).cloned(),
                         ))
                     }),
                 ))
@@ -8047,18 +8059,18 @@ impl std_basic_ostream_char__sentry {
         }
         if ({
             std_basic_ios_char__std_char_traits_char__::good(LvalueRef::bind(
-                stream.with(|__s| __s.__vbase_ptr.clone()),
+                field!(stream, __vbase_ptr).cloned(),
             ))
         }) {
             field!(this, ok_).write(true);
         } else if ({
             std_basic_ios_char__std_char_traits_char__::bad(LvalueRef::bind(
-                stream.with(|__s| __s.__vbase_ptr.clone()),
+                field!(stream, __vbase_ptr).cloned(),
             ))
         }) {
             ({
                 std_basic_ios_char__std_char_traits_char__::setstate(
-                    LvalueRef::bind(stream.with(|__s| __s.__vbase_ptr.clone())),
+                    LvalueRef::bind(field!(stream, __vbase_ptr).cloned()),
                     (4 as std__Ios_Iostate),
                 )
             });
@@ -8066,7 +8078,7 @@ impl std_basic_ostream_char__sentry {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return this.with(|__s| __s.ok_);
+        return field!(this, ok_).read();
     }
 }
 impl Destructible for std_basic_ostream_char__sentry {
@@ -8076,8 +8088,7 @@ impl Destructible for std_basic_ostream_char__sentry {
             operator_bitand_32(
                 ({
                     std_ios_base::flags_4(LvalueRef::bind(field_ptr!(
-                        this.with(|__s| __s.stream_.clone())
-                            .with(|__s| __s.__vbase_ptr.clone()),
+                        field!(field!(this, stream_).cloned(), __vbase_ptr).cloned(),
                         __base
                     )))
                 }),
@@ -8088,14 +8099,12 @@ impl Destructible for std_basic_ostream_char__sentry {
             && (!(libcc2rs::uncaught_exceptions() > 0))
             && ({
                 std_basic_ios_char__std_char_traits_char__::good(LvalueRef::bind(
-                    this.with(|__s| __s.stream_.clone())
-                        .with(|__s| __s.__vbase_ptr.clone()),
+                    field!(field!(this, stream_).cloned(), __vbase_ptr).cloned(),
                 ))
             })
             && (!(({
                 std_basic_ios_char__std_char_traits_char__::rdbuf_16(LvalueRef::bind(
-                    this.with(|__s| __s.stream_.clone())
-                        .with(|__s| __s.__vbase_ptr.clone()),
+                    field!(field!(this, stream_).cloned(), __vbase_ptr).cloned(),
                 ))
             })
             .is_null()))
@@ -8103,8 +8112,7 @@ impl Destructible for std_basic_ostream_char__sentry {
                 std_basic_streambuf_char__std_char_traits_char__::pubsync(LvalueRef::bind(
                     ({
                         std_basic_ios_char__std_char_traits_char__::rdbuf_16(LvalueRef::bind(
-                            this.with(|__s| __s.stream_.clone())
-                                .with(|__s| __s.__vbase_ptr.clone()),
+                            field!(field!(this, stream_).cloned(), __vbase_ptr).cloned(),
                         ))
                     }),
                 ))
@@ -8112,10 +8120,7 @@ impl Destructible for std_basic_ostream_char__sentry {
         {
             ({
                 std_basic_ios_char__std_char_traits_char__::__set_state(
-                    LvalueRef::bind(
-                        this.with(|__s| __s.stream_.clone())
-                            .with(|__s| __s.__vbase_ptr.clone()),
-                    ),
+                    LvalueRef::bind(field!(field!(this, stream_).cloned(), __vbase_ptr).cloned()),
                     (1 as std__Ios_Iostate),
                 )
             });
@@ -8271,7 +8276,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
         ));
         ({
             std_basic_ios_char__std_char_traits_char__::init(
-                LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                 (buffer).clone(),
             )
         });
@@ -8342,7 +8347,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                                             ({
                                                 std_basic_ios_char__std_char_traits_char__::rdbuf_16(
                                                     LvalueRef::bind(
-                                                        this.with(|__s| __s.__vbase_ptr.clone()),
+                                                        field!(this, __vbase_ptr).cloned(),
                                                     ),
                                                 )
                                             }),
@@ -8367,7 +8372,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                 Err(__caught) => {
                     ({
                         std_basic_ios_char__std_char_traits_char__::__set_bad(LvalueRef::bind(
-                            this.with(|__s| __s.__vbase_ptr.clone()),
+                            field!(this, __vbase_ptr).cloned(),
                         ))
                     });
                 }
@@ -8376,7 +8381,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
             if ((state as i32) != ((0 as std__Ios_Iostate) as i32)) {
                 ({
                     std_basic_ios_char__std_char_traits_char__::setstate(
-                        LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                        LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                         state,
                     )
                 });
@@ -8390,7 +8395,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
         let this = this.as_pointer();
         if !(({
             std_basic_ios_char__std_char_traits_char__::rdbuf_16(LvalueRef::bind(
-                this.with(|__s| __s.__vbase_ptr.clone()),
+                field!(this, __vbase_ptr).cloned(),
             ))
         })
         .is_null())
@@ -8406,7 +8411,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                         std_basic_streambuf_char__std_char_traits_char__::pubsync(LvalueRef::bind(
                             ({
                                 std_basic_ios_char__std_char_traits_char__::rdbuf_16(
-                                    LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                                    LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                                 )
                             }),
                         ))
@@ -8420,7 +8425,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     Err(__caught) => {
                         ({
                             std_basic_ios_char__std_char_traits_char__::__set_bad(LvalueRef::bind(
-                                this.with(|__s| __s.__vbase_ptr.clone()),
+                                field!(this, __vbase_ptr).cloned(),
                             ))
                         });
                     }
@@ -8429,7 +8434,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                 if ((state as i32) != ((0 as std__Ios_Iostate) as i32)) {
                     ({
                         std_basic_ios_char__std_char_traits_char__::setstate(
-                            LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                            LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                             state,
                         )
                     });
@@ -8453,14 +8458,14 @@ impl std_basic_ostream_char__std_char_traits_char__ {
             match ::libcc2rs::catch::<()>(&["..."], || {
                 let mut padding: isize = if (({
                     std_ios_base::width_11(LvalueRef::bind(field_ptr!(
-                        this.with(|__s| __s.__vbase_ptr.clone()),
+                        field!(this, __vbase_ptr).cloned(),
                         __base
                     )))
                 }) > n)
                 {
                     (({
                         std_ios_base::width_11(LvalueRef::bind(field_ptr!(
-                            this.with(|__s| __s.__vbase_ptr.clone()),
+                            field!(this, __vbase_ptr).cloned(),
                             __base
                         )))
                     }) - n)
@@ -8471,7 +8476,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     operator_bitand_32(
                         ({
                             std_ios_base::flags_4(LvalueRef::bind(field_ptr!(
-                                this.with(|__s| __s.__vbase_ptr.clone()),
+                                field!(this, __vbase_ptr).cloned(),
                                 __base
                             )))
                         }),
@@ -8492,9 +8497,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                                 LvalueRef::bind(
                                     ({
                                         std_basic_ios_char__std_char_traits_char__::rdbuf_16(
-                                            LvalueRef::bind(
-                                                this.with(|__s| __s.__vbase_ptr.clone()),
-                                            ),
+                                            LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                                         )
                                     }),
                                 ),
@@ -8512,10 +8515,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                         }));
                 ({
                     std_ios_base::width_12(
-                        LvalueRef::bind(field_ptr!(
-                            this.with(|__s| __s.__vbase_ptr.clone()),
-                            __base
-                        )),
+                        LvalueRef::bind(field_ptr!(field!(this, __vbase_ptr).cloned(), __base)),
                         0_isize,
                     )
                 });
@@ -8525,7 +8525,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                 Err(__caught) => {
                     ({
                         std_basic_ios_char__std_char_traits_char__::__set_bad(LvalueRef::bind(
-                            this.with(|__s| __s.__vbase_ptr.clone()),
+                            field!(this, __vbase_ptr).cloned(),
                         ))
                     });
                 }
@@ -8534,7 +8534,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
             if !(good) {
                 ({
                     std_basic_ios_char__std_char_traits_char__::setstate(
-                        LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                        LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                         (1 as std__Ios_Iostate),
                     )
                 });
@@ -8550,8 +8550,8 @@ impl std_basic_ostream_char__std_char_traits_char__ {
         let other = other.as_pointer();
         ({
             std_basic_ios_char__std_char_traits_char__::swap(
-                LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
-                LvalueRef::bind(other.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
+                LvalueRef::bind(field!(other, __vbase_ptr).cloned()),
             )
         });
     }
@@ -8561,7 +8561,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
             operator_bitand_32(
                 ({
                     std_ios_base::flags_4(LvalueRef::bind(field_ptr!(
-                        this.with(|__s| __s.__vbase_ptr.clone()),
+                        field!(this, __vbase_ptr).cloned(),
                         __base
                     )))
                 }),
@@ -8575,7 +8575,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
         let this = this.as_pointer();
         let mut fill: i8 = ({
             std_basic_ios_char__std_char_traits_char__::fill_19(LvalueRef::bind(
-                this.with(|__s| __s.__vbase_ptr.clone()),
+                field!(this, __vbase_ptr).cloned(),
             ))
         });
         'loop_: while (n > 0_isize) {
@@ -8592,7 +8592,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                                             ({
                                                 std_basic_ios_char__std_char_traits_char__::rdbuf_16(
                                                     LvalueRef::bind(
-                                                        this.with(|__s| __s.__vbase_ptr.clone()),
+                                                        field!(this, __vbase_ptr).cloned(),
                                                     ),
                                                 )
                                             }),
@@ -8641,7 +8641,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                             LvalueRef::bind(temporary!(
                                 __tmp_87 = Rc::new(RefCell::new(
                                     ({
-                                        std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::put_3 ( LvalueRef::bind((( { use_facet_25 ( LvalueRef ::bind ( (( { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . __vbase_ptr .clone()) , __base) ) , ) } ) ).const_cast() ) , ) } ) ).const_cast() ) , { ((*out.borrow()) ).clone()  } , LvalueRef ::bind ( field_ptr!(this .with(|__s| __s . __vbase_ptr .clone()) , __base) ) , ( { std_basic_ios_char__std_char_traits_char__::fill_19 ( LvalueRef::bind(this .with(|__s| __s . __vbase_ptr .clone()) ) , ) } ) , value , )
+                                        std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::put_3 ( LvalueRef::bind((( { use_facet_25 ( LvalueRef ::bind ( (( { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ) } ) ).const_cast() ) , ) } ) ).const_cast() ) , { ((*out.borrow()) ).clone()  } , LvalueRef ::bind ( field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ( { std_basic_ios_char__std_char_traits_char__::fill_19 ( LvalueRef::bind(field!(this , __vbase_ptr).cloned() ) , ) } ) , value , )
                                     })
                                 ))
                             )),
@@ -8656,7 +8656,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                 Err(__caught) => {
                     ({
                         std_basic_ios_char__std_char_traits_char__::__set_bad(LvalueRef::bind(
-                            this.with(|__s| __s.__vbase_ptr.clone()),
+                            field!(this, __vbase_ptr).cloned(),
                         ))
                     });
                 }
@@ -8665,7 +8665,7 @@ impl std_basic_ostream_char__std_char_traits_char__ {
             if ((state as i32) != ((0 as std__Ios_Iostate) as i32)) {
                 ({
                     std_basic_ios_char__std_char_traits_char__::setstate(
-                        LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                        LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                         state,
                     )
                 });
@@ -8735,7 +8735,7 @@ pub fn operator_shl_107(
     if (text).is_null() {
         ({
             std_basic_ios_char__std_char_traits_char__::setstate(
-                LvalueRef::bind(out.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(out, __vbase_ptr).cloned()),
                 (1 as std__Ios_Iostate),
             )
         });
@@ -8764,7 +8764,7 @@ pub fn endl_109(
                         LvalueRef::bind((out).clone()),
                         ({
                             std_basic_ios_char__std_char_traits_char__::widen(
-                                LvalueRef::bind(out.with(|__s| __s.__vbase_ptr.clone())),
+                                LvalueRef::bind(field!(out, __vbase_ptr).cloned()),
                                 ('\n' as i8),
                             )
                         }),
@@ -8928,7 +8928,7 @@ impl std_basic_istream_char__std_char_traits_char__ {
         field!(this, count_).write(0_isize);
         ({
             std_basic_ios_char__std_char_traits_char__::init(
-                LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
                 (buffer).clone(),
             )
         });
@@ -8941,8 +8941,8 @@ impl std_basic_istream_char__std_char_traits_char__ {
         let other = other.as_pointer();
         ({
             std_basic_ios_char__std_char_traits_char__::swap(
-                LvalueRef::bind(this.with(|__s| __s.__vbase_ptr.clone())),
-                LvalueRef::bind(other.with(|__s| __s.__vbase_ptr.clone())),
+                LvalueRef::bind(field!(this, __vbase_ptr).cloned()),
+                LvalueRef::bind(field!(other, __vbase_ptr).cloned()),
             )
         });
         swap(
@@ -9427,7 +9427,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
     }
     fn sync(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return if (libcc2rs::c_fflush((this.with(|__s| __s.file_.clone()))) == 0) {
+        return if (libcc2rs::c_fflush((field!(this, file_).cloned())) == 0) {
             0
         } else {
             -1_i32
@@ -9439,7 +9439,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
             ((chars).to_any()),
             (1_usize),
             (n as usize),
-            (this.with(|__s| __s.file_.clone())),
+            (field!(this, file_).cloned()),
         )) as isize);
         field!(this, last_).write(if (read > 0_isize) {
             (((elem!(chars, (read - 1_isize)).read()) as u8) as i32)
@@ -9450,23 +9450,23 @@ impl std___cpp2rust_stdio_buffer_char_ {
     }
     fn underflow(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        let mut c: i32 = (this.with(|__s| __s.file_.clone())).getc();
+        let mut c: i32 = (field!(this, file_).cloned()).getc();
         return if (c == (-1_i32)) {
             (-1_i32)
         } else {
-            (this.with(|__s| __s.file_.clone())).with_mut(|__f| __f.ungetc((c)))
+            (field!(this, file_).cloned()).with_mut(|__f| __f.ungetc((c)))
         };
     }
     fn uflow(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        let __rhs = (this.with(|__s| __s.file_.clone())).getc();
+        let __rhs = (field!(this, file_).cloned()).getc();
         field!(this, last_).write(__rhs);
-        return this.with(|__s| __s.last_);
+        return field!(this, last_).read();
     }
     fn pbackfail(this: LvalueRef<Self>, mut c: i32) -> i32 {
         let this = this.as_pointer();
         let mut back: i32 = if (c == (-1_i32)) {
-            this.with(|__s| __s.last_)
+            field!(this, last_).read()
         } else {
             c
         };
@@ -9474,7 +9474,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
         return if (back == (-1_i32)) {
             (-1_i32)
         } else {
-            (this.with(|__s| __s.file_.clone())).with_mut(|__f| __f.ungetc((back)))
+            (field!(this, file_).cloned()).with_mut(|__f| __f.ungetc((back)))
         };
     }
     fn xsputn(this: LvalueRef<Self>, mut chars: Ptr<i8>, mut n: isize) -> isize {
@@ -9483,19 +9483,19 @@ impl std___cpp2rust_stdio_buffer_char_ {
             ((chars).to_any()),
             (1_usize),
             (n as usize),
-            (this.with(|__s| __s.file_.clone())),
+            (field!(this, file_).cloned()),
         )) as isize);
     }
     fn overflow(this: LvalueRef<Self>, mut c: i32) -> i32 {
         let this = this.as_pointer();
         if (c == (-1_i32)) {
-            return if (libcc2rs::c_fflush((this.with(|__s| __s.file_.clone()))) == 0) {
+            return if (libcc2rs::c_fflush((field!(this, file_).cloned())) == 0) {
                 0
             } else {
                 (-1_i32)
             };
         }
-        return match (this.with(|__s| __s.file_.clone())).write_stream(&[(c) as u8]) {
+        return match (field!(this, file_).cloned()).write_stream(&[(c) as u8]) {
             1 => (c) as u8 as i32,
             _ => -1,
         };
@@ -9511,8 +9511,8 @@ impl std___cpp2rust_stdio_buffer_char_ {
         );
         field!(field!(this, __base), __vptr)
             .write(VPtr::new(&std___cpp2rust_stdio_buffer_char_::__VTABLE_0));
-        field!(this, file_).write(_a0.with(|__s| __s.file_.clone()));
-        field!(this, last_).write(_a0.with(|__s| __s.last_));
+        field!(this, file_).write(field!(_a0, file_).cloned());
+        field!(this, last_).write(field!(_a0, last_).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_stdio_buffer_char_>) {
         let _a0 = _a0.as_pointer();
@@ -9974,7 +9974,7 @@ impl UpperBuffer_114 {
         }
         return ({
             std_basic_streambuf_char__std_char_traits_char__::sputc(
-                LvalueRef::bind(this.with(|__s| __s.to_.clone())),
+                LvalueRef::bind(field!(this, to_).cloned()),
                 ({ char_traits_to_char_type_81(LvalueRef::bind(c.as_pointer())) }),
             )
         });
@@ -9986,7 +9986,7 @@ impl UpperBuffer_114 {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_114::__VTABLE_0));
-        field!(this, to_).write(_a0.with(|__s| __s.to_.clone()));
+        field!(this, to_).write(field!(_a0, to_).cloned());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<UpperBuffer_114>) {
         let _a0 = _a0.as_pointer();
@@ -10008,7 +10008,7 @@ pub fn write_upper_113(
         UpperBuffer_114::constructor_1(
             ({
                 std_basic_ios_char__std_char_traits_char__::rdbuf_16(LvalueRef::bind(
-                    out.with(|__s| __s.__vbase_ptr.clone()),
+                    field!(out, __vbase_ptr).cloned(),
                 ))
             })
         )

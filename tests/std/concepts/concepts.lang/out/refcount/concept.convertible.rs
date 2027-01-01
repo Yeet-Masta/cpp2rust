@@ -49,7 +49,7 @@ pub struct p1_convertible_to_Ratio {
 impl p1_convertible_to_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
+        return (field!(this, numerator).read() / field!(this, denominator).read());
     }
 }
 const _: () = assert!(true, "std::convertible_to<int, Meters>");

@@ -440,7 +440,7 @@ impl std___cpp2rust_atomic_reference_int_ {
     }
     fn __object(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.object_.clone());
+        return field!(this, object_).cloned();
     }
 }
 #[derive(TypeTraits)]

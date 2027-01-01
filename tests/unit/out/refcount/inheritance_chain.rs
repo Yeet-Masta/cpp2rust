@@ -18,7 +18,7 @@ pub struct B {
 impl B {
     pub fn getx(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.x);
+        return field!(this, x).read();
     }
     pub fn setx(this: LvalueRef<Self>, mut v: i32) {
         let this = this.as_pointer();
@@ -50,12 +50,12 @@ impl Downcast<D> for B {
 impl D {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.__base.x) + this.with(|__s| __s.y));
+        return (field!(field!(this, __base), x).read() + field!(this, y).read());
     }
 }
 pub fn use_0(b: LvalueRef<Const<B>>) -> i32 {
     let b = b.const_cast();
-    return b.with(|__s| __s.x);
+    return field!(b, x).read();
 }
 pub fn inc_1(mut b: Ptr<B>) {
     field!(b, x).with_mut(|__v| __v.postfix_inc());
@@ -83,8 +83,11 @@ fn main_0() -> i32 {
         ({ D::sum(LvalueRef::bind(d.as_pointer()),) }),
         ({ use_0(LvalueRef::bind(field_ptr!(d.as_pointer(), __base)),) }),
         c.x,
-        (b).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-            .with(|__s| __s.y)
+        field!(
+            (b).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base))),
+            y
+        )
+        .read()
     );
     return 0;
 }

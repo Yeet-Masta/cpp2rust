@@ -33,7 +33,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<Pair> = Ptr::alloc(<Pair>::default());
     field!(p, x).write(1);
     field!(p, y).write(2);
-    assert!((({ p.with(|__s| __s.x) } + { p.with(|__s| __s.y) }) == 3));
+    assert!((({ field!(p, x).read() } + { field!(p, y).read() }) == 3));
     p.delete();
     let mut nullpointer: Ptr<i32> = Ptr::<i32>::null();
     nullpointer.delete();

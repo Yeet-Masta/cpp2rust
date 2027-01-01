@@ -40,7 +40,7 @@ fn main_0() -> i32 {
             let s: Ptr<S> = s.as_pointer();
         },
         || -> i32 {
-            return (s.with(|__s| __s.x) + s.with(|__s| __s.y));
+            return (field!(s, x).read() + field!(s, y).read());
         }
     )));
     assert!(({ (({ (*sum.borrow()).call() }) == 3) }));

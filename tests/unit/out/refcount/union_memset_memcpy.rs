@@ -67,8 +67,8 @@ fn main_0() -> i32 {
         (__tmp_0).memset((0) as u8, (256usize));
         ((__tmp_0).clone())
     };
-    assert!(((anon_0::a(field_ptr!(c.as_pointer(), view)).with(|__s| __s.code) as i32) == 0));
-    assert!(((anon_0::b(field_ptr!(c.as_pointer(), view)).with(|__s| __s.lo) as i32) == 0));
+    assert!(((field!(anon_0::a(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 0));
+    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), lo).read() as i32) == 0));
     assert!((((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 0).read()) as i32) == 0));
     assert!((((elem!(anon_0::raw_(field_ptr!(c.as_pointer(), view)), 255).read()) as i32) == 0));
     let src: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 16])));
@@ -86,7 +86,7 @@ fn main_0() -> i32 {
         (__tmp_1).memcpy(&((src.decay()).to_any()), (len));
         ((__tmp_1).clone())
     };
-    assert!(((anon_0::b(field_ptr!(c.as_pointer(), view)).with(|__s| __s.code) as i32) == 2));
+    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 2));
     assert!(
         (((elem!(
             ((field_ptr!(anon_0::b(field_ptr!(c.as_pointer(), view)), lo))
@@ -101,7 +101,7 @@ fn main_0() -> i32 {
         (__tmp_2).memset((0) as u8, (256usize));
         ((__tmp_2).clone())
     };
-    assert!(((anon_0::b(field_ptr!(c.as_pointer(), view)).with(|__s| __s.code) as i32) == 0));
+    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -100,11 +100,11 @@ pub struct __cpp2rust_cleanup {
     pub __executes: i32,
 }
 pub fn __cpp2rust_clean_up_1(mut cleanup: Ptr<__cpp2rust_cleanup>) {
-    if (cleanup.with(|__s| __s.__executes) != 0) {
+    if (field!(cleanup, __executes).read() != 0) {
         ({
-            cleanup
-                .with(|__s| __s.__function.clone())
-                .call(cleanup.with(|__s| __s.__arg.clone()))
+            field!(cleanup, __function)
+                .cloned()
+                .call(field!(cleanup, __arg).cloned())
         });
     }
 }

@@ -21,8 +21,8 @@ pub struct Self_ {
 impl Self_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.p.clone()) == this) {
-            this.with(|__s| __s.v)
+        return if (field!(this, p).cloned() == this) {
+            field!(this, v).read()
         } else {
             -1_i32
         };
@@ -142,8 +142,8 @@ fn main_0() -> i32 {
                 ({ (*h_1.with(Value::clone).borrow()).r.clone() }).clone(),
             ))
         }),
-        { (*a_3.with(Value::clone).borrow()).next.clone() }.with(|__s| __s.v),
-        { (*b_2.with(Value::clone).borrow()).next.clone() }.with(|__s| __s.v),
+        field!({ (*a_3.with(Value::clone).borrow()).next.clone() }, v).read(),
+        field!({ (*b_2.with(Value::clone).borrow()).next.clone() }, v).read(),
         self_4.with(|rc| *rc.borrow()),
         (({ { (*si_5.with(Value::clone).borrow()).me.clone() } } == {
             (si_5.with(|v| v.as_pointer()))

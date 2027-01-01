@@ -58,16 +58,16 @@ pub struct owner {
 }
 pub fn add_0(mut n: Ptr<list>, mut h: Ptr<list>) {
     field!(n, next).write((h).clone());
-    field!(n, prev).write(h.with(|__s| __s.prev.clone()));
-    field!(h.with(|__s| __s.prev.clone()), next).write((n).clone());
+    field!(n, prev).write(field!(h, prev).cloned());
+    field!(field!(h, prev).cloned(), next).write((n).clone());
     field!(h, prev).write((n).clone());
 }
 pub fn del_1(mut n: Ptr<list>) {
-    field!(n.with(|__s| __s.prev.clone()), next).write(n.with(|__s| __s.next.clone()));
-    field!(n.with(|__s| __s.next.clone()), prev).write(n.with(|__s| __s.prev.clone()));
+    field!(field!(n, prev).cloned(), next).write(field!(n, next).cloned());
+    field!(field!(n, next).cloned(), prev).write(field!(n, prev).cloned());
     let __rhs = {
         field!(n, prev).write((n).clone());
-        n.with(|__s| __s.prev.clone())
+        field!(n, prev).cloned()
     };
     field!(n, next).write(__rhs);
 }
@@ -188,15 +188,15 @@ fn main_0() -> i32 {
                     (((p).reinterpret_cast::<i8>().offset(-((32_usize) as isize)))
                         .reinterpret_cast::<job>());
                 field!(j, prio).with_mut(|__v| __v.postfix_inc());
-                printf!(b"%s=%d ", array_field_ptr!(j, name), j.with(|__s| __s.prio));
+                printf!(b"%s=%d ", array_field_ptr!(j, name), field!(j, prio).read());
             }
-            p = p.with(|__s| __s.next.clone());
+            p = field!(p, next).cloned();
         }
     }
     printf!(
         b"\n%d %d %d\n",
         { (*o.borrow()).main.prio },
-        array_elem!(o.as_pointer(), more, 1).with(|__s| __s.prio),
+        field!(array_elem!(o.as_pointer(), more, 1), prio).read(),
         { (*arr.borrow())[(1) as usize].prio }
     );
     let mut y: Ptr<i32> = (field_ptr!(field_ptr!(arr.decay().offset(2), at), y));
@@ -216,15 +216,15 @@ fn main_0() -> i32 {
     });
     let mut p: Ptr<list> = { (*all.borrow()).next.clone() };
     'loop_: while ({ (p).clone() } != { (all.as_pointer()) }) {
-        let mut n: Ptr<list> = p.with(|__s| __s.next.clone());
+        let mut n: Ptr<list> = field!(p, next).cloned();
         let mut j: Ptr<job> = (((p).reinterpret_cast::<i8>().offset(-((8_usize) as isize)))
             .reinterpret_cast::<job>());
         ({ del_1((p).clone()) });
         printf!(
             b"%s %d,%d ",
             array_field_ptr!(j, name),
-            j.with(|__s| __s.at.x),
-            j.with(|__s| __s.at.y)
+            field!(field!(j, at), x).read(),
+            field!(field!(j, at), y).read()
         );
         libcc2rs::c_free(((j).to_any()));
         p = (n).clone();

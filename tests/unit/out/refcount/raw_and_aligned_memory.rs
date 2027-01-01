@@ -28,7 +28,7 @@ impl Dy {
 impl Destructible for Dy {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~Dy%d\n", this.with(|__s| __s.k));
+        printf!(b"~Dy%d\n", field!(this, k).read());
     }
 }
 pub fn get_0() -> i32 {
@@ -286,13 +286,13 @@ pub fn main() {
 fn main_0() -> i32 {
     printf!(
         b"%d %s\n",
-        { (*dy_1.with(Value::clone).borrow()).p.clone() }.with(|__s| __s.k),
+        field!({ (*dy_1.with(Value::clone).borrow()).p.clone() }, k).read(),
         (field_ref!({ (*ag_2.with(Value::clone).borrow()).a.clone() }, s).decay())
     );
     let mut p: Ptr<Al> = Ptr::alloc(<Al>::default());
     printf!(
         b"%d %d\n",
-        p.with(|__s| __s.v),
+        field!(p, v).read(),
         (((p.to_int()).wrapping_rem(32_usize)) as i32)
     );
     p.delete();
@@ -301,21 +301,29 @@ fn main_0() -> i32 {
     q.delete();
     printf!(
         b"%d %d %d\n",
-        { (*si_3.with(Value::clone).borrow()).me.clone() }
-            .with(|__s| __s.me.clone())
-            .with(|__s| __s.k),
-        {
-            (*arr_4.with(Value::clone).borrow())[(0) as usize]
-                .me
-                .clone()
-        }
-        .with(|__s| __s.k),
-        {
-            (*arr_4.with(Value::clone).borrow())[(1) as usize]
-                .me
-                .clone()
-        }
-        .with(|__s| __s.k)
+        field!(
+            field!({ (*si_3.with(Value::clone).borrow()).me.clone() }, me).cloned(),
+            k
+        )
+        .read(),
+        field!(
+            {
+                (*arr_4.with(Value::clone).borrow())[(0) as usize]
+                    .me
+                    .clone()
+            },
+            k
+        )
+        .read(),
+        field!(
+            {
+                (*arr_4.with(Value::clone).borrow())[(1) as usize]
+                    .me
+                    .clone()
+            },
+            k
+        )
+        .read()
     );
     printf!(
         b"%s\n",

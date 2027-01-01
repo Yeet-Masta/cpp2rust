@@ -33,14 +33,16 @@ impl std_ostream_iterator_char__char__std_char_traits_char__ {
         let value = value.const_cast();
         {
             let mut __tmp_0 = { (value.read()) };
-            this.with(|__s| __s.stream_.clone())
+            field!(this, stream_)
+                .cloned()
                 .with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
         };
-        if !((this.with(|__s| __s.delimiter_.clone())).is_null()) {
+        if !((field!(this, delimiter_).cloned()).is_null()) {
             {
-                let mut __tmp_1 = { this.with(|__s| __s.delimiter_.clone()) };
+                let mut __tmp_1 = { field!(this, delimiter_).cloned() };
                 let __bytes = (__tmp_1).to_c_u8_bytes();
-                this.with(|__s| __s.stream_.clone())
+                field!(this, stream_)
+                    .cloned()
                     .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             };
         }

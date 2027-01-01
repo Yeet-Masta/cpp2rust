@@ -45,15 +45,15 @@ impl std_optional_int_ {
     pub fn constructor_4(this: Ptr<Self>, other: LvalueRef<Const<std_optional_int_>>) {
         let other = other.const_cast();
         field!(this, value_).write(Ptr::<i32>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+        if !((field!(other, value_).cloned()).is_null()) {
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
     }
     pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_optional_int_>) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<i32>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+        if !((field!(other, value_).cloned()).is_null()) {
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
     }
     pub fn operator_assign_12(
@@ -66,30 +66,30 @@ impl std_optional_int_ {
     }
     pub fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
         field!(this, value_).write(Ptr::<i32>::null());
     }
     pub fn operator_deref_25(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn value_or_35_int(this: LvalueRef<Const<Self>>, other: RvalueRef<i32>) -> i32 {
         let this = this.const_cast();
         let other = other.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            return (this.with(|__s| __s.value_.clone()).read());
+        if !((field!(this, value_).cloned()).is_null()) {
+            return (field!(this, value_).cloned().read());
         }
         return ((other.read()) as i32);
     }
@@ -97,7 +97,7 @@ impl std_optional_int_ {
 impl Destructible for std_optional_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 impl std_optional_std_basic_string_char__ {
@@ -125,11 +125,11 @@ impl std_optional_std_basic_string_char__ {
     }
     pub fn operator_arrow_24(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn value_or_36_const_char__ref_arr5arr(
         this: RvalueRef<Self>,
@@ -137,9 +137,10 @@ impl std_optional_std_basic_string_char__ {
         other: Ptr<i8>,
     ) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             __return.write(
-                this.with(|__s| __s.value_.clone())
+                field!(this, value_)
+                    .cloned()
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
             );
             return;
@@ -156,7 +157,7 @@ impl Destructible for std_optional_std_basic_string_char__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -189,13 +190,10 @@ impl std_optional_T_ {
     pub fn constructor_4(this: Ptr<Self>, other: LvalueRef<Const<std_optional_T_>>) {
         let other = other.const_cast();
         field!(this, value_).write(Ptr::<T>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(other, value_).cloned()).is_null()) {
             let __rhs = {
                 let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
-                T::constructor_2(
-                    __p.clone(),
-                    LvalueRef::bind(other.with(|__s| __s.value_.clone())),
-                );
+                T::constructor_2(__p.clone(), LvalueRef::bind(field!(other, value_).cloned()));
                 __p
             };
             field!(this, value_).write(__rhs);
@@ -204,7 +202,7 @@ impl std_optional_T_ {
     pub fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -214,20 +212,20 @@ impl std_optional_T_ {
     }
     pub fn operator_arrow_24(this: LvalueRef<Self>) -> Ptr<T> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn value_32(this: LvalueRef<Self>) -> LvalueRef<T> {
         let this = this.as_pointer();
         ({ std_optional_T_::check(LvalueRef::bind(this.clone())) });
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        if (this.with(|__s| __s.value_.clone())).is_null() {
+        if (field!(this, value_).cloned()).is_null() {
             std::process::abort();
         }
     }
@@ -237,8 +235,8 @@ impl std_optional_T_ {
     ) -> LvalueRef<std_optional_T_> {
         let this = this.as_pointer();
         let value = value.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            assign!(*this.with(|__s| __s.value_.clone()) = value);
+        if !((field!(this, value_).cloned()).is_null()) {
+            assign!(*field!(this, value_).cloned() = value);
         } else {
             let __rhs = {
                 let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
@@ -259,14 +257,14 @@ impl std_optional_T_ {
             __p
         };
         field!(this, value_).write(__rhs);
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
 }
 impl Destructible for std_optional_T_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -340,29 +338,29 @@ impl T {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<T>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        printf!(b"cc%d ", this.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
+        printf!(b"cc%d ", field!(this, v).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<T>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
-        printf!(b"m%d ", this.with(|__s| __s.v));
+        printf!(b"m%d ", field!(this, v).read());
     }
 }
 impl CopyAssignable for T {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<T>>) -> LvalueRef<T> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        printf!(b"a%d ", this.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
+        printf!(b"a%d ", field!(this, v).read());
         return LvalueRef::bind((this).clone());
     }
 }
 impl Destructible for T {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"d%d ", this.with(|__s| __s.v));
+        printf!(b"d%d ", field!(this, v).read());
     }
 }
 pub fn f_4(__return: Ptr<std_optional_int_>, mut x: i32) {
@@ -486,9 +484,11 @@ fn main_0() -> i32 {
         printf!(
             b"%d %d\n",
             (({ std_optional_T_::has_value(LvalueRef::bind(o.as_pointer()),) }) as i32),
-            ({ std_optional_T_::value_32(LvalueRef::bind(p.as_pointer()),) })
-                .as_pointer()
-                .with(|__s| __s.v)
+            field!(
+                ({ std_optional_T_::value_32(LvalueRef::bind(p.as_pointer()),) }).as_pointer(),
+                v
+            )
+            .read()
         );
         {
             temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

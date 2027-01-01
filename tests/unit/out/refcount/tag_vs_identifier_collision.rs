@@ -81,7 +81,7 @@ pub struct Inner_struct {
     pub typedef_field: i32,
 }
 pub fn is_active_0(mut w: Ptr<widget>) -> i32 {
-    return (((w.with(|__s| __s.mode) as u32) == ((widget_enum_MODE_ACTIVE as i32) as u32)) as i32);
+    return (((field!(w, mode).read() as u32) == ((widget_enum_MODE_ACTIVE as i32) as u32)) as i32);
 }
 pub fn main() {
     __cpp2rust_init_globals();

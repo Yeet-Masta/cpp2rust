@@ -17,7 +17,7 @@ pub struct context {
 pub fn set_error_0(mut ctx: Ptr<context>, fmt: Ptr<i8>, __args: Box<[VaArg]>) {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let fmt: Value<Ptr<i8>> = Rc::new(RefCell::new(fmt));
-    if (ctx.with(|__s| __s.verbose) != 0) {
+    if (field!(ctx, verbose).read() != 0) {
         let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
         (*ap.borrow_mut()) = __args.decay();
         field!(ctx, last_error).write((*ap.borrow_mut()).arg::<i32>());

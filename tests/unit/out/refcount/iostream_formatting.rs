@@ -17,7 +17,7 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
                         o.with_mut(|__v: &mut Stream| __v.put(('(' as i8)));
                     };
                     {
-                        let mut __tmp_0 = { p.with(|__s| __s.x) };
+                        let mut __tmp_0 = { field!(p, x).read() };
                         o.with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
                     }
                 };
@@ -26,7 +26,7 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
                 }
             };
             {
-                let mut __tmp_1 = { p.with(|__s| __s.y) };
+                let mut __tmp_1 = { field!(p, y).read() };
                 o.with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
             }
         };

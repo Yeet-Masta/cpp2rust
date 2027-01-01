@@ -120,13 +120,14 @@ impl std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Complex_> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            this.with(|__s| __s.data_.pointer_.clone())
+            field!(field!(this, data_), pointer_)
+                .cloned()
                 .offset((i) as isize),
         );
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<Complex_> {
         let this = this.as_pointer();
-        let mut p: Ptr<Complex_> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<Complex_> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<Complex_>::null());
         return p;
     }
@@ -134,9 +135,9 @@ impl std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {
 impl Destructible for std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
-                std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , )
+                std___unique_ptr_data_Complex_ptr__std_default_delete_Complexarrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , )
             });
         }
         field!(field!(this, data_), pointer_).write(Ptr::<Complex_>::null());
@@ -163,7 +164,8 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            this.with(|__s| __s.data_.pointer_.clone())
+            field!(field!(this, data_), pointer_)
+                .cloned()
                 .offset((i) as isize),
         );
     }
@@ -171,11 +173,11 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
 impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -250,24 +252,7 @@ pub fn fft_5(
         |y| ({ make_unique_0(y.clone(), (N as usize),) })
     );
     if (N == 1) {
-        let __rhs = Complex_ {
-            re: ({
-                std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::operator_index(
-                    LvalueRef::bind((a).clone()),
-                    0_usize,
-                )
-            })
-            .as_pointer()
-            .with(|__s| __s.re),
-            img: ({
-                std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::operator_index(
-                    LvalueRef::bind((a).clone()),
-                    0_usize,
-                )
-            })
-            .as_pointer()
-            .with(|__s| __s.img),
-        };
+        let __rhs = Complex_ { re : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) } ) ).as_pointer(), re).read() , img : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , 0_usize , ) } ) ).as_pointer(), img).read() , } ;
         ({
             std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__::operator_index(
                 LvalueRef::bind(y.as_pointer()),
@@ -316,9 +301,9 @@ pub fn fft_5(
         let mut i: i32 = 0;
         'loop_: while (i < (N / 2)) {
             'for_body: {
-                let __rhs = Complex_ { re : (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( i * 2 ) ) as usize ) , ) } ) ).as_pointer().with(|__s| __s . re ) , img : (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( i * 2 ) ) as usize ) , ) } ) ).as_pointer().with(|__s| __s . img ) , } ;
+                let __rhs = Complex_ { re : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( i * 2 ) ) as usize ) , ) } ) ).as_pointer(), re).read() , img : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( i * 2 ) ) as usize ) , ) } ) ).as_pointer(), img).read() , } ;
                 (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(A0 .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() .write( __rhs ) ;
-                let __rhs = Complex_ { re : (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( ( i * 2 ) + 1 ) ) as usize ) , ) } ) ).as_pointer().with(|__s| __s . re ) , img : (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( ( i * 2 ) + 1 ) ) as usize ) , ) } ) ).as_pointer().with(|__s| __s . img ) , } ;
+                let __rhs = Complex_ { re : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( ( i * 2 ) + 1 ) ) as usize ) , ) } ) ).as_pointer(), re).read() , img : field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((a ).clone()) , ( ( ( ( i * 2 ) + 1 ) ) as usize ) , ) } ) ).as_pointer(), img).read() , } ;
                 (( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(A1 .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer() .write( __rhs ) ;
             }
             i.postfix_inc();
@@ -430,7 +415,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                let __rhs = ( ( ((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer().with(|__s| __s . re ) ).round() ) as i32 ) ;
+                let __rhs = ( ( (field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer(), re).read() ).round() ) as i32 ) ;
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(reals.as_pointer()),
@@ -439,7 +424,7 @@ fn main_0() -> i32 {
                 })
                 .as_pointer()
                 .write(__rhs);
-                let __rhs = ( ( ((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer().with(|__s| __s . img ) ).round() ) as i32 ) ;
+                let __rhs = ( ( (field!((( { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(b .as_pointer() ) , ( i as usize ) , ) } ) ).as_pointer(), img).read() ).round() ) as i32 ) ;
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(imgs.as_pointer()),

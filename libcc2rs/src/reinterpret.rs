@@ -13,11 +13,23 @@ use crate::field::Root;
 use crate::raw_objects;
 use crate::rc::{ElemStorage, Place, Ptr, SliceParent, SliceRoot, reclaim, upgrade};
 
+// Where the bytes of a field of a struct are, and its lengths if it is an array.
+#[derive(Clone, Copy)]
+pub struct FieldBytes {
+    pub offset: usize,
+    pub size: usize,
+    pub lens: &'static [usize],
+}
+
 pub trait ByteRepr: 'static {
     fn byte_size() -> usize
     where
         Self: Sized,
     {
+        // The pointers to an object of the runtime need a size for its address.
+        if Self::IS_OBJECT && !Self::VARIABLE_SIZE {
+            return std::mem::size_of::<Self>().max(1);
+        }
         panic!(
             "byte_size is not implemented for {}",
             std::any::type_name::<Self>()
@@ -69,6 +81,29 @@ pub trait ByteRepr: 'static {
         Self: Sized,
     {
         Self::byte_size()
+    }
+    // The value of an array with the lengths `lens`, which its bytes don't give
+    // if its elements are arrays too.
+    fn array_from_bytes(buf: &[u8], _lens: &[usize]) -> Self
+    where
+        Self: Sized,
+    {
+        Self::from_bytes(buf)
+    }
+    // The bytes of a field of a struct, unless the field has none of its own,
+    // like a bit-field.
+    fn field_bytes(_name: &str) -> Option<FieldBytes>
+    where
+        Self: Sized,
+    {
+        None
+    }
+    // The field at an offset of a struct that is an array.
+    fn array_at(_offset: usize) -> Option<FieldBytes>
+    where
+        Self: Sized,
+    {
+        None
     }
     // Writes the bytes of a value, as from_bytes reads them, to this one,
     // keeping the lengths of its arrays.
@@ -226,6 +261,16 @@ impl<T: ByteRepr> ByteRepr for Box<[T]> {
         let elem_size = T::byte_size();
         assert_eq!(buf.len() % elem_size, 0, "ub: partial array element");
         buf.chunks(elem_size).map(T::from_bytes).collect()
+    }
+
+    fn array_from_bytes(buf: &[u8], lens: &[usize]) -> Self {
+        match lens {
+            [len, rows @ ..] if !rows.is_empty() && *len > 0 => buf
+                .chunks((buf.len() / len).max(1))
+                .map(|row| T::array_from_bytes(row, rows))
+                .collect(),
+            _ => Self::from_bytes(buf),
+        }
     }
 }
 impl<T: ByteRepr> ByteRepr for Box<T> {

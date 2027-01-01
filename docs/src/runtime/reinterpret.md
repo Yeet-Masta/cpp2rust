@@ -102,6 +102,11 @@ A reinterpreted pointer counts its offset in bytes, so its arithmetic matches
 the C cast exactly. Casting a view again does not stack views: the new pointer
 keeps the handle to the original allocation.
 
+A struct in raw memory, as that of an allocator that returns a `void *`, isn't
+converted as a whole when a field of it is used. `field!` and `index!` find the
+bytes of the field with `ByteRepr::field_bytes`, which `#[derive(ByteRepr)]`
+implements, along with the lengths of an array.
+
 A cast to a type that doesn't fit in the field that the pointer points to, as
 that of the `container_of` macro, gives a pointer to the object that contains
 the field. It can be used and freed like the original pointer to that object.

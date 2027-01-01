@@ -64,21 +64,21 @@ pub struct std_unique_ptr_Point__std_default_delete_Point__ {
 impl std_unique_ptr_Point__std_default_delete_Point__ {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Point> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+        return LvalueRef::bind(field!(field!(this, data_), pointer_).cloned());
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Point> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
 }
 impl Destructible for std_unique_ptr_Point__std_default_delete_Point__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Point_ptr__std_default_delete_Point___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -132,18 +132,24 @@ fn main_0() -> i32 {
         )
         .with_mut(|__v| *__v = *__v + 10)
     };
-    let __rhs = (({
-        std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
-            p.as_pointer(),
-        ))
-    })
-    .with(|__s| __s.x)
-        + ({
+    let __rhs = (field!(
+        ({
             std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
                 p.as_pointer(),
             ))
-        })
-        .with(|__s| __s.y));
+        }),
+        x
+    )
+    .read()
+        + field!(
+            ({
+                std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(
+                    p.as_pointer(),
+                ))
+            }),
+            y
+        )
+        .read());
     field!(
         ({
             std_unique_ptr_Point__std_default_delete_Point__::operator_arrow(LvalueRef::bind(

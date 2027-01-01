@@ -33,12 +33,12 @@ pub fn test_0() {
         ((2_usize),)
     ));
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.v) == 0)
-            && ((v).element((0_usize)).with(|__s| __s.w) == 7))
+        ((field!((v).element((0_usize)), v).read() == 0)
+            && (field!((v).element((0_usize)), w).read() == 7))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.v) == 0)
-            && ((v).element((1_usize)).with(|__s| __s.w) == 7))
+        ((field!((v).element((1_usize)), v).read() == 0)
+            && (field!((v).element((1_usize)), w).read() == 7))
     );
 }
 pub fn main() {

@@ -79,6 +79,7 @@ public:
   }
 
   virtual ~Converter() {
+    decl_ids_.insert(main_file_ids_.begin(), main_file_ids_.end());
     if (mangle_context_) {
       SetMangleContext(nullptr);
     }
@@ -1136,6 +1137,8 @@ public:
   virtual void ConvertConditionalBranch(clang::Expr *expr,
                                         clang::QualType type);
 
+  bool VisitPackIndexingExpr(clang::PackIndexingExpr *expr);
+
   virtual bool VisitDeclRefExpr(clang::DeclRefExpr *expr);
 
   virtual void ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl);
@@ -1950,6 +1953,10 @@ protected:
   };
 
   static std::unordered_set<std::string> decl_ids_;
+
+  // The functions of the main file, which are only in decl_ids_ for the files
+  // that are converted later.
+  std::vector<std::string> main_file_ids_;
 
   class RecordIndex {
   public:

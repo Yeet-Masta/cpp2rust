@@ -8,12 +8,12 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn check_name_0(mut addr: Ptr<libcc2rs::Sockaddr>, mut expected: libc::socklen_t) {
     let mut receiver: i32 = libcc2rs::c_socket(
-        (addr.with(|__s| __s.sa_family) as i32),
+        (field!(addr, sa_family).read() as i32),
         (libc::SOCK_DGRAM),
         (0),
     );
     let mut sender: i32 = libcc2rs::c_socket(
-        (addr.with(|__s| __s.sa_family) as i32),
+        (field!(addr, sa_family).read() as i32),
         (libc::SOCK_DGRAM),
         (0),
     );

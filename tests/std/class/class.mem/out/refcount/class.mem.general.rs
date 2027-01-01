@@ -29,7 +29,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         {
             field!(this, stock).with_mut(|__v| *__v = *__v - amount)
         };
-        return ((this.with(|__s| __s.stock)
+        return ((field!(this, stock).read()
             + ({
                 p7_1_function_body_names_later_member_HasLaterMembers::minimum(LvalueRef::bind(
                     this.clone(),
@@ -86,7 +86,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
-        return this.with(|__s| __s.total);
+        return field!(this, total).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -150,7 +150,7 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
-        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::scaled ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . first ) , ) } ) );
+        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::scaled ( LvalueRef::bind(this.clone()) , field!(this , first).read() , ) } ) );
     }
 }
 pub fn test_11() {

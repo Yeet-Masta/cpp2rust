@@ -186,7 +186,7 @@ impl std_nested_exception {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_nested_exception>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&std_nested_exception::__VTABLE_0));
-        field!(this, __ptr).write(_a0.with(|__s| __s.__ptr.clone()));
+        field!(this, __ptr).write(field!(_a0, __ptr).cloned());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -199,11 +199,11 @@ impl std_nested_exception {
         if !(!((*this.upgrade().deref()).__ptr).is_null()) {
             libcc2rs::terminate();
         }
-        libcc2rs::rethrow_exception((this.with(|__s| __s.__ptr.clone())));
+        libcc2rs::rethrow_exception((field!(this, __ptr).cloned()));
     }
     pub fn nested_ptr(this: LvalueRef<Const<Self>>) -> ExceptionPtr {
         let this = this.const_cast();
-        return this.with(|__s| __s.__ptr.clone());
+        return field!(this, __ptr).cloned();
     }
 }
 impl Destructible for std_nested_exception {
@@ -625,7 +625,7 @@ impl std___with_nested_Plain_ {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std___with_nested_Plain_>>) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(_a0.with(|__s| __s.__base));
+        field!(this, __base).write(field!(_a0, __base).read());
         std_nested_exception::constructor_2(
             field_ptr!(this, __base_1),
             LvalueRef::bind(field_ptr!(_a0, __base_1)),
@@ -1508,7 +1508,7 @@ impl std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Resource>) {
         let this = this.as_pointer();
-        let mut old: Ptr<Resource> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<Resource> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -1570,11 +1570,11 @@ impl std_unique_ptr_Resource__std_default_delete_Resource__ {
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Resource> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<Resource> {
         let this = this.as_pointer();
-        let mut p: Ptr<Resource> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<Resource> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<Resource>::null());
         return p;
     }
@@ -1583,11 +1583,11 @@ impl Destructible for std_unique_ptr_Resource__std_default_delete_Resource__ {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Resource_ptr__std_default_delete_Resource___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -1736,7 +1736,7 @@ impl Destructible for Transaction {
         let this = this.as_pointer();
         libcc2rs::fprintf(
             libcc2rs::c_stdout(),
-            (if (libcc2rs::uncaught_exceptions() > this.with(|__s| __s.before)) {
+            (if (libcc2rs::uncaught_exceptions() > field!(this, before).read()) {
                 Ptr::<i8>::from_string_literal(b"rollback\n")
             } else {
                 Ptr::<i8>::from_string_literal(b"commit\n")
@@ -2045,7 +2045,7 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<Plain>>("5Plain") {
                 let p: Ptr<Plain> = (__thrown).clone();
-                printf!(b"plain %d\n", p.with(|__s| __s.code));
+                printf!(b"plain %d\n", field!(p, code).read());
             } else {
                 unreachable!()
             }
@@ -2299,7 +2299,7 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<Base1_15>>("Z4mainE5Base1") {
                 let x: Ptr<Base1_15> = (__thrown).clone();
-                printf!(b"base1 %d\n", x.with(|__s| __s.a));
+                printf!(b"base1 %d\n", field!(x, a).read());
             } else {
                 unreachable!()
             }

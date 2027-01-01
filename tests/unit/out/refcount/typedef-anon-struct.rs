@@ -51,9 +51,14 @@ fn main_0() -> i32 {
     info.num_extra_zero_runs = 2;
     CxxVector::push_back((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), (info));
     assert!(({ (((*o.borrow()).runs).size() == 1_usize) }));
-    assert!((({ ((*o.borrow()).runs).element((0_usize)) }).with(|__s| __s.block_idx) == 1));
+    assert!((field!(({ ((*o.borrow()).runs).element((0_usize)) }), block_idx).read() == 1));
     assert!(
-        (({ ((*o.borrow()).runs).element((0_usize)) }).with(|__s| __s.num_extra_zero_runs) == 2)
+        (field!(
+            ({ ((*o.borrow()).runs).element((0_usize)) }),
+            num_extra_zero_runs
+        )
+        .read()
+            == 2)
     );
     return 0;
 }

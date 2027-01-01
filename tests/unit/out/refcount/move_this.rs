@@ -20,11 +20,11 @@ impl Chain {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Chain>>) {
         let o = o.const_cast();
-        field!(this, v).write((o.with(|__s| __s.v) + 100));
+        field!(this, v).write((field!(o, v).read() + 100));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Chain>) {
         let o = o.as_pointer();
-        field!(this, v).write((o.with(|__s| __s.v) + 1));
+        field!(this, v).write((field!(o, v).read() + 1));
         field!(o, v).write(0);
     }
     pub fn add_4(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Chain> {
@@ -58,7 +58,7 @@ impl Chain {
 }
 pub fn consume_0(c: ParameterObject<Chain>) -> i32 {
     let c = c.as_pointer();
-    return c.with(|__s| __s.v);
+    return field!(c, v).read();
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -10,19 +10,26 @@ use syn::{Data, DeriveInput, Expr, Field, Fields, Index, Token, parse_macro_inpu
 // The zero-initialized value of `field`. An array, whose length is
 // not part of its type, has one array_len argument per dimension.
 pub fn zero_init(field: &Field) -> TokenStream2 {
-    let lens = field
+    let mut value = quote!(::libcc2rs::ZeroInitialization::zero_init());
+    for len in array_lens(field).iter().rev() {
+        value = quote!((0..#len).map(|_| #value).collect());
+    }
+    value
+}
+
+// The lengths of the array in the field, from the outermost one.
+pub fn array_lens(field: &Field) -> Vec<Expr> {
+    field
         .attrs
         .iter()
         .find(|attr| attr.path().is_ident("array_len"))
         .map(|attr| {
             attr.parse_args_with(Punctuated::<Expr, Token![,]>::parse_terminated)
                 .unwrap()
-        });
-    let mut value = quote!(::libcc2rs::ZeroInitialization::zero_init());
-    for len in lens.iter().flatten().rev() {
-        value = quote!((0..#len).map(|_| #value).collect());
-    }
-    value
+                .into_iter()
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 pub fn expand(input: TokenStream) -> TokenStream {

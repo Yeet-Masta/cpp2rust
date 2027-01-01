@@ -22,13 +22,13 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.const_cast();
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, moves).write(field!(o, moves).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, copies).write(field!(o, copies).read());
+        field!(this, moves).write((field!(o, moves).read() + 1));
     }
 }
 impl Default for Counted {
@@ -99,32 +99,38 @@ fn main_0() -> i32 {
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
         temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(
-            __tmp_0,
-            ({
-                lambda!(
-                    {
-                        #[copy_constructor(Counted::constructor_2)]
-                        #[move_constructor(Counted::constructor_3)]
-                        let c: Value<Counted> = Rc::new(RefCell::new({
-                            let __v: Value<Counted> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        field!(
+            temporary!(
+                __tmp_0,
+                ({
+                    lambda!(
+                        {
+                            #[copy_constructor(Counted::constructor_2)]
+                            #[move_constructor(Counted::constructor_3)]
+                            let c: Value<Counted> = Rc::new(RefCell::new({
+                                let __v: Value<Counted> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Counted::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind(c.as_pointer()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            }));
+                        },
+                        |__return: Ptr<Counted>| {
                             Counted::constructor_2(
-                                __v.as_pointer(),
+                                __return.clone(),
                                 LvalueRef::bind(c.as_pointer()),
                             );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }));
-                    },
-                    |__return: Ptr<Counted>| {
-                        Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
-                        return;
-                    }
-                )
-                .call(__tmp_0.as_pointer())
-            })
+                            return;
+                        }
+                    )
+                    .call(__tmp_0.as_pointer())
+                })
+            ),
+            copies
         )
-        .with(|__s| __s.copies)
+        .read()
     };
     assert!((returned == 2));
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(

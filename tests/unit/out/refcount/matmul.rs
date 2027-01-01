@@ -89,7 +89,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        let mut old: Ptr<i32> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -152,13 +152,14 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            this.with(|__s| __s.data_.pointer_.clone())
+            field!(field!(this, data_), pointer_)
+                .cloned()
                 .offset((i) as isize),
         );
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<i32> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
         return p;
     }
@@ -166,11 +167,11 @@ impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
 impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -198,14 +199,14 @@ impl std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arra
 #[byte_size(8)]
 pub struct std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { #[offset(0)] #[byte_size(8)] data_ : std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_ , }
 impl std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { pub  fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ >, ) { let other = other.as_pointer(); std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
-} pub fn operator_index ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > { let this = this.const_cast(); return LvalueRef ::bind ( this .with(|__s| __s . data_ . pointer_ .clone()) . offset ( ( i ) as isize ) ) ;
-} pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > { let this = this.as_pointer(); let mut p : Ptr< std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > = this .with(|__s| __s . data_ . pointer_ .clone()) ;
+} pub fn operator_index ( this: LvalueRef<Const<Self>> , mut i : usize , ) -> LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > { let this = this.const_cast(); return LvalueRef ::bind ( field!(field!(this , data_), pointer_).cloned() . offset ( ( i ) as isize ) ) ;
+} pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > { let this = this.as_pointer(); let mut p : Ptr< std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > = field!(field!(this , data_), pointer_).cloned() ;
 ;
 ;
 field!(field!(this , data_), pointer_) .write( Ptr::<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::null() ) ;
 return p ;
 } }
-impl Destructible for std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( this .with(|__s| __s . data_ . pointer_ .clone()) ).is_null() ) { ( { std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , ) } ) ;
+impl Destructible for std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) { ( { std___unique_ptr_data_std_unique_ptr_intarrarr__std_default_delete_intarrarr___ptr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , ) } ) ;
 } field!(field!(this , data_), pointer_) .write( Ptr::<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::null() ) ;
 } }
 pub fn make_unique_0(

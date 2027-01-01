@@ -32,10 +32,10 @@ pub fn __cpp2rust_save_mask_0(mut env: Ptr<__jmp_buf_tag>, mut save: i32) -> Ptr
     return array_field_ptr!(env, __target);
 }
 pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
-    if (env.with(|__s| __s.__mask_was_saved) != 0) {
+    if (field!(env, __mask_was_saved).read() != 0) {
         let error: Value<i32> = Rc::new(RefCell::new(0));
         {
-            let (__mask, __error) = libcc2rs::signal_mask((2), (env.with(|__s| __s.__saved_mask)));
+            let (__mask, __error) = libcc2rs::signal_mask((2), (field!(env, __saved_mask).read()));
             (error.as_pointer()).write(__error);
             __mask
         };
@@ -77,7 +77,7 @@ pub fn sigismember_4(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
-    return ((({ (array_elem!(set, __val, 0).read()) } >> { (sig - 1) }) & 1_u64) as i32);
+    return ((({ array_elem!(set, __val, 0).read() } >> { (sig - 1) }) & 1_u64) as i32);
 }
 pub fn pthread_sigmask_5(
     mut how: i32,
@@ -89,7 +89,7 @@ pub fn pthread_sigmask_5(
         let (__mask, __error) = libcc2rs::signal_mask(
             (if !(set).is_null() { how } else { -1_i32 }),
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),

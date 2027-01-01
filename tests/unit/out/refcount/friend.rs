@@ -8,20 +8,20 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn get_0(v: LvalueRef<Const<V>>) -> i32 {
     let v = v.const_cast();
-    return v.with(|__s| __s.x);
+    return field!(v, x).read();
 }
 pub fn operator_eq_1(a: LvalueRef<Const<V>>, b: LvalueRef<Const<V>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.x) } == { b.with(|__s| __s.x) });
+    return ({ field!(a, x).read() } == { field!(b, x).read() });
 }
 pub fn scaled_2(v: LvalueRef<Const<V>>, mut k: i32) -> i32 {
     let v = v.const_cast();
-    return ({ v.with(|__s| __s.x) } * { k });
+    return ({ field!(v, x).read() } * { k });
 }
 pub fn scaled_3(v: LvalueRef<Const<V>>, mut k: f64) -> f64 {
     let v = v.const_cast();
-    return ({ (v.with(|__s| __s.x) as f64) } * { k });
+    return ({ (field!(v, x).read() as f64) } * { k });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -34,7 +34,7 @@ pub struct V {
 }
 pub fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
     let w = w.const_cast();
-    return w.with(|__s| __s.x);
+    return field!(w, x).read();
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -47,7 +47,7 @@ pub struct W_int_ {
 }
 pub fn get_5(w: LvalueRef<Const<W_long_>>) -> i64 {
     let w = w.const_cast();
-    return w.with(|__s| __s.x);
+    return field!(w, x).read();
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -69,7 +69,7 @@ pub struct D {
 }
 pub fn declared_then_defined_6(d: LvalueRef<Const<D>>) -> i32 {
     let d = d.const_cast();
-    return (d.with(|__s| __s.x) + 1);
+    return (field!(d, x).read() + 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();

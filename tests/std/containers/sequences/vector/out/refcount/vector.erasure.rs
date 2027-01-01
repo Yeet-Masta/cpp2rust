@@ -43,7 +43,7 @@ impl p1_erase_records_Item {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
+        return ({ field!(this, key).read() } == { field!(other, key).read() });
     }
 }
 pub fn test_1() {
@@ -85,12 +85,12 @@ pub fn test_1() {
     );
     assert!(((v).size() == 2_usize));
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.key) == 2)
-            && ((v).element((0_usize)).with(|__s| __s.payload) == 20))
+        ((field!((v).element((0_usize)), key).read() == 2)
+            && (field!((v).element((0_usize)), payload).read() == 20))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.key) == 3)
-            && ((v).element((1_usize)).with(|__s| __s.payload) == 40))
+        ((field!((v).element((1_usize)), key).read() == 3)
+            && (field!((v).element((1_usize)), payload).read() == 40))
     );
 }
 pub fn is_odd_2(value: LvalueRef<Const<i32>>) -> bool {
@@ -161,7 +161,7 @@ impl p2_erase_if_function_object_KeyIs {
     ) -> bool {
         let this = this.const_cast();
         let item = item.const_cast();
-        return ({ item.with(|__s| __s.key) } == { this.with(|__s| __s.key) });
+        return ({ field!(item, key).read() } == { field!(this, key).read() });
     }
 }
 pub fn test_5() {
@@ -203,12 +203,12 @@ pub fn test_5() {
     );
     assert!(((v).size() == 2_usize));
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.key) == 2)
-            && ((v).element((0_usize)).with(|__s| __s.payload) == 20))
+        ((field!((v).element((0_usize)), key).read() == 2)
+            && (field!((v).element((0_usize)), payload).read() == 20))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.key) == 3)
-            && ((v).element((1_usize)).with(|__s| __s.payload) == 40))
+        ((field!((v).element((1_usize)), key).read() == 3)
+            && (field!((v).element((1_usize)), payload).read() == 40))
     );
 }
 #[derive(TypeTraits)]
@@ -224,7 +224,7 @@ impl p2_erase_if_int_result_Remainder {
     pub fn operator_call(this: LvalueRef<Const<Self>>, value: LvalueRef<i32>) -> i32 {
         let this = this.const_cast();
         let value = value.as_pointer();
-        return ({ (value.read()) } % { this.with(|__s| __s.divisor) });
+        return ({ (value.read()) } % { field!(this, divisor).read() });
     }
 }
 pub fn test_6() {

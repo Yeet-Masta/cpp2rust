@@ -28,7 +28,7 @@ pub fn operator_shl_0(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> Lva
                         out.with_mut(|__v: &mut Stream| __v.put(('(' as i8)));
                     };
                     {
-                        let mut __tmp_0 = { p.with(|__s| __s.x) };
+                        let mut __tmp_0 = { field!(p, x).read() };
                         out.with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
                     }
                 };
@@ -38,7 +38,7 @@ pub fn operator_shl_0(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> Lva
                 }
             };
             {
-                let mut __tmp_1 = { p.with(|__s| __s.y) };
+                let mut __tmp_1 = { field!(p, y).read() };
                 out.with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
             }
         };
@@ -180,7 +180,7 @@ pub struct Builder {
 impl Builder {
     pub fn add(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Builder> {
         let this = this.as_pointer();
-        field!(this, total_).write(((this.with(|__s| __s.total_) * 2) + n));
+        field!(this, total_).write(((field!(this, total_).read() * 2) + n));
         return LvalueRef::bind((this).clone());
     }
     pub fn name(this: LvalueRef<Self>, name: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Builder> {
@@ -194,7 +194,7 @@ impl Builder {
     }
     pub fn total(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.total_);
+        return field!(this, total_).read();
     }
     pub fn names(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<i8>>> {
         let this = this.const_cast();
@@ -311,7 +311,7 @@ impl Destructible for Noisy {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
                 };
                 {
-                    let mut __tmp_13 = { this.with(|__s| __s.id) };
+                    let mut __tmp_13 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_13)));
                 }
             };
@@ -326,7 +326,7 @@ pub fn operator_shl_2(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) ->
     let noisy = noisy.const_cast();
     return LvalueRef::bind({
         {
-            let mut __tmp_14 = { noisy.with(|__s| __s.id) };
+            let mut __tmp_14 = { field!(noisy, id).read() };
             out.with_mut(|__v: &mut Stream| __v.put((__tmp_14)));
         };
         {

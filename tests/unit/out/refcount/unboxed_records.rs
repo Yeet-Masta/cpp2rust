@@ -69,7 +69,7 @@ pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
 }
 pub fn get_1(c: LvalueRef<Const<Cookie>>) -> i32 {
     let c = c.const_cast();
-    return c.with(|__s| __s.x);
+    return field!(c, x).read();
 }
 pub fn first_2(mut p: Ptr<i32>) -> i32 {
     return (elem!(p, 0).read());

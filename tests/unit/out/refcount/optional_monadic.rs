@@ -91,8 +91,8 @@ pub fn operator_eq_0(
 ) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.ptr.clone()) } == { _a1.with(|__s| __s.ptr.clone()) })
-        && ({ _a0.with(|__s| __s.ec) } == { _a1.with(|__s| __s.ec) });
+    return ({ field!(_a0, ptr).cloned() } == { field!(_a1, ptr).cloned() })
+        && ({ field!(_a0, ec).read() } == { field!(_a1, ec).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -373,11 +373,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+        return LvalueRef::bind(field!(field!(this, data_), pointer_).cloned());
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<i32> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
         return (p).clone();
     }
@@ -385,11 +385,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -515,26 +515,26 @@ impl std_optional_int_ {
     pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_optional_int_>) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<i32>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+        if !((field!(other, value_).cloned()).is_null()) {
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
     }
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn operator_deref_27(this: RvalueRef<Self>) -> RvalueRef<i32> {
         let this = this.as_pointer();
-        return RvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return RvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn value_33(this: RvalueRef<Self>) -> RvalueRef<i32> {
         let this = this.as_pointer();
         ({ std_optional_int_::check(LvalueRef::bind(this.clone())) });
-        return RvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return RvalueRef::bind(field!(this, value_).cloned());
     }
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        if (this.with(|__s| __s.value_.clone())).is_null() {
+        if (field!(this, value_).cloned()).is_null() {
             std::process::abort();
         }
     }
@@ -545,12 +545,12 @@ impl std_optional_int_ {
     ) {
         let this = this.as_pointer();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             std_optional_Pinned_::constructor_11_1(
                 __return.clone(),
                 <std_optional_Pinned__cpp2rust_invoke_t>::default(),
                 RvalueRef::bind((f).clone()),
-                LvalueRef::bind(this.with(|__s| __s.value_.clone())),
+                LvalueRef::bind(field!(this, value_).cloned()),
             );
             return;
         }
@@ -568,12 +568,12 @@ impl std_optional_int_ {
             true,
             "cpp2rust_is_optional<__remove_cvref_t<Result>>::value"
         );;
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             ({
                 __invoke_4(
                     __return.clone(),
                     RvalueRef::bind((f).clone()),
-                    RvalueRef::bind(this.with(|__s| __s.value_.clone())),
+                    RvalueRef::bind(field!(this, value_).cloned()),
                 )
             });
             return;
@@ -588,7 +588,7 @@ impl std_optional_int_ {
     ) {
         let this = this.as_pointer();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             std_optional_int_::constructor_5(__return.clone(), RvalueRef::bind((this).clone()));
             return;
         }
@@ -599,7 +599,7 @@ impl std_optional_int_ {
 impl Destructible for std_optional_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 impl Default for std_optional_int_ {
@@ -650,8 +650,8 @@ impl std_optional_double_ {
     ) {
         let this = this.as_pointer();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_11_1(__return.clone(), <std_optional_std_basic_string_char___cpp2rust_invoke_t >::default() , RvalueRef::bind((f ).clone() ), RvalueRef::bind(this .with(|__s| __s . value_ .clone()) )) ;
+        if !((field!(this, value_).cloned()).is_null()) {
+            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_11_1(__return.clone(), <std_optional_std_basic_string_char___cpp2rust_invoke_t >::default() , RvalueRef::bind((f ).clone() ), RvalueRef::bind(field!(this , value_).cloned() )) ;
             return;
         }
         __return .write ( <std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::default() ) ;
@@ -661,7 +661,7 @@ impl std_optional_double_ {
 impl Destructible for std_optional_double_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 impl Default for std_optional_double_ {
@@ -733,17 +733,17 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
     ) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<Vec<i8>>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(other, value_).cloned()).is_null()) {
             field!(this, value_).write(Ptr::alloc(
-                other
-                    .with(|__s| __s.value_.clone())
+                field!(other, value_)
+                    .cloned()
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
             ));
         }
     }
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn or_else_46_class__lambda_at_optional_monadic_cpp_33_27_(
         this: RvalueRef<Self>,
@@ -754,7 +754,7 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
     ) {
         let this = this.as_pointer();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_5(__return.clone(), RvalueRef::bind((this ).clone() )) ;
             return;
         }
@@ -768,7 +768,7 @@ impl Destructible
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -829,12 +829,12 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
     ) {
         let this = this.as_pointer();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             std_optional_int_::constructor_11_2(
                 __return.clone(),
                 <std_optional_int__cpp2rust_invoke_t>::default(),
                 RvalueRef::bind((f).clone()),
-                RvalueRef::bind(this.with(|__s| __s.value_.clone())),
+                RvalueRef::bind(field!(this, value_).cloned()),
             );
             return;
         }
@@ -846,7 +846,7 @@ impl Destructible for std_optional_std_unique_ptr_int__std_default_delete_int___
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -895,13 +895,13 @@ impl std_optional_Pinned_ {
     }
     pub fn operator_arrow_24(this: LvalueRef<Self>) -> Ptr<Pinned> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
 }
 impl Destructible for std_optional_Pinned_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 impl Default for std_optional_Pinned_ {
@@ -943,12 +943,12 @@ impl std_optional_M_ {
     ) {
         let this = this.const_cast();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             std_optional_int_::constructor_11_3(
                 __return.clone(),
                 <std_optional_int__cpp2rust_invoke_t>::default(),
                 RvalueRef::bind((f).clone()),
-                LvalueRef::bind(this.with(|__s| __s.value_.clone())),
+                LvalueRef::bind(field!(this, value_).cloned()),
             );
             return;
         }
@@ -962,12 +962,12 @@ impl std_optional_M_ {
     ) {
         let this = this.const_cast();
         let f = f.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(this, value_).cloned()).is_null()) {
             std_optional_int_::constructor_11_4(
                 __return.clone(),
                 <std_optional_int__cpp2rust_invoke_t>::default(),
                 RvalueRef::bind((f).clone()),
-                LvalueRef::bind(this.with(|__s| __s.value_.clone())),
+                LvalueRef::bind(field!(this, value_).cloned()),
             );
             return;
         }
@@ -978,7 +978,7 @@ impl std_optional_M_ {
 impl Destructible for std_optional_M_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 #[derive(TypeTraits)]
@@ -1045,7 +1045,7 @@ pub struct M {
 impl M {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.k);
+        return field!(this, k).read();
     }
 }
 pub fn main() {
@@ -1241,8 +1241,13 @@ return ;
     {
         {
             let mut __tmp_15 = {
-                ({ std_optional_Pinned_::operator_arrow_24(LvalueRef::bind(pin.as_pointer())) })
-                    .with(|__s| __s.v)
+                field!(
+                    ({
+                        std_optional_Pinned_::operator_arrow_24(LvalueRef::bind(pin.as_pointer()))
+                    }),
+                    v
+                )
+                .read()
             };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_15)));
         };
@@ -1293,7 +1298,7 @@ return ;
                     libcc2rs::cout()
                 },
                 {
-                    ((( { std_optional_int_ :: operator_deref_27 ( RvalueRef::bind(temporary!(__tmp_22, ( { temporary!(__tmp_23 = Rc::new(RefCell::new(FnPtr::<fn(LvalueRef<Const<M >>,) -> i32 >::new ( | x: LvalueRef<Const<M >>, | -> i32 { { let x = x.const_cast(); return x.with(|__s| __s . k ) ;
+                    ((( { std_optional_int_ :: operator_deref_27 ( RvalueRef::bind(temporary!(__tmp_22, ( { temporary!(__tmp_23 = Rc::new(RefCell::new(FnPtr::<fn(LvalueRef<Const<M >>,) -> i32 >::new ( | x: LvalueRef<Const<M >>, | -> i32 { { let x = x.const_cast(); return field!(x, k).read() ;
 } } ) ))); std_optional_M_::transform_40_class__lambda_at_optional_monadic_cpp_44_29_ ( LvalueRef::bind(m .as_pointer() ) , __tmp_22.as_pointer() , RvalueRef ::bind ( __tmp_23.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().read())
                 },
             ) {

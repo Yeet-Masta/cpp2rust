@@ -83,7 +83,7 @@ pub fn read_array_7(value: Ptr<i32>) -> i32 {
 }
 pub fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
     let value = value.const_cast();
-    return value.with(|__s| __s.value);
+    return field!(value, value).read();
 }
 libcc2rs::shared_static!(
     pub static aggregate_selected_9: Value<i32> = Rc::new(RefCell::new({

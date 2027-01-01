@@ -258,7 +258,7 @@ pub struct co {
 pub fn gen_8(mut c: Ptr<co>) -> i32 {
     goto_block!({
         '__entry: {
-            match { c.with(|__s| __s.state) } {
+            match { field!(c, state).read() } {
                 __v if __v == 0 => {
                     goto!('__l28);
                 }
@@ -277,11 +277,11 @@ pub fn gen_8(mut c: Ptr<co>) -> i32 {
             field!(c, i).write(0);
         }
         '__l31: {
-            if !(c.with(|__s| __s.i) < 3) {
+            if !(field!(c, i).read() < 3) {
                 goto!('__l33);
             }
             field!(c, state).write(1);
-            return c.with(|__s| __s.i);
+            return field!(c, i).read();
         }
         '__l29: {}
         '__l32: {

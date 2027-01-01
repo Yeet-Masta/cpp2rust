@@ -23,7 +23,7 @@ pub fn by_key_0(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.key) } < { b.with(|__s| __s.key) });
+    return ({ field!(a, key).read() } < { field!(b, key).read() });
 }
 pub fn test_1() {
     object!(mut v, (CxxVector<p4_function_pointer_Item>), |v| {
@@ -57,24 +57,24 @@ pub fn test_1() {
         .bind_parameter_object(),
     );
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.key) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.payload) == 1))
+        ((field!((v).element((0_usize)), key).read() == 1)
+            && (field!((v).element((0_usize)), payload).read() == 1))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.key) == 1)
-            && ((v).element((1_usize)).with(|__s| __s.payload) == 4))
+        ((field!((v).element((1_usize)), key).read() == 1)
+            && (field!((v).element((1_usize)), payload).read() == 4))
     );
     assert!(
-        (((v).element((2_usize)).with(|__s| __s.key) == 2)
-            && ((v).element((2_usize)).with(|__s| __s.payload) == 3))
+        ((field!((v).element((2_usize)), key).read() == 2)
+            && (field!((v).element((2_usize)), payload).read() == 3))
     );
     assert!(
-        (((v).element((3_usize)).with(|__s| __s.key) == 3)
-            && ((v).element((3_usize)).with(|__s| __s.payload) == 0))
+        ((field!((v).element((3_usize)), key).read() == 3)
+            && (field!((v).element((3_usize)), payload).read() == 0))
     );
     assert!(
-        (((v).element((4_usize)).with(|__s| __s.key) == 3)
-            && ((v).element((4_usize)).with(|__s| __s.payload) == 2))
+        ((field!((v).element((4_usize)), key).read() == 3)
+            && (field!((v).element((4_usize)), payload).read() == 2))
     );
 }
 #[derive(TypeTraits)]
@@ -137,8 +137,8 @@ impl p4_int_result_ByRemainder {
         let this = this.const_cast();
         let a = a.const_cast();
         let b = b.const_cast();
-        return (({ ({ (a.read()) } % { this.with(|__s| __s.divisor) }) } < {
-            ({ (b.read()) } % { this.with(|__s| __s.divisor) })
+        return (({ ({ (a.read()) } % { field!(this, divisor).read() }) } < {
+            ({ (b.read()) } % { field!(this, divisor).read() })
         }) as i32);
     }
 }

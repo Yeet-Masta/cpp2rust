@@ -26,7 +26,7 @@ impl T {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let mut __tmp_0 = { this.with(|__s| __s.id) };
+                    let mut __tmp_0 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
                 }
             };
@@ -46,7 +46,7 @@ impl Destructible for T {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let mut __tmp_1 = { this.with(|__s| __s.id) };
+                    let mut __tmp_1 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
                 }
             };
@@ -121,10 +121,10 @@ impl Destructible for M {
         let this = this.as_pointer();
         '__body: {
             object!(l, T::constructor_1(8));
-            if (this.with(|__s| __s.n) == 1) {
+            if (field!(this, n).read() == 1) {
                 break '__body;
             }
-            if (this.with(|__s| __s.n) == 2) {
+            if (field!(this, n).read() == 2) {
                 object!(k, T::constructor_1(7));
                 {
                     let __bytes = (Ptr::<i8>::from_string_literal(b"x ")).to_c_u8_bytes();
@@ -215,7 +215,7 @@ impl V {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<V>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&V::__VTABLE_0));
-        field!(this, t).write(_a0.with(|__s| __s.t.clone()));
+        field!(this, t).write(field!(_a0, t).cloned());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&V::__VTABLE_0));
@@ -326,7 +326,7 @@ impl W {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&W::__VTABLE_0));
-        field!(this, w).write(_a0.with(|__s| __s.w.clone()));
+        field!(this, w).write(field!(_a0, w).cloned());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         V::constructor_1(field_ptr!(this, __base));
@@ -340,7 +340,7 @@ impl Destructible for W {
         field!(field!(this, __base), __vptr).write(VPtr::new(&W::__VTABLE_0));
         '__body: {
             object!(l, T::constructor_1(5));
-            if (this.with(|__s| __s.__base.t.id) != 0) {
+            if (field!(field!(field!(this, __base), t), id).read() != 0) {
                 break '__body;
             }
         }

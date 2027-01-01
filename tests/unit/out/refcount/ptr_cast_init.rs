@@ -33,7 +33,7 @@ fn main_0() -> i32 {
     let h: Value<header> = Rc::new(RefCell::new(header { tag: 7, size: 32 }));
     let mut hp: Ptr<header> = (h.as_pointer());
     let mut v: Ptr<view> = hp.reinterpret_cast::<view>();
-    assert!((v.with(|__s| __s.tag) == 7));
+    assert!((field!(v, tag).read() == 7));
     let data: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"hi\0")));
     let mut vp: AnyPtr = (data.decay()).to_any();
     let mut n: i32 = 2;

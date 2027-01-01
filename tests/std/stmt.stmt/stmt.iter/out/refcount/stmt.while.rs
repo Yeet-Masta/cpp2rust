@@ -29,7 +29,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) != 0);
+        return (field!(this, value).read() != 0);
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -86,7 +86,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) != 0);
+        return (field!(this, value).read() != 0);
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {

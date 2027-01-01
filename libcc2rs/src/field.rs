@@ -24,8 +24,8 @@ use std::ops::DerefMut;
 use std::rc::{Rc, Weak};
 
 use crate::rc::{
-    AsPointer, Decay, ElemStorage, Elems, FieldShape, Ptr, PtrKind, SliceParent, SliceRoot,
-    StrongPtr, Value, null_deref, upgrade,
+    AsPointer, Decay, ElemStorage, Elems, FieldShape, Ptr, PtrKind, RawPlace, SliceParent,
+    SliceRoot, StrongPtr, Value, null_deref, upgrade,
 };
 use crate::reinterpret::{ByteRepr, OriginalAlloc};
 
@@ -274,7 +274,16 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
                     return object.array_field_ptr(get, get_mut, offset);
                 }
                 let (alloc, byte_offset) = self.original_alloc().unwrap();
-                Ptr::from_original_alloc(alloc, byte_offset.wrapping_add(offset(&S::OFFSETS)))
+                let field = offset(&S::OFFSETS);
+                let start = byte_offset.wrapping_add(field);
+                // The type of the rows of an array doesn't give their size.
+                if let Some(array) = S::array_at(field)
+                    && let [len, rows @ ..] = array.lens
+                    && !rows.is_empty()
+                {
+                    return Ptr::view(alloc, start, array.size / len, rows);
+                }
+                Ptr::from_original_alloc(alloc, start)
             }
             PtrKind::Field(_, _, FieldShape::Single) => {
                 self.field_ptr(get, get_mut, offset).decay()
@@ -849,6 +858,23 @@ pub trait Place: Clone {
     fn with<R>(&self, f: impl FnOnce(&Self::Target) -> R) -> R;
     fn with_mut<R>(&self, f: impl FnOnce(&mut Self::Target) -> R) -> R;
 
+    // The bytes of the place, if it is in raw memory, where a field is accessed
+    // without the rest of its struct.
+    #[inline]
+    fn raw(&self) -> Option<RawPlace<'_>> {
+        None
+    }
+
+    // A clone of the value, for the types that aren't trivially copyable, like
+    // pointers.
+    #[inline]
+    fn cloned(&self) -> Self::Target
+    where
+        Self::Target: Clone,
+    {
+        self.with(Clone::clone)
+    }
+
     #[inline]
     fn read(&self) -> Self::Target
     where
@@ -873,6 +899,10 @@ impl<T: ByteRepr> Place for Ptr<T> {
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         Ptr::with_mut(self, f)
     }
+    #[inline]
+    fn raw(&self) -> Option<RawPlace<'_>> {
+        self.raw_place(0)
+    }
 }
 
 // A value, e.g., of a local variable, accessed in place.
@@ -895,6 +925,7 @@ pub struct FieldPlace<'a, B: Place, T> {
     pub base: &'a B,
     pub get: fn(&B::Target) -> &T,
     pub get_mut: fn(&mut B::Target) -> &mut T,
+    pub name: &'static str,
 }
 
 impl<B: Place, T> Clone for FieldPlace<'_, B, T> {
@@ -906,15 +937,29 @@ impl<B: Place, T> Clone for FieldPlace<'_, B, T> {
 
 impl<B: Place, T> Copy for FieldPlace<'_, B, T> {}
 
-impl<B: Place, T> Place for FieldPlace<'_, B, T> {
+impl<B: Place, T: ByteRepr> Place for FieldPlace<'_, B, T>
+where
+    B::Target: ByteRepr,
+{
     type Target = T;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
+        if let Some(raw) = self.raw() {
+            return raw.with(f);
+        }
         self.base.with(|s| f((self.get)(s)))
     }
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
+        if let Some(raw) = self.raw() {
+            return raw.with_mut(f);
+        }
         self.base.with_mut(|s| f((self.get_mut)(s)))
+    }
+    #[inline]
+    fn raw(&self) -> Option<RawPlace<'_>> {
+        let base = self.base.raw()?;
+        Some(base.field(B::Target::field_bytes(self.name)?))
     }
 }
 
@@ -928,6 +973,7 @@ macro_rules! field {
             base: &$base,
             get: |__s| &__s.$field,
             get_mut: |__s| &mut __s.$field,
+            name: ::core::stringify!($field),
         }
     };
 }
@@ -965,6 +1011,10 @@ impl<T: ByteRepr> Place for ElemPlace<'_, T> {
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R {
         self.base.with_mut_at(self.idx, f)
+    }
+    #[inline]
+    fn raw(&self) -> Option<RawPlace<'_>> {
+        self.base.raw_place(self.idx)
     }
     // Elements are read and written without the extra call of with, which
     // keeps them inlined in hot loops.
@@ -1020,18 +1070,28 @@ impl<T: ByteRepr> IndexPlace<'_, Ptr<Vec<T>>> {
 }
 
 // The array or vector is a slice of its elements.
-impl<B: Place, E> Place for IndexPlace<'_, B>
+impl<B: Place, E: ByteRepr> Place for IndexPlace<'_, B>
 where
     B::Target: DerefMut<Target = [E]>,
 {
     type Target = E;
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&E) -> R) -> R {
+        if let Some(raw) = self.raw() {
+            return raw.with(f);
+        }
         self.base.with(|c| f(&c[self.idx]))
     }
     #[inline]
     fn with_mut<R>(&self, f: impl FnOnce(&mut E) -> R) -> R {
+        if let Some(raw) = self.raw() {
+            return raw.with_mut(f);
+        }
         self.base.with_mut(|c| f(&mut c[self.idx]))
+    }
+    #[inline]
+    fn raw(&self) -> Option<RawPlace<'_>> {
+        self.base.raw()?.element::<E>(self.idx)
     }
 }
 

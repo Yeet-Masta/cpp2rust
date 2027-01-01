@@ -22,7 +22,7 @@ pub struct S {
 impl S {
     pub fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) * 2);
+        return (field!(this, v).read() * 2);
     }
     pub fn mut_method(this: LvalueRef<Self>) {
         let this = this.as_pointer();

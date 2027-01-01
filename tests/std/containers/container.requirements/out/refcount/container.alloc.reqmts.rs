@@ -35,13 +35,13 @@ impl Alloc_int_ {
     }
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
-        (*allocations_0.with(Value::clone).borrow_mut())[(this.with(|__s| __s.id)) as usize]
+        (*allocations_0.with(Value::clone).borrow_mut())[(field!(this, id).read()) as usize]
             .prefix_inc();
         return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
-        (*deallocations_1.with(Value::clone).borrow_mut())[(this.with(|__s| __s.id)) as usize]
+        (*deallocations_1.with(Value::clone).borrow_mut())[(field!(this, id).read()) as usize]
             .prefix_inc();
         p.delete();
     }
@@ -58,7 +58,7 @@ impl Default for Alloc_int_ {
 pub fn operator_eq_3(a: LvalueRef<Const<Alloc_int_>>, b: LvalueRef<Const<Alloc_int_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
+    return ({ field!(a, id).read() } == { field!(b, id).read() });
 }
 pub fn test_4() {
     next_id_2.with(|rc| *rc.borrow_mut() = 5);
@@ -409,11 +409,17 @@ pub fn test_15() {
     {
         temporary!(__tmp_4: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_4,
-                Constructor::construct((__tmp_4.as_pointer()), ((*u.borrow()).get_allocator(),))
+            (field!(
+                temporary!(
+                    __tmp_4,
+                    Constructor::construct(
+                        (__tmp_4.as_pointer()),
+                        ((*u.borrow()).get_allocator(),)
+                    )
+                ),
+                id
             )
-            .with(|__s| __s.id)
+            .read()
                 == 7)
         )
     };

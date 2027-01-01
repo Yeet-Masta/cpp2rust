@@ -27,12 +27,12 @@ impl Elem {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -86,14 +86,14 @@ fn main_0() -> i32 {
     };
     let mut ok: bool = (copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1)
-        && (({ (*v.borrow()).element((0_usize)) }).with(|__s| __s.v) == 1)
-        && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.v) == 2);
+        && (field!(({ (*v.borrow()).element((0_usize)) }), v).read() == 1)
+        && (field!(({ (*v.borrow()).element((1_usize)) }), v).read() == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",
         copies_0.with(|rc| *rc.borrow()),
         moves_1.with(|rc| *rc.borrow()),
-        pa.with(|__s| __s.v)
+        field!(pa, v).read()
     );
     return if ok { 0 } else { 1 };
 }

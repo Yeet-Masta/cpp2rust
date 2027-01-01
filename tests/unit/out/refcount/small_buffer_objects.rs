@@ -81,7 +81,7 @@ impl Shape {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Shape>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&Shape::__VTABLE_0));
-        field!(this, id).write(_a0.with(|__s| __s.id));
+        field!(this, id).write(field!(_a0, id).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&Shape::__VTABLE_0));
@@ -212,7 +212,7 @@ impl Sq {
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.s) * this.with(|__s| __s.s));
+        return (field!(this, s).read() * field!(this, s).read());
     }
     pub fn move_to(this: LvalueRef<Self>, mut p: AnyPtr) -> Ptr<Shape> {
         let this = this.as_pointer();
@@ -230,7 +230,7 @@ impl Sq {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Sq::__VTABLE_0));
-        field!(this, s).write(_a0.with(|__s| __s.s));
+        field!(this, s).write(field!(_a0, s).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Sq>) {
         let _a0 = _a0.as_pointer();
@@ -443,7 +443,7 @@ impl Holder {
         field!(this, p_).write(
             ({
                 Shape::move_to_virtual(
-                    LvalueRef::bind(o.with(|__s| __s.p_.clone())),
+                    LvalueRef::bind(field!(o, p_).cloned()),
                     (array_field_ptr!(this, b_)).to_any(),
                 )
             }),
@@ -451,11 +451,11 @@ impl Holder {
     }
     pub fn operator_arrow(this: LvalueRef<Self>) -> Ptr<Shape> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.p_.clone());
+        return field!(this, p_).cloned();
     }
     pub fn here(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ({ (this.with(|__s| __s.p_.clone())).to_any() } == {
+        return ({ (field!(this, p_).cloned()).to_any() } == {
             (array_field_ptr!(this, b_)).to_any()
         });
     }
@@ -463,7 +463,7 @@ impl Holder {
 impl Destructible for Holder {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ Shape::destroy_virtual(LvalueRef::bind(this.with(|__s| __s.p_.clone()))) });
+        ({ Shape::destroy_virtual(LvalueRef::bind(field!(this, p_).cloned())) });
     }
 }
 impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ {
@@ -518,22 +518,22 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     ) {
         let x = x.const_cast();
         field!(this, b_).write(<std_aligned_storage_48__16__type>::default());
-        field!(this, o_).write(x.with(|__s| __s.o_.clone()));
+        field!(this, o_).write(field!(x, o_).cloned());
         ({
-            this.with(|__s| __s.o_.clone())
-                .with(|__s| __s.copy.clone())
-                .call(
-                    (field_ptr!(x, b_)).to_any(),
-                    (field_ptr!(this, b_)).to_any(),
-                )
+            field!(field!(this, o_).cloned(), copy).cloned().call(
+                (field_ptr!(x, b_)).to_any(),
+                (field_ptr!(this, b_)).to_any(),
+            )
         });
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut a: i32) {
         let this = this.const_cast();
         ({
-            this.with(|__s| __s.o_.clone())
-                .with(|__s| __s.call.clone())
-                .call(__return.clone(), (field_ptr!(this, b_)).to_any(), a)
+            field!(field!(this, o_).cloned(), call).cloned().call(
+                __return.clone(),
+                (field_ptr!(this, b_)).to_any(),
+                a,
+            )
         });
         return;
     }
@@ -546,8 +546,8 @@ impl Destructible for Fn_std_basic_string_char__std_char_traits_char___std_alloc
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({
-            this.with(|__s| __s.o_.clone())
-                .with(|__s| __s.destroy.clone())
+            field!(field!(this, o_).cloned(), destroy)
+                .cloned()
                 .call((field_ptr!(this, b_)).to_any())
         });
     }
@@ -613,21 +613,19 @@ impl Fn_int__int__ {
     pub fn constructor_2(this: Ptr<Self>, x: LvalueRef<Const<Fn_int__int__>>) {
         let x = x.const_cast();
         field!(this, b_).write(<std_aligned_storage_48__16__type>::default());
-        field!(this, o_).write(x.with(|__s| __s.o_.clone()));
+        field!(this, o_).write(field!(x, o_).cloned());
         ({
-            this.with(|__s| __s.o_.clone())
-                .with(|__s| __s.copy.clone())
-                .call(
-                    (field_ptr!(x, b_)).to_any(),
-                    (field_ptr!(this, b_)).to_any(),
-                )
+            field!(field!(this, o_).cloned(), copy).cloned().call(
+                (field_ptr!(x, b_)).to_any(),
+                (field_ptr!(this, b_)).to_any(),
+            )
         });
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.const_cast();
         return ({
-            this.with(|__s| __s.o_.clone())
-                .with(|__s| __s.call.clone())
+            field!(field!(this, o_).cloned(), call)
+                .cloned()
                 .call((field_ptr!(this, b_)).to_any(), a)
         });
     }
@@ -642,8 +640,8 @@ impl Destructible for Fn_int__int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({
-            this.with(|__s| __s.o_.clone())
-                .with(|__s| __s.destroy.clone())
+            field!(field!(this, o_).cloned(), destroy)
+                .cloned()
                 .call((field_ptr!(this, b_)).to_any())
         });
     }
@@ -816,7 +814,11 @@ fn main_0() -> i32 {
                     }
                 },
                 {
-                    ({ Holder::operator_arrow(LvalueRef::bind(b.as_pointer())) }).with(|__s| __s.id)
+                    field!(
+                        ({ Holder::operator_arrow(LvalueRef::bind(b.as_pointer()),) }),
+                        id
+                    )
+                    .read()
                 },
             ) {
                 (__tmp_2, mut __tmp_10) => {
@@ -864,8 +866,11 @@ fn main_0() -> i32 {
                         }
                     },
                     {
-                        ({ Holder::operator_arrow(LvalueRef::bind(c.as_pointer())) })
-                            .with(|__s| __s.id)
+                        field!(
+                            ({ Holder::operator_arrow(LvalueRef::bind(c.as_pointer()),) }),
+                            id
+                        )
+                        .read()
                     },
                 ) {
                     (__tmp_12, mut __tmp_16) => {
@@ -874,7 +879,11 @@ fn main_0() -> i32 {
                     }
                 },
                 {
-                    ({ Holder::operator_arrow(LvalueRef::bind(b.as_pointer())) }).with(|__s| __s.id)
+                    field!(
+                        ({ Holder::operator_arrow(LvalueRef::bind(b.as_pointer()),) }),
+                        id
+                    )
+                    .read()
                 },
             ) {
                 (__tmp_11, mut __tmp_17) => {

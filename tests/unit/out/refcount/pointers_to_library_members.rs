@@ -126,11 +126,11 @@ impl Polymorphic for B {
 impl B {
     pub fn f(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x + this.with(|__s| __s.a));
+        return (x + field!(this, a).read());
     }
     pub fn g(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.a) * 2);
+        return (field!(this, a).read() * 2);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&B::__VTABLE_0));
@@ -139,7 +139,7 @@ impl B {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<B>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&B::__VTABLE_0));
-        field!(this, a).write(_a0.with(|__s| __s.a));
+        field!(this, a).write(field!(_a0, a).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<B>) {
         let _a0 = _a0.as_pointer();
@@ -218,7 +218,7 @@ impl Polymorphic for D {
 impl D {
     pub fn f(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x - this.with(|__s| __s.b));
+        return (x - field!(this, b).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         B::constructor_1(field_ptr!(this, __base));
@@ -232,7 +232,7 @@ impl D {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&D::__VTABLE_0));
-        field!(this, b).write(_a0.with(|__s| __s.b));
+        field!(this, b).write(field!(_a0, b).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<D>) {
         let _a0 = _a0.as_pointer();

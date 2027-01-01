@@ -30,15 +30,15 @@ impl p2_push_back_nothrow_move_Element {
         other: LvalueRef<Const<p2_push_back_nothrow_move_Element>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write(other.with(|__s| __s.moves));
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, value).write(field!(other, value).read());
+        field!(this, moves).write(field!(other, moves).read());
+        field!(this, copies).write((field!(other, copies).read() + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p2_push_back_nothrow_move_Element>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
-        field!(this, copies).write(other.with(|__s| __s.copies));
+        field!(this, value).write(field!(other, value).read());
+        field!(this, moves).write((field!(other, moves).read() + 1));
+        field!(this, copies).write(field!(other, copies).read());
     }
 }
 pub fn test_0() {
@@ -68,14 +68,14 @@ pub fn test_0() {
         )
     };
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.value) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.moves) == 2)
-            && ((v).element((0_usize)).with(|__s| __s.copies) == 0))
+        ((field!((v).element((0_usize)), value).read() == 1)
+            && (field!((v).element((0_usize)), moves).read() == 2)
+            && (field!((v).element((0_usize)), copies).read() == 0))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.value) == 2)
-            && ((v).element((1_usize)).with(|__s| __s.moves) == 1)
-            && ((v).element((1_usize)).with(|__s| __s.copies) == 0))
+        ((field!((v).element((1_usize)), value).read() == 2)
+            && (field!((v).element((1_usize)), moves).read() == 1)
+            && (field!((v).element((1_usize)), copies).read() == 0))
     );
 }
 #[derive(TypeTraits)]
@@ -101,18 +101,18 @@ impl p2_push_back_throwing_move_copyable_Element {
         other: LvalueRef<Const<p2_push_back_throwing_move_copyable_Element>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write(other.with(|__s| __s.moves));
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, value).write(field!(other, value).read());
+        field!(this, moves).write(field!(other, moves).read());
+        field!(this, copies).write((field!(other, copies).read() + 1));
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         other: RvalueRef<p2_push_back_throwing_move_copyable_Element>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
-        field!(this, copies).write(other.with(|__s| __s.copies));
+        field!(this, value).write(field!(other, value).read());
+        field!(this, moves).write((field!(other, moves).read() + 1));
+        field!(this, copies).write(field!(other, copies).read());
     }
 }
 pub fn test_1() {
@@ -144,14 +144,14 @@ pub fn test_1() {
         )
     };
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.value) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.moves) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.copies) == 1))
+        ((field!((v).element((0_usize)), value).read() == 1)
+            && (field!((v).element((0_usize)), moves).read() == 1)
+            && (field!((v).element((0_usize)), copies).read() == 1))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.value) == 2)
-            && ((v).element((1_usize)).with(|__s| __s.moves) == 1)
-            && ((v).element((1_usize)).with(|__s| __s.copies) == 0))
+        ((field!((v).element((1_usize)), value).read() == 2)
+            && (field!((v).element((1_usize)), moves).read() == 1)
+            && (field!((v).element((1_usize)), copies).read() == 0))
     );
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -172,8 +172,8 @@ impl p2_push_back_throwing_move_not_copyable_Element {
         other: RvalueRef<p2_push_back_throwing_move_not_copyable_Element>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
+        field!(this, value).write(field!(other, value).read());
+        field!(this, moves).write((field!(other, moves).read() + 1));
     }
 }
 pub fn test_2() {
@@ -211,12 +211,12 @@ pub fn test_2() {
         )
     };
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.value) == 1)
-            && ((v).element((0_usize)).with(|__s| __s.moves) == 2))
+        ((field!((v).element((0_usize)), value).read() == 1)
+            && (field!((v).element((0_usize)), moves).read() == 2))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.value) == 2)
-            && ((v).element((1_usize)).with(|__s| __s.moves) == 1))
+        ((field!((v).element((1_usize)), value).read() == 2)
+            && (field!((v).element((1_usize)), moves).read() == 1))
     );
 }
 #[derive(TypeTraits)]
@@ -236,14 +236,14 @@ impl p2_push_back_vector_of_vectors_Element {
         other: LvalueRef<Const<p2_push_back_vector_of_vectors_Element>>,
     ) {
         let other = other.const_cast();
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(this, copies).write((field!(other, copies).read() + 1));
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         other: RvalueRef<p2_push_back_vector_of_vectors_Element>,
     ) {
         let other = other.as_pointer();
-        field!(this, copies).write(other.with(|__s| __s.copies));
+        field!(this, copies).write(field!(other, copies).read());
     }
 }
 impl Default for p2_push_back_vector_of_vectors_Element {
@@ -265,13 +265,19 @@ pub fn test_3() {
     CxxVector::push_back((&mut v), (inner.as_pointer()).bind_lvalue_const());
     CxxVector::push_back((&mut v), (inner.as_pointer()).bind_lvalue_const());
     assert!(
-        (({ (*(v).element((0_usize)).upgrade().deref()).element((0_usize)) })
-            .with(|__s| __s.copies)
+        (field!(
+            ({ (*(v).element((0_usize)).upgrade().deref()).element((0_usize)) }),
+            copies
+        )
+        .read()
             == 1)
     );
     assert!(
-        (({ (*(v).element((1_usize)).upgrade().deref()).element((0_usize)) })
-            .with(|__s| __s.copies)
+        (field!(
+            ({ (*(v).element((1_usize)).upgrade().deref()).element((0_usize)) }),
+            copies
+        )
+        .read()
             == 1)
     );
 }
@@ -295,7 +301,7 @@ impl p5_erase_range_counts_Element {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p5_erase_range_counts_Element>>) {
         let other = other.const_cast();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write(field!(other, value).read());
     }
 }
 impl CopyAssignable for p5_erase_range_counts_Element {
@@ -305,7 +311,7 @@ impl CopyAssignable for p5_erase_range_counts_Element {
     ) -> LvalueRef<p5_erase_range_counts_Element> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write(field!(other, value).read());
         (*assignments_5.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
     }
@@ -392,9 +398,9 @@ pub fn test_6() {
     assert!(
         ({
             ((*v.borrow()).size() == 3_usize)
-                && (({ (*v.borrow()).element((0_usize)) }).with(|__s| __s.value) == 0)
-                && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.value) == 3)
-                && (({ (*v.borrow()).element((2_usize)) }).with(|__s| __s.value) == 4)
+                && (field!(({ (*v.borrow()).element((0_usize)) }), value).read() == 0)
+                && (field!(({ (*v.borrow()).element((1_usize)) }), value).read() == 3)
+                && (field!(({ (*v.borrow()).element((2_usize)) }), value).read() == 4)
         })
     );
 }

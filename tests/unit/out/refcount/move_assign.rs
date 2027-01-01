@@ -18,7 +18,7 @@ impl MoveOnly {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<MoveOnly>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
     }
 }
@@ -29,7 +29,7 @@ impl MoveAssignable for MoveOnly {
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
         }
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
         return LvalueRef::bind((this).clone());
     }
@@ -50,7 +50,7 @@ impl ConstMoveAssign {
     ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 1));
+        field!(this, mark).write((field!(o, mark).read() + 1));
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_3(
@@ -59,7 +59,7 @@ impl ConstMoveAssign {
     ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 10));
+        field!(this, mark).write((field!(o, mark).read() + 10));
         return LvalueRef::bind((this).clone());
     }
 }
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
     };
     object!(d, MoveOnly::constructor_1(8));
     assign!(*(vec_).element((0_usize)) = RvalueRef(d));
-    assert!(((vec_).element((0_usize)).with(|__s| __s.v) == 8));
+    assert!((field!((vec_).element((0_usize)), v).read() == 8));
     assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));

@@ -35,14 +35,14 @@ impl Bag {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.const_cast();
-        field!(this, n).write(o.with(|__s| __s.n));
+        field!(this, n).write(field!(o, n).read());
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
+    return ({ field!(a, n).read() } < { field!(b, n).read() });
 }
 pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
     Bag::constructor_1(__return.clone(), n);
@@ -109,12 +109,12 @@ impl Reversed {
         let this = this.const_cast();
         let o = o.const_cast();
         (*less_calls_9.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ this.with(|__s| __s.n) } > { o.with(|__s| __s.n) });
+        return ({ field!(this, n).read() } > { field!(o, n).read() });
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.n) } == { o.with(|__s| __s.n) });
+        return ({ field!(this, n).read() } == { field!(o, n).read() });
     }
 }
 pub type Level = i32;
@@ -151,16 +151,19 @@ pub fn max_arrays_10() {
             && (less_calls_9.with(|rc| *rc.borrow()) == 4))
     );
     assert!(
-        (elem!(
-            (libcc2rs::min(
-                (a.as_pointer()).bind_lvalue_const(),
-                (b.as_pointer()).bind_lvalue_const()
-            ))
-            .const_cast()
-            .decay(),
-            1_usize
+        (field!(
+            elem!(
+                (libcc2rs::min(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const()
+                ))
+                .const_cast()
+                .decay(),
+                1_usize
+            ),
+            n
         )
-        .with(|__s| __s.n)
+        .read()
             == 3)
     );
     let c: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(([1, 5]))));
@@ -329,21 +332,29 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (((libcc2rs::max(
-                (temporary!(__tmp_3, ({ make_5(__tmp_3.as_pointer(), 1,) }))).bind_lvalue_const(),
-                (temporary!(__tmp_4, ({ make_5(__tmp_4.as_pointer(), 2,) }))).bind_lvalue_const()
-            ))
-            .const_cast()
-            .with(|__s| __s.n)
-                == 2)
-                && ((libcc2rs::min(
-                    (temporary!(__tmp_5, ({ make_5(__tmp_5.as_pointer(), 1,) })))
+            ((field!(
+                (libcc2rs::max(
+                    (temporary!(__tmp_3, ({ make_5(__tmp_3.as_pointer(), 1,) })))
                         .bind_lvalue_const(),
-                    (temporary!(__tmp_6, ({ make_5(__tmp_6.as_pointer(), 2,) })))
+                    (temporary!(__tmp_4, ({ make_5(__tmp_4.as_pointer(), 2,) })))
                         .bind_lvalue_const()
                 ))
-                .const_cast()
-                .with(|__s| __s.n)
+                .const_cast(),
+                n
+            )
+            .read()
+                == 2)
+                && (field!(
+                    (libcc2rs::min(
+                        (temporary!(__tmp_5, ({ make_5(__tmp_5.as_pointer(), 1,) })))
+                            .bind_lvalue_const(),
+                        (temporary!(__tmp_6, ({ make_5(__tmp_6.as_pointer(), 2,) })))
+                            .bind_lvalue_const()
+                    ))
+                    .const_cast(),
+                    n
+                )
+                .read()
                     == 1))
         )
     };

@@ -18,7 +18,7 @@ pub struct HasMemberFunction {
 impl HasMemberFunction {
     pub fn read(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
 }
 pub fn main() {

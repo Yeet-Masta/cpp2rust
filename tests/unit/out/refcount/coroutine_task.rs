@@ -129,7 +129,7 @@ impl std_coroutine_handle_void_ {
     }
     pub fn address(this: LvalueRef<Const<Self>>) -> AnyPtr {
         let this = this.const_cast();
-        return this.with(|__s| __s.address_.clone());
+        return field!(this, address_).cloned();
     }
     pub fn from_address(mut address: AnyPtr) -> std_coroutine_handle_void_ {
         let mut result: std_coroutine_handle_void_ = <std_coroutine_handle_void_>::default();
@@ -138,23 +138,23 @@ impl std_coroutine_handle_void_ {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
 }
 impl Default for std_coroutine_handle_void_ {
@@ -185,9 +185,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -212,7 +210,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     }
     pub fn address(this: LvalueRef<Const<Self>>) -> AnyPtr {
         let this = this.const_cast();
-        return this.with(|__s| __s.address_.clone());
+        return field!(this, address_).cloned();
     }
 }
 impl Default for std_coroutine_handle_std_noop_coroutine_promise_ {
@@ -259,26 +257,24 @@ impl std_coroutine_handle_Promise_void__ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<Promise_void_> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<Promise_void_>(),
         );
     }
@@ -327,26 +323,24 @@ impl std_coroutine_handle_Promise_int__ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<Promise_int_> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<Promise_int_>(),
         );
     }
@@ -378,11 +372,11 @@ impl std_coroutine_handle_Promise_std_basic_string_char__std_char_traits_char___
 ;
 result . address_ = (address ).clone() ;
 return result ;
-} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( this .with(|__s| __s . address_ .clone()) , ) } ) ;
-} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( this .with(|__s| __s . address_ .clone()) ).is_null() ) ;
-} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Promise_std_basic_string_char__std_char_traits_char___std_allocator_char___ > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((this .with(|__s| __s . address_ .clone()) )) .reinterpret_cast::<Promise_std_basic_string_char__std_char_traits_char___std_allocator_char___>() ) ;
+} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( field!(this , address_).cloned() , ) } ) ;
+} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( field!(this , address_).cloned() ).is_null() ) ;
+} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((field!(this , address_).cloned() )) ;
+} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((field!(this , address_).cloned() )) ;
+} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Promise_std_basic_string_char__std_char_traits_char___std_allocator_char___ > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((field!(this , address_).cloned() )) .reinterpret_cast::<Promise_std_basic_string_char__std_char_traits_char___std_allocator_char___>() ) ;
 } }
 impl Default for std_coroutine_handle_Promise_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn default() -> Self { { std_coroutine_handle_Promise_std_basic_string_char__std_char_traits_char___std_allocator_char____ { address_ : AnyPtr::default() , } } } }
 #[derive(TypeTraits)]
@@ -420,26 +414,24 @@ impl std_coroutine_handle_Promise_long__ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<Promise_long_> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<Promise_long_>(),
         );
     }
@@ -706,7 +698,7 @@ impl Log {
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Log>>) {
         let o = o.const_cast();
         field!(this, s).write({
-            let mut r = (o.with(|__s| __s.s.clone()));
+            let mut r = (field!(o, s).cloned());
             r.pop();
             (Ptr::<i8>::from_string_literal(b"\'")).with_c_str(|__s| r.extend_from_slice(__s));
             r.push(0);
@@ -876,7 +868,7 @@ impl Task_int_ {
     pub fn operator_co_await(this: RvalueRef<Self>) -> Task_int__Awaiter {
         let this = this.as_pointer();
         return Task_int__Awaiter {
-            h: this.with(|__s| __s.h.clone()),
+            h: field!(this, h).cloned(),
         };
     }
 }
@@ -945,7 +937,7 @@ impl Task_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub fn operator_co_await(this: RvalueRef<Self>) -> Task_std_basic_string_char___Awaiter {
         let this = this.as_pointer();
         return Task_std_basic_string_char___Awaiter {
-            h: this.with(|__s| __s.h.clone()),
+            h: field!(this, h).cloned(),
         };
     }
 }
@@ -1183,7 +1175,7 @@ impl Promise_void_ {
     pub fn result(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !((*this.upgrade().deref()).__base.error).is_null() {
-            libcc2rs::rethrow_exception((this.with(|__s| __s.__base.error.clone())));
+            libcc2rs::rethrow_exception((field!(field!(this, __base), error).cloned()));
         }
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -1246,9 +1238,9 @@ impl Promise_int_ {
     pub fn result(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         if !((*this.upgrade().deref()).__base.error).is_null() {
-            libcc2rs::rethrow_exception((this.with(|__s| __s.__base.error.clone())));
+            libcc2rs::rethrow_exception((field!(field!(this, __base), error).cloned()));
         }
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         PromiseBase::constructor_1(field_ptr!(this, __base));
@@ -1329,7 +1321,7 @@ impl Promise_std_basic_string_char__std_char_traits_char___std_allocator_char___
     pub fn result(this: LvalueRef<Self>, __return: Ptr<Vec<i8>>) {
         let this = this.as_pointer();
         if !((*this.upgrade().deref()).__base.error).is_null() {
-            libcc2rs::rethrow_exception((this.with(|__s| __s.__base.error.clone())));
+            libcc2rs::rethrow_exception((field!(field!(this, __base), error).cloned()));
         }
         __return.write(field!(this, value).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
         return;
@@ -1424,9 +1416,9 @@ impl Promise_long_ {
     pub fn result(this: LvalueRef<Self>) -> i64 {
         let this = this.as_pointer();
         if !((*this.upgrade().deref()).__base.error).is_null() {
-            libcc2rs::rethrow_exception((this.with(|__s| __s.__base.error.clone())));
+            libcc2rs::rethrow_exception((field!(field!(this, __base), error).cloned()));
         }
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         PromiseBase::constructor_1(field_ptr!(this, __base));

@@ -67,7 +67,7 @@ impl p7_1_class_prvalue_operands_S {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -85,7 +85,7 @@ pub fn pick_4(__return: Ptr<p7_1_class_prvalue_operands_S>, mut first: bool) {
 }
 pub fn read_5(s: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) -> i32 {
     let s = s.const_cast();
-    return s.with(|__s| __s.value);
+    return field!(s, value).read();
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -179,36 +179,62 @@ pub fn test_6() {
     {
         temporary!(__tmp_0: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(__tmp_0, ({ pick_4(__tmp_0.as_pointer(), true,) })).with(|__s| __s.value)
+            (field!(
+                temporary!(__tmp_0, ({ pick_4(__tmp_0.as_pointer(), true,) })),
+                value
+            )
+            .read()
                 == 1)
         )
     };
     {
         temporary!(__tmp_1: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(__tmp_1, ({ pick_4(__tmp_1.as_pointer(), false,) })).with(|__s| __s.value)
+            (field!(
+                temporary!(__tmp_1, ({ pick_4(__tmp_1.as_pointer(), false,) })),
+                value
+            )
+            .read()
                 == 2)
         )
     };
     {
         temporary!(__tmp_2: Value<p7_1_class_prvalue_operands_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_2,
-                p7_1_class_prvalue_operands_Holder::constructor_1(__tmp_2.as_pointer(), true)
+            (field!(
+                field!(
+                    temporary!(
+                        __tmp_2,
+                        p7_1_class_prvalue_operands_Holder::constructor_1(
+                            __tmp_2.as_pointer(),
+                            true
+                        )
+                    ),
+                    held
+                ),
+                value
             )
-            .with(|__s| __s.held.value)
+            .read()
                 == 3)
         )
     };
     {
         temporary!(__tmp_3: Value<p7_1_class_prvalue_operands_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_3,
-                p7_1_class_prvalue_operands_Holder::constructor_1(__tmp_3.as_pointer(), false)
+            (field!(
+                field!(
+                    temporary!(
+                        __tmp_3,
+                        p7_1_class_prvalue_operands_Holder::constructor_1(
+                            __tmp_3.as_pointer(),
+                            false
+                        )
+                    ),
+                    held
+                ),
+                value
             )
-            .with(|__s| __s.held.value)
+            .read()
                 == 4)
         )
     };
@@ -231,15 +257,18 @@ pub fn test_6() {
     {
         temporary!(__tmp_5: Value<p7_1_class_prvalue_operands_S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(
-                __tmp_5,
-                if yes {
-                    ({ make_3(__tmp_5.as_pointer(), 18) });
-                } else {
-                    p7_1_class_prvalue_operands_S::constructor_1(__tmp_5.as_pointer(), 19);
-                }
+            (field!(
+                temporary!(
+                    __tmp_5,
+                    if yes {
+                        ({ make_3(__tmp_5.as_pointer(), 18) });
+                    } else {
+                        p7_1_class_prvalue_operands_S::constructor_1(__tmp_5.as_pointer(), 19);
+                    }
+                ),
+                value
             )
-            .with(|__s| __s.value)
+            .read()
                 == 18)
         )
     };
@@ -252,7 +281,7 @@ pub fn test_6() {
         };
         __p
     };
-    assert!((allocated.with(|__s| __s.value) == 21));
+    assert!((field!(allocated, value).read() == 21));
     allocated.delete();
     assert!((constructed_2.with(|rc| *rc.borrow()) == 12));
 }

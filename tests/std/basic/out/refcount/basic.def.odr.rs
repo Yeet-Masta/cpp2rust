@@ -27,7 +27,7 @@ impl HasConstexprCtor {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<HasConstexprCtor>>) {
         let o = o.const_cast();
-        field!(this, m).write(o.with(|__s| __s.m));
+        field!(this, m).write(field!(o, m).read());
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -369,8 +369,8 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
         o: LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember>>,
     ) {
         let o = o.const_cast();
-        field!(this, value).write(o.with(|__s| __s.value));
-        field!(this, scratch).write(o.with(|__s| __s.scratch));
+        field!(this, value).write(field!(o, value).read());
+        field!(this, scratch).write(field!(o, scratch).read());
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -480,7 +480,7 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
             },
             || -> i32 {
                 ({ LifetimeTracked::use_(LvalueRef::bind({ field_ptr!((*this_.borrow()), x) })) });
-                return (*this_.borrow()).with(|__s| __s.n);
+                return field!((*this_.borrow()), n).read();
             }
         );
     }
@@ -490,7 +490,7 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
     ) {
         let _a0 = _a0.const_cast();
         LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
-        field!(this, n).write(_a0.with(|__s| __s.n));
+        field!(this, n).write(field!(_a0, n).read());
     }
     pub fn constructor_3(
         this: Ptr<Self>,
@@ -644,7 +644,7 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
 }
 pub fn read_30(object: LvalueRef<Const<p9_unused_copy_constructor_HasUndefinedCopyCtor>>) -> i32 {
     let object = object.const_cast();
-    return object.with(|__s| __s.value);
+    return field!(object, value).read();
 }
 pub fn test_31() {
     object!(

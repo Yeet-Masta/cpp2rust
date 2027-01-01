@@ -37,12 +37,12 @@ pub fn test_0() {
     CxxVector::resize((&mut v), (0_usize));
     CxxVector::resize((&mut v), (2_usize));
     assert!(
-        (((v).element((0_usize)).with(|__s| __s.v) == 0)
-            && ((v).element((0_usize)).with(|__s| __s.w) == 7))
+        ((field!((v).element((0_usize)), v).read() == 0)
+            && (field!((v).element((0_usize)), w).read() == 7))
     );
     assert!(
-        (((v).element((1_usize)).with(|__s| __s.v) == 0)
-            && ((v).element((1_usize)).with(|__s| __s.w) == 7))
+        ((field!((v).element((1_usize)), v).read() == 0)
+            && (field!((v).element((1_usize)), w).read() == 7))
     );
 }
 #[derive(TypeTraits)]
@@ -123,7 +123,7 @@ pub fn test_1() {
             let f: Ptr<p18_copy_insertable_only_Fixed> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
-            assert!((f.with(|__s| __s.v) == 1));
+            assert!((field!(f, v).read() == 1));
         }
     }
     CxxVector::resize_value(
@@ -135,7 +135,7 @@ pub fn test_1() {
     assert!(
         ({
             ((*v.borrow()).size() == 2_usize)
-                && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.v) == 1)
+                && (field!(({ (*v.borrow()).element((1_usize)) }), v).read() == 1)
         })
     );
 }

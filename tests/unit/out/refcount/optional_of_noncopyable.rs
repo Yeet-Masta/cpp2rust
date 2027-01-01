@@ -468,26 +468,26 @@ impl std_error_condition {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_);
+        return field!(this, value_).read();
     }
     pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+        return LvalueRef::bind(field!(this, category_).cloned());
     }
     pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         ({
             std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                LvalueRef::bind(field!(this, category_).cloned()),
                 __return.clone(),
-                this.with(|__s| __s.value_),
+                field!(this, value_).read(),
             )
         });
         return;
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
+        return (field!(this, value_).read() != 0);
     }
 }
 impl Default for std_error_condition {
@@ -547,18 +547,18 @@ impl std_error_code {
     }
     pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value_);
+        return field!(this, value_).read();
     }
     pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.category_.clone()));
+        return LvalueRef::bind(field!(this, category_).cloned());
     }
     pub fn default_error_condition(this: LvalueRef<Const<Self>>) -> std_error_condition {
         let this = this.const_cast();
         return ({
             std_error_category::default_error_condition_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
-                this.with(|__s| __s.value_),
+                LvalueRef::bind(field!(this, category_).cloned()),
+                field!(this, value_).read(),
             )
         });
     }
@@ -566,16 +566,16 @@ impl std_error_code {
         let this = this.const_cast();
         ({
             std_error_category::message_virtual(
-                LvalueRef::bind(this.with(|__s| __s.category_.clone())),
+                LvalueRef::bind(field!(this, category_).cloned()),
                 __return.clone(),
-                this.with(|__s| __s.value_),
+                field!(this, value_).read(),
             )
         });
         return;
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) != 0);
+        return (field!(this, value_).read() != 0);
     }
 }
 impl Default for std_error_code {
@@ -1287,7 +1287,7 @@ impl std_system_error {
         );
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_system_error::__VTABLE_0));
-        field!(this, code_).write(_a0.with(|__s| __s.code_.clone()));
+        field!(this, code_).write(field!(_a0, code_).cloned());
     }
     pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
         let _a0 = _a0.as_pointer();
@@ -1380,7 +1380,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        let mut old: Ptr<i32> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -1442,11 +1442,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+        return LvalueRef::bind(field!(field!(this, data_), pointer_).cloned());
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<i32> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
         return p;
     }
@@ -1454,11 +1454,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -1583,7 +1583,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
     ) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<std_unique_ptr_int__std_default_delete_int__>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(other, value_).cloned()).is_null()) {
             let __rhs = {
                 let __p = Ptr::alloc(
                     <std_unique_ptr_int__std_default_delete_int__ as ZeroInitialization>::zero_init(
@@ -1591,7 +1591,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
                 );
                 std_unique_ptr_int__std_default_delete_int__::constructor_6(
                     __p.clone(),
-                    RvalueRef::bind(other.with(|__s| __s.value_.clone())),
+                    RvalueRef::bind(field!(other, value_).cloned()),
                 );
                 __p
             };
@@ -1613,7 +1613,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
     pub fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1625,11 +1625,11 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn operator_assign_16_class_std_unique_ptr_int__0(
         this: LvalueRef<Self>,
@@ -1637,8 +1637,8 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
     ) -> LvalueRef<std_optional_std_unique_ptr_int__std_default_delete_int___> {
         let this = this.as_pointer();
         let value = value.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            assign!(*this.with(|__s| __s.value_.clone()) = RvalueRef(value));
+        if !((field!(this, value_).cloned()).is_null()) {
+            assign!(*field!(this, value_).cloned() = RvalueRef(value));
         } else {
             let __rhs = {
                 let __p = Ptr::alloc(
@@ -1660,7 +1660,7 @@ impl Destructible for std_optional_std_unique_ptr_int__std_default_delete_int___
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1678,17 +1678,14 @@ impl MoveAssignable for std_optional_std_unique_ptr_int__std_default_delete_int_
         if (this == (other)) {
             return LvalueRef::bind((this).clone());
         }
-        if (other.with(|__s| __s.value_.clone())).is_null() {
+        if (field!(other, value_).cloned()).is_null() {
             ({
                 std_optional_std_unique_ptr_int__std_default_delete_int___::reset(LvalueRef::bind(
                     this.clone(),
                 ))
             });
-        } else if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            assign!(
-                *this.with(|__s| __s.value_.clone()) =
-                    RvalueRef(*other.with(|__s| __s.value_.clone()))
-            );
+        } else if !((field!(this, value_).cloned()).is_null()) {
+            assign!(*field!(this, value_).cloned() = RvalueRef(*field!(other, value_).cloned()));
         } else {
             let __rhs = {
                 let __p = Ptr::alloc(
@@ -1697,7 +1694,7 @@ impl MoveAssignable for std_optional_std_unique_ptr_int__std_default_delete_int_
                 );
                 std_unique_ptr_int__std_default_delete_int__::constructor_6(
                     __p.clone(),
-                    RvalueRef::bind(other.with(|__s| __s.value_.clone())),
+                    RvalueRef::bind(field!(other, value_).cloned()),
                 );
                 __p
             };
@@ -1741,28 +1738,28 @@ impl std_optional_std_basic_string_char__ {
     pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_optional_std_basic_string_char__>) {
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<Vec<i8>>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
+        if !((field!(other, value_).cloned()).is_null()) {
             field!(this, value_).write(Ptr::alloc(
-                other
-                    .with(|__s| __s.value_.clone())
+                field!(other, value_)
+                    .cloned()
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
             ));
         }
     }
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
 }
 impl Destructible for std_optional_std_basic_string_char__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1793,7 +1790,7 @@ impl std_optional_std_mutex_ {
     pub fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1803,11 +1800,11 @@ impl std_optional_std_mutex_ {
     }
     pub fn operator_arrow_24(this: LvalueRef<Self>) -> Ptr<std_mutex> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.value_.clone());
+        return field!(this, value_).cloned();
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn emplace_19(this: LvalueRef<Self>) -> LvalueRef<std_mutex> {
         let this = this.as_pointer();
@@ -1818,14 +1815,14 @@ impl std_optional_std_mutex_ {
             __p
         };
         field!(this, value_).write(__rhs);
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
 }
 impl Destructible for std_optional_std_mutex_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.value_.clone());
+            let __p = field!(this, value_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1862,19 +1859,19 @@ impl std_optional_const_int_ {
     pub fn constructor_4(this: Ptr<Self>, other: LvalueRef<Const<std_optional_const_int_>>) {
         let other = other.const_cast();
         field!(this, value_).write(Ptr::<i32>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+        if !((field!(other, value_).cloned()).is_null()) {
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
     }
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
 }
 impl Destructible for std_optional_const_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 #[derive(TypeTraits)]

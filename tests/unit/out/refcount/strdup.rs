@@ -108,10 +108,10 @@ fn main_0() -> i32 {
     let mut r: Ptr<record> = (rec.as_pointer());
     let __rhs = libcc2rs::c_strdup(((p).clone()));
     field!(r, name).write(__rhs);
-    assert!((!((r.with(|__s| __s.name.clone())).is_null())));
+    assert!((!((field!(r, name).cloned()).is_null())));
     assert!(
         ({
-            let mut __it1 = (r.with(|__s| __s.name.clone())).to_c_string_iterator();
+            let mut __it1 = (field!(r, name).cloned()).to_c_string_iterator();
             let mut __it2 = (p).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
@@ -125,7 +125,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::c_free(((r.with(|__s| __s.name.clone())).to_any()));
+    libcc2rs::c_free(((field!(r, name).cloned()).to_any()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

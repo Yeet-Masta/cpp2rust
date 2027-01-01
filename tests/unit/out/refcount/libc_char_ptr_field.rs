@@ -24,7 +24,7 @@ fn main_0() -> i32 {
     if !(!(pw).is_null()) {
         return 0;
     }
-    let mut home: Ptr<i8> = pw.with(|__s| __s.pw_dir.clone());
+    let mut home: Ptr<i8> = field!(pw, pw_dir).cloned();
     let mut d: Ptr<libcc2rs::Dirent> = (match (Ptr::<i8>::from_string_literal(b"/tmp"))
         .with_c_bytes(|__path| {
             nix::dir::Dir::open(

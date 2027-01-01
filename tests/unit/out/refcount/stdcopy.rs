@@ -55,7 +55,7 @@ impl Tally {
     ) -> LvalueRef<Tally> {
         let this = this.as_pointer();
         let c = c.const_cast();
-        field!(this, seen).write(c.with(|__s| __s.hits));
+        field!(this, seen).write(field!(c, hits).read());
         field!(this, mutated).write(false);
         return LvalueRef::bind((this).clone());
     }
@@ -165,8 +165,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (((constructed).element((0_usize)).with(|__s| __s.value) == 1)
-            && ((constructed).element((2_usize)).with(|__s| __s.value) == 3))
+        ((field!((constructed).element((0_usize)), value).read() == 1)
+            && (field!((constructed).element((2_usize)), value).read() == 3))
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(mut floating, (CxxVector<f64>), |floating| {
@@ -213,8 +213,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (((tallies).element((0_usize)).with(|__s| __s.mutated))
-            && ((tallies).element((1_usize)).with(|__s| __s.seen) == 2)
+        ((field!((tallies).element((0_usize)), mutated).read())
+            && (field!((tallies).element((1_usize)), seen).read() == 2)
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     let mut const_counters: Ptr<Counter> = counters.decay();
@@ -235,8 +235,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((!((tallies).element((0_usize)).with(|__s| __s.mutated)))
-            && ((tallies).element((1_usize)).with(|__s| __s.seen) == 3)
+        ((!(field!((tallies).element((0_usize)), mutated).read()))
+            && (field!((tallies).element((1_usize)), seen).read() == 3)
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     return 0;

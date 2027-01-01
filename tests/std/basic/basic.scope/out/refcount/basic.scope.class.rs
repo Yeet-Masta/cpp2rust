@@ -24,7 +24,7 @@ impl p1_member_hides_namespace_variable_HasBalance {
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
-        return this.with(|__s| __s.balance);
+        return field!(this, balance).read();
     }
     pub fn deposit_globally(this: LvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
@@ -100,7 +100,7 @@ impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
             field!(this, held).with_mut(|__v| *__v = *__v + amount)
         };
         total_4.with(|rc| *rc.borrow_mut() += initial_3.with(|rc| *rc.borrow()));
-        return this.with(|__s| __s.held);
+        return field!(this, held).read();
     }
 }
 pub fn test_5() {

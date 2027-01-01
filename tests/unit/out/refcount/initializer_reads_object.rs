@@ -163,7 +163,7 @@ pub fn test_si1_0() {
         self_: (n.as_pointer()),
         v: 5,
     };
-    printf!(b"%d\n", { (*n.borrow()).self_.clone() }.with(|__s| __s.v));
+    printf!(b"%d\n", field!({ (*n.borrow()).self_.clone() }, v).read());
     let r: Value<R_std_basic_string_char__> =
         <Value<R_std_basic_string_char__> as ZeroInitialization>::zero_init();
     {

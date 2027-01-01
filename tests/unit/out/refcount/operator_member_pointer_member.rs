@@ -107,7 +107,7 @@ fn main_0() -> i32 {
         x
     )
     .write(10);
-    assert!((({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }).with(|__s| __s.x) == 10));
+    assert!((field!(({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }), x).read() == 10));
     field!(({ S::operator_arrow(LvalueRef::bind(s.as_pointer()),) }), x).write(11);
     assert!(({ (*s.borrow()).inner.x } == 11));
     let mut p: Ptr<i32> = ({ S::operator_addr(LvalueRef::bind(s.as_pointer())) });

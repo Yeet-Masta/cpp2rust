@@ -90,7 +90,7 @@ pub fn via_pointer_3(mut w: Ptr<wrapper>, mut fail: i32) -> i32 {
     goto_block!({
         '__entry: {
             *ret.borrow_mut() = 0;
-            *item.borrow_mut() = w.with(|__s| __s.item.clone());
+            *item.borrow_mut() = field!(w, item).cloned();
             if (fail != 0) {
                 (*ret.borrow_mut()) = -1_i32;
                 goto!('out);

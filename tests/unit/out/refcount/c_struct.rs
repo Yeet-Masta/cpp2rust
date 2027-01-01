@@ -83,7 +83,7 @@ fn main_0() -> i32 {
         value: 2,
         next: (a.as_pointer()),
     };
-    assert!((b.next.with(|__s| __s.value) == 1));
+    assert!((field!(b.next, value).read() == 1));
     let mut c: Container = Container {
         inner: Inner { a: 5, b: 6 },
         color: Color_GREEN,

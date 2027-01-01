@@ -150,7 +150,7 @@ impl Reg {
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (((this.with(|__s| __s.x) as i32) + (this.with(|__s| __s.y) as i32)) as u32);
+        return (((field!(this, x).read() as i32) + (field!(this, y).read() as i32)) as u32);
     }
     pub fn bump(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -162,7 +162,7 @@ impl Reg {
             }
         };
         {
-            match ({ (this.with(|__s| __s.x) as i32) }, &(this)) {
+            match ({ (field!(this, x).read() as i32) }, &(this)) {
                 (__tmp_1, __tmp_2) => __tmp_2.with_mut(|__tmp_2| {
                     (*__tmp_2).y = (((((*__tmp_2).y as i32) + __tmp_1) as u32) & 0xf);
                 }),
@@ -183,8 +183,8 @@ impl Reg {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Reg>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ (this.with(|__s| __s.x) as i32) } == { (_a0.with(|__s| __s.x) as i32) })
-            && ({ (this.with(|__s| __s.y) as i32) } == { (_a0.with(|__s| __s.y) as i32) });
+        return ({ (field!(this, x).read() as i32) } == { (field!(_a0, x).read() as i32) })
+            && ({ (field!(this, y).read() as i32) } == { (field!(_a0, y).read() as i32) });
     }
 }
 #[derive(TypeTraits)]
@@ -266,12 +266,12 @@ impl Base {
 impl Base {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b);
+        return field!(this, b).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Base>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
-        match ({ (((_a0.with(|__s| __s.b)) << 29) >> 29) }, &(this)) {
+        match ({ (((field!(_a0, b).read()) << 29) >> 29) }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.b = __value),
         };
     }
@@ -374,7 +374,7 @@ impl Der {
 impl Der {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.__base.b) + (this.with(|__s| __s.d) as i32));
+        return (field!(field!(this, __base), b).read() + (field!(this, d).read() as i32));
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Der>>) {
         let _a0 = _a0.const_cast();
@@ -383,7 +383,7 @@ impl Der {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Der::__VTABLE_0));
-        match ({ ((_a0.with(|__s| __s.d)) & 0x3f) }, &(this)) {
+        match ({ ((field!(_a0, d).read()) & 0x3f) }, &(this)) {
             (__value, __object) => __object.with_mut(|__s| __s.d = __value),
         };
     }
@@ -623,8 +623,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %d\n",
-        (p.with(|__s| __s.version) as i32),
-        (p.with(|__s| __s.ihl) as i32),
+        (field!(p, version).read() as i32),
+        (field!(p, ihl).read() as i32),
         ({
             match ({}, &(p)) {
                 (_, __tmp_32) => __tmp_32.with_mut(|__tmp_32| {
@@ -671,9 +671,9 @@ fn main_0() -> i32 {
     View::raw_(v.as_pointer()).write(305419896_u32);
     printf!(
         b"%x %x %x\n",
-        (View::f(v.as_pointer()).with(|__s| __s.lo) as i32),
-        (View::f(v.as_pointer()).with(|__s| __s.mid) as i32),
-        (View::f(v.as_pointer()).with(|__s| __s.hi) as i32)
+        (field!(View::f(v.as_pointer()), lo).read() as i32),
+        (field!(View::f(v.as_pointer()), mid).read() as i32),
+        (field!(View::f(v.as_pointer()), hi).read() as i32)
     );
     {
         match ({ 255_u32 }, &(View::f(v.as_pointer()))) {
@@ -755,7 +755,7 @@ fn main_0() -> i32 {
                     }),
                 }
             };
-            total += ({ (x.with(|__s| __s.t) as i32) } + { x.with(|__s| __s.s) });
+            total += ({ (field!(x, t).read() as i32) } + { field!(x, s).read() });
         }
     }
     let __decomp_5: Value<Flags> = Rc::new(RefCell::new((*arr.borrow())[(0) as usize]));

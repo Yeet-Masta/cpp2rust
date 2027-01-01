@@ -18,39 +18,39 @@ pub struct S {
 impl S {
     pub fn operator_add_1(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
-        return (this.with(|__s| __s.v) + a);
+        return (field!(this, v).read() + a);
     }
     pub fn operator_add_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.v) + a) + 1);
+        return ((field!(this, v).read() + a) + 1);
     }
     pub fn operator_add_3(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
-        return ((::libcc2rs::VolatileAccess::new().get({ this.with(|__s| __s.v) }) + a) + 2);
+        return ((::libcc2rs::VolatileAccess::new().get({ field!(this, v).read() }) + a) + 2);
     }
     pub fn operator_sub_4(this: LvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
-        return (this.with(|__s| __s.v) - a);
+        return (field!(this, v).read() - a);
     }
     pub fn operator_sub_5(this: RvalueRef<Self>, mut a: i32) -> i32 {
         let this = this.as_pointer();
-        return ((this.with(|__s| __s.v) - a) - 1);
+        return ((field!(this, v).read() - a) - 1);
     }
     pub fn operator_mul_6(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) * a);
+        return (field!(this, v).read() * a);
     }
     pub fn operator_mul_7(this: RvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.v) * a) * 2);
+        return ((field!(this, v).read() * a) * 2);
     }
     pub fn operator_index_8(this: LvalueRef<Self>, mut i: i32) -> i32 {
         let this = this.as_pointer();
-        return (this.with(|__s| __s.v) + i);
+        return (field!(this, v).read() + i);
     }
     pub fn operator_index_9(this: LvalueRef<Const<Self>>, mut i: i32) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.v) + i) + 100);
+        return ((field!(this, v).read() + i) + 100);
     }
 }
 pub fn main() {

@@ -59,9 +59,9 @@ pub fn test_0() {
         Rc::new(RefCell::new(p1_result_is_updated_operand_Counter { n: 0 }));
     let mut pc: Ptr<p1_result_is_updated_operand_Counter> = (c.as_pointer());
     let mut v: i32 = { (*c.borrow_mut()).n.prefix_inc().clone() };
-    assert!(((v == 1) && (pc.with(|__s| __s.n) == 1)));
+    assert!(((v == 1) && (field!(pc, n).read() == 1)));
     (*(*c.borrow_mut()).n.prefix_inc()) = 4;
-    assert!((pc.with(|__s| __s.n) == 4));
+    assert!((field!(pc, n).read() == 4));
     let mut sum: i32 = 0;
     {
         let mut k: i32 = 0;

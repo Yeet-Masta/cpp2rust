@@ -235,12 +235,12 @@ pub fn sigqueue_7(mut pid: i32, mut sig: i32, value: sigval) -> i32 {
 }
 pub fn sigaction_8(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
-        act.with(|__s| __s.sa_flags)
+        field!(act, sa_flags).read()
     } else {
         0
     }));
     let mask: Value<u64> = Rc::new(RefCell::new(if !(act).is_null() {
-        (array_elem!(field_ptr!(act, sa_mask), __val, 0).read())
+        array_elem!(field_ptr!(act, sa_mask), __val, 0).read()
     } else {
         0_u64
     }));
@@ -254,7 +254,7 @@ pub fn sigaction_8(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
             __cpp2rust_actions_3.with(|rc| rc.borrow()[__idx0].clone())
         });
     }
-    if ((!(act).is_null()) && ((act.with(|__s| __s.sa_flags) & 4) != 0)) {
+    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
         if ((sig > 0) && (sig < 65)) {
             (*__cpp2rust_actions_3.with(Value::clone).borrow_mut())[(sig) as usize] =
                 (anon_2::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
@@ -313,20 +313,20 @@ pub fn __cpp2rust_run_notification_9(mut arg: AnyPtr) -> AnyPtr {
     return AnyPtr::default();
 }
 pub fn __cpp2rust_notify_10(mut event: Ptr<sigevent>) {
-    if (event.with(|__s| __s.sigev_notify) == (0_i32)) {
+    if (field!(event, sigev_notify).read() == (0_i32)) {
         ({
             sigqueue_7(
                 ::std::process::id() as i32,
-                event.with(|__s| __s.sigev_signo),
-                event.with(|__s| __s.sigev_value.clone()),
+                field!(event, sigev_signo).read(),
+                field!(event, sigev_value).cloned(),
             )
         });
-    } else if (event.with(|__s| __s.sigev_notify) == (2_i32)) {
+    } else if (field!(event, sigev_notify).read() == (2_i32)) {
         let mut notification: Ptr<__cpp2rust_notification> =
             libcc2rs::c_malloc((16usize)).reinterpret_cast::<__cpp2rust_notification>();
         field!(notification, __function)
-            .write(event.with(|__s| __s._sigev_un._sigev_thread._function.clone()));
-        field!(notification, __value).write(event.with(|__s| __s.sigev_value.clone()));
+            .write(field!(field!(field!(event, _sigev_un), _sigev_thread), _function).cloned());
+        field!(notification, __value).write(field!(event, sigev_value).cloned());
         let thread: Value<u64> = Rc::new(RefCell::new(0_u64));
         libcc2rs::c_pthread_create(
             (thread.as_pointer()),
@@ -381,41 +381,41 @@ pub fn __cpp2rust_aio_end_13(mut cb: Ptr<aiocb>, mut result: isize) -> i32 {
 }
 pub fn aio_read_14(mut cb: Ptr<aiocb>) -> i32 {
     let mut n: isize = libcc2rs::c_pread(
-        (cb.with(|__s| __s.aio_fildes)),
-        (cb.with(|__s| __s.aio_buf.clone())),
-        (cb.with(|__s| __s.aio_nbytes)),
-        (cb.with(|__s| __s.aio_offset) as ::libc::off_t),
+        (field!(cb, aio_fildes).read()),
+        (field!(cb, aio_buf).cloned()),
+        (field!(cb, aio_nbytes).read()),
+        (field!(cb, aio_offset).read() as ::libc::off_t),
     );
     if ((n < 0_isize) && ((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE)) {
         n = libcc2rs::c_read(
-            (cb.with(|__s| __s.aio_fildes)),
-            (cb.with(|__s| __s.aio_buf.clone())),
-            (cb.with(|__s| __s.aio_nbytes)),
+            (field!(cb, aio_fildes).read()),
+            (field!(cb, aio_buf).cloned()),
+            (field!(cb, aio_nbytes).read()),
         );
     }
     return ({ __cpp2rust_aio_end_13(cb, n) });
 }
 pub fn aio_write_15(mut cb: Ptr<aiocb>) -> i32 {
     let mut n: isize = libcc2rs::c_pwrite(
-        (cb.with(|__s| __s.aio_fildes)),
-        (cb.with(|__s| __s.aio_buf.clone())),
-        (cb.with(|__s| __s.aio_nbytes)),
-        (cb.with(|__s| __s.aio_offset) as ::libc::off_t),
+        (field!(cb, aio_fildes).read()),
+        (field!(cb, aio_buf).cloned()),
+        (field!(cb, aio_nbytes).read()),
+        (field!(cb, aio_offset).read() as ::libc::off_t),
     );
     if ((n < 0_isize) && ((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE)) {
         n = libcc2rs::c_write(
-            (cb.with(|__s| __s.aio_fildes)),
-            (cb.with(|__s| __s.aio_buf.clone())),
-            (cb.with(|__s| __s.aio_nbytes)),
+            (field!(cb, aio_fildes).read()),
+            (field!(cb, aio_buf).cloned()),
+            (field!(cb, aio_nbytes).read()),
         );
     }
     return ({ __cpp2rust_aio_end_13(cb, n) });
 }
 pub fn aio_error_16(mut cb: Ptr<aiocb>) -> i32 {
-    return cb.with(|__s| __s.__error_code);
+    return field!(cb, __error_code).read();
 }
 pub fn aio_return_17(mut cb: Ptr<aiocb>) -> isize {
-    return cb.with(|__s| __s.__return_value);
+    return field!(cb, __return_value).read();
 }
 pub fn aio_suspend_18(
     mut list: Ptr<Ptr<aiocb>>,
@@ -441,16 +441,16 @@ pub fn lio_listio_19(
             'for_body: {
                 let mut cb: Ptr<aiocb> = (elem!(list, i).read());
                 if ((!(!(cb).is_null()))
-                    || (cb.with(|__s| __s.aio_lio_opcode) == (anon_11_LIO_NOP as i32)))
+                    || (field!(cb, aio_lio_opcode).read() == (anon_11_LIO_NOP as i32)))
                 {
                     break 'for_body;
                 }
-                if (cb.with(|__s| __s.aio_lio_opcode) == (anon_11_LIO_READ as i32)) {
+                if (field!(cb, aio_lio_opcode).read() == (anon_11_LIO_READ as i32)) {
                     ({ aio_read_14((cb).clone()) });
                 } else {
                     ({ aio_write_15((cb).clone()) });
                 }
-                failed |= cb.with(|__s| __s.__error_code);
+                failed |= field!(cb, __error_code).read();
             }
             i.prefix_inc();
         }

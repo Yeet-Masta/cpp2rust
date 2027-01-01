@@ -1084,7 +1084,7 @@ impl std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___s
 ;
 ;
 std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ :: operator_call ( LvalueRef::bind(deleter .as_pointer() ) , (p ).clone() , ) ;
-} pub fn __reset ( this: LvalueRef<Self> , mut p : Ptr< SList_std_basic_string_char___Node > , ) { let this = this.as_pointer(); let mut old : Ptr< SList_std_basic_string_char___Node > = this .with(|__s| __s . pointer_ .clone()) ;
+} pub fn __reset ( this: LvalueRef<Self> , mut p : Ptr< SList_std_basic_string_char___Node > , ) { let this = this.as_pointer(); let mut old : Ptr< SList_std_basic_string_char___Node > = field!(this , pointer_).cloned() ;
 ;
 ;
 field!(this , pointer_) .write( (p ).clone() ) ;
@@ -1102,16 +1102,16 @@ impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allo
 #[byte_size(8)]
 pub struct std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { #[offset(0)] #[byte_size(8)] data_ : std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_ , }
 impl std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { pub  fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) { let other = other.as_pointer(); std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::constructor_4_1(field_ptr!(this, data_), ( { std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef::bind(field_ptr!(other , data_) ), TrueType ) ;
-} pub fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> Ptr< SList_std_basic_string_char___Node > { let this = this.const_cast(); return this .with(|__s| __s . data_ . pointer_ .clone()) ;
-} pub fn get ( this: LvalueRef<Const<Self>> , ) -> Ptr< SList_std_basic_string_char___Node > { let this = this.const_cast(); return this .with(|__s| __s . data_ . pointer_ .clone()) ;
-} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( this .with(|__s| __s . data_ . pointer_ .clone()) ).is_null() ) ;
-} pub fn release ( this: LvalueRef<Self> , ) -> Ptr< SList_std_basic_string_char___Node > { let this = this.as_pointer(); let mut p : Ptr< SList_std_basic_string_char___Node > = this .with(|__s| __s . data_ . pointer_ .clone()) ;
+} pub fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> Ptr< SList_std_basic_string_char___Node > { let this = this.const_cast(); return field!(field!(this , data_), pointer_).cloned() ;
+} pub fn get ( this: LvalueRef<Const<Self>> , ) -> Ptr< SList_std_basic_string_char___Node > { let this = this.const_cast(); return field!(field!(this , data_), pointer_).cloned() ;
+} pub fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) ;
+} pub fn release ( this: LvalueRef<Self> , ) -> Ptr< SList_std_basic_string_char___Node > { let this = this.as_pointer(); let mut p : Ptr< SList_std_basic_string_char___Node > = field!(field!(this , data_), pointer_).cloned() ;
 ;
 ;
 field!(field!(this , data_), pointer_) .write( Ptr::<SList_std_basic_string_char___Node>::null() ) ;
 return p ;
 } }
-impl Destructible for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ! ( ( this .with(|__s| __s . data_ . pointer_ .clone()) ).is_null() ) { ( { std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , this .with(|__s| __s . data_ . pointer_ .clone()) , ) } ) ;
+impl Destructible for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) { ( { std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , ) } ) ;
 } field!(field!(this , data_), pointer_) .write( Ptr::<SList_std_basic_string_char___Node>::null() ) ;
 } }
 impl MoveAssignable for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) -> LvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ > { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); let other = other.as_pointer(); ( { std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( LvalueRef::bind(field_ptr!(this , data_) ) , ( { std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::release ( LvalueRef::bind((other ).clone()) , ) } ) , LvalueRef ::bind ( field_ptr!(other , data_) ) , ) } ) ;
@@ -1145,31 +1145,31 @@ pub struct SmallVec_Tracker__2_ {
 impl SmallVec_Tracker__2_ {
     fn heap(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ({ this.with(|__s| __s.d_.clone()) } != {
+        return ({ field!(this, d_).cloned() } != {
             array_field_ptr!(this, buf_).reinterpret_cast::<Tracker>()
         });
     }
     fn grow(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        let mut c: usize = (this.with(|__s| __s.c_)).wrapping_mul(2_usize);
+        let mut c: usize = (field!(this, c_).read()).wrapping_mul(2_usize);
         let mut p: Ptr<Tracker> =
             libcc2rs::c_malloc(((c as u64).wrapping_mul((4usize as u64)) as usize))
                 .reinterpret_cast::<Tracker>();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.n_)) {
+            'loop_: while (i < field!(this, n_).read()) {
                 'for_body: {
                     {
                         let __p = ((p.offset((i) as isize)).to_any()).reinterpret_cast::<Tracker>();
                         Tracker::constructor_3(
                             __p.clone(),
-                            RvalueRef::bind(this.with(|__s| __s.d_.clone()).offset((i) as isize)),
+                            RvalueRef::bind(field!(this, d_).cloned().offset((i) as isize)),
                         );
                         __p
                     };
                     ({
                         <Tracker as Destructible>::destroy(LvalueRef::bind(
-                            this.with(|__s| __s.d_.clone()).offset((i) as isize),
+                            field!(this, d_).cloned().offset((i) as isize),
                         ))
                     });
                 }
@@ -1177,7 +1177,7 @@ impl SmallVec_Tracker__2_ {
             }
         }
         if ({ SmallVec_Tracker__2_::heap(LvalueRef::bind(this.clone())) }) {
-            libcc2rs::c_free(((this.with(|__s| __s.d_.clone())).to_any()));
+            libcc2rs::c_free(((field!(this, d_).cloned()).to_any()));
         }
         field!(this, d_).write((p).clone());
         field!(this, c_).write(c);
@@ -1190,17 +1190,17 @@ impl SmallVec_Tracker__2_ {
     }
     pub fn begin(this: LvalueRef<Self>) -> Ptr<Tracker> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.d_.clone());
+        return field!(this, d_).cloned();
     }
     pub fn end(this: LvalueRef<Self>) -> Ptr<Tracker> {
         let this = this.as_pointer();
-        return this
-            .with(|__s| __s.d_.clone())
-            .offset((this.with(|__s| __s.n_)) as isize);
+        return field!(this, d_)
+            .cloned()
+            .offset((field!(this, n_).read()) as isize);
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.n_);
+        return field!(this, n_).read();
     }
     pub fn inlined(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -1209,12 +1209,12 @@ impl SmallVec_Tracker__2_ {
     pub fn emplace_back_6_int_ref(this: LvalueRef<Self>, a: LvalueRef<i32>) -> LvalueRef<Tracker> {
         let this = this.as_pointer();
         let a = a.as_pointer();
-        if (this.with(|__s| __s.n_) == this.with(|__s| __s.c_)) {
+        if (field!(this, n_).read() == field!(this, c_).read()) {
             ({ SmallVec_Tracker__2_::grow(LvalueRef::bind(this.clone())) });
         }
         return LvalueRef::bind({
-            let __p = ((this
-                .with(|__s| __s.d_.clone())
+            let __p = ((field!(this, d_)
+                .cloned()
                 .offset((field!(this, n_).with_mut(|__v| __v.postfix_inc())) as isize))
             .to_any())
             .reinterpret_cast::<Tracker>();
@@ -1229,11 +1229,11 @@ impl Destructible for SmallVec_Tracker__2_ {
         let this = this.as_pointer();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.n_)) {
+            'loop_: while (i < field!(this, n_).read()) {
                 'for_body: {
                     ({
                         <Tracker as Destructible>::destroy(LvalueRef::bind(
-                            this.with(|__s| __s.d_.clone()).offset((i) as isize),
+                            field!(this, d_).cloned().offset((i) as isize),
                         ))
                     });
                 }
@@ -1241,7 +1241,7 @@ impl Destructible for SmallVec_Tracker__2_ {
             }
         }
         if ({ SmallVec_Tracker__2_::heap(LvalueRef::bind(this.clone())) }) {
-            libcc2rs::c_free(((this.with(|__s| __s.d_.clone())).to_any()));
+            libcc2rs::c_free(((field!(this, d_).cloned()).to_any()));
         }
     }
 }
@@ -1302,18 +1302,18 @@ impl SList_std_basic_string_char___iterator {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Vec<i8>> {
         let this = this.const_cast();
-        return LvalueRef::bind(field_ref!(this.with(|__s| __s.p_.clone()), v).as_pointer());
+        return LvalueRef::bind(field_ref!(field!(this, p_).cloned(), v).as_pointer());
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Vec<i8>> {
         let this = this.const_cast();
-        return (field_ref!(this.with(|__s| __s.p_.clone()), v).as_pointer());
+        return (field_ref!(field!(this, p_).cloned(), v).as_pointer());
     }
     pub fn operator_inc_4(
         this: LvalueRef<Self>,
     ) -> LvalueRef<SList_std_basic_string_char___iterator> {
         let this = this.as_pointer();
         let __rhs = ({
-            std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::get ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . p_ .clone()) , next) ) , )
+            std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::get ( LvalueRef::bind(field_ptr!(field!(this , p_).cloned() , next) ) , )
         });
         field!(this, p_).write(__rhs);
         return LvalueRef::bind((this).clone());
@@ -1324,7 +1324,7 @@ impl SList_std_basic_string_char___iterator {
     ) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.p_.clone()) } == { o.with(|__s| __s.p_.clone()) });
+        return ({ field!(this, p_).cloned() } == { field!(o, p_).cloned() });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -1560,7 +1560,7 @@ impl Tracker {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracker>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*live_15.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracker>) {
@@ -1818,7 +1818,7 @@ impl Destructible for Guard {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
                 };
                 {
-                    let mut __tmp_7 = { this.with(|__s| __s.n.clone()) };
+                    let mut __tmp_7 = { field!(this, n).cloned() };
                     let __bytes = (__tmp_7).to_c_u8_bytes();
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 }
@@ -1930,7 +1930,7 @@ fn main_0() -> i32 {
                 (__end1.as_pointer()).bind_lvalue_const(),
             ) {
                 let t: Ptr<Tracker> = (*__begin1.borrow()).clone();
-                s += t.with(|__s| __s.v);
+                s += field!(t, v).read();
             }
         }
         {
@@ -2424,22 +2424,22 @@ fn main_0() -> i32 {
                     |x: LvalueRef<Tracker>, y: LvalueRef<Tracker>| -> bool {
                         let x = x.as_pointer();
                         let y = y.as_pointer();
-                        return ({ x.with(|__s| __s.v) } > { y.with(|__s| __s.v) });
+                        return ({ field!(x, v).read() } > { field!(y, v).read() });
                     },
                     |x: LvalueRef<Tracker>, y: LvalueRef<Const<Tracker>>| -> bool {
                         let x = x.as_pointer();
                         let y = y.const_cast();
-                        return ({ x.with(|__s| __s.v) } > { y.with(|__s| __s.v) });
+                        return ({ field!(x, v).read() } > { field!(y, v).read() });
                     },
                     |x: LvalueRef<Const<Tracker>>, y: LvalueRef<Tracker>| -> bool {
                         let x = x.const_cast();
                         let y = y.as_pointer();
-                        return ({ x.with(|__s| __s.v) } > { y.with(|__s| __s.v) });
+                        return ({ field!(x, v).read() } > { field!(y, v).read() });
                     },
                     |x: LvalueRef<Const<Tracker>>, y: LvalueRef<Const<Tracker>>| -> bool {
                         let x = x.const_cast();
                         let y = y.const_cast();
-                        return ({ x.with(|__s| __s.v) } > { y.with(|__s| __s.v) });
+                        return ({ field!(x, v).read() } > { field!(y, v).read() });
                     }
                 ),
             )
@@ -2458,7 +2458,7 @@ fn main_0() -> i32 {
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
             {
-                let mut __tmp_46 = { t.with(|__s| __s.v) };
+                let mut __tmp_46 = { field!(t, v).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_46)));
             };
         }

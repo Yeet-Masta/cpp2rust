@@ -81,13 +81,19 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
-            temporary!(
-                __tmp_0,
-                S::constructor_1(__tmp_0.as_pointer(), Ptr::<()>::null().to_any())
+            field!(
+                temporary!(
+                    __tmp_0,
+                    S::constructor_1(__tmp_0.as_pointer(), Ptr::<()>::null().to_any())
+                ),
+                v
             )
-            .with(|__s| __s.v),
-            temporary!(__tmp_1, S::constructor_2(__tmp_1.as_pointer(), (p).clone()))
-                .with(|__s| __s.v)
+            .read(),
+            field!(
+                temporary!(__tmp_1, S::constructor_2(__tmp_1.as_pointer(), (p).clone())),
+                v
+            )
+            .read()
         )
     };
     printf!(

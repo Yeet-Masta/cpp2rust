@@ -206,7 +206,7 @@ impl Square {
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.side) * this.with(|__s| __s.side));
+        return (field!(this, side).read() * field!(this, side).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Square>>) {
         let _a0 = _a0.const_cast();
@@ -215,7 +215,7 @@ impl Square {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Square::__VTABLE_0));
-        field!(this, side).write(_a0.with(|__s| __s.side));
+        field!(this, side).write(field!(_a0, side).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Square>) {
         let _a0 = _a0.as_pointer();
@@ -319,7 +319,7 @@ impl Circle {
 impl Circle {
     pub fn area(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((3 * this.with(|__s| __s.radius)) * this.with(|__s| __s.radius));
+        return ((3 * field!(this, radius).read()) * field!(this, radius).read());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Circle>>) {
         let _a0 = _a0.const_cast();
@@ -328,7 +328,7 @@ impl Circle {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Circle::__VTABLE_0));
-        field!(this, radius).write(_a0.with(|__s| __s.radius));
+        field!(this, radius).write(field!(_a0, radius).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Circle>) {
         let _a0 = _a0.as_pointer();

@@ -25,7 +25,7 @@ impl A_3__4_ {
         field!(this, l).write(4_i64);
         field!(this, d).write((3_u64 as usize));
         let mut p: Ptr<usize> = Ptr::alloc((3_u64 as usize));
-        field!(this, d).write({ (this.with(|__s| __s.d)).wrapping_add((p.read())) });
+        field!(this, d).write({ (field!(this, d).read()).wrapping_add((p.read())) });
         p.delete();
     }
     pub fn f(this: LvalueRef<Const<Self>>) -> usize {

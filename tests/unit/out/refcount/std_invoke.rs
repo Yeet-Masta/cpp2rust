@@ -210,7 +210,7 @@ pub struct H {
 impl H {
     pub fn get(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (this.with(|__s| __s.a) + x);
+        return (field!(this, a).read() + x);
     }
 }
 #[derive(TypeTraits)]

@@ -19,7 +19,7 @@ pub struct S {
 impl S {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
 }
 #[derive(TypeTraits)]
@@ -70,7 +70,7 @@ pub struct Pair {
     pub second: i32,
 }
 pub fn pair_diff_0(mut p: Ptr<Pair>) -> i32 {
-    return ({ p.with(|__s| __s.first) } - { p.with(|__s| __s.second) });
+    return ({ field!(p, first).read() } - { field!(p, second).read() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -116,7 +116,7 @@ impl M {
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
         let o = o.const_cast();
-        field!(this, v).write((o.with(|__s| __s.v) + 1));
+        field!(this, v).write((field!(o, v).read() + 1));
     }
 }
 impl D {
@@ -148,7 +148,7 @@ impl S {
         {
             field!(this, v).with_mut(|__v| *__v = *__v + x)
         };
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
 }
 impl M {}
@@ -167,7 +167,7 @@ pub fn move_m_1(mut x: i32) -> i32 {
 }
 impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
-    return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
+    return ({ field!(p, first).read() } + { field!(p, second).read() });
 }
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {

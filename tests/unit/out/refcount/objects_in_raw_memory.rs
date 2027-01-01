@@ -24,8 +24,8 @@ pub struct Vec_std_basic_string_char__std_char_traits_char___std_allocator_char_
 impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     fn grow(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        let mut c: usize = if (this.with(|__s| __s.c_) != 0) {
-            (this.with(|__s| __s.c_)).wrapping_mul(2_usize)
+        let mut c: usize = if (field!(this, c_).read() != 0) {
+            (field!(this, c_).read()).wrapping_mul(2_usize)
         } else {
             2_usize
         };
@@ -34,24 +34,24 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
                 .reinterpret_cast::<Vec<i8>>();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.n_)) {
+            'loop_: while (i < field!(this, n_).read()) {
                 'for_body: {
                     {
                         let __p = ((d.offset((i) as isize)).to_any()).reinterpret_cast::<Vec<i8>>();
                         (__p.clone()).write(
-                            elem!(this.with(|__s| __s.d_.clone()), i)
+                            elem!(field!(this, d_).cloned(), i)
                                 .with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
                         );
                         __p
                     };
                     Destructible::destroy(ReferenceBinding::bind_lvalue(
-                        this.with(|__s| __s.d_.clone()).offset((i) as isize),
+                        field!(this, d_).cloned().offset((i) as isize),
                     ));
                 }
                 i.prefix_inc();
             }
         }
-        libcc2rs::c_free(((this.with(|__s| __s.d_.clone())).to_any()));
+        libcc2rs::c_free(((field!(this, d_).cloned()).to_any()));
         field!(this, d_).write((d).clone());
         field!(this, c_).write(c);
     }
@@ -61,27 +61,28 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub fn pop(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         Destructible::destroy(ReferenceBinding::bind_lvalue(
-            this.with(|__s| __s.d_.clone())
+            field!(this, d_)
+                .cloned()
                 .offset((field!(this, n_).with_mut(|__v| __v.prefix_dec().clone())) as isize),
         ));
     }
     pub fn operator_index(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.d_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, d_).cloned().offset((i) as isize));
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.n_);
+        return field!(this, n_).read();
     }
     pub fn begin(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.d_.clone());
+        return field!(this, d_).cloned();
     }
     pub fn end(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
-        return this
-            .with(|__s| __s.d_.clone())
-            .offset((this.with(|__s| __s.n_)) as isize);
+        return field!(this, d_)
+            .cloned()
+            .offset((field!(this, n_).read()) as isize);
     }
     pub fn emplace_4_class_std_basic_string_char__ref(
         this: LvalueRef<Self>,
@@ -89,7 +90,7 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     ) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
         let a = a.as_pointer();
-        if (this.with(|__s| __s.n_) == this.with(|__s| __s.c_)) {
+        if (field!(this, n_).read() == field!(this, c_).read()) {
             ({
                 Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___::grow(
                     LvalueRef::bind(this.clone()),
@@ -97,9 +98,9 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
             });
         }
         let mut p: Ptr<Vec<i8>> = {
-            let __p = ((this
-                .with(|__s| __s.d_.clone())
-                .offset((this.with(|__s| __s.n_)) as isize))
+            let __p = ((field!(this, d_)
+                .cloned()
+                .offset((field!(this, n_).read()) as isize))
             .to_any())
             .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write({ (*a.upgrade().deref()).clone() });
@@ -116,7 +117,7 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     ) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
         let a = a.as_pointer();
-        if (this.with(|__s| __s.n_) == this.with(|__s| __s.c_)) {
+        if (field!(this, n_).read() == field!(this, c_).read()) {
             ({
                 Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___::grow(
                     LvalueRef::bind(this.clone()),
@@ -124,9 +125,9 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
             });
         }
         let mut p: Ptr<Vec<i8>> = {
-            let __p = ((this
-                .with(|__s| __s.d_.clone())
-                .offset((this.with(|__s| __s.n_)) as isize))
+            let __p = ((field!(this, d_)
+                .cloned()
+                .offset((field!(this, n_).read()) as isize))
             .to_any())
             .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write(a.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
@@ -142,7 +143,7 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
         a: Ptr<i8>,
     ) -> LvalueRef<Vec<i8>> {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.n_) == this.with(|__s| __s.c_)) {
+        if (field!(this, n_).read() == field!(this, c_).read()) {
             ({
                 Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___::grow(
                     LvalueRef::bind(this.clone()),
@@ -150,9 +151,9 @@ impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
             });
         }
         let mut p: Ptr<Vec<i8>> = {
-            let __p = ((this
-                .with(|__s| __s.d_.clone())
-                .offset((this.with(|__s| __s.n_)) as isize))
+            let __p = ((field!(this, d_)
+                .cloned()
+                .offset((field!(this, n_).read()) as isize))
             .to_any())
             .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write({
@@ -172,14 +173,14 @@ impl Destructible for Vec_std_basic_string_char__std_char_traits_char___std_allo
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let mut i: usize = this.with(|__s| __s.n_);
+            let mut i: usize = field!(this, n_).read();
             'loop_: while (i.postfix_dec() > 0_usize) {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    this.with(|__s| __s.d_.clone()).offset((i) as isize),
+                    field!(this, d_).cloned().offset((i) as isize),
                 ));
             }
         }
-        libcc2rs::c_free(((this.with(|__s| __s.d_.clone())).to_any()));
+        libcc2rs::c_free(((field!(this, d_).cloned()).to_any()));
     }
 }
 impl Default for Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
@@ -211,8 +212,8 @@ pub struct Vec_Rec_ {
 impl Vec_Rec_ {
     fn grow(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        let mut c: usize = if (this.with(|__s| __s.c_) != 0) {
-            (this.with(|__s| __s.c_)).wrapping_mul(2_usize)
+        let mut c: usize = if (field!(this, c_).read() != 0) {
+            (field!(this, c_).read()).wrapping_mul(2_usize)
         } else {
             2_usize
         };
@@ -221,26 +222,26 @@ impl Vec_Rec_ {
                 .reinterpret_cast::<Rec>();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.n_)) {
+            'loop_: while (i < field!(this, n_).read()) {
                 'for_body: {
                     {
                         let __p = ((d.offset((i) as isize)).to_any()).reinterpret_cast::<Rec>();
                         Rec::constructor_2(
                             __p.clone(),
-                            RvalueRef::bind(this.with(|__s| __s.d_.clone()).offset((i) as isize)),
+                            RvalueRef::bind(field!(this, d_).cloned().offset((i) as isize)),
                         );
                         __p
                     };
                     ({
                         <Rec as Destructible>::destroy(LvalueRef::bind(
-                            this.with(|__s| __s.d_.clone()).offset((i) as isize),
+                            field!(this, d_).cloned().offset((i) as isize),
                         ))
                     });
                 }
                 i.prefix_inc();
             }
         }
-        libcc2rs::c_free(((this.with(|__s| __s.d_.clone())).to_any()));
+        libcc2rs::c_free(((field!(this, d_).cloned()).to_any()));
         field!(this, d_).write((d).clone());
         field!(this, c_).write(c);
     }
@@ -249,17 +250,17 @@ impl Vec_Rec_ {
     }
     pub fn operator_index(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<Rec> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.d_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, d_).cloned().offset((i) as isize));
     }
     pub fn begin(this: LvalueRef<Self>) -> Ptr<Rec> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.d_.clone());
+        return field!(this, d_).cloned();
     }
     pub fn end(this: LvalueRef<Self>) -> Ptr<Rec> {
         let this = this.as_pointer();
-        return this
-            .with(|__s| __s.d_.clone())
-            .offset((this.with(|__s| __s.n_)) as isize);
+        return field!(this, d_)
+            .cloned()
+            .offset((field!(this, n_).read()) as isize);
     }
     pub fn emplace_4_int_const_char__ref_arr4arr(
         this: LvalueRef<Self>,
@@ -268,13 +269,13 @@ impl Vec_Rec_ {
     ) -> LvalueRef<Rec> {
         let this = this.as_pointer();
         let a_0 = a_0.as_pointer();
-        if (this.with(|__s| __s.n_) == this.with(|__s| __s.c_)) {
+        if (field!(this, n_).read() == field!(this, c_).read()) {
             ({ Vec_Rec_::grow(LvalueRef::bind(this.clone())) });
         }
         let mut p: Ptr<Rec> = {
-            let __p = ((this
-                .with(|__s| __s.d_.clone())
-                .offset((this.with(|__s| __s.n_)) as isize))
+            let __p = ((field!(this, d_)
+                .cloned()
+                .offset((field!(this, n_).read()) as isize))
             .to_any())
             .reinterpret_cast::<Rec>();
             {
@@ -305,13 +306,13 @@ impl Vec_Rec_ {
     ) -> LvalueRef<Rec> {
         let this = this.as_pointer();
         let a_0 = a_0.as_pointer();
-        if (this.with(|__s| __s.n_) == this.with(|__s| __s.c_)) {
+        if (field!(this, n_).read() == field!(this, c_).read()) {
             ({ Vec_Rec_::grow(LvalueRef::bind(this.clone())) });
         }
         let mut p: Ptr<Rec> = {
-            let __p = ((this
-                .with(|__s| __s.d_.clone())
-                .offset((this.with(|__s| __s.n_)) as isize))
+            let __p = ((field!(this, d_)
+                .cloned()
+                .offset((field!(this, n_).read()) as isize))
             .to_any())
             .reinterpret_cast::<Rec>();
             {
@@ -340,16 +341,16 @@ impl Destructible for Vec_Rec_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let mut i: usize = this.with(|__s| __s.n_);
+            let mut i: usize = field!(this, n_).read();
             'loop_: while (i.postfix_dec() > 0_usize) {
                 ({
                     <Rec as Destructible>::destroy(LvalueRef::bind(
-                        this.with(|__s| __s.d_.clone()).offset((i) as isize),
+                        field!(this, d_).cloned().offset((i) as isize),
                     ))
                 });
             }
         }
-        libcc2rs::c_free(((this.with(|__s| __s.d_.clone())).to_any()));
+        libcc2rs::c_free(((field!(this, d_).cloned()).to_any()));
     }
 }
 impl Default for Vec_Rec_ {
@@ -388,7 +389,7 @@ impl Rec {
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<Rec>) {
         let o = o.as_pointer();
-        field!(this, id).write(o.with(|__s| __s.id));
+        field!(this, id).write(field!(o, id).read());
         field!(this, name).write(field!(o, name).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
         field!(this, tags).write(
             <Vec_std_basic_string_char__std_char_traits_char___std_allocator_char___>::default(),
@@ -433,7 +434,7 @@ impl Destructible for Rec {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('~' as i8)));
                 };
                 {
-                    let mut __tmp_2 = { this.with(|__s| __s.id) };
+                    let mut __tmp_2 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_2)));
                 }
             };
@@ -642,9 +643,14 @@ fn main_0() -> i32 {
                         libcc2rs::cout()
                     },
                     {
-                        ({ Vec_Rec_::operator_index(LvalueRef::bind(r.as_pointer()), 2_usize) })
-                            .as_pointer()
-                            .with(|__s| __s.id)
+                        field!(
+                            ({
+                                Vec_Rec_::operator_index(LvalueRef::bind(r.as_pointer()), 2_usize)
+                            })
+                            .as_pointer(),
+                            id
+                        )
+                        .read()
                     },
                 ) {
                     (__tmp_14, mut __tmp_15) => {

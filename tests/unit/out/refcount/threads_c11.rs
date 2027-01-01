@@ -53,8 +53,8 @@ pub fn cpp2rust_thrd_exit_value_3(mut result: i32) -> AnyPtr {
 }
 pub fn cpp2rust_thrd_run_4(mut arg: AnyPtr) -> AnyPtr {
     let mut data: Ptr<cpp2rust_thrd_start> = arg.reinterpret_cast::<cpp2rust_thrd_start>();
-    let mut start: FnPtr<fn(AnyPtr) -> i32> = data.with(|__s| __s.start.clone());
-    let mut start_arg: AnyPtr = data.with(|__s| __s.arg.clone());
+    let mut start: FnPtr<fn(AnyPtr) -> i32> = field!(data, start).cloned();
+    let mut start_arg: AnyPtr = field!(data, arg).cloned();
     libcc2rs::c_free(((data).to_any()));
     return ({ cpp2rust_thrd_exit_value_3(({ start.call(start_arg) })) });
 }

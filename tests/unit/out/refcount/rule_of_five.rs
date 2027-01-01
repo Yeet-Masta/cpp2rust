@@ -45,7 +45,7 @@ impl Buffer {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
         let o = o.const_cast();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(this, size).write(field!(o, size).read());
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
@@ -61,7 +61,7 @@ impl Buffer {
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Buffer>) {
         let o = o.as_pointer();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(this, size).write(field!(o, size).read());
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
@@ -90,7 +90,7 @@ impl CopyAssignable for Buffer {
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
         }
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(this, size).write(field!(o, size).read());
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
@@ -111,7 +111,7 @@ impl MoveAssignable for Buffer {
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
         }
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(this, size).write(field!(o, size).read());
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {

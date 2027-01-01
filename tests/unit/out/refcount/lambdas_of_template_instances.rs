@@ -22,7 +22,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -38,7 +38,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -79,8 +79,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -121,17 +121,17 @@ pub struct std_function_void____ {
 impl std_function_void____ {
     pub fn constructor_4(this: Ptr<Self>, other: RvalueRef<std_function_void____>) {
         let other = other.as_pointer();
-        field!(this, callable_).write(other.with(|__s| __s.callable_.clone()));
+        field!(this, callable_).write(field!(other, callable_).cloned());
         field!(other, callable_).write(Ptr::<std___cpp2rust_callable_base_void_>::null());
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         ({
             std___cpp2rust_callable_base_void_::call_virtual(LvalueRef::bind(
-                this.with(|__s| __s.callable_.clone()),
+                field!(this, callable_).cloned(),
             ))
         });
         return;
@@ -165,7 +165,7 @@ impl Destructible for std_function_void____ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -193,12 +193,12 @@ pub struct std_function_int____ {
 impl std_function_int____ {
     pub fn operator_call(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_int_::call_virtual(LvalueRef::bind(
-                this.with(|__s| __s.callable_.clone()),
+                field!(this, callable_).cloned(),
             ))
         });
     }
@@ -215,7 +215,7 @@ impl Destructible for std_function_int____ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -243,12 +243,12 @@ pub struct std_function_double____ {
 impl std_function_double____ {
     pub fn operator_call(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_double_::call_virtual(LvalueRef::bind(
-                this.with(|__s| __s.callable_.clone()),
+                field!(this, callable_).cloned(),
             ))
         });
     }
@@ -265,7 +265,7 @@ impl Destructible for std_function_double____ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -293,12 +293,12 @@ pub struct std_function_int__int__ {
 impl std_function_int__int__ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut args: i32) -> i32 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_int__int_::call_virtual(
-                LvalueRef::bind(this.with(|__s| __s.callable_.clone())),
+                LvalueRef::bind(field!(this, callable_).cloned()),
                 args,
             )
         });
@@ -316,7 +316,7 @@ impl Destructible for std_function_int__int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -344,12 +344,12 @@ pub struct std_function_double__double__ {
 impl std_function_double__double__ {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut args: f64) -> f64 {
         let this = this.const_cast();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_double__double_::call_virtual(
-                LvalueRef::bind(this.with(|__s| __s.callable_.clone())),
+                LvalueRef::bind(field!(this, callable_).cloned()),
                 args,
             )
         });
@@ -367,7 +367,7 @@ impl Destructible for std_function_double__double__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -2341,7 +2341,7 @@ impl Box_int_ {
                             let this_: Value<Ptr<Box_int_>> = Rc::new(RefCell::new((this).clone()));
                         },
                         || -> i32 {
-                            return (*this_.borrow()).with(|__s| __s.v);
+                            return field!((*this_.borrow()), v).read();
                         }
                     )))
                 )),
@@ -2373,7 +2373,7 @@ impl Box_double_ {
                                 Rc::new(RefCell::new((this).clone()));
                         },
                         || -> f64 {
-                            return (*this_.borrow()).with(|__s| __s.v);
+                            return field!((*this_.borrow()), v).read();
                         }
                     )))
                 )),
@@ -2549,7 +2549,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

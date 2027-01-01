@@ -94,8 +94,8 @@ fn main_0() -> i32 {
 pub fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
-        && ({ x.with(|__s| __s.b) } == { y.with(|__s| __s.b) });
+    return ({ field!(x, a).read() } == { field!(y, a).read() })
+        && ({ field!(x, b).read() } == { field!(y, b).read() });
 }
 pub fn operator_ne_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
@@ -105,9 +105,9 @@ pub fn operator_ne_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
 pub fn operator_lt_2(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) })
-        || (({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
-            && ({ x.with(|__s| __s.b) } < { y.with(|__s| __s.b) }));
+    return ({ field!(x, a).read() } < { field!(y, a).read() })
+        || (({ field!(x, a).read() } == { field!(y, a).read() })
+            && ({ field!(x, b).read() } < { field!(y, b).read() }));
 }
 pub fn compare_3(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> i32 {
     let x = x.const_cast();

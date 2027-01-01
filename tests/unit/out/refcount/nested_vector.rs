@@ -82,7 +82,7 @@ impl Odd {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Odd>>) {
         let o = o.const_cast();
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
+        field!(this, copies).write((field!(o, copies).read() + 1));
         CxxVector::construct(
             (field_ptr!(this, next)),
             ((field_ptr!(o, next)).bind_lvalue_const(),),
@@ -91,7 +91,7 @@ impl Odd {
 }
 pub fn sum_0(node: LvalueRef<Const<Node>>) -> i32 {
     let node = node.const_cast();
-    let mut result: i32 = node.with(|__s| __s.value);
+    let mut result: i32 = field!(node, value).read();
     {
         let __begin1: Value<RandomAccessIterator<Node>> =
             Rc::new(RefCell::new(((*node.upgrade().deref()).children).begin()));
@@ -154,14 +154,14 @@ pub fn recursive_types_1() {
             (temporary!(__tmp_1, Odd::constructor_1(__tmp_1.as_pointer()))).bind_rvalue(),
         )
     };
-    assert!((({ ((*even.borrow()).next).element((0_usize)) }).with(|__s| __s.copies) == 1));
+    assert!((field!(({ ((*even.borrow()).next).element((0_usize)) }), copies).read() == 1));
     object!(
         other,
         Even::constructor_2(LvalueRef::bind(even.as_pointer()))
     );
     assert!(
-        ((({ ((*other.borrow()).next).element((0_usize)) }).with(|__s| __s.copies) == 2)
-            && (({ ((*even.borrow()).next).element((0_usize)) }).with(|__s| __s.copies) == 1))
+        ((field!(({ ((*other.borrow()).next).element((0_usize)) }), copies).read() == 2)
+            && (field!(({ ((*even.borrow()).next).element((0_usize)) }), copies).read() == 1))
     );
 }
 pub fn main() {

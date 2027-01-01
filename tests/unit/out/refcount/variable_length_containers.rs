@@ -229,7 +229,7 @@ fn main_0() -> i32 {
         };
         let mut many: Ptr<Noisy> = (__array5).clone();
         {
-            let mut __tmp_3 = { elem!(many, 2).with(|__s| __s.v) };
+            let mut __tmp_3 = { field!(elem!(many, 2), v).read() };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
         };
     }

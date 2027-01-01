@@ -214,7 +214,7 @@ impl P {
         let this = this.as_pointer();
         let a = a.const_cast();
         {
-            let __rhs = a.with(|__s| __s.x);
+            let __rhs = field!(a, x).read();
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
     }
@@ -222,7 +222,7 @@ impl P {
         let this = this.as_pointer();
         let b = b.const_cast();
         {
-            let __rhs = (10 * b.with(|__s| __s.y));
+            let __rhs = (10 * field!(b, y).read());
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
     }
@@ -238,7 +238,7 @@ impl P {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&P::__VTABLE_0));
-        field!(this, n).write(_a0.with(|__s| __s.n));
+        field!(this, n).write(field!(_a0, n).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<P>) {
         let _a0 = _a0.as_pointer();
@@ -340,7 +340,7 @@ impl Q {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             };
             {
-                let mut __tmp_0 = { b.with(|__s| __s.y) };
+                let mut __tmp_0 = { field!(b, y).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
             }
         };
@@ -361,7 +361,7 @@ impl Q {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             };
             {
-                let mut __tmp_1 = { a.with(|__s| __s.x) };
+                let mut __tmp_1 = { field!(a, x).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
             }
         };

@@ -166,7 +166,7 @@ pub struct std_unique_ptr_A__std_default_delete_A__ {
 impl std_unique_ptr_A__std_default_delete_A__ {
     pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<A> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn get_deleter_17(this: LvalueRef<Self>) -> LvalueRef<std_default_delete_A_> {
         let this = this.as_pointer();
@@ -181,7 +181,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<A> {
         let this = this.as_pointer();
-        let mut p: Ptr<A> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<A> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<A>::null());
         return p;
     }
@@ -189,11 +189,11 @@ impl std_unique_ptr_A__std_default_delete_A__ {
 impl Destructible for std_unique_ptr_A__std_default_delete_A__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -232,7 +232,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -248,7 +248,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -289,8 +289,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -316,8 +316,8 @@ impl std_shared_ptr_Node_ {
 impl std_shared_ptr_Node_ {
     pub fn constructor_13_2(this: Ptr<Self>, other: LvalueRef<Const<std_weak_ptr_Node_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
         if ({ std_weak_ptr_Node_::expired(LvalueRef::bind((other).clone())) }) {
             ::libcc2rs::throw(
                 {
@@ -334,7 +334,7 @@ impl std_shared_ptr_Node_ {
                 ],
             );
         }
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
 }
 #[derive(TypeTraits)]
@@ -360,14 +360,14 @@ impl std_shared_ptr_Node_ {
     }
     pub fn constructor_9(this: Ptr<Self>, other: LvalueRef<Const<std_shared_ptr_Node_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
     pub fn constructor_11(this: Ptr<Self>, other: RvalueRef<std_shared_ptr_Node_>) {
         let other = other.as_pointer();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
         field!(other, pointer_).write(Ptr::<Node>::null());
         field!(other, block_).write(Ptr::<std___control_block>::null());
     }
@@ -385,19 +385,19 @@ impl std_shared_ptr_Node_ {
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Node> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     pub fn use_count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.block_.clone())).is_null() {
+        return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            this.with(|__s| __s.block_.clone()).with(|__s| __s.uses)
+            field!(field!(this, block_).cloned(), uses).read()
         };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.pointer_.clone())).is_null());
+        return !((field!(this, pointer_).cloned()).is_null());
     }
     fn __new_block_39_struct_Node(mut p: Ptr<Node>, _a1: FalseType) -> Ptr<std___control_block> {
         let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
@@ -457,7 +457,7 @@ impl std_shared_ptr_Node_ {
 impl Destructible for std_shared_ptr_Node_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl CopyAssignable for std_shared_ptr_Node_ {
@@ -590,14 +590,14 @@ impl std_shared_ptr_A_ {
     }
     pub fn constructor_9(this: Ptr<Self>, other: LvalueRef<Const<std_shared_ptr_A_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
     pub fn constructor_11(this: Ptr<Self>, other: RvalueRef<std_shared_ptr_A_>) {
         let other = other.as_pointer();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
         field!(other, pointer_).write(Ptr::<A>::null());
         field!(other, block_).write(Ptr::<std___control_block>::null());
     }
@@ -629,27 +629,27 @@ impl std_shared_ptr_A_ {
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<A> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<A> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.pointer_.clone()));
+        return LvalueRef::bind(field!(this, pointer_).cloned());
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<A> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     pub fn use_count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.block_.clone())).is_null() {
+        return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            this.with(|__s| __s.block_.clone()).with(|__s| __s.uses)
+            field!(field!(this, block_).cloned(), uses).read()
         };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.pointer_.clone())).is_null());
+        return !((field!(this, pointer_).cloned()).is_null());
     }
     pub fn reset_25_struct_A_void(this: LvalueRef<Self>, mut p: Ptr<A>) {
         let this = this.as_pointer();
@@ -724,7 +724,7 @@ impl std_shared_ptr_A_ {
 impl Destructible for std_shared_ptr_A_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl CopyAssignable for std_shared_ptr_A_ {
@@ -803,10 +803,9 @@ impl std_shared_ptr_Base_ {
 impl std_shared_ptr_Base_ {
     pub fn constructor_12_2(this: Ptr<Self>, other: RvalueRef<std_shared_ptr_Der_>) {
         let other = other.as_pointer();
-        field!(this, pointer_).write(
-            (other.with(|__s| __s.pointer_.clone())).map_non_null(|__p| field_ptr!(__p, __base)),
-        );
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
+        field!(this, pointer_)
+            .write((field!(other, pointer_).cloned()).map_non_null(|__p| field_ptr!(__p, __base)));
+        field!(this, block_).write(field!(other, block_).cloned());
         field!(other, pointer_).write(Ptr::<Der>::null());
         field!(other, block_).write(Ptr::<std___control_block>::null());
     }
@@ -827,9 +826,9 @@ pub struct std_shared_ptr_Base_ {
 impl std_shared_ptr_Base_ {
     pub fn constructor_9(this: Ptr<Self>, other: LvalueRef<Const<std_shared_ptr_Base_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
     pub fn swap(this: LvalueRef<Self>, other: LvalueRef<std_shared_ptr_Base_>) {
         let this = this.as_pointer();
@@ -845,18 +844,18 @@ impl std_shared_ptr_Base_ {
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<Base> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Base> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     pub fn use_count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.block_.clone())).is_null() {
+        return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            this.with(|__s| __s.block_.clone()).with(|__s| __s.uses)
+            field!(field!(this, block_).cloned(), uses).read()
         };
     }
     fn __new_block_39_struct_Der(mut p: Ptr<Der>, _a1: FalseType) -> Ptr<std___control_block> {
@@ -918,7 +917,7 @@ impl std_shared_ptr_Base_ {
 impl Destructible for std_shared_ptr_Base_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl CopyAssignable for std_shared_ptr_Base_ {
@@ -967,8 +966,8 @@ impl std_shared_ptr_Der_ {
     ) {
         let other = other.const_cast();
         field!(this, pointer_).write((p).clone());
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
 }
 #[derive(TypeTraits)]
@@ -990,7 +989,7 @@ impl std_shared_ptr_Der_ {
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Der> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
     fn __new_block_39_struct_Der(mut p: Ptr<Der>, _a1: FalseType) -> Ptr<std___control_block> {
         let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
@@ -1051,7 +1050,7 @@ impl std_shared_ptr_Der_ {
 impl Destructible for std_shared_ptr_Der_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl Default for std_shared_ptr_Der_ {
@@ -1067,9 +1066,9 @@ impl Default for std_shared_ptr_Der_ {
 impl std_shared_ptr_const_A_ {
     pub fn constructor_10_1(this: Ptr<Self>, other: LvalueRef<Const<std_shared_ptr_A_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
 }
 #[derive(TypeTraits)]
@@ -1088,21 +1087,21 @@ pub struct std_shared_ptr_const_A_ {
 impl std_shared_ptr_const_A_ {
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<A> {
         let this = this.const_cast();
-        return this.with(|__s| __s.pointer_.clone());
+        return field!(this, pointer_).cloned();
     }
 }
 impl Destructible for std_shared_ptr_const_A_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release(field!(this, block_).cloned()) });
     }
 }
 impl std_weak_ptr_Node_ {
     pub fn constructor_4_1(this: Ptr<Self>, other: LvalueRef<Const<std_shared_ptr_Node_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire_weak(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire_weak(field!(this, block_).cloned()) });
     }
 }
 #[derive(TypeTraits)]
@@ -1124,9 +1123,9 @@ impl std_weak_ptr_Node_ {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<std_weak_ptr_Node_>>) {
         let other = other.const_cast();
-        field!(this, pointer_).write(other.with(|__s| __s.pointer_.clone()));
-        field!(this, block_).write(other.with(|__s| __s.block_.clone()));
-        ({ std___control_block::acquire_weak(this.with(|__s| __s.block_.clone())) });
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        ({ std___control_block::acquire_weak(field!(this, block_).cloned()) });
     }
     pub fn swap(this: LvalueRef<Self>, other: LvalueRef<std_weak_ptr_Node_>) {
         let this = this.as_pointer();
@@ -1142,10 +1141,10 @@ impl std_weak_ptr_Node_ {
     }
     pub fn use_count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return if (this.with(|__s| __s.block_.clone())).is_null() {
+        return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            this.with(|__s| __s.block_.clone()).with(|__s| __s.uses)
+            field!(field!(this, block_).cloned(), uses).read()
         };
     }
     pub fn expired(this: LvalueRef<Const<Self>>) -> bool {
@@ -1191,7 +1190,7 @@ impl std_weak_ptr_Node_ {
 impl Destructible for std_weak_ptr_Node_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        ({ std___control_block::release_weak(this.with(|__s| __s.block_.clone())) });
+        ({ std___control_block::release_weak(field!(this, block_).cloned()) });
     }
 }
 impl CopyAssignable for std_weak_ptr_Node_ {
@@ -1440,13 +1439,13 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((block.with(|__s| __s.uses) + 1_i64));
+            field!(block, uses).write((field!(block, uses).read() + 1_i64));
         }
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write((block.with(|__s| __s.uses) - 1_i64));
-            if (block.with(|__s| __s.uses) == 0_i64) {
+            field!(block, uses).write((field!(block, uses).read() - 1_i64));
+            if (field!(block, uses).read() == 0_i64) {
                 ({ std___control_block::dispose_virtual(LvalueRef::bind((block).clone())) });
                 ({ std___control_block::release_weak((block).clone()) });
             }
@@ -1454,13 +1453,13 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) + 1_i64));
+            field!(block, weak_uses).write((field!(block, weak_uses).read() + 1_i64));
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write((block.with(|__s| __s.weak_uses) - 1_i64));
-            if (block.with(|__s| __s.weak_uses) == 0_i64) {
+            field!(block, weak_uses).write((field!(block, weak_uses).read() - 1_i64));
+            if (field!(block, weak_uses).read() == 0_i64) {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -1475,8 +1474,8 @@ impl std___control_block {
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___control_block>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
-        field!(this, uses).write(_a0.with(|__s| __s.uses));
-        field!(this, weak_uses).write(_a0.with(|__s| __s.weak_uses));
+        field!(this, uses).write(field!(_a0, uses).read());
+        field!(this, weak_uses).write(field!(_a0, weak_uses).read());
     }
 }
 impl Destructible for std___control_block {
@@ -1607,7 +1606,7 @@ impl std___pointer_block_A_ {
     pub fn dispose(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.pointer_.clone());
+            let __p = field!(this, pointer_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1621,7 +1620,7 @@ impl std___pointer_block_A_ {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&std___pointer_block_A_::__VTABLE_0));
-        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
+        field!(this, pointer_).write(field!(_a0, pointer_).cloned());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___pointer_block_A_>) {
         let _a0 = _a0.as_pointer();
@@ -1753,7 +1752,7 @@ impl std___pointer_block_Node_ {
     pub fn dispose(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.pointer_.clone());
+            let __p = field!(this, pointer_).cloned();
             if !__p.is_null() {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
@@ -1768,7 +1767,7 @@ impl std___pointer_block_Node_ {
         );
         field!(field!(this, __base), __vptr)
             .write(VPtr::new(&std___pointer_block_Node_::__VTABLE_0));
-        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
+        field!(this, pointer_).write(field!(_a0, pointer_).cloned());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___pointer_block_Node_>) {
         let _a0 = _a0.as_pointer();
@@ -1901,7 +1900,7 @@ impl std___pointer_block_Der_ {
     pub fn dispose(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.pointer_.clone());
+            let __p = field!(this, pointer_).cloned();
             if !__p.is_null() {
                 let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -1917,7 +1916,7 @@ impl std___pointer_block_Der_ {
         );
         field!(field!(this, __base), __vptr)
             .write(VPtr::new(&std___pointer_block_Der_::__VTABLE_0));
-        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
+        field!(this, pointer_).write(field!(_a0, pointer_).cloned());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___pointer_block_Der_>) {
         let _a0 = _a0.as_pointer();
@@ -2088,7 +2087,7 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
         let this = this.as_pointer();
         std_default_delete_A_::operator_call(
             LvalueRef::bind(field_ptr!(this, deleter_)),
-            this.with(|__s| __s.pointer_.clone()),
+            field!(this, pointer_).cloned(),
         );
     }
     pub fn deleter(this: LvalueRef<Self>, type_: LvalueRef<Const<std_type_info>>) -> AnyPtr {
@@ -2120,8 +2119,8 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___deleter_block_A_ptr__std_default_delete_A__::__VTABLE_0,
         ));
-        field!(this, pointer_).write(_a0.with(|__s| __s.pointer_.clone()));
-        field!(this, deleter_).write(_a0.with(|__s| __s.deleter_));
+        field!(this, pointer_).write(field!(_a0, pointer_).cloned());
+        field!(this, deleter_).write(field!(_a0, deleter_).read());
     }
     pub fn constructor_4(
         this: Ptr<Self>,
@@ -2251,7 +2250,7 @@ impl A {
 impl Destructible for A {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~A%d ", this.with(|__s| __s.k));
+        printf!(b"~A%d ", field!(this, k).read());
     }
 }
 #[derive(TypeTraits)]
@@ -2278,7 +2277,7 @@ impl Node {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Node>>) {
         let _a0 = _a0.const_cast();
-        field!(this, v).write(_a0.with(|__s| __s.v));
+        field!(this, v).write(field!(_a0, v).read());
         std_shared_ptr_Node_::constructor_9(
             field_ptr!(this, next),
             LvalueRef::bind(field_ptr!(_a0, next)),
@@ -2292,7 +2291,7 @@ impl Node {
 impl Destructible for Node {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~N%d ", this.with(|__s| __s.v));
+        printf!(b"~N%d ", field!(this, v).read());
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, prev)));
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, next)));
     }
@@ -2484,7 +2483,7 @@ impl Der {
 impl Der {
     pub fn f(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.x);
+        return field!(this, x).read();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Der>>) {
         let _a0 = _a0.const_cast();
@@ -2493,7 +2492,7 @@ impl Der {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Der::__VTABLE_0));
-        field!(this, x).write(_a0.with(|__s| __s.x));
+        field!(this, x).write(field!(_a0, x).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         Base::constructor_1(field_ptr!(this, __base));
@@ -2548,8 +2547,11 @@ fn main_0() -> i32 {
         printf!(
             b"%ld %d ",
             ({ std_shared_ptr_A_::use_count(LvalueRef::bind(p.as_pointer()),) }),
-            ({ std_shared_ptr_A_::operator_arrow(LvalueRef::bind(q.as_pointer()),) })
-                .with(|__s| __s.k)
+            field!(
+                ({ std_shared_ptr_A_::operator_arrow(LvalueRef::bind(q.as_pointer()),) }),
+                k
+            )
+            .read()
         );
         {
             temporary!(__tmp_9: Value<std_shared_ptr_A_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2691,8 +2693,13 @@ fn main_0() -> i32 {
             if ({ std_shared_ptr_Node_::to_bool(LvalueRef::bind(s.as_pointer())) }) {
                 printf!(
                     b"%d %ld ",
-                    ({ std_shared_ptr_Node_::operator_arrow(LvalueRef::bind(s.as_pointer()),) })
-                        .with(|__s| __s.v),
+                    field!(
+                        ({
+                            std_shared_ptr_Node_::operator_arrow(LvalueRef::bind(s.as_pointer()))
+                        }),
+                        v
+                    )
+                    .read(),
                     ({ std_shared_ptr_Node_::use_count(LvalueRef::bind(s.as_pointer()),) })
                 );
             }
@@ -2744,8 +2751,11 @@ fn main_0() -> i32 {
         }));
         printf!(
             b"%d %ld ",
-            ({ std_shared_ptr_Der_::operator_arrow(LvalueRef::bind(d.as_pointer()),) })
-                .with(|__s| __s.x),
+            field!(
+                ({ std_shared_ptr_Der_::operator_arrow(LvalueRef::bind(d.as_pointer()),) }),
+                x
+            )
+            .read(),
             ({ std_shared_ptr_Base_::use_count(LvalueRef::bind(b.as_pointer()),) })
         );
         object!(s, (std_shared_ptr_Der_), |s| ({
@@ -2859,8 +2869,11 @@ fn main_0() -> i32 {
         );
         printf!(
             b"%d ",
-            ({ std_shared_ptr_A_::operator_arrow(LvalueRef::bind(s.as_pointer()),) })
-                .with(|__s| __s.k)
+            field!(
+                ({ std_shared_ptr_A_::operator_arrow(LvalueRef::bind(s.as_pointer()),) }),
+                k
+            )
+            .read()
         );
         let t: Value<std_shared_ptr_A_> = Rc::new(RefCell::new(<std_shared_ptr_A_>::default()));
         let _dtor_t = DestroyGuard::new(&t);
@@ -2886,8 +2899,11 @@ fn main_0() -> i32 {
         );
         printf!(
             b"%d ",
-            ({ std_shared_ptr_const_A_::operator_arrow(LvalueRef::bind(c.as_pointer()),) })
-                .with(|__s| __s.k)
+            field!(
+                ({ std_shared_ptr_const_A_::operator_arrow(LvalueRef::bind(c.as_pointer()),) }),
+                k
+            )
+            .read()
         );
     }
     printf!(b"\n");
@@ -2922,7 +2938,7 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

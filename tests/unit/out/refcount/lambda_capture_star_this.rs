@@ -18,7 +18,7 @@ pub struct S {
 impl S {
     pub fn twice(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.n) * 2);
+        return (field!(this, n).read() * 2);
     }
     pub fn modify_copy(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -30,11 +30,11 @@ impl S {
                 {
                     field!(this_.as_pointer(), n).with_mut(|__v| *__v = *__v + 10)
                 };
-                return this_.as_pointer().with(|__s| __s.n);
+                return field!(this_.as_pointer(), n).read();
             }
         )));
         let mut r: i32 = ({ (*f.borrow()).call() });
-        return ((r * 100) + this.with(|__s| __s.n));
+        return ((r * 100) + field!(this, n).read());
     }
     pub fn snapshot(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -58,7 +58,7 @@ impl S {
                 let k: Value<i32> = Rc::new(RefCell::new((*k.borrow())));
             },
             || -> i32 {
-                return (this_.as_pointer().with(|__s| __s.n) + (*k.borrow()));
+                return (field!(this_.as_pointer(), n).read() + (*k.borrow()));
             }
         )));
         field!(this, n).write(0);

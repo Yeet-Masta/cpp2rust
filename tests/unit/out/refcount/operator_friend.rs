@@ -9,8 +9,8 @@ use std::rc::{Rc, Weak};
 pub fn operator_eq_0(_a0: LvalueRef<Const<Defaulted>>, _a1: LvalueRef<Const<Defaulted>>) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
-        && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
+    return ({ field!(_a0, a).read() } == { field!(_a1, a).read() })
+        && ({ field!(_a0, b).read() } == { field!(_a1, b).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -32,7 +32,7 @@ pub fn operator_cmp_1(
     {
         let cmp: Value<libcc2rs::StrongOrdering> =
             Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
+                std::cmp::Ord::cmp(&(field!(_a0, a).read()), &(field!(_a1, a).read())),
             )));
         if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
             return (*cmp.borrow());
@@ -46,7 +46,7 @@ pub fn operator_eq_2(
 ) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
+    return ({ field!(_a0, a).read() } == { field!(_a1, a).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -61,18 +61,18 @@ pub struct DefaultedOrd {
 pub fn operator_eq_3(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
+    return ({ field!(x, a).read() } == { field!(y, a).read() });
 }
 pub fn operator_lt_4(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
+    return ({ field!(x, a).read() } < { field!(y, a).read() });
 }
 pub fn operator_add_5(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> Inline {
     let x = x.const_cast();
     let y = y.const_cast();
     return Inline {
-        a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
+        a: ({ field!(x, a).read() } + { field!(y, a).read() }),
     };
 }
 #[derive(TypeTraits)]
@@ -96,7 +96,7 @@ pub struct OutOfLine {
 pub fn operator_eq_6(x: LvalueRef<Const<OutOfLine>>, y: LvalueRef<Const<OutOfLine>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
+    return ({ field!(x, a).read() } == { field!(y, a).read() });
 }
 pub fn operator_ne_7(x: LvalueRef<Const<OutOfLine>>, y: LvalueRef<Const<OutOfLine>>) -> bool {
     let x = x.const_cast();
@@ -106,17 +106,17 @@ pub fn operator_ne_7(x: LvalueRef<Const<OutOfLine>>, y: LvalueRef<Const<OutOfLin
 pub fn operator_eq_8(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_int_>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
+    return ({ field!(x, v).read() } == { field!(y, v).read() });
 }
 pub fn operator_lt_9(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_int_>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
+    return ({ field!(x, v).read() } < { field!(y, v).read() });
 }
 pub fn operator_eq_10(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_long_>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
+    return ({ (field!(x, v).read() as i64) } == { field!(y, v).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -142,7 +142,7 @@ pub fn operator_eq_11(
 ) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
+    return ({ field!(_a0, v).read() } == { field!(_a1, v).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

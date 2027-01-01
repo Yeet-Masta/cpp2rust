@@ -20,12 +20,12 @@ pub struct Item {
 pub fn Compare_0(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.key) } < { b.with(|__s| __s.key) });
+    return ({ field!(a, key).read() } < { field!(b, key).read() });
 }
 pub fn CompareDesc_1(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.key) } > { b.with(|__s| __s.key) });
+    return ({ field!(a, key).read() } > { field!(b, key).read() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -45,9 +45,9 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),
     );
-    assert!(((v).element((0_usize)).with(|__s| __s.key) == 1));
-    assert!(((v).element((1_usize)).with(|__s| __s.key) == 2));
-    assert!(((v).element((2_usize)).with(|__s| __s.key) == 3));
+    assert!((field!((v).element((0_usize)), key).read() == 1));
+    assert!((field!((v).element((1_usize)), key).read() == 2));
+    assert!((field!((v).element((2_usize)), key).read() == 3));
     stable_sort(
         ((Rc::new(RefCell::new((v).begin()))).as_pointer()).bind_parameter_object(),
         ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_parameter_object(),
@@ -59,9 +59,9 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),
     );
-    assert!(((v).element((0_usize)).with(|__s| __s.key) == 3));
-    assert!(((v).element((1_usize)).with(|__s| __s.key) == 2));
-    assert!(((v).element((2_usize)).with(|__s| __s.key) == 1));
+    assert!((field!((v).element((0_usize)), key).read() == 3));
+    assert!((field!((v).element((1_usize)), key).read() == 2));
+    assert!((field!((v).element((2_usize)), key).read() == 1));
     assert!(
         ({
             (Compare_0)(

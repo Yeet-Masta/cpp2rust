@@ -302,6 +302,11 @@ public:
   std::string ReadField(clang::MemberExpr *expr,
                         std::string_view copy = ".clone()");
 
+  bool IsInArrayThroughPointer(const clang::Expr *expr) const;
+  bool ReadInArrayThroughPointer(clang::Expr *expr);
+
+  std::string ReadPlace(std::string_view ptr, llvm::StringRef value);
+
   // A field that is read through a pointer to its struct is read in a
   // closure, `p.with(|__s| __s.x)`. While converting the struct whose field
   // is read, record_base_, or `*p` for `p->x`, the dereference of a pointer

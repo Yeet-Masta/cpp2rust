@@ -55,19 +55,19 @@ impl std_source_location {
     }
     pub fn line(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.location_._M_line);
+        return field!(field!(this, location_), _M_line).read();
     }
     pub fn column(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.location_._M_column);
+        return field!(field!(this, location_), _M_column).read();
     }
     pub fn file_name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.location_._M_file_name.clone());
+        return field!(field!(this, location_), _M_file_name).cloned();
     }
     pub fn function_name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.location_._M_function_name.clone());
+        return field!(field!(this, location_), _M_function_name).cloned();
     }
 }
 #[derive(TypeTraits)]

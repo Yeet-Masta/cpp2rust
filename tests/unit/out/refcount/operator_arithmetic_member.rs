@@ -20,47 +20,47 @@ impl S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) }),
+            v: ({ field!(this, v).read() } + { field!(o, v).read() }),
         };
     }
     pub fn operator_sub_2(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
+            v: ({ field!(this, v).read() } - { field!(o, v).read() }),
         };
     }
     pub fn operator_mul(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) }),
+            v: ({ field!(this, v).read() } * { field!(o, v).read() }),
         };
     }
     pub fn operator_div(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ this.with(|__s| __s.v) } / { o.with(|__s| __s.v) }),
+            v: ({ field!(this, v).read() } / { field!(o, v).read() }),
         };
     }
     pub fn operator_rem(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ this.with(|__s| __s.v) } % { o.with(|__s| __s.v) }),
+            v: ({ field!(this, v).read() } % { field!(o, v).read() }),
         };
     }
     pub fn operator_pos_6(this: LvalueRef<Const<Self>>) -> S {
         let this = this.const_cast();
         return S {
-            v: this.with(|__s| __s.v),
+            v: field!(this, v).read(),
         };
     }
     pub fn operator_neg_7(this: LvalueRef<Const<Self>>) -> S {
         let this = this.const_cast();
         return S {
-            v: -this.with(|__s| __s.v),
+            v: -field!(this, v).read(),
         };
     }
     pub fn operator_inc_8(this: LvalueRef<Self>) -> LvalueRef<S> {

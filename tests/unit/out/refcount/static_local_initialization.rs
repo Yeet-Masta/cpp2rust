@@ -27,7 +27,7 @@ impl Destructible for T {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        printf!(b"-%s ", this.with(|__s| __s.n.clone()));
+        printf!(b"-%s ", field!(this, n).cloned());
     }
 }
 pub fn side_0(mut v: i32) -> i32 {
@@ -171,7 +171,7 @@ pub fn chain_9(mut start: i32) -> i32 {
             ({ side_0(start) }),
         );
     });
-    return ({ { (*n_10.with(Value::clone).borrow()).self_.clone() }.with(|__s| __s.v) } + {
+    return ({ field!({ (*n_10.with(Value::clone).borrow()).self_.clone() }, v).read() } + {
         (({ { (*n_10.with(Value::clone).borrow()).self_.clone() } } == {
             (n_10.with(|v| v.as_pointer()))
         }) as i32)

@@ -64,13 +64,13 @@ impl Outer {
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
+        return (field!(this, x).read() + field!(field!(this, inner), a).read());
     }
     pub fn push(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
         CxxVector::push_back(
             (field_ptr!(this, v)).bind_lvalue(),
-            (k + this.with(|__s| __s.x)),
+            (k + field!(this, x).read()),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
@@ -131,7 +131,7 @@ fn main_0() -> i32 {
         a
     ));
     pi.write(4);
-    assert!((array_elem!(o.as_pointer(), items, 1).with(|__s| __s.a) == 4));
+    assert!((field!(array_elem!(o.as_pointer(), items, 1), a).read() == 4));
     assert!(
         ({
             (field_ptr!(

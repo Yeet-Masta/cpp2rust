@@ -35,10 +35,10 @@ pub fn __cpp2rust_save_mask_0(mut env: Ptr<__jmp_buf_tag>, mut save: i32) -> Ptr
     return array_field_ptr!(env, __target);
 }
 pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
-    if (env.with(|__s| __s.__mask_was_saved) != 0) {
+    if (field!(env, __mask_was_saved).read() != 0) {
         let error: Value<i32> = Rc::new(RefCell::new(0));
         {
-            let (__mask, __error) = libcc2rs::signal_mask((2), (env.with(|__s| __s.__saved_mask)));
+            let (__mask, __error) = libcc2rs::signal_mask((2), (field!(env, __saved_mask).read()));
             (error.as_pointer()).write(__error);
             __mask
         };

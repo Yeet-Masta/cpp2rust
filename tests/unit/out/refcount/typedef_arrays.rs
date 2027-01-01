@@ -84,7 +84,7 @@ fn main_0() -> i32 {
             let __idx1 = (1) as usize;
             gj_2.with(|rc| rc.borrow()[__idx0][__idx1])
         }),
-        array_elem!(h_3.with(|v| v.as_pointer()), t, 1).with(|__s| __s.b),
+        field!(array_elem!(h_3.with(|v| v.as_pointer()), t, 1), b).read(),
         (array_elem!(h_3.with(|v| v.as_pointer()), i, 2).read()),
         (*h_3.with(Value::clone).borrow()).j[(1) as usize][(2) as usize],
         l[(1) as usize].a,

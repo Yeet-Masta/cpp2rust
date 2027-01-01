@@ -413,7 +413,7 @@ fn main_0() -> i32 {
                         printf!(
                             b"%zu %d %d ",
                             ((__length4 as usize).wrapping_mul((8usize as usize))),
-                            last.with(|__s| __s.x),
+                            field!(last, x).read(),
                             { (*points.borrow())[(i - 1) as usize].y }
                         );
                     }

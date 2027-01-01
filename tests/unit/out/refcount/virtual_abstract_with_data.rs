@@ -78,12 +78,12 @@ impl S {
     }
     pub fn twice(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.id) * 2);
+        return (field!(this, id).read() * 2);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<S>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&S::__VTABLE_0));
-        field!(this, id).write(_a0.with(|__s| __s.id));
+        field!(this, id).write(field!(_a0, id).read());
     }
 }
 impl Destructible for S {
@@ -192,7 +192,7 @@ impl Q {
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.s) * this.with(|__s| __s.s));
+        return (field!(this, s).read() * field!(this, s).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Q>>) {
         let _a0 = _a0.const_cast();
@@ -201,7 +201,7 @@ impl Q {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Q::__VTABLE_0));
-        field!(this, s).write(_a0.with(|__s| __s.s));
+        field!(this, s).write(field!(_a0, s).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Q>) {
         let _a0 = _a0.as_pointer();
@@ -222,7 +222,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<S> = (field_ptr!(q.as_pointer(), __base));
     printf!(
         b"%d %.1f %d\n",
-        p.with(|__s| __s.id),
+        field!(p, id).read(),
         ({ S::area_virtual(LvalueRef::bind((p).clone()),) }),
         ({ S::twice(LvalueRef::bind((p).clone()),) })
     );

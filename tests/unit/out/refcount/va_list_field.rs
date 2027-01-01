@@ -45,7 +45,7 @@ impl Guard_1 {
 impl Destructible for Guard_1 {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if this.with(|__s| __s.active) {}
+        if field!(this, active).read() {}
     }
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {

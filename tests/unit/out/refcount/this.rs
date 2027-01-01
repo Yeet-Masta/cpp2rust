@@ -54,11 +54,11 @@ impl S {
     }
     pub fn set_from_this(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        field!(this, a_).write((this.with(|__s| __s.a_) + 1));
+        field!(this, a_).write((field!(this, a_).read() + 1));
     }
     pub fn get(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn twice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -98,8 +98,8 @@ impl S {
         if (this == other) {
             return false;
         }
-        field!(this, a_).write(other.with(|__s| __s.a_));
-        field!(this, self__).write(other.with(|__s| __s.self__.clone()));
+        field!(this, a_).write(field!(other, a_).read());
+        field!(this, self__).write(field!(other, self__).cloned());
         return true;
     }
     pub fn copy_if_different(this: LvalueRef<Self>, mut other: Ptr<S>) -> bool {
@@ -107,8 +107,8 @@ impl S {
         if (this == other) {
             return false;
         }
-        field!(this, a_).write(other.with(|__s| __s.a_));
-        field!(this, self__).write(other.with(|__s| __s.self__.clone()));
+        field!(this, a_).write(field!(other, a_).read());
+        field!(this, self__).write(field!(other, self__).cloned());
         return true;
     }
 }
@@ -168,7 +168,7 @@ fn main_0() -> i32 {
     object!(d, D::constructor_1(3));
     assert!(({ (*d.borrow()).a_ } == 6));
     let cr: Ptr<S> = ({ S::cref(LvalueRef::bind(s.as_pointer())) }).const_cast();
-    assert!((cr.with(|__s| __s.a_) == 9));
+    assert!((field!(cr, a_).read() == 9));
     object!(t, S::constructor_1(0));
     assert!(({ S::is(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }));
     assert!((!({ S::is(LvalueRef::bind(s.as_pointer()), (t.as_pointer()),) })));
@@ -179,7 +179,7 @@ fn main_0() -> i32 {
     };
     let mut q: Ptr<S> = ({ S::returns_this_pointer(LvalueRef::bind((p).clone())) });
     field!(q, a_).with_mut(|__v| __v.postfix_inc());
-    assert!((p.with(|__s| __s.a_) == 2));
+    assert!((field!(p, a_).read() == 2));
     p.delete();
     let mut h: Ptr<S> = {
         let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());

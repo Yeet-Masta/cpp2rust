@@ -34,7 +34,7 @@ pub struct Holder {
 impl Holder {
     pub fn run(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = this.const_cast();
-        return ({ this.with(|__s| __s.f.clone()).call(x) });
+        return ({ field!(this, f).cloned().call(x) });
     }
 }
 pub fn main() {

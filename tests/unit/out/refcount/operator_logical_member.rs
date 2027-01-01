@@ -18,17 +18,17 @@ pub struct S {
 impl S {
     pub fn operator_not(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) == 0);
+        return (field!(this, v).read() == 0);
     }
     pub fn operator_and(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return (this.with(|__s| __s.v) != 0) && (o.with(|__s| __s.v) != 0);
+        return (field!(this, v).read() != 0) && (field!(o, v).read() != 0);
     }
     pub fn operator_or(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);
+        return (field!(this, v).read() != 0) || (field!(o, v).read() != 0);
     }
 }
 pub fn main() {

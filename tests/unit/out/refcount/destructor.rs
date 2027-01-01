@@ -166,7 +166,7 @@ impl Destructible for Tagged {
         let this = this.as_pointer();
         (*order_1.with(Value::clone).borrow_mut())
             [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            this.with(|__s| __s.tag);
+            field!(this, tag).read();
     }
 }
 #[derive(TypeTraits)]

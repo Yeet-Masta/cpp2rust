@@ -17,14 +17,14 @@ pub struct list_head {
     pub prev: Ptr<list_head>,
 }
 pub fn list_add_tail_0(mut n: Ptr<list_head>, mut h: Ptr<list_head>) {
-    field!(n, prev).write(h.with(|__s| __s.prev.clone()));
+    field!(n, prev).write(field!(h, prev).cloned());
     field!(n, next).write((h).clone());
-    field!(h.with(|__s| __s.prev.clone()), next).write((n).clone());
+    field!(field!(h, prev).cloned(), next).write((n).clone());
     field!(h, prev).write((n).clone());
 }
 pub fn list_del_1(mut e: Ptr<list_head>) {
-    field!(e.with(|__s| __s.prev.clone()), next).write(e.with(|__s| __s.next.clone()));
-    field!(e.with(|__s| __s.next.clone()), prev).write(e.with(|__s| __s.prev.clone()));
+    field!(field!(e, prev).cloned(), next).write(field!(e, next).cloned());
+    field!(field!(e, next).cloned(), prev).write(field!(e, prev).cloned());
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(48)]
@@ -63,27 +63,27 @@ pub struct rb {
 }
 pub fn h_2(mut n: Ptr<rb>) -> i32 {
     return if !(n).is_null() {
-        n.with(|__s| __s.h)
+        field!(n, h).read()
     } else {
         0
     };
 }
 pub fn up_3(mut n: Ptr<rb>) {
-    let mut a: i32 = ({ h_2(n.with(|__s| __s.l.clone())) });
-    let mut b: i32 = ({ h_2(n.with(|__s| __s.r.clone())) });
+    let mut a: i32 = ({ h_2(field!(n, l).cloned()) });
+    let mut b: i32 = ({ h_2(field!(n, r).cloned()) });
     field!(n, h).write(((if (a > b) { a } else { b }) + 1));
 }
 pub fn rotr_4(mut y: Ptr<rb>) -> Ptr<rb> {
-    let mut x: Ptr<rb> = y.with(|__s| __s.l.clone());
-    field!(y, l).write(x.with(|__s| __s.r.clone()));
+    let mut x: Ptr<rb> = field!(y, l).cloned();
+    field!(y, l).write(field!(x, r).cloned());
     field!(x, r).write((y).clone());
     ({ up_3((y).clone()) });
     ({ up_3((x).clone()) });
     return x;
 }
 pub fn rotl_5(mut x: Ptr<rb>) -> Ptr<rb> {
-    let mut y: Ptr<rb> = x.with(|__s| __s.r.clone());
-    field!(x, r).write(y.with(|__s| __s.l.clone()));
+    let mut y: Ptr<rb> = field!(x, r).cloned();
+    field!(x, r).write(field!(y, l).cloned());
     field!(y, l).write((x).clone());
     ({ up_3((x).clone()) });
     ({ up_3((y).clone()) });
@@ -97,7 +97,7 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
         .reinterpret_cast::<rb>();
         let __rhs = {
             field!(n, r).write(Ptr::<rb>::null());
-            n.with(|__s| __s.r.clone())
+            field!(n, r).cloned()
         };
         field!(n, l).write(__rhs);
         field!(n, h).write(1);
@@ -125,22 +125,20 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
         }
     };
     if (c < 0) {
-        let __rhs = ({ ins_6(n.with(|__s| __s.l.clone()), (k).clone()) });
+        let __rhs = ({ ins_6(field!(n, l).cloned(), (k).clone()) });
         field!(n, l).write(__rhs);
     } else if (c > 0) {
-        let __rhs = ({ ins_6(n.with(|__s| __s.r.clone()), (k).clone()) });
+        let __rhs = ({ ins_6(field!(n, r).cloned(), (k).clone()) });
         field!(n, r).write(__rhs);
     } else {
         return n;
     }
     ({ up_3((n).clone()) });
-    let mut b: i32 =
-        ({ ({ h_2(n.with(|__s| __s.l.clone())) }) } - { ({ h_2(n.with(|__s| __s.r.clone())) }) });
+    let mut b: i32 = ({ ({ h_2(field!(n, l).cloned()) }) } - { ({ h_2(field!(n, r).cloned()) }) });
     if (b > 1) {
         if ({
             let mut __it1 = (k).to_c_string_iterator();
-            let mut __it2 =
-                (array_field_ptr!(n.with(|__s| __s.l.clone()), key)).to_c_string_iterator();
+            let mut __it2 = (array_field_ptr!(field!(n, l).cloned(), key)).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -153,7 +151,7 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
             }
         } > 0)
         {
-            let __rhs = ({ rotl_5(n.with(|__s| __s.l.clone())) });
+            let __rhs = ({ rotl_5(field!(n, l).cloned()) });
             field!(n, l).write(__rhs);
         }
         return ({ rotr_4(n) });
@@ -161,8 +159,7 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
     if (b < -1_i32) {
         if ({
             let mut __it1 = (k).to_c_string_iterator();
-            let mut __it2 =
-                (array_field_ptr!(n.with(|__s| __s.r.clone()), key)).to_c_string_iterator();
+            let mut __it2 = (array_field_ptr!(field!(n, r).cloned(), key)).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -175,7 +172,7 @@ pub fn ins_6(mut n: Ptr<rb>, mut k: Ptr<i8>) -> Ptr<rb> {
             }
         } < 0)
         {
-            let __rhs = ({ rotr_4(n.with(|__s| __s.r.clone())) });
+            let __rhs = ({ rotr_4(field!(n, r).cloned()) });
             field!(n, r).write(__rhs);
         }
         return ({ rotl_5(n) });
@@ -186,14 +183,14 @@ pub fn walk_7(mut n: Ptr<rb>, mut f: FnPtr<fn(Ptr<i8>, AnyPtr)>, mut ctx: AnyPtr
     if !(!(n).is_null()) {
         return;
     }
-    ({ walk_7(n.with(|__s| __s.l.clone()), (f).clone(), (ctx).clone()) });
+    ({ walk_7(field!(n, l).cloned(), (f).clone(), (ctx).clone()) });
     ({ f.call(array_field_ptr!(n, key), (ctx).clone()) });
-    ({ walk_7(n.with(|__s| __s.r.clone()), (f).clone(), (ctx).clone()) });
+    ({ walk_7(field!(n, r).cloned(), (f).clone(), (ctx).clone()) });
 }
 pub fn drop_8(mut n: Ptr<rb>) {
     if !(n).is_null() {
-        ({ drop_8(n.with(|__s| __s.l.clone())) });
-        ({ drop_8(n.with(|__s| __s.r.clone())) });
+        ({ drop_8(field!(n, l).cloned()) });
+        ({ drop_8(field!(n, r).cloned()) });
         libcc2rs::c_free(((n).to_any()));
     }
 }
@@ -225,26 +222,25 @@ pub struct buf_struct {
     pub cap: usize,
 }
 pub fn put_10(mut b: Ptr<buf_struct>, mut p: AnyPtr, mut n: usize) {
-    if ({ (b.with(|__s| __s.len)).wrapping_add(n) } > { b.with(|__s| __s.cap) }) {
-        field!(b, cap).write(((b.with(|__s| __s.cap)).wrapping_add(n)).wrapping_mul(2_usize));
-        let __rhs = libcc2rs::c_realloc(
-            ((b.with(|__s| __s.b.clone())).to_any()),
-            (b.with(|__s| __s.cap)),
-        )
-        .reinterpret_cast::<u8>();
+    if ({ (field!(b, len).read()).wrapping_add(n) } > { field!(b, cap).read() }) {
+        field!(b, cap).write(((field!(b, cap).read()).wrapping_add(n)).wrapping_mul(2_usize));
+        let __rhs =
+            libcc2rs::c_realloc(((field!(b, b).cloned()).to_any()), (field!(b, cap).read()))
+                .reinterpret_cast::<u8>();
         field!(b, b).write(__rhs);
-        assert!((!(b.with(|__s| __s.b.clone())).is_null()));
+        assert!((!(field!(b, b).cloned()).is_null()));
     }
     {
         let mut __tmp_3 = {
-            (b.with(|__s| __s.b.clone())
-                .offset((b.with(|__s| __s.len)) as isize))
+            (field!(b, b)
+                .cloned()
+                .offset((field!(b, len).read()) as isize))
             .to_any()
         };
         (__tmp_3).memcpy(&(p), (n));
         ((__tmp_3).clone())
     };
-    field!(b, len).write({ (b.with(|__s| __s.len)).wrapping_add(n) });
+    field!(b, len).write({ (field!(b, len).read()).wrapping_add(n) });
 }
 pub fn put32_11(mut b: Ptr<buf_struct>, mut v: u32) {
     let t: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -338,7 +334,7 @@ fn main_0() -> i32 {
         '__entry: {
             let __rhs = {
                 field!((q.as_pointer()), prev).write((q.as_pointer()));
-                (q.as_pointer()).with(|__s| __s.prev.clone())
+                field!((q.as_pointer()), prev).cloned()
             };
             field!((q.as_pointer()), next).write(__rhs);
             {
@@ -380,7 +376,7 @@ fn main_0() -> i32 {
                 }
             }
             ({ list_del_1((field_ptr!(ts.decay().offset(1), node))) });
-            (*p.borrow_mut()) = (q.as_pointer()).with(|__s| __s.next.clone());
+            (*p.borrow_mut()) = field!((q.as_pointer()), next).cloned();
             'loop_: while ({ (*p.borrow()).clone() } != { (q.as_pointer()) }) {
                 'for_body: {
                     let mut t: Ptr<task> = (((*p.borrow())
@@ -390,11 +386,11 @@ fn main_0() -> i32 {
                     printf!(
                         b"%s:%u:%u ",
                         array_field_ptr!(t, name),
-                        (t.with(|__s| __s.prio) as i32),
-                        (t.with(|__s| __s.state) as i32)
+                        (field!(t, prio).read() as i32),
+                        (field!(t, state).read() as i32)
                     );
                 }
-                (*p.borrow_mut()) = { (*p.borrow()).with(|__s| __s.next.clone()) };
+                (*p.borrow_mut()) = { field!((*p.borrow()), next).cloned() };
             }
             {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
@@ -434,7 +430,7 @@ fn main_0() -> i32 {
                     (o.decay()).to_any(),
                 )
             });
-            printf!(b"%s%d\n", o.decay(), (*r.borrow()).with(|__s| __s.h));
+            printf!(b"%s%d\n", o.decay(), field!((*r.borrow()), h).read());
             ({ drop_8({ (*r.borrow()).clone() }) });
             *b.borrow_mut() = buf_struct {
                 b: Ptr::<u8>::null(),

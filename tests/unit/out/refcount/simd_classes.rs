@@ -150,11 +150,11 @@ impl Vec8 {
         let this = this.const_cast();
         let lo: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> =
             Rc::new(RefCell::new(::libcc2rs::Vector::from(::libcc2rs::simd!(
-                _mm256_castps256_ps128((this.with(|__s| __s.v.clone())).into())
+                _mm256_castps256_ps128((field!(this, v).cloned()).into())
             ))));
         let hi: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> =
             Rc::new(RefCell::new(::libcc2rs::Vector::from(::libcc2rs::simd!(
-                _mm256_extractf128_ps((this.with(|__s| __s.v.clone())).into(), 1)
+                _mm256_extractf128_ps((field!(this, v).cloned()).into(), 1)
             ))));
         let __rhs = ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_ps(
             ((*lo.borrow()).clone()).into(),

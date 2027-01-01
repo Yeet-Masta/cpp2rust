@@ -15,7 +15,7 @@ pub struct Inner {
     pub b: i32,
 }
 pub fn sum_inner_0(mut i: Ptr<Inner>) -> i32 {
-    return ({ i.with(|__s| __s.a) } + { i.with(|__s| __s.b) });
+    return ({ field!(i, a).read() } + { field!(i, b).read() });
 }
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(16)]

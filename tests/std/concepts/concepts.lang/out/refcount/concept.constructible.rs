@@ -34,7 +34,7 @@ pub struct p1_constructible_from_Ratio {
 impl p1_constructible_from_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
+        return (field!(this, numerator).read() / field!(this, denominator).read());
     }
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
@@ -80,7 +80,7 @@ impl p1_copy_constructible_NonConstCopy {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<p1_copy_constructible_NonConstCopy>) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 1));
+        field!(this, value).write((field!(other, value).read() + 1));
     }
 }
 const _: () = assert!(

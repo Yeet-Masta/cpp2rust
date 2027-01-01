@@ -71,9 +71,9 @@ pub fn test_2() {
         ((constructed_0.with(|rc| *rc.borrow()) == 1)
             && (destroyed_1.with(|rc| *rc.borrow()) == 0))
     );
-    assert!(((p.with(|__s| __s.v) == 5) && (p.with(|__s| __s.w) == 7)));
+    assert!(((field!(p, v).read() == 5) && (field!(p, w).read() == 7)));
     field!(p, v).write(6);
-    assert!((storage.reinterpret_cast::<Counted>().with(|__s| __s.v) == 6));
+    assert!((field!(storage.reinterpret_cast::<Counted>(), v).read() == 6));
     ({ <Counted as Destructible>::destroy(LvalueRef::bind((p).clone())) });
     assert!((destroyed_1.with(|rc| *rc.borrow()) == 1));
     let mut q: Ptr<Counted> = {
@@ -82,7 +82,7 @@ pub fn test_2() {
         __p
     };
     assert!(({ (q).to_any() } == { (storage).clone() }));
-    assert!(((q.with(|__s| __s.v) == 1) && (constructed_0.with(|rc| *rc.borrow()) == 2)));
+    assert!(((field!(q, v).read() == 1) && (constructed_0.with(|rc| *rc.borrow()) == 2)));
     ({ <Counted as Destructible>::destroy(LvalueRef::bind((q).clone())) });
     assert!((destroyed_1.with(|rc| *rc.borrow()) == 2));
     libcc2rs::c_free(((storage).clone()));
@@ -128,7 +128,7 @@ pub fn test_4() {
         );
         __p
     };
-    assert!(((p.with(|__s| __s.v) == 10) && (p.with(|__s| __s.w) == 7)));
+    assert!(((field!(p, v).read() == 10) && (field!(p, w).read() == 7)));
 }
 pub fn test_5() {
     let mut storage: AnyPtr = libcc2rs::c_malloc((8usize));
@@ -149,13 +149,13 @@ pub fn test_5() {
         (__p.clone()).write(Pod { a: 1, b: 2 });
         __p
     };
-    assert!(((pod.with(|__s| __s.a) == 1) && (pod.with(|__s| __s.b) == 2)));
+    assert!(((field!(pod, a).read() == 1) && (field!(pod, b).read() == 2)));
     pod = {
         let __p = (storage).reinterpret_cast::<Pod>();
         (__p.clone()).write(<Pod>::default());
         __p
     };
-    assert!(((pod.with(|__s| __s.a) == 0) && (pod.with(|__s| __s.b) == 0)));
+    assert!(((field!(pod, a).read() == 0) && (field!(pod, b).read() == 0)));
     libcc2rs::c_free(((storage).clone()));
 }
 pub fn main() {

@@ -22,15 +22,15 @@ impl T {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<T>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        printf!(b"c%d ", this.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
+        printf!(b"c%d ", field!(this, v).read());
     }
 }
 impl Destructible for T {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        printf!(b"-%d ", this.with(|__s| __s.v));
+        printf!(b"-%d ", field!(this, v).read());
     }
 }
 pub fn f_0(mut x: i32) -> i32 {

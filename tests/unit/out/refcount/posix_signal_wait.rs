@@ -26,7 +26,7 @@ pub fn ppoll_0(
         ((time).clone()),
         (((!((set).is_null())) as i32) != 0).then_some(
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),
@@ -309,7 +309,7 @@ pub fn pthread_sigmask_8(
         let (__mask, __error) = libcc2rs::signal_mask(
             (if !(set).is_null() { how } else { -1_i32 }),
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),
@@ -341,26 +341,26 @@ pub fn sigtimedwait_10(
     mut time: Ptr<libcc2rs::Timespec>,
 ) -> i32 {
     if ((!(time).is_null())
-        && ((time.with(|__s| __s.tv_sec) < (0 as ::libc::time_t))
-            || (time.with(|__s| __s.tv_nsec) < 0_i64)
-            || (time.with(|__s| __s.tv_nsec) >= 1000000000_i64)))
+        && ((field!(time, tv_sec).read() < (0 as ::libc::time_t))
+            || (field!(time, tv_nsec).read() < 0_i64)
+            || (field!(time, tv_nsec).read() >= 1000000000_i64)))
     {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
     let f: Value<Box<[i64]>> = Rc::new(RefCell::new((0..8).map(|_| 0_i64).collect::<Box<[i64]>>()));
     let mut sig: i32 = {
-        let mut __tmp_0 = { (array_elem!(set, __val, 0).read()) };
+        let mut __tmp_0 = { array_elem!(set, __val, 0).read() };
         let mut __tmp_1 = {
             (if !(time).is_null() {
-                time.with(|__s| __s.tv_sec)
+                field!(time, tv_sec).read()
             } else {
                 (-1_i32 as ::libc::time_t)
             } as i64)
         };
         let mut __tmp_2 = {
             if !(time).is_null() {
-                time.with(|__s| __s.tv_nsec)
+                field!(time, tv_nsec).read()
             } else {
                 0_i64
             }
@@ -404,12 +404,12 @@ pub fn sigqueue_12(mut pid: i32, mut sig: i32, value: sigval) -> i32 {
 }
 pub fn sigaction_13(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
-        act.with(|__s| __s.sa_flags)
+        field!(act, sa_flags).read()
     } else {
         0
     }));
     let mask: Value<u64> = Rc::new(RefCell::new(if !(act).is_null() {
-        (array_elem!(field_ptr!(act, sa_mask), __val, 0).read())
+        array_elem!(field_ptr!(act, sa_mask), __val, 0).read()
     } else {
         0_u64
     }));
@@ -423,7 +423,7 @@ pub fn sigaction_13(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigactio
             __cpp2rust_actions_3.with(|rc| rc.borrow()[__idx0].clone())
         });
     }
-    if ((!(act).is_null()) && ((act.with(|__s| __s.sa_flags) & 4) != 0)) {
+    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
         if ((sig > 0) && (sig < 65)) {
             (*__cpp2rust_actions_3.with(Value::clone).borrow_mut())[(sig) as usize] =
                 (anon_2::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
@@ -475,7 +475,7 @@ pub fn pselect_14(
         ((time).clone()),
         (((!((set).is_null())) as i32) != 0).then_some(
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),
@@ -534,7 +534,7 @@ pub struct signalfd_siginfo {
 }
 pub fn signalfd_15(mut fd: i32, mut set: Ptr<__sigset_t_struct>, mut flags: i32) -> i32 {
     return {
-        let mut __tmp_5 = { (array_elem!(set, __val, 0).read()) };
+        let mut __tmp_5 = { array_elem!(set, __val, 0).read() };
         libcc2rs::with_foreign_errno(|| libcc2rs::new_signalfd((fd), (__tmp_5), (flags)))
     };
 }

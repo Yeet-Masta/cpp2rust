@@ -56,7 +56,7 @@ impl Custom {
         let this = this.const_cast();
         let o = o.const_cast();
         return Result_ {
-            r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
+            r: ({ field!(this, v).read() } - { field!(o, v).read() }),
         };
     }
 }
@@ -74,13 +74,13 @@ impl Mixed {
         let this = this.const_cast();
         let o = o.const_cast();
         return Result_ {
-            r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
+            r: ({ field!(this, v).read() } - { field!(o, v).read() }),
         };
     }
     pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> i32 {
         let this = this.const_cast();
         let o = o.const_cast();
-        return if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
+        return if ({ field!(this, v).read() } < { field!(o, v).read() }) {
             8
         } else {
             0
@@ -89,7 +89,7 @@ impl Mixed {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> i32 {
         let this = this.const_cast();
         let o = o.const_cast();
-        return if ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) }) {
+        return if ({ field!(this, v).read() } == { field!(o, v).read() }) {
             9
         } else {
             0
@@ -112,7 +112,7 @@ impl MyBool {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
 }
 #[derive(TypeTraits)]
@@ -153,7 +153,7 @@ impl RefBool {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
 }
 libcc2rs::shared_static!(

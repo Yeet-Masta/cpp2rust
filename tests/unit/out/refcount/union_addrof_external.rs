@@ -75,7 +75,7 @@ fn main_0() -> i32 {
         ((__tmp_0).clone())
     };
     ({ fill_1((field_ptr!(c.as_pointer(), view)).to_any(), 128usize) });
-    assert!(((anon_0::h(field_ptr!(c.as_pointer(), view)).with(|__s| __s.code) as i32) == 2));
+    assert!(((field!(anon_0::h(field_ptr!(c.as_pointer(), view)), code).read() as i32) == 2));
     assert!(
         (((elem!(
             ((field_ptr!(anon_0::h(field_ptr!(c.as_pointer(), view)), lo))

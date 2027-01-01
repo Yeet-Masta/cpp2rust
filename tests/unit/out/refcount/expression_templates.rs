@@ -207,8 +207,8 @@ impl Add_V__V_ {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return ({ ({ V::at(LvalueRef::bind((this.with(|__s| __s.l.clone())).clone()), i) }) } + {
-            ({ V::at(LvalueRef::bind((this.with(|__s| __s.r.clone())).clone()), i) })
+        return ({ ({ V::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) }) } + {
+            ({ V::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) })
         });
     }
 }
@@ -250,9 +250,8 @@ impl Add_Add_V__V___V_ {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return ({
-            ({ Add_V__V_::at(LvalueRef::bind((this.with(|__s| __s.l.clone())).clone()), i) })
-        } + { ({ V::at(LvalueRef::bind((this.with(|__s| __s.r.clone())).clone()), i) }) });
+        return ({ ({ Add_V__V_::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) }) }
+            + { ({ V::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) }) });
     }
 }
 #[derive(TypeTraits)]
@@ -293,8 +292,8 @@ impl Add_V__Add_V__V__ {
     }
     pub fn at(this: LvalueRef<Const<Self>>, mut i: i32) -> f64 {
         let this = this.const_cast();
-        return ({ ({ V::at(LvalueRef::bind((this.with(|__s| __s.l.clone())).clone()), i) }) } + {
-            ({ Add_V__V_::at(LvalueRef::bind((this.with(|__s| __s.r.clone())).clone()), i) })
+        return ({ ({ V::at(LvalueRef::bind((field!(this, l).cloned()).clone()), i) }) } + {
+            ({ Add_V__V_::at(LvalueRef::bind((field!(this, r).cloned()).clone()), i) })
         });
     }
 }

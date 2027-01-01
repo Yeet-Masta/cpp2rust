@@ -38,7 +38,7 @@ pub struct W_unsigned_long__unsigned_long_ {
 impl W_unsigned_long__unsigned_long_ {
     pub fn go(this: LvalueRef<Self>, mut a: u64) -> u64 {
         let this = this.as_pointer();
-        return ({ this.with(|__s| __s.p.clone()).call(a) });
+        return ({ field!(this, p).cloned().call(a) });
     }
 }
 pub fn w_1(mut p: FnPtr<fn(u64) -> u64>) -> W_unsigned_long__unsigned_long_ {

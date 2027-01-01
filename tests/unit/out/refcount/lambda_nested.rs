@@ -30,7 +30,7 @@ impl S {
                         let y: Value<i32> = Rc::new(RefCell::new((*y.borrow())));
                     },
                     |mut z: i32| -> i32 {
-                        return (((*this_.borrow()).with(|__s| __s.v) + (*y.borrow())) + z);
+                        return ((field!((*this_.borrow()), v).read() + (*y.borrow())) + z);
                     }
                 )));
                 return ({ (*inner.borrow()).call(1) });

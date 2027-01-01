@@ -91,8 +91,8 @@ pub fn operator_eq_0(
 ) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.ptr.clone()) } == { _a1.with(|__s| __s.ptr.clone()) })
-        && ({ _a0.with(|__s| __s.ec) } == { _a1.with(|__s| __s.ec) });
+    return ({ field!(_a0, ptr).cloned() } == { field!(_a1, ptr).cloned() })
+        && ({ field!(_a0, ec).read() } == { field!(_a1, ec).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -113,8 +113,8 @@ pub fn operator_eq_1(
 ) -> bool {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
-    return ({ _a0.with(|__s| __s.ptr.clone()) } == { _a1.with(|__s| __s.ptr.clone()) })
-        && ({ _a0.with(|__s| __s.ec) } == { _a1.with(|__s| __s.ec) });
+    return ({ field!(_a0, ptr).cloned() } == { field!(_a1, ptr).cloned() })
+        && ({ field!(_a0, ec).read() } == { field!(_a1, ec).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -895,7 +895,7 @@ pub struct std___charconv_output {
 impl std___charconv_output {
     pub fn put_1(this: LvalueRef<Self>, mut c: i8) {
         let this = this.as_pointer();
-        if ({ this.with(|__s| __s.first.clone()) } == { this.with(|__s| __s.last.clone()) }) {
+        if ({ field!(this, first).cloned() } == { field!(this, last).cloned() }) {
             field!(this, failed).write(true);
         } else {
             field!(this, first)
@@ -915,12 +915,12 @@ impl std___charconv_output {
     pub fn result(this: LvalueRef<Const<Self>>) -> std_to_chars_result {
         let this = this.const_cast();
         return std_to_chars_result {
-            ptr: if this.with(|__s| __s.failed) {
-                this.with(|__s| __s.last.clone())
+            ptr: if field!(this, failed).read() {
+                field!(this, last).cloned()
             } else {
-                this.with(|__s| __s.first.clone())
+                field!(this, first).cloned()
             },
-            ec: if this.with(|__s| __s.failed) {
+            ec: if field!(this, failed).read() {
                 std_errc_value_too_large
             } else {
                 <std_errc>::default()

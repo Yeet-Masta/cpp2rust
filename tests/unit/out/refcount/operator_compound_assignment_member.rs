@@ -24,38 +24,38 @@ impl S {
     pub fn operator_add_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_add(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (field!(this, v).read()).wrapping_add(field!(o, v).read()) });
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_sub_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_sub(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (field!(this, v).read()).wrapping_sub(field!(o, v).read()) });
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_mul_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_mul(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (field!(this, v).read()).wrapping_mul(field!(o, v).read()) });
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_div_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_div(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (field!(this, v).read()).wrapping_div(field!(o, v).read()) });
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_rem_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write({ (this.with(|__s| __s.v)).wrapping_rem(o.with(|__s| __s.v)) });
+        field!(this, v).write({ (field!(this, v).read()).wrapping_rem(field!(o, v).read()) });
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_bitand_assign(this: LvalueRef<Self>, o: LvalueRef<Const<S>>) -> LvalueRef<S> {
         let this = this.as_pointer();
         let o = o.const_cast();
         {
-            let __rhs = o.with(|__s| __s.v);
+            let __rhs = field!(o, v).read();
             field!(this, v).with_mut(|__v| *__v = *__v & __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -64,7 +64,7 @@ impl S {
         let this = this.as_pointer();
         let o = o.const_cast();
         {
-            let __rhs = o.with(|__s| __s.v);
+            let __rhs = field!(o, v).read();
             field!(this, v).with_mut(|__v| *__v = *__v | __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -73,7 +73,7 @@ impl S {
         let this = this.as_pointer();
         let o = o.const_cast();
         {
-            let __rhs = o.with(|__s| __s.v);
+            let __rhs = field!(o, v).read();
             field!(this, v).with_mut(|__v| *__v = *__v ^ __rhs)
         };
         return LvalueRef::bind((this).clone());

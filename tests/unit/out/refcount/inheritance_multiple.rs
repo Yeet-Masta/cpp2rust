@@ -21,7 +21,7 @@ impl B {
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.x);
+        return field!(this, x).read();
     }
 }
 #[derive(TypeTraits)]
@@ -57,7 +57,7 @@ impl D {
     pub fn get2(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
         return ((({ B::get(LvalueRef::bind(field_ptr!(this, __base))) }) * 10)
-            + this.with(|__s| __s.y));
+            + field!(this, y).read());
     }
 }
 pub fn main() {

@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     p.write(170_u8);
     assert!((((elem!(anon_0::bytes(field_ptr!(n, x)), 10).read()) as i32) == 170));
     field!(n, pos).write(20_usize);
-    let mut q: Ptr<u8> = (anon_0::bytes(field_ptr!(n, x)).offset((n.with(|__s| __s.pos)) as isize));
+    let mut q: Ptr<u8> = (anon_0::bytes(field_ptr!(n, x)).offset((field!(n, pos).read()) as isize));
     assert!((((q.read()) as i32) == 20));
     q.write(187_u8);
     assert!((((q.read()) as i32) == 187));

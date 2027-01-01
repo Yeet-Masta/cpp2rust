@@ -12,7 +12,7 @@ pub fn operator_eq_0(
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.cur) } == { y.with(|__s| __s.cur) });
+    return ({ field!(x, cur).read() } == { field!(y, cur).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -70,7 +70,7 @@ pub fn operator_eq_1(
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.cur) } == { y.with(|__s| __s.cur) });
+    return ({ field!(x, cur).read() } == { field!(y, cur).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

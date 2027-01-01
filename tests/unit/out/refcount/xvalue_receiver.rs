@@ -21,7 +21,7 @@ impl O {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<O>>) {
         let o = o.const_cast();
-        field!(this, v).write((o.with(|__s| __s.v) + 1));
+        field!(this, v).write((field!(o, v).read() + 1));
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -38,15 +38,14 @@ impl R {
     }
     pub fn to_O(this: LvalueRef<Self>, __return: Ptr<O>) {
         let this = this.as_pointer();
-        O::constructor_1(__return.clone(), (this.with(|__s| __s.p.clone()).read()));
+        O::constructor_1(__return.clone(), (field!(this, p).cloned().read()));
         return;
     }
 }
 impl Destructible for R {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.p.clone())
-            .with_mut(|__v| __v.postfix_inc());
+        field!(this, p).cloned().with_mut(|__v| __v.postfix_inc());
     }
 }
 #[derive(
@@ -96,7 +95,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<O > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
-            temporary!(__tmp_0, ({ f_0(__tmp_0.as_pointer(), 4,) })).with(|__s| __s.v),
+            field!(temporary!(__tmp_0, ({ f_0(__tmp_0.as_pointer(), 4,) })), v).read(),
             ({ g_1(5,) })
         )
     };

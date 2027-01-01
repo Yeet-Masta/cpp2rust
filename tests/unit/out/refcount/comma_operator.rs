@@ -32,7 +32,7 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
     }
 }
 pub fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {
@@ -41,7 +41,7 @@ pub fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {
 }
 pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.const_cast();
-    return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
+    return ({ field!(p, first).read() } + { field!(p, second).read() });
 }
 pub fn main() {
     __cpp2rust_init_globals();

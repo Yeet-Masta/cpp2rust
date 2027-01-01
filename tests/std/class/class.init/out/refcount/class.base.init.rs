@@ -20,7 +20,7 @@ pub struct p13_3_member_reads_earlier_member_Pair {
 impl p13_3_member_reads_earlier_member_Pair {
     pub fn constructor_1(this: Ptr<Self>, mut first: i32) {
         field!(this, first).write(first);
-        field!(this, second).write((this.with(|__s| __s.first) + 1));
+        field!(this, second).write((field!(this, first).read() + 1));
     }
 }
 pub fn test_0() {

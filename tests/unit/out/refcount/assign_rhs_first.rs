@@ -99,7 +99,7 @@ fn main_0() -> i32 {
     let mut sp: Ptr<S> = (s.as_pointer());
     let __rhs = ({ advance_1() });
     {
-        elem!(sp.with(|__s| __s.ptr.clone()), 1).with_mut(|__v| *__v = *__v + __rhs)
+        elem!(field!(sp, ptr).cloned(), 1).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
         ({

@@ -27,7 +27,7 @@ impl HasConstexprCtor {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<HasConstexprCtor>>) {
         let o = o.const_cast();
-        field!(this, m).write(o.with(|__s| __s.m));
+        field!(this, m).write(field!(o, m).read());
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

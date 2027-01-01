@@ -35,17 +35,17 @@ pub struct std_optional_int_ {
 impl std_optional_int_ {
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
 }
 impl Destructible for std_optional_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 #[derive(TypeTraits)]
@@ -85,7 +85,7 @@ impl std_span_const_int__18446744073709551615_ {
         let range = range.as_pointer();
         field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_const_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 #[derive(TypeTraits)]
@@ -103,21 +103,21 @@ pub struct std_span_const_int__18446744073709551615_ {
 impl std_span_const_int__18446744073709551615_ {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     fn __check(mut count: usize) {
         {}
@@ -155,7 +155,7 @@ impl V {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&(field!(this, a).read()), &(field!(_a0, a).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -164,7 +164,7 @@ impl V {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.b)), &(_a0.with(|__s| __s.b))),
+                    std::cmp::Ord::cmp(&(field!(this, b).read()), &(field!(_a0, b).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -175,8 +175,8 @@ impl V {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<V>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+        return ({ field!(this, a).read() } == { field!(_a0, a).read() })
+            && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
 pub fn total_6(s: std_span_const_int__18446744073709551615_) -> i32 {

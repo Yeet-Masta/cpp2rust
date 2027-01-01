@@ -18,7 +18,7 @@ impl MoveOnly {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<MoveOnly>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
     }
 }
@@ -34,11 +34,11 @@ impl ConstMove {
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<ConstMove>) {
         let o = o.as_pointer();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 1));
+        field!(this, mark).write((field!(o, mark).read() + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Const<ConstMove>>) {
         let o = o.const_cast();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 10));
+        field!(this, mark).write((field!(o, mark).read() + 10));
     }
 }
 impl Default for ConstMove {
@@ -66,15 +66,15 @@ impl ThrowingMove {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<ThrowingMove>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, moves).write(field!(o, moves).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<ThrowingMove>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, copies).write(field!(o, copies).read());
+        field!(this, moves).write((field!(o, moves).read() + 1));
         field!(o, v).write(0);
     }
 }
@@ -99,21 +99,21 @@ impl NoexceptMove {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<NoexceptMove>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, copies).write((field!(o, copies).read() + 1));
+        field!(this, moves).write(field!(o, moves).read());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<NoexceptMove>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, copies).write(field!(o, copies).read());
+        field!(this, moves).write((field!(o, moves).read() + 1));
         field!(o, v).write(0);
     }
 }
 pub fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
     let m = m.as_pointer();
-    return m.with(|__s| __s.v);
+    return field!(m, v).read();
 }
 pub fn make_1(__return: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));
@@ -174,8 +174,8 @@ fn main_0() -> i32 {
     object!(f, MoveOnly::constructor_1(8));
     CxxVector::push_back((&mut vec_), (f.as_pointer()).bind_rvalue());
     assert!(
-        (((vec_).element((0_usize)).with(|__s| __s.v) == 7)
-            && ((vec_).element((1_usize)).with(|__s| __s.v) == 8))
+        ((field!((vec_).element((0_usize)), v).read() == 7)
+            && (field!((vec_).element((1_usize)), v).read() == 8))
     );
     assert!(({ (*f.borrow()).v } == 0));
     let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
@@ -229,9 +229,9 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((nv).element((0_usize)).with(|__s| __s.v) == 4)
-            && ((nv).element((0_usize)).with(|__s| __s.moves) == 1)
-            && ((nv).element((0_usize)).with(|__s| __s.copies) == 0))
+        ((field!((nv).element((0_usize)), v).read() == 4)
+            && (field!((nv).element((0_usize)), moves).read() == 1)
+            && (field!((nv).element((0_usize)), copies).read() == 0))
     );
     return 0;
 }

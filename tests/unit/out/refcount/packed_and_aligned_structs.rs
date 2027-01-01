@@ -96,7 +96,7 @@ fn main_0() -> i32 {
     printf!(b"%zu %zu %zu\n", 4_usize, 12_usize, 16_usize);
     printf!(
         b"%d %d\n",
-        (array_elem!(h.as_pointer(), q, 1).with(|__s| __s.b) as i32),
+        (field!(array_elem!(h.as_pointer(), q, 1), b).read() as i32),
         ({ (*h.borrow()).p.d } as i32)
     );
     printf!(b"%zu %zu %zu %zu\n", 13usize, 9_usize, 14usize, 16usize);

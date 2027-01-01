@@ -27,11 +27,11 @@ pub struct V_intarr3arr_ {
 impl V_intarr3arr_ {
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return ({ begin_0(this.with(|__s| __s.r.clone()).decay()) });
+        return ({ begin_0(field!(this, r).cloned().decay()) });
     }
     pub fn base(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.r.clone()).decay();
+        return field!(this, r).cloned().decay();
     }
 }
 pub fn test_aa_1() {

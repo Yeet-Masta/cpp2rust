@@ -263,8 +263,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d\n",
-        (p.with(|__s| __s.a) as i32),
-        p.with(|__s| __s.b)
+        (field!(p, a).read() as i32),
+        field!(p, b).read()
     );
     let mut i: Bits = Bits {
         a: (10_u32 & 7_u32),

@@ -35,8 +35,8 @@ impl std_bitset_10__reference {
         let this = this.as_pointer();
         ({
             std_bitset_10_::__assign(
-                LvalueRef::bind(this.with(|__s| __s.set_.clone())),
-                this.with(|__s| __s.pos_),
+                LvalueRef::bind(field!(this, set_).cloned()),
+                field!(this, pos_).read(),
                 value,
             )
         });
@@ -46,8 +46,8 @@ impl std_bitset_10__reference {
         let this = this.const_cast();
         return ({
             std_bitset_10_::__get(
-                LvalueRef::bind(this.with(|__s| __s.set_.clone())),
-                this.with(|__s| __s.pos_),
+                LvalueRef::bind(field!(this, set_).cloned()),
+                field!(this, pos_).read(),
             )
         });
     }
@@ -55,12 +55,12 @@ impl std_bitset_10__reference {
         let this = this.as_pointer();
         ({
             std_bitset_10_::__assign(
-                LvalueRef::bind(this.with(|__s| __s.set_.clone())),
-                this.with(|__s| __s.pos_),
+                LvalueRef::bind(field!(this, set_).cloned()),
+                field!(this, pos_).read(),
                 !({
                     std_bitset_10_::__get(
-                        LvalueRef::bind(this.with(|__s| __s.set_.clone())),
-                        this.with(|__s| __s.pos_),
+                        LvalueRef::bind(field!(this, set_).cloned()),
+                        field!(this, pos_).read(),
                     )
                 }),
             )
@@ -81,8 +81,8 @@ impl CopyAssignable for std_bitset_10__reference {
         let other = other.const_cast();
         ({
             std_bitset_10_::__assign(
-                LvalueRef::bind(this.with(|__s| __s.set_.clone())),
-                this.with(|__s| __s.pos_),
+                LvalueRef::bind(field!(this, set_).cloned()),
+                field!(this, pos_).read(),
                 ({ std_bitset_10__reference::to_bool(LvalueRef::bind((other).clone())) }),
             )
         });
@@ -656,8 +656,8 @@ impl std_bitset_70__reference {
         let this = this.const_cast();
         return ({
             std_bitset_70_::__get(
-                LvalueRef::bind(this.with(|__s| __s.set_.clone())),
-                this.with(|__s| __s.pos_),
+                LvalueRef::bind(field!(this, set_).cloned()),
+                field!(this, pos_).read(),
             )
         });
     }

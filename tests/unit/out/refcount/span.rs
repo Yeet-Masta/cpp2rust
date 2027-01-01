@@ -58,11 +58,11 @@ impl std_reverse_iterator_int_ptr_ {
     }
     pub fn base(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.base_.clone());
+        return field!(this, base_).cloned();
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        let mut position: Ptr<i32> = this.with(|__s| __s.base_.clone());
+        let mut position: Ptr<i32> = field!(this, base_).cloned();
         position.prefix_dec();
         return LvalueRef::bind(position);
     }
@@ -145,7 +145,7 @@ impl std_span_const_int__18446744073709551615_ {
         let range = range.as_pointer();
         field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_const_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 impl std_span_const_int__18446744073709551615_ {
@@ -153,7 +153,7 @@ impl std_span_const_int__18446744073709551615_ {
         let range = range.const_cast();
         field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_const_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 impl std_span_const_int__18446744073709551615_ {
@@ -168,7 +168,7 @@ impl std_span_const_int__18446744073709551615_ {
         field!(this, size_).write(
             ({ std_span_int__18446744073709551615_::size(LvalueRef::bind((other).clone())) }),
         );
-        ({ std_span_const_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_const_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 #[derive(TypeTraits)]
@@ -189,21 +189,21 @@ impl std_span_const_int__18446744073709551615_ {
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     fn __check(mut count: usize) {
         {}
@@ -259,7 +259,7 @@ impl std_span_int__18446744073709551615_ {
                 __r.as_pointer().read()
             }) as usize),
         );
-        ({ std_span_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 impl std_span_int__18446744073709551615_ {
@@ -274,7 +274,7 @@ impl std_span_int__18446744073709551615_ {
         let range = range.as_pointer();
         field!(this, data_).write(({ (*range.upgrade().deref()).data() }));
         field!(this, size_).write((*range.upgrade().deref()).size());
-        ({ std_span_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 impl std_span_int__18446744073709551615_ {
@@ -282,7 +282,7 @@ impl std_span_int__18446744073709551615_ {
         let other = other.const_cast();
         field!(this, data_).write(({ std_span_int__4_::data(LvalueRef::bind((other).clone())) }));
         field!(this, size_).write(({ std_span_int__4_::size(LvalueRef::bind((other).clone())) }));
-        ({ std_span_int__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_int__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 #[derive(TypeTraits)]
@@ -300,16 +300,16 @@ pub struct std_span_int__18446744073709551615_ {
 impl std_span_int__18446744073709551615_ {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn size_bytes(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.size_) as u64)
+        return ((field!(this, size_).read() as u64)
             .wrapping_mul((::std::mem::size_of::<i32>() as u64)) as usize);
     }
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.size_) == 0_usize);
+        return (field!(this, size_).read() == 0_usize);
     }
     pub fn front(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
@@ -329,7 +329,7 @@ impl std_span_int__18446744073709551615_ {
             ({
                 std_span_int__18446744073709551615_::operator_index(
                     LvalueRef::bind((this).clone()),
-                    (this.with(|__s| __s.size_)).wrapping_sub(1_usize),
+                    (field!(this, size_).read()).wrapping_sub(1_usize),
                 )
             })
             .as_pointer(),
@@ -337,24 +337,24 @@ impl std_span_int__18446744073709551615_ {
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        if (i >= this.with(|__s| __s.size_)) {
+        if (i >= field!(this, size_).read()) {
             std::process::abort();
         }
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     pub fn rbegin(this: LvalueRef<Const<Self>>) -> std_reverse_iterator_int_ptr_ {
         let this = this.const_cast();
@@ -390,8 +390,8 @@ impl std_span_int__18446744073709551615_ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_span_int__18446744073709551615_::constructor_2_1(
                 __v.as_pointer(),
-                this.with(|__s| __s.data_.clone()).offset(
-                    ((this.with(|__s| __s.size_)).wrapping_sub(
+                field!(this, data_).cloned().offset(
+                    ((field!(this, size_).read()).wrapping_sub(
                         ({
                             std_span_int__18446744073709551615_::__at_most(
                                 LvalueRef::bind(this.clone()),
@@ -410,7 +410,7 @@ impl std_span_int__18446744073709551615_ {
     }
     fn __at_most(this: LvalueRef<Const<Self>>, mut count: usize) -> usize {
         let this = this.const_cast();
-        if (count > this.with(|__s| __s.size_)) {
+        if (count > field!(this, size_).read()) {
             std::process::abort();
         }
         return count;
@@ -440,28 +440,28 @@ pub struct std_span_int__4_ {
 impl std_span_int__4_ {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        if (i >= this.with(|__s| __s.size_)) {
+        if (i >= field!(this, size_).read()) {
             std::process::abort();
         }
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     pub fn subspan(
         this: LvalueRef<Const<Self>>,
@@ -469,7 +469,7 @@ impl std_span_int__4_ {
         mut count: usize,
     ) -> std_span_int__18446744073709551615_ {
         let this = this.const_cast();
-        let mut rest: usize = (this.with(|__s| __s.size_))
+        let mut rest: usize = (field!(this, size_).read())
             .wrapping_sub(({ std_span_int__4_::__at_most(LvalueRef::bind(this.clone()), offset) }));
         if (count != (18446744073709551615 as usize)) && (count > rest) {
             std::process::abort();
@@ -479,7 +479,7 @@ impl std_span_int__4_ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_span_int__18446744073709551615_::constructor_2_1(
                 __v.as_pointer(),
-                this.with(|__s| __s.data_.clone()).offset((offset) as isize),
+                field!(this, data_).cloned().offset((offset) as isize),
                 if (count == (18446744073709551615 as usize)) {
                     rest
                 } else {
@@ -491,7 +491,7 @@ impl std_span_int__4_ {
     }
     fn __at_most(this: LvalueRef<Const<Self>>, mut count: usize) -> usize {
         let this = this.const_cast();
-        if (count > this.with(|__s| __s.size_)) {
+        if (count > field!(this, size_).read()) {
             std::process::abort();
         }
         return count;
@@ -503,7 +503,7 @@ impl std_span_int__4_ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_span_int__2_::constructor_2_1(
                 __v.as_pointer(),
-                this.with(|__s| __s.data_.clone()),
+                field!(this, data_).cloned(),
                 ({ std_span_int__4_::__at_most(LvalueRef::bind(this.clone()), (2_u64 as usize)) }),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -536,28 +536,28 @@ pub struct std_span_int__2_ {
 impl std_span_int__2_ {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        if (i >= this.with(|__s| __s.size_)) {
+        if (i >= field!(this, size_).read()) {
             std::process::abort();
         }
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     fn __check(mut count: usize) {
         if ((2_u64 as usize) != (18446744073709551615 as usize)) && (count != (2_u64 as usize)) {
@@ -591,21 +591,21 @@ pub struct std_span_const_std_byte__18446744073709551615_ {
 impl std_span_const_std_byte__18446744073709551615_ {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<u8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<u8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<u8> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     fn __check(mut count: usize) {
         {}
@@ -616,7 +616,7 @@ impl std_span_const_char__18446744073709551615_ {
         let range = range.as_pointer();
         field!(this, data_).write((range.decay()));
         field!(this, size_).write(((*range.upgrade().deref()).len() - 1));
-        ({ std_span_const_char__18446744073709551615_::__check(this.with(|__s| __s.size_)) });
+        ({ std_span_const_char__18446744073709551615_::__check(field!(this, size_).read()) });
     }
 }
 #[derive(TypeTraits)]
@@ -634,28 +634,28 @@ pub struct std_span_const_char__18446744073709551615_ {
 impl std_span_const_char__18446744073709551615_ {
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn operator_index(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Const<i8>> {
         let this = this.const_cast();
-        if (i >= this.with(|__s| __s.size_)) {
+        if (i >= field!(this, size_).read()) {
             std::process::abort();
         }
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn data(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this
-            .with(|__s| __s.data_.clone())
-            .offset((this.with(|__s| __s.size_)) as isize);
+        return field!(this, data_)
+            .cloned()
+            .offset((field!(this, size_).read()) as isize);
     }
     fn __check(mut count: usize) {
         {}

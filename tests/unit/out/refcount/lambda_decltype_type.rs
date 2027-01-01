@@ -25,7 +25,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub fn insert(this: LvalueRef<Self>, mut v: i32) {
         let this = this.as_pointer();
-        let mut i: i32 = this.with(|__s| __s.size);
+        let mut i: i32 = field!(this, size).read();
         'loop_: while (i > 0)
             && ({
                 ({ ((*this.upgrade().deref()).cmp).clone() })
@@ -69,7 +69,7 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub fn insert(this: LvalueRef<Self>, mut v: i32) {
         let this = this.as_pointer();
-        let mut i: i32 = this.with(|__s| __s.size);
+        let mut i: i32 = field!(this, size).read();
         'loop_: while (i > 0)
             && ({
                 ({ ((*this.upgrade().deref()).cmp).clone() })

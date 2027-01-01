@@ -241,11 +241,11 @@ impl Sq {
     }
     pub fn hello(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        printf!(b"sq%.0f ", this.with(|__s| __s.s));
+        printf!(b"sq%.0f ", field!(this, s).read());
     }
     pub fn area(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.s) * this.with(|__s| __s.s));
+        return (field!(this, s).read() * field!(this, s).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Sq>>) {
         let _a0 = _a0.const_cast();
@@ -254,7 +254,7 @@ impl Sq {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&Sq::__VTABLE_0));
-        field!(this, s).write(_a0.with(|__s| __s.s));
+        field!(this, s).write(field!(_a0, s).read());
     }
 }
 impl Destructible for Sq {
@@ -547,7 +547,7 @@ impl Printer {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Printer>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&Printer::__VTABLE_0));
-        field!(this, n).write(_a0.with(|__s| __s.n));
+        field!(this, n).write(field!(_a0, n).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&Printer::__VTABLE_0));
@@ -940,7 +940,7 @@ fn main_0() -> i32 {
             assert!(!__p.is_null(), "std::bad_cast");
             __p
         };
-        printf!(b"%.0f ", sq.with(|__s| __s.s));
+        printf!(b"%.0f ", field!(sq, s).read());
     }
     printf!(b"\n");
     {

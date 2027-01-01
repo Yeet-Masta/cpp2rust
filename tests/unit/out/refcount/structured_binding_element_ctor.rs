@@ -26,12 +26,12 @@ impl Elem {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Elem>>) {
         let other = other.const_cast();
-        field!(this, v).write((other.with(|__s| __s.v) + 100));
+        field!(this, v).write((field!(other, v).read() + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Elem>) {
         let other = other.as_pointer();
-        field!(this, v).write((other.with(|__s| __s.v) + 1000));
+        field!(this, v).write((field!(other, v).read() + 1000));
         field!(other, v).write(-1_i32);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }

@@ -20,13 +20,13 @@ pub struct Global {
 impl Global {
     pub fn constructor_1(this: Ptr<Self>, mut n: Ptr<i8>) {
         field!(this, name).write((n).clone());
-        printf!(b"+%s\n", this.with(|__s| __s.name.clone()));
+        printf!(b"+%s\n", field!(this, name).cloned());
     }
 }
 impl Destructible for Global {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"-%s\n", this.with(|__s| __s.name.clone()));
+        printf!(b"-%s\n", field!(this, name).cloned());
     }
 }
 thread_local!(

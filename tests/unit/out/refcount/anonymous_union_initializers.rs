@@ -347,9 +347,9 @@ impl S {
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<S>>) {
         let o = o.const_cast();
-        field!(this, k).write(o.with(|__s| __s.k));
+        field!(this, k).write(field!(o, k).read());
         field!(this, anon_7).write(<anon_7>::default());
-        if ((this.with(|__s| __s.k) as i32) == (anon_6_T as i32)) {
+        if ((field!(this, k).read() as i32) == (anon_6_T as i32)) {
             {
                 let __p =
                     ((anon_7::t(field_ptr!(this, anon_7))).to_any()).reinterpret_cast::<Vec<i8>>();
@@ -365,7 +365,7 @@ impl S {
 impl Destructible for S {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if ((this.with(|__s| __s.k) as i32) == (anon_6_T as i32)) {
+        if ((field!(this, k).read() as i32) == (anon_6_T as i32)) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 (anon_7::t(field_ptr!(this, anon_7))).clone(),
             ));
@@ -410,13 +410,13 @@ fn main_0() -> i32 {
                 {
                     {
                         let mut __tmp_3 = {
-                            anon_1::anon_2(field_ptr!(d.as_pointer(), anon_1)).with(|__s| __s.x)
+                            field!(anon_1::anon_2(field_ptr!(d.as_pointer(), anon_1)), x).read()
                         };
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_3)));
                     };
                     {
                         let mut __tmp_4 = {
-                            anon_1::anon_2(field_ptr!(d.as_pointer(), anon_1)).with(|__s| __s.y)
+                            field!(anon_1::anon_2(field_ptr!(d.as_pointer(), anon_1)), y).read()
                         };
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_4)));
                     }

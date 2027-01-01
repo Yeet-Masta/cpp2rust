@@ -29,7 +29,7 @@ impl C {
         {
             field!(this, n).with_mut(|__v| *__v = *__v + x)
         };
-        return this.with(|__s| __s.n);
+        return field!(this, n).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());

@@ -42,7 +42,7 @@ fn main_0() -> i32 {
 impl S_int_ {
     pub fn get(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.x);
+        return field!(this, x).read();
     }
 }
 pub fn f_0(mut p: Ptr<S_int_>) -> i32 {

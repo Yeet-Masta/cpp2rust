@@ -103,7 +103,7 @@ impl Digit {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Digit>>) {
         let o = o.const_cast();
-        field!(this, value).write(o.with(|__s| __s.value));
+        field!(this, value).write(field!(o, value).read());
     }
 }
 impl Destructible for Digit {
@@ -111,7 +111,7 @@ impl Destructible for Digit {
         let this = this.as_pointer();
         destroyed_5.with(|rc| {
             *rc.borrow_mut() =
-                ((destroyed_5.with(|rc| *rc.borrow()) * 10) + this.with(|__s| __s.value))
+                ((destroyed_5.with(|rc| *rc.borrow()) * 10) + field!(this, value).read())
         });
     }
 }
@@ -134,9 +134,8 @@ impl Position {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Position>>) {
         let o = o.const_cast();
-        field!(this, in_).write(o.with(|__s| __s.in_.clone()));
-        field!(this, index)
-            .write((((*o.with(|__s| __s.in_.clone()).upgrade().deref()).size()) as i32));
+        field!(this, in_).write(field!(o, in_).cloned());
+        field!(this, index).write((((*field!(o, in_).cloned().upgrade().deref()).size()) as i32));
     }
 }
 pub fn local_vectors_6(mut first: bool) {
@@ -497,8 +496,8 @@ pub fn copies_while_pushing_8() {
         (p.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        ((({ (*v.borrow()).element((0_usize)) }).with(|__s| __s.index) == 0)
-            && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.index) == 1))
+        ((field!(({ (*v.borrow()).element((0_usize)) }), index).read() == 0)
+            && (field!(({ (*v.borrow()).element((1_usize)) }), index).read() == 1))
     );
 }
 pub fn main() {
@@ -567,7 +566,7 @@ fn main_0() -> i32 {
         first: init,
         second: init,
     });
-    assert!(((pair.second == 4) && (heap.with(|__s| __s.first) == 3)));
+    assert!(((pair.second == 4) && (field!(heap, first).read() == 3)));
     heap.delete();
     object!(mut vec_, (CxxVector<i32>), |vec_| CxxVector::construct(
         (vec_),

@@ -19,7 +19,7 @@ pub struct I_int__true_ {
 impl I_int__true_ {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.p.clone()));
+        return LvalueRef::bind(field!(this, p).cloned());
     }
     pub fn operator_inc(this: LvalueRef<Self>) -> LvalueRef<I_int__true_> {
         let this = this.as_pointer();
@@ -42,7 +42,7 @@ pub struct I_int__false_ {
 pub fn operator_eq_0(a: LvalueRef<Const<I_int__true_>>, b: LvalueRef<Const<I_int__true_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.p.clone()) } == { b.with(|__s| __s.p.clone()) });
+    return ({ field!(a, p).cloned() } == { field!(b, p).cloned() });
 }
 pub fn operator_eq_1(
     a: LvalueRef<Const<I_int__false_>>,
@@ -50,7 +50,7 @@ pub fn operator_eq_1(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.p.clone()) } == { b.with(|__s| __s.p.clone()) });
+    return ({ field!(a, p).cloned() } == { field!(b, p).cloned() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

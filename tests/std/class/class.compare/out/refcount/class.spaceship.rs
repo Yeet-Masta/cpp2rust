@@ -30,7 +30,7 @@ impl p1_memberwise_in_declaration_order_Date {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.year)), &(_a0.with(|__s| __s.year))),
+                    std::cmp::Ord::cmp(&(field!(this, year).read()), &(field!(_a0, year).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -39,7 +39,7 @@ impl p1_memberwise_in_declaration_order_Date {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.month)), &(_a0.with(|__s| __s.month))),
+                    std::cmp::Ord::cmp(&(field!(this, month).read()), &(field!(_a0, month).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -48,7 +48,7 @@ impl p1_memberwise_in_declaration_order_Date {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.day)), &(_a0.with(|__s| __s.day))),
+                    std::cmp::Ord::cmp(&(field!(this, day).read()), &(field!(_a0, day).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -62,9 +62,9 @@ impl p1_memberwise_in_declaration_order_Date {
     ) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
-            && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
-                && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
+        return ({ field!(this, year).read() } == { field!(_a0, year).read() })
+            && (({ field!(this, month).read() } == { field!(_a0, month).read() })
+                && ({ field!(this, day).read() } == { field!(_a0, day).read() }));
     }
 }
 pub fn test_0() {
@@ -196,8 +196,8 @@ impl p2_common_comparison_category_Reading {
             let cmp: Value<libcc2rs::PartialOrdering> =
                 Rc::new(RefCell::new(libcc2rs::PartialOrdering::from(
                     (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                        &(this.with(|__s| __s.sensor)),
-                        &(_a0.with(|__s| __s.sensor)),
+                        &(field!(this, sensor).read()),
+                        &(field!(_a0, sensor).read()),
                     ))),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -207,8 +207,8 @@ impl p2_common_comparison_category_Reading {
         {
             let cmp: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
                 libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
-                    &(this.with(|__s| __s.value)),
-                    &(_a0.with(|__s| __s.value)),
+                    &(field!(this, value).read()),
+                    &(field!(_a0, value).read()),
                 )),
             ));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -225,8 +225,8 @@ impl p2_common_comparison_category_Reading {
     ) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
-            && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
+        return ({ field!(this, sensor).read() } == { field!(_a0, sensor).read() })
+            && ({ field!(this, value).read() } == { field!(_a0, value).read() });
     }
 }
 pub fn test_1() {
@@ -310,8 +310,8 @@ impl weak_ordering_from_user_operator_Fraction {
         let other = other.const_cast();
         return libcc2rs::WeakOrdering::from(
             (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
-                &({ other.with(|__s| __s.numerator) } * { this.with(|__s| __s.denominator) }),
+                &({ field!(this, numerator).read() } * { field!(other, denominator).read() }),
+                &({ field!(other, numerator).read() } * { field!(this, denominator).read() }),
             ))),
         );
     }
@@ -393,21 +393,27 @@ pub fn test_2() {
         ))
     );
     assert!(
-        ((libcc2rs::max(
-            (third.as_pointer()).bind_lvalue_const(),
-            (half.as_pointer()).bind_lvalue_const()
-        ))
-        .const_cast()
-        .with(|__s| __s.denominator)
+        (field!(
+            (libcc2rs::max(
+                (third.as_pointer()).bind_lvalue_const(),
+                (half.as_pointer()).bind_lvalue_const()
+            ))
+            .const_cast(),
+            denominator
+        )
+        .read()
             == 2)
     );
     assert!(
-        ((libcc2rs::min(
-            (third.as_pointer()).bind_lvalue_const(),
-            (half.as_pointer()).bind_lvalue_const()
-        ))
-        .const_cast()
-        .with(|__s| __s.denominator)
+        (field!(
+            (libcc2rs::min(
+                (third.as_pointer()).bind_lvalue_const(),
+                (half.as_pointer()).bind_lvalue_const()
+            ))
+            .const_cast(),
+            denominator
+        )
+        .read()
             == 3)
     );
 }
@@ -429,14 +435,14 @@ impl partial_ordering_from_user_operator_Interval {
     ) -> libcc2rs::PartialOrdering {
         let this = this.const_cast();
         let other = other.const_cast();
-        if ({ this.with(|__s| __s.high) } < { other.with(|__s| __s.low) }) {
+        if ({ field!(this, high).read() } < { field!(other, low).read() }) {
             return (*libcc2rs::partial_ordering_less().upgrade().deref());
         }
-        if ({ other.with(|__s| __s.high) } < { this.with(|__s| __s.low) }) {
+        if ({ field!(other, high).read() } < { field!(this, low).read() }) {
             return (*libcc2rs::partial_ordering_greater().upgrade().deref());
         }
-        if ({ this.with(|__s| __s.low) } == { other.with(|__s| __s.low) })
-            && ({ this.with(|__s| __s.high) } == { other.with(|__s| __s.high) })
+        if ({ field!(this, low).read() } == { field!(other, low).read() })
+            && ({ field!(this, high).read() } == { field!(other, high).read() })
         {
             return (*libcc2rs::partial_ordering_equivalent().upgrade().deref());
         }

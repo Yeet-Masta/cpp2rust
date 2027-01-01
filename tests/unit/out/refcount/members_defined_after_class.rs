@@ -10,9 +10,9 @@ impl Handle_ {
     pub fn constructor_3_1(this: Ptr<Self>, other: LvalueRef<Const<Handle_>>, mut next: Ptr<One>) {
         let other = other.const_cast();
         field!(this, p).write(
-            other
-                .with(|__s| __s.p.clone())
-                .offset((next.with(|__s| __s.value)) as isize),
+            field!(other, p)
+                .cloned()
+                .offset((field!(next, value).read()) as isize),
         );
         next.delete();
     }
@@ -21,9 +21,9 @@ impl Handle_ {
     pub fn constructor_3_2(this: Ptr<Self>, other: LvalueRef<Const<Handle_>>, mut next: Ptr<Two>) {
         let other = other.const_cast();
         field!(this, p).write(
-            other
-                .with(|__s| __s.p.clone())
-                .offset((next.with(|__s| __s.value)) as isize),
+            field!(other, p)
+                .cloned()
+                .offset((field!(next, value).read()) as isize),
         );
         next.delete();
     }
@@ -43,19 +43,17 @@ impl Handle_ {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Handle_>>) {
         let other = other.const_cast();
-        field!(this, p).write(other.with(|__s| __s.p.clone()));
+        field!(this, p).write(field!(other, p).cloned());
     }
     pub fn get_7_struct_One(this: LvalueRef<Const<Self>>, mut next: Ptr<One>) -> i32 {
         let this = this.const_cast();
-        return ({
-            (((this.with(|__s| __s.p.clone()) - cells_0.with(|v| v.decay())) as i64) as i32)
-        } + { next.with(|__s| __s.value) });
+        return ({ (((field!(this, p).cloned() - cells_0.with(|v| v.decay())) as i64) as i32) }
+            + { field!(next, value).read() });
     }
     pub fn get_7_struct_Two(this: LvalueRef<Const<Self>>, mut next: Ptr<Two>) -> i32 {
         let this = this.const_cast();
-        return ({
-            (((this.with(|__s| __s.p.clone()) - cells_0.with(|v| v.decay())) as i64) as i32)
-        } + { next.with(|__s| __s.value) });
+        return ({ (((field!(this, p).cloned() - cells_0.with(|v| v.decay())) as i64) as i32) }
+            + { field!(next, value).read() });
     }
 }
 impl CopyAssignable for Handle_ {
@@ -130,7 +128,7 @@ impl Handle_ {
     ) -> LvalueRef<Const<Handle_>> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        field!(this, p).write(other.with(|__s| __s.p.clone()));
+        field!(this, p).write(field!(other, p).cloned());
         return LvalueRef::bind((this).clone());
     }
 }
@@ -138,14 +136,14 @@ impl Handle_ {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<Handle_>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } == { field!(other, p).cloned() });
     }
 }
 impl Handle_ {
     pub fn operator_lt(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<Handle_>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } < { other.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } < { field!(other, p).cloned() });
     }
 }
 pub fn main() {

@@ -21,8 +21,8 @@ impl Eq_ {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq_>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+        return ({ field!(this, a).read() } == { field!(_a0, a).read() })
+            && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -47,7 +47,7 @@ impl Cmp {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&(field!(this, a).read()), &(field!(_a0, a).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -56,7 +56,7 @@ impl Cmp {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.b)), &(_a0.with(|__s| __s.b))),
+                    std::cmp::Ord::cmp(&(field!(this, b).read()), &(field!(_a0, b).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -67,8 +67,8 @@ impl Cmp {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+        return ({ field!(this, a).read() } == { field!(_a0, a).read() })
+            && ({ field!(this, b).read() } == { field!(_a0, b).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -85,7 +85,7 @@ impl Both {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Both>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+        return ({ field!(this, a).read() } == { field!(_a0, a).read() });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
@@ -96,7 +96,7 @@ impl Both {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&(field!(this, a).read()), &(field!(_a0, a).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -124,7 +124,7 @@ impl OrdOnly {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&(field!(this, a).read()), &(field!(_a0, a).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -153,7 +153,7 @@ impl Inner {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.x)), &(_a0.with(|__s| __s.x))),
+                    std::cmp::Ord::cmp(&(field!(this, x).read()), &(field!(_a0, x).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -164,7 +164,7 @@ impl Inner {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
+        return ({ field!(this, x).read() } == { field!(_a0, x).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -203,7 +203,7 @@ impl Outer {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.y)), &(_a0.with(|__s| __s.y))),
+                    std::cmp::Ord::cmp(&(field!(this, y).read()), &(field!(_a0, y).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -219,7 +219,7 @@ impl Outer {
                 LvalueRef::bind(field_ptr!(this, i)),
                 LvalueRef::bind(field_ptr!(_a0, i)),
             )
-        }) && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
+        }) && ({ field!(this, y).read() } == { field!(_a0, y).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -236,7 +236,7 @@ impl Secondary {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+        return ({ field!(this, a).read() } == { field!(_a0, a).read() });
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.const_cast();
@@ -257,7 +257,7 @@ impl Secondary {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.a)), &(_a0.with(|__s| __s.a))),
+                    std::cmp::Ord::cmp(&(field!(this, a).read()), &(field!(_a0, a).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -309,12 +309,10 @@ impl PtrMember {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
         {
-            let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
-                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                    &(this.with(|__s| __s.p.clone())),
-                    &(_a0.with(|__s| __s.p.clone())),
-                )),
-            ));
+            let cmp: Value<libcc2rs::StrongOrdering> =
+                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(field!(this, p).cloned()), &(field!(_a0, p).cloned())),
+                )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
             }
@@ -324,7 +322,7 @@ impl PtrMember {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<PtrMember>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } == { field!(_a0, p).cloned() });
     }
 }
 pub fn main() {

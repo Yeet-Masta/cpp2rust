@@ -40,7 +40,7 @@ fn main_0() -> i32 {
         )
     });
     let mut result: i32 =
-        (elem!(arr, 0).with(|__s| __s.value) + elem!(arr, 1).with(|__s| __s.value));
+        (field!(elem!(arr, 0), value).read() + field!(elem!(arr, 1), value).read());
     arr.delete();
     assert!((result == 11));
     return 0;

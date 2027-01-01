@@ -24,7 +24,7 @@ impl T {
 impl Destructible for T {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"~T %d\n", this.with(|__s| __s.v));
+        printf!(b"~T %d\n", field!(this, v).read());
     }
 }
 #[derive(TypeTraits)]
@@ -165,7 +165,7 @@ fn main_0() -> i32 {
         T::constructor_1(__p.clone(), 5);
         __p
     };
-    printf!(b"%d\n", U::t(u.as_pointer()).with(|__s| __s.v));
+    printf!(b"%d\n", field!(U::t(u.as_pointer()), v).read());
     ({ <T as Destructible>::destroy(LvalueRef::bind((U::t(u.as_pointer())).clone())) });
     U::i(u.as_pointer()).write(7);
     printf!(b"%d\n", (U::i(u.as_pointer()).read()));
@@ -174,8 +174,8 @@ fn main_0() -> i32 {
     (*n.borrow_mut()).k = 1;
     printf!(
         b"%d %d\n",
-        (anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)).with(|__s| __s.lo) as i32),
-        (anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)).with(|__s| __s.hi) as i32)
+        (field!(anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)), lo).read() as i32),
+        (field!(anon_0::anon_1(field_ptr!(n.as_pointer(), anon_0)), hi).read() as i32)
     );
     let m: Value<N> = Rc::new(RefCell::new((*n.borrow()).clone()));
     field!(anon_0::anon_1(field_ptr!(m.as_pointer(), anon_0)), hi).write(9_i16);
@@ -189,13 +189,13 @@ fn main_0() -> i32 {
     printf!(
         b"%d %g\n",
         (W::tag(w.as_pointer()).read()),
-        W::b(w.as_pointer()).with(|__s| __s.d)
+        field!(W::b(w.as_pointer()), d).read()
     );
     W::a(w.as_pointer()).write(anon_2 { tag: 1, x: 4 });
     printf!(
         b"%d %d\n",
-        W::b(w.as_pointer()).with(|__s| __s.tag),
-        W::a(w.as_pointer()).with(|__s| __s.x)
+        field!(W::b(w.as_pointer()), tag).read(),
+        field!(W::a(w.as_pointer()), x).read()
     );
     return 0;
 }

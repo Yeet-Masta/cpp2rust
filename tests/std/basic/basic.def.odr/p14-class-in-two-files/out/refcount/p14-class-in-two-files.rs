@@ -82,7 +82,7 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
     }
 }
 thread_local!(
@@ -155,12 +155,7 @@ fn main_0() -> i32 {
     ({ b_use_7() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
     assert!(({ (*shared_5.with(Value::clone).borrow()).uses } == 2));
-    assert!(
-        (({ HasInlineMembers::instance() })
-            .as_pointer()
-            .with(|__s| __s.uses)
-            == 2)
-    );
+    assert!((field!(({ HasInlineMembers::instance() }).as_pointer(), uses).read() == 2));
     assert!(((shared_5.with(|v| v.as_pointer())) == ({ b_shared_address_8() })));
     assert!(((({ HasInlineMembers::instance() }).as_pointer()) == ({ b_instance_address_9() })));
     assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));

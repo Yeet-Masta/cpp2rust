@@ -92,7 +92,7 @@ pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {

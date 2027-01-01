@@ -25,7 +25,7 @@ impl p1_3_not_equal_Meters {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
+        return ({ field!(this, value).read() } == { field!(other, value).read() });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -34,7 +34,7 @@ impl p1_3_not_equal_Meters {
         let this = this.const_cast();
         let other = other.const_cast();
         (*not_equal_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
+        return ({ field!(this, value).read() } != { field!(other, value).read() });
     }
 }
 pub fn test_1() {
@@ -83,7 +83,7 @@ impl p1_2_reversed_operands_Meters {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.value) } == { (other.read()) });
+        return ({ field!(this, value).read() } == { (other.read()) });
     }
 }
 pub fn test_2() {
@@ -151,7 +151,7 @@ impl p1_different_types_Meters {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.value) } == { (other.read()) });
+        return ({ field!(this, value).read() } == { (other.read()) });
     }
 }
 pub fn test_3() {
@@ -200,9 +200,11 @@ pub fn test_3() {
         ))
     );
     assert!(
-        (Indirection::indirection((found.as_pointer()).bind_lvalue_const())
-            .as_pointer()
-            .with(|__s| __s.value)
+        (field!(
+            Indirection::indirection((found.as_pointer()).bind_lvalue_const()).as_pointer(),
+            value
+        )
+        .read()
             == 2)
     );
     {
@@ -248,7 +250,7 @@ impl p1_not_equal_only_Code {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
+        return ({ field!(this, value).read() } != { field!(other, value).read() });
     }
 }
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");

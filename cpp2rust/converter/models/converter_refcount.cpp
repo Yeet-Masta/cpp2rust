@@ -9,6 +9,7 @@
 #include <clang/Lex/Lexer.h>
 #include <llvm/ADT/StringSet.h>
 #include <llvm/Support/ErrorHandling.h>
+#include <llvm/Support/Regex.h>
 
 #include <algorithm>
 #include <format>
@@ -642,9 +643,59 @@ bool ConverterRefCount::IsPointerSubscript(
   return row && IsPointerSubscript(row);
 }
 
+// Whether the expression is an element of an array in the struct that a pointer
+// points to, or a field of one, like p->a[i][j].x.
+bool ConverterRefCount::IsInArrayThroughPointer(const clang::Expr *expr) const {
+  bool has_index = false;
+  while (true) {
+    expr = expr->IgnoreParenImpCasts();
+    if (expr->getType().isVolatileQualified() ||
+        expr->getType()->isAtomicType()) {
+      return false;
+    }
+    if (auto *elem = clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+      expr = elem->getBase()->IgnoreParenImpCasts();
+      if (!expr->getType()->isConstantArrayType()) {
+        return false;
+      }
+      has_index = true;
+      continue;
+    }
+    auto *member = clang::dyn_cast<clang::MemberExpr>(expr);
+    auto *field =
+        member ? clang::dyn_cast<clang::FieldDecl>(member->getMemberDecl())
+               : nullptr;
+    if (!field || field->isBitField() || field->getParent()->isUnion() ||
+        field->getType()->isReferenceType() || Mapper::Contains(ctx_, member)) {
+      return false;
+    }
+    expr = member->getBase();
+    if (member->isArrow()) {
+      return has_index && clang::isa<clang::DeclRefExpr, clang::MemberExpr>(
+                              expr->IgnoreParenImpCasts());
+    }
+  }
+}
+
+// Reads the object in place, rather than through a borrow of the whole struct.
+bool ConverterRefCount::ReadInArrayThroughPointer(clang::Expr *expr) {
+  auto type = expr->getType();
+  if (!isRValue() || record_ptr_ ||
+      (!TypeIsCopyable(type) && !type->isPointerType()) ||
+      type->isRecordType() || !IsInArrayThroughPointer(expr)) {
+    return false;
+  }
+  EmitFresh(ConvertPlace(expr) +
+            (TypeIsCopyable(type) ? ".read()" : ".cloned()"));
+  return true;
+}
+
 bool ConverterRefCount::VisitArraySubscriptExpr(
     clang::ArraySubscriptExpr *expr) {
   auto *base = expr->getBase();
+  if (ReadInArrayThroughPointer(expr)) {
+    return false;
+  }
   if (IsPointerSubscript(expr)) {
     ConvertPointerSubscript(expr);
   } else {
@@ -2354,6 +2405,10 @@ void ConverterRefCount::ConvertInlineField(clang::MemberExpr *expr) {
     return;
   }
 
+  if (ReadInArrayThroughPointer(expr)) {
+    return;
+  }
+
   // Pointers are copied out too, as is any field that is copied.
   if (isRValue() && !record_ptr_ &&
       (TypeIsCopyable(type) || type->isPointerType() || expr == copied_expr_)) {
@@ -2442,7 +2497,7 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
     return str;
   }
   if (!ptr.empty()) {
-    str = std::format("{}.with(|__s| {})", ptr, str);
+    str = ReadPlace(ptr, str);
   } else {
     // The block ends the borrows made to read the field.
     borrows_ = outer_borrows;
@@ -2454,6 +2509,25 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
     return str;
   }
   return std::format("{{ {} {} }}", read.temporary_bindings, str);
+}
+
+// Reads `value`, an expression on the struct __s that `ptr` points to. If it is
+// a field, or a field of one, only that field is accessed.
+std::string ConverterRefCount::ReadPlace(std::string_view ptr,
+                                         llvm::StringRef value) {
+  auto tokens = value.str();
+  llvm::erase(tokens, ' ');
+  llvm::StringRef path = tokens;
+  bool clones = path.consume_back(".clone()");
+  static const llvm::Regex kPath("^__s(\\.(r#)?[A-Za-z_][A-Za-z_0-9]*)+$");
+  if (!kPath.match(path)) {
+    return std::format("{}.with(|__s| {})", ptr, value.str());
+  }
+  std::string place(ptr);
+  for (auto field : llvm::split(path.substr(4), '.')) {
+    place = std::format("field!({}, {})", place, field.str());
+  }
+  return place + (clones ? ".cloned()" : ".read()");
 }
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
@@ -3443,6 +3517,10 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
     StrCat(std::format("{}[({}) as usize]",
                        base->getType()->isVectorType() ? ".lanes" : "",
                        ConvertRValue(idx)));
+    // The bytes of a string literal are unsigned.
+    if (IsStringLiteralExpr(base) && type->isAnyCharacterType()) {
+      StrCat(keyword::kAs, GetUnsafeTypeAsString(type));
+    }
     SetValueFreshness(type);
   }
 }

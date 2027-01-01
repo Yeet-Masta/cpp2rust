@@ -478,7 +478,7 @@ pub fn struct_fields_7() {
     let mut pp: Ptr<Pair> = <Ptr<Pair>>::from_int(ip);
     field!(pp, x).write(10);
     assert!(({ (*pr.borrow()).x } == 10));
-    assert!((pp.with(|__s| __s.y) == 20));
+    assert!((field!(pp, y).read() == 20));
     assert!(({ (pp).clone() } == { (pr.as_pointer()) }));
 }
 pub fn heap_8() {

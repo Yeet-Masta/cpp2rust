@@ -18,40 +18,40 @@ pub struct S {
 pub fn operator_eq_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+    return ({ field!(a, v).read() } == { field!(b, v).read() });
 }
 pub fn operator_ne_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.v) } != { b.with(|__s| __s.v) });
+    return ({ field!(a, v).read() } != { field!(b, v).read() });
 }
 pub fn operator_lt_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+    return ({ field!(a, v).read() } < { field!(b, v).read() });
 }
 pub fn operator_gt_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
+    return ({ field!(a, v).read() } > { field!(b, v).read() });
 }
 pub fn operator_le_4(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.v) } <= { b.with(|__s| __s.v) });
+    return ({ field!(a, v).read() } <= { field!(b, v).read() });
 }
 pub fn operator_ge_5(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.v) } >= { b.with(|__s| __s.v) });
+    return ({ field!(a, v).read() } >= { field!(b, v).read() });
 }
 pub fn operator_lt_6(a: LvalueRef<Const<S>>, mut b: i32) -> bool {
     let a = a.const_cast();
-    return ({ a.with(|__s| __s.v) } < { b });
+    return ({ field!(a, v).read() } < { b });
 }
 pub fn operator_lt_7(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
     let b = b.const_cast();
-    return ({ a } < { b.with(|__s| __s.v) });
+    return ({ a } < { field!(b, v).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

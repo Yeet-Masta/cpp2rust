@@ -399,11 +399,11 @@ impl std_uniform_int_distribution___param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -538,11 +538,11 @@ impl std_uniform_int_distribution_unsigned_short__param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> u16 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> u16 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -696,11 +696,11 @@ impl std_uniform_int_distribution_long_long__param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -848,11 +848,11 @@ impl std_uniform_int_distribution_unsigned_long__param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> u64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> u64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -1355,7 +1355,7 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
         let this = this.as_pointer();
         {
             field!(this, x_).write(
-                ((((((16807_u64 as u128) as u128).wrapping_mul((this.with(|__s| __s.x_) as u128)))
+                ((((((16807_u64 as u128) as u128).wrapping_mul((field!(this, x_).read() as u128)))
                     .wrapping_add((0_u64 as u128)))
                 .wrapping_rem(
                     ((if (2147483647_u64 == 0_u64) {
@@ -1366,7 +1366,7 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
                 )) as u64),
             );
         }
-        return this.with(|__s| __s.x_);
+        return field!(this, x_).read();
     }
     fn __mod(mut value: u64) -> u64 {
         return if (2147483647_u64 == 0_u64) {
@@ -1449,7 +1449,7 @@ impl std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ {
         let this = this.as_pointer();
         {
             field!(this, x_).write(
-                ((((((48271_u64 as u128) as u128).wrapping_mul((this.with(|__s| __s.x_) as u128)))
+                ((((((48271_u64 as u128) as u128).wrapping_mul((field!(this, x_).read() as u128)))
                     .wrapping_add((0_u64 as u128)))
                 .wrapping_rem(
                     ((if (2147483647_u64 == 0_u64) {
@@ -1460,7 +1460,7 @@ impl std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ {
                 )) as u64),
             );
         }
-        return this.with(|__s| __s.x_);
+        return field!(this, x_).read();
     }
     fn __mod(mut value: u64) -> u64 {
         return if (2147483647_u64 == 0_u64) {
@@ -1514,7 +1514,7 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
         let this = this.as_pointer();
         {
             field!(this, x_).write(
-                ((((((40014_u32 as u128) as u128).wrapping_mul((this.with(|__s| __s.x_) as u128)))
+                ((((((40014_u32 as u128) as u128).wrapping_mul((field!(this, x_).read() as u128)))
                     .wrapping_add((0_u32 as u128)))
                 .wrapping_rem(
                     ((if (2147483563_u32 == 0_u32) {
@@ -1525,7 +1525,7 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
                 )) as u32),
             );
         }
-        return this.with(|__s| __s.x_);
+        return field!(this, x_).read();
     }
     fn __mod(mut value: u32) -> u32 {
         return if (2147483563_u32 == 0_u32) {
@@ -1563,7 +1563,7 @@ pub fn operator_eq_42(
             i.prefix_inc();
         }
     }
-    return ({ a.with(|__s| __s.next_) } == { b.with(|__s| __s.next_) });
+    return ({ field!(a, next_).read() } == { field!(b, next_).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1597,8 +1597,8 @@ array_elem!(this , x_, i ) .write( __rhs ) ;
 } } field!(this , next_) .write( ( 624_u64 as usize ) ) ;
 } pub fn discard ( this: LvalueRef<Self> , mut n : u64 , ) { let this = this.as_pointer(); 'loop_: while ( n != 0_u64 ) { 'for_body: { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((( this ) ).clone()) , ) ;
 } n . prefix_dec () ;
-} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( this .with(|__s| __s . next_ ) >= ( 624_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::__generate ( LvalueRef::bind(this.clone()) , ) } ) ;
-} let mut z : u64 = ( array_elem!(this , x_, this .with(|__s| __s . next_ ) ) .read() ) ;
+} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( field!(this , next_).read() >= ( 624_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::__generate ( LvalueRef::bind(this.clone()) , ) } ) ;
+} let mut z : u64 = ( array_elem!(this , x_, field!(this , next_).read() ) .read() ) ;
 ;
 ;
 field!(this , next_) .with_mut(|__v| { __v. prefix_inc (); }) ;
@@ -1681,8 +1681,8 @@ array_elem!(this , x_, i ) .write( __rhs ) ;
 } } field!(this , next_) .write( ( 312_u64 as usize ) ) ;
 } pub fn discard ( this: LvalueRef<Self> , mut n : u64 , ) { let this = this.as_pointer(); 'loop_: while ( n != 0_u64 ) { 'for_body: { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind((( this ) ).clone()) , ) ;
 } n . prefix_dec () ;
-} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( this .with(|__s| __s . next_ ) >= ( 312_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::__generate ( LvalueRef::bind(this.clone()) , ) } ) ;
-} let mut z : u64 = ( array_elem!(this , x_, this .with(|__s| __s . next_ ) ) .read() ) ;
+} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); if ( field!(this , next_).read() >= ( 312_u64 as usize ) ) { ( { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::__generate ( LvalueRef::bind(this.clone()) , ) } ) ;
+} let mut z : u64 = ( array_elem!(this , x_, field!(this , next_).read() ) .read() ) ;
 ;
 ;
 field!(this , next_) .with_mut(|__v| { __v. prefix_inc (); }) ;
@@ -1814,25 +1814,25 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
         let mut a: u64 = (array_elem!(
             this,
             x_,
-            if (this.with(|__s| __s.next_) >= (10_u64 as usize)) {
-                (this.with(|__s| __s.next_) as u64).wrapping_sub((10_u64 as u64))
+            if (field!(this, next_).read() >= (10_u64 as usize)) {
+                (field!(this, next_).read() as u64).wrapping_sub((10_u64 as u64))
             } else {
-                ((this.with(|__s| __s.next_) as u64).wrapping_add((24_u64 as u64)))
+                ((field!(this, next_).read() as u64).wrapping_add((24_u64 as u64)))
                     .wrapping_sub((10_u64 as u64))
             }
         )
         .read());
-        let mut b: u64 = (array_elem!(this, x_, this.with(|__s| __s.next_)).read())
-            .wrapping_add(this.with(|__s| __s.carry_));
+        let mut b: u64 = (array_elem!(this, x_, field!(this, next_).read()).read())
+            .wrapping_add(field!(this, carry_).read());
         field!(this, carry_).write((if (a >= b) { 0 } else { 1 } as u64));
         let mut result: u64 = (((a).wrapping_sub(b))
             & ({ std_subtract_with_carry_engine_unsigned_long__24__10__24_::max() }));
-        array_elem!(this, x_, this.with(|__s| __s.next_)).write(result);
+        array_elem!(this, x_, field!(this, next_).read()).write(result);
         field!(this, next_).write(
-            if ((this.with(|__s| __s.next_)).wrapping_add(1_usize) == (24_u64 as usize)) {
+            if ((field!(this, next_).read()).wrapping_add(1_usize) == (24_u64 as usize)) {
                 0_usize
             } else {
-                (this.with(|__s| __s.next_)).wrapping_add(1_usize)
+                (field!(this, next_).read()).wrapping_add(1_usize)
             },
         );
         return result;
@@ -1948,25 +1948,25 @@ impl std_subtract_with_carry_engine_unsigned_long__48__5__12_ {
         let mut a: u64 = (array_elem!(
             this,
             x_,
-            if (this.with(|__s| __s.next_) >= (5_u64 as usize)) {
-                (this.with(|__s| __s.next_) as u64).wrapping_sub((5_u64 as u64))
+            if (field!(this, next_).read() >= (5_u64 as usize)) {
+                (field!(this, next_).read() as u64).wrapping_sub((5_u64 as u64))
             } else {
-                ((this.with(|__s| __s.next_) as u64).wrapping_add((12_u64 as u64)))
+                ((field!(this, next_).read() as u64).wrapping_add((12_u64 as u64)))
                     .wrapping_sub((5_u64 as u64))
             }
         )
         .read());
-        let mut b: u64 = (array_elem!(this, x_, this.with(|__s| __s.next_)).read())
-            .wrapping_add(this.with(|__s| __s.carry_));
+        let mut b: u64 = (array_elem!(this, x_, field!(this, next_).read()).read())
+            .wrapping_add(field!(this, carry_).read());
         field!(this, carry_).write((if (a >= b) { 0 } else { 1 } as u64));
         let mut result: u64 = (((a).wrapping_sub(b))
             & ({ std_subtract_with_carry_engine_unsigned_long__48__5__12_::max() }));
-        array_elem!(this, x_, this.with(|__s| __s.next_)).write(result);
+        array_elem!(this, x_, field!(this, next_).read()).write(result);
         field!(this, next_).write(
-            if ((this.with(|__s| __s.next_)).wrapping_add(1_usize) == (12_u64 as usize)) {
+            if ((field!(this, next_).read()).wrapping_add(1_usize) == (12_u64 as usize)) {
                 0_usize
             } else {
-                (this.with(|__s| __s.next_)).wrapping_add(1_usize)
+                (field!(this, next_).read()).wrapping_add(1_usize)
             },
         );
         return result;
@@ -2016,11 +2016,11 @@ impl std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__
     }
     pub fn operator_call(this: LvalueRef<Self>) -> u64 {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.used_) >= (23_u64 as usize)) {
+        if (field!(this, used_).read() >= (23_u64 as usize)) {
             ({
                 std_subtract_with_carry_engine_unsigned_long__24__10__24_::discard(
                     LvalueRef::bind(field_ptr!(this, engine_)),
-                    (223_u64 as u64).wrapping_sub((this.with(|__s| __s.used_) as u64)),
+                    (223_u64 as u64).wrapping_sub((field!(this, used_).read() as u64)),
                 )
             });
             field!(this, used_).write(0_usize);
@@ -2079,11 +2079,11 @@ impl std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__
     }
     pub fn operator_call(this: LvalueRef<Self>) -> u64 {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.used_) >= (11_u64 as usize)) {
+        if (field!(this, used_).read() >= (11_u64 as usize)) {
             ({
                 std_subtract_with_carry_engine_unsigned_long__48__5__12_::discard(
                     LvalueRef::bind(field_ptr!(this, engine_)),
-                    (389_u64 as u64).wrapping_sub((this.with(|__s| __s.used_) as u64)),
+                    (389_u64 as u64).wrapping_sub((field!(this, used_).read() as u64)),
                 )
             });
             field!(this, used_).write(0_usize);
@@ -2123,13 +2123,13 @@ field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); 
 field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, y_).write(0_u64 ); ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::__initialize ( LvalueRef::bind(this.clone()) , ) } ) ;
 } pub fn discard ( this: LvalueRef<Self> , mut n : u64 , ) { let this = this.as_pointer(); 'loop_: while ( n != 0_u64 ) { 'for_body: { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind((( this ) ).clone()) , ) ;
 } n . prefix_dec () ;
-} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); let mut j : usize = ( ( ( ( 256_u64 as f64 ) * ( ( ( ( ( this .with(|__s| __s . y_ ) ) . wrapping_sub ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) as u64 ) ) ) as f64 ) / ( ( ( ( ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::max ( ) } ) as u64 ) ) . wrapping_sub ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) as u64 ) ) ) as f64 ) + 1_f64 ) ) ) ) ) ) as usize ) ;
+} } pub fn operator_call ( this: LvalueRef<Self> , ) -> u64 { let this = this.as_pointer(); let mut j : usize = ( ( ( ( 256_u64 as f64 ) * ( ( ( ( ( field!(this , y_).read() ) . wrapping_sub ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) as u64 ) ) ) as f64 ) / ( ( ( ( ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::max ( ) } ) as u64 ) ) . wrapping_sub ( ( ( { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::min ( ) } ) as u64 ) ) ) as f64 ) + 1_f64 ) ) ) ) ) ) as usize ) ;
 ;
 ;
 field!(this , y_) .write( ( array_elem!(this , values_, j ) .read() ) ) ;
 let __rhs = ( { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ :: operator_call ( LvalueRef::bind(field_ptr!(this , engine_) ) , ) } ) ;
 array_elem!(this , values_, j ) .write( __rhs ) ;
-return this .with(|__s| __s . y_ ) ;
+return field!(this , y_).read() ;
 } fn __initialize ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { let mut i : usize = 0_usize ;
 ;
 ;
@@ -2499,11 +2499,11 @@ impl std_uniform_real_distribution___param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -2653,11 +2653,11 @@ impl std_uniform_real_distribution_float__param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> f32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> f32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -2818,7 +2818,7 @@ pub fn operator_eq_83(
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.p_) } == { y.with(|__s| __s.p_) });
+    return ({ field!(x, p_).read() } == { field!(y, p_).read() });
 }
 pub fn operator_ne_84(
     x: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
@@ -2846,7 +2846,7 @@ impl std_bernoulli_distribution_param_type {
     }
     pub fn p(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.p_);
+        return field!(this, p_).read();
     }
 }
 impl Default for std_bernoulli_distribution_param_type {
@@ -2889,7 +2889,7 @@ impl std_bernoulli_distribution {
     }
     pub fn param_6(this: LvalueRef<Const<Self>>) -> std_bernoulli_distribution_param_type {
         let this = this.const_cast();
-        return this.with(|__s| __s.param_);
+        return field!(this, param_).read();
     }
     pub fn param_7(
         this: LvalueRef<Self>,
@@ -2998,7 +2998,7 @@ impl std_exponential_distribution___param_type {
     }
     pub fn lambda(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.lambda_);
+        return field!(this, lambda_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -3106,11 +3106,11 @@ impl std_normal_distribution___param_type {
     }
     pub fn mean(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.mean_);
+        return field!(this, mean_).read();
     }
     pub fn stddev(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.stddev_);
+        return field!(this, stddev_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -3174,8 +3174,8 @@ impl std_normal_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut result: f64 = this.with(|__s| __s.saved_);
-        if this.with(|__s| __s.has_saved_) {
+        let mut result: f64 = field!(this, saved_).read();
+        if field!(this, has_saved_).read() {
             field!(this, has_saved_).write(false);
         } else {
             let mut x: f64 = 0_f64;
@@ -3209,8 +3209,8 @@ impl std_normal_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut result: f64 = this.with(|__s| __s.saved_);
-        if this.with(|__s| __s.has_saved_) {
+        let mut result: f64 = field!(this, saved_).read();
+        if field!(this, has_saved_).read() {
             field!(this, has_saved_).write(false);
         } else {
             let mut x: f64 = 0_f64;
@@ -3244,8 +3244,8 @@ impl std_normal_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut result: f64 = this.with(|__s| __s.saved_);
-        if this.with(|__s| __s.has_saved_) {
+        let mut result: f64 = field!(this, saved_).read();
+        if field!(this, has_saved_).read() {
             field!(this, has_saved_).write(false);
         } else {
             let mut x: f64 = 0_f64;
@@ -3290,11 +3290,11 @@ impl std_normal_distribution_float__param_type {
     }
     pub fn mean(this: LvalueRef<Const<Self>>) -> f32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.mean_);
+        return field!(this, mean_).read();
     }
     pub fn stddev(this: LvalueRef<Const<Self>>) -> f32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.stddev_);
+        return field!(this, stddev_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -3359,8 +3359,8 @@ impl std_normal_distribution_float_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut result: f32 = this.with(|__s| __s.saved_);
-        if this.with(|__s| __s.has_saved_) {
+        let mut result: f32 = field!(this, saved_).read();
+        if field!(this, has_saved_).read() {
             field!(this, has_saved_).write(false);
         } else {
             let mut x: f32 = 0_f32;
@@ -3398,8 +3398,8 @@ impl std_normal_distribution_float_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut result: f32 = this.with(|__s| __s.saved_);
-        if this.with(|__s| __s.has_saved_) {
+        let mut result: f32 = field!(this, saved_).read();
+        if field!(this, has_saved_).read() {
             field!(this, has_saved_).write(false);
         } else {
             let mut x: f32 = 0_f32;
@@ -3437,8 +3437,8 @@ impl std_normal_distribution_float_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut result: f32 = this.with(|__s| __s.saved_);
-        if this.with(|__s| __s.has_saved_) {
+        let mut result: f32 = field!(this, saved_).read();
+        if field!(this, has_saved_).read() {
             field!(this, has_saved_).write(false);
         } else {
             let mut x: f32 = 0_f32;
@@ -3487,11 +3487,11 @@ impl std_lognormal_distribution___param_type {
     }
     pub fn m(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.m_);
+        return field!(this, m_).read();
     }
     pub fn s(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.s_);
+        return field!(this, s_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -3591,11 +3591,11 @@ impl std_gamma_distribution___param_type {
     }
     pub fn alpha(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.alpha_);
+        return field!(this, alpha_).read();
     }
     pub fn beta(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.beta_);
+        return field!(this, beta_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -3869,7 +3869,7 @@ impl std_chi_squared_distribution___param_type {
     }
     pub fn n(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.n_);
+        return field!(this, n_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4023,11 +4023,11 @@ impl std_cauchy_distribution___param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4150,11 +4150,11 @@ impl std_fisher_f_distribution___param_type {
     }
     pub fn m(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.m_);
+        return field!(this, m_).read();
     }
     pub fn n(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.n_);
+        return field!(this, n_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4387,7 +4387,7 @@ impl std_student_t_distribution___param_type {
     }
     pub fn n(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.n_);
+        return field!(this, n_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4566,11 +4566,11 @@ impl std_weibull_distribution___param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4693,11 +4693,11 @@ impl std_extreme_value_distribution___param_type {
     }
     pub fn a(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a_);
+        return field!(this, a_).read();
     }
     pub fn b(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.b_);
+        return field!(this, b_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4814,7 +4814,7 @@ impl std_geometric_distribution___param_type {
     }
     pub fn p(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.p_);
+        return field!(this, p_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -4952,7 +4952,7 @@ impl std_poisson_distribution___param_type {
     }
     pub fn mean(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.mean_);
+        return field!(this, mean_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -5277,11 +5277,11 @@ impl std_binomial_distribution___param_type {
     }
     pub fn t(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.t_);
+        return field!(this, t_).read();
     }
     pub fn p(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.p_);
+        return field!(this, p_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -5485,11 +5485,11 @@ impl std_negative_binomial_distribution___param_type {
     }
     pub fn k(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.k_);
+        return field!(this, k_).read();
     }
     pub fn p(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.p_);
+        return field!(this, p_).read();
     }
 }
 #[derive(TypeTraits)]

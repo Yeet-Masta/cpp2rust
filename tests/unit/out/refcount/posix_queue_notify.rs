@@ -189,7 +189,7 @@ pub fn pthread_sigmask_5(
         let (__mask, __error) = libcc2rs::signal_mask(
             (if !(set).is_null() { how } else { -1_i32 }),
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),
@@ -221,26 +221,26 @@ pub fn sigtimedwait_7(
     mut time: Ptr<libcc2rs::Timespec>,
 ) -> i32 {
     if ((!(time).is_null())
-        && ((time.with(|__s| __s.tv_sec) < (0 as ::libc::time_t))
-            || (time.with(|__s| __s.tv_nsec) < 0_i64)
-            || (time.with(|__s| __s.tv_nsec) >= 1000000000_i64)))
+        && ((field!(time, tv_sec).read() < (0 as ::libc::time_t))
+            || (field!(time, tv_nsec).read() < 0_i64)
+            || (field!(time, tv_nsec).read() >= 1000000000_i64)))
     {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
     let f: Value<Box<[i64]>> = Rc::new(RefCell::new((0..8).map(|_| 0_i64).collect::<Box<[i64]>>()));
     let mut sig: i32 = {
-        let mut __tmp_0 = { (array_elem!(set, __val, 0).read()) };
+        let mut __tmp_0 = { array_elem!(set, __val, 0).read() };
         let mut __tmp_1 = {
             (if !(time).is_null() {
-                time.with(|__s| __s.tv_sec)
+                field!(time, tv_sec).read()
             } else {
                 (-1_i32 as ::libc::time_t)
             } as i64)
         };
         let mut __tmp_2 = {
             if !(time).is_null() {
-                time.with(|__s| __s.tv_nsec)
+                field!(time, tv_nsec).read()
             } else {
                 0_i64
             }
@@ -295,21 +295,24 @@ pub fn __cpp2rust_wait_for_message_10(mut arg: AnyPtr) -> AnyPtr {
     let queue: Value<libcc2rs::Pollfd> = Rc::new(RefCell::new(
         ({
             let mut __record: libcc2rs::Pollfd = Default::default();
-            __record.fd = event.with(|__s| __s.__queue);
+            __record.fd = field!(event, __queue).read();
             __record.events = 1_i16;
             __record
         }),
     ));
-    'loop_: while ((!(event.with(|__s| __s.__is_cancelled) != 0))
+    'loop_: while ((!(field!(event, __is_cancelled).read() != 0))
         && (libcc2rs::c_poll((queue.as_pointer()), (1 as ::libc::nfds_t), (10)) == 0))
     {}
-    if !(event.with(|__s| __s.__is_cancelled) != 0) {
+    if !(field!(event, __is_cancelled).read() != 0) {
         __cpp2rust_queue_event_9
             .with(|rc| *rc.borrow_mut() = Ptr::<__cpp2rust_queue_event>::null());
         ({
-            event
-                .with(|__s| __s.__event._sigev_un._sigev_thread._function.clone())
-                .call(event.with(|__s| __s.__event.sigev_value.clone()))
+            field!(
+                field!(field!(field!(event, __event), _sigev_un), _sigev_thread),
+                _function
+            )
+            .cloned()
+            .call(field!(field!(event, __event), sigev_value).cloned())
         });
     }
     libcc2rs::c_free(((event).to_any()));
@@ -331,11 +334,11 @@ pub fn mq_notify_11(mut queue: i32, mut event: Ptr<sigevent>) -> i32 {
     if !(!(event).is_null()) {
         return libcc2rs::c_mq_notify((queue), (-1_i32), (0), (0_u64));
     }
-    if (event.with(|__s| __s.sigev_notify) != (2_i32)) {
+    if (field!(event, sigev_notify).read() != (2_i32)) {
         return libcc2rs::c_mq_notify(
             (queue),
-            (event.with(|__s| __s.sigev_notify)),
-            (event.with(|__s| __s.sigev_signo)),
+            (field!(event, sigev_notify).read()),
+            (field!(event, sigev_signo).read()),
             ((sigval::sival_ptr(field_ptr!(event, sigev_value)).read()).to_int() as u64),
         );
     }

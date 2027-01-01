@@ -32,7 +32,7 @@ pub struct Meters {
 impl Meters {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
 }
 #[derive(TypeTraits)]
@@ -47,7 +47,7 @@ pub struct Label {
 impl Label {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Const<Celsius>>) {
         let c = c.const_cast();
-        field!(this, id).write(c.with(|__s| __s.degrees));
+        field!(this, id).write(field!(c, degrees).read());
     }
 }
 #[derive(TypeTraits)]
@@ -65,11 +65,11 @@ impl Owner {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Const<Celsius>>) {
         let c = c.const_cast();
         field!(this, taken).write(0);
-        field!(this, copied).write(c.with(|__s| __s.degrees));
+        field!(this, copied).write(field!(c, degrees).read());
     }
     pub fn constructor_2(this: Ptr<Self>, c: RvalueRef<Celsius>) {
         let c = c.as_pointer();
-        field!(this, taken).write(c.with(|__s| __s.degrees));
+        field!(this, taken).write(field!(c, degrees).read());
         field!(this, copied).write(0);
     }
 }
@@ -152,14 +152,14 @@ pub struct Observer {
 impl Observer {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Counter>) {
         let c = c.as_pointer();
-        field!(this, seen).write(c.with(|__s| __s.hits));
+        field!(this, seen).write(field!(c, hits).read());
         field!(c, hits).with_mut(|__v| __v.postfix_inc());
     }
 }
 impl Tag_ {
     pub fn constructor_1_1(this: Ptr<Self>, u: LvalueRef<Const<Celsius>>) {
         let u = u.const_cast();
-        field!(this, code).write((u.with(|__s| __s.degrees) + 100));
+        field!(this, code).write((field!(u, degrees).read() + 100));
     }
 }
 #[derive(TypeTraits)]
@@ -183,7 +183,7 @@ pub struct Name {
 impl Name {
     pub fn constructor_1(this: Ptr<Self>, mut s: Ptr<i8>) {
         field!(this, len).write(0);
-        'loop_: while ((elem!(s, this.with(|__s| __s.len)).read()) != 0) {
+        'loop_: while ((elem!(s, field!(this, len).read()).read()) != 0) {
             field!(this, len).with_mut(|__v| {
                 __v.prefix_inc();
             });

@@ -107,7 +107,7 @@ impl P {
     }
     pub fn len(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (((this.with(|__s| __s.x) as usize)
+        return (((field!(this, x).read() as usize)
             .wrapping_add((((*this.upgrade().deref()).n).len() - 1))) as i32);
     }
 }
@@ -120,7 +120,7 @@ impl Destructible for P {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
             };
             {
-                let mut __tmp_0 = { this.with(|__s| __s.x) };
+                let mut __tmp_0 = { field!(this, x).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
             }
         };
@@ -259,7 +259,7 @@ impl Opt {
 impl Destructible for Opt {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if this.with(|__s| __s.has) {
+        if field!(this, has).read() {
             ({
                 <P as Destructible>::destroy(LvalueRef::bind(
                     (anon_0::val(field_ptr!(this, anon_0))).clone(),
@@ -494,7 +494,7 @@ fn main_0() -> i32 {
                 });
             };
             {
-                let mut __tmp_22 = { q.with(|__s| __s.x) };
+                let mut __tmp_22 = { field!(q, x).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_22)));
             }
         };
@@ -514,8 +514,11 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 },
                 {
-                    ({ Opt::operator_arrow(LvalueRef::bind(r.as_pointer())) })
-                        .with(|__s| __s.n.clone())
+                    field!(
+                        ({ Opt::operator_arrow(LvalueRef::bind(r.as_pointer()),) }),
+                        n
+                    )
+                    .cloned()
                 },
             ) {
                 (__tmp_24, mut __tmp_26) => {

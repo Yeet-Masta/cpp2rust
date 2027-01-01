@@ -21,7 +21,7 @@ impl Destructible for G {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        printf!(b"~%s\n", this.with(|__s| __s.n.clone()));
+        printf!(b"~%s\n", field!(this, n).cloned());
     }
 }
 #[derive(TypeTraits)]
@@ -110,7 +110,7 @@ impl Base {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Base>>) {
         let o = o.const_cast();
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
-        field!(this, v).write((o.with(|__s| __s.v) + 100));
+        field!(this, v).write((field!(o, v).read() + 100));
         printf!(b"copy\n");
     }
 }
@@ -119,7 +119,7 @@ impl Destructible for Base {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         field!(this, __vptr).write(VPtr::new(&Base::__VTABLE_0));
-        printf!(b"~Base %d\n", this.with(|__s| __s.v));
+        printf!(b"~Base %d\n", field!(this, v).read());
     }
     fn delete_object(this: Ptr<Self>) {
         Self::delete_virtual(this)
@@ -251,7 +251,7 @@ impl Derived {
             }
         });
         field!(field!(this, __base), __vptr).write(VPtr::new(&Derived::__VTABLE_0));
-        field!(this, g).write(_a0.with(|__s| __s.g.clone()));
+        field!(this, g).write(field!(_a0, g).cloned());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -541,7 +541,7 @@ pub fn nested_3() {
                 printf!(
                     b"outer %d %d\n",
                     ({ Base::id_virtual(LvalueRef::bind((b).clone()),) }),
-                    b.with(|__s| __s.v)
+                    field!(b, v).read()
                 );
             } else {
                 unreachable!()
@@ -622,7 +622,7 @@ fn main_0() -> i32 {
                             printf!(
                                 b"base %d %d\n",
                                 ({ Base::id_virtual(LvalueRef::bind((b).clone()),) }),
-                                b.with(|__s| __s.v)
+                                field!(b, v).read()
                             );
                         } else if let Some(__thrown) = __caught.get::<Ptr<Ptr<i8>>>("PKc") {
                             let mut s: Ptr<i8> = (__thrown.read());
@@ -635,7 +635,7 @@ fn main_0() -> i32 {
                             printf!(
                                 b"ptr %d %d\n",
                                 ({ Base::id_virtual(LvalueRef::bind((p).clone()),) }),
-                                p.with(|__s| __s.v)
+                                field!(p, v).read()
                             );
                         } else if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                             let mut i: i32 = (__thrown.read());

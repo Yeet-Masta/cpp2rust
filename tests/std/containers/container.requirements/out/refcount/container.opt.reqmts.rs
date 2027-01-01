@@ -115,7 +115,7 @@ impl p4_less_than_comparable_elements_Key {
     ) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+        return ({ field!(this, v).read() } < { field!(o, v).read() });
     }
 }
 pub fn test_1() {
@@ -230,10 +230,10 @@ impl p4_user_three_way_elements_Version {
     ) -> libcc2rs::StrongOrdering {
         let this = this.const_cast();
         let o = o.const_cast();
-        if ({ this.with(|__s| __s.major) } < { o.with(|__s| __s.major) }) {
+        if ({ field!(this, major).read() } < { field!(o, major).read() }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
-        if ({ this.with(|__s| __s.major) } > { o.with(|__s| __s.major) }) {
+        if ({ field!(this, major).read() } > { field!(o, major).read() }) {
             return (*libcc2rs::strong_ordering_greater().upgrade().deref());
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -244,7 +244,7 @@ impl p4_user_three_way_elements_Version {
     ) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
+        return ({ field!(this, major).read() } == { field!(o, major).read() });
     }
 }
 pub fn test_2() {

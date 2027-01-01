@@ -27,7 +27,7 @@ fn main_0() -> i32 {
     let mut r: i32 = if c {
         { (*obj.borrow()).x }
     } else {
-        ptr.with(|__s| __s.x)
+        field!(ptr, x).read()
     };
     let mut p: Ptr<i32> = (field_ptr!(obj.as_pointer(), x));
     assert!((({ (p.read()) } + { r }) == 4));

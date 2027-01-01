@@ -19,13 +19,13 @@ pub struct Guard {
 impl Guard {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.digit) != 0);
+        return (field!(this, digit).read() != 0);
     }
 }
 impl Destructible for Guard {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"%d ", this.with(|__s| __s.digit));
+        printf!(b"%d ", field!(this, digit).read());
     }
 }
 pub fn step_0(i: LvalueRef<i32>) {

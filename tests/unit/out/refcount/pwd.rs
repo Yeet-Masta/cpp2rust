@@ -18,15 +18,15 @@ pub fn test_getpwuid_0() {
         }
     };
     assert!((!((pw).is_null())));
-    assert!(({ pw.with(|__s| __s.pw_uid) } == { nix::unistd::geteuid().as_raw() }));
+    assert!(({ field!(pw, pw_uid).read() } == { nix::unistd::geteuid().as_raw() }));
     assert!(
-        ((pw.with(|__s| __s.pw_name.clone()))
+        ((field!(pw, pw_name).cloned())
             .to_c_string_iterator()
             .count()
             > 0_usize)
     );
-    assert!((!((pw.with(|__s| __s.pw_dir.clone())).is_null())));
-    printf!(b"%s\n", pw.with(|__s| __s.pw_name.clone()));
+    assert!((!((field!(pw, pw_dir).cloned()).is_null())));
+    printf!(b"%s\n", field!(pw, pw_name).cloned());
 }
 pub fn test_getpwuid_missing_1() {
     libcc2rs::cpp2rust_errno().write(0);
@@ -80,7 +80,7 @@ pub fn test_getpwuid_r_2() {
     assert!(
         ({
             let mut __it1 = ({ (*pw.borrow()).pw_name.clone() }).to_c_string_iterator();
-            let mut __it2 = (pw2.with(|__s| __s.pw_name.clone())).to_c_string_iterator();
+            let mut __it2 = (field!(pw2, pw_name).cloned()).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();

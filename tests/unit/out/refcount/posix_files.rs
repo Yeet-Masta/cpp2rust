@@ -255,17 +255,17 @@ fn main_0() -> i32 {
     printf!(
         b"%ld %ld %ld %ld\n",
         ((field_ptr!(field_ptr!((st.as_pointer()), st_mtim), tv_sec).read()) as i64),
-        (field_ptr!((st.as_pointer()), st_mtim).with(|__s| __s.tv_nsec) as i64),
+        (field!(field_ptr!((st.as_pointer()), st_mtim), tv_nsec).read() as i64),
         ((field_ptr!(field_ptr!((st.as_pointer()), st_atim), tv_sec).read()) as i64),
-        (field_ptr!((st.as_pointer()), st_atim).with(|__s| __s.tv_nsec) as i64)
+        (field!(field_ptr!((st.as_pointer()), st_atim), tv_nsec).read() as i64)
     );
     field!(field_ptr!((st.as_pointer()), st_mtim), tv_nsec).write(7_i64);
     field!(field_ptr!((st.as_pointer()), st_mtim), tv_sec).with_mut(|__v| __v.postfix_inc());
     let mut pt: Ptr<libcc2rs::Timespec> = (field_ptr!((st.as_pointer()), st_mtim));
     printf!(
         b"%ld %ld\n",
-        (pt.with(|__s| __s.tv_nsec) as i64),
-        (pt.with(|__s| __s.tv_sec) as i64)
+        (field!(pt, tv_nsec).read() as i64),
+        (field!(pt, tv_sec).read() as i64)
     );
     printf!(
         b"%d %d %d\n",

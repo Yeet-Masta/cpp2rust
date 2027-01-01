@@ -127,7 +127,7 @@ impl std___unique_ptr_data_A_ptr__std_default_delete_A___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<A>) {
         let this = this.as_pointer();
-        let mut old: Ptr<A> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<A> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -263,19 +263,19 @@ impl std_unique_ptr_A__std_default_delete_A__ {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<A> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+        return LvalueRef::bind(field!(field!(this, data_), pointer_).cloned());
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<A> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.data_.pointer_.clone())).is_null());
+        return !((field!(field!(this, data_), pointer_).cloned()).is_null());
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<A> {
         let this = this.as_pointer();
-        let mut p: Ptr<A> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<A> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<A>::null());
         return p;
     }
@@ -303,11 +303,11 @@ impl std_unique_ptr_A__std_default_delete_A__ {
 impl Destructible for std_unique_ptr_A__std_default_delete_A__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -334,11 +334,11 @@ pub struct std_unique_ptr_B__std_default_delete_B__ {
 impl std_unique_ptr_B__std_default_delete_B__ {
     pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<B> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<B> {
         let this = this.as_pointer();
-        let mut p: Ptr<B> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<B> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<B>::null());
         return p;
     }
@@ -346,11 +346,11 @@ impl std_unique_ptr_B__std_default_delete_B__ {
 impl Destructible for std_unique_ptr_B__std_default_delete_B__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_B_ptr__std_default_delete_B___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -377,7 +377,7 @@ pub struct std_unique_ptr_C__std_default_delete_C__ {
 impl std_unique_ptr_C__std_default_delete_C__ {
     pub fn release(this: LvalueRef<Self>) -> Ptr<C> {
         let this = this.as_pointer();
-        let mut p: Ptr<C> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<C> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<C>::null());
         return p;
     }
@@ -385,11 +385,11 @@ impl std_unique_ptr_C__std_default_delete_C__ {
 impl Destructible for std_unique_ptr_C__std_default_delete_C__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_C_ptr__std_default_delete_C___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -538,7 +538,7 @@ impl A {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<A>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&A::__VTABLE_0));
-        field!(this, k).write(_a0.with(|__s| __s.k));
+        field!(this, k).write(field!(_a0, k).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&A::__VTABLE_0));
@@ -786,7 +786,7 @@ impl C {
     }
     pub fn who(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
-        __return .write ( { temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"C" ) ).to_c_bytes(); __s.extend_from_slice((&(*temporary!(__tmp_2 = Rc::new(RefCell::new((this .with(|__s| __s . n ) ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()) )); __s} } ) ;
+        __return .write ( { temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"C" ) ).to_c_bytes(); __s.extend_from_slice((&(*temporary!(__tmp_2 = Rc::new(RefCell::new((field!(this , n).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()) )); __s} } ) ;
         return;
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<C>>) {
@@ -796,7 +796,7 @@ impl C {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&C::__VTABLE_0));
-        field!(this, n).write(_a0.with(|__s| __s.n));
+        field!(this, n).write(field!(_a0, n).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<C>) {
         let _a0 = _a0.as_pointer();
@@ -947,12 +947,15 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%d\n",
-        ({
-            std_unique_ptr_A__std_default_delete_A__::operator_arrow(LvalueRef::bind(
-                (v).element((0_usize)),
-            ))
-        })
-        .with(|__s| __s.k)
+        field!(
+            ({
+                std_unique_ptr_A__std_default_delete_A__::operator_arrow(LvalueRef::bind(
+                    (v).element((0_usize)),
+                ))
+            }),
+            k
+        )
+        .read()
     );
     object!(p, std_unique_ptr_A__std_default_delete_A__::constructor_3_1(({ let __p = Ptr::alloc(<B  as ZeroInitialization>::zero_init()); { temporary!(__tmp_9: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));B::constructor_1(__p.clone(), ParameterObject::bind(temporary!(__tmp_9 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"x" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) } ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));

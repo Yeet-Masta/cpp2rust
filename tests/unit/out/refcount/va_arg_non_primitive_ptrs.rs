@@ -41,7 +41,7 @@ pub fn dispatch_0(option: i32, __args: Box<[VaArg]>) -> i32 {
             }
             __v if __v == (opt_OPT_NODE as i32) => {
                 let mut n: Ptr<node> = (*ap.borrow_mut()).arg::<Ptr<node>>();
-                result = n.with(|__s| __s.data);
+                result = field!(n, data).read();
                 break 'switch;
             }
             __v if __v == (opt_OPT_NODE_OUT as i32) => {

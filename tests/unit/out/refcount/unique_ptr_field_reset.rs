@@ -54,7 +54,7 @@ impl std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
-        let mut old: Ptr<Data> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<Data> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -123,11 +123,11 @@ impl std_unique_ptr_Data__std_default_delete_Data__ {
     }
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<Data> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<Data> {
         let this = this.as_pointer();
-        let mut p: Ptr<Data> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<Data> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<Data>::null());
         return p;
     }
@@ -144,11 +144,11 @@ impl std_unique_ptr_Data__std_default_delete_Data__ {
 impl Destructible for std_unique_ptr_Data__std_default_delete_Data__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Data_ptr__std_default_delete_Data___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -238,26 +238,32 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (({
-            std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
-                field_ptr!(h.as_pointer(), data),
-            ))
-        })
-        .with(|__s| __s.v)
+        (field!(
+            ({
+                std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
+                    field_ptr!(h.as_pointer(), data),
+                ))
+            }),
+            v
+        )
+        .read()
             == 3)
     );
     ({ Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 })) });
     assert!(
-        (({
-            std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
-                field_ptr!(hp, data),
-            ))
-        })
-        .with(|__s| __s.v)
+        (field!(
+            ({
+                std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
+                    field_ptr!(hp, data),
+                ))
+            }),
+            v
+        )
+        .read()
             == 4)
     );
     {
-        let __rhs = hp.with(|__s| __s.n);
+        let __rhs = field!(hp, n).read();
         field!(
             ({
                 std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
@@ -269,12 +275,15 @@ fn main_0() -> i32 {
         .with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        (({
-            std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
-                field_ptr!(h.as_pointer(), data),
-            ))
-        })
-        .with(|__s| __s.v)
+        (field!(
+            ({
+                std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
+                    field_ptr!(h.as_pointer(), data),
+                ))
+            }),
+            v
+        )
+        .read()
             == 5)
     );
     ({
@@ -285,12 +294,15 @@ fn main_0() -> i32 {
     });
     assert!(
         ((trace_0.with(|rc| *rc.borrow()) == 12)
-            && (({
-                std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
-                    field_ptr!(h.as_pointer(), data),
-                ))
-            })
-            .with(|__s| __s.v)
+            && (field!(
+                ({
+                    std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(
+                        field_ptr!(h.as_pointer(), data),
+                    ))
+                }),
+                v
+            )
+            .read()
                 == 6))
     );
     return 0;

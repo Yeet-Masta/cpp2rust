@@ -66,7 +66,7 @@ impl ordering_Key {
     pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<ordering_Key>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+        return ({ field!(this, v).read() } < { field!(o, v).read() });
     }
 }
 pub fn test_1() {

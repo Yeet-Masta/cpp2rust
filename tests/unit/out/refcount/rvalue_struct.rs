@@ -30,8 +30,8 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s1, S::constructor_1(1, 2));
     let s2: Ptr<S> = s1.as_pointer();
-    assert!((s2.with(|__s| __s.a) == 1));
-    assert!((s2.with(|__s| __s.b) == 2));
+    assert!((field!(s2, a).read() == 1));
+    assert!((field!(s2, b).read() == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

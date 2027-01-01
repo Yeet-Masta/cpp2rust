@@ -37,7 +37,7 @@ pub fn lazy_4(mut x: i32) -> i32 {
 }
 pub fn by_ref_5(b: LvalueRef<Const<Bar>>) -> i32 {
     let b = b.const_cast();
-    return b.with(|__s| __s.v);
+    return field!(b, v).read();
 }
 thread_local!(
     pub static global_bar_6: Value<Bar> = Rc::new(RefCell::new({
@@ -48,7 +48,7 @@ thread_local!(
 );
 pub fn by_global_ref_7(b: LvalueRef<Const<Bar>>) -> i32 {
     let b = b.const_cast();
-    return b.with(|__s| __s.v);
+    return field!(b, v).read();
 }
 pub fn shifted_8(mut x: i32, mut y: i32) -> i32 {
     return (x + y);
@@ -85,7 +85,11 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (temporary!(__tmp_0, Bar::constructor_1(__tmp_0.as_pointer(), 2)).with(|__s| __s.v)
+            (field!(
+                temporary!(__tmp_0, Bar::constructor_1(__tmp_0.as_pointer(), 2)),
+                v
+            )
+            .read()
                 == 2)
         )
     };

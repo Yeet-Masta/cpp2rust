@@ -136,7 +136,7 @@ pub fn if_nameindex_2() -> Ptr<if_nameindex> {
                 let __rhs = libcc2rs::interface_at((i));
                 field!(elem!(names, i), if_index).write(__rhs);
                 ({
-                    if_indextoname_foreign(elem!(names, i).with(|__s| __s.if_index), name.decay())
+                    if_indextoname_foreign(field!(elem!(names, i), if_index).read(), name.decay())
                 });
                 let __rhs = libcc2rs::c_strdup((name.decay()));
                 field!(elem!(names, i), if_name).write(__rhs);
@@ -149,9 +149,9 @@ pub fn if_nameindex_2() -> Ptr<if_nameindex> {
 pub fn if_freenameindex_3(mut names: Ptr<if_nameindex>) {
     {
         let mut name: Ptr<if_nameindex> = (names).clone();
-        'loop_: while !(name.with(|__s| __s.if_name.clone())).is_null() {
+        'loop_: while !(field!(name, if_name).cloned()).is_null() {
             'for_body: {
-                libcc2rs::c_free(((name.with(|__s| __s.if_name.clone())).to_any()));
+                libcc2rs::c_free(((field!(name, if_name).cloned()).to_any()));
             }
             name.prefix_inc();
         }
@@ -172,14 +172,14 @@ pub struct wordexp_t {
 pub fn wordfree_4(mut result: Ptr<wordexp_t>) {
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((!(result.with(|__s| __s.we_wordv.clone())).is_null())
-            && ({ i } < { result.with(|__s| __s.we_wordc) }))
+        'loop_: while ((!(field!(result, we_wordv).cloned()).is_null())
+            && ({ i } < { field!(result, we_wordc).read() }))
         {
             'for_body: {
                 libcc2rs::c_free(
                     ((elem!(
-                        result.with(|__s| __s.we_wordv.clone()),
-                        (result.with(|__s| __s.we_offs)).wrapping_add(i)
+                        field!(result, we_wordv).cloned(),
+                        (field!(result, we_offs).read()).wrapping_add(i)
                     )
                     .read())
                     .to_any()),
@@ -188,7 +188,7 @@ pub fn wordfree_4(mut result: Ptr<wordexp_t>) {
             i.prefix_inc();
         }
     }
-    libcc2rs::c_free(((result.with(|__s| __s.we_wordv.clone())).to_any()));
+    libcc2rs::c_free(((field!(result, we_wordv).cloned()).to_any()));
     field!(result, we_wordv).write(Ptr::<Ptr<i8>>::null());
     field!(result, we_wordc).write(0_usize);
 }
@@ -209,22 +209,22 @@ pub fn wordexp_5(mut words: Ptr<i8>, mut result: Ptr<wordexp_t>, mut flags: i32)
     }
     let mut word: Ptr<i8> = libcc2rs::c_next_word();
     let mut used: usize =
-        (result.with(|__s| __s.we_offs)).wrapping_add(result.with(|__s| __s.we_wordc));
-    if !(!(result.with(|__s| __s.we_wordv.clone())).is_null()) {
+        (field!(result, we_offs).read()).wrapping_add(field!(result, we_wordc).read());
+    if !(!(field!(result, we_wordv).cloned()).is_null()) {
         let __rhs = libcc2rs::c_calloc(((used).wrapping_add(1_usize)), (8usize))
             .reinterpret_cast::<Ptr<i8>>();
         field!(result, we_wordv).write(__rhs);
     }
     'loop_: while !(word).is_null() {
         let __rhs = libcc2rs::c_realloc(
-            ((result.with(|__s| __s.we_wordv.clone())).to_any()),
+            ((field!(result, we_wordv).cloned()).to_any()),
             ((((used).wrapping_add(2_usize)) as u64).wrapping_mul((8usize as u64)) as usize),
         )
         .reinterpret_cast::<Ptr<i8>>();
         field!(result, we_wordv).write(__rhs);
         let __rhs = libcc2rs::c_strdup(((word).clone()));
-        elem!(result.with(|__s| __s.we_wordv.clone()), used.postfix_inc()).write(__rhs);
-        elem!(result.with(|__s| __s.we_wordv.clone()), used).write(Ptr::<i8>::null());
+        elem!(field!(result, we_wordv).cloned(), used.postfix_inc()).write(__rhs);
+        elem!(field!(result, we_wordv).cloned(), used).write(Ptr::<i8>::null());
         field!(result, we_wordc).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -244,10 +244,10 @@ fn main_0() -> i32 {
     let mut conv: Ptr<lconv> = ({ localeconv_0() });
     printf!(
         b"[%s] [%s] [%s] %d\n",
-        conv.with(|__s| __s.decimal_point.clone()),
-        conv.with(|__s| __s.thousands_sep.clone()),
-        conv.with(|__s| __s.currency_symbol.clone()),
-        (((conv.with(|__s| __s.frac_digits) as i32) == 127) as i32)
+        field!(conv, decimal_point).cloned(),
+        field!(conv, thousands_sep).cloned(),
+        field!(conv, currency_symbol).cloned(),
+        (((field!(conv, frac_digits).read() as i32) == 127) as i32)
     );
     let mut c: Ptr<CLocale> = libcc2rs::c_newlocale(
         ((((((((((((1 << 0) | (1 << 1)) | (1 << 2)) | (1 << 3)) | (1 << 4)) | (1 << 5))
@@ -430,12 +430,12 @@ fn main_0() -> i32 {
     let mut loop_: i32 = 0;
     {
         let mut i: Ptr<if_nameindex> = (list).clone();
-        'loop_: while ((i.with(|__s| __s.if_index) != 0)
-            || (!(i.with(|__s| __s.if_name.clone())).is_null()))
+        'loop_: while ((field!(i, if_index).read() != 0)
+            || (!(field!(i, if_name).cloned()).is_null()))
         {
             'for_body: {
                 loop_ |= (!({
-                    let mut __it1 = (i.with(|__s| __s.if_name.clone())).to_c_string_iterator();
+                    let mut __it1 = (field!(i, if_name).cloned()).to_c_string_iterator();
                     let mut __it2 = (Ptr::<i8>::from_string_literal(b"lo")).to_c_string_iterator();
                     loop {
                         let __c1 = __it1.next();

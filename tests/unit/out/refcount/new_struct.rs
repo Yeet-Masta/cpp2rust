@@ -37,7 +37,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut p: Ptr<Pair> = Ptr::alloc(Pair { x: 1, y: 2 });
-    let mut out: i32 = ({ p.with(|__s| __s.x) } + { p.with(|__s| __s.y) });
+    let mut out: i32 = ({ field!(p, x).read() } + { field!(p, y).read() });
     p.delete();
     assert!((out == 3));
     let mut t: Triple = Triple {
@@ -53,9 +53,9 @@ fn main_0() -> i32 {
         b: 3,
         p: <Pair>::default(),
     });
-    assert!((q.with(|__s| __s.a) == 2));
-    assert!((q.with(|__s| __s.b) == 3));
-    assert!(((q.with(|__s| __s.p.x) == 0) && (q.with(|__s| __s.p.y) == 0)));
+    assert!((field!(q, a).read() == 2));
+    assert!((field!(q, b).read() == 3));
+    assert!(((field!(field!(q, p), x).read() == 0) && (field!(field!(q, p), y).read() == 0)));
     q.delete();
     return 0;
 }

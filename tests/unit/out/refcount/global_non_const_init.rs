@@ -175,12 +175,7 @@ fn main_0() -> i32 {
     assert!((({ local_static_12() }) == 7));
     field!(({ Singleton::instance() }).as_pointer(), hits).with_mut(|__v| __v.postfix_inc());
     field!(({ Singleton::instance() }).as_pointer(), hits).with_mut(|__v| __v.postfix_inc());
-    assert!(
-        (({ Singleton::instance() })
-            .as_pointer()
-            .with(|__s| __s.hits)
-            == 2)
-    );
+    assert!((field!(({ Singleton::instance() }).as_pointer(), hits).read() == 2));
     assert!(
         ((({ Singleton::instance() }).as_pointer()) == (({ Singleton::instance() }).as_pointer()))
     );

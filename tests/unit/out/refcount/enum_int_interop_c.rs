@@ -212,7 +212,7 @@ fn main_0() -> i32 {
     let mut pp: Ptr<Ptr<i8>> = (names.decay().offset((idx) as isize));
     assert!((((elem!((pp.read()), 0).read()) as i32) == ('g' as i32)));
     let mut pe: Ptr<Entry_> = (entries_3.with(|v| v.decay()).offset((idx) as isize));
-    assert!(((pe.with(|__s| __s.opt) as u32) == ((Option__OPT_A as i32) as u32)));
+    assert!(((field!(pe, opt).read() as u32) == ((Option__OPT_A as i32) as u32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

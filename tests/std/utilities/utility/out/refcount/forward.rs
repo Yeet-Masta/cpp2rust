@@ -48,8 +48,8 @@ pub fn test_1() {
         }));
     CxxVector::push_back((&mut points), ({ (*element.borrow()) }));
     assert!(
-        (((points).element((0_usize)).with(|__s| __s.x) == 5)
-            && ((points).element((0_usize)).with(|__s| __s.y) == 6))
+        ((field!((points).element((0_usize)), x).read() == 5)
+            && (field!((points).element((0_usize)), y).read() == 6))
     );
     assert!((({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6)));
 }
@@ -65,7 +65,7 @@ impl p10_move_constructor_A {
     }
     pub fn constructor_2(this: Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write(field!(other, value).read());
         field!(other, value).write(0);
     }
 }
@@ -82,7 +82,7 @@ pub fn test_2() {
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
     CxxVector::push_back((&mut values), (element.as_pointer()).bind_rvalue());
-    assert!(((values).element((0_usize)).with(|__s| __s.value) == 2));
+    assert!((field!((values).element((0_usize)), value).read() == 2));
     assert!(({ (*element.borrow()).value } == 0));
 }
 pub fn main() {

@@ -43,7 +43,7 @@ pub struct std_chrono_duration_long__std_ratio_1__1000000000__ {
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
     pub fn operator_add_assign(
         this: LvalueRef<Self>,
@@ -52,7 +52,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            let __rhs = other.with(|__s| __s.count_);
+            let __rhs = field!(other, count_).read();
             field!(this, count_).with_mut(|__v| *__v = *__v + __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -121,7 +121,7 @@ pub struct std_chrono_duration_long__std_ratio_1__1000__ {
 impl std_chrono_duration_long__std_ratio_1__1000__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
     pub fn zero() -> std_chrono_duration_long__std_ratio_1__1000__ {
         return {
@@ -193,7 +193,7 @@ pub struct std_chrono_duration_long__std_ratio_1__1__ {
 impl std_chrono_duration_long__std_ratio_1__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
     pub fn operator_inc_9(
         this: LvalueRef<Self>,
@@ -290,7 +290,7 @@ pub struct std_chrono_duration_long__std_ratio_60__1__ {
 impl std_chrono_duration_long__std_ratio_60__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
     pub fn operator_rem_assign_18_long(
         this: LvalueRef<Self>,
@@ -299,7 +299,7 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            let __rhs = other.with(|__s| __s.count_);
+            let __rhs = field!(other, count_).read();
             field!(this, count_).with_mut(|__v| *__v = *__v % __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -330,7 +330,7 @@ pub struct std_chrono_duration_long__std_ratio_3600__1__ {
 impl std_chrono_duration_long__std_ratio_3600__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
 }
 impl std_chrono_duration_long__std_ratio_86400__1__ {
@@ -364,7 +364,7 @@ pub struct std_chrono_duration_long__std_ratio_86400__1__ {
 impl std_chrono_duration_long__std_ratio_86400__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
     pub fn operator_add_assign(
         this: LvalueRef<Self>,
@@ -373,7 +373,7 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            let __rhs = other.with(|__s| __s.count_);
+            let __rhs = field!(other, count_).read();
             field!(this, count_).with_mut(|__v| *__v = *__v + __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -421,7 +421,7 @@ pub struct std_chrono_duration_long__std_ratio_31556952__1__ {
 impl std_chrono_duration_long__std_ratio_31556952__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
 }
 impl std_chrono_duration_long__std_ratio_2629746__1__ {
@@ -449,7 +449,7 @@ pub struct std_chrono_duration_long__std_ratio_2629746__1__ {
 impl std_chrono_duration_long__std_ratio_2629746__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
 }
 impl std_chrono_duration_long_double__std_ratio_1__1__ {
@@ -472,7 +472,7 @@ pub struct std_chrono_duration_long_double__std_ratio_1__1__ {
 impl std_chrono_duration_long_double__std_ratio_1__1__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
 }
 impl std_chrono_duration_double__std_ratio_1__1000__ {
@@ -503,7 +503,7 @@ pub struct std_chrono_duration_double__std_ratio_1__1000__ {
 impl std_chrono_duration_double__std_ratio_1__1000__ {
     pub fn count(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -518,7 +518,7 @@ pub struct std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_lo
     #[byte_size(8)]
     since_epoch_: std_chrono_duration_long__std_ratio_1__1000000000__,
 }
-impl std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ { pub  fn constructor_2(this: Ptr<Self>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) { let d = d.const_cast(); field!(this, since_epoch_).write(d.read() ); } pub fn time_since_epoch ( this: LvalueRef<Const<Self>> , ) -> std_chrono_duration_long__std_ratio_1__1000000000__ { let this = this.const_cast(); return this .with(|__s| __s . since_epoch_ ) ;
+impl std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ { pub  fn constructor_2(this: Ptr<Self>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) { let d = d.const_cast(); field!(this, since_epoch_).write(d.read() ); } pub fn time_since_epoch ( this: LvalueRef<Const<Self>> , ) -> std_chrono_duration_long__std_ratio_1__1000000000__ { let this = this.const_cast(); return field!(this , since_epoch_).read() ;
 } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -547,7 +547,7 @@ impl std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__st
         this: LvalueRef<Const<Self>>,
     ) -> std_chrono_duration_long__std_ratio_1__1__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.since_epoch_);
+        return field!(this, since_epoch_).read();
     }
     pub fn min()
     -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___
@@ -604,7 +604,7 @@ impl
         this: LvalueRef<Const<Self>>,
     ) -> std_chrono_duration_long__std_ratio_86400__1__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.since_epoch_);
+        return field!(this, since_epoch_).read();
     }    pub fn operator_add_assign ( this: LvalueRef<Self> , d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__ >>, ) -> LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >{
         let this = this.as_pointer();
         let d = d.const_cast();
@@ -639,7 +639,7 @@ impl std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_rat
         this: LvalueRef<Const<Self>>,
     ) -> std_chrono_duration_long__std_ratio_86400__1__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.since_epoch_);
+        return field!(this, since_epoch_).read();
     }
 }
 #[derive(TypeTraits)]
@@ -2379,12 +2379,12 @@ impl std_chrono_day {
     }
     pub fn to_u32(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) as u32);
+        return (field!(this, value_).read() as u32);
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.value_) as i32) >= 1)
-            && ((this.with(|__s| __s.value_) as i32) <= 31);
+        return ((field!(this, value_).read() as i32) >= 1)
+            && ((field!(this, value_).read() as i32) <= 31);
     }
     pub fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
         let this = this.as_pointer();
@@ -2480,7 +2480,7 @@ impl std_chrono_day {
         let n = n.const_cast();
         let __rhs = ({
             std_chrono_day::__add(
-                (this.with(|__s| __s.value_) as u32),
+                (field!(this, value_).read() as u32),
                 ({
                     std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                         (n).clone(),
@@ -2499,7 +2499,7 @@ impl std_chrono_day {
         let n = n.const_cast();
         let __rhs = ({
             std_chrono_day::__add(
-                (this.with(|__s| __s.value_) as u32),
+                (field!(this, value_).read() as u32),
                 -({
                     std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                         (n).clone(),
@@ -2516,8 +2516,8 @@ impl std_chrono_day {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ (this.with(|__s| __s.value_) as i32) } == {
-            (other.with(|__s| __s.value_) as i32)
+        return ({ (field!(this, value_).read() as i32) } == {
+            (field!(other, value_).read() as i32)
         });
     }
     pub fn operator_cmp(
@@ -2527,8 +2527,8 @@ impl std_chrono_day {
         let this = this.const_cast();
         let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.value_) as i32),
-            &(other.with(|__s| __s.value_) as i32),
+            &(field!(this, value_).read() as i32),
+            &(field!(other, value_).read() as i32),
         ));
     }
     fn __add(mut value: u32, mut n: i64) -> u8 {
@@ -2551,12 +2551,12 @@ impl std_chrono_month {
     }
     pub fn to_u32(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) as u32);
+        return (field!(this, value_).read() as u32);
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.value_) as i32) >= 1)
-            && ((this.with(|__s| __s.value_) as i32) <= 12);
+        return ((field!(this, value_).read() as i32) >= 1)
+            && ((field!(this, value_).read() as i32) <= 12);
     }
     pub fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_chrono_month> {
         let this = this.as_pointer();
@@ -2652,7 +2652,7 @@ impl std_chrono_month {
         let n = n.const_cast();
         let __rhs = ({
             std_chrono_month::__add(
-                (this.with(|__s| __s.value_) as u32),
+                (field!(this, value_).read() as u32),
                 ({
                     std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
                         (n).clone(),
@@ -2671,7 +2671,7 @@ impl std_chrono_month {
         let n = n.const_cast();
         let __rhs = ({
             std_chrono_month::__add(
-                (this.with(|__s| __s.value_) as u32),
+                (field!(this, value_).read() as u32),
                 -({
                     std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
                         (n).clone(),
@@ -2688,8 +2688,8 @@ impl std_chrono_month {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ (this.with(|__s| __s.value_) as i32) } == {
-            (other.with(|__s| __s.value_) as i32)
+        return ({ (field!(this, value_).read() as i32) } == {
+            (field!(other, value_).read() as i32)
         });
     }
     pub fn operator_cmp(
@@ -2699,8 +2699,8 @@ impl std_chrono_month {
         let this = this.const_cast();
         let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.value_) as i32),
-            &(other.with(|__s| __s.value_) as i32),
+            &(field!(this, value_).read() as i32),
+            &(field!(other, value_).read() as i32),
         ));
     }
     fn __add(mut value: u32, mut n: i64) -> u8 {
@@ -2728,11 +2728,11 @@ impl std_chrono_year {
     }
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) as i32);
+        return (field!(this, value_).read() as i32);
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.value_) as i32) != -32768_i32);
+        return ((field!(this, value_).read() as i32) != -32768_i32);
     }
     pub fn operator_pos(this: LvalueRef<Const<Self>>) -> std_chrono_year {
         let this = this.const_cast();
@@ -2743,15 +2743,15 @@ impl std_chrono_year {
         return {
             let __v: Value<std_chrono_year> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_year::constructor_2(__v.as_pointer(), -(this.with(|__s| __s.value_) as i32));
+            std_chrono_year::constructor_2(__v.as_pointer(), -(field!(this, value_).read() as i32));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
     pub fn is_leap(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (((this.with(|__s| __s.value_) as i32) % 4) == 0)
-            && ((((this.with(|__s| __s.value_) as i32) % 100) != 0)
-                || (((this.with(|__s| __s.value_) as i32) % 400) == 0));
+        return (((field!(this, value_).read() as i32) % 4) == 0)
+            && ((((field!(this, value_).read() as i32) % 100) != 0)
+                || (((field!(this, value_).read() as i32) % 400) == 0));
     }
     pub fn min() -> std_chrono_year {
         return {
@@ -2861,7 +2861,7 @@ impl std_chrono_year {
     ) -> LvalueRef<std_chrono_year> {
         let this = this.as_pointer();
         let n = n.const_cast();
-        let __rhs = (({ (this.with(|__s| __s.value_) as i64) } + {
+        let __rhs = (({ (field!(this, value_).read() as i64) } + {
             ({
                 std_chrono_duration_long__std_ratio_31556952__1__::count(LvalueRef::bind(
                     (n).clone(),
@@ -2877,7 +2877,7 @@ impl std_chrono_year {
     ) -> LvalueRef<std_chrono_year> {
         let this = this.as_pointer();
         let n = n.const_cast();
-        let __rhs = (({ (this.with(|__s| __s.value_) as i64) } - {
+        let __rhs = (({ (field!(this, value_).read() as i64) } - {
             ({
                 std_chrono_duration_long__std_ratio_31556952__1__::count(LvalueRef::bind(
                     (n).clone(),
@@ -2893,8 +2893,8 @@ impl std_chrono_year {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ (this.with(|__s| __s.value_) as i32) } == {
-            (other.with(|__s| __s.value_) as i32)
+        return ({ (field!(this, value_).read() as i32) } == {
+            (field!(other, value_).read() as i32)
         });
     }
     pub fn operator_cmp(
@@ -2904,8 +2904,8 @@ impl std_chrono_year {
         let this = this.const_cast();
         let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(this.with(|__s| __s.value_) as i32),
-            &(other.with(|__s| __s.value_) as i32),
+            &(field!(this, value_).read() as i32),
+            &(field!(other, value_).read() as i32),
         ));
     }
 }
@@ -2959,18 +2959,18 @@ impl std_chrono_weekday {
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.value_) as i32) <= 6);
+        return ((field!(this, value_).read() as i32) <= 6);
     }
     pub fn c_encoding(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value_) as u32);
+        return (field!(this, value_).read() as u32);
     }
     pub fn iso_encoding(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (if ((this.with(|__s| __s.value_) as i32) == 0) {
+        return (if ((field!(this, value_).read() as i32) == 0) {
             7
         } else {
-            (this.with(|__s| __s.value_) as i32)
+            (field!(this, value_).read() as i32)
         } as u32);
     }
     pub fn operator_eq(
@@ -2979,8 +2979,8 @@ impl std_chrono_weekday {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ (this.with(|__s| __s.value_) as i32) } == {
-            (other.with(|__s| __s.value_) as i32)
+        return ({ (field!(this, value_).read() as i32) } == {
+            (field!(other, value_).read() as i32)
         });
     }
     pub fn operator_inc_9(this: LvalueRef<Self>) -> LvalueRef<std_chrono_weekday> {
@@ -3077,7 +3077,7 @@ impl std_chrono_weekday {
         let n = n.const_cast();
         let __rhs = ({
             std_chrono_weekday::__of(
-                ({ ((this.with(|__s| __s.value_) as i64) - 4_i64) } + {
+                ({ ((field!(this, value_).read() as i64) - 4_i64) } + {
                     ({
                         std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                             (n).clone(),
@@ -3151,17 +3151,17 @@ impl std_chrono_weekday_indexed {
     }
     pub fn weekday(this: LvalueRef<Const<Self>>) -> std_chrono_weekday {
         let this = this.const_cast();
-        return this.with(|__s| __s.weekday_);
+        return field!(this, weekday_).read();
     }
     pub fn index(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.index_) as u32);
+        return (field!(this, index_).read() as u32);
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return ({ std_chrono_weekday::ok(LvalueRef::bind(field_ptr!(this, weekday_))) })
-            && ((this.with(|__s| __s.index_) as i32) >= 1)
-            && ((this.with(|__s| __s.index_) as i32) <= 5);
+            && ((field!(this, index_).read() as i32) >= 1)
+            && ((field!(this, index_).read() as i32) <= 5);
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
@@ -3174,8 +3174,8 @@ impl std_chrono_weekday_indexed {
                 LvalueRef::bind(field_ptr!(this, weekday_)),
                 LvalueRef::bind(field_ptr!(_a0, weekday_)),
             )
-        }) && ({ (this.with(|__s| __s.index_) as i32) } == {
-            (_a0.with(|__s| __s.index_) as i32)
+        }) && ({ (field!(this, index_).read() as i32) } == {
+            (field!(_a0, index_).read() as i32)
         });
     }
 }
@@ -3196,7 +3196,7 @@ impl std_chrono_weekday_last {
     }
     pub fn weekday(this: LvalueRef<Const<Self>>) -> std_chrono_weekday {
         let this = this.const_cast();
-        return this.with(|__s| __s.weekday_);
+        return field!(this, weekday_).read();
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -3269,7 +3269,7 @@ impl std_chrono_month_day_last {
     }
     pub fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
         let this = this.const_cast();
-        return this.with(|__s| __s.month_);
+        return field!(this, month_).read();
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -3329,11 +3329,11 @@ impl std_chrono_year_month {
     }
     pub fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
         let this = this.const_cast();
-        return this.with(|__s| __s.year_);
+        return field!(this, year_).read();
     }
     pub fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
         let this = this.const_cast();
-        return this.with(|__s| __s.month_);
+        return field!(this, month_).read();
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -3686,15 +3686,15 @@ impl std_chrono_year_month_day {
     }
     pub fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
         let this = this.const_cast();
-        return this.with(|__s| __s.year_);
+        return field!(this, year_).read();
     }
     pub fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
         let this = this.const_cast();
-        return this.with(|__s| __s.month_);
+        return field!(this, month_).read();
     }
     pub fn day(this: LvalueRef<Const<Self>>) -> std_chrono_day {
         let this = this.const_cast();
-        return this.with(|__s| __s.day_);
+        return field!(this, day_).read();
     }
     pub fn ok(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -4154,7 +4154,7 @@ impl std_chrono_year_month_day_last {
     }
     pub fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
         let this = this.const_cast();
-        return this.with(|__s| __s.year_);
+        return field!(this, year_).read();
     }
     pub fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
         let this = this.const_cast();
@@ -4162,7 +4162,7 @@ impl std_chrono_year_month_day_last {
     }
     pub fn month_day_last(this: LvalueRef<Const<Self>>) -> std_chrono_month_day_last {
         let this = this.const_cast();
-        return this.with(|__s| __s.last_);
+        return field!(this, last_).read();
     }
     pub fn day(this: LvalueRef<Const<Self>>) -> std_chrono_day {
         let this = this.const_cast();
@@ -4698,21 +4698,21 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
     }
     pub fn hours(this: LvalueRef<Const<Self>>) -> std_chrono_duration_long__std_ratio_3600__1__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.hours_);
+        return field!(this, hours_).read();
     }
     pub fn minutes(this: LvalueRef<Const<Self>>) -> std_chrono_duration_long__std_ratio_60__1__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.minutes_);
+        return field!(this, minutes_).read();
     }
     pub fn seconds(this: LvalueRef<Const<Self>>) -> std_chrono_duration_long__std_ratio_1__1__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.seconds_);
+        return field!(this, seconds_).read();
     }
     pub fn subseconds(
         this: LvalueRef<Const<Self>>,
     ) -> std_chrono_duration_long__std_ratio_1__1000__ {
         let this = this.const_cast();
-        return this.with(|__s| __s.subseconds_);
+        return field!(this, subseconds_).read();
     }
     fn __abs(
         mut d: std_chrono_duration_long__std_ratio_1__1000__,

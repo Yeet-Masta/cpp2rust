@@ -30,7 +30,7 @@ pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
         let mut i: i32 = 0;
         'loop_: while (i < idx) {
             'for_body: {
-                curr = curr.with(|__s| __s.next.clone());
+                curr = field!(curr, next).cloned();
             }
             i.postfix_inc();
         }
@@ -41,8 +41,8 @@ pub fn Append_1(head: LvalueRef<Node>, new_node: LvalueRef<Node>) {
     let head = head.as_pointer();
     let new_node = new_node.as_pointer();
     let mut curr: Ptr<Node> = (head).clone();
-    'loop_: while !((curr.with(|__s| __s.next.clone())).is_null()) {
-        curr = curr.with(|__s| __s.next.clone());
+    'loop_: while !((field!(curr, next).cloned()).is_null()) {
+        curr = field!(curr, next).cloned();
     }
     ({ Node::SetNext(LvalueRef::bind((curr).clone()), (new_node).clone()) });
 }
@@ -50,16 +50,16 @@ pub fn Delete_2(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     let mut prev: Ptr<Node> = Ptr::<Node>::null();
     'loop_: while !((curr).is_null()) {
-        if ({ curr.with(|__s| __s.val) } == { val }) {
+        if ({ field!(curr, val).read() } == { val }) {
             if !((prev).is_null()) {
-                field!(prev, next).write(curr.with(|__s| __s.next.clone()));
+                field!(prev, next).write(field!(curr, next).cloned());
                 return head;
             } else {
-                return curr.with(|__s| __s.next.clone());
+                return field!(curr, next).cloned();
             }
         }
         prev = (curr).clone();
-        curr = curr.with(|__s| __s.next.clone());
+        curr = field!(curr, next).cloned();
     }
     return head;
 }
@@ -147,11 +147,11 @@ fn main_0() -> i32 {
     head = ({ Delete_2((head).clone(), 0) });
     head = ({ Delete_2((head).clone(), -2_i32) });
     assert!(
-        ((({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) == 4)
-            && (({ Find_0((head).clone(), 1,) }).with(|__s| __s.val) == 3)
-            && (({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) == 2)
-            && (({ Find_0((head).clone(), 3,) }).with(|__s| __s.val) == 1)
-            && (({ Find_0((head).clone(), 4,) }).with(|__s| __s.val) == -1_i32)
+        ((field!(({ Find_0((head).clone(), 0,) }), val).read() == 4)
+            && (field!(({ Find_0((head).clone(), 1,) }), val).read() == 3)
+            && (field!(({ Find_0((head).clone(), 2,) }), val).read() == 2)
+            && (field!(({ Find_0((head).clone(), 3,) }), val).read() == 1)
+            && (field!(({ Find_0((head).clone(), 4,) }), val).read() == -1_i32)
             && (({ Find_0((head).clone(), 5,) }).is_null()))
     );
     return 0;

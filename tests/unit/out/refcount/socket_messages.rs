@@ -51,15 +51,15 @@ pub struct mmsghdr {
     pub msg_len: u32,
 }
 pub fn __cmsg_nxthdr_0(mut message: Ptr<msghdr>, mut cmsg: Ptr<cmsghdr>) -> Ptr<cmsghdr> {
-    if (cmsg.with(|__s| __s.cmsg_len) < 16usize) {
+    if (field!(cmsg, cmsg_len).read() < 16usize) {
         return Ptr::<cmsghdr>::null();
     }
-    let mut end: Ptr<u8> = message
-        .with(|__s| __s.msg_control.clone())
+    let mut end: Ptr<u8> = field!(message, msg_control)
+        .cloned()
         .reinterpret_cast::<u8>()
-        .offset((message.with(|__s| __s.msg_controllen)) as isize);
+        .offset((field!(message, msg_controllen).read()) as isize);
     let mut rest: usize = ((((end).clone() - cmsg.reinterpret_cast::<u8>()) as i64) as usize);
-    let mut size: usize = ((((((cmsg.with(|__s| __s.cmsg_len)) as u64)
+    let mut size: usize = ((((((field!(cmsg, cmsg_len).read()) as u64)
         .wrapping_add((::std::mem::size_of::<usize>() as u64)))
     .wrapping_sub(1_u64))
         & ((!((::std::mem::size_of::<usize>() as usize).wrapping_sub(1_usize)) as usize) as u64))
@@ -73,16 +73,16 @@ pub fn sendmsg_1(mut fd: i32, mut message: Ptr<msghdr>, mut flags: i32) -> isize
     return libcc2rs::c_sendmsg(
         (fd),
         (
-            (message.with(|__s| __s.msg_name.clone())),
-            (message.with(|__s| __s.msg_namelen)),
+            (field!(message, msg_name).cloned()),
+            (field!(message, msg_namelen).read()),
         ),
         (
-            (message.with(|__s| __s.msg_iov.clone())),
-            (message.with(|__s| __s.msg_iovlen)),
+            (field!(message, msg_iov).cloned()),
+            (field!(message, msg_iovlen).read()),
         ),
         (
-            (message.with(|__s| __s.msg_control.clone())),
-            (message.with(|__s| __s.msg_controllen)),
+            (field!(message, msg_control).cloned()),
+            (field!(message, msg_controllen).read()),
         ),
         (flags),
     );
@@ -90,20 +90,20 @@ pub fn sendmsg_1(mut fd: i32, mut message: Ptr<msghdr>, mut flags: i32) -> isize
 pub fn recvmsg_2(mut fd: i32, mut message: Ptr<msghdr>, flags: i32) -> isize {
     let flags: Value<i32> = Rc::new(RefCell::new(flags));
     let name_size: Value<libc::socklen_t> =
-        Rc::new(RefCell::new(message.with(|__s| __s.msg_namelen)));
-    let control_size: Value<usize> = Rc::new(RefCell::new(message.with(|__s| __s.msg_controllen)));
+        Rc::new(RefCell::new(field!(message, msg_namelen).read()));
+    let control_size: Value<usize> = Rc::new(RefCell::new(field!(message, msg_controllen).read()));
     let mut result: isize = libcc2rs::c_recvmsg(
         (fd),
         (
-            (message.with(|__s| __s.msg_name.clone())),
+            (field!(message, msg_name).cloned()),
             (name_size.as_pointer()),
         ),
         (
-            (message.with(|__s| __s.msg_iov.clone())),
-            (message.with(|__s| __s.msg_iovlen)),
+            (field!(message, msg_iov).cloned()),
+            (field!(message, msg_iovlen).read()),
         ),
         (
-            (message.with(|__s| __s.msg_control.clone())),
+            (field!(message, msg_control).cloned()),
             (control_size.as_pointer()),
         ),
         (flags.as_pointer()),
@@ -200,9 +200,9 @@ pub fn send_fd_5(mut s: i32, fd: i32) {
     (*m.borrow_mut()).msg_iovlen = 1_usize;
     (*m.borrow_mut()).msg_control = (anon_6::b(u.as_pointer())).to_any();
     (*m.borrow_mut()).msg_controllen = ::std::mem::size_of::<[i8; 24]>();
-    let mut h: Ptr<cmsghdr> = (if ((m.as_pointer()).with(|__s| __s.msg_controllen) >= 16usize) {
-        (m.as_pointer())
-            .with(|__s| __s.msg_control.clone())
+    let mut h: Ptr<cmsghdr> = (if (field!((m.as_pointer()), msg_controllen).read() >= 16usize) {
+        field!((m.as_pointer()), msg_control)
+            .cloned()
             .reinterpret_cast::<cmsghdr>()
     } else {
         Ptr::<cmsghdr>::null()
@@ -275,17 +275,17 @@ pub fn receive_fd_7(mut s: i32) -> i32 {
     });
     let fd: Value<i32> = Rc::new(RefCell::new(-1_i32));
     {
-        let mut h: Ptr<cmsghdr> = (if ((m.as_pointer()).with(|__s| __s.msg_controllen) >= 16usize) {
-            (m.as_pointer())
-                .with(|__s| __s.msg_control.clone())
+        let mut h: Ptr<cmsghdr> = (if (field!((m.as_pointer()), msg_controllen).read() >= 16usize) {
+            field!((m.as_pointer()), msg_control)
+                .cloned()
                 .reinterpret_cast::<cmsghdr>()
         } else {
             Ptr::<cmsghdr>::null()
         });
         'loop_: while !(h).is_null() {
             'for_body: {
-                if ((h.with(|__s| __s.cmsg_level) == libc::SOL_SOCKET)
-                    && (h.with(|__s| __s.cmsg_type) == (1_i32)))
+                if ((field!(h, cmsg_level).read() == libc::SOL_SOCKET)
+                    && (field!(h, cmsg_type).read() == (1_i32)))
                 {
                     {
                         let mut __tmp_3 = { (fd.as_pointer()).to_any() };

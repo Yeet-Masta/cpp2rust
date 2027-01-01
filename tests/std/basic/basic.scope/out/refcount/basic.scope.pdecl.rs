@@ -46,7 +46,7 @@ pub fn test_1() {
         };
         assert!(({ { (*node.borrow()).next.clone() } } == { (node.as_pointer()) }));
         assert!(({ { (*node.borrow()).next.clone() } } != { (outer).clone() }));
-        assert!(({ (*node.borrow()).next.clone() }.with(|__s| __s.value) == 7));
+        assert!((field!({ (*node.borrow()).next.clone() }, value).read() == 7));
     }
     assert!((({ (*node.borrow()).next.clone() }).is_null()));
     assert!(({ (*node.borrow()).value } == 3));
@@ -90,7 +90,7 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
-            (this.with(|__s| __s.name.clone())
+            (field!(this, name).cloned()
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
     }

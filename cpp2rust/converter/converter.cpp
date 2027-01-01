@@ -1398,7 +1398,14 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
   if (!IsConvertibleFunctionDecl(decl)) {
     return false;
   }
-  if (!IsInMainFile(decl) && !decl_ids_.insert(GetID(decl)).second) {
+  if (IsInMainFile(decl)) {
+    // The file may also be included by one that was converted.
+    auto id = GetID(decl);
+    if (decl_ids_.contains(id)) {
+      return false;
+    }
+    main_file_ids_.push_back(std::move(id));
+  } else if (!decl_ids_.insert(GetID(decl)).second) {
     return false;
   }
   DumpVerbose(decl);
@@ -6143,6 +6150,14 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
     return false;
   }
 
+  // In C, the result of an assignment is the pointer that it assigns, rather
+  // than the variable, whose address would be taken.
+  std::optional<PushExprKind> result;
+  if (!EmitsReprCForRecords() && isAddrOf() && expr->isAssignmentOp() &&
+      !expr->isGLValue()) {
+    result.emplace(*this, ExprKind::RValue);
+  }
+
   // The operands have values, even if the result isn't used.
   std::optional<PushExprKind> operands;
   if (isVoid() && !expr->isAssignmentOp() && !expr->isCommaOp() &&
@@ -6772,6 +6787,13 @@ void Converter::TruncateBitIntResult(const clang::Expr *expr, size_t start) {
 }
 
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
+  // Like an assignment.
+  std::optional<PushExprKind> result;
+  if (!EmitsReprCForRecords() && isAddrOf() && expr->isIncrementDecrementOp() &&
+      !expr->isGLValue()) {
+    result.emplace(*this, ExprKind::RValue);
+  }
+
   if (auto str = GetMappedAsString(expr); !str.empty()) {
     EmitFresh(str);
     return false;
@@ -7052,6 +7074,11 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
   }
 
   return GetNamedDeclAsString(decl);
+}
+
+// ts...[0].
+bool Converter::VisitPackIndexingExpr(clang::PackIndexingExpr *expr) {
+  return Convert(expr->getSelectedExpr());
 }
 
 bool Converter::VisitDeclRefExpr(clang::DeclRefExpr *expr) {

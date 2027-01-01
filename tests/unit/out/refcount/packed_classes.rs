@@ -199,23 +199,23 @@ fn main_0() -> i32 {
     printf!(
         b"%u %u %llu %s\n",
         { (*r.borrow()).in_.y },
-        (v).element((0_usize)).with(|__s| __s.in_.y),
-        (v).element((1_usize)).with(|__s| __s.id),
-        (v).element((1_usize)).with(|__s| __s.name.clone())
+        field!(field!((v).element((0_usize)), in_), y).read(),
+        field!((v).element((1_usize)), id).read(),
+        field!((v).element((1_usize)), name).cloned()
     );
     let mut p: Ptr<Rec> = ((v).element((0_usize)));
-    field!(p, id).write(if (p.with(|__s| __s.in_.y) != 0) {
-        (p.with(|__s| __s.id)).wrapping_add(1_u64)
+    field!(p, id).write(if (field!(field!(p, in_), y).read() != 0) {
+        (field!(p, id).read()).wrapping_add(1_u64)
     } else {
         0_u64
     });
     let mut raw_: Ptr<u8> = (field_ptr!(p, id)).reinterpret_cast::<u8>();
     printf!(b"%d\n", ((elem!(raw_, 0).read()) as i32));
-    array_elem!(p, f, p.with(|__s| __s.kind)).write(8_f32);
+    array_elem!(p, f, field!(p, kind).read()).write(8_f32);
     printf!(
         b"%.1f %d\n",
-        ((array_elem!(p, f, 1).read()) as f64),
-        (((p.with(|__s| __s.id) > 5_u64) && ((array_elem!(p, f, 1).read()) < 9_f32)) as i32)
+        (array_elem!(p, f, 1).read() as f64),
+        (((field!(p, id).read() > 5_u64) && (array_elem!(p, f, 1).read() < 9_f32)) as i32)
     );
     0
 }

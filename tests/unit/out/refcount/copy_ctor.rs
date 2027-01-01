@@ -24,7 +24,7 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -43,11 +43,11 @@ impl NonConst {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<NonConst>) {
         let o = o.as_pointer();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 1));
+        field!(this, mark).write((field!(o, mark).read() + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<NonConst>>) {
         let o = o.const_cast();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 10));
+        field!(this, mark).write((field!(o, mark).read() + 10));
     }
 }
 impl Default for NonConst {
@@ -125,7 +125,7 @@ impl Box_int_ {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Box_int_>>) {
         let o = o.const_cast();
-        field!(this, val).write(o.with(|__s| __s.val));
+        field!(this, val).write(field!(o, val).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Box_int_>) {
         let _a0 = _a0.as_pointer();
@@ -173,7 +173,7 @@ impl OutOfLine {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
         let o = o.const_cast();
-        field!(this, v).write((o.with(|__s| __s.v) + 100));
+        field!(this, v).write((field!(o, v).read() + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -220,7 +220,7 @@ pub fn touch_1(mut t: Ptr<Tracked>) {
 }
 pub fn by_value_2(c: ParameterObject<Counted>) -> i32 {
     let c = c.as_pointer();
-    return c.with(|__s| __s.v);
+    return field!(c, v).read();
 }
 pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     object!(c, Counted::constructor_1(v));
@@ -285,7 +285,7 @@ impl Derived {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Derived>>) {
         let _a0 = _a0.const_cast();
-        field!(this, __base).write(_a0.with(|__s| __s.__base));
+        field!(this, __base).write(field!(_a0, __base).read());
         Counted::constructor_2(field_ptr!(this, c), LvalueRef::bind(field_ptr!(_a0, c)));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Derived>) {
@@ -343,8 +343,8 @@ fn main_0() -> i32 {
     );
     assert!(
         (({ (*hold2.borrow()).c.v } == 8)
-            && (array_elem!(hold2.as_pointer(), arr, 0).with(|__s| __s.v) == 9)
-            && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10))
+            && (field!(array_elem!(hold2.as_pointer(), arr, 0), v).read() == 9)
+            && (field!(array_elem!(hold2.as_pointer(), arr, 1), v).read() == 10))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
     object!(mut vec_, (CxxVector<Counted>), |vec_| CxxVector::construct(
@@ -352,7 +352,7 @@ fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back((&mut vec_), (a.as_pointer()).bind_lvalue_const());
-    assert!(((vec_).element((0_usize)).with(|__s| __s.v) == 1));
+    assert!((field!((vec_).element((0_usize)), v).read() == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
@@ -405,7 +405,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (((range).element((0_usize)).with(|__s| __s.v) == 1)
+        ((field!((range).element((0_usize)), v).read() == 1)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2)))
     );
     object!(mut selfs, (CxxVector<SelfPtr>), |selfs| {
@@ -422,9 +422,9 @@ fn main_0() -> i32 {
     object!(self_src, SelfPtr::constructor_1());
     CxxVector::push_back((&mut selfs), (self_src.as_pointer()).bind_lvalue_const());
     assert!(
-        (({ (selfs).element((0_usize)).with(|__s| __s.self_.clone()) } == {
+        (({ field!((selfs).element((0_usize)), self_).cloned() } == {
             ((selfs).element((0_usize)))
-        }) && ({ (selfs).element((1_usize)).with(|__s| __s.self_.clone()) } == {
+        }) && ({ field!((selfs).element((1_usize)), self_).cloned() } == {
             ((selfs).element((1_usize)))
         }))
     );
@@ -440,7 +440,7 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((temps).element((0_usize)).with(|__s| __s.v) == 30)
+        ((field!((temps).element((0_usize)), v).read() == 30)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 3)))
     );
     return 0;

@@ -94,7 +94,7 @@ impl B {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<B>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&B::__VTABLE_0));
-        field!(this, b).write(_a0.with(|__s| __s.b));
+        field!(this, b).write(field!(_a0, b).read());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&B::__VTABLE_0));
@@ -406,10 +406,12 @@ impl Default for Q {
 }
 pub fn h_3(m: LvalueRef<Const<M>>) -> i32 {
     let m = m.const_cast();
-    return ({ m.with(|__s| __s.m) } + {
-        ((m).clone())
-            .derived_ptr::<Q>(offset_of_field!(Q, __base_1))
-            .with(|__s| __s.q)
+    return ({ field!(m, m).read() } + {
+        field!(
+            ((m).clone()).derived_ptr::<Q>(offset_of_field!(Q, __base_1)),
+            q
+        )
+        .read()
     });
 }
 #[derive(TypeTraits)]
@@ -629,7 +631,7 @@ fn main_0() -> i32 {
                     .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes((&__tmp_19))));
             };
             {
-                let mut __tmp_20 = { b.with(|__s| __s.b) };
+                let mut __tmp_20 = { field!(b, b).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_20)));
             }
         };

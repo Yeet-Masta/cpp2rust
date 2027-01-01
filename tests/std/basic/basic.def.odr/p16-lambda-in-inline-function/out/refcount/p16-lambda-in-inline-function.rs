@@ -82,7 +82,7 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
     }
 }
 pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {

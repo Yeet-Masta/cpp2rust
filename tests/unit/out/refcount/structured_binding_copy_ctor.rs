@@ -27,8 +27,8 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.const_cast();
-        field!(this, x).write((other.with(|__s| __s.x) * 2));
-        field!(this, y).write((other.with(|__s| __s.y) * 2));
+        field!(this, x).write((field!(other, x).read() * 2));
+        field!(this, y).write((field!(other, y).read() * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -51,11 +51,11 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_2.borrow()).y } == 4));
     let __decomp_3: Ptr<Counted> = s.as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!((__decomp_3.with(|__s| __s.x) == 1));
-    assert!((__decomp_3.with(|__s| __s.y) == 2));
+    assert!((field!(__decomp_3, x).read() == 1));
+    assert!((field!(__decomp_3, y).read() == 2));
     let __decomp_4: Ptr<Counted> = s.as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!((__decomp_4.with(|__s| __s.x) == 1));
+    assert!((field!(__decomp_4, x).read() == 1));
     object!(__decomp_5, (Counted), |__decomp_5| ({
         make_counted_1(__decomp_5.clone())
     }));

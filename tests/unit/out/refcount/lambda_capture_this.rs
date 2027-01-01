@@ -26,7 +26,7 @@ impl S {
     }
     pub fn scaled(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.n) * this.with(|__s| __s.step));
+        return (field!(this, n).read() * field!(this, step).read());
     }
     pub fn bump(this: LvalueRef<Self>, mut by: i32) {
         let this = this.as_pointer();

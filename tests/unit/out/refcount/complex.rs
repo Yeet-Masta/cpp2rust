@@ -26,11 +26,11 @@ impl std_complex_float_ {
     }
     pub fn real_3(this: LvalueRef<Const<Self>>) -> f32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.re_);
+        return field!(this, re_).read();
     }
     pub fn imag_4(this: LvalueRef<Const<Self>>) -> f32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.im_);
+        return field!(this, im_).read();
     }
     pub fn operator_mul_assign_15_float(
         this: LvalueRef<Self>,
@@ -40,8 +40,8 @@ impl std_complex_float_ {
         let other = other.const_cast();
         let mut c: f32 = ({ std_complex_float_::real_3(LvalueRef::bind((other).clone())) });
         let mut d: f32 = ({ std_complex_float_::imag_4(LvalueRef::bind((other).clone())) });
-        let mut re: f32 = ((this.with(|__s| __s.re_) * c) - (this.with(|__s| __s.im_) * d));
-        field!(this, im_).write(((this.with(|__s| __s.re_) * d) + (this.with(|__s| __s.im_) * c)));
+        let mut re: f32 = ((field!(this, re_).read() * c) - (field!(this, im_).read() * d));
+        field!(this, im_).write(((field!(this, re_).read() * d) + (field!(this, im_).read() * c)));
         field!(this, re_).write(re);
         return LvalueRef::bind((this).clone());
     }
@@ -66,11 +66,11 @@ impl std_complex_double_ {
     }
     pub fn real_3(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.re_);
+        return field!(this, re_).read();
     }
     pub fn imag_4(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.im_);
+        return field!(this, im_).read();
     }
     pub fn real_5(this: LvalueRef<Self>, mut re: f64) {
         let this = this.as_pointer();
@@ -128,8 +128,8 @@ impl std_complex_double_ {
         let other = other.const_cast();
         let mut c: f64 = ({ std_complex_double_::real_3(LvalueRef::bind((other).clone())) });
         let mut d: f64 = ({ std_complex_double_::imag_4(LvalueRef::bind((other).clone())) });
-        let mut re: f64 = ((this.with(|__s| __s.re_) * c) - (this.with(|__s| __s.im_) * d));
-        field!(this, im_).write(((this.with(|__s| __s.re_) * d) + (this.with(|__s| __s.im_) * c)));
+        let mut re: f64 = ((field!(this, re_).read() * c) - (field!(this, im_).read() * d));
+        field!(this, im_).write(((field!(this, re_).read() * d) + (field!(this, im_).read() * c)));
         field!(this, re_).write(re);
         return LvalueRef::bind((this).clone());
     }
@@ -150,11 +150,11 @@ impl std_complex_double_ {
         }
         let mut norm: f64 = ((c * c) + (d * d));
         let mut re: f64 = libcc2rs::math::scalbn(
-            (((this.with(|__s| __s.re_) * c) + (this.with(|__s| __s.im_) * d)) / norm),
+            (((field!(this, re_).read() * c) + (field!(this, im_).read() * d)) / norm),
             (-scale),
         );
         let __rhs = libcc2rs::math::scalbn(
-            (((this.with(|__s| __s.im_) * c) - (this.with(|__s| __s.re_) * d)) / norm),
+            (((field!(this, im_).read() * c) - (field!(this, re_).read() * d)) / norm),
             (-scale),
         );
         field!(this, im_).write(__rhs);

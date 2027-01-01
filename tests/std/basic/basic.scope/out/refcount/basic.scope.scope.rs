@@ -294,12 +294,12 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
     ) -> i32 {
         let self_ = self_.as_pointer();
         (*explicit_calls_13.with(Value::clone).borrow_mut()).prefix_inc();
-        return ({ self_.with(|__s| __s.base) } + { amount });
+        return ({ field!(self_, base).read() } + { amount });
     }
     pub fn pick_2(this: RvalueRef<Self>, mut amount: i32) -> i32 {
         let this = this.as_pointer();
         (*rvalue_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
-        return ((this.with(|__s| __s.base) + amount) + 100);
+        return ((field!(this, base).read() + amount) + 100);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());

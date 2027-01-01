@@ -9,12 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
+    return ({ field!(x, data_).read() } == { field!(y, data_).read() });
 }
 pub fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
+    return ({ field!(x, data_).read() } < { field!(y, data_).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

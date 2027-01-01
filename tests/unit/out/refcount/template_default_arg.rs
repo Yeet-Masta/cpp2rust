@@ -88,7 +88,7 @@ impl S_NoDefault_ {
     }
     pub fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) + t.v);
+        return (field!(this, v).read() + t.v);
     }
 }
 pub fn main() {

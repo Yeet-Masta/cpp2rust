@@ -21,7 +21,7 @@ impl I {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<I>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
     }
 }
 #[derive(TypeTraits)]
@@ -39,7 +39,7 @@ impl C {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<C>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
     }
 }
 impl Destructible for C {
@@ -60,18 +60,18 @@ impl B {
     pub fn f(this: LvalueRef<Self>, i: ParameterObject<I>, mut k: i32) -> i32 {
         let i = i.as_pointer();
         let this = this.as_pointer();
-        return ((this.with(|__s| __s.base) + i.with(|__s| __s.v)) + k);
+        return ((field!(this, base).read() + field!(i, v).read()) + k);
     }
     pub fn g(this: LvalueRef<Self>, i: ParameterObject<C>, k: LvalueRef<Const<i32>>) -> i32 {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let k = k.const_cast();
-        return ({ (this.with(|__s| __s.base) + i.with(|__s| __s.v)) } + { (k.read()) });
+        return ({ (field!(this, base).read() + field!(i, v).read()) } + { (k.read()) });
     }
     pub fn h(this: LvalueRef<Self>, i: LvalueRef<Const<I>>) -> i32 {
         let this = this.as_pointer();
         let i = i.const_cast();
-        return ({ this.with(|__s| __s.base) } + { i.with(|__s| __s.v) });
+        return ({ field!(this, base).read() } + { field!(i, v).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -309,7 +309,7 @@ impl V {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let k = k.const_cast();
-        return ({ (this.with(|__s| __s.b) + i.with(|__s| __s.v)) } + { (k.read()) });
+        return ({ (field!(this, b).read() + field!(i, v).read()) } + { (k.read()) });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&V::__VTABLE_0));
@@ -318,7 +318,7 @@ impl V {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<V>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&V::__VTABLE_0));
-        field!(this, b).write(_a0.with(|__s| __s.b));
+        field!(this, b).write(field!(_a0, b).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<V>) {
         let _a0 = _a0.as_pointer();
@@ -403,7 +403,7 @@ impl W {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let k = k.const_cast();
-        return ({ i.with(|__s| __s.v) } * { (k.read()) });
+        return ({ field!(i, v).read() } * { (k.read()) });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         V::constructor_1(field_ptr!(this, __base));
@@ -444,7 +444,7 @@ impl O {
         let i = i.as_pointer();
         let this = this.as_pointer();
         {
-            let __rhs = i.with(|__s| __s.v);
+            let __rhs = field!(i, v).read();
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -452,7 +452,7 @@ impl O {
     pub fn operator_index(this: LvalueRef<Self>, i: ParameterObject<I>) -> i32 {
         let i = i.as_pointer();
         let this = this.as_pointer();
-        return (this.with(|__s| __s.n) + i.with(|__s| __s.v));
+        return (field!(this, n).read() + field!(i, v).read());
     }
     pub fn operator_call(
         this: LvalueRef<Self>,
@@ -462,13 +462,13 @@ impl O {
         let i = i.as_pointer();
         let this = this.as_pointer();
         let j = j.const_cast();
-        return ({ (this.with(|__s| __s.n) + i.with(|__s| __s.v)) } + { (j.read()) });
+        return ({ (field!(this, n).read() + field!(i, v).read()) } + { (j.read()) });
     }
     pub fn operator_add_assign(this: LvalueRef<Self>, i: ParameterObject<I>) -> LvalueRef<O> {
         let i = i.as_pointer();
         let this = this.as_pointer();
         {
-            let __rhs = i.with(|__s| __s.v);
+            let __rhs = field!(i, v).read();
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
         };
         return LvalueRef::bind((this).clone());
@@ -514,7 +514,7 @@ pub fn operator_shr_6(f: LvalueRef<F>, x: ParameterObject<I>) -> LvalueRef<F> {
     let x = x.as_pointer();
     let f = f.as_pointer();
     {
-        let __rhs = x.with(|__s| __s.v);
+        let __rhs = field!(x, v).read();
         field!(f, n).with_mut(|__v| *__v = *__v + __rhs)
     };
     return LvalueRef::bind((f).clone());

@@ -78,7 +78,7 @@ fn main_0() -> i32 {
     let mut q: Ptr<H> = (h.as_pointer());
     field!(q, len).with_mut(|__v| __v.postfix_inc());
     let mut lp: Ptr<u32> = (field_ptr!(q, len));
-    printf!(b"%u %u\n", q.with(|__s| __s.len), (lp.read()));
+    printf!(b"%u %u\n", field!(q, len).read(), (lp.read()));
     let al: Value<Al> = Rc::new(RefCell::new(Al {
         c: (('c' as i32) as i8),
         v: 7,

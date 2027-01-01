@@ -62,8 +62,8 @@ fn main_0() -> i32 {
     field!(elem!(p, 1), a).write(3);
     printf!(
         b"%d %g\n",
-        elem!(p, 1).with(|__s| __s.a),
-        elem!(p, 1).with(|__s| __s.b)
+        field!(elem!(p, 1), a).read(),
+        field!(elem!(p, 1), b).read()
     );
     {
         let mut i: i32 = 0;

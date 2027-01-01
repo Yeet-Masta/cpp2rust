@@ -2547,9 +2547,10 @@ bool HasUsableDefaultArg(const clang::ParmVarDecl *param) {
 }
 
 std::string GetFileName(const clang::Decl *decl) {
-  const auto &ctx = decl->getASTContext();
-  const auto full_location = ctx.getFullLoc(decl->getBeginLoc());
-  const auto file_name = ctx.getSourceManager().getFilename(full_location);
+  // The declaration may begin with a macro, which has no file.
+  const auto &src_mgr = decl->getASTContext().getSourceManager();
+  const auto file_name =
+      src_mgr.getFilename(src_mgr.getExpansionLoc(decl->getBeginLoc()));
   const std::filesystem::path file_path(file_name.begin(), file_name.end());
   return std::filesystem::exists(file_path)
              ? std::filesystem::canonical(file_path).string()
@@ -2674,6 +2675,10 @@ static std::string GetLocationID(const clang::Decl *decl) {
     const auto &src_mgr = decl->getASTContext().getSourceManager();
     id += std::format(":{}:{}", src_mgr.getSpellingLineNumber(loc),
                       src_mgr.getSpellingColumnNumber(loc));
+    // The place of a name that ## makes depends on the names made before.
+    if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl)) {
+      id += ':' + function->getNameAsString();
+    }
   }
   return id + GetFileOfDecl(decl);
 }
@@ -2775,12 +2780,17 @@ std::string GetID(const clang::Decl *decl) {
 }
 
 std::string GetDistinctName(std::string name, const clang::NamedDecl *decl) {
-  if (!mangle_context || !decl->getASTContext().getLangOpts().CPlusPlus) {
+  const auto *tag = clang::dyn_cast<clang::TagDecl>(decl);
+  bool is_cxx = decl->getASTContext().getLangOpts().CPlusPlus;
+  // In C, the names of tags are numbered already, unlike those of typedefs.
+  if (!mangle_context || (!is_cxx && (!tag || tag->getIdentifier()))) {
     return name;
   }
   std::string scope;
   std::string key;
-  if (const auto *tag = clang::dyn_cast<clang::TagDecl>(decl)) {
+  if (!is_cxx) {
+    key = GetID(tag);
+  } else if (tag) {
     llvm::raw_string_ostream os(key);
     mangle_context->mangleCanonicalTypeName(
         decl->getASTContext().getCanonicalTagType(tag), os);

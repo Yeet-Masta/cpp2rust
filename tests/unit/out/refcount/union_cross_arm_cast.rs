@@ -80,8 +80,8 @@ fn main_0() -> i32 {
         tail
     )
     .write(3735928559_u32);
-    assert!((anon_0::b(field_ptr!(c.as_pointer(), u)).with(|__s| __s.tail) == 3735928559_u32));
-    assert!(((anon_0::b(field_ptr!(c.as_pointer(), u)).with(|__s| __s.code) as i32) == 10));
+    assert!((field!(anon_0::b(field_ptr!(c.as_pointer(), u)), tail).read() == 3735928559_u32));
+    assert!(((field!(anon_0::b(field_ptr!(c.as_pointer(), u)), code).read() as i32) == 10));
     field!(anon_0::b(field_ptr!(c.as_pointer(), u)), lo).write(8080_u16);
     assert!(
         (((elem!(

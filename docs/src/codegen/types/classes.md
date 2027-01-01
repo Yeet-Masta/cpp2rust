@@ -61,7 +61,7 @@ impl Counter {
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.count_);
+        return field!(this, count_).read();
     }
     pub fn set(this: LvalueRef<Self>, mut v: i32) {
         let this = this.as_pointer();

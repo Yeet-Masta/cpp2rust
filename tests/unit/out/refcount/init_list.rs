@@ -43,7 +43,7 @@ impl Holder {
 }
 pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.const_cast();
-    return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
+    return ({ field!(p, a).read() } + { field!(p, b).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

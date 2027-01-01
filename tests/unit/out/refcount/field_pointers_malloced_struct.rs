@@ -23,7 +23,7 @@ pub fn bump_0(mut s: Ptr<S>) -> i32 {
     {
         field!(s, b).with_mut(|__v| *__v = *__v + 10)
     };
-    return s.with(|__s| __s.b);
+    return field!(s, b).read();
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -35,30 +35,30 @@ fn main_0() -> i32 {
     field!(s, b).write(1);
     let __rhs = ({ bump_0((s).clone()) });
     field!(s, a).write(__rhs);
-    assert!((s.with(|__s| __s.a) == 11));
-    assert!((s.with(|__s| __s.b) == 11));
+    assert!((field!(s, a).read() == 11));
+    assert!((field!(s, b).read() == 11));
     field!(s, a).write(1);
     field!(s, b).write(2);
     field!(s, c).write(0);
-    if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
+    if ({ field!(s, a).read() } < { field!(s, b).read() })
         && (field!(s, c).with_mut(|__v| __v.postfix_inc()) == 0)
     {
         field!(s, a).write(5);
     }
-    assert!(((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1)));
-    if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
+    assert!(((field!(s, a).read() == 5) && (field!(s, c).read() == 1)));
+    if ({ field!(s, a).read() } < { field!(s, b).read() })
         && (field!(s, c).with_mut(|__v| __v.postfix_inc()) == 0)
     {
         field!(s, a).write(6);
     }
-    assert!(((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1)));
-    let mut x: i32 = ({ s.with(|__s| __s.a) } + {
+    assert!(((field!(s, a).read() == 5) && (field!(s, c).read() == 1)));
+    let mut x: i32 = ({ field!(s, a).read() } + {
         ({
             field!(s, b).write(3);
-            s.with(|__s| __s.b)
+            field!(s, b).read()
         })
     });
-    assert!(((x == 8) && (s.with(|__s| __s.b) == 3)));
+    assert!(((x == 8) && (field!(s, b).read() == 3)));
     let mut y: i32 = 0;
     field!(s, c).write(
         ({
@@ -66,13 +66,13 @@ fn main_0() -> i32 {
             y
         }),
     );
-    assert!(((s.with(|__s| __s.c) == 99) && (y == 99)));
+    assert!(((field!(s, c).read() == 99) && (y == 99)));
     let __rhs = ({ bump_0((s).clone()) });
     {
         field!(s, a).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        ((s.with(|__s| __s.a) == 18) && (s.with(|__s| __s.b) == 13) && (s.with(|__s| __s.c) == 99))
+        ((field!(s, a).read() == 18) && (field!(s, b).read() == 13) && (field!(s, c).read() == 99))
     );
     libcc2rs::c_free(((s).to_any()));
     return 0;

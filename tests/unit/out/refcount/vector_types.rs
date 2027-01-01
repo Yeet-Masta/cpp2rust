@@ -23,12 +23,12 @@ pub fn advance_0(
     mut dt: f32,
 ) -> ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> {
     {
-        let __rhs = ({ b.with(|__s| __s.speed.clone()) } * {
+        let __rhs = ({ field!(b, speed).cloned() } * {
             <::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>>::splat(dt)
         });
         field!(b, at).with_mut(|__v| *__v = *__v + __rhs)
     };
-    return b.with(|__s| __s.at.clone());
+    return field!(b, at).cloned();
 }
 pub fn dot_1(
     a: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>,

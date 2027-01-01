@@ -15,14 +15,14 @@ fn main_0() -> i32 {
     let mut g: Ptr<libcc2rs::Tm> = libcc2rs::c_gmtime((t.as_pointer()));
     printf!(
         b"%d-%d-%d %d:%d:%d %d %d\n",
-        (g.with(|__s| __s.tm_year) + 1900),
-        (g.with(|__s| __s.tm_mon) + 1),
-        g.with(|__s| __s.tm_mday),
-        g.with(|__s| __s.tm_hour),
-        g.with(|__s| __s.tm_min),
-        g.with(|__s| __s.tm_sec),
-        g.with(|__s| __s.tm_wday),
-        g.with(|__s| __s.tm_yday)
+        (field!(g, tm_year).read() + 1900),
+        (field!(g, tm_mon).read() + 1),
+        field!(g, tm_mday).read(),
+        field!(g, tm_hour).read(),
+        field!(g, tm_min).read(),
+        field!(g, tm_sec).read(),
+        field!(g, tm_wday).read(),
+        field!(g, tm_yday).read()
     );
     printf!(b"%s", libcc2rs::c_asctime(((g).clone())));
     let a: Value<libcc2rs::Tm> = Rc::new(RefCell::new(
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
     let mut back: Ptr<libcc2rs::Tm> = libcc2rs::c_localtime((loc.as_pointer()));
     printf!(
         b"%d %g %d\n",
-        back.with(|__s| __s.tm_mday),
+        field!(back, tm_mday).read(),
         ({ ((*loc.borrow()) + (5 as ::libc::time_t)) }) as f64 - ({ (*loc.borrow()) }) as f64,
         ((libcc2rs::c_api::clock() >= 0_i64) as i32)
     );

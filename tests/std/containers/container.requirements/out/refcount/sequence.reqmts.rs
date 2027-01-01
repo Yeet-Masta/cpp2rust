@@ -54,7 +54,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
     pub fn __reset(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        let mut old: Ptr<i32> = this.with(|__s| __s.pointer_.clone());
+        let mut old: Ptr<i32> = field!(this, pointer_).cloned();
         field!(this, pointer_).write((p).clone());
         if !((old).is_null()) {
             ({
@@ -116,15 +116,15 @@ impl std_unique_ptr_int__std_default_delete_int__ {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.pointer_.clone()));
+        return LvalueRef::bind(field!(field!(this, data_), pointer_).cloned());
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.data_.pointer_.clone())).is_null());
+        return !((field!(field!(this, data_), pointer_).cloned()).is_null());
     }
     pub fn release(this: LvalueRef<Self>) -> Ptr<i32> {
         let this = this.as_pointer();
-        let mut p: Ptr<i32> = this.with(|__s| __s.data_.pointer_.clone());
+        let mut p: Ptr<i32> = field!(field!(this, data_), pointer_).cloned();
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
         return p;
     }
@@ -132,11 +132,11 @@ impl std_unique_ptr_int__std_default_delete_int__ {
 impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_int_ptr__std_default_delete_int___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -177,7 +177,7 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
 impl p38_insert_range_by_conversion_function_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.num);
+        return field!(this, num).read();
     }
 }
 pub fn test_1() {
@@ -227,11 +227,11 @@ pub struct p38_insert_range_best_conversion_function_Level {
 impl p38_insert_range_best_conversion_function_Level {
     pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.raw_) as i16);
+        return (field!(this, raw_).read() as i16);
     }
     pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
+        return ((field!(this, raw_).read() as i64) * 100_i64);
     }
 }
 pub fn test_2() {
@@ -667,7 +667,7 @@ pub struct p63_assign_input_iterators_Input {
 impl p63_assign_input_iterators_Input {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.p.clone()));
+        return LvalueRef::bind(field!(this, p).cloned());
     }
     pub fn operator_inc_2(this: LvalueRef<Self>) -> LvalueRef<p63_assign_input_iterators_Input> {
         let this = this.as_pointer();
@@ -693,7 +693,7 @@ impl p63_assign_input_iterators_Input {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } == { field!(other, p).cloned() });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
@@ -701,7 +701,7 @@ impl p63_assign_input_iterators_Input {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
+        return ({ field!(this, p).cloned() } != { field!(other, p).cloned() });
     }
 }
 impl IteratorTraits for p63_assign_input_iterators_Input {
@@ -826,7 +826,7 @@ impl p67_assign_fill_Element {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p67_assign_fill_Element>>) {
         let other = other.const_cast();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write(field!(other, value).read());
     }
 }
 impl CopyAssignable for p67_assign_fill_Element {
@@ -836,7 +836,7 @@ impl CopyAssignable for p67_assign_fill_Element {
     ) -> LvalueRef<p67_assign_fill_Element> {
         let this = this.as_pointer();
         let other = other.const_cast();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(this, value).write(field!(other, value).read());
         return LvalueRef::bind((this).clone());
     }
 }
@@ -880,8 +880,8 @@ pub fn test_10() {
     };
     assert!(
         (((v).size() == 3_usize)
-            && ((v).element((0_usize)).with(|__s| __s.value) == 7)
-            && ((v).element((2_usize)).with(|__s| __s.value) == 7))
+            && (field!((v).element((0_usize)), value).read() == 7)
+            && (field!((v).element((2_usize)), value).read() == 7))
     );
     {
         temporary!(__tmp_26: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -895,7 +895,7 @@ pub fn test_10() {
             .bind_lvalue_const(),
         )
     };
-    assert!((((v).size() == 1_usize) && ((v).element((0_usize)).with(|__s| __s.value) == 8)));
+    assert!((((v).size() == 1_usize) && (field!((v).element((0_usize)), value).read() == 8)));
     {
         temporary!(__tmp_27: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::assign_fill(
@@ -910,8 +910,8 @@ pub fn test_10() {
     };
     assert!(
         (((v).size() == 5_usize)
-            && ((v).element((0_usize)).with(|__s| __s.value) == 9)
-            && ((v).element((4_usize)).with(|__s| __s.value) == 9))
+            && (field!((v).element((0_usize)), value).read() == 9)
+            && (field!((v).element((4_usize)), value).read() == 9))
     );
 }
 pub fn test_11() {

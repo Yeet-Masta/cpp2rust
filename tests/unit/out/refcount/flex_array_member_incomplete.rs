@@ -34,7 +34,7 @@ fn main_0() -> i32 {
         );
         ((__tmp_0).clone())
     };
-    assert!((f.with(|__s| __s.n) == 4));
+    assert!((field!(f, n).read() == 4));
     assert!(
         ({
             let mut __it1 = (array_field_ptr!(f, tail)).to_c_string_iterator();

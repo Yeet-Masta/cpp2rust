@@ -32,38 +32,38 @@ pub trait CChar:
 }
 
 impl CChar for u8 {
-    #[inline(always)]
+    #[inline]
     fn to_byte(self) -> u8 {
         self
     }
-    #[inline(always)]
+    #[inline]
     fn from_byte(b: u8) -> Self {
         b
     }
-    #[inline(always)]
+    #[inline]
     fn with_bytes_mut<R>(buf: &mut [u8], f: impl FnOnce(&mut [Self]) -> R) -> R {
         f(buf)
     }
-    #[inline(always)]
+    #[inline]
     fn with_u8_slice<R>(s: &[Self], f: impl FnOnce(&[u8]) -> R) -> R {
         f(s)
     }
-    #[inline(always)]
+    #[inline]
     fn into_byte_vec(v: Vec<Self>) -> Vec<u8> {
         v
     }
-    #[inline(always)]
+    #[inline]
     fn from_byte_vec(v: Vec<u8>) -> Vec<Self> {
         v
     }
 }
 
 impl CChar for i8 {
-    #[inline(always)]
+    #[inline]
     fn to_byte(self) -> u8 {
         self as u8
     }
-    #[inline(always)]
+    #[inline]
     fn from_byte(b: u8) -> Self {
         b as i8
     }

@@ -39,9 +39,9 @@ fn __init_other_1() {
     };
 }
 pub fn add_2(mut n: Ptr<list>, mut h: Ptr<list>) {
-    field!(n, next).write(h.with(|__s| __s.next.clone()));
+    field!(n, next).write(field!(h, next).cloned());
     field!(n, prev).write((h).clone());
-    field!(h.with(|__s| __s.next.clone()), prev).write((n).clone());
+    field!(field!(h, next).cloned(), prev).write((n).clone());
     field!(h, next).write((n).clone());
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
@@ -140,14 +140,17 @@ thread_local!(
 pub fn count_11(mut h: Ptr<list>) -> i32 {
     let mut c: i32 = 0;
     {
-        let mut p: Ptr<list> = h.with(|__s| __s.next.clone());
+        let mut p: Ptr<list> = field!(h, next).cloned();
         'loop_: while ({ (p).clone() } != { (h).clone() }) {
             'for_body: {
-                c += ((p.reinterpret_cast::<i8>().offset(-((8_usize) as isize)))
-                    .reinterpret_cast::<item>())
-                .with(|__s| __s.v);
+                c += field!(
+                    ((p.reinterpret_cast::<i8>().offset(-((8_usize) as isize)))
+                        .reinterpret_cast::<item>()),
+                    v
+                )
+                .read();
             }
-            p = p.with(|__s| __s.next.clone());
+            p = field!(p, next).cloned();
         }
     }
     return c;
@@ -207,20 +210,36 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%s %s %s\n",
-        (array_elem!(rt_4.with(|v| v.as_pointer()), kid, 0).read()).with(|__s| __s.n.clone()),
-        { (*lf_3.with(Value::clone).borrow()).up.clone() }.with(|__s| __s.n.clone()),
-        (array_elem!({ (*lf_3.with(Value::clone).borrow()).up.clone() }, kid, 0).read())
-            .with(|__s| __s.up.clone())
-            .with(|__s| __s.n.clone())
+        field!(
+            (array_elem!(rt_4.with(|v| v.as_pointer()), kid, 0).read()),
+            n
+        )
+        .cloned(),
+        field!({ (*lf_3.with(Value::clone).borrow()).up.clone() }, n).cloned(),
+        field!(
+            field!(
+                array_elem!({ (*lf_3.with(Value::clone).borrow()).up.clone() }, kid, 0).cloned(),
+                up
+            )
+            .cloned(),
+            n
+        )
+        .cloned()
     );
     printf!(
         b"%d %zu %d\n",
         (((*self_5.with(Value::clone).borrow()) == (self_5.with(|v| v.as_pointer())).to_any())
             as i32),
         sz_8.with(|rc| *rc.borrow()),
-        { (*rs_7.with(Value::clone).borrow())[(2) as usize].n.clone() }
-            .with(|__s| __s.n.clone())
-            .with(|__s| __s.k)
+        field!(
+            field!(
+                { (*rs_7.with(Value::clone).borrow())[(2) as usize].n.clone() },
+                n
+            )
+            .cloned(),
+            k
+        )
+        .read()
     );
     printf!(b"%d %d\n", ({ once_12() }), ({ once_12() }));
     elem!((*cur_10.with(Value::clone).borrow()), 0).write((('x' as i32) as i8));

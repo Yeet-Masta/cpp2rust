@@ -23,8 +23,8 @@ impl Destructible for Element {
         let this = this.as_pointer();
         printf!(
             b"%ld:%ld ",
-            this.with(|__s| __s.id),
-            this.with(|__s| __s.value)
+            field!(this, id).read(),
+            field!(this, value).read()
         );
     }
 }

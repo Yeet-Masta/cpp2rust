@@ -44,7 +44,7 @@ pub fn pick_2(mut a: Ptr<node>, mut b: Ptr<node>) -> Ptr<node> {
     };
 }
 pub fn local_ptr_3(mut n: Ptr<node>) -> Ptr<node> {
-    let mut p: Ptr<node> = n.with(|__s| __s.next.clone());
+    let mut p: Ptr<node> = field!(n, next).cloned();
     return p;
 }
 pub fn call_once_4(mut n: Ptr<node>, mut m: Ptr<node>) -> Ptr<node> {
@@ -54,7 +54,7 @@ pub fn call_twice_5(mut n: Ptr<node>) -> Ptr<node> {
     return ({ pick_2((n).clone(), (n).clone()) });
 }
 pub fn next_of_6(mut n: Ptr<node>) -> Ptr<node> {
-    return n.with(|__s| __s.next.clone());
+    return field!(n, next).cloned();
 }
 pub fn ret_global_7() -> Ptr<node> {
     return (*global_node_0.with(Value::clone).borrow()).clone();
@@ -96,11 +96,11 @@ pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
     return;
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
-    'loop_: while !(n.with(|__s| __s.next.clone())).is_null() {
-        if (n.with(|__s| __s.value) == 2) {
+    'loop_: while !(field!(n, next).cloned()).is_null() {
+        if (field!(n, value).read() == 2) {
             return n;
         }
-        n = n.with(|__s| __s.next.clone());
+        n = field!(n, next).cloned();
     }
     return n;
 }

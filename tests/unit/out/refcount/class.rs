@@ -23,11 +23,11 @@ impl Pair {
     }
     pub fn GetFirst(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.first);
+        return field!(this, first).read();
     }
     pub fn GetSecond(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.second);
+        return field!(this, second).read();
     }
     pub fn Set(this: LvalueRef<Self>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
         let this = this.as_pointer();
@@ -75,7 +75,7 @@ pub struct Route {
 impl Route {
     pub fn SetCost(this: LvalueRef<Self>, mut new_cost: f64) -> f64 {
         let this = this.as_pointer();
-        let mut old_cost: f64 = this.with(|__s| __s.cost);
+        let mut old_cost: f64 = field!(this, cost).read();
         field!(this, cost).write(new_cost);
         return old_cost;
     }
@@ -97,7 +97,7 @@ impl Counter {
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Counter>>) -> bool {
         let this = this.const_cast();
@@ -105,7 +105,7 @@ impl Counter {
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+        return ({ field!(this, v).read() } == { field!(o, v).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -135,7 +135,7 @@ impl Tally {
 }
 pub fn RandomRoute_0(route: LvalueRef<Route>) -> i32 {
     let route = route.as_pointer();
-    if ((route.with(|__s| __s.path.first) % 2) != 0) {
+    if ((field!(field!(route, path), first).read() % 2) != 0) {
         return ({
             Pair::SetFirst(
                 LvalueRef::bind(field_ptr!(route, path)),

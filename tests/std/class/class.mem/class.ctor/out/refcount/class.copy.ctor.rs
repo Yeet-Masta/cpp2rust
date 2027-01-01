@@ -135,7 +135,7 @@ impl p14_array_member_copied_elementwise_S {
         other: LvalueRef<Const<p14_array_member_copied_elementwise_S>>,
     ) {
         let other = other.const_cast();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(this, value).write((field!(other, value).read() + 100));
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -269,9 +269,9 @@ pub fn test_6() {
             source.as_pointer()
         ))
     );
-    assert!((array_elem!(copy.as_pointer(), items, 0).with(|__s| __s.value) == 101));
-    assert!((array_elem!(copy.as_pointer(), items, 1).with(|__s| __s.value) == 102));
-    assert!((array_elem!(source.as_pointer(), items, 0).with(|__s| __s.value) == 1));
+    assert!((field!(array_elem!(copy.as_pointer(), items, 0), value).read() == 101));
+    assert!((field!(array_elem!(copy.as_pointer(), items, 1), value).read() == 102));
+    assert!((field!(array_elem!(source.as_pointer(), items, 0), value).read() == 1));
     object!(
         grid_source,
         (p14_array_member_copied_elementwise_WithGrid),
@@ -327,18 +327,21 @@ pub fn test_6() {
     {
         temporary!(__tmp_8: Value<p14_array_member_copied_elementwise_WithArray > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (array_elem!(
-                temporary!(
-                    __tmp_8,
-                    p14_array_member_copied_elementwise_WithArray::constructor_2(
-                        __tmp_8.as_pointer(),
-                        LvalueRef::bind(source.as_pointer())
-                    )
+            (field!(
+                array_elem!(
+                    temporary!(
+                        __tmp_8,
+                        p14_array_member_copied_elementwise_WithArray::constructor_2(
+                            __tmp_8.as_pointer(),
+                            LvalueRef::bind(source.as_pointer())
+                        )
+                    ),
+                    items,
+                    1
                 ),
-                items,
-                1
+                value
             )
-            .with(|__s| __s.value)
+            .read()
                 == 102)
         )
     };

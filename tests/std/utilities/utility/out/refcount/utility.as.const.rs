@@ -18,11 +18,11 @@ pub struct p1_as_const_Counter {
 impl p1_as_const_Counter {
     pub fn get_1(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return (this.with(|__s| __s.value) + 1);
+        return (field!(this, value).read() + 1);
     }
     pub fn get_2(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
 }
 pub fn test_0() {

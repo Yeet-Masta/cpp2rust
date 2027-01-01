@@ -625,7 +625,7 @@ impl std_coroutine_handle_void_ {
     }
     pub fn address(this: LvalueRef<Const<Self>>) -> AnyPtr {
         let this = this.const_cast();
-        return this.with(|__s| __s.address_.clone());
+        return field!(this, address_).cloned();
     }
     pub fn from_address(mut address: AnyPtr) -> std_coroutine_handle_void_ {
         let mut result: std_coroutine_handle_void_ = <std_coroutine_handle_void_>::default();
@@ -634,23 +634,23 @@ impl std_coroutine_handle_void_ {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.address_.clone())).is_null());
+        return !((field!(this, address_).cloned()).is_null());
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn operator_call(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
 }
 impl Default for std_coroutine_handle_void_ {
@@ -699,26 +699,24 @@ impl std_coroutine_handle_Generator_int__promise_type_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
     pub fn done(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return libcc2rs::coroutine::done((this.with(|__s| __s.address_.clone())));
+        return libcc2rs::coroutine::done((field!(this, address_).cloned()));
     }
     pub fn resume(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::resume((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::resume((field!(this, address_).cloned()));
     }
     pub fn destroy(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        libcc2rs::coroutine::destroy((this.with(|__s| __s.address_.clone())));
+        libcc2rs::coroutine::destroy((field!(this, address_).cloned()));
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<Generator_int__promise_type> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            libcc2rs::coroutine::promise((this.with(|__s| __s.address_.clone())))
+            libcc2rs::coroutine::promise((field!(this, address_).cloned()))
                 .reinterpret_cast::<Generator_int__promise_type>(),
         );
     }
@@ -750,11 +748,11 @@ impl std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char_
 ;
 result . address_ = (address ).clone() ;
 return result ;
-} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( this .with(|__s| __s . address_ .clone()) , ) } ) ;
-} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::resume((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((this .with(|__s| __s . address_ .clone()) )) ;
-} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Generator_std_basic_string_char___promise_type > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((this .with(|__s| __s . address_ .clone()) )) .reinterpret_cast::<Generator_std_basic_string_char___promise_type>() ) ;
+} pub fn to_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , ) -> std_coroutine_handle_void_ { let this = this.const_cast(); return ( { std_coroutine_handle_void_::from_address ( field!(this , address_).cloned() , ) } ) ;
+} pub fn done ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return libcc2rs::coroutine::done((field!(this , address_).cloned() )) ;
+} pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::resume((field!(this , address_).cloned() )) ;
+} pub fn destroy ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast(); libcc2rs::coroutine::destroy((field!(this , address_).cloned() )) ;
+} pub fn promise ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Generator_std_basic_string_char___promise_type > { let this = this.const_cast(); return LvalueRef ::bind ( libcc2rs::coroutine::promise((field!(this , address_).cloned() )) .reinterpret_cast::<Generator_std_basic_string_char___promise_type>() ) ;
 } }
 impl Default for std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ { fn default() -> Self { { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_ { address_ : AnyPtr::default() , } } } }
 #[derive(TypeTraits)]
@@ -782,9 +780,7 @@ impl std_coroutine_handle_Detached_promise_type_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
 }
 impl Default for std_coroutine_handle_Detached_promise_type_ {
@@ -821,9 +817,7 @@ impl std_coroutine_handle_Opt_promise_type_ {
         this: LvalueRef<Const<Self>>,
     ) -> std_coroutine_handle_void_ {
         let this = this.const_cast();
-        return ({
-            std_coroutine_handle_void_::from_address(this.with(|__s| __s.address_.clone()))
-        });
+        return ({ std_coroutine_handle_void_::from_address(field!(this, address_).cloned()) });
     }
 }
 impl Default for std_coroutine_handle_Opt_promise_type_ {
@@ -901,8 +895,8 @@ impl std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_ {
         let this = this.const_cast();
         return LvalueRef::bind(
             (elem!(
-                this.with(|__s| __s.__slots_.clone()),
-                (this.with(|__s| __s.__position_) & this.with(|__s| __s.__mask_))
+                field!(this, __slots_).cloned(),
+                (field!(this, __position_).read() & field!(this, __mask_).read())
             )
             .read()),
         );
@@ -956,8 +950,8 @@ impl std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ {
         let this = this.const_cast();
         return LvalueRef::bind(
             (elem!(
-                this.with(|__s| __s.__slots_.clone()),
-                (this.with(|__s| __s.__position_) & this.with(|__s| __s.__mask_))
+                field!(this, __slots_).cloned(),
+                (field!(this, __position_).read() & field!(this, __mask_).read())
             )
             .read()),
         );
@@ -985,7 +979,7 @@ pub fn operator_eq_18(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.__position_) } == { b.with(|__s| __s.__position_) });
+    return ({ field!(a, __position_).read() } == { field!(b, __position_).read() });
 }
 pub fn operator_eq_19(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
@@ -993,7 +987,7 @@ pub fn operator_eq_19(
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.__position_) } == { b.with(|__s| __s.__position_) });
+    return ({ field!(a, __position_).read() } == { field!(b, __position_).read() });
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -1062,10 +1056,10 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         >,
     ) {
         let other = other.as_pointer();
-        field!(this, slots_).write(other.with(|__s| __s.slots_.clone()));
-        field!(this, capacity_).write(other.with(|__s| __s.capacity_));
-        field!(this, first_).write(other.with(|__s| __s.first_));
-        field!(this, size_).write(other.with(|__s| __s.size_));
+        field!(this, slots_).write(field!(other, slots_).cloned());
+        field!(this, capacity_).write(field!(other, capacity_).read());
+        field!(this, first_).write(field!(other, first_).read());
+        field!(this, size_).write(field!(other, size_).read());
         field!(this, allocator_).write(Default::default());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1102,7 +1096,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         return ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__iterator ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . size_ ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__iterator ( LvalueRef::bind(this.clone()) , field!(this , size_).read() , )
         });
     }
     pub fn end_23(
@@ -1111,12 +1105,12 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.const_cast();
         return ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__const_iterator ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . size_ ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__const_iterator ( LvalueRef::bind(this.clone()) , field!(this , size_).read() , )
         });
     }
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.size_) == 0_usize);
+        return (field!(this, size_).read() == 0_usize);
     }
     pub fn operator_index_37(
         this: LvalueRef<Self>,
@@ -1125,9 +1119,9 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let this = this.as_pointer();
         return LvalueRef::bind(
             (elem!(
-                this.with(|__s| __s.slots_.clone()),
-                (((this.with(|__s| __s.first_)).wrapping_add(i))
-                    & ((this.with(|__s| __s.capacity_)).wrapping_sub(1_usize)))
+                field!(this, slots_).cloned(),
+                (((field!(this, first_).read()).wrapping_add(i))
+                    & ((field!(this, capacity_).read()).wrapping_sub(1_usize)))
             )
             .read()),
         );
@@ -1159,13 +1153,13 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             __v.prefix_dec();
         });
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__delete ( LvalueRef::bind(this.clone()) , ( elem!(this .with(|__s| __s . slots_ .clone()) , ( ( ( this .with(|__s| __s . first_ ) ) . wrapping_add ( this .with(|__s| __s . size_ ) ) ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__delete ( LvalueRef::bind(this.clone()) , ( elem!(field!(this , slots_).cloned() , ( ( ( field!(this , first_).read() ) . wrapping_add ( field!(this , size_).read() ) ) & ( ( field!(this , capacity_).read() ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) , )
         });
     }
     pub fn pop_front(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__delete ( LvalueRef::bind(this.clone()) , ( elem!(this .with(|__s| __s . slots_ .clone()) , ( this .with(|__s| __s . first_ ) & ( ( this .with(|__s| __s . capacity_ ) ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__delete ( LvalueRef::bind(this.clone()) , ( elem!(field!(this , slots_).cloned() , ( field!(this , first_).read() & ( ( field!(this , capacity_).read() ) . wrapping_sub ( 1_usize ) ) ) ) .read() ) , )
         });
         field!(this, first_).with_mut(|__v| {
             __v.prefix_inc();
@@ -1177,7 +1171,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
     pub fn clear(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        'loop_: while (this.with(|__s| __s.size_) > 0_usize) {
+        'loop_: while (field!(this, size_).read() > 0_usize) {
             ({
                 std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::pop_front ( LvalueRef::bind(this.clone()) , )
             });
@@ -1282,9 +1276,9 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_::constructor_2(
                 __v.as_pointer(),
-                this.with(|__s| __s.slots_.clone()),
-                (this.with(|__s| __s.capacity_)).wrapping_sub(1_usize),
-                (this.with(|__s| __s.first_)).wrapping_add(index),
+                field!(this, slots_).cloned(),
+                (field!(this, capacity_).read()).wrapping_sub(1_usize),
+                (field!(this, first_).read()).wrapping_add(index),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -1299,22 +1293,22 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_::constructor_2(
                 __v.as_pointer(),
-                this.with(|__s| __s.slots_.clone()),
-                (this.with(|__s| __s.capacity_)).wrapping_sub(1_usize),
-                (this.with(|__s| __s.first_)).wrapping_add(index),
+                field!(this, slots_).cloned(),
+                (field!(this, capacity_).read()).wrapping_sub(1_usize),
+                (field!(this, first_).read()).wrapping_add(index),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
     fn __reserve_one(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.size_) < this.with(|__s| __s.capacity_)) {
+        if (field!(this, size_).read() < field!(this, capacity_).read()) {
             return;
         }
-        let mut capacity: usize = if (this.with(|__s| __s.capacity_) == 0_usize) {
+        let mut capacity: usize = if (field!(this, capacity_).read() == 0_usize) {
             8_usize
         } else {
-            (this.with(|__s| __s.capacity_)).wrapping_mul(2_usize)
+            (field!(this, capacity_).read()).wrapping_mul(2_usize)
         };
         let mut slots: Ptr<Ptr<std_coroutine_handle_void_>> = Ptr::alloc_array(
             (0..capacity)
@@ -1323,13 +1317,13 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     elem!(slots, i).write(
                         (elem!(
-                            this.with(|__s| __s.slots_.clone()),
-                            (((this.with(|__s| __s.first_)).wrapping_add(i))
-                                & ((this.with(|__s| __s.capacity_)).wrapping_sub(1_usize)))
+                            field!(this, slots_).cloned(),
+                            (((field!(this, first_).read()).wrapping_add(i))
+                                & ((field!(this, capacity_).read()).wrapping_sub(1_usize)))
                         )
                         .read()),
                     );
@@ -1337,7 +1331,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
                 i.prefix_inc();
             }
         }
-        this.with(|__s| __s.slots_.clone()).delete();
+        field!(this, slots_).cloned().delete();
         field!(this, slots_).write((slots).clone());
         field!(this, capacity_).write(capacity);
         field!(this, first_).write(0_usize);
@@ -1348,9 +1342,9 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::__reserve_one ( LvalueRef::bind(this.clone()) , )
         });
         elem!(
-            this.with(|__s| __s.slots_.clone()),
-            (((this.with(|__s| __s.first_)).wrapping_add(this.with(|__s| __s.size_)))
-                & ((this.with(|__s| __s.capacity_)).wrapping_sub(1_usize)))
+            field!(this, slots_).cloned(),
+            (((field!(this, first_).read()).wrapping_add(field!(this, size_).read()))
+                & ((field!(this, capacity_).read()).wrapping_sub(1_usize)))
         )
         .write((value).clone());
         field!(this, size_).with_mut(|__v| {
@@ -1368,7 +1362,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let last: Value<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_> =
             Rc::new(RefCell::new(last));
         let mut assigned: usize = 0_usize;
-        'loop_: while (assigned < this.with(|__s| __s.size_))
+        'loop_: while (assigned < field!(this, size_).read())
             && (!({
                 operator_eq_18(
                     LvalueRef::bind(first.as_pointer()),
@@ -1391,7 +1385,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
                 LvalueRef::bind(first.as_pointer()),
             );
         }
-        'loop_: while (this.with(|__s| __s.size_) > assigned) {
+        'loop_: while (field!(this, size_).read() > assigned) {
             ({
                 std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::pop_back ( LvalueRef::bind(this.clone()) , )
             });
@@ -1461,7 +1455,7 @@ impl Destructible
                 LvalueRef::bind(this.clone()),
             )
         });
-        this.with(|__s| __s.slots_.clone()).delete();
+        field!(this, slots_).cloned().delete();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
@@ -1958,36 +1952,36 @@ impl std_optional_int_ {
     pub fn constructor_4(this: Ptr<Self>, other: LvalueRef<Const<std_optional_int_>>) {
         let other = other.const_cast();
         field!(this, value_).write(Ptr::<i32>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+        if !((field!(other, value_).cloned()).is_null()) {
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
     }
     pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_optional_int_>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let other = other.as_pointer();
         field!(this, value_).write(Ptr::<i32>::null());
-        if !((other.with(|__s| __s.value_.clone())).is_null()) {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+        if !((field!(other, value_).cloned()).is_null()) {
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
     }
     pub fn reset(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
         field!(this, value_).write(Ptr::<i32>::null());
     }
     pub fn operator_deref_26(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.value_.clone()));
+        return LvalueRef::bind(field!(this, value_).cloned());
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.value_.clone())).is_null());
+        return !((field!(this, value_).cloned()).is_null());
     }
     pub fn value_or_35_int(this: LvalueRef<Const<Self>>, other: RvalueRef<i32>) -> i32 {
         let this = this.const_cast();
         let other = other.as_pointer();
-        if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            return (this.with(|__s| __s.value_.clone()).read());
+        if !((field!(this, value_).cloned()).is_null()) {
+            return (field!(this, value_).cloned().read());
         }
         return ((other.read()) as i32);
     }
@@ -1995,7 +1989,7 @@ impl std_optional_int_ {
 impl Destructible for std_optional_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.value_.clone()).delete();
+        field!(this, value_).cloned().delete();
     }
 }
 impl CopyAssignable for std_optional_int_ {
@@ -2008,13 +2002,14 @@ impl CopyAssignable for std_optional_int_ {
         if (this == (other)) {
             return LvalueRef::bind((this).clone());
         }
-        if (other.with(|__s| __s.value_.clone())).is_null() {
+        if (field!(other, value_).cloned()).is_null() {
             ({ std_optional_int_::reset(LvalueRef::bind(this.clone())) });
-        } else if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            this.with(|__s| __s.value_.clone())
-                .write((other.with(|__s| __s.value_.clone()).read()));
+        } else if !((field!(this, value_).cloned()).is_null()) {
+            field!(this, value_)
+                .cloned()
+                .write((field!(other, value_).cloned().read()));
         } else {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
         return LvalueRef::bind((this).clone());
     }
@@ -2030,13 +2025,14 @@ impl MoveAssignable for std_optional_int_ {
         if (this == (other)) {
             return LvalueRef::bind((this).clone());
         }
-        if (other.with(|__s| __s.value_.clone())).is_null() {
+        if (field!(other, value_).cloned()).is_null() {
             ({ std_optional_int_::reset(LvalueRef::bind(this.clone())) });
-        } else if !((this.with(|__s| __s.value_.clone())).is_null()) {
-            this.with(|__s| __s.value_.clone())
-                .write((other.with(|__s| __s.value_.clone()).read()));
+        } else if !((field!(this, value_).cloned()).is_null()) {
+            field!(this, value_)
+                .cloned()
+                .write((field!(other, value_).cloned().read()));
         } else {
-            field!(this, value_).write(Ptr::alloc((other.with(|__s| __s.value_.clone()).read())));
+            field!(this, value_).write(Ptr::alloc((field!(other, value_).cloned().read())));
         }
         return LvalueRef::bind((this).clone());
     }
@@ -2158,13 +2154,16 @@ impl Generator_int__iterator {
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({
-                std_coroutine_handle_Generator_int__promise_type_::promise(LvalueRef::bind(
-                    field_ptr!(this, h),
-                ))
-            })
-            .as_pointer()
-            .with(|__s| __s.value.clone()),
+            field!(
+                ({
+                    std_coroutine_handle_Generator_int__promise_type_::promise(LvalueRef::bind(
+                        field_ptr!(this, h),
+                    ))
+                })
+                .as_pointer(),
+                value
+            )
+            .cloned(),
         );
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, mut _a0: std_default_sentinel_t) -> bool {
@@ -2195,10 +2194,7 @@ impl Generator_int_ {
         return {
             let __v: Value<Generator_int__iterator> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Generator_int__iterator::constructor_1(
-                __v.as_pointer(),
-                this.with(|__s| __s.h.clone()),
-            );
+            Generator_int__iterator::constructor_1(__v.as_pointer(), field!(this, h).cloned());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
@@ -2316,7 +2312,7 @@ impl Generator_std_basic_string_char___iterator {
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<i8>>> {
         let this = this.const_cast();
-        return LvalueRef ::bind ( (( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::promise ( LvalueRef::bind(field_ptr!(this , h) ) , ) } ) ).as_pointer().with(|__s| __s . value .clone()) ) ;
+        return LvalueRef ::bind ( field!((( { std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::promise ( LvalueRef::bind(field_ptr!(this , h) ) , ) } ) ).as_pointer(), value).cloned() ) ;
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, mut _a0: std_default_sentinel_t) -> bool {
         let this = this.const_cast();
@@ -2340,7 +2336,7 @@ impl Generator_std_basic_string_char__std_char_traits_char___std_allocator_char_
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Generator_std_basic_string_char___iterator::constructor_1(
                 __v.as_pointer(),
-                this.with(|__s| __s.h.clone()),
+                field!(this, h).cloned(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -2587,7 +2583,7 @@ pub fn walk_22(__return: Ptr<Generator_int_>, mut n: Ptr<Node>) {
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { if ! ( ! ( n ).is_null() ) { ( { Generator_int__promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
-} { temporary!(__tmp_9: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_9, ( { walk_22 ( __tmp_9.as_pointer() , n .with(|__s| __s . l .clone()) , ) } ) ) ;
+} { temporary!(__tmp_9: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_9, ( { walk_22 ( __tmp_9.as_pointer() , field!(n , l).cloned() , ) } ) ) ;
 ;
 ;
 let __begin1 : Value<Generator_int__iterator > = Rc::new(RefCell::new(( { Generator_int_::begin ( LvalueRef::bind((__range1 ).clone()) , ) } ) )) ;
@@ -2602,7 +2598,7 @@ let __end1 : Value<std_default_sentinel_t > = Rc::new(RefCell::new(( { Generator
 { temporary!(__tmp_10: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_4: Ptr< std_suspend_always >  = temporary!(__tmp_10 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( v .as_pointer() ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_4 = __awaiter_4.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_11: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_4 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) } } ;
 } Generator_int__iterator :: operator_inc ( LvalueRef::bind(__begin1 .as_pointer() ) , ) ;
 } } { temporary!(__tmp_12: Value<std_suspend_always > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{ let __awaiter_5: Ptr< std_suspend_always >  = temporary!(__tmp_12 = Rc::new(RefCell::new(( { Generator_int__promise_type::yield_value ( LvalueRef::bind((__promise ).clone()) , LvalueRef ::bind ( field_ptr!(n , v) ) , ) } ) ))) ;if !(( { std_suspend_always::await_ready ( LvalueRef::bind((__awaiter_5 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_5 = __awaiter_5.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_13: Value<std_coroutine_handle_Generator_int__promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_suspend_always::await_suspend ( LvalueRef::bind((__awaiter_5 ).clone()) , ( { std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_13 = Rc::new(RefCell::new(( { std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { std_suspend_always::await_resume ( LvalueRef::bind((__awaiter_5 ).clone()) , ) } ) } } ;
-{ temporary!(__tmp_14: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_14, ( { walk_22 ( __tmp_14.as_pointer() , n .with(|__s| __s . r .clone()) , ) } ) ) ;
+{ temporary!(__tmp_14: Value<Generator_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()))); let __range1 : Ptr< Generator_int_ > = temporary!(__tmp_14, ( { walk_22 ( __tmp_14.as_pointer() , field!(n , r).cloned() , ) } ) ) ;
 ;
 ;
 let __begin1 : Value<Generator_int__iterator > = Rc::new(RefCell::new(( { Generator_int_::begin ( LvalueRef::bind((__range1 ).clone()) , ) } ) )) ;
@@ -2917,7 +2913,7 @@ impl A_24 {
         let this = this.as_pointer();
         let h: Value<std_coroutine_handle_void_> = Rc::new(RefCell::new(h));
         ({
-            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_45 ( LvalueRef::bind(field_ptr!(this .with(|__s| __s . s .clone()) , ready) ) , LvalueRef ::bind ( h .as_pointer() ) , )
+            std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_45 ( LvalueRef::bind(field_ptr!(field!(this , s).cloned() , ready) ) , LvalueRef ::bind ( h .as_pointer() ) , )
         });
     }
     pub fn await_resume(this: LvalueRef<Self>) {
@@ -3029,7 +3025,7 @@ impl Truth {
     }
     pub fn await_resume(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
-        return this.with(|__s| __s.b);
+        return field!(this, b).read();
     }
 }
 pub fn worker_25(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
@@ -3260,7 +3256,7 @@ impl Opt_promise_type {
                         LvalueRef::bind(v.as_pointer())
                     )
                 );
-                assign!(*this.with(|__s| __s.ret.clone()) = RvalueRef(__tmp_52))
+                assign!(*field!(this, ret).cloned() = RvalueRef(__tmp_52))
             })
         };
     }

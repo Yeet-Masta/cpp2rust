@@ -20,7 +20,7 @@ pub struct Point {
 impl Point {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
+        return (field!(this, x).read() + field!(this, y).read());
     }
 }
 #[derive(TypeTraits)]
@@ -162,13 +162,13 @@ fn main_0() -> i32 {
     field!(({ ((*hp.upgrade().deref()).points).element((0_usize)) }), x).write(__rhs);
     assert!(
         (((({ ((*h.borrow()).values).element((0_usize)) }).read()) == 7)
-            && (({ ((*h.borrow()).points).element((0_usize)) }).with(|__s| __s.x) == 7))
+            && (field!(({ ((*h.borrow()).points).element((0_usize)) }), x).read() == 7))
     );
     let mut q: Point = (*({ ((*h.borrow()).points).element((0_usize)) })
         .upgrade()
         .deref());
     q.x = 0;
-    assert!((({ ((*h.borrow()).points).element((0_usize)) }).with(|__s| __s.x) == 7));
+    assert!((field!(({ ((*h.borrow()).points).element((0_usize)) }), x).read() == 7));
     object!(mut grid, (CxxVector<CxxVector<i32>>), |grid| {
         CxxVector::construct((grid), ())
     });

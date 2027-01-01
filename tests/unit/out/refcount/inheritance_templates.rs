@@ -27,7 +27,7 @@ impl A {
     }
     pub fn id(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.a);
+        return field!(this, a).read();
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<A>) {
         let _a0 = _a0.as_pointer();
@@ -79,7 +79,7 @@ impl B {
     pub fn id(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
         return ((({ A::id(LvalueRef::bind(field_ptr!(this, __base))) }) * 100)
-            + this.with(|__s| __s.b));
+            + field!(this, b).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<B>) {
         let _a0 = _a0.as_pointer();
@@ -133,7 +133,8 @@ impl C {
     }
     pub fn both(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.a) * 1000) + this.with(|__s| __s.__base.__base.a));
+        return ((field!(this, a).read() * 1000)
+            + field!(field!(field!(this, __base), __base), a).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<C>) {
         let _a0 = _a0.as_pointer();
@@ -250,7 +251,7 @@ pub fn up_0(mut c: Ptr<C>) -> Ptr<A> {
 }
 pub fn sum_1(mut p: Ptr<P>) -> i32 {
     return if !(p).is_null() {
-        ({ p.with(|__s| __s.x) } + { p.with(|__s| __s.y) })
+        ({ field!(p, x).read() } + { field!(p, y).read() })
     } else {
         -1_i32
     };
@@ -267,7 +268,7 @@ pub struct Base_int_ {
 impl Base_int_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
     pub fn twice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -287,7 +288,7 @@ pub struct Base_double_ {
 impl Base_double_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
     pub fn twice(this: LvalueRef<Self>) -> f64 {
         let this = this.as_pointer();
@@ -319,7 +320,7 @@ impl Der_int_ {
     pub fn thrice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
         return (({ Base_int_::twice(LvalueRef::bind(field_ptr!(this, __base))) })
-            + this.with(|__s| __s.__base.v));
+            + field!(field!(this, __base), v).read());
     }
 }
 #[derive(TypeTraits)]
@@ -348,7 +349,7 @@ impl Der_double_ {
     pub fn thrice(this: LvalueRef<Self>) -> f64 {
         let this = this.as_pointer();
         return (({ Base_double_::twice(LvalueRef::bind(field_ptr!(this, __base))) })
-            + this.with(|__s| __s.__base.v));
+            + field!(field!(this, __base), v).read());
     }
 }
 pub fn main() {
@@ -380,10 +381,13 @@ fn main_0() -> i32 {
         ({ B::id(LvalueRef::bind(field_ptr!(c.as_pointer(), __base)),) }),
         ({ C::both(LvalueRef::bind(c.as_pointer()),) }),
         (field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay()),
-        (a).map_non_null(|__p| __p
-            .derived_ptr::<B>(offset_of_field!(B, __base))
-            .derived_ptr::<C>(offset_of_field!(C, __base)))
-            .with(|__s| __s.a)
+        field!(
+            (a).map_non_null(|__p| __p
+                .derived_ptr::<B>(offset_of_field!(B, __base))
+                .derived_ptr::<C>(offset_of_field!(C, __base))),
+            a
+        )
+        .read()
     );
     let mut n: Ptr<A> = ({ up_0(Ptr::<C>::null()) });
     printf!(b"%d\n", (((n).is_null()) as i32));
@@ -431,7 +435,7 @@ fn main_0() -> i32 {
         ) {
             let e: Ptr<Q> = (*__begin1.borrow()).clone();
             let p: Ptr<P> = field_ptr!(e, __base);
-            s += ({ p.with(|__s| __s.x) } * { p.with(|__s| __s.y) });
+            s += ({ field!(p, x).read() } * { field!(p, y).read() });
             field!(p, x).with_mut(|__v| __v.postfix_inc());
         }
     }
@@ -449,13 +453,16 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         ({ sum_1((pp).clone(),) }),
-        (pp).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base)))
-            .with(|__s| __s.z)
+        field!(
+            (pp).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base))),
+            z
+        )
+        .read()
     );
-    let mut sl: P = (v).element((1_usize)).with(|__s| __s.__base);
+    let mut sl: P = field!((v).element((1_usize)), __base).read();
     sl.x = 100;
     printf!(b"%d %d\n", sl.x, {
-        (v).element((1_usize)).with(|__s| __s.__base).x
+        field!((v).element((1_usize)), __base).read().x
     });
     let f: Value<F> = Rc::new(RefCell::new(<F>::default()));
     (*f.borrow_mut()).v = 3;

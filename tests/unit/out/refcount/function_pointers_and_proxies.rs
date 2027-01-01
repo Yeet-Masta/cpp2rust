@@ -22,7 +22,7 @@ impl std_type_info {
     }
     pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return this.with(|__s| __s.name_.clone());
+        return field!(this, name_).cloned();
     }
     pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
         let this = this.const_cast();
@@ -38,7 +38,7 @@ impl std_type_info {
         let this = this.const_cast();
         let mut hash: usize = (14695981039346656037_u64 as usize);
         {
-            let mut c: Ptr<i8> = this.with(|__s| __s.name_.clone());
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
             'loop_: while (((c.read()) as i32) != 0) {
                 'for_body: {
                     hash = ((({ hash } ^ { (((c.read()) as u8) as usize) }) as u64)
@@ -66,8 +66,8 @@ impl std_type_info {
     fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
         let this = this.const_cast();
         let other = other.const_cast();
-        let mut a: Ptr<i8> = this.with(|__s| __s.name_.clone());
-        let mut b: Ptr<i8> = other.with(|__s| __s.name_.clone());
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
         'loop_: while (((a.read()) as i32) != 0)
             && ({ ((a.read()) as i32) } == { ((b.read()) as i32) })
         {
@@ -106,12 +106,12 @@ impl std_function_int__Base_ref__int__ {
     ) -> i32 {
         let this = this.const_cast();
         let args_0 = args_0.as_pointer();
-        if (this.with(|__s| __s.callable_.clone())).is_null() {
+        if (field!(this, callable_).cloned()).is_null() {
             std::process::abort();
         }
         return ({
             std___cpp2rust_callable_base_int__Base_ref__int_::call_virtual(
-                LvalueRef::bind(this.with(|__s| __s.callable_.clone())),
+                LvalueRef::bind(field!(this, callable_).cloned()),
                 LvalueRef::bind((args_0).clone()),
                 args_1,
             )
@@ -129,7 +129,7 @@ impl Destructible for std_function_int__Base_ref__int__ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __p = this.with(|__s| __s.callable_.clone());
+            let __p = field!(this, callable_).cloned();
             if !__p.is_null() {
                 let __p = __p.clone();
                 let __f = __p.with(|__s| __s.__vptr).get().__delete;
@@ -432,7 +432,8 @@ impl std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
         let args_0 = args_0.as_pointer();
         {
             return ({
-                this.with(|__s| __s.f_.clone())
+                field!(this, f_)
+                    .cloned()
                     .call(LvalueRef::bind((args_0).clone()), args_1)
             });
         }
@@ -465,7 +466,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(field!(this, __base), __vptr).write(VPtr::new(
             &std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_::__VTABLE_0,
         ));
-        field!(this, f_).write(_a0.with(|__s| __s.f_.clone()));
+        field!(this, f_).write(field!(_a0, f_).cloned());
     }
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -771,7 +772,7 @@ impl D2 {
     }
     pub fn f(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        return (x * this.with(|__s| __s.k));
+        return (x * field!(this, k).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<D2>>) {
         let _a0 = _a0.const_cast();
@@ -780,7 +781,7 @@ impl D2 {
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
         field!(field!(this, __base), __vptr).write(VPtr::new(&D2::__VTABLE_0));
-        field!(this, k).write(_a0.with(|__s| __s.k));
+        field!(this, k).write(field!(_a0, k).read());
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<D2>) {
         let _a0 = _a0.as_pointer();
@@ -896,8 +897,8 @@ pub fn swap_10(a: LvalueRef<W>, b: LvalueRef<W>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     (*swaps_9.with(Value::clone).borrow_mut()).prefix_inc();
-    let mut t: i32 = a.with(|__s| __s.v);
-    field!(a, v).write(b.with(|__s| __s.v));
+    let mut t: i32 = field!(a, v).read();
+    field!(a, v).write(field!(b, v).read());
     field!(b, v).write(t);
 }
 pub fn main() {
@@ -953,8 +954,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %d\n",
-        (ws).element((0_usize)).with(|__s| __s.v),
-        (ws).element((2_usize)).with(|__s| __s.v),
+        field!((ws).element((0_usize)), v).read(),
+        field!((ws).element((2_usize)), v).read(),
         swaps_9.with(|rc| *rc.borrow())
     );
     object!(d, D2::constructor_1(3));
@@ -1290,7 +1291,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
                     return LvalueRef::bind(field_ptr!(node, info));
                 }
             }
-            node = node.with(|__s| __s.next.clone());
+            node = field!(node, next).cloned();
         }
     }
     let __rhs = {

@@ -22,8 +22,8 @@ impl p1_default_member_initializer_names_object_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
-        assert!((this.with(|__s| __s.self_.clone()) == this));
-        assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
+        assert!((field!(this, self_).cloned() == this));
+        assert!(({ field!(field!(this, self_).cloned(), value).read() } == { value }));
     }
 }
 pub fn test_0() {
@@ -49,11 +49,11 @@ impl p1_mem_initializer_names_object_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
-        assert!((this.with(|__s| __s.self_.clone()) == this));
+        assert!((field!(this, self_).cloned() == this));
         {
-            field!(this.with(|__s| __s.self_.clone()), value).with_mut(|__v| *__v = *__v + 1)
+            field!(field!(this, self_).cloned(), value).with_mut(|__v| *__v = *__v + 1)
         };
-        assert!((this.with(|__s| __s.value) == (value + 1)));
+        assert!((field!(this, value).read() == (value + 1)));
     }
 }
 pub fn test_1() {
@@ -82,8 +82,8 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
     ) -> i32 {
         let this = this.as_pointer();
         let cursor = cursor.as_pointer();
-        cursor.write(this.with(|__s| __s.next.clone()));
-        return this.with(|__s| __s.value);
+        cursor.write(field!(this, next).cloned());
+        return field!(this, value).read();
     }
 }
 pub fn test_2() {

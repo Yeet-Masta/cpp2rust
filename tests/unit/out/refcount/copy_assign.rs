@@ -26,8 +26,8 @@ impl Partial {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Partial>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, keep).write(o.with(|__s| __s.keep));
+        field!(this, v).write(field!(o, v).read());
+        field!(this, keep).write(field!(o, keep).read());
     }
 }
 impl CopyAssignable for Partial {
@@ -37,7 +37,7 @@ impl CopyAssignable for Partial {
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
         }
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*assigns_0.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
     }
@@ -70,7 +70,7 @@ impl NonConstAssign {
     ) -> LvalueRef<NonConstAssign> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 1));
+        field!(this, mark).write((field!(o, mark).read() + 1));
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_3(
@@ -79,7 +79,7 @@ impl NonConstAssign {
     ) -> LvalueRef<NonConstAssign> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 10));
+        field!(this, mark).write((field!(o, mark).read() + 10));
         return LvalueRef::bind((this).clone());
     }
 }
@@ -109,7 +109,7 @@ impl CopyAssignable for RefQualified {
     ) -> LvalueRef<RefQualified> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, mark).write((o.with(|__s| __s.mark) + 1));
+        field!(this, mark).write((field!(o, mark).read() + 1));
         return LvalueRef::bind((this).clone());
     }
 }
@@ -172,7 +172,7 @@ impl CopyCounted {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<CopyCounted>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -258,14 +258,14 @@ impl Swapped {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Swapped>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*swap_copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<Swapped>) -> LvalueRef<Swapped> {
         let o = o.as_pointer();
         let this = this.as_pointer();
-        let mut t: i32 = this.with(|__s| __s.v);
-        field!(this, v).write(o.with(|__s| __s.v));
+        let mut t: i32 = field!(this, v).read();
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(t);
         return LvalueRef::bind((this).clone());
     }
@@ -332,7 +332,7 @@ impl VoidAssign {
     pub fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<VoidAssign>>) {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, x).write((o.with(|__s| __s.x) + 5));
+        field!(this, x).write((field!(o, x).read() + 5));
     }
 }
 impl CopyAssignable for VoidAssign {
@@ -425,8 +425,8 @@ fn main_0() -> i32 {
     assign!(*array_field_ptr!(h.as_pointer(), arr).offset((1) as isize) = c);
     assert!((({ (*h.borrow()).p.v } == 2) && ({ (*h.borrow()).p.keep } == 40)));
     assert!(
-        ((array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.v) == 2)
-            && (array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.keep) == 60))
+        ((field!(array_elem!(h.as_pointer(), arr, 1), v).read() == 2)
+            && (field!(array_elem!(h.as_pointer(), arr, 1), keep).read() == 60))
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 8));
     let n: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
@@ -457,8 +457,8 @@ fn main_0() -> i32 {
     assign!(h2 = h);
     assert!((({ (*h2.borrow()).p.v } == 2) && ({ (*h2.borrow()).p.keep } == 70)));
     assert!(
-        ((array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.v) == 2)
-            && (array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.keep) == 90))
+        ((field!(array_elem!(h2.as_pointer(), arr, 1), v).read() == 2)
+            && (field!(array_elem!(h2.as_pointer(), arr, 1), keep).read() == 90))
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 11));
     object!(cc1, CopyCounted::constructor_1(1));
@@ -482,8 +482,8 @@ fn main_0() -> i32 {
     assign!(hc1 = hc2);
     assert!(
         (({ (*hc1.borrow()).c.v } == 4)
-            && (array_elem!(hc1.as_pointer(), arr, 0).with(|__s| __s.v) == 5)
-            && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6))
+            && (field!(array_elem!(hc1.as_pointer(), arr, 0), v).read() == 5)
+            && (field!(array_elem!(hc1.as_pointer(), arr, 1), v).read() == 6))
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
     object!(e1, ExplicitOperatorCall::constructor_1());

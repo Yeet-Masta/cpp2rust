@@ -34,7 +34,7 @@ pub fn mbrtowc_0(
             'for_body: {
                 {
                     let __rhs = ({ (((elem!(from, i).read()) as u8) as u32) } << {
-                        (8 * ps.with(|__s| __s.__count))
+                        (8 * field!(ps, __count).read())
                     });
                     field!(ps, __value).with_mut(|__v| *__v = *__v | __rhs)
                 };
@@ -42,8 +42,8 @@ pub fn mbrtowc_0(
                     __v.prefix_inc();
                 });
                 let mut c: i32 = libcc2rs::c_decode_character(
-                    (ps.with(|__s| __s.__value)),
-                    (ps.with(|__s| __s.__count)),
+                    (field!(ps, __value).read()),
+                    (field!(ps, __count).read()),
                 );
                 if (c != -2_i32) {
                     field!(ps, __count).write(0);

@@ -164,11 +164,11 @@ impl Destructible for std_unique_ptr_Mem__std_default_delete_Mem__ {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_Mem_ptr__std_default_delete_Mem___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -551,8 +551,8 @@ impl X {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<X>>) {
         let o = o.const_cast();
-        field!(this, i).write((o.with(|__s| __s.i) + 10));
-        if (o.with(|__s| __s.i) == 5) {
+        field!(this, i).write((field!(o, i).read() + 10));
+        if (field!(o, i).read() == 5) {
             ::libcc2rs::throw(Ptr::alloc(5), "int", [("i", |__p| Box::new(__p))]);
         }
     }
@@ -561,7 +561,7 @@ impl Destructible for X {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        printf!(b"~%d ", this.with(|__s| __s.i));
+        printf!(b"~%d ", field!(this, i).read());
     }
 }
 #[derive(TypeTraits)]
@@ -1185,7 +1185,7 @@ impl Destructible for Dt {
             }
         });
         object!(l, X::constructor_1(7));
-        if (this.with(|__s| __s.q.i) == 8) {
+        if (field!(field!(this, q), i).read() == 8) {
             return;
         }
     }
@@ -1229,7 +1229,7 @@ impl Dm {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, q)));
             }
         });
-        field!(this, i).write(_a0.with(|__s| __s.i.clone()));
+        field!(this, i).write(field!(_a0, i).cloned());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {

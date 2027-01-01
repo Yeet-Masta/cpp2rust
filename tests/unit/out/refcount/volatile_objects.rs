@@ -23,7 +23,7 @@ pub struct D {
 impl D {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ::libcc2rs::VolatileAccess::new().get({ this.with(|__s| __s.b) });
+        return ::libcc2rs::VolatileAccess::new().get({ field!(this, b).read() });
     }
     pub fn set(this: LvalueRef<Self>, mut x: i32) {
         let this = this.as_pointer();
@@ -132,7 +132,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d %d %d\n",
         ({ D::get(LvalueRef::bind((q).clone()),) }),
-        ::libcc2rs::VolatileAccess::new().get({ q.with(|__s| __s.a) }),
+        ::libcc2rs::VolatileAccess::new().get({ field!(q, a).read() }),
         { (*d.borrow()).bits },
         ({ load_0(LvalueRef::bind(field_ptr!(d.as_pointer(), a)),) })
     );

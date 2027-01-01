@@ -51,36 +51,48 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        (({
-            let __idx0 = (0) as usize;
-            items_3.with(|rc| rc.borrow()[__idx0].clone())
-        })
-        .with(|__s| __s.value)
+        (field!(
+            ({
+                let __idx0 = (0) as usize;
+                items_3.with(|rc| rc.borrow()[__idx0].clone())
+            }),
+            value
+        )
+        .read()
             == 1)
     );
     assert!(
-        (({
-            let __idx0 = (1) as usize;
-            items_3.with(|rc| rc.borrow()[__idx0].clone())
-        })
-        .with(|__s| __s.value)
+        (field!(
+            ({
+                let __idx0 = (1) as usize;
+                items_3.with(|rc| rc.borrow()[__idx0].clone())
+            }),
+            value
+        )
+        .read()
             == 2)
     );
-    assert!(({ (*obj_4.with(Value::clone).borrow()).p.clone() }.with(|__s| __s.value) == 42));
+    assert!((field!({ (*obj_4.with(Value::clone).borrow()).p.clone() }, value).read() == 42));
     assert!(
-        (({
-            let __idx0 = (0) as usize;
-            cache_5.with(|rc| rc.borrow()[__idx0].clone())
-        })
-        .with(|__s| __s.value)
+        (field!(
+            ({
+                let __idx0 = (0) as usize;
+                cache_5.with(|rc| rc.borrow()[__idx0].clone())
+            }),
+            value
+        )
+        .read()
             == 1)
     );
     assert!(
-        (({
-            let __idx0 = (1) as usize;
-            cache_5.with(|rc| rc.borrow()[__idx0].clone())
-        })
-        .with(|__s| __s.value)
+        (field!(
+            ({
+                let __idx0 = (1) as usize;
+                cache_5.with(|rc| rc.borrow()[__idx0].clone())
+            }),
+            value
+        )
+        .read()
             == 2)
     );
     return 0;

@@ -159,16 +159,16 @@ pub fn lists_4() {
         let mut n: Ptr<node> = (a.as_pointer());
         'loop_: while !(n).is_null() {
             'for_body: {
-                printf!(b"%d ", n.with(|__s| __s.v));
+                printf!(b"%d ", field!(n, v).read());
             }
-            n = n.with(|__s| __s.next.clone());
+            n = field!(n, next).cloned();
         }
     }
     libcc2rs::c_remque(((b.as_pointer()).to_any()));
     printf!(
         b"%d %d\n",
-        { (*a.borrow()).next.clone() }.with(|__s| __s.v),
-        { (*c.borrow()).prev.clone() }.with(|__s| __s.v)
+        field!({ (*a.borrow()).next.clone() }, v).read(),
+        field!({ (*c.borrow()).prev.clone() }, v).read()
     );
 }
 pub fn tables_5() {
@@ -215,8 +215,8 @@ pub fn tables_5() {
     let mut r: Ptr<TableEntry> = libcc2rs::c_hsearch(({ (*q.borrow()).clone() }), (0_u32));
     printf!(
         b"%s %ld\n",
-        r.with(|__s| __s.key.clone()),
-        (r.with(|__s| __s.data.clone()).to_int() as i64)
+        field!(r, key).cloned(),
+        (field!(r, data).cloned().to_int() as i64)
     );
     (*q.borrow_mut()).key = Ptr::<i8>::from_string_literal(b"four");
     printf!(
@@ -474,13 +474,17 @@ pub fn users_10() {
     let mut g: Ptr<Group> = libcc2rs::c_getgrgid((0_u32));
     printf!(
         b"%s %u %d\n",
-        g.with(|__s| __s.gr_name.clone()),
-        g.with(|__s| __s.gr_gid),
-        ((!((g.with(|__s| __s.gr_mem.clone())).is_null())) as i32)
+        field!(g, gr_name).cloned(),
+        field!(g, gr_gid).read(),
+        ((!((field!(g, gr_mem).cloned()).is_null())) as i32)
     );
     printf!(
         b"%d ",
-        libcc2rs::c_getgrnam((Ptr::<i8>::from_string_literal(b"root"))).with(|__s| __s.gr_gid)
+        field!(
+            libcc2rs::c_getgrnam((Ptr::<i8>::from_string_literal(b"root"))),
+            gr_gid
+        )
+        .read()
     );
     printf!(
         b"%d\n",
@@ -489,8 +493,11 @@ pub fn users_10() {
     );
     printf!(
         b"%s ",
-        libcc2rs::c_getpwnam((Ptr::<i8>::from_string_literal(b"root")))
-            .with(|__s| __s.pw_dir.clone())
+        field!(
+            libcc2rs::c_getpwnam((Ptr::<i8>::from_string_literal(b"root"))),
+            pw_dir
+        )
+        .cloned()
     );
     printf!(
         b"%d\n",

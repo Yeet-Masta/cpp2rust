@@ -53,12 +53,12 @@ impl MoveOnly {
     }
     pub fn constructor_2(this: Ptr<Self>, x: RvalueRef<MoveOnly>) {
         let x = x.as_pointer();
-        field!(this, data_).write(x.with(|__s| __s.data_));
+        field!(this, data_).write(field!(x, data_).read());
         field!(x, data_).write(0);
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_);
+        return field!(this, data_).read();
     }
 }
 pub fn make_move_only_2(__return: Ptr<MoveOnly>) {

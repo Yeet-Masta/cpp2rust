@@ -44,7 +44,7 @@ pub struct Reader {
 impl Destructible for Reader {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        sum_1.with(|rc| *rc.borrow_mut() += this.with(|__s| __s.x));
+        sum_1.with(|rc| *rc.borrow_mut() += field!(this, x).read());
     }
 }
 #[derive(TypeTraits)]

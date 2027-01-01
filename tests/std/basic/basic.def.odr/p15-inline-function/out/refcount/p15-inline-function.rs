@@ -82,7 +82,7 @@ pub struct AssertsDtorCountAtExit {
 impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == field!(this, expected).read()));
     }
 }
 pub fn instance_4() -> LvalueRef<LifetimeTracked> {
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
     ({ b_use_7() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
-    assert!((({ instance_4() }).as_pointer().with(|__s| __s.uses) == 2));
+    assert!((field!(({ instance_4() }).as_pointer(), uses).read() == 2));
     assert!(((({ instance_4() }).as_pointer()) == ({ b_address_8() })));
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));

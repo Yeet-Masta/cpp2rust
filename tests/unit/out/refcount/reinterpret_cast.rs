@@ -20,7 +20,7 @@ pub struct Pair {
 impl Pair {
     pub fn sum(this: LvalueRef<Const<Self>>) -> u32 {
         let this = this.const_cast();
-        return (((this.with(|__s| __s.lo) as i32) + (this.with(|__s| __s.hi) as i32)) as u32);
+        return (((field!(this, lo).read() as i32) + (field!(this, hi).read() as i32)) as u32);
     }
 }
 #[derive(TypeTraits)]
@@ -107,7 +107,7 @@ pub fn test_reference_casts_8() {
     assert!(({ ((*packed.borrow()) == 305419929_u32) }));
     let pr: Ptr<Pair> = packed.as_pointer().reinterpret_cast::<Pair>();
     assert!(
-        (((pr.with(|__s| __s.lo) as i32) == 22169) && ((pr.with(|__s| __s.hi) as i32) == 4660))
+        (((field!(pr, lo).read() as i32) == 22169) && ((field!(pr, hi).read() as i32) == 4660))
     );
     assert!(
         (({ Pair::sum(LvalueRef::bind((pr).clone()),) })
@@ -121,13 +121,7 @@ pub fn test_reference_casts_8() {
         .upgrade()
         .deref());
     assert!((((copy.lo as i32) == 22169) && ((copy.hi as i32) == 171)));
-    assert!(
-        ((packed
-            .as_pointer()
-            .reinterpret_cast::<Pair>()
-            .with(|__s| __s.lo) as i32)
-            == 22169)
-    );
+    assert!(((field!(packed.as_pointer().reinterpret_cast::<Pair>(), lo).read() as i32) == 22169));
     field!(packed.as_pointer().reinterpret_cast::<Pair>(), lo).write(205_u16);
     assert!(({ ((*packed.borrow()) == 11206861_u32) }));
     let a: Value<i32> = Rc::new(RefCell::new(12));

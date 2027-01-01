@@ -555,7 +555,7 @@ fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back((&mut v8), (pa.as_pointer()));
-    assert!(((((v8).element((0_usize)).read()).read()).with(|__s| __s.x) == 1));
+    assert!((field!((((v8).element((0_usize)).read()).read()), x).read() == 1));
     let ppa: Value<Ptr<Ptr<S>>> = Rc::new(RefCell::new((pa.as_pointer())));
     object!(mut v9, (CxxVector<Ptr<Ptr<Ptr<S>>>>), |v9| {
         CxxVector::construct((v9), ())
@@ -901,7 +901,7 @@ fn main_0() -> i32 {
         assert!(
             ({
                 ((*wrapped.borrow()).size() == 3_usize)
-                    && (({ (*wrapped.borrow()).element((2_usize)) }).with(|__s| __s.v) == 3)
+                    && (field!(({ (*wrapped.borrow()).element((2_usize)) }), v).read() == 3)
             })
         );
         object!(same, (CxxVector<i32>), |same| CxxVector::construct(

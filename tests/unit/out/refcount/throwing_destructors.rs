@@ -300,7 +300,7 @@ impl Destructible for Q {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        printf!(b"~%s ", this.with(|__s| __s.n.clone()));
+        printf!(b"~%s ", field!(this, n).cloned());
     }
 }
 #[derive(TypeTraits)]
@@ -489,7 +489,7 @@ impl Destructible for Arr {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        printf!(b"~A%d ", this.with(|__s| __s.i));
+        printf!(b"~A%d ", field!(this, i).read());
     }
 }
 libcc2rs::shared_static!(

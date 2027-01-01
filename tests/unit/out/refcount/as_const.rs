@@ -79,7 +79,7 @@ fn main_0() -> i32 {
     assert!(
         ((({ S::f_2(LvalueRef::bind((cs).clone()),) }) as i32) == (Overload_kConstOverload as i32))
     );
-    assert!((cs.with(|__s| __s.v) == 9));
+    assert!((field!(cs, v).read() == 9));
     let mut p: Ptr<S> = (s.as_pointer());
     field!(p, v).write(11);
     assert!(({ (*s.borrow()).v } == 11));

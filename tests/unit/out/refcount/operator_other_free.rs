@@ -19,7 +19,7 @@ pub fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = a.const_cast();
     let b = b.const_cast();
     return S {
-        v: ({ (a.with(|__s| __s.v) * 10) } + { b.with(|__s| __s.v) }),
+        v: ({ (field!(a, v).read() * 10) } + { field!(b, v).read() }),
     };
 }
 pub fn operator_literal__k_1(mut v: u64) -> i64 {

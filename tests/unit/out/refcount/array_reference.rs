@@ -73,10 +73,10 @@ pub struct Point {
 }
 pub fn sum_points_11(p: Ptr<Point>) -> i32 {
     return ({
-        ({ ({ elem!(p, 0).with(|__s| __s.x) } + { elem!(p, 0).with(|__s| __s.y) }) } + {
-            elem!(p, 1).with(|__s| __s.x)
+        ({ ({ field!(elem!(p, 0), x).read() } + { field!(elem!(p, 0), y).read() }) } + {
+            field!(elem!(p, 1), x).read()
         })
-    } + { elem!(p, 1).with(|__s| __s.y) });
+    } + { field!(elem!(p, 1), y).read() });
 }
 pub fn shift_points_12(p: Ptr<Point>, mut d: i32) {
     {

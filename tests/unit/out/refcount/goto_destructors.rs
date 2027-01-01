@@ -67,22 +67,22 @@ pub struct std_unique_ptr_T__std_default_delete_T__ {
 impl std_unique_ptr_T__std_default_delete_T__ {
     pub fn operator_arrow(this: LvalueRef<Const<Self>>) -> Ptr<T> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.pointer_.clone());
+        return field!(field!(this, data_), pointer_).cloned();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !((this.with(|__s| __s.data_.pointer_.clone())).is_null());
+        return !((field!(field!(this, data_), pointer_).cloned()).is_null());
     }
 }
 impl Destructible for std_unique_ptr_T__std_default_delete_T__ {
     fn destroy(this: LvalueRef<Self>) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
-        if !((this.with(|__s| __s.data_.pointer_.clone())).is_null()) {
+        if !((field!(field!(this, data_), pointer_).cloned()).is_null()) {
             ({
                 std___unique_ptr_data_T_ptr__std_default_delete_T___true_::__destroy(
                     LvalueRef::bind(field_ptr!(this, data_)),
-                    this.with(|__s| __s.data_.pointer_.clone()),
+                    field!(field!(this, data_), pointer_).cloned(),
                 )
             });
         }
@@ -121,7 +121,7 @@ impl T {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let mut __tmp_0 = { this.with(|__s| __s.id) };
+                    let mut __tmp_0 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
                 }
             };
@@ -132,7 +132,7 @@ impl T {
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.id) > 0);
+        return (field!(this, id).read() > 0);
     }
 }
 impl Destructible for T {
@@ -146,7 +146,7 @@ impl Destructible for T {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let mut __tmp_1 = { this.with(|__s| __s.id) };
+                    let mut __tmp_1 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
                 }
             };
@@ -290,12 +290,15 @@ pub fn sw_2(mut n: i32) -> i32 {
                 __v if __v == 0 => {
                     {
                         object!(a, T::constructor_1(6));
-                        if (({
-                            std_unique_ptr_T__std_default_delete_T__::operator_arrow(
-                                LvalueRef::bind(p.as_pointer()),
-                            )
-                        })
-                        .with(|__s| __s.id)
+                        if (field!(
+                            ({
+                                std_unique_ptr_T__std_default_delete_T__::operator_arrow(
+                                    LvalueRef::bind(p.as_pointer()),
+                                )
+                            }),
+                            id
+                        )
+                        .read()
                             != 0)
                         {
                             goto!('two);
@@ -351,12 +354,15 @@ pub fn sw_2(mut n: i32) -> i32 {
         }
         '__l1: {
             _dtor_e = None;
-            return ({
-                std_unique_ptr_T__std_default_delete_T__::operator_arrow(LvalueRef::bind(
-                    p.as_pointer(),
-                ))
-            })
-            .with(|__s| __s.id);
+            return field!(
+                ({
+                    std_unique_ptr_T__std_default_delete_T__::operator_arrow(LvalueRef::bind(
+                        p.as_pointer(),
+                    ))
+                }),
+                id
+            )
+            .read();
         }
     });
     panic!("ub: non-void function does not return a value")

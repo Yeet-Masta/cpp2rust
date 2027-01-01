@@ -25,7 +25,7 @@ impl Tracker {
 impl Destructible for Tracker {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        printf!(b"destroy %d\n", this.with(|__s| __s.tag));
+        printf!(b"destroy %d\n", field!(this, tag).read());
     }
 }
 thread_local!(

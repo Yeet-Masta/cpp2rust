@@ -291,11 +291,11 @@ impl std_reverse_iterator_int_ptr_ {
     }
     pub fn base(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.base_.clone());
+        return field!(this, base_).cloned();
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.const_cast();
-        let mut position: Ptr<i32> = this.with(|__s| __s.base_.clone());
+        let mut position: Ptr<i32> = field!(this, base_).cloned();
         position.prefix_dec();
         return LvalueRef::bind(position);
     }

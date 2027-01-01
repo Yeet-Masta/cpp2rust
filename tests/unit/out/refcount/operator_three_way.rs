@@ -23,10 +23,10 @@ impl S {
     ) -> libcc2rs::StrongOrdering {
         let this = this.const_cast();
         let o = o.const_cast();
-        if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
+        if ({ field!(this, v).read() } < { field!(o, v).read() }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
-        if ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) }) {
+        if ({ field!(this, v).read() } > { field!(o, v).read() }) {
             return (*libcc2rs::strong_ordering_greater().upgrade().deref());
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
@@ -34,7 +34,7 @@ impl S {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+        return ({ field!(this, v).read() } == { field!(o, v).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -57,7 +57,7 @@ impl Defaulted {
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(this.with(|__s| __s.n)), &(_a0.with(|__s| __s.n))),
+                    std::cmp::Ord::cmp(&(field!(this, n).read()), &(field!(_a0, n).read())),
                 )));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
                 return (*cmp.borrow());
@@ -68,7 +68,7 @@ impl Defaulted {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Defaulted>>) -> bool {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return ({ this.with(|__s| __s.n) } == { _a0.with(|__s| __s.n) });
+        return ({ field!(this, n).read() } == { field!(_a0, n).read() });
     }
 }
 #[derive(TypeTraits)]
@@ -89,51 +89,63 @@ impl Descending {
         let this = this.const_cast();
         let o = o.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(o.with(|__s| __s.n)),
-            &(this.with(|__s| __s.n)),
+            &(field!(o, n).read()),
+            &(field!(this, n).read()),
         ));
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Descending>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        return ({ this.with(|__s| __s.n) } == { o.with(|__s| __s.n) });
+        return ({ field!(this, n).read() } == { field!(o, n).read() });
     }
 }
 pub fn min_max_three_way_0() {
     let a: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { n: 1 }));
     let b: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { n: 2 }));
     assert!(
-        (((libcc2rs::max(
-            (a.as_pointer()).bind_lvalue_const(),
-            (b.as_pointer()).bind_lvalue_const()
-        ))
-        .const_cast()
-        .with(|__s| __s.n)
-            == 2)
-            && ((libcc2rs::min(
+        ((field!(
+            (libcc2rs::max(
                 (a.as_pointer()).bind_lvalue_const(),
                 (b.as_pointer()).bind_lvalue_const()
             ))
-            .const_cast()
-            .with(|__s| __s.n)
+            .const_cast(),
+            n
+        )
+        .read()
+            == 2)
+            && (field!(
+                (libcc2rs::min(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const()
+                ))
+                .const_cast(),
+                n
+            )
+            .read()
                 == 1))
     );
     let c: Value<Descending> = Rc::new(RefCell::new(Descending { n: 1 }));
     let d: Value<Descending> = Rc::new(RefCell::new(Descending { n: 2 }));
     assert!(
-        (((libcc2rs::max(
-            (c.as_pointer()).bind_lvalue_const(),
-            (d.as_pointer()).bind_lvalue_const()
-        ))
-        .const_cast()
-        .with(|__s| __s.n)
-            == 1)
-            && ((libcc2rs::min(
+        ((field!(
+            (libcc2rs::max(
                 (c.as_pointer()).bind_lvalue_const(),
                 (d.as_pointer()).bind_lvalue_const()
             ))
-            .const_cast()
-            .with(|__s| __s.n)
+            .const_cast(),
+            n
+        )
+        .read()
+            == 1)
+            && (field!(
+                (libcc2rs::min(
+                    (c.as_pointer()).bind_lvalue_const(),
+                    (d.as_pointer()).bind_lvalue_const()
+                ))
+                .const_cast(),
+                n
+            )
+            .read()
                 == 2))
     );
     let e: Value<Box<[Descending]>> = Rc::new(RefCell::new(Box::<[Descending]>::from(
@@ -143,27 +155,33 @@ pub fn min_max_three_way_0() {
         ([Descending { n: 1 }, Descending { n: 3 }]),
     )));
     assert!(
-        ((elem!(
-            (libcc2rs::max(
-                (e.as_pointer()).bind_lvalue_const(),
-                (f.as_pointer()).bind_lvalue_const()
-            ))
-            .const_cast()
-            .decay(),
-            1_usize
-        )
-        .with(|__s| __s.n)
-            == 2)
-            && (elem!(
-                (libcc2rs::min(
+        ((field!(
+            elem!(
+                (libcc2rs::max(
                     (e.as_pointer()).bind_lvalue_const(),
                     (f.as_pointer()).bind_lvalue_const()
                 ))
                 .const_cast()
                 .decay(),
                 1_usize
+            ),
+            n
+        )
+        .read()
+            == 2)
+            && (field!(
+                elem!(
+                    (libcc2rs::min(
+                        (e.as_pointer()).bind_lvalue_const(),
+                        (f.as_pointer()).bind_lvalue_const()
+                    ))
+                    .const_cast()
+                    .decay(),
+                    1_usize
+                ),
+                n
             )
-            .with(|__s| __s.n)
+            .read()
                 == 3))
     );
 }

@@ -41,19 +41,16 @@ fn main_0() -> i32 {
     ifa = (*list.borrow()).clone();
     'loop_: while (!((ifa).is_null())) {
         'for_body: {
-            assert!((!((ifa.with(|__s| __s.ifa_name.clone())).is_null())));
-            if ((ifa.with(|__s| __s.ifa_addr.clone())).is_null()) {
+            assert!((!((field!(ifa, ifa_name).cloned()).is_null())));
+            if ((field!(ifa, ifa_addr).cloned()).is_null()) {
                 break 'for_body;
             }
-            if ((ifa
-                .with(|__s| __s.ifa_addr.clone())
-                .with(|__s| __s.sa_family) as i32)
-                != libc::AF_INET)
+            if ((field!(field!(ifa, ifa_addr).cloned(), sa_family).read() as i32) != libc::AF_INET)
             {
                 break 'for_body;
             }
-            let mut sin: Ptr<libcc2rs::SockaddrIn> = ifa
-                .with(|__s| __s.ifa_addr.clone())
+            let mut sin: Ptr<libcc2rs::SockaddrIn> = field!(ifa, ifa_addr)
+                .cloned()
                 .reinterpret_cast::<libcc2rs::SockaddrIn>();
             let lo_be: Value<Box<[u8]>> =
                 Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
@@ -62,11 +59,12 @@ fn main_0() -> i32 {
                 == 0)
             {
                 found_loopback = 1;
-                assert!((ifa.with(|__s| __s.ifa_flags) != 0_u32));
-                assert!((!((ifa.with(|__s| __s.ifa_netmask.clone())).is_null())));
-                let mut mask: Ptr<libcc2rs::SockaddrIn> =
-                    ifa.with(|__s| __s.ifa_netmask.clone())
-                        .reinterpret_cast::<libcc2rs::SockaddrIn>();
+                assert!((field!(ifa, ifa_flags).read() != 0_u32));
+                assert!((!((field!(ifa, ifa_netmask).cloned()).is_null())));
+                let mut mask: Ptr<libcc2rs::SockaddrIn> = field!(ifa, ifa_netmask)
+                    .cloned()
+                    .reinterpret_cast::<libcc2rs::SockaddrIn>(
+                );
                 let mask_be: Value<Box<[u8]>> =
                     Rc::new(RefCell::new(Box::<[_]>::from([255_u8, 0_u8, 0_u8, 0_u8])));
                 assert!(
@@ -75,7 +73,7 @@ fn main_0() -> i32 {
                         == 0)
                 );
                 assert!(
-                    (match (ifa.with(|__s| __s.ifa_name.clone()))
+                    (match (field!(ifa, ifa_name).cloned())
                         .with_c_bytes(nix::net::if_::if_nametoindex)
                     {
                         Ok(__i) => __i,
@@ -87,7 +85,7 @@ fn main_0() -> i32 {
                 );
             }
         }
-        ifa = ifa.with(|__s| __s.ifa_next.clone());
+        ifa = field!(ifa, ifa_next).cloned();
     }
     assert!((found_loopback != 0));
     {

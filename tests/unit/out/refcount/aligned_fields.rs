@@ -188,10 +188,10 @@ fn main_0() -> i32 {
     });
     printf!(
         b"%c%d%c%c\n",
-        (n.with(|__s| __s.c) as i32),
-        n.with(|__s| __s.v),
-        (n.with(|__s| __s.d) as i32),
-        (n.with(|__s| __s.e) as i32)
+        (field!(n, c).read() as i32),
+        field!(n, v).read(),
+        (field!(n, d).read() as i32),
+        (field!(n, e).read() as i32)
     );
     n.delete();
     0

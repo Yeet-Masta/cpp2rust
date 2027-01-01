@@ -18,40 +18,40 @@ pub struct S {
 pub fn operator_bitnot_0(a: LvalueRef<Const<S>>) -> S {
     let a = a.const_cast();
     return S {
-        v: !a.with(|__s| __s.v),
+        v: !field!(a, v).read(),
     };
 }
 pub fn operator_bitand_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = a.const_cast();
     let b = b.const_cast();
     return S {
-        v: ({ a.with(|__s| __s.v) } & { b.with(|__s| __s.v) }),
+        v: ({ field!(a, v).read() } & { field!(b, v).read() }),
     };
 }
 pub fn operator_bitor_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = a.const_cast();
     let b = b.const_cast();
     return S {
-        v: ({ a.with(|__s| __s.v) } | { b.with(|__s| __s.v) }),
+        v: ({ field!(a, v).read() } | { field!(b, v).read() }),
     };
 }
 pub fn operator_bitxor_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = a.const_cast();
     let b = b.const_cast();
     return S {
-        v: ({ a.with(|__s| __s.v) } ^ { b.with(|__s| __s.v) }),
+        v: ({ field!(a, v).read() } ^ { field!(b, v).read() }),
     };
 }
 pub fn operator_shl_4(a: LvalueRef<Const<S>>, mut n: i32) -> S {
     let a = a.const_cast();
     return S {
-        v: ({ a.with(|__s| __s.v) } << { n }),
+        v: ({ field!(a, v).read() } << { n }),
     };
 }
 pub fn operator_shr_5(a: LvalueRef<Const<S>>, mut n: i32) -> S {
     let a = a.const_cast();
     return S {
-        v: ({ a.with(|__s| __s.v) } >> { n }),
+        v: ({ field!(a, v).read() } >> { n }),
     };
 }
 pub fn main() {

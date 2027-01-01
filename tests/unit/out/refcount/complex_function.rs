@@ -38,7 +38,7 @@ pub struct X2 {
 impl X2 {
     pub fn get(this: LvalueRef<Self>) -> LvalueRef<X1> {
         let this = this.as_pointer();
-        return LvalueRef::bind((this.with(|__s| __s.v.clone())).clone());
+        return LvalueRef::bind((field!(this, v).cloned()).clone());
     }
 }
 #[derive(TypeTraits)]
@@ -54,7 +54,7 @@ pub struct X3 {
 impl X3 {
     pub fn get(this: LvalueRef<Self>) -> Ptr<X2> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.v.clone());
+        return field!(this, v).cloned();
     }
 }
 #[derive(TypeTraits)]
@@ -113,7 +113,7 @@ fn main_0() -> i32 {
         v: (b.as_pointer()),
     };
     let d: Value<X4> = Rc::new(RefCell::new(X4 { v: (c).clone() }));
-    field!({ (*d.borrow()).v.v.clone() }.with(|__s| __s.v.clone()), v).write(0);
+    field!(field!({ (*d.borrow()).v.v.clone() }, v).cloned(), v).write(0);
     field!(
         ({
             X2::get(LvalueRef::bind(
@@ -168,17 +168,20 @@ fn main_0() -> i32 {
         .as_pointer(),
         v
     );
-    let mut x5: i32 = ({
-        X2::get(LvalueRef::bind(
-            ({
-                X3::get(LvalueRef::bind(
-                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                ))
-            }),
-        ))
-    })
-    .as_pointer()
-    .with(|__s| __s.v);
+    let mut x5: i32 = field!(
+        ({
+            X2::get(LvalueRef::bind(
+                ({
+                    X3::get(LvalueRef::bind(
+                        ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
+                    ))
+                }),
+            ))
+        })
+        .as_pointer(),
+        v
+    )
+    .read();
     {
         ({ bar_2(LvalueRef::bind(x1.as_pointer())) })
             .as_pointer()
@@ -492,17 +495,20 @@ fn main_0() -> i32 {
             .read()))
             + ({
                 foo_0(
-                    ({
-                        X2::get(LvalueRef::bind(
-                            ({
-                                X3::get(LvalueRef::bind(
-                                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                                ))
-                            }),
-                        ))
-                    })
-                    .as_pointer()
-                    .with(|__s| __s.v),
+                    field!(
+                        ({
+                            X2::get(LvalueRef::bind(
+                                ({
+                                    X3::get(LvalueRef::bind(
+                                        ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
+                                    ))
+                                }),
+                            ))
+                        })
+                        .as_pointer(),
+                        v
+                    )
+                    .read(),
                 )
             }))
             == 54)

@@ -77,8 +77,8 @@ fn main_0() -> i32 {
         field!(q, data).write(7_u32)
     };
     field!(q, data).write({
-        (q.with(|__s| __s.data))
-            .wrapping_add(::libcc2rs::VolatileAccess::new().get({ q.with(|__s| __s.status) }))
+        (field!(q, data).read())
+            .wrapping_add(::libcc2rs::VolatileAccess::new().get({ field!(q, status).read() }))
     });
     let mut r: Ptr<u32> = array_field_ptr!(p, regs);
     {
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%u %u %u %u %u %u\n",
-        ::libcc2rs::VolatileAccess::new().get({ p.with(|__s| __s.status) }),
+        ::libcc2rs::VolatileAccess::new().get({ field!(p, status).read() }),
         { (*d.borrow()).data },
         ::libcc2rs::VolatileAccess::new().get({ (array_elem!(d.as_pointer(), regs, 0).read()) }),
         ::libcc2rs::VolatileAccess::new().get({ (array_elem!(d.as_pointer(), regs, 1).read()) }),

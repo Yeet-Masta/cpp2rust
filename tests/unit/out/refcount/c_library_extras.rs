@@ -16,8 +16,8 @@ pub struct item {
     pub name: Ptr<i8>,
 }
 pub fn by_key_0(mut a: AnyPtr, mut b: AnyPtr) -> i32 {
-    let mut x: i32 = (a.reinterpret_cast::<item>()).with(|__s| __s.key);
-    let mut y: i32 = (b.reinterpret_cast::<item>()).with(|__s| __s.key);
+    let mut x: i32 = field!((a.reinterpret_cast::<item>()), key).read();
+    let mut y: i32 = field!((b.reinterpret_cast::<item>()), key).read();
     return (((x > y) as i32) - ((x < y) as i32));
 }
 pub fn by_arg_1(mut a: AnyPtr, mut b: AnyPtr, mut arg: AnyPtr) -> i32 {

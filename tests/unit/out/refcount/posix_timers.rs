@@ -82,19 +82,19 @@ pub struct __cpp2rust_timer_event {
 pub fn __cpp2rust_run_timer_2(mut arg: AnyPtr) {
     let mut event: Ptr<__cpp2rust_timer_event> = arg.reinterpret_cast::<__cpp2rust_timer_event>();
     ({
-        event
-            .with(|__s| __s.function.clone())
-            .call(event.with(|__s| __s.value.clone()))
+        field!(event, function)
+            .cloned()
+            .call(field!(event, value).cloned())
     });
 }
 pub fn timer_create_3(mut clock: i32, mut event: Ptr<sigevent>, mut timer: Ptr<AnyPtr>) -> i32 {
     let mut id: i64 = 0_i64;
-    if ((!(event).is_null()) && (event.with(|__s| __s.sigev_notify) == 2)) {
+    if ((!(event).is_null()) && (field!(event, sigev_notify).read() == 2)) {
         let mut copy: Ptr<__cpp2rust_timer_event> =
             libcc2rs::c_malloc((16usize)).reinterpret_cast::<__cpp2rust_timer_event>();
         field!(copy, function)
-            .write(event.with(|__s| __s._sigev_un._sigev_thread._function.clone()));
-        field!(copy, value).write(event.with(|__s| __s.sigev_value.clone()));
+            .write(field!(field!(field!(event, _sigev_un), _sigev_thread), _function).cloned());
+        field!(copy, value).write(field!(event, sigev_value).cloned());
         id = libcc2rs::c_timer_create_thread(
             (clock),
             (FnPtr::<fn(AnyPtr)>::new(__cpp2rust_run_timer_2)),
@@ -102,12 +102,12 @@ pub fn timer_create_3(mut clock: i32, mut event: Ptr<sigevent>, mut timer: Ptr<A
         );
     } else if !(event).is_null() {
         let mut thread: i32 = 0;
-        if (event.with(|__s| __s.sigev_notify) == 4) {
-            thread = event.with(|__s| __s._sigev_un._tid);
+        if (field!(event, sigev_notify).read() == 4) {
+            thread = field!(field!(event, _sigev_un), _tid).read();
         }
         id = {
-            let mut __tmp_0 = { event.with(|__s| __s.sigev_notify) };
-            let mut __tmp_1 = { event.with(|__s| __s.sigev_signo) };
+            let mut __tmp_0 = { field!(event, sigev_notify).read() };
+            let mut __tmp_1 = { field!(event, sigev_signo).read() };
             let mut __tmp_2 =
                 { ((sigval::sival_ptr(field_ptr!(event, sigev_value)).read()).to_int() as u64) };
             libcc2rs::with_foreign_errno(|| {
@@ -138,10 +138,10 @@ pub fn timer_settime_5(
     mut old: Ptr<itimerspec>,
 ) -> i32 {
     let time: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([
-        (value.with(|__s| __s.it_interval.tv_sec) as i64),
-        value.with(|__s| __s.it_interval.tv_nsec),
-        (value.with(|__s| __s.it_value.tv_sec) as i64),
-        value.with(|__s| __s.it_value.tv_nsec),
+        (field!(field!(value, it_interval), tv_sec).read() as i64),
+        field!(field!(value, it_interval), tv_nsec).read(),
+        (field!(field!(value, it_value), tv_sec).read() as i64),
+        field!(field!(value, it_value), tv_nsec).read(),
     ])));
     let old_time: Value<Box<[i64]>> =
         Rc::new(RefCell::new((0..4).map(|_| 0_i64).collect::<Box<[i64]>>()));
@@ -431,12 +431,12 @@ pub fn sigemptyset_13(mut set: Ptr<__sigset_t_struct>) -> i32 {
 }
 pub fn sigaction_14(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
-        act.with(|__s| __s.sa_flags)
+        field!(act, sa_flags).read()
     } else {
         0
     }));
     let mask: Value<u64> = Rc::new(RefCell::new(if !(act).is_null() {
-        (array_elem!(field_ptr!(act, sa_mask), __val, 0).read())
+        array_elem!(field_ptr!(act, sa_mask), __val, 0).read()
     } else {
         0_u64
     }));
@@ -450,7 +450,7 @@ pub fn sigaction_14(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigactio
             __cpp2rust_actions_10.with(|rc| rc.borrow()[__idx0].clone())
         });
     }
-    if ((!(act).is_null()) && ((act.with(|__s| __s.sa_flags) & 4) != 0)) {
+    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
         if ((sig > 0) && (sig < 65)) {
             (*__cpp2rust_actions_10.with(Value::clone).borrow_mut())[(sig) as usize] =
                 (anon_9::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());

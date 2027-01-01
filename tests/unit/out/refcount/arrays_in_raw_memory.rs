@@ -140,7 +140,7 @@ fn main_0() -> i32 {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_8)));
             };
             {
-                let mut __tmp_9 = { q.with(|__s| __s.d) };
+                let mut __tmp_9 = { field!(q, d).read() };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_9)));
             }
         };

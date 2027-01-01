@@ -27,28 +27,28 @@ impl std_valarray_bool_ {
     }
     pub fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_valarray_bool_>) {
         let other = other.as_pointer();
-        field!(this, size_).write(other.with(|__s| __s.size_));
-        field!(this, data_).write(other.with(|__s| __s.data_.clone()));
+        field!(this, size_).write(field!(other, size_).read());
+        field!(this, data_).write(field!(other, data_).cloned());
         field!(other, size_).write(0_usize);
         field!(other, data_).write(Ptr::<bool>::null());
     }
     pub fn operator_index_21(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<bool> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn operator_index_22(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Const<bool>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn operator_not(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_bool_>) {
         let this = this.const_cast();
         object!(
             result,
-            std_valarray_bool_::constructor_2(this.with(|__s| __s.size_))
+            std_valarray_bool_::constructor_2(field!(this, size_).read())
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     ({
                         std_valarray_bool_::operator_index_21(
@@ -57,7 +57,7 @@ impl std_valarray_bool_ {
                         )
                     })
                     .as_pointer()
-                    .write(!(elem!(this.with(|__s| __s.data_.clone()), i).read()));
+                    .write(!(elem!(field!(this, data_).cloned(), i).read()));
                 }
                 i.prefix_inc();
             }
@@ -67,15 +67,16 @@ impl std_valarray_bool_ {
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn min(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (({
             min_element_0(
-                this.with(|__s| __s.data_.clone()),
-                this.with(|__s| __s.data_.clone())
-                    .offset((this.with(|__s| __s.size_)) as isize),
+                field!(this, data_).cloned(),
+                field!(this, data_)
+                    .cloned()
+                    .offset((field!(this, size_).read()) as isize),
             )
         })
         .read());
@@ -88,14 +89,14 @@ impl std_valarray_bool_ {
             return ({
                 let __v: Value<Ptr<bool>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
-                    let __it = (temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(this.with(|__s| __s.data_.clone())))
-                    ))
-                    .bind_parameter_object();
+                    let __it =
+                        (temporary!(__tmp_0 = Rc::new(RefCell::new(field!(this, data_).cloned()))))
+                            .bind_parameter_object();
                     let __last = (temporary!(
                         __tmp_1 = Rc::new(RefCell::new(
-                            this.with(|__s| __s.data_.clone())
-                                .offset((this.with(|__s| __s.size_)) as isize)
+                            field!(this, data_)
+                                .cloned()
+                                .offset((field!(this, size_).read()) as isize)
                         ))
                     ))
                     .bind_parameter_object();
@@ -136,13 +137,13 @@ impl std_valarray_bool_ {
     }
     pub fn cpp2rust_data_66(this: LvalueRef<Const<Self>>) -> Ptr<bool> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
 }
 impl Destructible for std_valarray_bool_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
+        field!(this, data_).cloned().delete();
     }
 }
 #[derive(TypeTraits)]
@@ -163,20 +164,20 @@ impl std_valarray_unsigned_long_ {
     }
     pub fn constructor_5(this: Ptr<Self>, other: LvalueRef<Const<std_valarray_unsigned_long_>>) {
         let other = other.const_cast();
-        field!(this, size_).write(other.with(|__s| __s.size_));
+        field!(this, size_).write(field!(other, size_).read());
         field!(this, data_).write(Ptr::<u64>::null());
-        if (this.with(|__s| __s.size_) != 0_usize) {
+        if (field!(this, size_).read() != 0_usize) {
             field!(this, data_).write(Ptr::alloc_array(
-                (0..this.with(|__s| __s.size_))
+                (0..field!(this, size_).read())
                     .map(|_| 0_u64)
                     .collect::<Box<[u64]>>(),
             ));
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < this.with(|__s| __s.size_)) {
+                'loop_: while (i < field!(this, size_).read()) {
                     'for_body: {
-                        elem!(this.with(|__s| __s.data_.clone()), i)
-                            .write((elem!(other.with(|__s| __s.data_.clone()), i).read()));
+                        elem!(field!(this, data_).cloned(), i)
+                            .write((elem!(field!(other, data_).cloned(), i).read()));
                     }
                     i.prefix_inc();
                 }
@@ -185,8 +186,8 @@ impl std_valarray_unsigned_long_ {
     }
     pub fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_valarray_unsigned_long_>) {
         let other = other.as_pointer();
-        field!(this, size_).write(other.with(|__s| __s.size_));
-        field!(this, data_).write(other.with(|__s| __s.data_.clone()));
+        field!(this, size_).write(field!(other, size_).read());
+        field!(this, data_).write(field!(other, data_).cloned());
         field!(other, size_).write(0_usize);
         field!(other, data_).write(Ptr::<u64>::null());
     }
@@ -209,22 +210,22 @@ impl std_valarray_unsigned_long_ {
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
                 let value: Ptr<u64> = (*__begin0.borrow()).clone();
-                elem!(this.with(|__s| __s.data_.clone()), i.postfix_inc()).write((value.read()));
+                elem!(field!(this, data_).cloned(), i.postfix_inc()).write((value.read()));
             }
         }
     }
     pub fn operator_index_22(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Const<u64>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     fn reallocate(this: LvalueRef<Self>, mut size: usize) {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.size_) != size) {
-            this.with(|__s| __s.data_.clone()).delete();
+        if (field!(this, size_).read() != size) {
+            field!(this, data_).cloned().delete();
             field!(this, data_).write(Ptr::<u64>::null());
             field!(this, size_).write(size);
             field!(this, data_).write(Ptr::alloc_array(
@@ -236,7 +237,7 @@ impl std_valarray_unsigned_long_ {
 impl Destructible for std_valarray_unsigned_long_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
+        field!(this, data_).cloned().delete();
     }
 }
 impl CopyAssignable for std_valarray_unsigned_long_ {
@@ -250,15 +251,15 @@ impl CopyAssignable for std_valarray_unsigned_long_ {
             ({
                 std_valarray_unsigned_long_::reallocate(
                     LvalueRef::bind(this.clone()),
-                    other.with(|__s| __s.size_),
+                    field!(other, size_).read(),
                 )
             });
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < this.with(|__s| __s.size_)) {
+                'loop_: while (i < field!(this, size_).read()) {
                     'for_body: {
-                        elem!(this.with(|__s| __s.data_.clone()), i)
-                            .write((elem!(other.with(|__s| __s.data_.clone()), i).read()));
+                        elem!(field!(this, data_).cloned(), i)
+                            .write((elem!(field!(other, data_).cloned(), i).read()));
                     }
                     i.prefix_inc();
                 }
@@ -275,9 +276,9 @@ impl MoveAssignable for std_valarray_unsigned_long_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         if (this != (other)) {
-            this.with(|__s| __s.data_.clone()).delete();
-            field!(this, size_).write(other.with(|__s| __s.size_));
-            field!(this, data_).write(other.with(|__s| __s.data_.clone()));
+            field!(this, data_).cloned().delete();
+            field!(this, size_).write(field!(other, size_).read());
+            field!(this, data_).write(field!(other, data_).cloned());
             field!(other, size_).write(0_usize);
             field!(other, data_).write(Ptr::<u64>::null());
         }
@@ -315,20 +316,20 @@ impl std_valarray_double_ {
     }
     pub fn constructor_5(this: Ptr<Self>, other: LvalueRef<Const<std_valarray_double_>>) {
         let other = other.const_cast();
-        field!(this, size_).write(other.with(|__s| __s.size_));
+        field!(this, size_).write(field!(other, size_).read());
         field!(this, data_).write(Ptr::<f64>::null());
-        if (this.with(|__s| __s.size_) != 0_usize) {
+        if (field!(this, size_).read() != 0_usize) {
             field!(this, data_).write(Ptr::alloc_array(
-                (0..this.with(|__s| __s.size_))
+                (0..field!(this, size_).read())
                     .map(|_| 0_f64)
                     .collect::<Box<[f64]>>(),
             ));
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < this.with(|__s| __s.size_)) {
+                'loop_: while (i < field!(this, size_).read()) {
                     'for_body: {
-                        elem!(this.with(|__s| __s.data_.clone()), i)
-                            .write((elem!(other.with(|__s| __s.data_.clone()), i).read()));
+                        elem!(field!(this, data_).cloned(), i)
+                            .write((elem!(field!(other, data_).cloned(), i).read()));
                     }
                     i.prefix_inc();
                 }
@@ -337,8 +338,8 @@ impl std_valarray_double_ {
     }
     pub fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_valarray_double_>) {
         let other = other.as_pointer();
-        field!(this, size_).write(other.with(|__s| __s.size_));
-        field!(this, data_).write(other.with(|__s| __s.data_.clone()));
+        field!(this, size_).write(field!(other, size_).read());
+        field!(this, data_).write(field!(other, data_).cloned());
         field!(other, size_).write(0_usize);
         field!(other, data_).write(Ptr::<f64>::null());
     }
@@ -361,7 +362,7 @@ impl std_valarray_double_ {
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
                 let value: Ptr<f64> = (*__begin0.borrow()).clone();
-                elem!(this.with(|__s| __s.data_.clone()), i.postfix_inc()).write((value.read()));
+                elem!(field!(this, data_).cloned(), i.postfix_inc()).write((value.read()));
             }
         }
     }
@@ -378,11 +379,11 @@ impl std_valarray_double_ {
     }
     pub fn operator_index_21(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<f64> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn operator_index_22(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Const<f64>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn operator_index_23(this: LvalueRef<Self>, indices: std_slice) -> std_slice_array_double_ {
         let this = this.as_pointer();
@@ -392,7 +393,7 @@ impl std_valarray_double_ {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_slice_array_double_::constructor_1(
                 __v.as_pointer(),
-                this.with(|__s| __s.data_.clone()),
+                field!(this, data_).cloned(),
                 LvalueRef::bind(indices.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -413,7 +414,7 @@ impl std_valarray_double_ {
                     __tmp_2,
                     std_slice_array_double_::constructor_1(
                         __tmp_2.as_pointer(),
-                        this.with(|__s| __s.data_.clone()),
+                        field!(this, data_).cloned(),
                         LvalueRef::bind(indices.as_pointer())
                     )
                 )),
@@ -429,12 +430,11 @@ impl std_valarray_double_ {
         let value = value.const_cast();
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     {
                         let __rhs = (value.read());
-                        elem!(this.with(|__s| __s.data_.clone()), i)
-                            .with_mut(|__v| *__v = *__v / __rhs)
+                        elem!(field!(this, data_).cloned(), i).with_mut(|__v| *__v = *__v / __rhs)
                     };
                 }
                 i.prefix_inc();
@@ -456,16 +456,16 @@ impl std_valarray_double_ {
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> f64 {
         let this = this.const_cast();
-        let mut result: f64 = (elem!(this.with(|__s| __s.data_.clone()), 0).read());
+        let mut result: f64 = (elem!(field!(this, data_).cloned(), 0).read());
         {
             let mut i: usize = 1_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
-                    result += (elem!(this.with(|__s| __s.data_.clone()), i).read());
+                    result += (elem!(field!(this, data_).cloned(), i).read());
                 }
                 i.prefix_inc();
             }
@@ -480,13 +480,13 @@ impl std_valarray_double_ {
         let this = this.const_cast();
         object!(
             result,
-            std_valarray_double_::constructor_2(this.with(|__s| __s.size_))
+            std_valarray_double_::constructor_2(field!(this, size_).read())
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
-                    let __rhs = ({ f.call((elem!(this.with(|__s| __s.data_.clone()), i).read())) });
+                    let __rhs = ({ f.call((elem!(field!(this, data_).cloned(), i).read())) });
                     elem!({ (*result.borrow()).data_.clone() }, i).write(__rhs);
                 }
                 i.prefix_inc();
@@ -497,7 +497,7 @@ impl std_valarray_double_ {
     }
     pub fn resize(this: LvalueRef<Self>, mut size: usize, mut value: f64) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
+        field!(this, data_).cloned().delete();
         field!(this, data_).write(Ptr::<f64>::null());
         field!(this, size_).write(size);
         field!(this, data_).write(Ptr::alloc_array(
@@ -507,7 +507,7 @@ impl std_valarray_double_ {
             let mut i: usize = 0_usize;
             'loop_: while (i < size) {
                 'for_body: {
-                    elem!(this.with(|__s| __s.data_.clone()), i).write(value);
+                    elem!(field!(this, data_).cloned(), i).write(value);
                 }
                 i.prefix_inc();
             }
@@ -515,16 +515,16 @@ impl std_valarray_double_ {
     }
     pub fn cpp2rust_data_65(this: LvalueRef<Self>) -> Ptr<f64> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     pub fn cpp2rust_data_66(this: LvalueRef<Const<Self>>) -> Ptr<f64> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     fn reallocate(this: LvalueRef<Self>, mut size: usize) {
         let this = this.as_pointer();
-        if (this.with(|__s| __s.size_) != size) {
-            this.with(|__s| __s.data_.clone()).delete();
+        if (field!(this, size_).read() != size) {
+            field!(this, data_).cloned().delete();
             field!(this, data_).write(Ptr::<f64>::null());
             field!(this, size_).write(size);
             field!(this, data_).write(Ptr::alloc_array(
@@ -545,13 +545,13 @@ impl std_valarray_double_ {
         });
         field!(this, size_).write(__rhs);
         field!(this, data_).write(Ptr::alloc_array(
-            (0..this.with(|__s| __s.size_))
+            (0..field!(this, size_).read())
                 .map(|_| 0_f64)
                 .collect::<Box<[f64]>>(),
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     let __rhs = (({
                         std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
@@ -561,7 +561,7 @@ impl std_valarray_double_ {
                     })
                     .as_pointer()
                     .read());
-                    elem!(this.with(|__s| __s.data_.clone()), i).write(__rhs);
+                    elem!(field!(this, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -571,7 +571,7 @@ impl std_valarray_double_ {
 impl Destructible for std_valarray_double_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
+        field!(this, data_).cloned().delete();
     }
 }
 impl CopyAssignable for std_valarray_double_ {
@@ -585,15 +585,15 @@ impl CopyAssignable for std_valarray_double_ {
             ({
                 std_valarray_double_::reallocate(
                     LvalueRef::bind(this.clone()),
-                    other.with(|__s| __s.size_),
+                    field!(other, size_).read(),
                 )
             });
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < this.with(|__s| __s.size_)) {
+                'loop_: while (i < field!(this, size_).read()) {
                     'for_body: {
-                        elem!(this.with(|__s| __s.data_.clone()), i)
-                            .write((elem!(other.with(|__s| __s.data_.clone()), i).read()));
+                        elem!(field!(this, data_).cloned(), i)
+                            .write((elem!(field!(other, data_).cloned(), i).read()));
                     }
                     i.prefix_inc();
                 }
@@ -610,9 +610,9 @@ impl MoveAssignable for std_valarray_double_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         if (this != (other)) {
-            this.with(|__s| __s.data_.clone()).delete();
-            field!(this, size_).write(other.with(|__s| __s.size_));
-            field!(this, data_).write(other.with(|__s| __s.data_.clone()));
+            field!(this, data_).cloned().delete();
+            field!(this, size_).write(field!(other, size_).read());
+            field!(this, data_).write(field!(other, data_).cloned());
             field!(other, size_).write(0_usize);
             field!(other, data_).write(Ptr::<f64>::null());
         }
@@ -647,7 +647,7 @@ impl std_valarray_int_ {
             let mut i: usize = 0_usize;
             'loop_: while (i < size) {
                 'for_body: {
-                    elem!(this.with(|__s| __s.data_.clone()), i).write((elem!(values, i).read()));
+                    elem!(field!(this, data_).cloned(), i).write((elem!(values, i).read()));
                 }
                 i.prefix_inc();
             }
@@ -655,20 +655,20 @@ impl std_valarray_int_ {
     }
     pub fn constructor_5(this: Ptr<Self>, other: LvalueRef<Const<std_valarray_int_>>) {
         let other = other.const_cast();
-        field!(this, size_).write(other.with(|__s| __s.size_));
+        field!(this, size_).write(field!(other, size_).read());
         field!(this, data_).write(Ptr::<i32>::null());
-        if (this.with(|__s| __s.size_) != 0_usize) {
+        if (field!(this, size_).read() != 0_usize) {
             field!(this, data_).write(Ptr::alloc_array(
-                (0..this.with(|__s| __s.size_))
+                (0..field!(this, size_).read())
                     .map(|_| 0_i32)
                     .collect::<Box<[i32]>>(),
             ));
             {
                 let mut i: usize = 0_usize;
-                'loop_: while (i < this.with(|__s| __s.size_)) {
+                'loop_: while (i < field!(this, size_).read()) {
                     'for_body: {
-                        elem!(this.with(|__s| __s.data_.clone()), i)
-                            .write((elem!(other.with(|__s| __s.data_.clone()), i).read()));
+                        elem!(field!(this, data_).cloned(), i)
+                            .write((elem!(field!(other, data_).cloned(), i).read()));
                     }
                     i.prefix_inc();
                 }
@@ -677,8 +677,8 @@ impl std_valarray_int_ {
     }
     pub fn constructor_6(this: Ptr<Self>, other: RvalueRef<std_valarray_int_>) {
         let other = other.as_pointer();
-        field!(this, size_).write(other.with(|__s| __s.size_));
-        field!(this, data_).write(other.with(|__s| __s.data_.clone()));
+        field!(this, size_).write(field!(other, size_).read());
+        field!(this, data_).write(field!(other, data_).cloned());
         field!(other, size_).write(0_usize);
         field!(other, data_).write(Ptr::<i32>::null());
     }
@@ -701,7 +701,7 @@ impl std_valarray_int_ {
                 (__end0.as_pointer()).bind_lvalue_const(),
             ) {
                 let value: Ptr<i32> = (*__begin0.borrow()).clone();
-                elem!(this.with(|__s| __s.data_.clone()), i.postfix_inc()).write((value.read()));
+                elem!(field!(this, data_).cloned(), i.postfix_inc()).write((value.read()));
             }
         }
     }
@@ -729,11 +729,11 @@ impl std_valarray_int_ {
     }
     pub fn operator_index_21(this: LvalueRef<Self>, mut i: usize) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn operator_index_22(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<Const<i32>> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset((i) as isize));
+        return LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize));
     }
     pub fn operator_index_25(
         this: LvalueRef<Self>,
@@ -746,7 +746,7 @@ impl std_valarray_int_ {
             temporary!(__tmp_3: Value<std_cpp2rust_indices > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_gslice_array_int_::constructor_1(
                 __return.clone(),
-                this.with(|__s| __s.data_.clone()),
+                field!(this, data_).cloned(),
                 LvalueRef::bind(temporary!(
                     __tmp_3,
                     ({
@@ -771,7 +771,7 @@ impl std_valarray_int_ {
             temporary!(__tmp_4: Value<std_cpp2rust_indices > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_mask_array_int_::constructor_1(
                 __return.clone(),
-                this.with(|__s| __s.data_.clone()),
+                field!(this, data_).cloned(),
                 LvalueRef::bind(temporary!(
                     __tmp_4,
                     ({
@@ -796,7 +796,7 @@ impl std_valarray_int_ {
             temporary!(__tmp_5: Value<std_cpp2rust_indices > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_indirect_array_int_::constructor_1(
                 __return.clone(),
-                this.with(|__s| __s.data_.clone()),
+                field!(this, data_).cloned(),
                 LvalueRef::bind(temporary!(
                     __tmp_5,
                     ({
@@ -826,7 +826,7 @@ impl std_valarray_int_ {
                     __tmp_6,
                     std_indirect_array_int_::constructor_1(
                         __tmp_6.as_pointer(),
-                        this.with(|__s| __s.data_.clone()),
+                        field!(this, data_).cloned(),
                         LvalueRef::bind(temporary!(
                             __tmp_7,
                             ({
@@ -846,14 +846,14 @@ impl std_valarray_int_ {
         let this = this.const_cast();
         object!(
             result,
-            std_valarray_int_::constructor_2(this.with(|__s| __s.size_))
+            std_valarray_int_::constructor_2(field!(this, size_).read())
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     elem!({ (*result.borrow()).data_.clone() }, i)
-                        .write(-(elem!(this.with(|__s| __s.data_.clone()), i).read()));
+                        .write(-(elem!(field!(this, data_).cloned(), i).read()));
                 }
                 i.prefix_inc();
             }
@@ -863,16 +863,16 @@ impl std_valarray_int_ {
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        let mut result: i32 = (elem!(this.with(|__s| __s.data_.clone()), 0).read());
+        let mut result: i32 = (elem!(field!(this, data_).cloned(), 0).read());
         {
             let mut i: usize = 1_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
-                    result += (elem!(this.with(|__s| __s.data_.clone()), i).read());
+                    result += (elem!(field!(this, data_).cloned(), i).read());
                 }
                 i.prefix_inc();
             }
@@ -883,9 +883,10 @@ impl std_valarray_int_ {
         let this = this.const_cast();
         return (({
             min_element_1(
-                this.with(|__s| __s.data_.clone()),
-                this.with(|__s| __s.data_.clone())
-                    .offset((this.with(|__s| __s.size_)) as isize),
+                field!(this, data_).cloned(),
+                field!(this, data_)
+                    .cloned()
+                    .offset((field!(this, size_).read()) as isize),
             )
         })
         .read());
@@ -898,14 +899,14 @@ impl std_valarray_int_ {
             return ({
                 let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
-                    let __it = (temporary!(
-                        __tmp_8 = Rc::new(RefCell::new(this.with(|__s| __s.data_.clone())))
-                    ))
-                    .bind_parameter_object();
+                    let __it =
+                        (temporary!(__tmp_8 = Rc::new(RefCell::new(field!(this, data_).cloned()))))
+                            .bind_parameter_object();
                     let __last = (temporary!(
                         __tmp_9 = Rc::new(RefCell::new(
-                            this.with(|__s| __s.data_.clone())
-                                .offset((this.with(|__s| __s.size_)) as isize)
+                            field!(this, data_)
+                                .cloned()
+                                .offset((field!(this, size_).read()) as isize)
                         ))
                     ))
                     .bind_parameter_object();
@@ -948,16 +949,16 @@ impl std_valarray_int_ {
         let this = this.const_cast();
         object!(
             result,
-            std_valarray_int_::constructor_2(this.with(|__s| __s.size_))
+            std_valarray_int_::constructor_2(field!(this, size_).read())
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     let mut from: usize = (i).wrapping_add(((n as isize) as usize));
-                    if (from < this.with(|__s| __s.size_)) {
+                    if (from < field!(this, size_).read()) {
                         elem!({ (*result.borrow()).data_.clone() }, i)
-                            .write((elem!(this.with(|__s| __s.data_.clone()), from).read()));
+                            .write((elem!(field!(this, data_).cloned(), from).read()));
                     }
                 }
                 i.prefix_inc();
@@ -970,29 +971,29 @@ impl std_valarray_int_ {
         let this = this.const_cast();
         object!(
             result,
-            std_valarray_int_::constructor_2(this.with(|__s| __s.size_))
+            std_valarray_int_::constructor_2(field!(this, size_).read())
         );
-        if (this.with(|__s| __s.size_) == 0_usize) {
+        if (field!(this, size_).read() == 0_usize) {
             std_valarray_int_::constructor_6(
                 __return.clone(),
                 RvalueRef::bind(result.as_pointer()),
             );
             return;
         }
-        let mut size: isize = (this.with(|__s| __s.size_) as isize);
+        let mut size: isize = (field!(this, size_).read() as isize);
         let mut first: isize = ((n as isize) % size);
         if (first < 0_isize) {
             first += size;
         }
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     elem!({ (*result.borrow()).data_.clone() }, i).write(
                         (elem!(
-                            this.with(|__s| __s.data_.clone()),
+                            field!(this, data_).cloned(),
                             ((i).wrapping_add((first as usize)))
-                                .wrapping_rem(this.with(|__s| __s.size_))
+                                .wrapping_rem(field!(this, size_).read())
                         )
                         .read()),
                     );
@@ -1005,7 +1006,7 @@ impl std_valarray_int_ {
     }
     pub fn cpp2rust_data_66(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return this.with(|__s| __s.data_.clone());
+        return field!(this, data_).cloned();
     }
     fn get_indices_69(__return: Ptr<std_cpp2rust_indices>, indices: LvalueRef<Const<std_gslice>>) {
         let indices = indices.const_cast();
@@ -1122,13 +1123,13 @@ impl std_valarray_int_ {
         });
         field!(this, size_).write(__rhs);
         field!(this, data_).write(Ptr::alloc_array(
-            (0..this.with(|__s| __s.size_))
+            (0..field!(this, size_).read())
                 .map(|_| 0_i32)
                 .collect::<Box<[i32]>>(),
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     let __rhs = (({
                         std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_at(
@@ -1138,7 +1139,7 @@ impl std_valarray_int_ {
                     })
                     .as_pointer()
                     .read());
-                    elem!(this.with(|__s| __s.data_.clone()), i).write(__rhs);
+                    elem!(field!(this, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -1157,13 +1158,13 @@ impl std_valarray_int_ {
         });
         field!(this, size_).write(__rhs);
         field!(this, data_).write(Ptr::alloc_array(
-            (0..this.with(|__s| __s.size_))
+            (0..field!(this, size_).read())
                 .map(|_| 0_i32)
                 .collect::<Box<[i32]>>(),
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
                     let __rhs = (({
                         std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_at(
@@ -1173,7 +1174,7 @@ impl std_valarray_int_ {
                     })
                     .as_pointer()
                     .read());
-                    elem!(this.with(|__s| __s.data_.clone()), i).write(__rhs);
+                    elem!(field!(this, data_).cloned(), i).write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -1183,7 +1184,7 @@ impl std_valarray_int_ {
 impl Destructible for std_valarray_int_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.data_.clone()).delete();
+        field!(this, data_).cloned().delete();
     }
 }
 pub fn begin_2(x: LvalueRef<std_valarray_double_>) -> Ptr<f64> {
@@ -1225,9 +1226,9 @@ pub fn end_9(x: LvalueRef<Const<std_valarray_bool_>>) -> Ptr<bool> {
 pub fn operator_eq_10(a: LvalueRef<Const<std_slice>>, b: LvalueRef<Const<std_slice>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ a.with(|__s| __s.start_) } == { b.with(|__s| __s.start_) })
-        && ({ a.with(|__s| __s.size_) } == { b.with(|__s| __s.size_) })
-        && ({ a.with(|__s| __s.stride_) } == { b.with(|__s| __s.stride_) });
+    return ({ field!(a, start_).read() } == { field!(b, start_).read() })
+        && ({ field!(a, size_).read() } == { field!(b, size_).read() })
+        && ({ field!(a, stride_).read() } == { field!(b, stride_).read() });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1253,20 +1254,20 @@ impl std_slice {
     }
     pub fn start(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.start_);
+        return field!(this, start_).read();
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn stride(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.stride_);
+        return field!(this, stride_).read();
     }
     pub fn cpp2rust_index(this: LvalueRef<Const<Self>>, mut i: usize) -> usize {
         let this = this.const_cast();
-        return (this.with(|__s| __s.start_))
-            .wrapping_add((i).wrapping_mul(this.with(|__s| __s.stride_)));
+        return (field!(this, start_).read())
+            .wrapping_add((i).wrapping_mul(field!(this, stride_).read()));
     }
 }
 impl Default for std_slice {
@@ -1300,18 +1301,18 @@ impl std_cpp2rust_indices {
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<std_cpp2rust_indices>>) {
         let other = other.const_cast();
-        field!(this, size_).write(other.with(|__s| __s.size_));
+        field!(this, size_).write(field!(other, size_).read());
         field!(this, indices_).write(Ptr::alloc_array(
-            (0..other.with(|__s| __s.size_))
+            (0..field!(other, size_).read())
                 .map(|_| 0_usize)
                 .collect::<Box<[usize]>>(),
         ));
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.size_)) {
+            'loop_: while (i < field!(this, size_).read()) {
                 'for_body: {
-                    elem!(this.with(|__s| __s.indices_.clone()), i)
-                        .write((elem!(other.with(|__s| __s.indices_.clone()), i).read()));
+                    elem!(field!(this, indices_).cloned(), i)
+                        .write((elem!(field!(other, indices_).cloned(), i).read()));
                 }
                 i.prefix_inc();
             }
@@ -1319,21 +1320,21 @@ impl std_cpp2rust_indices {
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.size_);
+        return field!(this, size_).read();
     }
     pub fn cpp2rust_index(this: LvalueRef<Const<Self>>, mut i: usize) -> usize {
         let this = this.const_cast();
-        return (elem!(this.with(|__s| __s.indices_.clone()), i).read());
+        return (elem!(field!(this, indices_).cloned(), i).read());
     }
     pub fn set(this: LvalueRef<Self>, mut i: usize, mut index: usize) {
         let this = this.as_pointer();
-        elem!(this.with(|__s| __s.indices_.clone()), i).write(index);
+        elem!(field!(this, indices_).cloned(), i).write(index);
     }
 }
 impl Destructible for std_cpp2rust_indices {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        this.with(|__s| __s.indices_.clone()).delete();
+        field!(this, indices_).cloned().delete();
     }
 }
 #[derive(TypeTraits)]
@@ -1368,7 +1369,7 @@ impl std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
         _a0: LvalueRef<Const<std_cpp2rust_selection_bool__std_cpp2rust_indices_>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, data_).write(_a0.with(|__s| __s.data_.clone()));
+        field!(this, data_).write(field!(_a0, data_).cloned());
         std_cpp2rust_indices::constructor_2(
             field_ptr!(this, indices_),
             LvalueRef::bind(field_ptr!(_a0, indices_)),
@@ -1418,7 +1419,7 @@ impl std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_ {
         _a0: LvalueRef<Const<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, data_).write(_a0.with(|__s| __s.data_.clone()));
+        field!(this, data_).write(field!(_a0, data_).cloned());
         std_cpp2rust_indices::constructor_2(
             field_ptr!(this, indices_),
             LvalueRef::bind(field_ptr!(_a0, indices_)),
@@ -1465,7 +1466,7 @@ impl std_cpp2rust_selection_double__std_slice_ {
     }
     pub fn cpp2rust_at(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<f64> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset(
+        return LvalueRef::bind(field!(this, data_).cloned().offset(
             ({ std_slice::cpp2rust_index(LvalueRef::bind(field_ptr!(this, indices_)), i) })
                 as isize,
         ));
@@ -1573,7 +1574,7 @@ impl std_cpp2rust_selection_double__std_cpp2rust_indices_ {
         _a0: LvalueRef<Const<std_cpp2rust_selection_double__std_cpp2rust_indices_>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, data_).write(_a0.with(|__s| __s.data_.clone()));
+        field!(this, data_).write(field!(_a0, data_).cloned());
         std_cpp2rust_indices::constructor_2(
             field_ptr!(this, indices_),
             LvalueRef::bind(field_ptr!(_a0, indices_)),
@@ -1622,7 +1623,7 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
     }
     pub fn cpp2rust_at(this: LvalueRef<Const<Self>>, mut i: usize) -> LvalueRef<i32> {
         let this = this.const_cast();
-        return LvalueRef::bind(this.with(|__s| __s.data_.clone()).offset(
+        return LvalueRef::bind(field!(this, data_).cloned().offset(
             ({
                 std_cpp2rust_indices::cpp2rust_index(LvalueRef::bind(field_ptr!(this, indices_)), i)
             }) as isize,
@@ -1687,7 +1688,7 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
         _a0: LvalueRef<Const<std_cpp2rust_selection_int__std_cpp2rust_indices_>>,
     ) {
         let _a0 = _a0.const_cast();
-        field!(this, data_).write(_a0.with(|__s| __s.data_.clone()));
+        field!(this, data_).write(field!(_a0, data_).cloned());
         std_cpp2rust_indices::constructor_2(
             field_ptr!(this, indices_),
             LvalueRef::bind(field_ptr!(_a0, indices_)),
@@ -2420,7 +2421,7 @@ impl std_gslice {
     }
     pub fn start(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.start_);
+        return field!(this, start_).read();
     }
     pub fn size(this: LvalueRef<Const<Self>>, __return: Ptr<std_valarray_unsigned_long_>) {
         let this = this.const_cast();
@@ -2477,7 +2478,7 @@ impl std_gslice {
             let mut i: usize = 0_usize;
             'loop_: while (i < size) {
                 'for_body: {
-                    let mut index: usize = this.with(|__s| __s.start_);
+                    let mut index: usize = field!(this, start_).read();
                     let mut rest: usize = i;
                     {
                         let mut j: usize = ({
@@ -2537,7 +2538,7 @@ impl std_gslice {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_gslice>>) {
         let _a0 = _a0.const_cast();
-        field!(this, start_).write(_a0.with(|__s| __s.start_));
+        field!(this, start_).write(field!(_a0, start_).read());
         std_valarray_unsigned_long_::constructor_5(
             field_ptr!(this, sizes_),
             LvalueRef::bind(field_ptr!(_a0, sizes_)),
@@ -3189,8 +3190,8 @@ impl Matrix {
                 let __v: Value<std_slice> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_slice::constructor_2(
                     __v.as_pointer(),
-                    (i).wrapping_mul(this.with(|__s| __s.c_)),
-                    this.with(|__s| __s.c_),
+                    (i).wrapping_mul(field!(this, c_).read()),
+                    field!(this, c_).read(),
                     1_usize,
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -3207,8 +3208,8 @@ impl Matrix {
                 std_slice::constructor_2(
                     __v.as_pointer(),
                     i,
-                    this.with(|__s| __s.r_),
-                    this.with(|__s| __s.c_),
+                    field!(this, r_).read(),
+                    field!(this, c_).read(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
@@ -3224,11 +3225,11 @@ impl Matrix {
         let v = v.const_cast();
         object!(
             out,
-            std_valarray_double_::constructor_2(this.with(|__s| __s.r_))
+            std_valarray_double_::constructor_2(field!(this, r_).read())
         );
         {
             let mut i: usize = 0_usize;
-            'loop_: while (i < this.with(|__s| __s.r_)) {
+            'loop_: while (i < field!(this, r_).read()) {
                 'for_body: {
                     {
                         temporary!(__tmp_11: Value<std_valarray_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3248,8 +3249,8 @@ impl Matrix {
                                                 ));
                                                 std_slice::constructor_2(
                                                     __v.as_pointer(),
-                                                    (i).wrapping_mul(this.with(|__s| __s.c_)),
-                                                    this.with(|__s| __s.c_),
+                                                    (i).wrapping_mul(field!(this, c_).read()),
+                                                    field!(this, c_).read(),
                                                     1_usize,
                                                 );
                                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -3286,8 +3287,8 @@ impl Matrix {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Matrix>>) {
         let _a0 = _a0.const_cast();
-        field!(this, r_).write(_a0.with(|__s| __s.r_));
-        field!(this, c_).write(_a0.with(|__s| __s.c_));
+        field!(this, r_).write(field!(_a0, r_).read());
+        field!(this, c_).write(field!(_a0, c_).read());
         std_valarray_double_::constructor_5(
             field_ptr!(this, d_),
             LvalueRef::bind(field_ptr!(_a0, d_)),

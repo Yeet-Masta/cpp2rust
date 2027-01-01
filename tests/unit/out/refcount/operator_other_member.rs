@@ -30,30 +30,30 @@ pub struct S {
 impl S {
     pub fn operator_call_1(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
     pub fn operator_call_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) + a);
+        return (field!(this, v).read() + a);
     }
     pub fn operator_call_3(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.v) + a) + b);
+        return ((field!(this, v).read() + a) + b);
     }
     pub fn operator_comma(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.const_cast();
         let o = o.const_cast();
         return S {
-            v: ({ (this.with(|__s| __s.v) * 10) } + { o.with(|__s| __s.v) }),
+            v: ({ (field!(this, v).read() * 10) } + { field!(o, v).read() }),
         };
     }
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.v);
+        return field!(this, v).read();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.v) != 0);
+        return (field!(this, v).read() != 0);
     }
 }
 pub fn main() {

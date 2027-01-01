@@ -18,7 +18,7 @@ pub struct __mbstate_t {
     pub __value: u32,
 }
 pub fn mbsinit_0(mut ps: Ptr<__mbstate_t>) -> i32 {
-    return ((((ps).is_null()) || (ps.with(|__s| __s.__count) == 0)) as i32);
+    return ((((ps).is_null()) || (field!(ps, __count).read() == 0)) as i32);
 }
 pub fn mbrtowc_1(
     mut to: Ptr<i32>,
@@ -41,7 +41,7 @@ pub fn mbrtowc_1(
             'for_body: {
                 {
                     let __rhs = ({ (((elem!(from, i).read()) as u8) as u32) } << {
-                        (8 * ps.with(|__s| __s.__count))
+                        (8 * field!(ps, __count).read())
                     });
                     field!(ps, __value).with_mut(|__v| *__v = *__v | __rhs)
                 };
@@ -49,8 +49,8 @@ pub fn mbrtowc_1(
                     __v.prefix_inc();
                 });
                 let mut c: i32 = libcc2rs::c_decode_character(
-                    (ps.with(|__s| __s.__value)),
-                    (ps.with(|__s| __s.__count)),
+                    (field!(ps, __value).read()),
+                    (field!(ps, __count).read()),
                 );
                 if (c != -2_i32) {
                     field!(ps, __count).write(0);
@@ -465,9 +465,9 @@ pub fn mbrtoc16_24(
         from = Ptr::<i8>::from_string_literal(b"");
         size = 1_usize;
     }
-    if (ps.with(|__s| __s.__count) < 0) {
+    if (field!(ps, __count).read() < 0) {
         if !((to).is_null()) {
-            to.write((ps.with(|__s| __s.__value) as u16));
+            to.write((field!(ps, __value).read() as u16));
         }
         field!(ps, __count).write(0);
         field!(ps, __value).write(0_u32);
@@ -500,12 +500,12 @@ pub fn c16rtomb_26(mut to: Ptr<i8>, mut c: u16, mut ps: Ptr<__mbstate_t>) -> usi
         return 1_usize;
     }
     let mut unit: u32 = (c as u32);
-    if (ps.with(|__s| __s.__count) != 0) {
+    if (field!(ps, __count).read() != 0) {
         if (unit < 56320_u32) || (unit > 57343_u32) {
             return ({ wcrtomb_3(to, 55296_i32, Ptr::<__mbstate_t>::null()) });
         }
         unit = ((65536_u32)
-            .wrapping_add((((ps.with(|__s| __s.__value)).wrapping_sub(55296_u32)) << 10)))
+            .wrapping_add((((field!(ps, __value).read()).wrapping_sub(55296_u32)) << 10)))
         .wrapping_add(((unit).wrapping_sub(56320_u32)));
     } else if (unit >= 55296_u32) && (unit <= 56319_u32) {
         field!(ps, __count).write(1);
@@ -529,9 +529,9 @@ pub fn mbrtoc8_28(
         from = Ptr::<i8>::from_string_literal(b"");
         size = 1_usize;
     }
-    if (ps.with(|__s| __s.__count) < 0) {
+    if (field!(ps, __count).read() < 0) {
         if !((to).is_null()) {
-            to.write(((ps.with(|__s| __s.__value) & 255_u32) as u8));
+            to.write(((field!(ps, __value).read() & 255_u32) as u8));
         }
         {
             field!(ps, __value).with_mut(|__v| *__v = *__v >> 8)
@@ -588,12 +588,12 @@ pub fn c8rtomb_30(mut to: Ptr<i8>, mut c: u8, mut ps: Ptr<__mbstate_t>) -> usize
         return 1_usize;
     }
     let mut unit: u32 = (c as u32);
-    let mut missing: i32 = ps.with(|__s| __s.__count);
+    let mut missing: i32 = field!(ps, __count).read();
     if (missing > 0) {
-        let mut value: u32 = ({ (ps.with(|__s| __s.__value) << 6) } | { (unit & 63_u32) });
+        let mut value: u32 = ({ (field!(ps, __value).read() << 6) } | { (unit & 63_u32) });
         if ((unit & 192_u32) != 128_u32)
             || ((missing == 2)
-                && (ps.with(|__s| __s.__value) < 16_u32)
+                && (field!(ps, __value).read() < 16_u32)
                 && ((value < 32_u32) || ((value >> 5) == 27_u32)))
             || ((missing == 3) && ((value < 16_u32) || (value > 271_u32)))
         {
@@ -617,7 +617,7 @@ pub fn c8rtomb_30(mut to: Ptr<i8>, mut c: u8, mut ps: Ptr<__mbstate_t>) -> usize
     } else {
         if (unit < 240_u32) { 2 } else { 3 }
     });
-    field!(ps, __value).write(({ unit } & { (63_u32 >> ps.with(|__s| __s.__count)) }));
+    field!(ps, __value).write(({ unit } & { (63_u32 >> field!(ps, __count).read()) }));
     return 0_usize;
 }
 libcc2rs::shared_static!(

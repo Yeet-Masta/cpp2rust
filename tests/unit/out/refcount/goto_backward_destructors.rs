@@ -26,7 +26,7 @@ impl T {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let mut __tmp_0 = { this.with(|__s| __s.id) };
+                    let mut __tmp_0 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_0)));
                 }
             };
@@ -46,7 +46,7 @@ impl Destructible for T {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
                 };
                 {
-                    let mut __tmp_1 = { this.with(|__s| __s.id) };
+                    let mut __tmp_1 = { field!(this, id).read() };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_1)));
                 }
             };

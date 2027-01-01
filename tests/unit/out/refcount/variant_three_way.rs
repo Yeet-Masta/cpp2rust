@@ -83,16 +83,16 @@ pub struct std_variant_int__double_ {
 impl std_variant_int__double_ {
     pub fn valueless_by_exception(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return (this.with(|__s| __s.index_) == (18446744073709551615 as usize));
+        return (field!(this, index_).read() == (18446744073709551615 as usize));
     }
     pub fn index(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return this.with(|__s| __s.index_);
+        return field!(this, index_).read();
     }
     fn __destroy_20_0(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (0_u64 as usize)) {
+            if (field!(this, index_).read() == (0_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({ __cpp2rust_alternative_3(LvalueRef::bind(field_ptr!(this, __all))) })
                     .as_pointer()
@@ -109,7 +109,7 @@ impl std_variant_int__double_ {
     fn __destroy_20_1(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            if (this.with(|__s| __s.index_) == (1_u64 as usize)) {
+            if (field!(this, index_).read() == (1_u64 as usize)) {
                 field!(this, index_).write((18446744073709551615 as usize));
                 (({
                     __cpp2rust_alternative_4(LvalueRef::bind(field_ptr!(
@@ -291,13 +291,13 @@ pub fn __cpp2rust_alternative_19(
     all: LvalueRef<Const<std___cpp2rust_alternatives_0__int__double_>>,
 ) -> Ptr<i32> {
     let all = all.const_cast();
-    return all.with(|__s| __s.value.clone());
+    return field!(all, value).cloned();
 }
 pub fn __cpp2rust_alternative_20(
     all: LvalueRef<Const<std___cpp2rust_alternatives_1__double_>>,
 ) -> Ptr<f64> {
     let all = all.const_cast();
-    return all.with(|__s| __s.value.clone());
+    return field!(all, value).cloned();
 }
 impl std_variant_int__double_ {}
 impl std_variant_int__double_ {}

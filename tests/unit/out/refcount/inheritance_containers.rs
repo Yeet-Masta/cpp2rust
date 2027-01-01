@@ -18,7 +18,7 @@ pub struct A {
 impl A {
     pub fn fa(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.a);
+        return field!(this, a).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -41,7 +41,7 @@ pub struct B {
 impl B {
     pub fn fb(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        return this.with(|__s| __s.b);
+        return field!(this, b).read();
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -123,7 +123,7 @@ fn main_0() -> i32 {
     let mut d: Ptr<C> = (b).map_non_null(|__p| __p.derived_ptr::<C>(offset_of_field!(C, __base_1)));
     printf!(
         b"%d %d\n",
-        d.with(|__s| __s.c),
+        field!(d, c).read(),
         (({ (b).to_any() } == { (c.as_pointer()).to_any() }) as i32)
     );
     return 0;

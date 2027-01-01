@@ -156,7 +156,7 @@ impl Boxed_short_ {
     }
     pub fn plus(this: LvalueRef<Const<Self>>, mut other: i16) -> i16 {
         let this = this.const_cast();
-        return (((this.with(|__s| __s.value) as i32) + (other as i32)) as i16);
+        return (((field!(this, value).read() as i32) + (other as i32)) as i16);
     }
 }
 #[derive(TypeTraits)]
@@ -174,7 +174,7 @@ impl Boxed_int_ {
     }
     pub fn plus(this: LvalueRef<Const<Self>>, mut other: i32) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) + other);
+        return (field!(this, value).read() + other);
     }
 }
 #[derive(TypeTraits)]
@@ -192,7 +192,7 @@ impl Boxed_long_ {
     }
     pub fn plus(this: LvalueRef<Const<Self>>, mut other: i64) -> i64 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) + other);
+        return (field!(this, value).read() + other);
     }
 }
 #[derive(TypeTraits)]
@@ -209,7 +209,7 @@ pub struct Outer_int__Inner_int_ {
 impl Outer_int__Inner_int_ {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
+        return ((field!(this, t).read() as i32) + (field!(this, u).read() as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -225,7 +225,7 @@ impl Outer_int_ {
     pub fn with(this: LvalueRef<Const<Self>>, mut n: i32) -> Outer_int__Inner_int_ {
         let this = this.const_cast();
         return Outer_int__Inner_int_ {
-            t: this.with(|__s| __s.v),
+            t: field!(this, v).read(),
             u: n,
         };
     }
@@ -244,7 +244,7 @@ pub struct Outer_long__Inner_int_ {
 impl Outer_long__Inner_int_ {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
+        return ((field!(this, t).read() as i32) + (field!(this, u).read() as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -261,7 +261,7 @@ pub struct Outer_long__Inner_char_ {
 impl Outer_long__Inner_char_ {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
+        return ((field!(this, t).read() as i32) + (field!(this, u).read() as i32));
     }
 }
 #[derive(TypeTraits)]
@@ -277,7 +277,7 @@ impl Outer_long_ {
     pub fn with(this: LvalueRef<Const<Self>>, mut n: i32) -> Outer_long__Inner_int_ {
         let this = this.const_cast();
         return Outer_long__Inner_int_ {
-            t: this.with(|__s| __s.v),
+            t: field!(this, v).read(),
             u: n,
         };
     }
@@ -301,7 +301,7 @@ fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back((&mut ev), (Elem { i: 2 }));
-    assert!(((ev).element((0_usize)).with(|__s| __s.i) == 2));
+    assert!((field!((ev).element((0_usize)), i).read() == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     {

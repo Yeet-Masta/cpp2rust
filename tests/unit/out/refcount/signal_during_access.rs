@@ -191,12 +191,12 @@ pub fn sigemptyset_4(mut set: Ptr<__sigset_t_struct>) -> i32 {
 }
 pub fn sigaction_5(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
-        act.with(|__s| __s.sa_flags)
+        field!(act, sa_flags).read()
     } else {
         0
     }));
     let mask: Value<u64> = Rc::new(RefCell::new(if !(act).is_null() {
-        (array_elem!(field_ptr!(act, sa_mask), __val, 0).read())
+        array_elem!(field_ptr!(act, sa_mask), __val, 0).read()
     } else {
         0_u64
     }));
@@ -210,7 +210,7 @@ pub fn sigaction_5(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction
             __cpp2rust_actions_1.with(|rc| rc.borrow()[__idx0].clone())
         });
     }
-    if ((!(act).is_null()) && ((act.with(|__s| __s.sa_flags) & 4) != 0)) {
+    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
         if ((sig > 0) && (sig < 65)) {
             (*__cpp2rust_actions_1.with(Value::clone).borrow_mut())[(sig) as usize] =
                 (anon_0::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
@@ -268,7 +268,7 @@ pub fn h_8(mut s: i32) {
 }
 pub fn info_9(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
     {
-        let __rhs = ::std::hint::black_box((({ i.with(|__s| __s.si_signo) } == { s }) as i32));
+        let __rhs = ::std::hint::black_box((({ field!(i, si_signo).read() } == { s }) as i32));
         let __access = ::libcc2rs::VolatileAccess::new();
         n_6.with(|rc| *rc.borrow_mut() += __rhs)
     };

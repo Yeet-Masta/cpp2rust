@@ -18,7 +18,7 @@ pub struct p4_implicit_object_parameter_type_Counter {
 impl p4_implicit_object_parameter_type_Counter {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
     pub fn bump(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -28,11 +28,11 @@ impl p4_implicit_object_parameter_type_Counter {
     }
     pub fn get_lvalue(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) + 10);
+        return (field!(this, value).read() + 10);
     }
     pub fn get_rvalue(this: RvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();
-        return (this.with(|__s| __s.value) + 20);
+        return (field!(this, value).read() + 20);
     }
     pub fn bump_lvalue(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -42,7 +42,7 @@ impl p4_implicit_object_parameter_type_Counter {
     }
     pub fn take(this: RvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
-        let mut taken: i32 = this.with(|__s| __s.value);
+        let mut taken: i32 = field!(this, value).read();
         field!(this, value).write(0);
         return taken;
     }
@@ -173,7 +173,7 @@ impl p5_rvalue_binds_to_unqualified_implicit_object_parameter_Counter {
         {
             field!(this, value).with_mut(|__v| *__v = *__v + 1)
         };
-        return this.with(|__s| __s.value);
+        return field!(this, value).read();
     }
     pub fn bump_moved(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();

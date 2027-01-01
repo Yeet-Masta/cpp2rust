@@ -217,12 +217,12 @@ impl Counted {
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -231,7 +231,7 @@ impl CopyAssignable for Counted {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Counted>>) -> LvalueRef<Counted> {
         let this = this.as_pointer();
         let o = o.const_cast();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
     }
@@ -240,7 +240,7 @@ impl MoveAssignable for Counted {
     fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted>) -> LvalueRef<Counted> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
@@ -313,7 +313,7 @@ fn main_0() -> i32 {
                 == 7))
     );
     assert!(
-        ((({ ((*s.borrow()).elems).element((1_usize)) }).with(|__s| __s.id) == 11)
+        ((field!(({ ((*s.borrow()).elems).element((1_usize)) }), id).read() == 11)
             && ({ h.offset((3) as isize) } == {
                 (array_field_ptr!(({ ((*s.borrow()).elems).element((2_usize)) }), hist)
                     .offset((3) as isize))
@@ -373,15 +373,16 @@ fn main_0() -> i32 {
             == 7)
     );
     let mut p: Ptr<State> = (t.as_pointer());
-    let __rhs = ({ (*p.upgrade().deref()).grid[(1) as usize][(1) as usize] } + {
-        (elem!(field_ref!(p, arr).decay(), 1_usize).read())
-    });
     array_elem!(
         ({ ((*p.upgrade().deref()).elems).element((0_usize)) }),
         hist,
         3
     )
-    .write(__rhs);
+    .write(
+        ({ index!(index!(field!(p, grid), 1), 1).read() } + {
+            (elem!(field_ref!(p, arr).decay(), 1_usize).read())
+        }),
+    );
     assert!(((array_elem!(({ ((*t.borrow()).elems).element((0_usize)) }), hist, 3).read()) == 11));
     CxxVector::push_back(
         (field_ptr!(p, elems)).bind_lvalue(),
@@ -417,7 +418,7 @@ fn main_0() -> i32 {
     array_elem!((elems).element((1_usize)), hist, 2).write(__rhs);
     assert!(
         (((array_elem!((elems).element((1_usize)), hist, 2).read()) == 5)
-            && ((array_elem!(first, hist, 2).read()) == 0))
+            && (array_elem!(first, hist, 2).read() == 0))
     );
     object!(moved, State::constructor_3(RvalueRef::bind(t.as_pointer())));
     assert!(

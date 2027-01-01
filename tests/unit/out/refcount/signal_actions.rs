@@ -220,7 +220,7 @@ pub fn sigismember_7(mut set: Ptr<__sigset_t_struct>, mut sig: i32) -> i32 {
         libcc2rs::cpp2rust_errno().write(libc::EINVAL);
         return -1_i32;
     }
-    return ((({ (array_elem!(set, __val, 0).read()) } >> { (sig - 1) }) & 1_u64) as i32);
+    return ((({ array_elem!(set, __val, 0).read() } >> { (sig - 1) }) & 1_u64) as i32);
 }
 pub fn pthread_sigmask_8(
     mut how: i32,
@@ -232,7 +232,7 @@ pub fn pthread_sigmask_8(
         let (__mask, __error) = libcc2rs::signal_mask(
             (if !(set).is_null() { how } else { -1_i32 }),
             (if !(set).is_null() {
-                (array_elem!(set, __val, 0).read())
+                array_elem!(set, __val, 0).read()
             } else {
                 0_u64
             }),
@@ -276,12 +276,12 @@ pub fn sigwait_12(mut set: Ptr<__sigset_t_struct>, mut sig: Ptr<i32>) -> i32 {
 }
 pub fn sigaction_13(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigaction>) -> i32 {
     let flags: Value<i32> = Rc::new(RefCell::new(if !(act).is_null() {
-        act.with(|__s| __s.sa_flags)
+        field!(act, sa_flags).read()
     } else {
         0
     }));
     let mask: Value<u64> = Rc::new(RefCell::new(if !(act).is_null() {
-        (array_elem!(field_ptr!(act, sa_mask), __val, 0).read())
+        array_elem!(field_ptr!(act, sa_mask), __val, 0).read()
     } else {
         0_u64
     }));
@@ -295,7 +295,7 @@ pub fn sigaction_13(mut sig: i32, mut act: Ptr<sigaction>, mut old: Ptr<sigactio
             __cpp2rust_actions_1.with(|rc| rc.borrow()[__idx0].clone())
         });
     }
-    if ((!(act).is_null()) && ((act.with(|__s| __s.sa_flags) & 4) != 0)) {
+    if ((!(act).is_null()) && ((field!(act, sa_flags).read() & 4) != 0)) {
         if ((sig > 0) && (sig < 65)) {
             (*__cpp2rust_actions_1.with(Value::clone).borrow_mut())[(sig) as usize] =
                 (anon_0::sa_sigaction(field_ptr!(act, __sigaction_handler)).read());
@@ -359,15 +359,15 @@ pub fn info_19(mut s: i32, mut i: Ptr<siginfo_t_struct>, mut c: AnyPtr) {
         n_14.with(|rc| *rc.borrow_mut() = __rhs)
     };
     {
-        let __rhs = ::std::hint::black_box(i.with(|__s| __s.si_code));
+        let __rhs = ::std::hint::black_box(field!(i, si_code).read());
         let __access = ::libcc2rs::VolatileAccess::new();
         code_15.with(|rc| *rc.borrow_mut() = __rhs)
     };
     {
         let __rhs = ::std::hint::black_box(
-            ((({ i.with(|__s| __s.si_pid) } == { ::std::process::id() as i32 })
-                && ({ i.with(|__s| __s.si_uid) } == { nix::unistd::getuid().as_raw() })
-                && ({ i.with(|__s| __s.si_signo) } == { s })) as i32),
+            ((({ field!(i, si_pid).read() } == { ::std::process::id() as i32 })
+                && ({ field!(i, si_uid).read() } == { nix::unistd::getuid().as_raw() })
+                && ({ field!(i, si_signo).read() } == { s })) as i32),
         );
         let __access = ::libcc2rs::VolatileAccess::new();
         ok_16.with(|rc| *rc.borrow_mut() = __rhs)

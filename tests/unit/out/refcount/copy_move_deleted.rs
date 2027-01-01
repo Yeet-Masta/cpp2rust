@@ -18,7 +18,7 @@ impl NoCopy {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<NoCopy>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
     }
 }
@@ -26,7 +26,7 @@ impl MoveAssignable for NoCopy {
     fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
         return LvalueRef::bind((this).clone());
     }
@@ -43,7 +43,7 @@ impl PrivateCopy {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
     }
 }
@@ -51,7 +51,7 @@ impl MoveAssignable for PrivateCopy {
     fn move_assign(this: LvalueRef<Self>, o: RvalueRef<PrivateCopy>) -> LvalueRef<PrivateCopy> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, v).write(field!(o, v).read());
         field!(o, v).write(0);
         return LvalueRef::bind((this).clone());
     }
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(LvalueRef::bind(im.as_pointer())) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
-    assert!((pim.with(|__s| __s.v) == 5));
+    assert!((field!(pim, v).read() == 5));
     object!(c, (Container), |c| {
         NoCopy::constructor_1(field_ptr!(c.clone(), inner), 6);
         (field_ptr!(c.clone(), tag)).write(7);

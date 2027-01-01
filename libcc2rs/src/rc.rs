@@ -14,7 +14,7 @@ use std::{
 use crate::escape;
 use crate::field::Root;
 use crate::raw_objects;
-use crate::reinterpret::{ByteRepr, OriginalAlloc, with_scratch};
+use crate::reinterpret::{ByteRepr, FieldBytes, OriginalAlloc, with_scratch};
 
 pub type Value<T> = Rc<RefCell<T>>;
 
@@ -277,6 +277,8 @@ pub(crate) struct ReinterpretedView {
     pub(crate) alloc: OriginalAlloc,
     // C++ size of the reinterpreted view
     elem_byte_size: usize,
+    // The lengths of each element, if it is an array in an array of a struct.
+    elem_lens: &'static [usize],
 }
 
 #[derive(Default)]
@@ -389,6 +391,7 @@ pub enum StrongPtr<T> {
         alloc: OriginalAlloc,
         byte_offset: usize,
         byte_size: usize,
+        lens: &'static [usize],
         // Local buffer for deref(). None until first access.
         // Read-through: refreshed from alloc on every deref() call.
         cell: RefCell<Option<T>>,
@@ -398,7 +401,7 @@ pub enum StrongPtr<T> {
 impl<T: ByteRepr> StrongPtr<T> {
     // Inlined together with Ptr::upgrade so that the match on the kind of
     // the pointer is folded away.
-    #[inline(always)]
+    #[inline]
     pub fn deref(&self) -> Ref<'_, T> {
         match self {
             StrongPtr::StackSingle(rc) => rc.borrow(),
@@ -422,8 +425,9 @@ impl<T: ByteRepr> StrongPtr<T> {
                 alloc,
                 byte_offset,
                 byte_size,
+                lens,
                 cell,
-            } => Self::deref_reinterpreted(alloc, *byte_offset, *byte_size, cell),
+            } => Self::deref_reinterpreted(alloc, *byte_offset, *byte_size, lens, cell),
         }
     }
 
@@ -432,19 +436,20 @@ impl<T: ByteRepr> StrongPtr<T> {
         alloc: &OriginalAlloc,
         byte_offset: usize,
         byte_size: usize,
+        lens: &[usize],
         cell: &'a RefCell<Option<T>>,
     ) -> Ref<'a, T> {
         // Read-through: always re-read from the original allocation.
         with_scratch(byte_size, |buf| {
             alloc.read_bytes(byte_offset, buf);
-            *cell.borrow_mut() = Some(T::from_bytes(buf));
+            *cell.borrow_mut() = Some(T::array_from_bytes(buf, lens));
         });
         Ref::map(cell.borrow(), |opt| opt.as_ref().unwrap())
     }
 }
 
 impl<T> Clone for PtrKind<T> {
-    #[inline(always)]
+    #[inline]
     fn clone(&self) -> Self {
         match self {
             PtrKind::Null => PtrKind::Null,
@@ -640,7 +645,7 @@ impl<T> Ptr<T> {
         }
     }
 
-    #[inline(always)]
+    #[inline]
     pub fn upgrade(&self) -> StrongPtr<T>
     where
         T: ByteRepr,
@@ -677,6 +682,7 @@ impl<T> Ptr<T> {
                 alloc: data.alloc.clone(),
                 byte_offset: self.offset,
                 byte_size: data.elem_byte_size,
+                lens: data.elem_lens,
                 cell: RefCell::new(None),
             },
             PtrKind::Address(_) => escape::invalid(self.offset),
@@ -689,7 +695,7 @@ impl<T> Ptr<T> {
     // this is not known without looking at what they point to are compared by
     // their places, e.g., an element of an array of pointers and a view of its
     // bytes, or elements reached through different parents.
-    #[inline(always)]
+    #[inline]
     fn same_form(&self, other: &Self) -> bool {
         match (&self.kind, &other.kind) {
             (PtrKind::Null, PtrKind::Null) | (PtrKind::Address(_), PtrKind::Address(_)) => true,
@@ -729,7 +735,7 @@ impl<T> Ptr<T> {
         }
     }
 
-    #[inline(always)]
+    #[inline]
     pub fn write(&self, value: T)
     where
         T: ByteRepr,
@@ -843,22 +849,28 @@ impl<T> Ptr<T> {
                 return ptr;
             }
         }
-        Self::view(alloc, byte_offset, T::byte_size())
+        Self::view(alloc, byte_offset, T::byte_size(), &[])
     }
 
-    fn view(alloc: OriginalAlloc, byte_offset: usize, elem_byte_size: usize) -> Self {
+    pub(crate) fn view(
+        alloc: OriginalAlloc,
+        byte_offset: usize,
+        elem_byte_size: usize,
+        elem_lens: &'static [usize],
+    ) -> Self {
         Ptr {
             offset: byte_offset,
             kind: PtrKind::Reinterpreted(Rc::new(ReinterpretedView {
                 alloc,
                 elem_byte_size,
+                elem_lens,
             })),
         }
     }
 }
 
 impl<T> Ptr<T> {
-    #[inline(always)]
+    #[inline]
     pub fn with_mut<R>(&self, f: impl FnOnce(&mut T) -> R) -> R
     where
         T: ByteRepr,
@@ -867,7 +879,7 @@ impl<T> Ptr<T> {
     }
 
     // Like `self.offset(idx).with_mut(f)`, without the intermediate pointer.
-    #[inline(always)]
+    #[inline]
     pub fn with_mut_at<R>(&self, idx: impl TryInto<isize>, f: impl FnOnce(&mut T) -> R) -> R
     where
         T: ByteRepr,
@@ -875,7 +887,7 @@ impl<T> Ptr<T> {
         self.with_mut_at_raw(self.offset_by(idx), f)
     }
 
-    #[inline(always)]
+    #[inline]
     pub fn write_at(&self, idx: impl TryInto<isize>, value: T)
     where
         T: ByteRepr,
@@ -884,14 +896,14 @@ impl<T> Ptr<T> {
     }
 
     // The internal offset of `self.offset(idx)`.
-    #[inline(always)]
+    #[inline]
     fn offset_by(&self, idx: impl TryInto<isize>) -> usize {
         let idx = idx.try_into().ok().expect("the offset must fit in a isize");
         self.offset
             .wrapping_add(idx.wrapping_mul(self.elem_step() as isize) as usize)
     }
 
-    #[inline(always)]
+    #[inline]
     fn with_mut_at_raw<R>(&self, offset: usize, f: impl FnOnce(&mut T) -> R) -> R
     where
         T: ByteRepr,
@@ -913,6 +925,18 @@ impl<T> Ptr<T> {
                 let mut borrow = rc.borrow_mut();
                 f(&mut borrow[offset])
             }
+            _ => self.with_mut_indirect(offset, f),
+        }
+    }
+
+    // The pointers whose accesses aren't inlined, as they take calls anyway, and
+    // so much code in large functions takes the compiler very long.
+    #[inline(never)]
+    fn with_mut_indirect<R>(&self, offset: usize, f: impl FnOnce(&mut T) -> R) -> R
+    where
+        T: ByteRepr,
+    {
+        match &self.kind {
             PtrKind::Nested(parent) => {
                 let mut f = Some(f);
                 let mut result = None;
@@ -930,6 +954,12 @@ impl<T> Ptr<T> {
                 ))
             }
             PtrKind::Reinterpreted(data) => Self::with_mut_reinterpreted(data, offset, f),
+            PtrKind::StackSingle(_)
+            | PtrKind::HeapSingle(_)
+            | PtrKind::StackArray(_)
+            | PtrKind::HeapArray(_)
+            | PtrKind::StackVec(_)
+            | PtrKind::HeapVec(_) => unreachable!(),
             PtrKind::Address(_) => escape::invalid(self.offset),
             PtrKind::Null => null_deref(),
         }
@@ -978,6 +1008,20 @@ impl<T> Ptr<T> {
         }
     }
 
+    // The place of the object in raw memory, if it is there as bytes.
+    #[inline]
+    pub(crate) fn raw_place(&self, idx: isize) -> Option<RawPlace<'_>>
+    where
+        T: ByteRepr,
+    {
+        match &self.kind {
+            PtrKind::Reinterpreted(data) if !T::IS_OBJECT => {
+                Some(RawPlace::new(data, self.offset_by(idx)))
+            }
+            _ => None,
+        }
+    }
+
     #[inline(never)]
     fn with_mut_reinterpreted<R>(
         data: &ReinterpretedView,
@@ -996,17 +1040,10 @@ impl<T> Ptr<T> {
             ));
             return f(&mut value.borrow_mut());
         }
-        with_scratch(data.elem_byte_size, |buf| {
-            data.alloc.read_bytes(offset, buf);
-            let mut val = T::from_bytes(buf);
-            let ret = f(&mut val);
-            val.to_bytes(buf);
-            data.alloc.write_bytes(offset, buf);
-            ret
-        })
+        RawPlace::new(data, offset).with_mut(f)
     }
 
-    #[inline(always)]
+    #[inline]
     pub fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R
     where
         T: ByteRepr,
@@ -1015,7 +1052,7 @@ impl<T> Ptr<T> {
     }
 
     // Like `self.offset(idx).with(f)`, without the intermediate pointer.
-    #[inline(always)]
+    #[inline]
     pub fn with_at<R>(&self, idx: impl TryInto<isize>, f: impl FnOnce(&T) -> R) -> R
     where
         T: ByteRepr,
@@ -1023,7 +1060,7 @@ impl<T> Ptr<T> {
         self.with_at_raw(self.offset_by(idx), f)
     }
 
-    #[inline(always)]
+    #[inline]
     fn with_at_raw<R>(&self, offset: usize, f: impl FnOnce(&T) -> R) -> R
     where
         T: ByteRepr,
@@ -1045,6 +1082,18 @@ impl<T> Ptr<T> {
                 let borrow = rc.borrow();
                 f(&borrow[offset])
             }
+            _ => self.with_indirect(offset, f),
+        }
+    }
+
+    // The pointers whose accesses aren't inlined, as they take calls anyway, and
+    // so much code in large functions takes the compiler very long.
+    #[inline(never)]
+    fn with_indirect<R>(&self, offset: usize, f: impl FnOnce(&T) -> R) -> R
+    where
+        T: ByteRepr,
+    {
+        match &self.kind {
             PtrKind::Nested(parent) => {
                 let mut f = Some(f);
                 let mut result = None;
@@ -1060,6 +1109,12 @@ impl<T> Ptr<T> {
                 f(&Self::borrow_field_elem(&*root, *field, *shape, offset))
             }
             PtrKind::Reinterpreted(data) => Self::with_reinterpreted(data, offset, f),
+            PtrKind::StackSingle(_)
+            | PtrKind::HeapSingle(_)
+            | PtrKind::StackArray(_)
+            | PtrKind::HeapArray(_)
+            | PtrKind::StackVec(_)
+            | PtrKind::HeapVec(_) => unreachable!(),
             PtrKind::Address(_) => escape::invalid(self.offset),
             PtrKind::Null => null_deref(),
         }
@@ -1079,9 +1134,76 @@ impl<T> Ptr<T> {
             ));
             return f(&value.borrow());
         }
-        with_scratch(data.elem_byte_size, |buf| {
-            data.alloc.read_bytes(offset, buf);
-            f(&T::from_bytes(buf))
+        RawPlace::new(data, offset).with(f)
+    }
+}
+
+// The bytes of an object in raw memory.
+#[derive(Clone, Copy)]
+pub struct RawPlace<'a> {
+    alloc: &'a OriginalAlloc,
+    offset: usize,
+    size: usize,
+    // The lengths of the object, if it is an array in a struct.
+    lens: &'static [usize],
+}
+
+impl<'a> RawPlace<'a> {
+    fn new(data: &'a ReinterpretedView, offset: usize) -> Self {
+        RawPlace {
+            alloc: &data.alloc,
+            offset,
+            size: data.elem_byte_size,
+            lens: data.elem_lens,
+        }
+    }
+
+    // The place of a field of the struct in this one.
+    #[inline]
+    pub(crate) fn field(self, field: FieldBytes) -> RawPlace<'a> {
+        RawPlace {
+            offset: self.offset.wrapping_add(field.offset),
+            size: field.size,
+            lens: field.lens,
+            ..self
+        }
+    }
+
+    // The place of element `idx` of the array in this one.
+    pub(crate) fn element<T: ByteRepr>(self, idx: usize) -> Option<RawPlace<'a>> {
+        let (size, lens) = match self.lens {
+            [len, rows @ ..] if !rows.is_empty() => (self.size / len, rows),
+            _ if T::VARIABLE_SIZE => return None,
+            _ => (T::byte_size(), &[][..]),
+        };
+        let len = self.size / size;
+        assert!(
+            idx < len,
+            "index out of bounds: the len is {len} but the index is {idx}"
+        );
+        Some(RawPlace {
+            offset: self.offset.wrapping_add(idx * size),
+            size,
+            lens,
+            ..self
+        })
+    }
+
+    pub(crate) fn with<T: ByteRepr, R>(self, f: impl FnOnce(&T) -> R) -> R {
+        with_scratch(self.size, |buf| {
+            self.alloc.read_bytes(self.offset, buf);
+            f(&T::array_from_bytes(buf, self.lens))
+        })
+    }
+
+    pub(crate) fn with_mut<T: ByteRepr, R>(self, f: impl FnOnce(&mut T) -> R) -> R {
+        with_scratch(self.size, |buf| {
+            self.alloc.read_bytes(self.offset, buf);
+            let mut val = T::array_from_bytes(buf, self.lens);
+            let ret = f(&mut val);
+            val.to_bytes(buf);
+            self.alloc.write_bytes(self.offset, buf);
+            ret
         })
     }
 }
@@ -1119,7 +1241,7 @@ pub(crate) fn upgrade<A: ?Sized>(weak: &Weak<A>) -> Rc<A> {
 
 // A pointer to a single object can only be dereferenced at offset 0, not
 // past the object.
-#[inline(always)]
+#[inline]
 #[track_caller]
 fn check_single(offset: usize) {
     #[cold]
@@ -1238,13 +1360,13 @@ impl<T: CChar> Ptr<T> {
 }
 
 impl<T: crate::TriviallyCopyable + ByteRepr> Ptr<T> {
-    #[inline(always)]
+    #[inline]
     pub fn read(&self) -> T {
         self.with(T::trivial_copy)
     }
 
     // Like `self.offset(idx).read()`, without the intermediate pointer.
-    #[inline(always)]
+    #[inline]
     pub fn read_at(&self, idx: impl TryInto<isize>) -> T {
         self.with_at(idx, T::trivial_copy)
     }
@@ -1570,7 +1692,7 @@ impl<T: ByteRepr> Ptr<Vec<T>> {
 impl<T: ByteRepr> Ptr<T> {
     // The pointer to the Value of the object that a pointer to raw memory points
     // to, if it is one, which may be about to be constructed.
-    #[inline(always)]
+    #[inline]
     pub(crate) fn raw_object(&self) -> Option<Self> {
         match &self.kind {
             PtrKind::Reinterpreted(data) if T::IS_OBJECT => Some(Ptr {
@@ -1634,9 +1756,15 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
                 offset: 0,
                 kind: PtrKind::Nested(Rc::new(self.clone())),
             },
-            PtrKind::Reinterpreted(data) => {
-                Ptr::from_original_alloc(data.alloc.clone(), self.offset)
-            }
+            PtrKind::Reinterpreted(data) => match data.elem_lens {
+                [len, rows @ ..] if !rows.is_empty() => Ptr::view(
+                    data.alloc.clone(),
+                    self.offset,
+                    data.elem_byte_size / len,
+                    rows,
+                ),
+                _ => Ptr::from_original_alloc(data.alloc.clone(), self.offset),
+            },
             PtrKind::Address(_) => Ptr::at_address(self.offset),
         }
     }
@@ -1667,7 +1795,7 @@ impl<T: ByteRepr> Ptr<T> {
             return array;
         }
         let (alloc, byte_offset) = self.original_alloc().unwrap();
-        Ptr::view(alloc, byte_offset, len * T::byte_size())
+        Ptr::view(alloc, byte_offset, len * T::byte_size(), &[])
     }
 }
 

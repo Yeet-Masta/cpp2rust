@@ -43,7 +43,7 @@ pub struct Sink {
 }
 pub fn write_count_1(mut s: Ptr<Sink>, mut count: i64) {
     'switch: {
-        match { (s.with(|__s| __s.width) as u32) } {
+        match { (field!(s, width).read() as u32) } {
             __v if __v == ((Width_enum_W_64 as i32) as u32) => {
                 (anon_0::handle(field_ptr!(s, out)).read())
                     .reinterpret_cast::<i64>()
