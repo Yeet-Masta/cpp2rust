@@ -1661,17 +1661,23 @@ impl<T: ByteRepr> Sub for Ptr<T> {
             let bytes = self.offset.wrapping_sub(other.offset).cast_signed();
             return bytes / self.elem_step().cast_signed();
         }
-        // Pointers into different arrays, e.g., the rows of a 2D array, are not
-        // subtracted, unless one is a view of bytes, which may be in either.
-        let view = |p: &Self| matches!(p.kind, PtrKind::Reinterpreted(_));
-        let (Place::Value(a, x), Place::Value(b, y)) = (self.place(), other.place()) else {
-            panic!("ub: invalid subtraction")
+        let (x, y) = match (self.place(), other.place()) {
+            (Place::Value(a, x), Place::Value(b, y)) if a == b => {
+                // Pointers into different arrays of an object, e.g., the rows of a 2D
+                // array, are not subtracted, unless one is a view of bytes, which may
+                // be in either.
+                let view = |p: &Self| matches!(p.kind, PtrKind::Reinterpreted(_));
+                assert!(
+                    view(&self)
+                        || view(&other)
+                        || self.container_place() == other.container_place(),
+                    "ub: invalid subtraction"
+                );
+                (x, y)
+            }
+            // C programs do it with different objects to see whether these overlap.
+            _ => (self.to_int(), other.to_int()),
         };
-        assert!(
-            view(&self) || view(&other) || self.container_place() == other.container_place(),
-            "ub: invalid subtraction"
-        );
-        assert_eq!(a, b, "ub: invalid subtraction");
         (x.wrapping_sub(y) as isize) / T::byte_size() as isize
     }
 }
@@ -2220,17 +2226,29 @@ impl<T: ByteRepr> Ptr<T> {
     }
 
     // The pointer that a cast of an integer to it gives, as a cast from
-    // uintptr_t does: to the object at the address, or one that holds only
-    // the address if it is in no live object. The address one past the end of
+    // uintptr_t does: to the object at the address, or near it, or one that
+    // holds only the address if there is no live object. The address one past the end of
     // an object is not in the next one, and so it is in that object.
     pub fn from_int(address: usize) -> Self {
         if address == 0 {
             return Self::null();
         }
         match escape::find(address) {
-            escape::Found::Live(alloc, offset) => Self::from_original_alloc(alloc, offset),
+            escape::Found::Live(alloc, offset, len) if offset <= len => {
+                Self::from_original_alloc(alloc, offset)
+            }
+            escape::Found::Live(alloc, offset, _) if !T::IS_OBJECT => {
+                Self::outside(alloc, offset.cast_signed())
+            }
             _ => Self::at_address(address),
         }
+    }
+
+    // A pointer to outside of the allocation.
+    fn outside(alloc: OriginalAlloc, offset: isize) -> Self {
+        let size = T::byte_size().cast_signed();
+        let start = Self::from_original_alloc(alloc, offset.rem_euclid(size).cast_unsigned());
+        start.offset(offset.div_euclid(size))
     }
 
     fn at_address(address: usize) -> Self {

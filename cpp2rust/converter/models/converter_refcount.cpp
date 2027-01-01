@@ -1692,6 +1692,11 @@ bool ConverterRefCount::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
 
   switch (expr->getCastKind()) {
   case clang::CastKind::CK_BitCast:
+    if (IsNullFunctionPointer(expr)) {
+      PushConversionKind push(*this, ConversionKind::Unboxed);
+      EmitFresh(GetDefaultAsString(expr->getType()));
+      return false;
+    }
     if (expr->getType()->isVoidPointerType()) {
       if (sub_expr->getType()->isVoidPointerType()) {
         return Convert(sub_expr);

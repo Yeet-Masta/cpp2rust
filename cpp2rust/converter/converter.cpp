@@ -44,6 +44,7 @@
 #include "converter/printer.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
+#include "converter/symbols.h"
 #include "converter/threads.h"
 #include "converter/variable_arrays.h"
 
@@ -1437,7 +1438,7 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
   if (auto method = clang::dyn_cast<clang::CXXMethodDecl>(decl)) {
     return VisitCXXMethodDecl(method);
   }
-  if (!IsConvertibleFunctionDecl(decl)) {
+  if (!IsConvertibleFunctionDecl(decl) || IsReplacedDefinition(decl)) {
     return false;
   }
   if (IsInMainFile(decl)) {
@@ -1917,6 +1918,7 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
     if ((decl->isThisDeclarationADefinition() ==
              clang::VarDecl::DeclarationOnly &&
          !decl->hasInit()) ||
+        decl->hasAttr<clang::AliasAttr>() || IsReplacedDefinition(decl) ||
         !globals_.insert(name).second) {
       return false;
     }
@@ -4153,6 +4155,94 @@ std::string Converter::AddCancellationPoint(clang::CallExpr *expr,
   return std::format("libcc2rs::cancellable(|| unsafe {{ {} }})", call);
 }
 
+// Whether the processor has a feature of x86 with the given name of clang.
+static std::string ConvertFeatureCheck(llvm::StringRef feature) {
+  auto all = [](std::initializer_list<llvm::StringRef> features) {
+    std::string str;
+    for (auto name : features) {
+      str += (str.empty() ? "" : " && ") + ConvertFeatureCheck(name);
+    }
+    return str;
+  };
+  if (feature == "x86-64") {
+    return "true";
+  }
+  if (feature == "x86-64-v2") {
+    return all({"cx16", "popcnt", "sse3", "ssse3", "sse4.1", "sse4.2"});
+  }
+  if (feature == "x86-64-v3") {
+    return all({"x86-64-v2", "avx", "avx2", "bmi", "bmi2", "f16c", "fma",
+                "lzcnt", "movbe"});
+  }
+  if (feature == "x86-64-v4") {
+    return all({"x86-64-v3", "avx512f", "avx512bw", "avx512cd", "avx512dq",
+                "avx512vl"});
+  }
+  // Those with other names in Rust.
+  auto name = llvm::StringSwitch<llvm::StringRef>(feature)
+                  .Case("bmi", "bmi1")
+                  .Case("crc32", "sse4.2")
+                  .Case("cx16", "cmpxchg16b")
+                  .Case("cx8", "cmpxchg8b")
+                  .Case("pclmul", "pclmulqdq")
+                  .Case("rdrnd", "rdrand")
+                  .Default(feature);
+  static const llvm::StringSet<> known = {"adx",
+                                          "aes",
+                                          "avx",
+                                          "avx2",
+                                          "avx512bf16",
+                                          "avx512bitalg",
+                                          "avx512bw",
+                                          "avx512cd",
+                                          "avx512dq",
+                                          "avx512f",
+                                          "avx512fp16",
+                                          "avx512ifma",
+                                          "avx512vbmi",
+                                          "avx512vbmi2",
+                                          "avx512vl",
+                                          "avx512vnni",
+                                          "avx512vp2intersect",
+                                          "avx512vpopcntdq",
+                                          "avxvnni",
+                                          "bmi1",
+                                          "bmi2",
+                                          "cmpxchg16b",
+                                          "cmpxchg8b",
+                                          "f16c",
+                                          "fma",
+                                          "fxsr",
+                                          "gfni",
+                                          "lzcnt",
+                                          "mmx",
+                                          "movbe",
+                                          "pclmulqdq",
+                                          "popcnt",
+                                          "rdrand",
+                                          "rdseed",
+                                          "rtm",
+                                          "sha",
+                                          "sse",
+                                          "sse2",
+                                          "sse3",
+                                          "sse4.1",
+                                          "sse4.2",
+                                          "sse4a",
+                                          "ssse3",
+                                          "tbm",
+                                          "vaes",
+                                          "vpclmulqdq",
+                                          "xsave",
+                                          "xsavec",
+                                          "xsaveopt",
+                                          "xsaves"};
+  return known.contains(name)
+             ? std::format("::std::arch::is_x86_feature_detected!(\"{}\")",
+                           name.str())
+             : "false";
+}
+
 bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
   auto *callee = expr->getDirectCallee();
   if (!callee || !callee->getBuiltinID()) {
@@ -4191,9 +4281,9 @@ bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
   if (name == "__builtin_cpu_supports") {
     auto *feature = clang::cast<clang::StringLiteral>(
         expr->getArg(0)->IgnoreParenImpCasts());
-    EmitFresh(std::format(
-        "(::std::arch::is_x86_feature_detected!(\"{}\") as {})",
-        feature->getString().str(), GetUnsafeTypeAsString(expr->getType())));
+    EmitFresh(std::format("(({}) as {})",
+                          ConvertFeatureCheck(feature->getString()),
+                          GetUnsafeTypeAsString(expr->getType())));
     return true;
   }
   if (name == "__builtin_assume_aligned") {
@@ -5948,6 +6038,10 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     break;
   }
   case clang::CastKind::CK_BitCast: {
+    if (IsNullFunctionPointer(expr)) {
+      EmitFresh(GetDefaultAsString(type));
+      break;
+    }
     PushParen paren(*this);
     auto pointer = ToString(sub_expr);
     bool is_reference = llvm::StringRef(pointer).ltrim(" (").starts_with("&") &&
@@ -6017,7 +6111,18 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     ConvertEqualsNullPtr(sub_expr);
     break;
   case clang::CastKind::CK_NullToPointer:
-    EmitFresh(GetDefaultAsString(type));
+    // The null pointer to a missing symbol (see ResolveSymbols) may be where
+    // its type can't be inferred, or in code that isn't reached and
+    // dereferences it, which Rust doesn't allow for a literal.
+    if (sub_expr->getExprLoc().isValid()) {
+      EmitFresh(GetDefaultAsString(type));
+    } else if (type->isFunctionPointerType()) {
+      EmitFresh(std::format("(None as {})", ToString(type)));
+    } else {
+      EmitFresh(
+          std::format("(::std::ptr::without_provenance_mut::<()>(0) as {})",
+                      ToString(type)));
+    }
     break;
   case clang::CastKind::CK_NullToMemberPointer:
     EmitFresh(GetUnboxedDefaultAsString(type));

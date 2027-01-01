@@ -10,6 +10,7 @@ template <class T> static void escape(T &value) {
 
 int main() {
   int sum = 0;
+  __asm__(".p2align 5");
   for (int i = 0; i < 4; ++i) {
     sum += i;
     escape(sum);

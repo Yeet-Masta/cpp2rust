@@ -45,6 +45,7 @@
 #include "converter/mapper.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
+#include "converter/symbols.h"
 #include "translated_headers.h"
 
 // https://doc.rust-lang.org/reference/keywords.html
@@ -2447,6 +2448,13 @@ bool IsCDecl(const clang::NamedDecl *decl, llvm::StringRef name) {
          function->getName() == name;
 }
 
+bool IsNullFunctionPointer(const clang::CastExpr *cast) {
+  auto *expr = cast->getSubExpr()->IgnoreParens();
+  auto *inner = clang::dyn_cast<clang::CastExpr>(expr);
+  return cast->getType()->isFunctionPointerType() && inner &&
+         inner->getCastKind() == clang::CK_NullToPointer;
+}
+
 bool IsLiteral(const clang::Expr *expr) {
   expr = expr->IgnoreParenImpCasts();
   return clang::isa<clang::IntegerLiteral, clang::FloatingLiteral,
@@ -2778,8 +2786,12 @@ clang::MangleContext *GetMangleContext() { return mangle_context; }
 static std::string GetMangledName(const clang::Decl *decl) {
   assert(mangle_context);
   auto *named = clang::cast<clang::NamedDecl>(decl);
+  std::string suffix;
+  if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl)) {
+    suffix = GetVersionSuffix(function);
+  }
   if (!mangle_context->shouldMangleDeclName(named)) {
-    return named->getNameAsString();
+    return named->getNameAsString() + suffix;
   }
   clang::GlobalDecl global;
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(decl)) {
@@ -2792,7 +2804,7 @@ static std::string GetMangledName(const clang::Decl *decl) {
   std::string name;
   llvm::raw_string_ostream os(name);
   mangle_context->mangleName(global, os);
-  return name;
+  return name + suffix;
 }
 
 static std::string
@@ -2981,12 +2993,20 @@ static size_t GetUniqueNumber(std::string key) {
   return numbers.try_emplace(std::move(key), numbers.size()).first->second;
 }
 
-static size_t GetDeclId(const clang::NamedDecl *decl, bool internal) {
-  std::string key = GetMangledName(decl) + GetParamSignature(decl);
+static std::string GetDeclKey(const clang::NamedDecl *decl, bool internal) {
+  auto key = GetMangledName(decl);
   if (internal) {
-    key += GetLocationID(decl);
+    key += GetParamSignature(decl) + GetLocationID(decl);
   }
-  return GetUniqueNumber(std::move(key));
+  return key;
+}
+
+Symbol GetSymbol(const clang::ValueDecl *decl) {
+  decl = clang::cast<clang::ValueDecl>(decl->getCanonicalDecl());
+  auto *function = clang::dyn_cast<clang::FunctionDecl>(decl);
+  return {
+      function ? GetFunctionBaseName(function) : decl->getNameAsString(),
+      GetDeclKey(decl, decl->getFormalLinkage() != clang::Linkage::External)};
 }
 
 void EscapeRustKeyword(std::string &name) {
@@ -3070,14 +3090,22 @@ std::string GetNamedDeclAsString(const clang::NamedDecl *decl) {
   }
 
   std::optional<size_t> id;
+  auto set_id = [&](const clang::NamedDecl *decl, bool internal) {
+    if (auto *symbol = FindAliasedSymbol(decl)) {
+      name = symbol->name;
+      id = GetUniqueNumber(symbol->key);
+    } else {
+      id = GetUniqueNumber(GetDeclKey(decl, internal));
+    }
+  };
   if (auto *fn = clang::dyn_cast<clang::FunctionDecl>(decl)) {
     if (!clang::isa<clang::CXXMethodDecl>(fn)) {
-      id = GetDeclId(decl, fn->getFormalLinkage() == clang::Linkage::Internal);
+      set_id(decl, fn->getFormalLinkage() == clang::Linkage::Internal);
     }
   } else if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
              var && IsGlobalVar(var)) {
-    id = GetDeclId(var->getCanonicalDecl(),
-                   var->getFormalLinkage() != clang::Linkage::External);
+    set_id(var->getCanonicalDecl(),
+           var->getFormalLinkage() != clang::Linkage::External);
   } else if (auto *tag = clang::dyn_cast<clang::TagDecl>(decl);
              tag && (tag->getDeclContext()->isFunctionOrMethod() ||
                      tag->isInAnonymousNamespace())) {
@@ -3478,7 +3506,7 @@ std::string GetFunctionBaseName(const clang::FunctionDecl *decl) {
   if (auto *suffix = decl->getLiteralIdentifier()) {
     return "operator_literal_" + suffix->getName().str();
   }
-  return decl->getNameAsString();
+  return decl->getNameAsString() + GetVersionSuffix(decl);
 }
 
 void ToIdentifier(std::string &name) {
@@ -4092,6 +4120,21 @@ MakeConditionalAddrOf(clang::ASTContext &ctx,
       expr->getColonLoc(), addr_of(expr->getFalseExpr()),
       ctx.getPointerType(expr->getType()), clang::VK_PRValue,
       clang::OK_Ordinary);
+}
+
+clang::CallExpr *MakeCall(clang::ASTContext &ctx, clang::FunctionDecl *function,
+                          llvm::ArrayRef<clang::Expr *> args) {
+  auto *ref = clang::DeclRefExpr::Create(
+      ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(), function,
+      /*RefersToEnclosingVariableOrCapture=*/false, function->getLocation(),
+      function->getType(), clang::VK_LValue);
+  auto *callee = clang::ImplicitCastExpr::Create(
+      ctx, ctx.getPointerType(function->getType()),
+      clang::CK_FunctionToPointerDecay, ref, nullptr, clang::VK_PRValue,
+      clang::FPOptionsOverride());
+  return clang::CallExpr::Create(ctx, callee, args, function->getReturnType(),
+                                 clang::VK_PRValue, function->getLocation(),
+                                 clang::FPOptionsOverride());
 }
 
 clang::Expr *MakeNew(clang::ASTContext &ctx, clang::QualType type,

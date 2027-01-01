@@ -4772,19 +4772,19 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    if !((((::std::arch::is_x86_feature_detected!("avx512f") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512bw") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512cd") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512dq") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vl") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vbmi") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vbmi2") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512bitalg") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vnni") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vpopcntdq") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512ifma") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("gfni") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("vpclmulqdq") as bool) as i32) != 0))
+    if !(((((::std::arch::is_x86_feature_detected!("avx512f")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512bw")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512cd")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512dq")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vl")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vbmi")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vbmi2")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512bitalg")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vnni")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vpopcntdq")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512ifma")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("gfni")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("vpclmulqdq")) as bool) as i32) != 0))
     {
         libc::puts(((c"no AVX-512".as_ptr().cast_mut()).cast_const()));
         return 0;

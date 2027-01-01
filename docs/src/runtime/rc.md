@@ -185,14 +185,21 @@ a two-dimensional array field, is `index!(place, i)`.
 Reading a field through a pointer borrows the struct only for the duration of a
 closure, e.g., `p.with(|s| s.y)`, so that the borrow ends before the rest of the
 statement runs. `field!(p, y)` is the place of the field, which is read and
-written through `p`, projected to the field by a closure, without looking the
-field up: `field!(p, y).write(3)`. It holds a reference to `p`, and takes no
-more room than a pointer. `field_ptr!` is only used where an actual pointer to
-the field is needed.
+written through `p`, without looking the field up: `field!(p, y).write(3)`. It
+holds a reference to `p`, and takes no more room than a pointer. `field_ptr!` is
+only used where an actual pointer to the field is needed.
 
 A field of a reinterpreted struct is itself a reinterpreted pointer, to the
 bytes of the field. Conversely, reinterpreting a field pointer views the bytes
 of the field alone, as if it were its own allocation.
+
+The derive also makes a type for each field, which implements `Field`: it knows
+the type and the offset of the field, and projects a borrowed struct to it. The
+macros get that type from the name of the field, as the field of the same name
+of a struct that holds the types of all the fields (`|__f| __f.y`). The generic
+functions of the runtime are hence instantiated once for each field, rather than
+once for each use, as they would be with closures. This is most of the code of a
+large program.
 
 Since all fields share the borrow of their struct, an expression must not write
 to a field while another field of the same struct is borrowed. The code
@@ -376,5 +383,22 @@ let q: Value<Ptr<i32>> =
     Rc::new(RefCell::new(<Ptr<i32>>::from_int(*n.borrow())));
 ```
 
-Both currently panic when executed. Giving them well-defined semantics is work
-in progress ([#225](https://github.com/Cpp2Rust/cpp2rust/pull/225)).
+Objects have no addresses in the C layout, so an allocation is given some when a
+pointer into it is first cast: a range as large as its size in C, aligned as in
+C. `to_int` gives the address of the allocation plus the offset of the pointer.
+`from_int` finds the allocation from the address, and so the result is a pointer
+to the same object, which is checked as any other. The table of the allocations
+holds them weakly. A pointer that is stored in raw memory is stored as such an
+integer too.
+
+C programs also have pointers to outside of a buffer, e.g., to where its index 0
+would be if the first index is another one. So that these aren't taken for
+pointers into another allocation, there are wide gaps between the addresses of
+the allocations, and an address in a gap belongs to the nearer allocation: once
+an index is added to the pointer, it is in the buffer again. An integer that is
+near no live allocation, such as a sentinel, gives a pointer with only the
+address, which can be compared, but not accessed.
+
+The difference of two pointers into different allocations is that of their
+addresses, as C programs compute it to see whether two buffers overlap. Pointers
+into different rows of an array can't be subtracted.

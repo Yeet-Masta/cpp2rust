@@ -17,6 +17,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let sum: Value<i32> = Rc::new(RefCell::new(0));
     {
+        ::libcc2rs::safe_asm!(".p2align 5", options(att_syntax));
+    };
+    {
         let mut i: i32 = 0;
         'loop_: while (i < 4) {
             'for_body: {

@@ -20,6 +20,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut sum: i32 = 0;
     {
+        ::core::arch::asm!(".p2align 5", options(att_syntax));
+    };
+    {
         let mut i: i32 = 0;
         'loop_: while ((i) < (4)) {
             'for_body: {

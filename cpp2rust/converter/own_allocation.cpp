@@ -14,22 +14,6 @@
 #include "converter/exceptions.h"
 
 namespace cpp2rust {
-static clang::CallExpr *MakeCall(clang::ASTContext &ctx,
-                                 clang::FunctionDecl *function,
-                                 llvm::ArrayRef<clang::Expr *> args) {
-  auto *ref = clang::DeclRefExpr::Create(
-      ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(), function,
-      /*RefersToEnclosingVariableOrCapture=*/false, function->getLocation(),
-      function->getType(), clang::VK_LValue);
-  auto *callee = clang::ImplicitCastExpr::Create(
-      ctx, ctx.getPointerType(function->getType()),
-      clang::CK_FunctionToPointerDecay, ref, nullptr, clang::VK_PRValue,
-      clang::FPOptionsOverride());
-  return clang::CallExpr::Create(ctx, callee, args, function->getReturnType(),
-                                 clang::VK_PRValue, function->getLocation(),
-                                 clang::FPOptionsOverride());
-}
-
 bool Converter::ConvertReplacedAllocation(clang::CallExpr *expr) {
   auto *function = expr->getDirectCallee();
   if (!function || !function->isReplaceableGlobalAllocationFunction()) {

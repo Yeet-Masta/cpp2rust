@@ -10,10 +10,12 @@
 // pointer is the address of its allocation plus its byte offset.
 //
 // An integer is cast to a pointer into the allocation that the address is
-// in. There is a byte after each allocation, and so the address one past its
-// end is not in the next one. An integer that is in no live allocation, e.g.,
-// a sentinel, is cast to a pointer that holds only the address, and which
-// can't be accessed.
+// in. C programs also keep pointers that are outside of an allocation, e.g., to
+// the place of index 0 of a buffer whose first index is another one. To tell
+// these from pointers into another allocation, there are gaps between the
+// allocations, and an address in a gap belongs to the allocation that is nearer.
+// An integer that is near no live allocation, e.g., a sentinel, is cast to a
+// pointer that holds only the address, and which can't be accessed.
 //
 // Allocations are the Values that pointers point into, and so the fields of a
 // struct and the elements of an array are at their offset in the C layout of
@@ -46,6 +48,20 @@ const FIRST_ADDRESS: usize = 0x10000;
 // pointees.
 const ALIGN: usize = 16;
 
+// The bytes before and after the next allocation that belong to it, given the
+// next address. They are fewer once the program has cast pointers to many allocations, so that
+// all the addresses have 47 bits, as those of a process do.
+fn margin(address: usize) -> usize {
+    if usize::BITS < 64 {
+        return 16;
+    }
+    const MARGINS: [(u32, usize); 3] = [(44, 1 << 30), (46, 1 << 24), (47, 1 << 10)];
+    MARGINS
+        .iter()
+        .find(|(bits, _)| (address as u64) >> bits == 0)
+        .map_or(0, |(_, margin)| *margin)
+}
+
 // The number of allocations that are kept before the freed ones are removed
 // for the first time.
 const MIN_ENTRIES: usize = 64;
@@ -64,6 +80,8 @@ pub(crate) fn key<A: ?Sized>(value: &Weak<A>) -> Key {
 struct Entry {
     address: usize,
     len: usize,
+    // The bytes before and after it that belong to it.
+    margin: usize,
     key: Key,
     // A weak reference to the Value, and access to its bytes.
     value: OriginalAlloc,
@@ -90,7 +108,8 @@ impl Entry {
 
 // The allocation that an address is in.
 pub(crate) enum Found {
-    Live(OriginalAlloc, usize),
+    // The allocation, the offset and the size of the allocation.
+    Live(OriginalAlloc, usize, usize),
     Freed,
     NoObject,
 }
@@ -101,6 +120,8 @@ struct Escaped {
     // The address and the byte size of the current range of each Value.
     by_key: HashMap<Key, (usize, usize)>,
     next_address: usize,
+    // The alignment that the next allocation has at least.
+    next_align: usize,
     // The number of entries at which the freed ones are removed.
     compact_at: usize,
 }
@@ -110,6 +131,7 @@ crate::thread::runtime_static! {
         entries: Vec::new(),
         by_key: HashMap::new(),
         next_address: FIRST_ADDRESS,
+        next_align: ALIGN,
         compact_at: MIN_ENTRIES,
     });
 }
@@ -117,10 +139,7 @@ crate::thread::runtime_static! {
 /// Gives the allocation of the pointer an address with the alignment.
 pub(crate) fn align_address(pointer: &crate::AnyPtr, align: usize) {
     ESCAPED.with_borrow_mut(|escaped| {
-        escaped.next_address = escaped
-            .next_address
-            .checked_next_multiple_of(align)
-            .unwrap_or_else(|| out_of_addresses());
+        escaped.next_align = align;
     });
     pointer.to_int();
 }
@@ -141,21 +160,12 @@ pub(crate) fn address_of(value: OriginalAlloc, offset: usize) -> usize {
         }
         let len = capacity.unwrap_or_else(|| value.total_byte_len());
         let align = value.byte_align().max(ALIGN);
-        // The range ends before the next one, so that the address one past
-        // the end of an allocation is not in the next one.
-        let address = escaped
-            .next_address
-            .checked_next_multiple_of(align)
-            .unwrap_or_else(|| out_of_addresses());
-        let end = address
-            .checked_add(len)
-            .and_then(|end| end.checked_add(1))
-            .unwrap_or_else(|| out_of_addresses());
-        escaped.next_address = end;
+        let (address, margin) = escaped.allocate(len, align);
         let root = value.root();
         escaped.push(Entry {
             address,
             len,
+            margin,
             key,
             value,
             root,
@@ -178,17 +188,12 @@ pub(crate) fn address_of_freed(value: Option<OriginalAlloc>, offset: usize) -> u
         }
         // The size of the Value isn't known, but it is at least that.
         let len = if offset <= MAX_LEN { offset } else { 0 };
-        let address = escaped
-            .next_address
-            .checked_next_multiple_of(ALIGN)
-            .unwrap_or_else(|| out_of_addresses());
-        escaped.next_address = address
-            .checked_add(len + 1)
-            .unwrap_or_else(|| out_of_addresses());
+        let (address, margin) = escaped.allocate(len, ALIGN);
         if let Some(value) = value {
             escaped.push(Entry {
                 address,
                 len,
+                margin,
                 key: value.key(),
                 value,
                 root: None,
@@ -224,22 +229,26 @@ pub(crate) fn part<P: Any + Clone>(value: &OriginalAlloc, offset: usize) -> Opti
     })
 }
 
-// The allocation that `address` is in, and the offset of the address in it.
+// The live allocation that an address belongs to, and the offset in it, which
+// is outside of the allocation if the address is in a gap.
 pub(crate) fn find(address: usize) -> Found {
     ESCAPED.with_borrow(|escaped| {
-        let Some(idx) = escaped
+        let next = escaped
             .entries
-            .partition_point(|entry| entry.address <= address)
-            .checked_sub(1)
-        else {
-            return Found::NoObject;
+            .partition_point(|entry| entry.address <= address);
+        let before = next.checked_sub(1).map(|idx| &escaped.entries[idx]);
+        let after = escaped.entries.get(next);
+        let entry = match (before, after) {
+            (Some(entry), _) if address - entry.address <= entry.len + entry.margin => entry,
+            (_, Some(entry)) if entry.address - address <= entry.margin => entry,
+            _ => return Found::NoObject,
         };
-        let entry = &escaped.entries[idx];
-        let offset = address - entry.address;
-        if offset > entry.len {
-            Found::NoObject
-        } else if entry.is_live() {
-            Found::Live(entry.value.clone(), offset)
+        if entry.is_live() {
+            Found::Live(
+                entry.value.clone(),
+                address.wrapping_sub(entry.address),
+                entry.len,
+            )
         } else {
             Found::Freed
         }
@@ -272,6 +281,24 @@ fn out_of_addresses() -> ! {
 }
 
 impl Escaped {
+    // An address for an allocation of `len` bytes, and its margin. The address
+    // one past the end is not in the next allocation, even if there is none.
+    fn allocate(&mut self, len: usize, align: usize) -> (usize, usize) {
+        let margin = margin(self.next_address);
+        let align = align.max(std::mem::replace(&mut self.next_align, ALIGN));
+        let place = || {
+            let address = self
+                .next_address
+                .checked_add(margin)?
+                .checked_next_multiple_of(align)?;
+            let end = address.checked_add(len)?.checked_add(margin + 1)?;
+            Some((address, end))
+        };
+        let (address, end) = place().unwrap_or_else(|| out_of_addresses());
+        self.next_address = end;
+        (address, margin)
+    }
+
     fn push(&mut self, entry: Entry) {
         if self.entries.len() >= self.compact_at {
             self.compact();
@@ -382,6 +409,21 @@ mod tests {
     }
 
     #[test]
+    fn integers_near_an_object() {
+        let a = Ptr::alloc_array(vec![1u32, 2, 3, 4].into_boxed_slice());
+        let other = Ptr::alloc_array(vec![5u32; 4000].into_boxed_slice());
+        other.to_int();
+        let base = Ptr::<u32>::from_int(a.offset(-100).to_int());
+        assert!(base == a.offset(-100));
+        assert_eq!(base.offset(102).read(), 3);
+        let end = Ptr::<u16>::from_int(a.to_int() + 101);
+        assert_eq!(end.to_int(), a.to_int() + 101);
+        assert_eq!(end.reinterpret_cast::<u8>().offset(-97).read(), 2);
+        a.delete();
+        other.delete();
+    }
+
+    #[test]
     fn integers_in_no_object() {
         let a = Ptr::alloc_array(vec![1u32; 4].into_boxed_slice());
         let p = Ptr::<u32>::from_int(0x42);
@@ -391,8 +433,8 @@ mod tests {
         assert!(Ptr::null() < p && p < a);
         assert!(p == Ptr::<u32>::from_int(0x42));
         // The gap after an object is in no object.
-        let gap = Ptr::<u8>::from_int(a.to_int() + 17);
-        assert!(gap != a.reinterpret_cast::<u8>().offset(17));
+        let after = Ptr::<u8>::from_int(a.to_int() + 17);
+        assert!(after == a.reinterpret_cast::<u8>().offset(17));
         a.delete();
     }
 

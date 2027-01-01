@@ -46,6 +46,7 @@
 - [Exceptions](./codegen/exceptions.md)
 - [Coroutines](./codegen/coroutines.md)
 - [Allocation Functions](./codegen/allocation.md)
+- [Symbol Attributes](./codegen/symbols.md)
 - [Inline Assembly](./codegen/inline-asm.md)
 - [Types](./codegen/types.md)
   - [Type Mappings](./codegen/types/mappings.md)

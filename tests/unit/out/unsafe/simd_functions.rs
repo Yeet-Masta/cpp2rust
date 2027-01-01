@@ -557,7 +557,7 @@ unsafe fn main_0() -> i32 {
     _mm_free_1((m as *mut ::libc::c_void));
     libc::printf(
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-        ((((::std::arch::is_x86_feature_detected!("sse2") as bool) as i32) != (0)) as i32),
+        (((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != (0)) as i32),
     );
     {
         {

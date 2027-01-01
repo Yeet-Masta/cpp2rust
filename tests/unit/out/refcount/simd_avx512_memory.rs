@@ -1715,17 +1715,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    if !((((::std::arch::is_x86_feature_detected!("avx512f") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512bw") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512cd") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512dq") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vl") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vbmi") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vbmi2") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512bitalg") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vnni") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512vpopcntdq") as bool) as i32) != 0)
-        && (((::std::arch::is_x86_feature_detected!("avx512ifma") as bool) as i32) != 0))
+    if !(((((::std::arch::is_x86_feature_detected!("avx512f")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512bw")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512cd")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512dq")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vl")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vbmi")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vbmi2")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512bitalg")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vnni")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512vpopcntdq")) as bool) as i32) != 0)
+        && ((((::std::arch::is_x86_feature_detected!("avx512ifma")) as bool) as i32) != 0))
     {
         {
             let mut __bytes = (Ptr::<i8>::from_string_literal(b"no AVX-512")).to_c_u8_bytes();

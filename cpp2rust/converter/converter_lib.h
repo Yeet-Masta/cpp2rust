@@ -27,6 +27,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "converter/symbols.h"
 #include "converter/translation_rule.h"
 #include "logging.h"
 
@@ -505,6 +506,10 @@ bool IsInitExprOfStringLiteral(const clang::InitListExpr *expr);
 
 bool IsLiteral(const clang::Expr *expr);
 
+// Whether the cast is of a null pointer constant of C, ((void *)0), to a
+// pointer to a function.
+bool IsNullFunctionPointer(const clang::CastExpr *cast);
+
 std::vector<clang::CXXConstructorDecl *>
 GetTemplateInstantiatedCtors(clang::CXXRecordDecl *decl);
 
@@ -539,6 +544,9 @@ unsigned GetColumnNumber(const clang::Decl *decl);
 unsigned GetArraySize(clang::QualType array_type);
 
 void SetMangleContext(clang::MangleContext *context);
+
+// The names of a function or variable that is not local.
+Symbol GetSymbol(const clang::ValueDecl *decl);
 
 clang::MangleContext *GetMangleContext();
 
@@ -659,6 +667,9 @@ MakeConditionalAddrOf(clang::ASTContext &ctx, clang::ConditionalOperator *expr);
 
 // `*ptr`
 /// `new type(init)`.
+clang::CallExpr *MakeCall(clang::ASTContext &ctx, clang::FunctionDecl *function,
+                          llvm::ArrayRef<clang::Expr *> args);
+
 clang::Expr *MakeNew(clang::ASTContext &ctx, clang::QualType type,
                      clang::Expr *init);
 

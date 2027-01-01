@@ -352,6 +352,10 @@ bool IsSafeAssembly(llvm::StringRef text, std::vector<std::string> declared) {
     line = line.ltrim();
     auto name = line.take_until(llvm::isSpace);
     auto rest = line.drop_front(name.size()).trim();
+    // Padding.
+    if (name == ".align" || name == ".balign" || name == ".p2align") {
+      continue;
+    }
     llvm::SmallVector<llvm::StringRef> args;
     if (!rest.empty()) {
       rest.split(args, ',');

@@ -570,7 +570,7 @@ fn main_0() -> i32 {
     ({ _mm_free_1((m).to_any()) });
     printf!(
         b"%d\n",
-        ((((::std::arch::is_x86_feature_detected!("sse2") as bool) as i32) != 0) as i32)
+        (((((::std::arch::is_x86_feature_detected!("sse2")) as bool) as i32) != 0) as i32)
     );
     {
         {

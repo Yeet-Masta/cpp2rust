@@ -20,6 +20,7 @@
 #include "converter/member_calls.h"
 #include "converter/rules/registry.h"
 #include "converter/stream_library.h"
+#include "converter/symbols.h"
 #include "converter/threads.h"
 #include "converter/unprototyped_calls.h"
 #include "converter/variable_arrays.h"
@@ -66,6 +67,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   CollectHierarchies(ctx);
   RuleRegistry::Load(CI_.getSema(), model_);
   CollectForeignRecords(ctx, model_);
+  ResolveSymbols(CI_.getSema());
   auto converter = CreateConverter(rs_code_, ctx, model_, rules_dir_);
   converter->SetSema(CI_.getSema());
   converter->SetRequirements(requirements_);
@@ -82,5 +84,6 @@ void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   CollectCatches(ctx);
   CollectThreads(ctx);
   CollectStreamUses(ctx);
+  CollectSymbols(ctx);
 }
 } // namespace cpp2rust
