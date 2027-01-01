@@ -37,6 +37,7 @@
 #include <unordered_set>
 
 #include "compiler.h"
+#include "converter/allocation.h"
 #include "converter/converter.h"
 #include "converter/foreign_records.h"
 #include "converter/lex.h"
@@ -336,6 +337,11 @@ bool IsUserDefinedDecl(const clang::Decl *decl) {
     });
   };
   if (auto fn = llvm::dyn_cast<clang::FunctionDecl>(decl)) {
+    // The definition may be in another translation unit.
+    if (fn->isReplaceableGlobalAllocationFunction() &&
+        IsReplacedAllocationFunction(fn)) {
+      return true;
+    }
     const clang::FunctionDecl *definition = nullptr;
     fn->isDefined(definition);
     if (!use_definition(fn, definition)) {
@@ -567,8 +573,9 @@ public:
     }
     auto key = GetHierarchyKey(decl);
     auto &entry = hierarchies.classes[key];
-    entry.needs_vtable |= !IsInterface(decl) && !IsImplementor(decl) &&
-                          !OnlyHasVirtualDestructor(decl);
+    entry.needs_vtable |= (!IsInterface(decl) && !IsImplementor(decl) &&
+                           !OnlyHasVirtualDestructor(decl)) ||
+                          HasMemberAllocation(decl, /*is_array=*/false);
     for (const auto &specifier : decl->bases()) {
       auto *base = specifier.getType()->getAsCXXRecordDecl();
       if (!base || !base->isPolymorphic() || !IsUserDefinedDecl(base)) {
@@ -637,6 +644,11 @@ public:
   }
 
   bool VisitVarDecl(const clang::VarDecl *decl) {
+    auto *function =
+        clang::dyn_cast<clang::FunctionDecl>(decl->getDeclContext());
+    if (!function || !function->isImplicit()) {
+      RequireVTableForReference(decl->getType());
+    }
     if (!decl->hasInit() && !clang::isa<clang::ParmVarDecl>(decl)) {
       RequireVTable(StripPointersAndArrays(decl->getType().getCanonicalType()));
     }
@@ -665,6 +677,9 @@ public:
         !clang::isa<clang::CXXDestructorDecl>(method) &&
         !method->isDependentContext()) {
       RequireVTable(ctx_.getCanonicalTagType(method->getParent()));
+    }
+    if (!decl->isImplicit()) {
+      RequireVTableForReference(decl->getReturnType());
     }
     AddTemplateArgs(decl->getTemplateSpecializationArgs());
     return true;
@@ -722,6 +737,13 @@ private:
     }
   }
 
+  // Only a pointer can be one to a trait object.
+  void RequireVTableForReference(clang::QualType type) {
+    if (type->isReferenceType()) {
+      RequireVTable(type->getPointeeType());
+    }
+  }
+
   // A trait object can't be converted back to its class, or deleted.
   void RequireVTable(clang::QualType type, bool through_pointer = true) {
     if (type.isNull() || type->isDependentType()) {
@@ -748,7 +770,8 @@ void CollectHierarchies(clang::ASTContext &ctx) {
   hierarchies.with_vtable.clear();
   std::vector<std::string> pending;
   for (const auto &[name, entry] : hierarchies.classes) {
-    if (entry.needs_vtable) {
+    // A trait object is always allocated by Rust.
+    if (entry.needs_vtable || ReplacesAllocationFunctions()) {
       pending.push_back(name);
     }
   }
@@ -4082,7 +4105,8 @@ clang::Expr *MakeNew(clang::ASTContext &ctx, clang::QualType type,
       operator_new = function;
     }
   }
-  auto range = init ? init->getSourceRange() : clang::SourceRange();
+  // It has no location, unlike those of the program (see UsesOwnAllocation).
+  clang::SourceRange range;
   return clang::CXXNewExpr::Create(
       ctx, /*IsGlobalNew=*/false, operator_new, /*OperatorDelete=*/nullptr,
       clang::ImplicitAllocationParameters(clang::AlignedAllocationMode::No),

@@ -555,8 +555,8 @@ impl<T: Lane, const N: usize, A: Alignment> FnPtrArg for Vector<[T; N], A> {
 }
 
 impl<T: Lane, const N: usize, A: Alignment> crate::Record for Vector<[T; N], A> {
-    type Offsets = ();
-    const OFFSETS: Self::Offsets = ();
+    type Fields = ();
+    const FIELDS: Self::Fields = ();
 
     fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
         if offset == 0 && ty == TypeId::of::<Self>() {

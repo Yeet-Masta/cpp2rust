@@ -12,6 +12,7 @@
 #include <utility>
 #include <vector>
 
+#include "converter/allocation.h"
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
 #include "converter/rules/matcher.h"
@@ -48,6 +49,14 @@ std::string MapFunctionName(clang::ASTContext &ctx,
   // which both models name alike.
   if (HasFunctionOfRuntime(decl)) {
     return std::format("c_{}", decl->getNameAsString());
+  }
+  if (decl->isReplaceableGlobalAllocationFunction()) {
+    decl = ResolveAllocationFunction(const_cast<clang::FunctionDecl *>(decl));
+    if (!IsReplacedAllocationFunction(decl) && decl->getNumParams() == 1) {
+      auto op = decl->getOverloadedOperator();
+      return op == clang::OO_New || op == clang::OO_Array_New ? "c_malloc"
+                                                              : "c_free";
+    }
   }
   return GetNamedDeclAsString(decl->getCanonicalDecl());
 }

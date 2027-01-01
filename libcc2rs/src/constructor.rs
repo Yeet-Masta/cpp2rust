@@ -974,7 +974,8 @@ where
     Self: ByteRepr,
 {
     fn construct(this: Ptr<Self>, _: ()) {
-        let (first, second) = this.with(|p| (p.0.as_pointer(), p.1.as_pointer()));
+        // Makes the object, if it is in raw memory.
+        let (first, second) = this.with_mut(|p| (p.0.as_pointer(), p.1.as_pointer()));
         A::construct(first, ());
         B::construct(second, ());
     }

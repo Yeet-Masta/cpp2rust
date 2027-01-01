@@ -438,7 +438,9 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 mm[(i) as usize].msg_hdr.msg_name = (0 as *mut ::libc::c_void);
                 mm[(i) as usize].msg_hdr.msg_namelen = (0 as libc::socklen_t);
-                o[(i) as usize].iov_base = (q[(i) as usize].as_mut_ptr() as *mut ::libc::c_void);
+                o[(i) as usize].iov_base = ((q.as_mut_ptr().offset((i) as isize)
+                    as *mut libc::c_char)
+                    as *mut ::libc::c_void);
                 o[(i) as usize].iov_len = 8_usize;
             }
             i.prefix_inc();

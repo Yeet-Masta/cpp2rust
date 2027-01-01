@@ -32,10 +32,10 @@ use crate::reinterpret::{ByteRepr, OriginalAlloc};
 // A struct whose fields can be pointed to. Implemented by #[derive(Record)],
 // from the C offsets of the fields given by their #[offset(...)] attributes.
 pub trait Record: ByteRepr {
-    // A struct with a usize member per field, holding the offset of the
-    // field. Used by field_ptr! to name fields.
-    type Offsets;
-    const OFFSETS: Self::Offsets;
+    // A struct with a member per field, of a type that implements Field. Used
+    // by field_ptr! to name fields.
+    type Fields;
+    const FIELDS: Self::Fields;
 
     // The object of type `ty` at byte `offset` of the struct: the struct
     // itself, a field, a field of a field, and so on.
@@ -45,6 +45,20 @@ pub trait Record: ByteRepr {
     // The length of the array or vector at byte `offset` of the struct, a
     // field or a field of a field.
     fn len_at(&self, offset: usize) -> Option<usize>;
+}
+
+// A field of struct S. Each field has a type of its own, so that the code that
+// reaches it is compiled once, rather than for every pointer to it.
+pub trait Field<S>: Copy + 'static {
+    type Type: 'static;
+    const OFFSET: usize;
+    fn get(s: &S) -> &Self::Type;
+    fn get_mut(s: &mut S) -> &mut Self::Type;
+}
+
+#[inline]
+pub const fn offset_of<S, F: Field<S>>(_field: F) -> usize {
+    F::OFFSET
 }
 
 #[cold]
@@ -190,76 +204,50 @@ impl<R: Record> Root for RefCell<Vec<R>> {
 
 // Creates pointers to the fields of the struct S pointed to by self. Use it
 // through the field_ptr!, array_field_ptr! and field_ref! macros, which pass
-// the field as functions that give a reference to it, and as the function
-// that gives its offset in S::OFFSETS.
+// the field as a function that gives the member of S::FIELDS for it.
 pub trait FieldPtr<S: Record> {
     // The pointer that the struct is reached through.
     fn record_ptr(&self) -> Ptr<S>;
 
     // A pointer to the field.
     #[inline]
-    fn field_ptr<T, G, M>(&self, get: G, get_mut: M, offset: fn(&S::Offsets) -> usize) -> Ptr<T>
+    fn field_ptr<F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<F::Type>
     where
-        T: ByteRepr,
-        G: Fn(&S) -> &T + Copy + 'static,
-        M: Fn(&mut S) -> &mut T + Copy + 'static,
+        F: Field<S, Type: ByteRepr>,
     {
-        self.record_ptr().field_ptr(get, get_mut, offset)
+        self.record_ptr()
+            .field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 
     // A pointer to a field that has the address and the type of another one.
     #[inline]
-    fn overlapped_field_ptr<T, G, M>(
-        &self,
-        get: G,
-        get_mut: M,
-        offset: fn(&S::Offsets) -> usize,
-    ) -> Ptr<T>
+    fn overlapped_field_ptr<F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<F::Type>
     where
-        T: ByteRepr,
-        G: Fn(&S) -> &T + Copy + 'static,
-        M: Fn(&mut S) -> &mut T + Copy + 'static,
+        F: Field<S, Type: ByteRepr>,
     {
         self.record_ptr()
-            .overlapped_field_ptr_at(get, get_mut, offset(&S::OFFSETS))
+            .overlapped_field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 
     // A pointer to the first element of the array field. If the struct is
     // reinterpreted memory, the pointer points into that memory, and can go
     // past the end of the array.
     #[inline]
-    fn array_field_ptr<T, G, M>(
-        &self,
-        get: G,
-        get_mut: M,
-        offset: fn(&S::Offsets) -> usize,
-    ) -> Ptr<T>
+    fn array_field_ptr<T, F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<T>
     where
         T: ByteRepr,
-        G: Fn(&S) -> &Box<[T]> + Copy + 'static,
-        M: Fn(&mut S) -> &mut Box<[T]> + Copy + 'static,
+        F: Field<S, Type = Box<[T]>>,
     {
-        self.record_ptr().array_field_ptr(get, get_mut, offset)
+        self.record_ptr()
+            .array_field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 
     // The field, which is made a pointer to when needed, to the whole field
     // or to its first element, depending on the type asked for.
     #[inline]
-    fn field_ref<C, G, M>(
-        &self,
-        get: G,
-        get_mut: M,
-        offset: fn(&S::Offsets) -> usize,
-    ) -> FieldRef<S, C, G, M>
-    where
-        G: Fn(&S) -> &C,
-        M: Fn(&mut S) -> &mut C,
-    {
+    fn field_ref<F: Field<S>>(&self, _field: fn(&S::Fields) -> F) -> FieldRef<S, F::Type, F> {
         FieldRef {
             base: self.record_ptr(),
-            get,
-            get_mut,
-            offset,
             field: PhantomData,
         }
     }
@@ -272,22 +260,27 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
     }
 
     #[inline]
-    fn field_ptr<T, G, M>(&self, get: G, get_mut: M, offset: fn(&S::Offsets) -> usize) -> Ptr<T>
+    fn field_ptr<F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<F::Type>
     where
-        T: ByteRepr,
-        G: Fn(&S) -> &T + Copy + 'static,
-        M: Fn(&mut S) -> &mut T + Copy + 'static,
+        F: Field<S, Type: ByteRepr>,
     {
-        self.field_ptr_at(get, get_mut, offset(&S::OFFSETS))
+        self.field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 
     #[inline]
-    fn array_field_ptr<T, G, M>(
-        &self,
-        get: G,
-        get_mut: M,
-        offset: fn(&S::Offsets) -> usize,
-    ) -> Ptr<T>
+    fn array_field_ptr<T, F>(&self, _field: fn(&S::Fields) -> F) -> Ptr<T>
+    where
+        T: ByteRepr,
+        F: Field<S, Type = Box<[T]>>,
+    {
+        self.array_field_ptr_at(F::get, F::get_mut, F::OFFSET)
+    }
+}
+
+impl<S: Record> Ptr<S> {
+    #[allow(clippy::borrowed_box)]
+    #[inline]
+    fn array_field_ptr_at<T, G, M>(&self, get: G, get_mut: M, offset: usize) -> Ptr<T>
     where
         T: ByteRepr,
         G: Fn(&S) -> &Box<[T]> + Copy + 'static,
@@ -296,13 +289,12 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
         match &self.kind {
             PtrKind::Reinterpreted(_) => {
                 if let Some(object) = self.raw_object() {
-                    return object.array_field_ptr(get, get_mut, offset);
+                    return object.array_field_ptr_at(get, get_mut, offset);
                 }
                 let (alloc, byte_offset) = self.original_alloc().unwrap();
-                let field = offset(&S::OFFSETS);
-                let start = byte_offset.wrapping_add(field);
+                let start = byte_offset.wrapping_add(offset);
                 // The type of the rows of an array doesn't give their size.
-                if let Some(array) = S::array_at(field)
+                if let Some(array) = S::array_at(offset)
                     && let [len, rows @ ..] = array.lens
                     && !rows.is_empty()
                 {
@@ -311,10 +303,28 @@ impl<S: Record> FieldPtr<S> for Ptr<S> {
                 Ptr::from_original_alloc(alloc, start)
             }
             PtrKind::Field(_, _, FieldShape::Single) => {
-                self.field_ptr(get, get_mut, offset).decay()
+                self.field_ptr_at(get, get_mut, offset).decay()
             }
-            PtrKind::Address(_) => Ptr::from_int(self.offset.wrapping_add(offset(&S::OFFSETS))),
-            _ => self.elems_of(get, get_mut, offset(&S::OFFSETS)),
+            PtrKind::Address(_) => Ptr::from_int(self.offset.wrapping_add(offset)),
+            _ => self.elems_of(get, get_mut, offset),
+        }
+    }
+
+    // A pointer to the first element of the vector field. The elements are
+    // reached through the struct, rather than through a pointer to the vector,
+    // which would be a parent of every access to them.
+    #[inline]
+    fn vec_field_ptr_at<T, G, M>(&self, get: G, get_mut: M, offset: usize) -> Ptr<T>
+    where
+        T: ByteRepr,
+        G: Fn(&S) -> &Vec<T> + Copy + 'static,
+        M: Fn(&mut S) -> &mut Vec<T> + Copy + 'static,
+    {
+        match &self.kind {
+            PtrKind::Field(_, _, FieldShape::Single) => {
+                self.field_ptr_at(get, get_mut, offset).decay()
+            }
+            _ => self.elems_of(get, get_mut, offset),
         }
     }
 }
@@ -528,14 +538,17 @@ where
         })
     }
 
-    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) {
+    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) -> bool {
         let root = upgrade(&self.root);
-        f(&(self.get)(&root.borrow()).as_ref()[idx])
+        let value = root.borrow();
+        (self.get)(&value).as_ref().get(idx).map(f).is_some()
     }
 
-    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) {
+    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) -> bool {
         let root = upgrade(&self.root);
-        f(&mut (self.get_mut)(&mut root.borrow_mut()).as_mut()[idx])
+        let mut value = root.borrow_mut();
+        let elems = (self.get_mut)(&mut value).as_mut();
+        elems.get_mut(idx).map(f).is_some()
     }
 
     fn place(&self) -> crate::rc::Place {
@@ -612,71 +625,56 @@ fn field_of_storage<S: Record>(base: &Ptr<S>, field: usize) -> Option<ElemStorag
 
 // A field of a struct, as returned by field_ref!, which is made a pointer to
 // the field, or to the first element of the field if it is a vector.
-pub struct FieldRef<S: Record, C, G, M> {
+pub struct FieldRef<S: Record, C, F> {
     base: Ptr<S>,
-    get: G,
-    get_mut: M,
-    offset: fn(&S::Offsets) -> usize,
-    field: PhantomData<fn() -> C>,
+    field: PhantomData<fn() -> (C, F)>,
 }
 
-impl<S, T, G, M> AsPointer<Vec<T>> for FieldRef<S, Vec<T>, G, M>
+impl<S, T, F> AsPointer<Vec<T>> for FieldRef<S, Vec<T>, F>
 where
     S: Record,
     T: ByteRepr,
-    G: Fn(&S) -> &Vec<T> + Copy + 'static,
-    M: Fn(&mut S) -> &mut Vec<T> + Copy + 'static,
+    F: Field<S, Type = Vec<T>>,
 {
     #[inline]
     fn as_pointer(&self) -> Ptr<Vec<T>> {
-        self.base.field_ptr(self.get, self.get_mut, self.offset)
+        self.base.field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 }
 
-impl<S, T, G, M> Decay<T> for FieldRef<S, Vec<T>, G, M>
-where
-    S: Record,
-    T: ByteRepr + 'static,
-    G: Fn(&S) -> &Vec<T> + Copy + 'static,
-    M: Fn(&mut S) -> &mut Vec<T> + Copy + 'static,
-{
-    // The elements are reached through the struct, rather than through a
-    // pointer to the vector, which would be a parent of every access to them.
-    #[inline]
-    fn decay(&self) -> Ptr<T> {
-        match &self.base.kind {
-            PtrKind::Field(_, _, FieldShape::Single) => self.as_pointer().decay(),
-            _ => self
-                .base
-                .elems_of(self.get, self.get_mut, (self.offset)(&S::OFFSETS)),
-        }
-    }
-}
-
-impl<S, T, G, M> AsPointer<Box<[T]>> for FieldRef<S, Box<[T]>, G, M>
+impl<S, T, F> Decay<T> for FieldRef<S, Vec<T>, F>
 where
     S: Record,
     T: ByteRepr,
-    G: Fn(&S) -> &Box<[T]> + Copy + 'static,
-    M: Fn(&mut S) -> &mut Box<[T]> + Copy + 'static,
+    F: Field<S, Type = Vec<T>>,
+{
+    #[inline]
+    fn decay(&self) -> Ptr<T> {
+        self.base.vec_field_ptr_at(F::get, F::get_mut, F::OFFSET)
+    }
+}
+
+impl<S, T, F> AsPointer<Box<[T]>> for FieldRef<S, Box<[T]>, F>
+where
+    S: Record,
+    T: ByteRepr,
+    F: Field<S, Type = Box<[T]>>,
 {
     #[inline]
     fn as_pointer(&self) -> Ptr<Box<[T]>> {
-        self.base.field_ptr(self.get, self.get_mut, self.offset)
+        self.base.field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 }
 
-impl<S, T, G, M> Decay<T> for FieldRef<S, Box<[T]>, G, M>
+impl<S, T, F> Decay<T> for FieldRef<S, Box<[T]>, F>
 where
     S: Record,
     T: ByteRepr,
-    G: Fn(&S) -> &Box<[T]> + Copy + 'static,
-    M: Fn(&mut S) -> &mut Box<[T]> + Copy + 'static,
+    F: Field<S, Type = Box<[T]>>,
 {
     #[inline]
     fn decay(&self) -> Ptr<T> {
-        self.base
-            .array_field_ptr(self.get, self.get_mut, self.offset)
+        self.base.array_field_ptr_at(F::get, F::get_mut, F::OFFSET)
     }
 }
 
@@ -776,30 +774,45 @@ where
         RefMut::map(s, |s| (self.get_mut)(s).as_mut())
     }
 
-    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) {
+    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) -> bool {
         match &self.base.kind {
             PtrKind::Field(root, field, shape) => {
                 let root = upgrade(root);
                 let s = Ptr::borrow_field_elem(&*root, *field, *shape, self.base.offset);
-                f(&(self.get)(&s).as_ref()[idx])
+                (self.get)(&s).as_ref().get(idx).map(f).is_some()
             }
             PtrKind::Nested(parent) => {
-                parent.with_elem(self.base.offset, &mut |s| f(&(self.get)(s).as_ref()[idx]))
+                let mut found = false;
+                parent.with_elem(self.base.offset, &mut |s| {
+                    if let Some(elem) = (self.get)(s).as_ref().get(idx) {
+                        found = true;
+                        f(elem);
+                    }
+                });
+                found
             }
             _ => unreachable!(),
         }
     }
 
-    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) {
+    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) -> bool {
         match &self.base.kind {
             PtrKind::Field(root, field, shape) => {
                 let root = upgrade(root);
                 let mut s = Ptr::borrow_field_elem_mut(&*root, *field, *shape, self.base.offset);
-                f(&mut (self.get_mut)(&mut s).as_mut()[idx])
+                let elems = (self.get_mut)(&mut s).as_mut();
+                elems.get_mut(idx).map(f).is_some()
             }
-            PtrKind::Nested(parent) => parent.with_elem_mut(self.base.offset, &mut |s| {
-                f(&mut (self.get_mut)(s).as_mut()[idx])
-            }),
+            PtrKind::Nested(parent) => {
+                let mut found = false;
+                parent.with_elem_mut(self.base.offset, &mut |s| {
+                    if let Some(elem) = (self.get_mut)(s).as_mut().get_mut(idx) {
+                        found = true;
+                        f(elem);
+                    }
+                });
+                found
+            }
             _ => unreachable!(),
         }
     }
@@ -819,7 +832,7 @@ where
 macro_rules! field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).field_ptr(|__s| &__s.$field, |__s| &mut __s.$field, |__o| __o.$field)
+        ($base).field_ptr(|__f| __f.$field)
     }};
 }
 
@@ -829,7 +842,7 @@ macro_rules! field_ptr {
 macro_rules! overlapped_field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).overlapped_field_ptr(|__s| &__s.$field, |__s| &mut __s.$field, |__o| __o.$field)
+        ($base).overlapped_field_ptr(|__f| __f.$field)
     }};
 }
 
@@ -839,7 +852,7 @@ macro_rules! overlapped_field_ptr {
 macro_rules! array_field_ptr {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).array_field_ptr(|__s| &__s.$field, |__s| &mut __s.$field, |__o| __o.$field)
+        ($base).array_field_ptr(|__f| __f.$field)
     }};
 }
 
@@ -851,7 +864,7 @@ macro_rules! array_field_ptr {
 macro_rules! field_ref {
     ($base:expr, $field:ident) => {{
         use $crate::FieldPtr as _;
-        ($base).field_ref(|__s| &__s.$field, |__s| &mut __s.$field, |__o| __o.$field)
+        ($base).field_ref(|__f| __f.$field)
     }};
 }
 
@@ -867,7 +880,7 @@ macro_rules! size_of_field {
 #[macro_export]
 macro_rules! offset_of_field {
     ($ty:ty, $field:ident) => {
-        <$ty as $crate::Record>::OFFSETS.$field
+        $crate::__field::offset_of::<$ty, _>(<$ty as $crate::Record>::FIELDS.$field)
     };
 }
 
@@ -1141,7 +1154,7 @@ pub struct ArrayElem<'a, S: Record, T> {
     pub base: &'a Ptr<S>,
     pub get: fn(&S) -> &Box<[T]>,
     pub get_mut: fn(&mut S) -> &mut Box<[T]>,
-    pub offset: fn(&S::Offsets) -> usize,
+    pub offset: fn(&S::Fields) -> usize,
     pub idx: isize,
 }
 
@@ -1159,7 +1172,7 @@ impl<S: Record, T: ByteRepr> ArrayElem<'_, S, T> {
     #[inline]
     fn ptr(&self) -> Ptr<T> {
         self.base
-            .array_field_ptr(self.get, self.get_mut, self.offset)
+            .array_field_ptr_at(self.get, self.get_mut, (self.offset)(&S::FIELDS))
             .offset(self.idx)
     }
 
@@ -1197,7 +1210,7 @@ macro_rules! array_elem {
             base: &$base,
             get: |__s| &__s.$field,
             get_mut: |__s| &mut __s.$field,
-            offset: |__o| __o.$field,
+            offset: |__f| $crate::__field::offset_of(__f.$field),
             idx: ($idx) as isize,
         }
     };
@@ -1210,7 +1223,7 @@ pub struct VecElem<'a, S: Record, T> {
     pub base: &'a Ptr<S>,
     pub get: fn(&S) -> &Vec<T>,
     pub get_mut: fn(&mut S) -> &mut Vec<T>,
-    pub offset: fn(&S::Offsets) -> usize,
+    pub offset: fn(&S::Fields) -> usize,
     pub idx: usize,
 }
 
@@ -1226,11 +1239,10 @@ impl<S: Record, T> Copy for VecElem<'_, S, T> {}
 impl<S: Record, T: ByteRepr> VecElem<'_, S, T> {
     #[inline]
     pub fn upgrade(&self) -> StrongPtr<T> {
-        let elems: Ptr<T> = self
-            .base
-            .field_ref(self.get, self.get_mut, self.offset)
-            .decay();
-        elems.offset(self.idx).upgrade()
+        self.base
+            .vec_field_ptr_at(self.get, self.get_mut, (self.offset)(&S::FIELDS))
+            .offset(self.idx)
+            .upgrade()
     }
 }
 
@@ -1255,7 +1267,7 @@ macro_rules! vec_elem {
             base: &$base,
             get: |__s| &__s.$field,
             get_mut: |__s| &mut __s.$field,
-            offset: |__o| __o.$field,
+            offset: |__f| $crate::__field::offset_of(__f.$field),
             idx: ($idx) as usize,
         }
     };

@@ -266,6 +266,10 @@ impl PartialEq for ExceptionPtr {
 
 impl ByteRepr for ExceptionPtr {
     const IS_OBJECT: bool = true;
+
+    fn zero_object(_size: usize) -> Self {
+        ZeroInitialization::zero_init()
+    }
 }
 
 impl ZeroInitialization for ExceptionPtr {

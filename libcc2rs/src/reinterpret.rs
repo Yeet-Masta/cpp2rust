@@ -73,6 +73,18 @@ pub trait ByteRepr: 'static {
             std::any::type_name::<Self>()
         )
     }
+    // The value of a part of such an object, which may be one that has bytes.
+    fn zero_part() -> Self
+    where
+        Self: Sized,
+    {
+        let size = Self::byte_size();
+        if Self::IS_OBJECT {
+            Self::zero_object(size)
+        } else {
+            Self::from_bytes(&vec![0; size])
+        }
+    }
     // The object, if it is a struct, whose fields can be pointed to.
     fn as_root(_value: Weak<RefCell<Self>>) -> Option<Weak<dyn Root>>
     where
@@ -188,10 +200,17 @@ impl ByteRepr for bool {
 impl ByteRepr for () {}
 impl<T: ByteRepr> ByteRepr for Option<T> {
     const IS_OBJECT: bool = true;
+
+    fn zero_object(_size: usize) -> Self {
+        None
+    }
 }
 // The bytes of a Value, like a field stored in one, are those of its value.
 impl<T: ByteRepr> ByteRepr for std::rc::Rc<T> {
     const IS_OBJECT: bool = T::IS_OBJECT;
+    fn zero_object(size: usize) -> Self {
+        Rc::new(T::zero_object(size))
+    }
     #[inline]
     fn byte_size() -> usize {
         T::byte_size()
@@ -210,6 +229,9 @@ impl<T: ByteRepr> ByteRepr for std::rc::Rc<T> {
 }
 impl<T: ByteRepr> ByteRepr for std::cell::RefCell<T> {
     const IS_OBJECT: bool = T::IS_OBJECT;
+    fn zero_object(size: usize) -> Self {
+        RefCell::new(T::zero_object(size))
+    }
     #[inline]
     fn byte_size() -> usize {
         T::byte_size()

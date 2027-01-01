@@ -156,4 +156,5 @@ reference returns the `Ptr` (with a `.clone()`, since `Ptr` is not `Copy`).
 forms use a boxed slice and `Ptr::alloc_array`. In the refcount model the heap
 allocation is a leaked `Rc` that `delete` recovers, so a double `delete` or a
 `delete` of something that was not allocated with `new` panics instead of
-corrupting memory.
+corrupting memory. An `operator new` or `operator delete` of the program is
+called as described in [Allocation Functions](../allocation.md).

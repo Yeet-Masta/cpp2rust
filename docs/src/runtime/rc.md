@@ -348,6 +348,13 @@ end of the allocation, exactly as C++ allows; bounds are checked only when the
 pointer is dereferenced. Subtracting two pointers yields their element distance
 and requires both to point into the same allocation.
 
+A pointer to an element of an array field can leave the array, as in C code that
+walks over the vertices of a mesh with a `float *` and a stride. `beyond_array`
+then finds the element that C has there from the byte offset in the whole
+allocation, e.g., in the same field of the next struct. An access outside of the
+allocation panics, and so does one of a number outside of its row of a matrix. A
+pointer to rows can go over all those of an array with three dimensions.
+
 The pointer also knows the extent of its allocation: `len` is the number of
 elements in it, whatever the pointer's offset, and `get_offset` is the pointer's
 element index within it. The container rules build `end()` and `back()` pointers

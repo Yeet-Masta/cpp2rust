@@ -83,6 +83,10 @@ impl_tuple_get!((T0, T1); 0 T0, 1 T1);
 
 impl<A: ByteRepr, B: ByteRepr> ByteRepr for (A, B) {
     const IS_OBJECT: bool = true;
+
+    fn zero_object(_size: usize) -> Self {
+        (A::zero_part(), B::zero_part())
+    }
 }
 
 impl<A: crate::IsNothrowMoveConstructible, B: crate::IsNothrowMoveConstructible>
@@ -124,8 +128,8 @@ macro_rules! pair_requirements {
                 (from,): ($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,),
             ) {
                 let from = from.as_pointer();
-                A::construct(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
-                B::construct(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
+                A::construct(this.with_mut(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
+                B::construct(this.with_mut(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
             }
         }
 

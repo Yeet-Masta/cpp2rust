@@ -145,7 +145,8 @@ to it are simple: `*mut dyn Animal` in the unsafe model and
 `CollectHierarchies` in `converter_lib` decides this for a whole hierarchy. A
 pointer that may be null, that is a part of a class, a template argument, the
 operand of `delete`, `dynamic_cast` or `typeid`, or that is cast to a derived
-class, requires a vtable.
+class, requires a vtable. So does a reference to the class, as it isn't a
+pointer to a trait object in Rust.
 
 ## Aggregates
 

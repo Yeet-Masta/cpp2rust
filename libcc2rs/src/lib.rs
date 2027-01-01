@@ -17,14 +17,14 @@ mod raw_objects;
 
 mod field;
 pub use field::{
-    ArrayElem, ElemPlace, FieldPlace, FieldPtr, IndexPlace, Place, Record, Root, VecElem,
+    ArrayElem, ElemPlace, Field, FieldPlace, FieldPtr, IndexPlace, Place, Record, Root, VecElem,
 };
 // Used by #[derive(Record)] and size_of_field!.
 #[doc(hidden)]
 pub mod __field {
     pub use crate::field::{
         LenLeaf, LenOf, LenRecord, LenSlice, Locate, LocateLeaf, LocateLeafMut, LocateMut,
-        LocateRecord, LocateRecordMut, min_offset, size_of_pointee,
+        LocateRecord, LocateRecordMut, min_offset, offset_of, size_of_pointee,
     };
 }
 

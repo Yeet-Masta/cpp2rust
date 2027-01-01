@@ -138,21 +138,34 @@ pub trait SliceParent<T> {
         None
     }
 
+    // Whether it is the row after the last one of an array of arrays, which has
+    // an address, but no elements.
+    fn is_past_end(&self) -> bool {
+        false
+    }
+
+    // Whether element `idx` may be in C's array, but not in this one, as the
+    // elements are those of a field, or of a row outside of its array that may
+    // be in the next one of an array with more dimensions.
+    fn continues_at(&self, _idx: usize) -> bool {
+        true
+    }
+
     // The pointer to the struct that the only element is a field of, if the
     // parent is such a struct.
     fn container(&self) -> Option<&dyn Any> {
         None
     }
 
-    // Calls `f` with element `idx`.
-    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) {
+    // Calls `f` with element `idx`, or returns false if there is none.
+    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) -> bool {
         let root = self.root();
-        f(&self.borrow_slice(&root)[idx])
+        self.borrow_slice(&root).get(idx).map(f).is_some()
     }
 
-    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) {
+    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) -> bool {
         let root = self.root();
-        f(&mut self.borrow_slice_mut(&root)[idx])
+        self.borrow_slice_mut(&root).get_mut(idx).map(f).is_some()
     }
 }
 
@@ -179,6 +192,28 @@ where
     #[inline]
     fn borrow_slice_mut<'a>(&self, root: &'a SliceRoot) -> RefMut<'a, [T]> {
         RefMut::map(self.borrow_in_mut(root), |c| c.as_mut())
+    }
+
+    fn is_past_end(&self) -> bool {
+        self.find_in(&self.slice_root()).is_none()
+    }
+
+    fn continues_at(&self, idx: usize) -> bool {
+        let root = self.slice_root();
+        // The rows of an array are as long as each other.
+        self.find_in(&root).is_none() && idx < self.to_last().borrow_in(&root).as_ref().len()
+    }
+
+    fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) -> bool {
+        let root = self.slice_root();
+        self.find_in(&root)
+            .is_some_and(|c| c.as_ref().get(idx).map(f).is_some())
+    }
+
+    fn with_elem_mut(&self, idx: usize, f: &mut dyn FnMut(&mut T)) -> bool {
+        let root = self.slice_root();
+        self.find_in_mut(&root)
+            .is_some_and(|mut c| c.as_mut().get_mut(idx).map(f).is_some())
     }
 
     fn place(&self) -> Place {
@@ -241,6 +276,35 @@ impl<T: 'static> Ptr<T> {
             }
             PtrKind::Nested(parent) => Ref::map(parent.borrow_slice(root), |s| &s[offset]),
             PtrKind::Null | PtrKind::Reinterpreted(_) | PtrKind::Address(_) => unreachable!(),
+        }
+    }
+
+    // Like borrow_in, but finds nothing after the last element of an array,
+    // which there can be a pointer to.
+    fn find_in<'a>(&self, root: &'a SliceRoot) -> Option<Ref<'a, T>> {
+        let offset = self.offset;
+        match &self.kind {
+            PtrKind::StackArray(_) | PtrKind::HeapArray(_) => {
+                Ref::filter_map(root.alloc::<Box<[T]>>().borrow(), |a| a.get(offset)).ok()
+            }
+            PtrKind::Nested(parent) => {
+                Ref::filter_map(parent.borrow_slice(root), |s| s.get(offset)).ok()
+            }
+            _ => Some(self.borrow_in(root)),
+        }
+    }
+
+    fn find_in_mut<'a>(&self, root: &'a SliceRoot) -> Option<RefMut<'a, T>> {
+        let offset = self.offset;
+        match &self.kind {
+            PtrKind::StackArray(_) | PtrKind::HeapArray(_) => {
+                RefMut::filter_map(root.alloc::<Box<[T]>>().borrow_mut(), |a| a.get_mut(offset))
+                    .ok()
+            }
+            PtrKind::Nested(parent) => {
+                RefMut::filter_map(parent.borrow_slice_mut(root), |s| s.get_mut(offset)).ok()
+            }
+            _ => Some(self.borrow_in_mut(root)),
         }
     }
 
@@ -802,6 +866,10 @@ impl<T> Ptr<T> {
             PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => {
                 (OriginalAlloc::slice(weak), self.elem_bytes())
             }
+            PtrKind::Nested(parent) if parent.is_past_end() => {
+                let (alloc, offset) = self.position();
+                alloc.in_value(offset)
+            }
             PtrKind::Nested(parent) => (OriginalAlloc::nested(parent), self.elem_bytes()),
             PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => {
                 (OriginalAlloc::slice(weak), self.elem_bytes())
@@ -854,6 +922,7 @@ impl<T> Ptr<T> {
         // An object that isn't in the field that the pointer was made to is the
         // one that contains it, like that of the container_of macro, and so is
         // one that has no bytes, e.g., the union that an object is in.
+        let field = (T::IS_OBJECT && !alloc.holds_objects()).then(|| (alloc.clone(), byte_offset));
         let native = T::IS_OBJECT
             && byte_offset.is_multiple_of(T::byte_size())
             && Self::native(&alloc, 0).is_some();
@@ -880,6 +949,14 @@ impl<T> Ptr<T> {
             && let Some(ptr) = raw_objects::first_part(&alloc, byte_offset)
         {
             return ptr;
+        }
+        // An object may be constructed in an array of bytes, even if the struct
+        // that the array is a field of has parts without bytes.
+        if alloc.holds_objects()
+            && let Some((field, byte_offset)) = field
+            && !field.is_outside_field(byte_offset, T::byte_size())
+        {
+            return Self::view(field, byte_offset, T::byte_size(), &[]);
         }
         Self::view(alloc, byte_offset, T::byte_size(), &[])
     }
@@ -980,7 +1057,9 @@ impl<T> Ptr<T> {
             PtrKind::Nested(parent) => {
                 let mut f = Some(f);
                 let mut result = None;
-                parent.with_elem_mut(offset, &mut |v| result = Some(f.take().unwrap()(v)));
+                if !parent.with_elem_mut(offset, &mut |v| result = Some(f.take().unwrap()(v))) {
+                    return self.beyond_array(offset).with_mut(f.unwrap());
+                }
                 result.unwrap()
             }
             PtrKind::Field(root, _, FieldShape::Single) => {
@@ -989,6 +1068,9 @@ impl<T> Ptr<T> {
             }
             PtrKind::Field(root, field, shape) => {
                 let root = upgrade(root);
+                if offset >= root.len_at(*field as usize) {
+                    return self.beyond_array(offset).with_mut(f);
+                }
                 f(&mut Self::borrow_field_elem_mut(
                     &*root, *field, *shape, offset,
                 ))
@@ -1003,6 +1085,42 @@ impl<T> Ptr<T> {
             PtrKind::Address(_) => escape::invalid(self.offset),
             PtrKind::Null => null_deref(),
         }
+    }
+
+    // The object at an offset beyond the array that the pointer points into,
+    // where C has the rest of the struct that has the array as a field, or the
+    // same field of the next struct in an array. Pointers into a row of a
+    // matrix can't leave the row, but those to rows can go over all of an array
+    // with more dimensions.
+    #[cold]
+    #[inline(never)]
+    #[track_caller]
+    fn beyond_array(&self, offset: usize) -> Self
+    where
+        T: ByteRepr,
+    {
+        let out_of_bounds =
+            || -> ! { panic!("ub: access of element {} of an array", offset.cast_signed()) };
+        if let PtrKind::Nested(parent) = &self.kind
+            && !T::VARIABLE_SIZE
+            && !parent.continues_at(offset)
+        {
+            out_of_bounds()
+        }
+        let ptr = Self {
+            offset,
+            kind: self.kind.clone(),
+        };
+        let (alloc, bytes) = ptr.position();
+        let (alloc, bytes) = alloc.in_value(bytes);
+        let found = Self::from_original_alloc(alloc, bytes);
+        if let PtrKind::Nested(_) | PtrKind::Field(_, _, FieldShape::Array | FieldShape::Vec) =
+            found.kind
+            && found.offset >= found.len()
+        {
+            out_of_bounds()
+        }
+        found
     }
 
     // Borrows element `idx` of the array or vector field at byte `field` of
@@ -1137,7 +1255,9 @@ impl<T> Ptr<T> {
             PtrKind::Nested(parent) => {
                 let mut f = Some(f);
                 let mut result = None;
-                parent.with_elem(offset, &mut |v| result = Some(f.take().unwrap()(v)));
+                if !parent.with_elem(offset, &mut |v| result = Some(f.take().unwrap()(v))) {
+                    return self.beyond_array(offset).with(f.unwrap());
+                }
                 result.unwrap()
             }
             PtrKind::Field(root, _, FieldShape::Single) => {
@@ -1146,6 +1266,9 @@ impl<T> Ptr<T> {
             }
             PtrKind::Field(root, field, shape) => {
                 let root = upgrade(root);
+                if offset >= root.len_at(*field as usize) {
+                    return self.beyond_array(offset).with(f);
+                }
                 f(&Self::borrow_field_elem(&*root, *field, *shape, offset))
             }
             PtrKind::Reinterpreted(data) => Self::with_reinterpreted(data, offset, f),
@@ -2154,8 +2277,11 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
     #[inline(never)]
     fn array_storage(&self) -> ElemStorage {
         let root = self.slice_root();
-        let array = self.borrow_in(&root);
-        // The arrays that an array holds are as long as each other.
+        // The arrays that an array holds are as long as each other, and so is the
+        // one after the last one.
+        let array = self
+            .find_in(&root)
+            .unwrap_or_else(|| self.to_last().borrow_in(&root));
         let offset = self.offset.wrapping_mul(array.value_byte_size());
         let (alloc, start) = match &self.kind {
             PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => (OriginalAlloc::slice(weak), 0),

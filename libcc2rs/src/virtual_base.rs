@@ -10,7 +10,7 @@ use std::any::{Any, TypeId};
 use std::rc::Rc;
 
 use crate::{
-    ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe, Destructible, DestructibleUnsafe,
+    ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe, Destructible, DestructibleUnsafe, Field,
     LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, Record, RvalueRef,
     RvalueRefUnsafe, ZeroInitialization, ZeroInitializationUnsafe, field_ptr,
 };
@@ -84,13 +84,29 @@ impl<T: ByteRepr> ByteRepr for VirtualBase<T> {
     }
 }
 
-pub struct VirtualBaseOffsets {
-    pub object: usize,
+pub struct VirtualBaseFields {
+    pub object: VirtualBaseObject,
+}
+
+#[derive(Clone, Copy)]
+pub struct VirtualBaseObject;
+
+impl<T: Record> Field<VirtualBase<T>> for VirtualBaseObject {
+    type Type = T;
+    const OFFSET: usize = 0;
+    fn get(s: &VirtualBase<T>) -> &T {
+        &s.object
+    }
+    fn get_mut(s: &mut VirtualBase<T>) -> &mut T {
+        &mut s.object
+    }
 }
 
 impl<T: Record> Record for VirtualBase<T> {
-    type Offsets = VirtualBaseOffsets;
-    const OFFSETS: VirtualBaseOffsets = VirtualBaseOffsets { object: 0 };
+    type Fields = VirtualBaseFields;
+    const FIELDS: VirtualBaseFields = VirtualBaseFields {
+        object: VirtualBaseObject,
+    };
 
     fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
         if offset == 0 && ty == TypeId::of::<Self>() {

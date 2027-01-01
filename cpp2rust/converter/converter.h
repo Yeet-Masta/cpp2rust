@@ -774,6 +774,8 @@ public:
 
   bool ConvertSpecialCall(clang::CallExpr *expr);
 
+  void ConvertUndestroyedObject(clang::Expr *object, bool is_arrow);
+
   bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;
 
   // Converts the call expr, and returns the temporaries of the arguments of a
@@ -1213,6 +1215,34 @@ public:
   bool ConvertNewInStorage(clang::CXXNewExpr *expr);
 
   virtual std::string CreateNewStorage(clang::CXXNewExpr *expr);
+
+  // A call of a library function that calls one that the program replaces.
+  bool ConvertReplacedAllocation(clang::CallExpr *expr);
+
+  // The new and delete expressions that UsesOwnAllocation is true for.
+  bool ConvertOwnNew(clang::CXXNewExpr *expr);
+  bool ConvertOwnDelete(clang::CXXDeleteExpr *expr);
+  std::string ConvertOwnDeletion(clang::QualType type,
+                                 clang::FunctionDecl *function);
+
+  // The values of the parameters of an allocation function that a new or delete
+  // expression provides, except those of the placement.
+  struct AllocationArgs {
+    // The size for operator new, and the memory for operator delete, which also
+    // gets a size. A destroying operator delete gets the object.
+    std::string first;
+    std::string size;
+    std::string alignment;
+    std::string object;
+  };
+  std::string ConvertAllocationCall(clang::FunctionDecl *function,
+                                    const AllocationArgs &args,
+                                    llvm::ArrayRef<clang::Expr *> placement);
+  // Pointers to void that are moved by bytes, and to and from other pointers.
+  virtual std::string OffsetMemory(std::string_view memory,
+                                   int64_t bytes) const;
+  virtual std::string CastMemory(std::string_view memory, clang::QualType type);
+  virtual std::string ConvertToMemory(std::string_view pointer) const;
 
   virtual bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr);
 

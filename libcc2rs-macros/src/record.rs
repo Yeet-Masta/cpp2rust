@@ -44,42 +44,47 @@ pub fn expand(input: TokenStream) -> TokenStream {
             .iter()
             // There are no pointers to bit-fields.
             .filter(|field| !is_bit_field(field))
-            .map(|field| (field.ident.clone().unwrap(), offset(name, field)))
             .collect(),
         _ => Vec::new(),
     };
-    let offsets = format_ident!("__{}_offsets", name);
-    let idents: Vec<_> = fields.iter().map(|(ident, _)| ident.clone()).collect();
-    let values: Vec<_> = fields.iter().map(|(_, offset)| offset.clone()).collect();
+    // The struct with a member for each field, and the types of its members.
+    let record_fields = format_ident!("__{}_fields", name);
+    let (idents, types, values): (Vec<_>, Vec<_>, Vec<_>) = fields
+        .iter()
+        .map(|field| (field.ident.clone().unwrap(), &field.ty, offset(name, field)))
+        .collect();
+    let markers: Vec<_> = (0..idents.len())
+        .map(|i| format_ident!("__{}_field_{}", name, i))
+        .collect();
 
     // The field that contains a byte is one that starts before it, usually
     // the last one, as fields are usually declared in the order of their
     // offsets.
-    let locate = search_fields(&fields, &|ident| {
+    let locate = search_fields(&idents, &|ident| {
         quote! {
-            if offset >= Self::OFFSETS.#ident {
+            if offset >= ::libcc2rs::offset_of_field!(Self, #ident) {
                 if let ::core::option::Option::Some(field) = ::libcc2rs::__locate_field!(
-                    &self.#ident, offset - Self::OFFSETS.#ident, ty) {
+                    &self.#ident, offset - ::libcc2rs::offset_of_field!(Self, #ident), ty) {
                     return ::core::option::Option::Some(field);
                 }
             }
         }
     });
-    let locate_mut = search_fields(&fields, &|ident| {
+    let locate_mut = search_fields(&idents, &|ident| {
         quote! {
-            if offset >= Self::OFFSETS.#ident {
+            if offset >= ::libcc2rs::offset_of_field!(Self, #ident) {
                 if let ::core::option::Option::Some(field) = ::libcc2rs::__locate_field_mut!(
-                    &mut self.#ident, offset - Self::OFFSETS.#ident, ty) {
+                    &mut self.#ident, offset - ::libcc2rs::offset_of_field!(Self, #ident), ty) {
                     return ::core::option::Option::Some(field);
                 }
             }
         }
     });
-    let len_at = search_fields(&fields, &|ident| {
+    let len_at = search_fields(&idents, &|ident| {
         quote! {
-            if offset >= Self::OFFSETS.#ident {
+            if offset >= ::libcc2rs::offset_of_field!(Self, #ident) {
                 if let ::core::option::Option::Some(len) = ::libcc2rs::__len_field!(
-                    &self.#ident, offset - Self::OFFSETS.#ident) {
+                    &self.#ident, offset - ::libcc2rs::offset_of_field!(Self, #ident)) {
                     return ::core::option::Option::Some(len);
                 }
             }
@@ -89,13 +94,33 @@ pub fn expand(input: TokenStream) -> TokenStream {
     quote! {
         #[doc(hidden)]
         #[allow(non_camel_case_types)]
-        #vis struct #offsets {
-            #(pub #idents: usize,)*
+        #vis struct #record_fields {
+            #(pub #idents: #markers,)*
         }
 
+        #(
+            #[doc(hidden)]
+            #[allow(non_camel_case_types)]
+            #[derive(Clone, Copy)]
+            #vis struct #markers;
+
+            impl ::libcc2rs::Field<#name> for #markers {
+                type Type = #types;
+                const OFFSET: usize = #values;
+                #[inline(always)]
+                fn get(s: &#name) -> &#types {
+                    &s.#idents
+                }
+                #[inline(always)]
+                fn get_mut(s: &mut #name) -> &mut #types {
+                    &mut s.#idents
+                }
+            }
+        )*
+
         impl ::libcc2rs::Record for #name {
-            type Offsets = #offsets;
-            const OFFSETS: #offsets = #offsets { #(#idents: #values,)* };
+            type Fields = #record_fields;
+            const FIELDS: #record_fields = #record_fields { #(#idents: #markers,)* };
 
             #[allow(unused_comparisons)]
             #[inline(always)]
@@ -140,17 +165,17 @@ pub fn expand(input: TokenStream) -> TokenStream {
 // skipped if all of them start after the byte, which is checked against the
 // smallest of their offsets, so the fields can be in any order.
 fn search_fields(
-    fields: &[(Ident, Expr)],
+    fields: &[Ident],
     search: &dyn Fn(&Ident) -> proc_macro2::TokenStream,
 ) -> proc_macro2::TokenStream {
     if fields.len() <= 4 {
-        let searches = fields.iter().rev().map(|(ident, _)| search(ident));
+        let searches = fields.iter().rev().map(search);
         return quote! { #(#searches)* };
     }
     let (first, second) = fields.split_at(fields.len() / 2);
     let starts = second
         .iter()
-        .map(|(ident, _)| quote! { Self::OFFSETS.#ident });
+        .map(|ident| quote! { ::libcc2rs::offset_of_field!(Self, #ident) });
     let first = search_fields(first, search);
     let second = search_fields(second, search);
     quote! {

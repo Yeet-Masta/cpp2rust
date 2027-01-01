@@ -16,6 +16,7 @@
 #include <ranges>
 
 #include "compiler.h"
+#include "converter/allocation.h"
 #include "converter/constant_table.h"
 #include "converter/converter_lib.h"
 #include "converter/foreign_records.h"
@@ -870,6 +871,10 @@ std::string ConverterRefCount::CopyPointer(const std::string &ptr) {
 
 std::string
 ConverterRefCount::ConvertDeletedObject(const clang::CXXRecordDecl *decl) {
+  clang::QualType type = ctx_.getCanonicalTagType(decl);
+  if (HasOwnAllocation(type, /*is_array=*/false)) {
+    return ConvertOwnDeletion(type, GetObjectDeallocationFunction(decl));
+  }
   std::string destroy;
   if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     destroy =
@@ -2524,7 +2529,7 @@ std::string ConverterRefCount::ReadPlace(std::string_view ptr,
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
-  if (ConvertNewInStorage(expr)) {
+  if (ConvertOwnNew(expr) || ConvertNewInStorage(expr)) {
     return false;
   }
   if (expr->isArray()) {
@@ -2622,8 +2627,24 @@ std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
                      GetReinterpretCast(expr->getAllocatedType(), type));
 }
 
+std::string ConverterRefCount::OffsetMemory(std::string_view memory,
+                                            int64_t bytes) const {
+  return std::format("{}.offset({})", memory, bytes);
+}
+
+std::string ConverterRefCount::CastMemory(std::string_view memory,
+                                          clang::QualType type) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return std::string(memory) +
+         GetReinterpretCast(type, GetUnboxedTypeAsString(type));
+}
+
+std::string ConverterRefCount::ConvertToMemory(std::string_view pointer) const {
+  return std::format("{}.to_any()", pointer);
+}
+
 bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
-  if (ConvertVirtualDelete(expr)) {
+  if (ConvertVirtualDelete(expr) || ConvertOwnDelete(expr)) {
     return false;
   }
   if (!TypeNeedsDestruction(expr->getDestroyedType())) {
@@ -3335,11 +3356,10 @@ bool ConverterRefCount::ConvertCXXOperatorCallExpr(
 
 void ConverterRefCount::EmitRecordElemRead(std::string_view place,
                                            clang::QualType type) {
-  auto *record = type->getAsRecordDecl();
   if (record_ptr_) {
     StrCat(DerefPtrExpr(place, type));
-  } else if (record && !IsUserDefinedDecl(record) && !TypeIsCopyable(type)) {
-    // An object of a type with a rule, such as a string, is cloned.
+  } else if (type->isRecordType() && !TypeIsCopyable(type)) {
+    // An object such as a string, or that has one, is cloned.
     EmitPointee(std::string(place), type, /*fresh=*/false);
   } else {
     StrCat(place, ".read()");

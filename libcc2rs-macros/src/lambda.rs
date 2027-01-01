@@ -66,6 +66,49 @@ fn is_lambda_macro(name: Option<&TokenTree>, bang: Option<&TokenTree>) -> bool {
     is_punct(bang, '!') && (is_ident(name, "lambda") || is_ident(name, "lambda_unsafe"))
 }
 
+// Copies the field that a macro takes the name of, e.g., `x` in
+// `field!(p, x)`, and rewrites the other arguments.
+fn rewrite_macro(
+    name: &str,
+    tokens: proc_macro2::TokenStream,
+    names: &HashSet<String>,
+    in_capture_block: bool,
+) -> Result<proc_macro2::TokenStream> {
+    let position = match name {
+        "field"
+        | "field_ptr"
+        | "field_ref"
+        | "array_field_ptr"
+        | "overlapped_field_ptr"
+        | "size_of_field"
+        | "offset_of_field"
+        | "offset_of"
+        | "array_elem"
+        | "vec_elem"
+        | "base_ptr"
+        | "virtual_base_ptr" => 1,
+        "derived_ptr" => 2,
+        _ => return rewrite_captures(tokens, names, in_capture_block),
+    };
+    let tokens: Vec<TokenTree> = tokens.into_iter().collect();
+    let Some(comma) = tokens
+        .iter()
+        .enumerate()
+        .filter(|(_, token)| is_punct(Some(token), ','))
+        .map(|(i, _)| i)
+        .nth(position - 1)
+    else {
+        return rewrite_captures(tokens.into_iter().collect(), names, in_capture_block);
+    };
+    let mut before = tokens;
+    let mut after = before.split_off((comma + 1).min(before.len())).into_iter();
+    let field = after.next();
+    let mut out = rewrite_captures(before.into_iter().collect(), names, in_capture_block)?;
+    out.extend(field);
+    out.extend(rewrite_captures(after.collect(), names, in_capture_block)?);
+    Ok(out)
+}
+
 fn rewrite_nested_lambda(
     tokens: proc_macro2::TokenStream,
     names: &HashSet<String>,
@@ -104,6 +147,10 @@ fn rewrite_captures(
             TokenTree::Group(group) => {
                 let stream = if is_lambda_macro(prev2, prev) {
                     rewrite_nested_lambda(group.stream(), names)?
+                } else if let Some(TokenTree::Ident(name)) = prev2
+                    && is_punct(prev, '!')
+                {
+                    rewrite_macro(&name.to_string(), group.stream(), names, in_capture_block)?
                 } else {
                     rewrite_captures(group.stream(), names, in_capture_block)?
                 };

@@ -28,6 +28,7 @@
 #include <utility>
 
 #include "compiler.h"
+#include "converter/allocation.h"
 #include "converter/call_chains.h"
 #include "converter/complex_numbers.h"
 #include "converter/constant_table.h"
@@ -2723,10 +2724,9 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
   ConvertTemplateInstantiatedCtors(decl);
 
   if (!record_decls_.MarkDefined(GetRecordName(decl))) {
-    // Other translation units may instantiate members this one did not.
-    if (clang::isa<clang::ClassTemplateSpecializationDecl>(decl)) {
-      ConvertInnerRecords(decl);
-    }
+    // Other translation units may instantiate members this one did not, and
+    // define those that are only declared in the class.
+    ConvertInnerRecords(decl);
     if (!IsAbstractUserClass(decl)) {
       ConvertLateInstantiatedMethods(decl);
     }
@@ -4507,7 +4507,21 @@ bool Converter::ConvertSimdCall(clang::CallExpr *expr) {
   return true;
 }
 
+// The object of a destructor call that has nothing to do, which is evaluated
+// for its side effects, e.g., `data[--size].~T()` with an int.
+void Converter::ConvertUndestroyedObject(clang::Expr *object, bool is_arrow) {
+  if (object->HasSideEffects(ctx_)) {
+    StrCat(std::format("_ = {}", is_arrow || object->isPRValue()
+                                     ? ConvertFreshRValue(object)
+                                     : ConvertFreshPointer(object)));
+  }
+  MarkFresh();
+}
+
 bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
+  if (ConvertReplacedAllocation(expr)) {
+    return true;
+  }
   if (IsConstantEvaluatedQuery(expr)) {
     EmitBoolLiteral(constant_evaluated_);
     return true;
@@ -4569,19 +4583,21 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
     return true;
   }
 
-  // p->~T() on a scalar is a no-op
-  if (clang::isa<clang::CXXPseudoDestructorExpr>(
+  // p->~T() on a scalar only evaluates p.
+  if (auto *pseudo = clang::dyn_cast<clang::CXXPseudoDestructorExpr>(
           expr->getCallee()->IgnoreParenImpCasts())) {
-    MarkFresh();
+    ConvertUndestroyedObject(pseudo->getBase(), pseudo->isArrow());
     return true;
   }
 
-  // p->~T() is a no-op when T has nothing to destruct
+  // So it does when T has nothing to destruct.
   if (auto *dtor = clang::dyn_cast_or_null<clang::CXXDestructorDecl>(
           expr->getCalleeDecl());
       dtor &&
       !TypeNeedsDestruction(ctx_.getCanonicalTagType(dtor->getParent()))) {
-    MarkFresh();
+    auto *member =
+        clang::cast<clang::MemberExpr>(expr->getCallee()->IgnoreParens());
+    ConvertUndestroyedObject(member->getBase(), member->isArrow());
     return true;
   } else if (dtor && !IsUserDefinedDecl(dtor)) {
     auto *member =
@@ -5817,6 +5833,34 @@ static bool IsConvertedNull(const clang::Expr *expr) {
   return cast && cast->getCastKind() == clang::CK_NullToPointer;
 }
 
+// Whether the element of the array is known to exist.
+static bool IsInArrayBounds(const clang::ASTContext &ctx,
+                            const clang::ArraySubscriptExpr *expr) {
+  auto *array = ctx.getAsConstantArrayType(
+      expr->getBase()->IgnoreParenImpCasts()->getType());
+  clang::Expr::EvalResult index;
+  return array && !expr->getIdx()->isValueDependent() &&
+         expr->getIdx()->EvaluateAsInt(index, ctx) &&
+         index.Val.getInt().getExtValue() >= 0 &&
+         array->getSize().ugt(index.Val.getInt().getZExtValue());
+}
+
+// Whether the expression isn't an element that is an array of an array of
+// arrays, the row after the last one of which has an address, too.
+static bool AreRowsInBounds(const clang::ASTContext &ctx,
+                            const clang::Expr *expr) {
+  while (auto *row = clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+    expr = row->getBase()->IgnoreParenImpCasts();
+    if (!expr->getType()->isArrayType()) {
+      return true;
+    }
+    if (!IsInArrayBounds(ctx, row)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto *sub_expr = expr->getSubExpr();
   auto type = expr->getType();
@@ -5876,6 +5920,15 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       StrCat(
           std::format(".cast::<{}>()",
                       ToString(type->getPointeeType().getUnqualifiedType())));
+      MarkFresh();
+      break;
+    }
+    if (!AreRowsInBounds(ctx_, sub_expr->IgnoreParens())) {
+      PushParen paren(*this);
+      auto *row =
+          clang::cast<clang::ArraySubscriptExpr>(sub_expr->IgnoreParens());
+      ConvertPointerOffset(row->getBase(), row->getIdx());
+      ConvertCast(type);
       MarkFresh();
       break;
     }
@@ -8296,7 +8349,7 @@ bool Converter::VisitGNUNullExpr(clang::GNUNullExpr *expr) {
 
 bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
-  if (ConvertNewInStorage(expr)) {
+  if (ConvertOwnNew(expr) || ConvertNewInStorage(expr)) {
     return false;
   }
   if (expr->isArray()) {
@@ -8420,7 +8473,7 @@ std::string Converter::CreateNewStorage(clang::CXXNewExpr *expr) {
 }
 
 bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
-  if (ConvertVirtualDelete(expr)) {
+  if (ConvertVirtualDelete(expr) || ConvertOwnDelete(expr)) {
     return false;
   }
   auto *argument = expr->getArgument();
@@ -10102,6 +10155,10 @@ std::string Converter::ReadVPtr(const std::string &ptr) {
 }
 
 std::string Converter::ConvertDeletedObject(const clang::CXXRecordDecl *decl) {
+  clang::QualType type = ctx_.getCanonicalTagType(decl);
+  if (HasOwnAllocation(type, /*is_array=*/false)) {
+    return ConvertOwnDeletion(type, GetObjectDeallocationFunction(decl));
+  }
   std::string destroy;
   if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {
     destroy = "Destructible::destroy(ReferenceBinding::bind_lvalue(__p));";
@@ -10734,18 +10791,6 @@ void Converter::ConvertUnsignedArithBinaryOperator(clang::BinaryOperator *op,
   }
 }
 
-// Whether the element of the array is known to exist.
-static bool IsInArrayBounds(clang::ASTContext &ctx,
-                            clang::ArraySubscriptExpr *expr) {
-  auto *array = ctx.getAsConstantArrayType(
-      expr->getBase()->IgnoreParenImpCasts()->getType());
-  clang::Expr::EvalResult index;
-  return array && !expr->getIdx()->isValueDependent() &&
-         expr->getIdx()->EvaluateAsInt(index, ctx) &&
-         index.Val.getInt().getExtValue() >= 0 &&
-         array->getSize().ugt(index.Val.getInt().getZExtValue());
-}
-
 void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
   assert(pointer_type->isPointerType());
   if (auto ase =
@@ -10763,7 +10808,8 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
     // The element after the last one has an address, too.
     if (base->IgnoreParenImpCasts()->getType()->isArrayType() &&
         !IsStringLiteralExpr(base->IgnoreParenImpCasts()) &&
-        !IsInArrayBounds(ctx_, ase)) {
+        !(IsInArrayBounds(ctx_, ase) &&
+          AreRowsInBounds(ctx_, base->IgnoreParenImpCasts()))) {
       ConvertPointerOffset(base, ase->getIdx(), /*is_addition=*/true);
       ConvertCast(pointer_type);
       return;

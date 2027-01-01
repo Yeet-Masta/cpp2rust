@@ -491,7 +491,9 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (2)) {
             'for_body: {
                 x[(i) as usize].aio_fildes = fd;
-                x[(i) as usize].aio_buf = (c[(i) as usize].as_mut_ptr() as *mut ::libc::c_void);
+                x[(i) as usize].aio_buf = ((c.as_mut_ptr().offset((i) as isize)
+                    as *mut libc::c_char)
+                    as *mut ::libc::c_void);
                 x[(i) as usize].aio_nbytes = 2_usize;
                 x[(i) as usize].aio_offset = (((3) + ((4) * (i))) as i64);
                 x[(i) as usize].aio_lio_opcode = (anon_11_LIO_READ as i32);

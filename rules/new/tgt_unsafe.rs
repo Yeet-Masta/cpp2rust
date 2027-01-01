@@ -11,6 +11,10 @@ fn t2() -> u8 {
     0
 }
 
+fn t3() -> u8 {
+    0
+}
+
 unsafe fn f1(a0: usize) -> *mut ::libc::c_void {
     c_malloc(a0)
 }
@@ -65,4 +69,8 @@ unsafe fn f13(a0: usize, a1: &u8) -> *mut ::libc::c_void {
 
 unsafe fn f14(a0: usize, a1: &u8) -> *mut ::libc::c_void {
     c_malloc(a0)
+}
+
+fn f15() -> u8 {
+    0
 }

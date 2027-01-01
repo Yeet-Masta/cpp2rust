@@ -443,7 +443,12 @@ pub fn __cpp2rust_add_action_18(
             let mut i: i32 = 0;
             'loop_: while ({ i } < { field!(actions, __used).read() }) {
                 'for_body: {
-                    elem!(larger, i).write(elem!(field!(actions, __actions).cloned(), i).read());
+                    elem!(larger, i).write({
+                        (*elem!(field!(actions, __actions).cloned(), i)
+                            .upgrade()
+                            .deref())
+                        .clone()
+                    });
                 }
                 i.prefix_inc();
             }

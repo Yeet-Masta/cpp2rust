@@ -43,6 +43,17 @@ macro_rules! impl_from_real {
     )* };
 }
 
+pub struct ComplexFields {
+    pub re: RealPart,
+    pub im: ImaginaryPart,
+}
+
+#[derive(Clone, Copy)]
+pub struct RealPart;
+
+#[derive(Clone, Copy)]
+pub struct ImaginaryPart;
+
 macro_rules! impl_complex {
     ($($part:ident),*) => { $(
         impl_from_real!($part: i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64);
@@ -120,9 +131,31 @@ macro_rules! impl_complex {
             }
         }
 
+        impl crate::Field<Complex<$part>> for RealPart {
+            type Type = $part;
+            const OFFSET: usize = 0;
+            fn get(s: &Complex<$part>) -> &$part {
+                &s.re
+            }
+            fn get_mut(s: &mut Complex<$part>) -> &mut $part {
+                &mut s.re
+            }
+        }
+
+        impl crate::Field<Complex<$part>> for ImaginaryPart {
+            type Type = $part;
+            const OFFSET: usize = size_of::<$part>();
+            fn get(s: &Complex<$part>) -> &$part {
+                &s.im
+            }
+            fn get_mut(s: &mut Complex<$part>) -> &mut $part {
+                &mut s.im
+            }
+        }
+
         impl crate::Record for Complex<$part> {
-            type Offsets = Complex<usize>;
-            const OFFSETS: Self::Offsets = Complex::new(0, size_of::<$part>());
+            type Fields = ComplexFields;
+            const FIELDS: ComplexFields = ComplexFields { re: RealPart, im: ImaginaryPart };
 
             fn locate(&self, offset: usize, ty: TypeId) -> Option<&dyn Any> {
                 let part = match offset {

@@ -1,0 +1,332 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The new and delete expressions whose allocation functions are defined in the
+// program, and new[] in memory that exists.
+
+#include <clang/AST/ExprCXX.h>
+
+#include <format>
+
+#include "converter/allocation.h"
+#include "converter/converter.h"
+#include "converter/converter_lib.h"
+#include "converter/exceptions.h"
+
+namespace cpp2rust {
+static clang::CallExpr *MakeCall(clang::ASTContext &ctx,
+                                 clang::FunctionDecl *function,
+                                 llvm::ArrayRef<clang::Expr *> args) {
+  auto *ref = clang::DeclRefExpr::Create(
+      ctx, clang::NestedNameSpecifierLoc(), clang::SourceLocation(), function,
+      /*RefersToEnclosingVariableOrCapture=*/false, function->getLocation(),
+      function->getType(), clang::VK_LValue);
+  auto *callee = clang::ImplicitCastExpr::Create(
+      ctx, ctx.getPointerType(function->getType()),
+      clang::CK_FunctionToPointerDecay, ref, nullptr, clang::VK_PRValue,
+      clang::FPOptionsOverride());
+  return clang::CallExpr::Create(ctx, callee, args, function->getReturnType(),
+                                 clang::VK_PRValue, function->getLocation(),
+                                 clang::FPOptionsOverride());
+}
+
+bool Converter::ConvertReplacedAllocation(clang::CallExpr *expr) {
+  auto *function = expr->getDirectCallee();
+  if (!function || !function->isReplaceableGlobalAllocationFunction()) {
+    return false;
+  }
+  auto *resolved = ResolveAllocationFunction(function);
+  if (resolved == function || !IsReplacedAllocationFunction(resolved)) {
+    return false;
+  }
+  // The ones that are called last have the first parameters.
+  llvm::ArrayRef<clang::Expr *> args(expr->getArgs(), expr->getNumArgs());
+  Convert(MakeCall(ctx_, resolved, args.take_front(resolved->getNumParams())));
+  return true;
+}
+
+std::string
+Converter::ConvertAllocationCall(clang::FunctionDecl *function,
+                                 const AllocationArgs &args,
+                                 llvm::ArrayRef<clang::Expr *> placement) {
+  std::vector<clang::Expr *> exprs;
+  std::vector<clang::OpaqueValueExpr *> values;
+  auto loc = function->getLocation();
+  auto add = [&](clang::QualType type, const std::string &value) {
+    auto *expr =
+        new (ctx_) clang::OpaqueValueExpr(loc, type, clang::VK_PRValue);
+    opaque_values_[expr] = value;
+    values.push_back(expr);
+    exprs.push_back(expr);
+  };
+  bool is_destroying = function->isDestroyingOperatorDelete();
+  bool has_size = args.size.empty();
+  bool has_alignment = args.alignment.empty();
+  for (auto *param : function->parameters()) {
+    auto type = param->getType();
+    if (exprs.empty()) {
+      add(type, is_destroying ? args.object : args.first);
+    } else if (is_destroying && type->isRecordType()) {
+      auto *tag = type->getAsCXXRecordDecl();
+      auto ctor = llvm::find_if(tag->ctors(), [](const auto *ctor) {
+        return ctor->isDefaultConstructor();
+      });
+      exprs.push_back(MakeDefaultConstructExpr(ctx_, tag, *ctor));
+    } else if (!has_size && type->isIntegerType() && !type->isEnumeralType()) {
+      add(type, args.size);
+      has_size = true;
+    } else if (!has_alignment && type->isEnumeralType()) {
+      add(type, args.alignment);
+      has_size = has_alignment = true;
+    } else {
+      break;
+    }
+  }
+  exprs.insert(exprs.end(), placement.begin(), placement.end());
+  if (!function->isVariadic()) {
+    // The default operator new that is called in the end may have no
+    // std::nothrow_t.
+    exprs.resize(std::min<size_t>(exprs.size(), function->getNumParams()));
+  }
+  auto str = ConvertFreshRValue(MakeCall(ctx_, function, exprs));
+  for (auto *value : values) {
+    opaque_values_.erase(value);
+  }
+  return str;
+}
+
+std::string Converter::OffsetMemory(std::string_view memory,
+                                    int64_t bytes) const {
+  return bytes == 0 ? std::string(memory)
+                    : std::format("{}.byte_offset({})", memory, bytes);
+}
+
+std::string Converter::CastMemory(std::string_view memory,
+                                  clang::QualType type) {
+  return std::format("({} as *mut {})", memory, GetUnboxedTypeAsString(type));
+}
+
+std::string Converter::ConvertToMemory(std::string_view pointer) const {
+  return std::format("({} as *mut ::libc::c_void)", pointer);
+}
+
+// The initializer of each element that a new expression gives none, or null if
+// it has none.
+static clang::Expr *GetElementInit(clang::ASTContext &ctx, clang::Expr *init,
+                                   clang::QualType element) {
+  if (auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(init)) {
+    return list->hasArrayFiller() ? list->getArrayFiller()
+                                  : new (ctx)
+                                        clang::ImplicitValueInitExpr(element);
+  }
+  if (!init) {
+    return nullptr;
+  }
+  auto *construct =
+      clang::dyn_cast<clang::CXXConstructExpr>(init->IgnoreImplicit());
+  if (construct && !construct->getConstructor()->isTrivial()) {
+    return MakeDefaultConstructExpr(ctx, element->getAsCXXRecordDecl(),
+                                    construct->getConstructor());
+  }
+  if (construct && !construct->requiresZeroInitialization()) {
+    return nullptr;
+  }
+  return new (ctx) clang::ImplicitValueInitExpr(element);
+}
+
+bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
+  if (!UsesOwnAllocation(expr)) {
+    return false;
+  }
+  auto type = expr->getAllocatedType().getUnqualifiedType();
+  auto *init = expr->getInitializer();
+  auto size = ctx_.getTypeSizeInChars(type).getQuantity();
+  auto alignment = ctx_.getTypeAlignInChars(type).getQuantity();
+  uint64_t cookie = 0;
+  AllocationArgs args;
+  args.first = std::format("{}_usize", size);
+  if (expr->passAlignment()) {
+    args.alignment = std::format("{}_usize", alignment);
+  }
+  PushBrace block(*this);
+  if (expr->isArray()) {
+    cookie = GetArrayCookieSize(ctx_, type, expr->getOperatorNew(),
+                                expr->doesUsualArrayDeleteWantSize());
+    auto count = expr->getArraySize();
+    StrCat(std::format(
+        "let __n = ({}) as usize;",
+        count && *count
+            ? ToString(*count)
+            : std::to_string(ctx_.getAsConstantArrayType(init->getType())
+                                 ->getZExtSize())));
+    args.first = cookie ? std::format("(__n * {} + {})", size, cookie)
+                        : std::format("(__n * {})", size);
+  }
+  std::vector<clang::Expr *> placement(expr->placement_arguments().begin(),
+                                       expr->placement_arguments().end());
+  StrCat(std::format("let __m = {};",
+                     IsPlacementNew(expr)
+                         ? ConvertRValue(placement[0])
+                         : ConvertAllocationCall(ResolveAllocationFunction(
+                                                     expr->getOperatorNew()),
+                                                 args, placement)));
+  bool null_check = expr->shouldNullCheckAllocation();
+  if (null_check) {
+    StrCat("if __m.is_null()");
+    {
+      PushBrace null_block(*this);
+      StrCat(CastMemory("__m", type));
+    }
+    StrCat(keyword::kElse);
+  }
+  std::optional<PushBrace> not_null;
+  if (null_check) {
+    not_null.emplace(*this);
+  }
+  // The memory is released if a constructor throws.
+  if (auto *function = expr->getOperatorDelete();
+      function && init && CatchesExceptions() && !IsPlacementNew(expr) &&
+      llvm::none_of(placement, [&](const clang::Expr *arg) {
+        return arg->HasSideEffects(ctx_);
+      })) {
+    AllocationArgs delete_args = args;
+    delete_args.size = args.first;
+    delete_args.first = "__m.clone()";
+    if (expr->getNumPlacementArgs() != 0) {
+      delete_args.size.clear();
+    }
+    StrCat(
+        std::format("let _unwind = ::libcc2rs::UnwindGuard::new({{ let __m = "
+                    "__m.clone(); move || {{ {}; }} }});",
+                    ConvertAllocationCall(ResolveAllocationFunction(function),
+                                          delete_args, placement)));
+  }
+  if (cookie != 0) {
+    StrCat(std::format(
+        "({}).write(__n);",
+        CastMemory(OffsetMemory("__m", cookie - 8), ctx_.getSizeType())));
+  }
+  auto memory = OffsetMemory("__m", cookie);
+  if (!expr->isArray()) {
+    StrCat(std::format("let __p = {};", CastMemory(memory, type)));
+    if (init) {
+      ScopedValue borrows(gives_back_borrows_, CopiesBorrowedObject(init));
+      ConvertFullExpression([&] {
+        BuildOrWriteIntoStorage(type, init, GetReturnSlotReceiver("__p"));
+      });
+      StrCat(token::kSemiColon);
+    }
+    StrCat("__p");
+    MarkFresh();
+    return true;
+  }
+  auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(init);
+  if (list && list->getNumInits() == 1 &&
+      clang::isa<clang::StringLiteral>(
+          list->getInit(0)->IgnoreParenImpCasts()) &&
+      !type->isPointerType() && !type->isRecordType()) {
+    ReportUnsupported("new[] of a string in memory of the program");
+  }
+  // The elements of arrays are initialized one by one, except those in a list.
+  auto element =
+      list ? type : ctx_.getBaseElementType(type).getUnqualifiedType();
+  auto elements_per_type =
+      size /
+      std::max<int64_t>(1, ctx_.getTypeSizeInChars(element).getQuantity());
+  auto *each = GetElementInit(ctx_, init, element);
+  if (each || list) {
+    StrCat(std::format("let __first = {};", CastMemory(memory, element)));
+    bool guarded = EmitElementsGuard(element, "__first.clone()");
+    auto build = [&](clang::Expr *value, std::string_view index) {
+      PushBrace element_block(*this);
+      StrCat(
+          std::format("let __p = __first.clone().offset({} as isize);", index));
+      ConvertFullExpression([&] {
+        BuildOrWriteIntoStorage(element, value, GetReturnSlotReceiver("__p"));
+      });
+      StrCat(token::kSemiColon);
+      if (guarded) {
+        StrCat("_elements.constructed();");
+      }
+    };
+    size_t given = 0;
+    if (list) {
+      for (auto *value : list->inits()) {
+        build(value, std::to_string(given++));
+      }
+    }
+    StrCat(elements_per_type == 1 ? std::format("for __i in {}..__n", given)
+                                  : std::format("for __i in {}..__n * {}",
+                                                given, elements_per_type));
+    build(each, "__i");
+  }
+  StrCat(CastMemory(memory, type));
+  MarkFresh();
+  return true;
+}
+
+// Destroys and deallocates the object that __p points to.
+std::string Converter::ConvertOwnDeletion(clang::QualType type,
+                                          clang::FunctionDecl *function) {
+  AllocationArgs args;
+  args.object = "__p.clone()";
+  args.first = ConvertToMemory("__p");
+  args.size =
+      std::format("{}_usize", ctx_.getTypeSizeInChars(type).getQuantity());
+  args.alignment =
+      std::format("{}_usize", ctx_.getTypeAlignInChars(type).getQuantity());
+  std::string out;
+  if (!function->isDestroyingOperatorDelete() && TypeNeedsDestruction(type)) {
+    out = DestroyElement("__p", "0") + ';';
+  }
+  return out + ConvertAllocationCall(function, args, {}) + ';';
+}
+
+bool Converter::ConvertOwnDelete(clang::CXXDeleteExpr *expr) {
+  if (!UsesOwnAllocation(expr)) {
+    return false;
+  }
+  auto type = expr->getDestroyedType().getUnqualifiedType();
+  auto *function = ResolveAllocationFunction(expr->getOperatorDelete());
+  PushBrace block(*this);
+  StrCat(std::format("let __p = {};", ConvertFreshRValue(expr->getArgument())),
+         "if !__p.is_null()");
+  PushBrace not_null(*this);
+  if (expr->getDestroyedType().isConstQualified()) {
+    StrCat(
+        std::format("let __p = {};", CastMemory(ConvertToMemory("__p"), type)));
+  }
+  if (!expr->isArrayForm()) {
+    StrCat(ConvertOwnDeletion(type, function));
+    return true;
+  }
+  auto cookie = GetArrayCookieSize(ctx_, type, nullptr,
+                                   expr->doesUsualArrayDeleteWantSize());
+  auto size = ctx_.getTypeSizeInChars(type).getQuantity();
+  StrCat(std::format("let __m = {};", ConvertToMemory("__p")));
+  AllocationArgs args;
+  args.first = "__m";
+  args.alignment =
+      std::format("{}_usize", ctx_.getTypeAlignInChars(type).getQuantity());
+  if (cookie != 0) {
+    StrCat(std::format("let __m = {};",
+                       OffsetMemory("__m", -static_cast<int64_t>(cookie))));
+    StrCat(std::format(
+        "let __n = ({}).read();",
+        CastMemory(OffsetMemory("__m", cookie - 8), ctx_.getSizeType())));
+    auto element = ctx_.getBaseElementType(type);
+    if (TypeNeedsDestruction(element)) {
+      StrCat(std::format("let __first = {};",
+                         CastMemory(OffsetMemory("__m", cookie), element)));
+      StrCat(std::format(
+          "for __i in (0..__n * {}).rev() {{ {} }}",
+          size / std::max<int64_t>(
+                     1, ctx_.getTypeSizeInChars(element).getQuantity()),
+          DestroyElement("__first", "__i")));
+    }
+    args.size = std::format("(__n * {} + {})", size, cookie);
+  }
+  StrCat(ConvertAllocationCall(function, args, {}), token::kSemiColon);
+  return true;
+}
+} // namespace cpp2rust
