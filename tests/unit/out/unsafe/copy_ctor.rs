@@ -241,16 +241,6 @@ pub struct Derived {
     pub __base: EmptyBase,
     pub c: Counted,
 }
-impl Upcast<EmptyBase> for Derived {
-    unsafe fn upcast(__p: *mut Derived) -> *mut EmptyBase {
-        (base_ptr!(__p, __base) as *mut EmptyBase)
-    }
-}
-impl Downcast<Derived> for EmptyBase {
-    unsafe fn downcast(__p: *mut EmptyBase) -> *mut Derived {
-        (derived_ptr!(__p, Derived, __base) as *mut Derived)
-    }
-}
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__base).write(<EmptyBase>::default());

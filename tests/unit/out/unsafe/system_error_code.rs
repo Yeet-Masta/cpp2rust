@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -492,26 +482,6 @@ impl std_runtime_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_runtime_error {
     unsafe fn delete_virtual(__p: *mut std_runtime_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -736,16 +706,6 @@ impl std_error_category {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for std_error_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_error_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_error_category {
     unsafe fn delete_virtual(__p: *mut std_error_category) {
         let __p = (__p as *mut std_error_category);
@@ -786,7 +746,7 @@ impl std_error_condition {
     pub unsafe fn constructor_3_1(this: *mut Self, mut e: std_errc) {
         this.write({
             temporary!(__tmp_2: std_error_condition = ZeroInitialization::zero_init());
-            (*(temporary!(__tmp_2 = make_error_condition_10(e,))))
+            (*(temporary!(__tmp_2 = make_error_condition_11(e,))))
         });
     }
 }
@@ -828,7 +788,7 @@ impl std_error_condition {
         std_error_condition::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind(((generic_category_11()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((generic_category_12()).as_ptr() as *const std_error_category)),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -861,7 +821,7 @@ impl Default for std_error_condition {
         unsafe {
             std_error_condition {
                 value_: 0,
-                category_: ((generic_category_11()).as_ptr() as *const std_error_category),
+                category_: ((generic_category_12()).as_ptr() as *const std_error_category),
             }
         }
     }
@@ -870,7 +830,7 @@ impl std_error_code {
     pub unsafe fn constructor_3_1(this: *mut Self, mut e: my) {
         this.write({
             temporary!(__tmp_3: std_error_code = ZeroInitialization::zero_init());
-            (*(temporary!(__tmp_3 = make_error_code_12(e,))))
+            (*(temporary!(__tmp_3 = make_error_code_13(e,))))
         });
     }
 }
@@ -912,7 +872,7 @@ impl std_error_code {
         std_error_code::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind(((system_category_13()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((system_category_14()).as_ptr() as *const std_error_category)),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -956,7 +916,7 @@ impl std_error_code {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = (this.as_ptr() as *mut std_error_code);
         return LvalueRef::bind({
-            (*this) = make_error_code_12(e);
+            (*this) = make_error_code_13(e);
             this
         });
     }
@@ -966,34 +926,34 @@ impl Default for std_error_code {
         unsafe {
             std_error_code {
                 value_: 0,
-                category_: ((system_category_13()).as_ptr() as *const std_error_category),
+                category_: ((system_category_14()).as_ptr() as *const std_error_category),
             }
         }
     }
 }
-pub unsafe fn make_error_code_14(mut e: std_errc) -> std_error_code {
+pub unsafe fn make_error_code_15(mut e: std_errc) -> std_error_code {
     return {
         let mut __v: std_error_code = ZeroInitialization::zero_init();
         std_error_code::constructor_2(
             &raw mut __v,
             (e as i32),
-            LvalueRef::bind(((generic_category_11()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((generic_category_12()).as_ptr() as *const std_error_category)),
         );
         __v
     };
 }
-pub unsafe fn make_error_condition_10(mut e: std_errc) -> std_error_condition {
+pub unsafe fn make_error_condition_11(mut e: std_errc) -> std_error_condition {
     return {
         let mut __v: std_error_condition = ZeroInitialization::zero_init();
         std_error_condition::constructor_2(
             &raw mut __v,
             (e as i32),
-            LvalueRef::bind(((generic_category_11()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((generic_category_12()).as_ptr() as *const std_error_category)),
         );
         __v
     };
 }
-pub unsafe fn operator_eq_15(
+pub unsafe fn operator_eq_16(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_code>>,
 ) -> bool {
@@ -1009,7 +969,7 @@ pub unsafe fn operator_eq_15(
     }) && ((std_error_code::value(LvalueRef::bind(&raw const (*a))))
         == (std_error_code::value(LvalueRef::bind(&raw const (*b)))));
 }
-pub unsafe fn operator_eq_16(
+pub unsafe fn operator_eq_17(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -1027,7 +987,7 @@ pub unsafe fn operator_eq_16(
     }) && ((std_error_condition::value(LvalueRef::bind(&raw const (*a))))
         == (std_error_condition::value(LvalueRef::bind(&raw const (*b)))));
 }
-pub unsafe fn operator_eq_17(
+pub unsafe fn operator_eq_18(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -1108,7 +1068,7 @@ impl std_error_category {
                         code,
                     )
                 );
-                operator_eq_16(LvalueRef::bind(&mut __tmp_4), LvalueRef::bind(condition))
+                operator_eq_17(LvalueRef::bind(&mut __tmp_4), LvalueRef::bind(condition))
             })
         };
     }
@@ -1233,27 +1193,6 @@ impl std___cpp2rust_generic_category {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_generic_category {
-    unsafe fn upcast(__p: *mut std___cpp2rust_generic_category) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<std___cpp2rust_generic_category> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut std___cpp2rust_generic_category {
-        (derived_ptr!(__p, std___cpp2rust_generic_category, __base)
-            as *mut std___cpp2rust_generic_category)
-    }
-}
-impl Polymorphic for std___cpp2rust_generic_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_generic_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_generic_category {
@@ -1423,27 +1362,6 @@ impl std___cpp2rust_system_category {
         )
     }
 }
-impl Upcast<std_error_category> for std___cpp2rust_system_category {
-    unsafe fn upcast(__p: *mut std___cpp2rust_system_category) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<std___cpp2rust_system_category> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut std___cpp2rust_system_category {
-        (derived_ptr!(__p, std___cpp2rust_system_category, __base)
-            as *mut std___cpp2rust_system_category)
-    }
-}
-impl Polymorphic for std___cpp2rust_system_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_system_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_system_category {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_system_category) {
         let __p = (base_ptr!(__p, __base) as *mut std_error_category);
@@ -1490,7 +1408,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 &raw mut __v,
                 code,
-                LvalueRef::bind(((generic_category_11()).as_ptr() as *const std_error_category)),
+                LvalueRef::bind(((generic_category_12()).as_ptr() as *const std_error_category)),
             );
             __v
         };
@@ -1501,15 +1419,15 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub unsafe fn generic_category_11() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_18);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_18)).__base);
-}
-pub unsafe fn system_category_13() -> LvalueRef<Const<std_error_category>> {
+pub unsafe fn generic_category_12() -> LvalueRef<Const<std_error_category>> {
     libcc2rs::LazyStatic::get(&raw mut category_19);
     return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_19)).__base);
 }
-pub unsafe fn operator_shl_20(
+pub unsafe fn system_category_14() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_20);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_20)).__base);
+}
+pub unsafe fn operator_shl_21(
     os: LvalueRef<Stream>,
     code: LvalueRef<Const<std_error_code>>,
 ) -> LvalueRef<Stream> {
@@ -1596,36 +1514,6 @@ impl std_system_error {
             ))
         },
     };
-}
-impl Upcast<std_runtime_error> for std_system_error {
-    unsafe fn upcast(__p: *mut std_system_error) -> *mut std_runtime_error {
-        (base_ptr!(__p, __base) as *mut std_runtime_error)
-    }
-}
-impl Downcast<std_system_error> for std_runtime_error {
-    unsafe fn downcast(__p: *mut std_runtime_error) -> *mut std_system_error {
-        (derived_ptr!(__p, std_system_error, __base) as *mut std_system_error)
-    }
-}
-impl Upcast<std_exception> for std_system_error {
-    unsafe fn upcast(__p: *mut std_system_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_system_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_system_error {
-        (derived_ptr!(__p, std_system_error, __base.__base) as *mut std_system_error)
-    }
-}
-impl Polymorphic for std_system_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_system_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_system_error {
     unsafe fn delete_virtual(__p: *mut std_system_error) {
@@ -1842,7 +1730,7 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_18: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+static mut category_19: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
@@ -1852,13 +1740,13 @@ static mut category_18: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_18,
+                    &raw mut category_19,
                 )))
             });
             __static
         }
     });
-static mut category_19: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+static mut category_20: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
@@ -1868,7 +1756,7 @@ static mut category_19: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_19,
+                    &raw mut category_20,
                 )))
             });
             __static
@@ -1998,29 +1886,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_error_code__int__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (std_error_code, i32),
 }
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_std_error_code__int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_std_error_code__int__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_error_code__int__>
-    for std___cpp2rust_tree_link
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_std_error_code__int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_std_error_code__int__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_std_error_code__int__)
-    }
-}
-pub unsafe fn __cpp2rust_tree_next_21(
+pub unsafe fn __cpp2rust_tree_next_22(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if !(((*link).right).is_null()) {
@@ -2041,7 +1907,7 @@ pub unsafe fn __cpp2rust_tree_next_21(
         link
     };
 }
-pub unsafe fn __cpp2rust_tree_previous_22(
+pub unsafe fn __cpp2rust_tree_previous_23(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if ((*link).red) && ((((*link).parent).is_null()) || (((*(*link).parent).parent) == (link))) {
@@ -2061,7 +1927,7 @@ pub unsafe fn __cpp2rust_tree_previous_22(
     }
     return parent;
 }
-pub unsafe fn __cpp2rust_tree_replace_23(
+pub unsafe fn __cpp2rust_tree_replace_24(
     mut header: *mut std___cpp2rust_tree_link,
     mut from: *mut std___cpp2rust_tree_link,
     mut to: *mut std___cpp2rust_tree_link,
@@ -2078,7 +1944,7 @@ pub unsafe fn __cpp2rust_tree_replace_23(
         (*to).parent = parent;
     }
 }
-pub unsafe fn __cpp2rust_tree_rotate_left_24(
+pub unsafe fn __cpp2rust_tree_rotate_left_25(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -2087,11 +1953,11 @@ pub unsafe fn __cpp2rust_tree_rotate_left_24(
     if !(((*up).left).is_null()) {
         (*(*up).left).parent = link;
     }
-    __cpp2rust_tree_replace_23(header, link, up);
+    __cpp2rust_tree_replace_24(header, link, up);
     (*up).left = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_rotate_right_25(
+pub unsafe fn __cpp2rust_tree_rotate_right_26(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -2100,11 +1966,11 @@ pub unsafe fn __cpp2rust_tree_rotate_right_25(
     if !(((*up).right).is_null()) {
         (*(*up).right).parent = link;
     }
-    __cpp2rust_tree_replace_23(header, link, up);
+    __cpp2rust_tree_replace_24(header, link, up);
     (*up).right = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_insert_26(
+pub unsafe fn __cpp2rust_tree_insert_27(
     mut header: *mut std___cpp2rust_tree_link,
     mut parent: *mut std___cpp2rust_tree_link,
     mut left: bool,
@@ -2147,22 +2013,22 @@ pub unsafe fn __cpp2rust_tree_insert_26(
         }
         if parent_left {
             if ((link) == ((*parent).right)) {
-                __cpp2rust_tree_rotate_left_24(header, parent);
+                __cpp2rust_tree_rotate_left_25(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_right_25(header, grandparent);
+            __cpp2rust_tree_rotate_right_26(header, grandparent);
         } else {
             if ((link) == ((*parent).left)) {
-                __cpp2rust_tree_rotate_right_25(header, parent);
+                __cpp2rust_tree_rotate_right_26(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_left_24(header, grandparent);
+            __cpp2rust_tree_rotate_left_25(header, grandparent);
         }
     }
     (*(*header).parent).red = false;
@@ -2211,7 +2077,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ {
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_> {
         let this = (this.as_ptr()
             as *mut std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_);
-        (*this).__link_ = __cpp2rust_tree_next_21((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_22((*this).__link_);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_7(
@@ -2222,7 +2088,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ {
             as *mut std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_);
         let mut old: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ =
             (*this);
-        (*this).__link_ = __cpp2rust_tree_next_21((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_22((*this).__link_);
         return old;
     }
 }
@@ -2270,7 +2136,7 @@ impl IteratorTraits for std___cpp2rust_tree_iterator_std_pair_const_std_error_co
     type Reference = LvalueRef<Const<(std_error_code, i32)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub unsafe fn operator_eq_27(
+pub unsafe fn operator_eq_28(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_>>,
 ) -> bool {
@@ -2317,7 +2183,7 @@ return ;
 } { let mut position : std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ = std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::begin_18 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_14: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ = ZeroInitialization::zero_init());! ( ( { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_  = & position ; temporary!(__tmp_14 = std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_27 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_14 ) , ) } ) ) } { 'for_body: { { temporary!(__tmp_15: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ = ZeroInitialization::zero_init());( { let _hint: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_15 = std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
+'loop_: while { temporary!(__tmp_14: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ = ZeroInitialization::zero_init());! ( ( { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_  = & position ; temporary!(__tmp_14 = std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_28 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_14 ) , ) } ) ) } { 'for_body: { { temporary!(__tmp_15: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ = ZeroInitialization::zero_init());( { let _hint: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_15 = std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
 __v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_std_error_code__int__  = std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__new_75_struct_std_pair_const_class_std_error_code__int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (std_error_code, i32) ) ) ) , ) ; std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__insert_hint ( LvalueRef::bind(this ) , _hint , _node , ) } ) } ;
 } std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
@@ -2338,12 +2204,12 @@ link = if left { ( * link ) . left } else { ( * link ) . right } ;
 ;
 ;
 if left { if ( ( parent ) == ( ( * ( * this ) . header_ ) . left ) ) { return parent ;
-} previous = __cpp2rust_tree_previous_22 ( parent , ) ;
+} previous = __cpp2rust_tree_previous_23 ( parent , ) ;
 } return if std_less_std_error_code_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__key ( ( previous ) .cast_const() , ) ).as_ptr() as *const std_error_code ) ) , LvalueRef ::bind ( key ) , ) { parent } else { std::ptr::null_mut() } ;
 } unsafe fn __attach ( this: LvalueRef<Self> , mut parent : *mut std___cpp2rust_tree_link , mut node : *mut std___cpp2rust_tree_node_std_pair_const_std_error_code__int__ , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ ); let mut left : bool = ( ( ( parent ) == ( ( * this ) . header_ ) ) ) || ( std_less_std_error_code_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_error_code__int_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_error_code ) ) , LvalueRef ::bind ( ((std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__key ( ( parent ) .cast_const() , ) ).as_ptr() as *const std_error_code ) ) , ) ) ;
 ;
 ;
-__cpp2rust_tree_insert_26 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
+__cpp2rust_tree_insert_27 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
 ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) ) ;
 __v } ;
@@ -2443,8 +2309,6 @@ impl std_map_std_error_code__int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ { pub __base : std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ , }
-impl Upcast<std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_> for std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ { unsafe fn upcast(__p: *mut std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ ) -> *mut std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ ) } }
-impl Downcast<std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___> for std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ ) -> *mut std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___  { (derived_ptr!(__p, std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___, __base) as *mut std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ ) } }
 impl std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::constructor_1(&raw mut (*this).__base) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn operator_index_3 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_error_code >>, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ ); let key = (key.as_ptr() as *const std_error_code ); return LvalueRef ::bind ( { temporary!(__tmp_17: (std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_17, std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___::try_emplace_8 ( LvalueRef::bind(this ) , &raw mut __tmp_17 , LvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
@@ -2571,26 +2435,6 @@ impl Cat {
         )
     }
 }
-impl Upcast<std_error_category> for Cat {
-    unsafe fn upcast(__p: *mut Cat) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<Cat> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut Cat {
-        (derived_ptr!(__p, Cat, __base) as *mut Cat)
-    }
-}
-impl Polymorphic for Cat {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Cat) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Cat {
     unsafe fn delete_virtual(__p: *mut Cat) {
         let __p = (base_ptr!(__p, __base) as *mut std_error_category);
@@ -2656,11 +2500,11 @@ impl Cat {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Cat::__VTABLE_0));
     }
 }
-pub unsafe fn cat_28() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut c_29);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut c_29)).__base);
+pub unsafe fn cat_29() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut c_30);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut c_30)).__base);
 }
-static mut c_29: libcc2rs::LazyStatic<Cat> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut c_30: libcc2rs::LazyStatic<Cat> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: Cat = {
             let mut __v: Cat = ZeroInitialization::zero_init();
@@ -2669,19 +2513,19 @@ static mut c_29: libcc2rs::LazyStatic<Cat> = libcc2rs::LazyStatic::new(|| unsafe
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                &raw mut c_29,
+                &raw mut c_30,
             )))
         });
         __static
     }
 });
-pub unsafe fn make_error_code_12(mut m: my) -> std_error_code {
+pub unsafe fn make_error_code_13(mut m: my) -> std_error_code {
     return {
         let mut __v: std_error_code = ZeroInitialization::zero_init();
         std_error_code::constructor_2(
             &raw mut __v,
             (m as i32),
-            LvalueRef::bind(((cat_28()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((cat_29()).as_ptr() as *const std_error_category)),
         );
         __v
     };
@@ -2709,7 +2553,7 @@ unsafe fn main_0() -> i32 {
             }
         });
         let _code: *const std_error_code = &e;
-        operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(_code))
+        operator_shl_21(LvalueRef::bind(_os), LvalueRef::bind(_code))
     })
     .as_ptr() as *mut Stream) as *mut Stream),)
     {
@@ -2728,7 +2572,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_35: std_error_code = ZeroInitialization::zero_init());
         match ((match ((match ((match ((match ((match ((match ((match (((({
             let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(&e))
+            operator_shl_21(LvalueRef::bind(_os), LvalueRef::bind(&e))
         })
         .as_ptr()
             as *mut Stream)
@@ -2772,7 +2616,7 @@ unsafe fn main_0() -> i32 {
                                 std_errc_invalid_argument
                             )
                         );
-                        operator_eq_17(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_32))
+                        operator_eq_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_32))
                     }),
                 );
                 &raw mut (*__tmp_27)
@@ -2790,7 +2634,7 @@ unsafe fn main_0() -> i32 {
                                 std_errc_io_error
                             )
                         );
-                        operator_eq_17(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_33))
+                        operator_eq_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_33))
                     }),
                 );
                 &raw mut (*__tmp_26)
@@ -2805,7 +2649,7 @@ unsafe fn main_0() -> i32 {
                             __tmp_34,
                             std_error_code::constructor_3_1(&raw mut __tmp_34, my_bad)
                         );
-                        operator_eq_15(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_34))
+                        operator_eq_16(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_34))
                     }),
                 );
                 &raw mut (*__tmp_25)
@@ -2820,7 +2664,7 @@ unsafe fn main_0() -> i32 {
                             __tmp_35,
                             std_error_code::constructor_3_1(&raw mut __tmp_35, my_worse)
                         );
-                        operator_eq_15(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_35))
+                        operator_eq_16(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_35))
                     })),
                 );
                 &raw mut (*__tmp_24)
@@ -2843,7 +2687,7 @@ unsafe fn main_0() -> i32 {
                     __p,
                     libc::ENOENT,
                     LvalueRef::bind(
-                        ((generic_category_11()).as_ptr() as *const std_error_category),
+                        ((generic_category_12()).as_ptr() as *const std_error_category),
                     ),
                     c"open".as_ptr(),
                 );
@@ -2898,7 +2742,7 @@ unsafe fn main_0() -> i32 {
                         let _code: *const std_error_code =
                             ((std_system_error::code(LvalueRef::bind(&raw const (*x)))).as_ptr()
                                 as *const std_error_code);
-                        operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(_code))
+                        operator_shl_21(LvalueRef::bind(_os), LvalueRef::bind(_code))
                     })
                     .as_ptr() as *mut Stream)
                         as *mut Stream),)
@@ -2926,7 +2770,7 @@ unsafe fn main_0() -> i32 {
                                             std_errc_no_such_file_or_directory
                                         )
                                     );
-                                    operator_eq_17(
+                                    operator_eq_18(
                                         LvalueRef::bind(_a),
                                         LvalueRef::bind(&mut __tmp_41),
                                     )
@@ -3005,7 +2849,7 @@ unsafe fn main_0() -> i32 {
         s,
         std_error_code::constructor_2(
             libc::EAGAIN,
-            LvalueRef::bind(((system_category_13()).as_ptr() as *const std_error_category))
+            LvalueRef::bind(((system_category_14()).as_ptr() as *const std_error_category))
         )
     );
     {
@@ -3045,7 +2889,7 @@ unsafe fn main_0() -> i32 {
                                     std_errc_resource_unavailable_try_again
                                 )
                             );
-                            operator_eq_17(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_47))
+                            operator_eq_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_47))
                         }),
                     );
                     &raw mut (*__tmp_44)
@@ -3116,7 +2960,7 @@ unsafe fn main_0() -> i32 {
                     (*__tmp_48).put(
                         ((libcc2rs::is_lt(
                             ({
-                                temporary!(__tmp_52 = make_error_code_14(std_errc_io_error,));
+                                temporary!(__tmp_52 = make_error_code_15(std_errc_io_error,));
                                 operator_cmp_0(LvalueRef::bind(&mut __tmp_52), LvalueRef::bind(&s))
                             }),
                         )) || (true)),

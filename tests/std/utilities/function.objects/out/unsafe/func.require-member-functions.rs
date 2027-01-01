@@ -393,28 +393,6 @@ impl Default for p1_1_member_function_with_object_AccumulatesCalls {
 pub struct p1_1_member_function_with_object_InheritsAccumulator {
     pub __base: p1_1_member_function_with_object_AccumulatesCalls,
 }
-impl Upcast<p1_1_member_function_with_object_AccumulatesCalls>
-    for p1_1_member_function_with_object_InheritsAccumulator
-{
-    unsafe fn upcast(
-        __p: *mut p1_1_member_function_with_object_InheritsAccumulator,
-    ) -> *mut p1_1_member_function_with_object_AccumulatesCalls {
-        (base_ptr!(__p, __base) as *mut p1_1_member_function_with_object_AccumulatesCalls)
-    }
-}
-impl Downcast<p1_1_member_function_with_object_InheritsAccumulator>
-    for p1_1_member_function_with_object_AccumulatesCalls
-{
-    unsafe fn downcast(
-        __p: *mut p1_1_member_function_with_object_AccumulatesCalls,
-    ) -> *mut p1_1_member_function_with_object_InheritsAccumulator {
-        (derived_ptr!(
-            __p,
-            p1_1_member_function_with_object_InheritsAccumulator,
-            __base
-        ) as *mut p1_1_member_function_with_object_InheritsAccumulator)
-    }
-}
 impl p1_1_member_function_with_object_InheritsAccumulator {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -502,29 +480,6 @@ impl Default for p1_2_member_function_with_reference_wrapper_AccumulatesCalls {
 pub struct p1_2_member_function_with_reference_wrapper_InheritsAccumulator {
     pub __base: p1_2_member_function_with_reference_wrapper_AccumulatesCalls,
 }
-impl Upcast<p1_2_member_function_with_reference_wrapper_AccumulatesCalls>
-    for p1_2_member_function_with_reference_wrapper_InheritsAccumulator
-{
-    unsafe fn upcast(
-        __p: *mut p1_2_member_function_with_reference_wrapper_InheritsAccumulator,
-    ) -> *mut p1_2_member_function_with_reference_wrapper_AccumulatesCalls {
-        (base_ptr!(__p, __base)
-            as *mut p1_2_member_function_with_reference_wrapper_AccumulatesCalls)
-    }
-}
-impl Downcast<p1_2_member_function_with_reference_wrapper_InheritsAccumulator>
-    for p1_2_member_function_with_reference_wrapper_AccumulatesCalls
-{
-    unsafe fn downcast(
-        __p: *mut p1_2_member_function_with_reference_wrapper_AccumulatesCalls,
-    ) -> *mut p1_2_member_function_with_reference_wrapper_InheritsAccumulator {
-        (derived_ptr!(
-            __p,
-            p1_2_member_function_with_reference_wrapper_InheritsAccumulator,
-            __base
-        ) as *mut p1_2_member_function_with_reference_wrapper_InheritsAccumulator)
-    }
-}
 impl p1_2_member_function_with_reference_wrapper_InheritsAccumulator {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -604,28 +559,6 @@ impl Default for p1_3_member_function_with_pointer_AccumulatesCalls {
 pub struct p1_3_member_function_with_pointer_InheritsAccumulator {
     pub __base: p1_3_member_function_with_pointer_AccumulatesCalls,
 }
-impl Upcast<p1_3_member_function_with_pointer_AccumulatesCalls>
-    for p1_3_member_function_with_pointer_InheritsAccumulator
-{
-    unsafe fn upcast(
-        __p: *mut p1_3_member_function_with_pointer_InheritsAccumulator,
-    ) -> *mut p1_3_member_function_with_pointer_AccumulatesCalls {
-        (base_ptr!(__p, __base) as *mut p1_3_member_function_with_pointer_AccumulatesCalls)
-    }
-}
-impl Downcast<p1_3_member_function_with_pointer_InheritsAccumulator>
-    for p1_3_member_function_with_pointer_AccumulatesCalls
-{
-    unsafe fn downcast(
-        __p: *mut p1_3_member_function_with_pointer_AccumulatesCalls,
-    ) -> *mut p1_3_member_function_with_pointer_InheritsAccumulator {
-        (derived_ptr!(
-            __p,
-            p1_3_member_function_with_pointer_InheritsAccumulator,
-            __base
-        ) as *mut p1_3_member_function_with_pointer_InheritsAccumulator)
-    }
-}
 impl p1_3_member_function_with_pointer_InheritsAccumulator {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -687,25 +620,6 @@ pub struct p1_4_data_member_with_object_HasTwoInts {
 pub struct p1_4_data_member_with_object_InheritsTwoInts {
     pub __base: p1_4_data_member_with_object_HasTwoInts,
 }
-impl Upcast<p1_4_data_member_with_object_HasTwoInts>
-    for p1_4_data_member_with_object_InheritsTwoInts
-{
-    unsafe fn upcast(
-        __p: *mut p1_4_data_member_with_object_InheritsTwoInts,
-    ) -> *mut p1_4_data_member_with_object_HasTwoInts {
-        (base_ptr!(__p, __base) as *mut p1_4_data_member_with_object_HasTwoInts)
-    }
-}
-impl Downcast<p1_4_data_member_with_object_InheritsTwoInts>
-    for p1_4_data_member_with_object_HasTwoInts
-{
-    unsafe fn downcast(
-        __p: *mut p1_4_data_member_with_object_HasTwoInts,
-    ) -> *mut p1_4_data_member_with_object_InheritsTwoInts {
-        (derived_ptr!(__p, p1_4_data_member_with_object_InheritsTwoInts, __base)
-            as *mut p1_4_data_member_with_object_InheritsTwoInts)
-    }
-}
 pub unsafe fn test_24() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p1_4_data_member_with_object_HasTwoInts,
@@ -753,28 +667,6 @@ pub struct p1_5_data_member_with_reference_wrapper_HasTwoInts {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_5_data_member_with_reference_wrapper_InheritsTwoInts {
     pub __base: p1_5_data_member_with_reference_wrapper_HasTwoInts,
-}
-impl Upcast<p1_5_data_member_with_reference_wrapper_HasTwoInts>
-    for p1_5_data_member_with_reference_wrapper_InheritsTwoInts
-{
-    unsafe fn upcast(
-        __p: *mut p1_5_data_member_with_reference_wrapper_InheritsTwoInts,
-    ) -> *mut p1_5_data_member_with_reference_wrapper_HasTwoInts {
-        (base_ptr!(__p, __base) as *mut p1_5_data_member_with_reference_wrapper_HasTwoInts)
-    }
-}
-impl Downcast<p1_5_data_member_with_reference_wrapper_InheritsTwoInts>
-    for p1_5_data_member_with_reference_wrapper_HasTwoInts
-{
-    unsafe fn downcast(
-        __p: *mut p1_5_data_member_with_reference_wrapper_HasTwoInts,
-    ) -> *mut p1_5_data_member_with_reference_wrapper_InheritsTwoInts {
-        (derived_ptr!(
-            __p,
-            p1_5_data_member_with_reference_wrapper_InheritsTwoInts,
-            __base
-        ) as *mut p1_5_data_member_with_reference_wrapper_InheritsTwoInts)
-    }
 }
 pub unsafe fn test_27() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -824,25 +716,6 @@ pub struct p1_6_data_member_with_pointer_HasTwoInts {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_6_data_member_with_pointer_InheritsTwoInts {
     pub __base: p1_6_data_member_with_pointer_HasTwoInts,
-}
-impl Upcast<p1_6_data_member_with_pointer_HasTwoInts>
-    for p1_6_data_member_with_pointer_InheritsTwoInts
-{
-    unsafe fn upcast(
-        __p: *mut p1_6_data_member_with_pointer_InheritsTwoInts,
-    ) -> *mut p1_6_data_member_with_pointer_HasTwoInts {
-        (base_ptr!(__p, __base) as *mut p1_6_data_member_with_pointer_HasTwoInts)
-    }
-}
-impl Downcast<p1_6_data_member_with_pointer_InheritsTwoInts>
-    for p1_6_data_member_with_pointer_HasTwoInts
-{
-    unsafe fn downcast(
-        __p: *mut p1_6_data_member_with_pointer_HasTwoInts,
-    ) -> *mut p1_6_data_member_with_pointer_InheritsTwoInts {
-        (derived_ptr!(__p, p1_6_data_member_with_pointer_InheritsTwoInts, __base)
-            as *mut p1_6_data_member_with_pointer_InheritsTwoInts)
-    }
 }
 pub unsafe fn test_30() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(

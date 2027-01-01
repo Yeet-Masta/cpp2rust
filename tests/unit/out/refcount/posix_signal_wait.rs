@@ -890,7 +890,7 @@ pub fn descriptors_24() {
         (((libcc2rs::cpp2rust_errno().read()) == libc::EBADF) as i32)
     );
     libcc2rs::cpp2rust_errno().write(0);
-    r = libcc2rs::c_fcntl((-1_i32), (1), &Box::<[VaArg]>::from([]));
+    r = libcc2rs::c_fcntl((-1_i32), (1), Box::<[VaArg]>::from([]));
     printf!(
         b"%d %d\n",
         r,
@@ -898,11 +898,10 @@ pub fn descriptors_24() {
     );
     let mut saved: i32 = libcc2rs::c_dup((0));
     FdRegistry::close((0));
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"/dev/null")),
         (::libc::O_RDONLY),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     printf!(b"lowest %d\n", fd);
     let c: Value<i8> = Rc::new(RefCell::new(0_i8));

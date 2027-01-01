@@ -167,16 +167,16 @@ impl D {
         (&raw mut (*this).anon_5).write(anon_5 { f: f });
     }
 }
-pub type anon_6 = u32;
-pub const anon_6_I: anon_6 = 0;
-pub const anon_6_T: anon_6 = 1;
+pub type anon_8 = u32;
+pub const anon_8_I: anon_8 = 0;
+pub const anon_8_T: anon_8 = 1;
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
-pub union anon_7 {
+pub union anon_6 {
     pub i: i32,
     pub t: ::std::mem::ManuallyDrop<Vec<libc::c_char>>,
 }
-impl Default for anon_7 {
+impl Default for anon_6 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -186,35 +186,35 @@ impl Default for anon_7 {
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct S {
-    pub k: anon_6,
-    pub anon_7: anon_7,
+    pub k: anon_8,
+    pub anon_6: anon_6,
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).k).write(anon_6_I);
-        (&raw mut (*this).anon_7).write(anon_7 { i: v });
+        (&raw mut (*this).k).write(anon_8_I);
+        (&raw mut (*this).anon_6).write(anon_6 { i: v });
     }
     pub unsafe fn constructor_2(this: *mut Self, v: ParameterObject<Vec<libc::c_char>>) {
         let v = (v.as_ptr() as *mut Vec<libc::c_char>);
-        (&raw mut (*this).k).write(anon_6_T);
-        (&raw mut (*this).anon_7).write(anon_7 {
+        (&raw mut (*this).k).write(anon_8_T);
+        (&raw mut (*this).anon_6).write(anon_6 {
             t: ::std::mem::ManuallyDrop::new(std::mem::replace((&mut (*v)), vec![0])),
         });
     }
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<S>>) {
         let o = (o.as_ptr() as *const S);
         (&raw mut (*this).k).write((*o).k);
-        (&raw mut (*this).anon_7).write(<anon_7>::default());
-        if (((*this).k as i32) == (anon_6_T as i32)) {
+        (&raw mut (*this).anon_6).write(<anon_6>::default());
+        if (((*this).k as i32) == (anon_8_T as i32)) {
             {
-                let __p: *mut Vec<libc::c_char> = ((&mut (*(&raw const (*this).anon_7.t)
+                let __p: *mut Vec<libc::c_char> = ((&mut (*(&raw const (*this).anon_6.t)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>())
                     as *mut Vec<libc::c_char>)
                     as *mut ::libc::c_void)
                     .cast();
                 (__p).write(
-                    (*(&raw const (*o).anon_7.t)
+                    (*(&raw const (*o).anon_6.t)
                         .cast_mut()
                         .cast::<Vec<libc::c_char>>())
                     .clone(),
@@ -222,21 +222,21 @@ impl S {
                 __p
             };
         } else {
-            (*this).anon_7.i = (*o).anon_7.i;
+            (*this).anon_6.i = (*o).anon_6.i;
         }
     }
 }
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
-        if (((*this).k as i32) == (anon_6_T as i32)) {
+        if (((*this).k as i32) == (anon_8_T as i32)) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_7.t)
+                &mut (*(&raw const (*this).anon_6.t)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_7));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_6));
     }
 }
 pub fn main() {
@@ -358,11 +358,11 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put((s.anon_7.i));
+                    (*libcc2rs::cout_unsafe()).put((s.anon_6.i));
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        (&(*(&raw const t.anon_7.t)
+                        (&(*(&raw const t.anon_6.t)
                             .cast_mut()
                             .cast::<Vec<libc::c_char>>())),
                     ));
@@ -370,7 +370,7 @@ unsafe fn main_0() -> i32 {
             };
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    (&(*(&raw const u.anon_7.t)
+                    (&(*(&raw const u.anon_6.t)
                         .cast_mut()
                         .cast::<Vec<libc::c_char>>())),
                 ));

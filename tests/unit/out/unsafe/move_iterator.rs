@@ -440,24 +440,6 @@ pub struct std___cpp2rust_list_node_std_basic_string_char__ {
     pub __base: std___cpp2rust_list_link,
     pub value: Vec<libc::c_char>,
 }
-impl Upcast<std___cpp2rust_list_link> for std___cpp2rust_list_node_std_basic_string_char__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_list_node_std_basic_string_char__,
-    ) -> *mut std___cpp2rust_list_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_list_link)
-    }
-}
-impl Downcast<std___cpp2rust_list_node_std_basic_string_char__> for std___cpp2rust_list_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_list_link,
-    ) -> *mut std___cpp2rust_list_node_std_basic_string_char__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_list_node_std_basic_string_char__,
-            __base
-        ) as *mut std___cpp2rust_list_node_std_basic_string_char__)
-    }
-}
 impl std___cpp2rust_list_node_std_basic_string_char__ {
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -872,7 +854,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn operator_eq_16(
+pub unsafe fn operator_eq_17(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -881,7 +863,7 @@ pub unsafe fn operator_eq_16(
         &raw const (*p),
     )));
 }
-pub unsafe fn make_unique_17(
+pub unsafe fn make_unique_18(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: LvalueRef<i32>,
 ) {
@@ -892,7 +874,7 @@ pub unsafe fn make_unique_17(
     );
     return;
 }
-pub unsafe fn construct_and_compare_18() {
+pub unsafe fn construct_and_compare_19() {
     object!(a, (CxxVector<Vec<libc::c_char>>), |a| {
         temporary!(__tmp_26: [ Vec<libc::c_char> ; 3] = ZeroInitialization::zero_init());
         Constructor::construct(
@@ -1021,7 +1003,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    construct_and_compare_18();
+    construct_and_compare_19();
     object!(
         v,
         (CxxVector<std_unique_ptr_int__std_default_delete_int__>),
@@ -1037,7 +1019,7 @@ unsafe fn main_0() -> i32 {
                         (&mut v).bind_lvalue(),
                         (temporary!(
                             __tmp_41,
-                            make_unique_17(&raw mut __tmp_41, LvalueRef::bind(&mut i),)
+                            make_unique_18(&raw mut __tmp_41, LvalueRef::bind(&mut i),)
                         ))
                         .bind_rvalue(),
                     )
@@ -1103,7 +1085,7 @@ unsafe fn main_0() -> i32 {
                     ({
                         let _p: *const std_unique_ptr_int__std_default_delete_int__ =
                             &(*(v).element((0_usize)));
-                        operator_eq_16(LvalueRef::bind(_p), std::ptr::null_mut())
+                        operator_eq_17(LvalueRef::bind(_p), std::ptr::null_mut())
                     }),
                 );
             }
@@ -1212,7 +1194,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(&raw mut l),
                 ),
             );
-        copy_19(_first, _last, back_inserter_0(LvalueRef::bind(&mut d)))
+        copy_20(_first, _last, back_inserter_0(LvalueRef::bind(&mut d)))
     });
     {
         match (({
@@ -1314,7 +1296,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            accumulate_20(
+            accumulate_21(
                 t,
                 b.clone(),
                 e.clone(),
@@ -1369,7 +1351,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     0
-}pub unsafe fn copy_19 ( mut first : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , mut last : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , mut out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
+}pub unsafe fn copy_20 ( mut first : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , mut last : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , mut out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
     'loop_: while ({
         let _a: *const std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__  = & first ;
         operator_ne_7(LvalueRef::bind(_a), LvalueRef::bind(&last))
@@ -1382,7 +1364,7 @@ unsafe fn main_0() -> i32 {
     }
     return out;
 }
-pub unsafe fn accumulate_20(
+pub unsafe fn accumulate_21(
     __return: *mut Vec<libc::c_char>,
     mut first : std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____,
     mut last : std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____,

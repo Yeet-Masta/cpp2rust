@@ -37,16 +37,6 @@ pub struct D {
     #[offset(4)]
     pub y: i32,
 }
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
 impl D {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.const_cast();

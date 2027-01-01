@@ -34,7 +34,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]
@@ -44,13 +44,6 @@ pub struct p2_reference_does_not_instantiate_Holder {
 impl p2_reference_does_not_instantiate_Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
-    }
-    pub fn constructor_3(
-        this: Ptr<Self>,
-        _a0: RvalueRef<p2_reference_does_not_instantiate_Holder>,
-    ) {
-        let _a0 = _a0.as_pointer();
-        field!(this, member).write({ (*_a0.upgrade().deref()).member });
     }
 }
 impl Default for p2_reference_does_not_instantiate_Holder {

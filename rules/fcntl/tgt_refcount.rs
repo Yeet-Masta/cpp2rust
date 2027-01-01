@@ -8,9 +8,9 @@ fn t1() -> Flock {
 }
 
 fn f1(a0: i32, a1: i32, va: Box<[VaArg]>) -> i32 {
-    libcc2rs::c_fcntl(a0, a1, &va)
+    libcc2rs::c_fcntl(a0, a1, va)
 }
 
 fn f2(a0: Ptr<i8>, a1: i32, va: Box<[VaArg]>) -> i32 {
-    libcc2rs::c_openat(::libc::AT_FDCWD, a0, a1, &va)
+    libcc2rs::c_open(a0, a1, va)
 }

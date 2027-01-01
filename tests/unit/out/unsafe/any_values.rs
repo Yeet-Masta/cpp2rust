@@ -127,16 +127,6 @@ impl std___any_value {
         __f(this)
     }
 }
-impl Polymorphic for std___any_value {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_value) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___any_value {
     unsafe fn delete_virtual(__p: *mut std___any_value) {
         let __p = (__p as *mut std___any_value);
@@ -269,26 +259,6 @@ impl std___any_holder_int_ {
         ))
     }
 }
-impl Upcast<std___any_value> for std___any_holder_int_ {
-    unsafe fn upcast(__p: *mut std___any_holder_int_) -> *mut std___any_value {
-        (base_ptr!(__p, __base) as *mut std___any_value)
-    }
-}
-impl Downcast<std___any_holder_int_> for std___any_value {
-    unsafe fn downcast(__p: *mut std___any_value) -> *mut std___any_holder_int_ {
-        (derived_ptr!(__p, std___any_holder_int_, __base) as *mut std___any_holder_int_)
-    }
-}
-impl Polymorphic for std___any_holder_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_holder_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___any_holder_int_ {
     unsafe fn delete_virtual(__p: *mut std___any_holder_int_) {
         let __p = (base_ptr!(__p, __base) as *mut std___any_value);
@@ -417,39 +387,6 @@ impl std___any_holder_std_basic_string_char__std_char_traits_char___std_allocato
         this: LvalueRef<Const<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___>>,
     ) -> LvalueRef<Const<std_type_info>> {
         std___any_value::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___ ), __base) as *const std___any_value )), )
-    }
-}
-impl Upcast<std___any_value>
-    for std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___
-{
-    unsafe fn upcast(
-        __p: *mut std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___,
-    ) -> *mut std___any_value {
-        (base_ptr!(__p, __base) as *mut std___any_value)
-    }
-}
-impl Downcast<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___>
-    for std___any_value
-{
-    unsafe fn downcast(
-        __p: *mut std___any_value,
-    ) -> *mut std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___
-    {
-        (derived_ptr!(__p, std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base) as *mut std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___ )
-    }
-}
-impl Polymorphic
-    for std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
@@ -603,26 +540,6 @@ impl std___any_holder_char_ {
         ))
     }
 }
-impl Upcast<std___any_value> for std___any_holder_char_ {
-    unsafe fn upcast(__p: *mut std___any_holder_char_) -> *mut std___any_value {
-        (base_ptr!(__p, __base) as *mut std___any_value)
-    }
-}
-impl Downcast<std___any_holder_char_> for std___any_value {
-    unsafe fn downcast(__p: *mut std___any_value) -> *mut std___any_holder_char_ {
-        (derived_ptr!(__p, std___any_holder_char_, __base) as *mut std___any_holder_char_)
-    }
-}
-impl Polymorphic for std___any_holder_char_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_holder_char_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___any_holder_char_ {
     unsafe fn delete_virtual(__p: *mut std___any_holder_char_) {
         let __p = (base_ptr!(__p, __base) as *mut std___any_value);
@@ -772,26 +689,6 @@ impl std___any_holder_double_ {
             (base_ptr!((this.as_ptr() as *const std___any_holder_double_), __base)
                 as *const std___any_value),
         ))
-    }
-}
-impl Upcast<std___any_value> for std___any_holder_double_ {
-    unsafe fn upcast(__p: *mut std___any_holder_double_) -> *mut std___any_value {
-        (base_ptr!(__p, __base) as *mut std___any_value)
-    }
-}
-impl Downcast<std___any_holder_double_> for std___any_value {
-    unsafe fn downcast(__p: *mut std___any_value) -> *mut std___any_holder_double_ {
-        (derived_ptr!(__p, std___any_holder_double_, __base) as *mut std___any_holder_double_)
-    }
-}
-impl Polymorphic for std___any_holder_double_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_holder_double_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___any_holder_double_ {
@@ -1069,21 +966,21 @@ impl Default for std_any {
         }
     }
 }
-pub unsafe fn any_cast_1(mut any: *mut std_any) -> *mut libc::c_char {
+pub unsafe fn any_cast_2(mut any: *mut std_any) -> *mut libc::c_char {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
         std_any::__get_17_char(LvalueRef::bind(&raw const (*(any).cast_const())))
     };
 }
-pub unsafe fn any_cast_2(mut any: *mut std_any) -> *mut i32 {
+pub unsafe fn any_cast_3(mut any: *mut std_any) -> *mut i32 {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
         std_any::__get_17_int(LvalueRef::bind(&raw const (*(any).cast_const())))
     };
 }
-pub unsafe fn any_cast_3(mut any: *mut std_any) -> *mut Vec<libc::c_char> {
+pub unsafe fn any_cast_4(mut any: *mut std_any) -> *mut Vec<libc::c_char> {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
@@ -1092,32 +989,32 @@ pub unsafe fn any_cast_3(mut any: *mut std_any) -> *mut Vec<libc::c_char> {
         ))
     };
 }
-pub unsafe fn any_cast_4(mut any: *mut std_any) -> *mut f64 {
+pub unsafe fn any_cast_5(mut any: *mut std_any) -> *mut f64 {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
         std_any::__get_17_double(LvalueRef::bind(&raw const (*(any).cast_const())))
     };
 }
-pub unsafe fn any_cast_5(any: LvalueRef<std_any>) -> i32 {
+pub unsafe fn any_cast_6(any: LvalueRef<std_any>) -> i32 {
     let any = (any.as_ptr() as *mut std_any);
-    let mut value: *mut i32 = any_cast_2((any));
+    let mut value: *mut i32 = any_cast_3((any));
     if (value).is_null() {
         std::process::abort();
     }
     return ((*value) as i32);
 }
-pub unsafe fn any_cast_6(any: LvalueRef<std_any>) -> LvalueRef<Vec<libc::c_char>> {
+pub unsafe fn any_cast_7(any: LvalueRef<std_any>) -> LvalueRef<Vec<libc::c_char>> {
     let any = (any.as_ptr() as *mut std_any);
-    let mut value: *mut Vec<libc::c_char> = any_cast_3((any));
+    let mut value: *mut Vec<libc::c_char> = any_cast_4((any));
     if (value).is_null() {
         std::process::abort();
     }
     return LvalueRef::bind(&mut (*value));
 }
-pub unsafe fn any_cast_7(any: LvalueRef<std_any>) -> LvalueRef<Const<f64>> {
+pub unsafe fn any_cast_8(any: LvalueRef<std_any>) -> LvalueRef<Const<f64>> {
     let any = (any.as_ptr() as *mut std_any);
-    let mut value: *mut f64 = any_cast_4((any));
+    let mut value: *mut f64 = any_cast_5((any));
     if (value).is_null() {
         std::process::abort();
     }
@@ -1150,11 +1047,11 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (std_any::has_value(LvalueRef::bind(&raw const x)) as i32),
-        (any_cast_5(LvalueRef::bind(&mut x))),
+        (any_cast_6(LvalueRef::bind(&mut x))),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((any_cast_1((&mut x as *mut std_any))).is_null()) as i32),
+        (((any_cast_2((&mut x as *mut std_any))).is_null()) as i32),
     );
     object!(z, std_any::constructor_2(LvalueRef::bind(&y)));
     assign!(x = z);
@@ -1170,8 +1067,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%s %g\n".as_ptr() as *const libc::c_char,
-        ((*((any_cast_6(LvalueRef::bind(&mut y))).as_ptr() as *mut Vec<libc::c_char>)).as_ptr()),
-        (*((any_cast_7(LvalueRef::bind(&mut x))).as_ptr() as *const f64)),
+        ((*((any_cast_7(LvalueRef::bind(&mut y))).as_ptr() as *mut Vec<libc::c_char>)).as_ptr()),
+        (*((any_cast_8(LvalueRef::bind(&mut x))).as_ptr() as *const f64)),
     );
     std_any::reset(LvalueRef::bind(&raw mut x));
     std_any::swap(LvalueRef::bind(&raw mut y), LvalueRef::bind(&mut x));
@@ -1187,7 +1084,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_8 = (*libcc2rs::LazyStatic::get(&raw mut first_9));
+        let mut node: *mut Node_9 = (*libcc2rs::LazyStatic::get(&raw mut first_10));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -1201,25 +1098,25 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_9)) = {
-        let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
+    (*libcc2rs::LazyStatic::get(&raw mut first_10)) = {
+        let __p: *mut Node_9 = Box::leak(Box::new(<Node_9>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_9)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_10)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_9))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_10))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_8 {
+pub struct Node_9 {
     pub info: std_type_info,
-    pub next: *mut Node_8,
+    pub next: *mut Node_9,
 }
-static mut first_9: libcc2rs::LazyStatic<*mut Node_8> =
+static mut first_10: libcc2rs::LazyStatic<*mut Node_9> =
     libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn __cpp2rust_init_globals() {}

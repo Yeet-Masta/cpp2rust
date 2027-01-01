@@ -155,19 +155,6 @@ impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p4_1_pure_virtual_member_pointer_HasPureVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p4_1_pure_virtual_member_pointer_HasPureVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(
@@ -252,44 +239,6 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
         p4_1_pure_virtual_member_pointer_HasPureVirtual::f_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<p4_1_pure_virtual_member_pointer_HasPureVirtual>
-    for p4_1_pure_virtual_member_pointer_OverridesPureVirtual
-{
-    fn upcast(
-        __p: Ptr<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>,
-    ) -> Ptr<p4_1_pure_virtual_member_pointer_HasPureVirtual> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>
-    for p4_1_pure_virtual_member_pointer_HasPureVirtual
-{
-    fn downcast(
-        __p: Ptr<p4_1_pure_virtual_member_pointer_HasPureVirtual>,
-    ) -> Ptr<p4_1_pure_virtual_member_pointer_OverridesPureVirtual> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>(
-                offset_of_field!(
-                    p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
-                    __base
-                ),
-            )
-        })
-    }
-}
-impl Polymorphic for p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
@@ -394,19 +343,6 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p4_1_pure_virtual_qualified_call_HasPureVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p4_1_pure_virtual_qualified_call_HasPureVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(
@@ -497,44 +433,6 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
         p4_1_pure_virtual_qualified_call_HasPureVirtual::f_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<p4_1_pure_virtual_qualified_call_HasPureVirtual>
-    for p4_1_pure_virtual_qualified_call_OverridesPureVirtual
-{
-    fn upcast(
-        __p: Ptr<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>,
-    ) -> Ptr<p4_1_pure_virtual_qualified_call_HasPureVirtual> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>
-    for p4_1_pure_virtual_qualified_call_HasPureVirtual
-{
-    fn downcast(
-        __p: Ptr<p4_1_pure_virtual_qualified_call_HasPureVirtual>,
-    ) -> Ptr<p4_1_pure_virtual_qualified_call_OverridesPureVirtual> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>(
-                offset_of_field!(
-                    p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
-                    __base
-                ),
-            )
-        })
-    }
-}
-impl Polymorphic for p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {

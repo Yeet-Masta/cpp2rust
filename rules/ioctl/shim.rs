@@ -50,7 +50,9 @@ fn winsize_from_c(size: libc::winsize) -> Winsize {
     }
 }
 
-pub fn c_ioctl(fd: i32, request: u64, va: &[VaArg]) -> i32 {
+// Pointers to variadic functions take the further arguments in a box.
+#[allow(clippy::boxed_local)]
+pub fn c_ioctl(fd: i32, request: u64, va: Box<[VaArg]>) -> i32 {
     let ptr = match va.first() {
         None => return call(fd, request, 0),
         Some(VaArg::Int(value)) => return call(fd, request, *value as libc::c_ulong),

@@ -12,11 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_fd_io_test.tmp");
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         ((path).clone()),
         ((::libc::O_WRONLY | ::libc::O_CREAT) | ::libc::O_TRUNC),
-        &Box::<[VaArg]>::from([(420).into()]),
+        Box::<[VaArg]>::from([(420).into()]),
     );
     assert!((fd >= 0));
     assert!(
@@ -27,11 +26,10 @@ fn main_0() -> i32 {
         ) == 11_isize)
     );
     assert!((FdRegistry::close((fd)) == 0));
-    fd = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    fd = libcc2rs::c_open(
         ((path).clone()),
         (::libc::O_RDONLY),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     assert!((fd >= 0));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));

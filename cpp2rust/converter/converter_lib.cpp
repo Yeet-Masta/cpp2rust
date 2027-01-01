@@ -1611,13 +1611,22 @@ static bool IsUserWrittenMember(const clang::CXXMethodDecl *method) {
   return !definition || !definition->isDefaulted();
 }
 
+// Whether the class and all its subobjects are copied by constructors that are
+// trivial and that nobody declared. Clang keeps track of it, which avoids walks
+// through deep hierarchies.
+static bool HasOnlyImplicitTrivialCopies(const clang::CXXRecordDecl *decl) {
+  return decl->hasTrivialCopyConstructor() &&
+         decl->hasSimpleCopyConstructor() &&
+         !decl->needsOverloadResolutionForCopyConstructor();
+}
+
 // A record may hold objects of its own type through a library type, e.g.,
 // struct Node { std::vector<Node> children; }.
 static bool HasUserCopyConstructor(
     const clang::RecordDecl *decl,
     llvm::SmallPtrSetImpl<const clang::RecordDecl *> &visited) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  if (!cxx || !cxx->hasDefinition() ||
+  if (!cxx || !cxx->hasDefinition() || HasOnlyImplicitTrivialCopies(cxx) ||
       !visited.insert(cxx->getCanonicalDecl()).second) {
     return false;
   }
@@ -2076,7 +2085,7 @@ bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl) {
 
 bool HasCallableCopyConstructor(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  if (!cxx) {
+  if (!cxx || HasOnlyImplicitTrivialCopies(cxx)) {
     return true;
   }
   if (cxx->hasUserDeclaredCopyConstructor()) {
@@ -3470,13 +3479,10 @@ bool TypeNeedsDestruction(clang::QualType type) {
     type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
   }
   auto *record = type->getAsCXXRecordDecl();
-  if (!record || !record->hasDefinition()) {
+  if (!record || !record->hasDefinition() || record->hasTrivialDestructor()) {
     return false;
   }
-  if (!IsUserDefinedDecl(record)) {
-    return !record->hasTrivialDestructor();
-  }
-  return GetUserDefinedDestructor(record) ||
+  return !IsUserDefinedDecl(record) || GetUserDefinedDestructor(record) ||
          llvm::any_of(GetAllFields(record), [](const clang::FieldDecl *field) {
            return TypeNeedsDestruction(field->getType());
          });

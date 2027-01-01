@@ -370,16 +370,6 @@ impl std___control_block {
         __f(this, __a0)
     }
 }
-impl Polymorphic for std___control_block {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___control_block) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
@@ -521,27 +511,6 @@ impl std___pointer_block_unsigned_long_ {
                 __base
             ) as *mut std___control_block),
         ))
-    }
-}
-impl Upcast<std___control_block> for std___pointer_block_unsigned_long_ {
-    unsafe fn upcast(__p: *mut std___pointer_block_unsigned_long_) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___pointer_block_unsigned_long_> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___pointer_block_unsigned_long_ {
-        (derived_ptr!(__p, std___pointer_block_unsigned_long_, __base)
-            as *mut std___pointer_block_unsigned_long_)
-    }
-}
-impl Polymorphic for std___pointer_block_unsigned_long_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___pointer_block_unsigned_long_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___pointer_block_unsigned_long_ {

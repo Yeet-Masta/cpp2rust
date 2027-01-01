@@ -58,17 +58,6 @@ impl Shape {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Shape {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Shape>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Shape {
     fn delete_virtual(__p: Ptr<Shape>) {
         let __p = __p.clone();
@@ -182,27 +171,6 @@ impl Sq {
         Shape::area_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<Shape> for Sq {
-    fn upcast(__p: Ptr<Sq>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Sq> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Sq> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Sq>(offset_of_field!(Sq, __base)))
-    }
-}
-impl Polymorphic for Sq {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Sq>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Sq {
@@ -366,40 +334,6 @@ impl Cube {
         ))
     }
 }
-impl Upcast<Sq> for Cube {
-    fn upcast(__p: Ptr<Cube>) -> Ptr<Sq> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Cube> for Sq {
-    fn downcast(__p: Ptr<Sq>) -> Ptr<Cube> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Cube>(offset_of_field!(Cube, __base)))
-    }
-}
-impl Upcast<Shape> for Cube {
-    fn upcast(__p: Ptr<Cube>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<Cube> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Cube> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<Sq>(offset_of_field!(Sq, __base))
-                .derived_ptr::<Cube>(offset_of_field!(Cube, __base))
-        })
-    }
-}
-impl Polymorphic for Cube {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Cube>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Cube {
     fn delete_virtual(__p: Ptr<Cube>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
@@ -507,17 +441,6 @@ impl Printer {
     pub fn print_virtual(this: LvalueRef<Printer>, __a0: Ptr<i8>) {
         let __f = this.as_pointer().with(|__s| __s.__vptr).get().print;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for Printer {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Printer>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Printer {
@@ -684,50 +607,6 @@ impl Both {
         Shape::area_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base_1), __base)),
         ))
-    }
-}
-impl Upcast<Printer> for Both {
-    fn upcast(__p: Ptr<Both>) -> Ptr<Printer> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Both> for Printer {
-    fn downcast(__p: Ptr<Printer>) -> Ptr<Both> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Both>(offset_of_field!(Both, __base)))
-    }
-}
-impl Upcast<Sq> for Both {
-    fn upcast(__p: Ptr<Both>) -> Ptr<Sq> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<Both> for Sq {
-    fn downcast(__p: Ptr<Sq>) -> Ptr<Both> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Both>(offset_of_field!(Both, __base_1)))
-    }
-}
-impl Upcast<Shape> for Both {
-    fn upcast(__p: Ptr<Both>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base_1), __base))
-    }
-}
-impl Downcast<Both> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Both> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<Sq>(offset_of_field!(Sq, __base))
-                .derived_ptr::<Both>(offset_of_field!(Both, __base_1))
-        })
-    }
-}
-impl Polymorphic for Both {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Both>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Both {

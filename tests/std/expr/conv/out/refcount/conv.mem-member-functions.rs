@@ -58,19 +58,6 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p1_null_distinct_from_member_function_HasVirtualAndNonVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
     pub fn first_virtual(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -179,52 +166,6 @@ pub struct p2_base_to_derived_data_member_InheritsValue {
     #[offset(8)]
     pub own: i32,
 }
-impl Upcast<p2_base_to_derived_data_member_Precedes>
-    for p2_base_to_derived_data_member_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p2_base_to_derived_data_member_InheritsValue>,
-    ) -> Ptr<p2_base_to_derived_data_member_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p2_base_to_derived_data_member_InheritsValue>
-    for p2_base_to_derived_data_member_Precedes
-{
-    fn downcast(
-        __p: Ptr<p2_base_to_derived_data_member_Precedes>,
-    ) -> Ptr<p2_base_to_derived_data_member_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_base_to_derived_data_member_InheritsValue>(offset_of_field!(
-                p2_base_to_derived_data_member_InheritsValue,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p2_base_to_derived_data_member_DeclaresValue>
-    for p2_base_to_derived_data_member_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p2_base_to_derived_data_member_InheritsValue>,
-    ) -> Ptr<p2_base_to_derived_data_member_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p2_base_to_derived_data_member_InheritsValue>
-    for p2_base_to_derived_data_member_DeclaresValue
-{
-    fn downcast(
-        __p: Ptr<p2_base_to_derived_data_member_DeclaresValue>,
-    ) -> Ptr<p2_base_to_derived_data_member_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_base_to_derived_data_member_InheritsValue>(offset_of_field!(
-                p2_base_to_derived_data_member_InheritsValue,
-                __base_1
-            ))
-        })
-    }
-}
 pub fn test_2() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p2_base_to_derived_data_member_DeclaresValue,
@@ -285,53 +226,6 @@ pub struct p2_base_to_derived_member_function_InheritsIncrement {
     pub __base_1: p2_base_to_derived_member_function_DeclaresIncrement,
     #[offset(8)]
     pub own: i32,
-}
-impl Upcast<p2_base_to_derived_member_function_Precedes>
-    for p2_base_to_derived_member_function_InheritsIncrement
-{
-    fn upcast(
-        __p: Ptr<p2_base_to_derived_member_function_InheritsIncrement>,
-    ) -> Ptr<p2_base_to_derived_member_function_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p2_base_to_derived_member_function_InheritsIncrement>
-    for p2_base_to_derived_member_function_Precedes
-{
-    fn downcast(
-        __p: Ptr<p2_base_to_derived_member_function_Precedes>,
-    ) -> Ptr<p2_base_to_derived_member_function_InheritsIncrement> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_base_to_derived_member_function_InheritsIncrement>(
-                offset_of_field!(p2_base_to_derived_member_function_InheritsIncrement, __base),
-            )
-        })
-    }
-}
-impl Upcast<p2_base_to_derived_member_function_DeclaresIncrement>
-    for p2_base_to_derived_member_function_InheritsIncrement
-{
-    fn upcast(
-        __p: Ptr<p2_base_to_derived_member_function_InheritsIncrement>,
-    ) -> Ptr<p2_base_to_derived_member_function_DeclaresIncrement> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p2_base_to_derived_member_function_InheritsIncrement>
-    for p2_base_to_derived_member_function_DeclaresIncrement
-{
-    fn downcast(
-        __p: Ptr<p2_base_to_derived_member_function_DeclaresIncrement>,
-    ) -> Ptr<p2_base_to_derived_member_function_InheritsIncrement> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_base_to_derived_member_function_InheritsIncrement>(
-                offset_of_field!(
-                    p2_base_to_derived_member_function_InheritsIncrement,
-                    __base_1
-                ),
-            )
-        })
-    }
 }
 pub fn test_3() {
     let mut base_pmf: MemberFunctionPointer<
@@ -401,44 +295,6 @@ pub struct p2_null_converts_to_null_InheritsValue {
     #[offset(4)]
     #[byte_size(4)]
     pub __base_1: p2_null_converts_to_null_DeclaresValue,
-}
-impl Upcast<p2_null_converts_to_null_Precedes> for p2_null_converts_to_null_InheritsValue {
-    fn upcast(
-        __p: Ptr<p2_null_converts_to_null_InheritsValue>,
-    ) -> Ptr<p2_null_converts_to_null_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p2_null_converts_to_null_InheritsValue> for p2_null_converts_to_null_Precedes {
-    fn downcast(
-        __p: Ptr<p2_null_converts_to_null_Precedes>,
-    ) -> Ptr<p2_null_converts_to_null_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_null_converts_to_null_InheritsValue>(offset_of_field!(
-                p2_null_converts_to_null_InheritsValue,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p2_null_converts_to_null_DeclaresValue> for p2_null_converts_to_null_InheritsValue {
-    fn upcast(
-        __p: Ptr<p2_null_converts_to_null_InheritsValue>,
-    ) -> Ptr<p2_null_converts_to_null_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p2_null_converts_to_null_InheritsValue> for p2_null_converts_to_null_DeclaresValue {
-    fn downcast(
-        __p: Ptr<p2_null_converts_to_null_DeclaresValue>,
-    ) -> Ptr<p2_null_converts_to_null_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_null_converts_to_null_InheritsValue>(offset_of_field!(
-                p2_null_converts_to_null_InheritsValue,
-                __base_1
-            ))
-        })
-    }
 }
 pub fn test_4() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::null();

@@ -43,16 +43,6 @@ impl DeclaresVirtual {
         __f(this)
     }
 }
-impl Polymorphic for DeclaresVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut DeclaresVirtual) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut DeclaresVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl DeclaresVirtual {
     pub unsafe fn run(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut DeclaresVirtual);

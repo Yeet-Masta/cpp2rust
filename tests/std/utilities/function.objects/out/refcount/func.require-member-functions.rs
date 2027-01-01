@@ -347,28 +347,6 @@ pub struct p1_1_member_function_with_object_InheritsAccumulator {
     #[byte_size(4)]
     pub __base: p1_1_member_function_with_object_AccumulatesCalls,
 }
-impl Upcast<p1_1_member_function_with_object_AccumulatesCalls>
-    for p1_1_member_function_with_object_InheritsAccumulator
-{
-    fn upcast(
-        __p: Ptr<p1_1_member_function_with_object_InheritsAccumulator>,
-    ) -> Ptr<p1_1_member_function_with_object_AccumulatesCalls> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p1_1_member_function_with_object_InheritsAccumulator>
-    for p1_1_member_function_with_object_AccumulatesCalls
-{
-    fn downcast(
-        __p: Ptr<p1_1_member_function_with_object_AccumulatesCalls>,
-    ) -> Ptr<p1_1_member_function_with_object_InheritsAccumulator> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p1_1_member_function_with_object_InheritsAccumulator>(
-                offset_of_field!(p1_1_member_function_with_object_InheritsAccumulator, __base),
-            )
-        })
-    }
-}
 impl p1_1_member_function_with_object_InheritsAccumulator {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -465,31 +443,6 @@ pub struct p1_2_member_function_with_reference_wrapper_InheritsAccumulator {
     #[byte_size(4)]
     pub __base: p1_2_member_function_with_reference_wrapper_AccumulatesCalls,
 }
-impl Upcast<p1_2_member_function_with_reference_wrapper_AccumulatesCalls>
-    for p1_2_member_function_with_reference_wrapper_InheritsAccumulator
-{
-    fn upcast(
-        __p: Ptr<p1_2_member_function_with_reference_wrapper_InheritsAccumulator>,
-    ) -> Ptr<p1_2_member_function_with_reference_wrapper_AccumulatesCalls> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p1_2_member_function_with_reference_wrapper_InheritsAccumulator>
-    for p1_2_member_function_with_reference_wrapper_AccumulatesCalls
-{
-    fn downcast(
-        __p: Ptr<p1_2_member_function_with_reference_wrapper_AccumulatesCalls>,
-    ) -> Ptr<p1_2_member_function_with_reference_wrapper_InheritsAccumulator> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p1_2_member_function_with_reference_wrapper_InheritsAccumulator>(
-                offset_of_field!(
-                    p1_2_member_function_with_reference_wrapper_InheritsAccumulator,
-                    __base
-                ),
-            )
-        })
-    }
-}
 impl p1_2_member_function_with_reference_wrapper_InheritsAccumulator {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -579,31 +532,6 @@ pub struct p1_3_member_function_with_pointer_InheritsAccumulator {
     #[byte_size(4)]
     pub __base: p1_3_member_function_with_pointer_AccumulatesCalls,
 }
-impl Upcast<p1_3_member_function_with_pointer_AccumulatesCalls>
-    for p1_3_member_function_with_pointer_InheritsAccumulator
-{
-    fn upcast(
-        __p: Ptr<p1_3_member_function_with_pointer_InheritsAccumulator>,
-    ) -> Ptr<p1_3_member_function_with_pointer_AccumulatesCalls> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p1_3_member_function_with_pointer_InheritsAccumulator>
-    for p1_3_member_function_with_pointer_AccumulatesCalls
-{
-    fn downcast(
-        __p: Ptr<p1_3_member_function_with_pointer_AccumulatesCalls>,
-    ) -> Ptr<p1_3_member_function_with_pointer_InheritsAccumulator> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p1_3_member_function_with_pointer_InheritsAccumulator>(
-                offset_of_field!(
-                    p1_3_member_function_with_pointer_InheritsAccumulator,
-                    __base
-                ),
-            )
-        })
-    }
-}
 impl p1_3_member_function_with_pointer_InheritsAccumulator {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -668,29 +596,6 @@ pub struct p1_4_data_member_with_object_InheritsTwoInts {
     #[offset(0)]
     #[byte_size(8)]
     pub __base: p1_4_data_member_with_object_HasTwoInts,
-}
-impl Upcast<p1_4_data_member_with_object_HasTwoInts>
-    for p1_4_data_member_with_object_InheritsTwoInts
-{
-    fn upcast(
-        __p: Ptr<p1_4_data_member_with_object_InheritsTwoInts>,
-    ) -> Ptr<p1_4_data_member_with_object_HasTwoInts> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p1_4_data_member_with_object_InheritsTwoInts>
-    for p1_4_data_member_with_object_HasTwoInts
-{
-    fn downcast(
-        __p: Ptr<p1_4_data_member_with_object_HasTwoInts>,
-    ) -> Ptr<p1_4_data_member_with_object_InheritsTwoInts> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p1_4_data_member_with_object_InheritsTwoInts>(offset_of_field!(
-                p1_4_data_member_with_object_InheritsTwoInts,
-                __base
-            ))
-        })
-    }
 }
 pub fn test_24() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
@@ -762,31 +667,6 @@ pub struct p1_5_data_member_with_reference_wrapper_InheritsTwoInts {
     #[byte_size(8)]
     pub __base: p1_5_data_member_with_reference_wrapper_HasTwoInts,
 }
-impl Upcast<p1_5_data_member_with_reference_wrapper_HasTwoInts>
-    for p1_5_data_member_with_reference_wrapper_InheritsTwoInts
-{
-    fn upcast(
-        __p: Ptr<p1_5_data_member_with_reference_wrapper_InheritsTwoInts>,
-    ) -> Ptr<p1_5_data_member_with_reference_wrapper_HasTwoInts> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p1_5_data_member_with_reference_wrapper_InheritsTwoInts>
-    for p1_5_data_member_with_reference_wrapper_HasTwoInts
-{
-    fn downcast(
-        __p: Ptr<p1_5_data_member_with_reference_wrapper_HasTwoInts>,
-    ) -> Ptr<p1_5_data_member_with_reference_wrapper_InheritsTwoInts> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p1_5_data_member_with_reference_wrapper_InheritsTwoInts>(
-                offset_of_field!(
-                    p1_5_data_member_with_reference_wrapper_InheritsTwoInts,
-                    __base
-                ),
-            )
-        })
-    }
-}
 pub fn test_27() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
         offset_of_field!(p1_5_data_member_with_reference_wrapper_HasTwoInts, second) as isize,
@@ -855,29 +735,6 @@ pub struct p1_6_data_member_with_pointer_InheritsTwoInts {
     #[offset(0)]
     #[byte_size(8)]
     pub __base: p1_6_data_member_with_pointer_HasTwoInts,
-}
-impl Upcast<p1_6_data_member_with_pointer_HasTwoInts>
-    for p1_6_data_member_with_pointer_InheritsTwoInts
-{
-    fn upcast(
-        __p: Ptr<p1_6_data_member_with_pointer_InheritsTwoInts>,
-    ) -> Ptr<p1_6_data_member_with_pointer_HasTwoInts> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p1_6_data_member_with_pointer_InheritsTwoInts>
-    for p1_6_data_member_with_pointer_HasTwoInts
-{
-    fn downcast(
-        __p: Ptr<p1_6_data_member_with_pointer_HasTwoInts>,
-    ) -> Ptr<p1_6_data_member_with_pointer_InheritsTwoInts> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p1_6_data_member_with_pointer_InheritsTwoInts>(offset_of_field!(
-                p1_6_data_member_with_pointer_InheritsTwoInts,
-                __base
-            ))
-        })
-    }
 }
 pub fn test_30() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(

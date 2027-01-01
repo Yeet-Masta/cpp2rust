@@ -32,26 +32,6 @@ pub struct InheritsBoth {
     pub __base: DeclaresValue,
     pub __base_1: Unrelated,
 }
-impl Upcast<DeclaresValue> for InheritsBoth {
-    unsafe fn upcast(__p: *mut InheritsBoth) -> *mut DeclaresValue {
-        (base_ptr!(__p, __base) as *mut DeclaresValue)
-    }
-}
-impl Downcast<InheritsBoth> for DeclaresValue {
-    unsafe fn downcast(__p: *mut DeclaresValue) -> *mut InheritsBoth {
-        (derived_ptr!(__p, InheritsBoth, __base) as *mut InheritsBoth)
-    }
-}
-impl Upcast<Unrelated> for InheritsBoth {
-    unsafe fn upcast(__p: *mut InheritsBoth) -> *mut Unrelated {
-        (base_ptr!(__p, __base_1) as *mut Unrelated)
-    }
-}
-impl Downcast<InheritsBoth> for Unrelated {
-    unsafe fn downcast(__p: *mut Unrelated) -> *mut InheritsBoth {
-        (derived_ptr!(__p, InheritsBoth, __base_1) as *mut InheritsBoth)
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

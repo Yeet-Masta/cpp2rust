@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -199,26 +189,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const std_logic_error), __base) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_logic_error {
@@ -371,36 +341,6 @@ impl std_out_of_range {
         },
     };
 }
-impl Upcast<std_logic_error> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base) as *mut std_out_of_range)
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base.__base) as *mut std_out_of_range)
-    }
-}
-impl Polymorphic for std_out_of_range {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_out_of_range) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -464,7 +404,7 @@ impl std_out_of_range {
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-pub unsafe fn operator_eq_0(
+pub unsafe fn operator_eq_1(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> bool {
@@ -472,7 +412,7 @@ pub unsafe fn operator_eq_0(
     let b = (b.as_ptr() as *const std_stacktrace_entry);
     return (((*a).handle_) == ((*b).handle_));
 }
-pub unsafe fn operator_cmp_1(
+pub unsafe fn operator_cmp_2(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> libcc2rs::StrongOrdering {
@@ -521,7 +461,7 @@ impl Default for std_stacktrace_entry {
         unsafe { std_stacktrace_entry { handle_: 0_usize } }
     }
 }
-pub unsafe fn operator_eq_2(
+pub unsafe fn operator_eq_3(
     a: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
     b: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) -> bool {
@@ -546,7 +486,7 @@ pub unsafe fn operator_eq_2(
                 if !({
                     let _a: *const std_stacktrace_entry  = & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * a ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ;
                     let _b: *const std_stacktrace_entry  = & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * b ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ;
-                    operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                    operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
                 }) {
                     return false;
                 }
@@ -701,7 +641,7 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
         });
     }
 }
-pub unsafe fn to_string_3(
+pub unsafe fn to_string_4(
     __return: *mut Vec<libc::c_char>,
     entry: LvalueRef<Const<std_stacktrace_entry>>,
 ) {
@@ -709,7 +649,7 @@ pub unsafe fn to_string_3(
     std_stacktrace_entry::description(LvalueRef::bind(&raw const (*entry)), __return);
     return;
 }
-pub unsafe fn to_string_4(
+pub unsafe fn to_string_5(
     __return: *mut Vec<libc::c_char>,
     trace: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) {
@@ -728,7 +668,7 @@ pub unsafe fn to_string_4(
                 {
                     temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     {
-                        (text ).append_chars(((*temporary!(__tmp_0 = {let mut __s = ({ let mut __v: Vec<libc::c_char>  = ZeroInitialization::zero_init(); to_string_3 ( &raw mut __v , LvalueRef ::bind ( & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * trace ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ) , ) ;
+                        (text ).append_chars(((*temporary!(__tmp_0 = {let mut __s = ({ let mut __v: Vec<libc::c_char>  = ZeroInitialization::zero_init(); to_string_4 ( &raw mut __v , LvalueRef ::bind ( & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * trace ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ) , ) ;
 __v } ); __s.append_chars(&[(( '\n' as libc::c_char ) )]); __s} ) ) ).chars());
                     }
                 };
@@ -739,7 +679,7 @@ __v } ); __s.append_chars(&[(( '\n' as libc::c_char ) )]); __s} ) ) ).chars());
     __return.write(std::mem::replace((&mut text), vec![0]));
     return;
 }
-pub unsafe fn operator_shl_5(
+pub unsafe fn operator_shl_6(
     os: LvalueRef<Stream>,
     entry: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> LvalueRef<Stream> {
@@ -751,14 +691,14 @@ pub unsafe fn operator_shl_5(
             (*os).put_str(&string_bytes(
                 (&(*temporary!(
                     __tmp_1,
-                    to_string_3(&raw mut __tmp_1, LvalueRef::bind(entry),)
+                    to_string_4(&raw mut __tmp_1, LvalueRef::bind(entry),)
                 ))),
             ));
             &mut (*os)
         })
     });
 }
-pub unsafe fn where_6(__return: *mut Vec<libc::c_char>) {
+pub unsafe fn where_7(__return: *mut Vec<libc::c_char>) {
     object!(text, (Vec<libc::c_char>), |text| {
         temporary!(__tmp_3: CxxAllocator<std_stacktrace_entry> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: std_basic_stacktrace_std_allocator_std_stacktrace_entry__ = ZeroInitialization::zero_init());
@@ -773,7 +713,7 @@ pub unsafe fn where_6(__return: *mut Vec<libc::c_char>) {
                     )
                 })
             );
-            to_string_4(text, LvalueRef::bind(&mut __tmp_2))
+            to_string_5(text, LvalueRef::bind(&mut __tmp_2))
         })
     });
     __return.write({
@@ -846,14 +786,14 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream),)
             {
                 (__tmp_7,) => {
-                    (( * __tmp_7 ) ).put((( ( { let _a: *const std_basic_stacktrace_std_allocator_std_stacktrace_entry__  = & trace ; temporary!(__tmp_10, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(&raw mut __tmp_10) ); operator_eq_2 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_10 ) , ) } ) ) ));
+                    (( * __tmp_7 ) ).put((( ( { let _a: *const std_basic_stacktrace_std_allocator_std_stacktrace_entry__  = & trace ; temporary!(__tmp_10, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(&raw mut __tmp_10) ); operator_eq_3 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_10 ) , ) } ) ) ));
                     &raw mut (*__tmp_7)
                 }
             } as *mut Stream),)
             {
                 (__tmp_6,) => {
                     (*__tmp_6).put_str(&string_bytes(
-                        (&(*temporary!(__tmp_11, where_6(&raw mut __tmp_11,)))),
+                        (&(*temporary!(__tmp_11, where_7(&raw mut __tmp_11,)))),
                     ));
                 }
             };
@@ -888,7 +828,7 @@ unsafe fn main_0() -> i32 {
                     as *const std_stacktrace_entry));
             match (((({
                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                operator_shl_5(LvalueRef::bind(_os), LvalueRef::bind(entry))
+                operator_shl_6(LvalueRef::bind(_os), LvalueRef::bind(entry))
             })
             .as_ptr() as *mut Stream) as *mut Stream),)
             {

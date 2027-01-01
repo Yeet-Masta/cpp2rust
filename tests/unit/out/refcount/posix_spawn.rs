@@ -531,7 +531,7 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
         let mut moved: i32 = libcc2rs::c_fcntl(
             (status_fd.read()),
             (1030),
-            &Box::<[VaArg]>::from([(used + 1).into()]),
+            Box::<[VaArg]>::from([(used + 1).into()]),
         );
         if (moved < 0) {
             return 0;
@@ -543,11 +543,10 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
         match { (field!(action, __kind).read() as i32) } {
             __v if __v == ('o' as i32) => {
                 FdRegistry::close((field!(action, __fd).read()));
-                let mut fd: i32 = libcc2rs::c_openat(
-                    ::libc::AT_FDCWD,
+                let mut fd: i32 = libcc2rs::c_open(
                     (field!(action, __path).cloned()),
                     (field!(action, __flags).read()),
-                    &Box::<[VaArg]>::from([(field!(action, __mode).read()).into()]),
+                    Box::<[VaArg]>::from([(field!(action, __mode).read()).into()]),
                 );
                 if (fd < 0) {
                     return 0;
@@ -569,13 +568,13 @@ pub fn __cpp2rust_do_action_23(mut action: Ptr<__spawn_action>, mut status_fd: P
                     let mut flags: i32 = libcc2rs::c_fcntl(
                         (field!(action, __fd).read()),
                         (1),
-                        &Box::<[VaArg]>::from([]),
+                        Box::<[VaArg]>::from([]),
                     );
                     return (((flags >= 0)
                         && (libcc2rs::c_fcntl(
                             (field!(action, __fd).read()),
                             (2),
-                            &Box::<[VaArg]>::from([(flags & !1).into()]),
+                            Box::<[VaArg]>::from([(flags & !1).into()]),
                         ) == 0)) as i32);
                 }
                 return ((libcc2rs::c_dup2(

@@ -23,25 +23,6 @@ pub struct p4_6_data_member_of_repeated_base_RepeatedBase {
 pub struct p4_6_data_member_of_repeated_base_FirstPath {
     pub __base: p4_6_data_member_of_repeated_base_RepeatedBase,
 }
-impl Upcast<p4_6_data_member_of_repeated_base_RepeatedBase>
-    for p4_6_data_member_of_repeated_base_FirstPath
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_data_member_of_repeated_base_FirstPath,
-    ) -> *mut p4_6_data_member_of_repeated_base_RepeatedBase {
-        (base_ptr!(__p, __base) as *mut p4_6_data_member_of_repeated_base_RepeatedBase)
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_FirstPath>
-    for p4_6_data_member_of_repeated_base_RepeatedBase
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_data_member_of_repeated_base_RepeatedBase,
-    ) -> *mut p4_6_data_member_of_repeated_base_FirstPath {
-        (derived_ptr!(__p, p4_6_data_member_of_repeated_base_FirstPath, __base)
-            as *mut p4_6_data_member_of_repeated_base_FirstPath)
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -49,25 +30,6 @@ impl Downcast<p4_6_data_member_of_repeated_base_FirstPath>
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_6_data_member_of_repeated_base_SecondPath {
     pub __base: p4_6_data_member_of_repeated_base_RepeatedBase,
-}
-impl Upcast<p4_6_data_member_of_repeated_base_RepeatedBase>
-    for p4_6_data_member_of_repeated_base_SecondPath
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_data_member_of_repeated_base_SecondPath,
-    ) -> *mut p4_6_data_member_of_repeated_base_RepeatedBase {
-        (base_ptr!(__p, __base) as *mut p4_6_data_member_of_repeated_base_RepeatedBase)
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_SecondPath>
-    for p4_6_data_member_of_repeated_base_RepeatedBase
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_data_member_of_repeated_base_RepeatedBase,
-    ) -> *mut p4_6_data_member_of_repeated_base_SecondPath {
-        (derived_ptr!(__p, p4_6_data_member_of_repeated_base_SecondPath, __base)
-            as *mut p4_6_data_member_of_repeated_base_SecondPath)
-    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -77,44 +39,6 @@ impl Downcast<p4_6_data_member_of_repeated_base_SecondPath>
 pub struct p4_6_data_member_of_repeated_base_JoinsPaths {
     pub __base: p4_6_data_member_of_repeated_base_FirstPath,
     pub __base_1: p4_6_data_member_of_repeated_base_SecondPath,
-}
-impl Upcast<p4_6_data_member_of_repeated_base_FirstPath>
-    for p4_6_data_member_of_repeated_base_JoinsPaths
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_data_member_of_repeated_base_JoinsPaths,
-    ) -> *mut p4_6_data_member_of_repeated_base_FirstPath {
-        (base_ptr!(__p, __base) as *mut p4_6_data_member_of_repeated_base_FirstPath)
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_JoinsPaths>
-    for p4_6_data_member_of_repeated_base_FirstPath
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_data_member_of_repeated_base_FirstPath,
-    ) -> *mut p4_6_data_member_of_repeated_base_JoinsPaths {
-        (derived_ptr!(__p, p4_6_data_member_of_repeated_base_JoinsPaths, __base)
-            as *mut p4_6_data_member_of_repeated_base_JoinsPaths)
-    }
-}
-impl Upcast<p4_6_data_member_of_repeated_base_SecondPath>
-    for p4_6_data_member_of_repeated_base_JoinsPaths
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_data_member_of_repeated_base_JoinsPaths,
-    ) -> *mut p4_6_data_member_of_repeated_base_SecondPath {
-        (base_ptr!(__p, __base_1) as *mut p4_6_data_member_of_repeated_base_SecondPath)
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_JoinsPaths>
-    for p4_6_data_member_of_repeated_base_SecondPath
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_data_member_of_repeated_base_SecondPath,
-    ) -> *mut p4_6_data_member_of_repeated_base_JoinsPaths {
-        (derived_ptr!(__p, p4_6_data_member_of_repeated_base_JoinsPaths, __base_1)
-            as *mut p4_6_data_member_of_repeated_base_JoinsPaths)
-    }
 }
 pub unsafe fn test_0() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -180,25 +104,6 @@ impl p4_6_member_function_of_repeated_base_RepeatedBase {
 pub struct p4_6_member_function_of_repeated_base_FirstPath {
     pub __base: p4_6_member_function_of_repeated_base_RepeatedBase,
 }
-impl Upcast<p4_6_member_function_of_repeated_base_RepeatedBase>
-    for p4_6_member_function_of_repeated_base_FirstPath
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_member_function_of_repeated_base_FirstPath,
-    ) -> *mut p4_6_member_function_of_repeated_base_RepeatedBase {
-        (base_ptr!(__p, __base) as *mut p4_6_member_function_of_repeated_base_RepeatedBase)
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_FirstPath>
-    for p4_6_member_function_of_repeated_base_RepeatedBase
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_member_function_of_repeated_base_RepeatedBase,
-    ) -> *mut p4_6_member_function_of_repeated_base_FirstPath {
-        (derived_ptr!(__p, p4_6_member_function_of_repeated_base_FirstPath, __base)
-            as *mut p4_6_member_function_of_repeated_base_FirstPath)
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -206,28 +111,6 @@ impl Downcast<p4_6_member_function_of_repeated_base_FirstPath>
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_6_member_function_of_repeated_base_SecondPath {
     pub __base: p4_6_member_function_of_repeated_base_RepeatedBase,
-}
-impl Upcast<p4_6_member_function_of_repeated_base_RepeatedBase>
-    for p4_6_member_function_of_repeated_base_SecondPath
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_member_function_of_repeated_base_SecondPath,
-    ) -> *mut p4_6_member_function_of_repeated_base_RepeatedBase {
-        (base_ptr!(__p, __base) as *mut p4_6_member_function_of_repeated_base_RepeatedBase)
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_SecondPath>
-    for p4_6_member_function_of_repeated_base_RepeatedBase
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_member_function_of_repeated_base_RepeatedBase,
-    ) -> *mut p4_6_member_function_of_repeated_base_SecondPath {
-        (derived_ptr!(
-            __p,
-            p4_6_member_function_of_repeated_base_SecondPath,
-            __base
-        ) as *mut p4_6_member_function_of_repeated_base_SecondPath)
-    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -237,50 +120,6 @@ impl Downcast<p4_6_member_function_of_repeated_base_SecondPath>
 pub struct p4_6_member_function_of_repeated_base_JoinsPaths {
     pub __base: p4_6_member_function_of_repeated_base_FirstPath,
     pub __base_1: p4_6_member_function_of_repeated_base_SecondPath,
-}
-impl Upcast<p4_6_member_function_of_repeated_base_FirstPath>
-    for p4_6_member_function_of_repeated_base_JoinsPaths
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_member_function_of_repeated_base_JoinsPaths,
-    ) -> *mut p4_6_member_function_of_repeated_base_FirstPath {
-        (base_ptr!(__p, __base) as *mut p4_6_member_function_of_repeated_base_FirstPath)
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_JoinsPaths>
-    for p4_6_member_function_of_repeated_base_FirstPath
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_member_function_of_repeated_base_FirstPath,
-    ) -> *mut p4_6_member_function_of_repeated_base_JoinsPaths {
-        (derived_ptr!(
-            __p,
-            p4_6_member_function_of_repeated_base_JoinsPaths,
-            __base
-        ) as *mut p4_6_member_function_of_repeated_base_JoinsPaths)
-    }
-}
-impl Upcast<p4_6_member_function_of_repeated_base_SecondPath>
-    for p4_6_member_function_of_repeated_base_JoinsPaths
-{
-    unsafe fn upcast(
-        __p: *mut p4_6_member_function_of_repeated_base_JoinsPaths,
-    ) -> *mut p4_6_member_function_of_repeated_base_SecondPath {
-        (base_ptr!(__p, __base_1) as *mut p4_6_member_function_of_repeated_base_SecondPath)
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_JoinsPaths>
-    for p4_6_member_function_of_repeated_base_SecondPath
-{
-    unsafe fn downcast(
-        __p: *mut p4_6_member_function_of_repeated_base_SecondPath,
-    ) -> *mut p4_6_member_function_of_repeated_base_JoinsPaths {
-        (derived_ptr!(
-            __p,
-            p4_6_member_function_of_repeated_base_JoinsPaths,
-            __base_1
-        ) as *mut p4_6_member_function_of_repeated_base_JoinsPaths)
-    }
 }
 pub unsafe fn test_1() {
     let mut base_pmf: MemberFunctionPointer<

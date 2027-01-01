@@ -552,21 +552,6 @@ pub struct std___cpp2rust_list_node_int_ {
     #[offset(16)]
     pub value: i32,
 }
-impl Upcast<std___cpp2rust_list_link> for std___cpp2rust_list_node_int_ {
-    fn upcast(__p: Ptr<std___cpp2rust_list_node_int_>) -> Ptr<std___cpp2rust_list_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_list_node_int_> for std___cpp2rust_list_link {
-    fn downcast(__p: Ptr<std___cpp2rust_list_link>) -> Ptr<std___cpp2rust_list_node_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_list_node_int_>(offset_of_field!(
-                std___cpp2rust_list_node_int_,
-                __base
-            ))
-        })
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -3417,11 +3402,11 @@ fn main_0() -> i32 {
     'loop_: while !({
         std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::empty ( LvalueRef::bind(pc .as_pointer() ) , )
     }) {
-        object!(__decomp_41, ((Value<i32>, Value<i32>)), |__decomp_41| {
-            Constructor::construct((__decomp_41.clone()), (((( { std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::top ( LvalueRef::bind(pc .as_pointer() ) , ) } ) ).const_cast() ).bind_lvalue_const(),))
+        object!(__decomp_42, ((Value<i32>, Value<i32>)), |__decomp_42| {
+            Constructor::construct((__decomp_42.clone()), (((( { std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::top ( LvalueRef::bind(pc .as_pointer() ) , ) } ) ).const_cast() ).bind_lvalue_const(),))
         });
-        let a: Ptr<i32> = ({ (*__decomp_41.borrow()).get_value::<0>().as_pointer() });
-        let b: Ptr<i32> = ({ (*__decomp_41.borrow()).get_value::<1>().as_pointer() });
+        let a: Ptr<i32> = ({ (*__decomp_42.borrow()).get_value::<0>().as_pointer() });
+        let b: Ptr<i32> = ({ (*__decomp_42.borrow()).get_value::<1>().as_pointer() });
         ({
             std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::pop ( LvalueRef::bind(pc .as_pointer() ) , )
         });
@@ -3765,7 +3750,7 @@ pub fn push_heap_39(
         child = parent;
     }
 }
-pub fn sift_down_42(
+pub fn sift_down_43(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3849,7 +3834,7 @@ pub fn sift_down_42(
         parent = child;
     }
 }
-pub fn sift_down_43(
+pub fn sift_down_44(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3933,7 +3918,7 @@ pub fn sift_down_43(
         parent = child;
     }
 }
-pub fn sift_down_44(
+pub fn sift_down_45(
     first: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
     mut parent: i64,
     mut n: i64,
@@ -4114,7 +4099,7 @@ pub fn pop_heap_35(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                sift_down_42(
+                sift_down_43(
                     ParameterObject::bind(__tmp_50.as_pointer()),
                     ((n - n) as i64),
                     (n as i64),
@@ -4171,7 +4156,7 @@ pub fn pop_heap_37(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                sift_down_43(
+                sift_down_44(
                     ParameterObject::bind(__tmp_51.as_pointer()),
                     ((n - n) as i64),
                     (n as i64),
@@ -4241,7 +4226,7 @@ pub fn pop_heap_40(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                sift_down_44(
+                sift_down_45(
                     ParameterObject::bind(__tmp_52.as_pointer()),
                     ((n - n) as i64),
                     (n as i64),

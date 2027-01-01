@@ -12,11 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut path: Ptr<i8> = Ptr::<i8>::from_string_literal(b"cpp2rust_isatty_test.tmp");
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         ((path).clone()),
         ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
-        &Box::<[VaArg]>::from([(420).into()]),
+        Box::<[VaArg]>::from([(420).into()]),
     );
     assert!((fd >= 0));
     assert!(

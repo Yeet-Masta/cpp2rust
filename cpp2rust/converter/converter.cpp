@@ -64,6 +64,8 @@ std::map<std::string, std::map<std::string, const RecordTrait *>>
 std::set<std::pair<std::string, std::string>>
     Converter::converted_record_traits_;
 
+size_t Converter::max_record_depth_ = 0;
+
 void Converter::EmitFilePreamble() {
   // The body of an unsafe fn is an unsafe context, as in Rust 2021.
   StrCat(R"(#![allow(unsafe_op_in_unsafe_fn)]
@@ -84,6 +86,36 @@ void Converter::EmitDeferredBlock(const DeferredBlock &block,
   out += " {\n";
   out += block.body;
   out += "}\n";
+}
+
+// The compiler follows the types of the fields of a class, e.g., to find out
+// whether it implements a trait, but not further than a limit, which a class
+// with many nested bases or members exceeds, such as an index sequence that
+// inherits from the one that is one element longer.
+void Converter::EmitRecursionLimit(std::string &out) {
+  constexpr size_t kDefaultLimit = 128;
+  constexpr size_t kStepsPerRecord = 4;
+  size_t steps = kStepsPerRecord * max_record_depth_;
+  if (steps > kDefaultLimit) {
+    out.insert(0, std::format("#![recursion_limit = \"{}\"]\n",
+                              kDefaultLimit + steps));
+  }
+}
+
+size_t Converter::GetRecordDepth(const clang::RecordDecl *decl) {
+  static std::unordered_map<std::string, size_t> depths;
+  auto name = GetRecordName(decl);
+  if (auto it = depths.find(name); it != depths.end()) {
+    return it->second;
+  }
+  size_t depth = 0;
+  for (auto *field : GetAllFields(decl)) {
+    auto *record = ctx_.getBaseElementType(field->getType())->getAsRecordDecl();
+    if (record && record->getDefinition()) {
+      depth = std::max(depth, GetRecordDepth(record->getDefinition()));
+    }
+  }
+  return depths[name] = depth + 1;
 }
 
 void Converter::EmitDeferredImpls(std::string &out) {
@@ -2219,12 +2251,15 @@ bool Converter::RecordDerivesCopy(clang::QualType type) {
     return std::find(derives.begin(), derives.end(), "Copy") != derives.end();
   }
   decl = decl->getDefinition();
-  if (!decl) {
-    return false;
+  return decl && RecordDerivesCopyTrait(decl);
+}
+
+bool Converter::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
+  if (decl->isUnion()) {
+    return !HasObjectInUnion(decl);
   }
-  auto attrs = GetStructAttributes(decl);
-  return std::find(attrs.begin(), attrs.end(), std::string_view("Copy")) !=
-         attrs.end();
+  return HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl) &&
+         RecordHasCopyableFields(decl);
 }
 
 bool Converter::RecordHasCopyableFields(const clang::RecordDecl *decl) {
@@ -2270,6 +2305,7 @@ bool Converter::VisitRecordDecl(clang::RecordDecl *decl) {
 }
 
 void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
+  max_record_depth_ = std::max(max_record_depth_, GetRecordDepth(decl));
   // Enums and static variables. In rust they live outside the record
   for (auto *d : decl->decls()) {
     if (auto *enum_decl = llvm::dyn_cast<clang::EnumDecl>(d)) {
@@ -2373,7 +2409,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   // C++ method decls and traits
   if (cxx) {
     EmitVTables(cxx);
-    EmitPointerConversions(cxx);
+    EmitVirtualDestructors(cxx);
     ConvertCXXRecordMethods(cxx);
     ConvertVirtualMethods(cxx);
     DeclareRecordTraits(cxx);
@@ -2488,10 +2524,17 @@ void Converter::ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) {
 }
 
 void Converter::ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl) {
+  // Members that are defined outside of the class are visited there, among them
+  // the explicit specializations of a member template.
   auto predicate = [](clang::CXXMethodDecl *method) {
     return IsEmittableMethod(method) && method->hasBody() &&
+           !(method->isOutOfLine() && !method->isTemplateInstantiation()) &&
            !decl_ids_.contains(GetMethodID(method));
   };
+  // The default constructor of a template may not have been instantiated yet.
+  if (!decl->isUnion()) {
+    AddDefaultTrait(decl);
+  }
   ConvertCXXMethodDecls(
       decl, std::format("{} {}", keyword::kImpl, GetRecordName(decl)),
       predicate);
@@ -2915,6 +2958,10 @@ std::string Converter::DestroyElement(std::string_view first,
 }
 
 void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
+  // Only the definition has the initializers.
+  auto *definition_or_null = decl->getDefinition();
+  assert(definition_or_null);
+  decl = clang::cast<clang::CXXConstructorDecl>(definition_or_null);
   if (decl->isDelegatingConstructor()) {
     auto *init = (*decl->init_begin())->getInit();
     if (BuildsInStorage(init)) {
@@ -2950,12 +2997,8 @@ static clang::InitListExpr *GetUnionInitList(clang::Expr *init) {
 
 void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   const auto *record_decl = decl->getParent();
-  auto *definition_or_null = decl->getDefinition();
-  assert(definition_or_null);
-  auto *definition = clang::cast<clang::CXXConstructorDecl>(definition_or_null);
-
   if (record_decl->isUnion()) {
-    EmitUnionConstructorInit(definition);
+    EmitUnionConstructorInit(decl);
     return;
   }
   if (HasEmptyField(record_decl)) {
@@ -2988,7 +3031,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     }
     clear_storage(field);
     auto field_name = GetNamedDeclAsString(field);
-    auto *init = GetFieldInitializer(definition, field);
+    auto *init = GetFieldInitializer(decl, field);
     if (GetVirtualBasePointer(field)) {
       if (init) {
         StrCat("if __complete");
@@ -3003,7 +3046,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     }
     if (auto *inherited =
             clang::dyn_cast_or_null<clang::CXXInheritedCtorInitExpr>(init)) {
-      init = BuildInheritedConstruct(*sema_, definition, inherited);
+      init = BuildInheritedConstruct(*sema_, decl, inherited);
     }
     if (init && GetBaseOfField(field) &&
         !GetVirtualBaseFields(field->getType()->getAsCXXRecordDecl()).empty()) {
@@ -5721,6 +5764,16 @@ std::string Converter::ConvertDowncast(std::string ptr, clang::QualType type,
                      GetBaseFieldPath(path), ToString(type));
 }
 
+// Whether the expression is a null pointer that is written as 0 or nullptr,
+// e.g., (void *)0.
+static bool IsConvertedNull(const clang::Expr *expr) {
+  auto *cast = clang::dyn_cast<clang::CastExpr>(expr->IgnoreParens());
+  while (cast && cast->getCastKind() == clang::CK_NoOp) {
+    cast = clang::dyn_cast<clang::CastExpr>(cast->getSubExpr()->IgnoreParens());
+  }
+  return cast && cast->getCastKind() == clang::CK_NullToPointer;
+}
+
 bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto *sub_expr = expr->getSubExpr();
   auto type = expr->getType();
@@ -5821,6 +5874,11 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       suffix = GetConstCastSuffix(type->getPointeeType(),
                                   sub_expr->getType()->getPointeeType());
       type_changed = !suffix && !IsCastRedundantInRust(sub_expr, type);
+      if (suffix && IsConvertedNull(sub_expr)) {
+        // The type of a null pointer can't be inferred from that of its copy.
+        EmitFresh(GetDefaultAsString(type));
+        break;
+      }
     }
     if (type_changed) {
       PushParen paren(*this);
@@ -6153,8 +6211,8 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
   // In C, the result of an assignment is the pointer that it assigns, rather
   // than the variable, whose address would be taken.
   std::optional<PushExprKind> result;
-  if (!EmitsReprCForRecords() && isAddrOf() && expr->isAssignmentOp() &&
-      !expr->isGLValue()) {
+  if (!EmitsReprCForRecords() && (isAddrOf() || isLValue()) &&
+      expr->isAssignmentOp() && !expr->isGLValue()) {
     result.emplace(*this, ExprKind::RValue);
   }
 
@@ -6619,6 +6677,9 @@ std::string
 Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
                                       std::string_view lhs_value,
                                       std::string_view rhs_value) {
+  // The operands have a value even if that of the assignment is unused, which
+  // matters if the right one is an assignment too.
+  PushExprKind push(*this, ExprKind::RValue);
   auto *lhs = expr->getLHS();
   auto computation_result_type = expr->getComputationResultType();
   if (lhs->getType()->isPointerType()) {
@@ -6789,8 +6850,8 @@ void Converter::TruncateBitIntResult(const clang::Expr *expr, size_t start) {
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
   // Like an assignment.
   std::optional<PushExprKind> result;
-  if (!EmitsReprCForRecords() && isAddrOf() && expr->isIncrementDecrementOp() &&
-      !expr->isGLValue()) {
+  if (!EmitsReprCForRecords() && (isAddrOf() || isLValue()) &&
+      expr->isIncrementDecrementOp() && !expr->isGLValue()) {
     result.emplace(*this, ExprKind::RValue);
   }
 
@@ -7160,6 +7221,13 @@ bool Converter::VisitParenExpr(clang::ParenExpr *expr) {
   if (auto *bin = clang::dyn_cast<clang::BinaryOperator>(expr->getSubExpr());
       (bin && (bin->isCommaOp() || (bin->isAssignmentOp() && isVoid()))) ||
       (call && call->isAssignmentOp() && isVoid())) {
+    Convert(expr->getSubExpr());
+    return false;
+  }
+
+  // An expression without a value may be a statement, like that of abort().
+  if (expr->getType()->isVoidType()) {
+    PushBrace inner(*this);
     Convert(expr->getSubExpr());
     return false;
   }
@@ -9452,13 +9520,11 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
 
   std::vector<const char *> struct_attrs;
 
-  bool clones =
-      HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl);
-  if (clones && RecordHasCopyableFields(decl)) {
+  if (RecordDerivesCopyTrait(decl)) {
     struct_attrs.emplace_back("Copy");
   }
 
-  if (clones) {
+  if (HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl)) {
     struct_attrs.emplace_back("Clone");
   }
 
@@ -10225,89 +10291,27 @@ bool Converter::ConvertVirtualDelete(clang::CXXDeleteExpr *expr) {
   return true;
 }
 
-// The conversions of pointers to decl that library classes, such as
-// std::shared_ptr, make.
-void Converter::EmitPointerConversions(const clang::CXXRecordDecl *decl) {
-  auto name = GetRecordName(decl);
-  auto pointer_to = [&](const clang::CXXRecordDecl *record) {
-    return ctx_.getPointerType(ctx_.getCanonicalTagType(record));
-  };
-  auto type = pointer_to(decl);
-  std::vector<std::pair<const clang::CXXRecordDecl *, BasePath>> bases;
-  std::function<void(const clang::CXXRecordDecl *, const BasePath &)> collect =
-      [&](const clang::CXXRecordDecl *record, const BasePath &path) {
-        for (auto *field : GetAllFields(record)) {
-          auto *base = field->getType()->getAsCXXRecordDecl();
-          if (!GetBaseOfField(field) || !IsUserDefinedDecl(base)) {
-            break;
-          }
-          if (GetVirtualBasePointer(field) && !path.empty()) {
-            continue;
-          }
-          auto base_path = path;
-          base_path.push_back(field);
-          bases.emplace_back(base->getDefinition(), base_path);
-          collect(base->getDefinition(), base_path);
-        }
-      };
-  collect(decl->getDefinition(), {});
-  for (const auto &[base, path] : bases) {
-    if (llvm::count_if(bases, [base = base](const auto &other) {
-          return other.first == base;
-        }) > 1) {
-      continue;
-    }
-    auto base_type = pointer_to(base);
-    auto base_name = GetRecordName(base);
-    StrCat(std::format(
-        "impl Upcast<{}> for {} {{ {} fn upcast(__p: {}) -> {} {{ {} }} }}",
-        base_name, name, keyword_unsafe_, ToString(type), ToString(base_type),
-        ConvertUpcast("__p", base_type, path)));
-    if (llvm::any_of(path, GetVirtualBasePointer)) {
-      continue;
-    }
-    StrCat(std::format(
-        "impl Downcast<{}> for {} {{ {} fn downcast(__p: {}) -> {} {{ {} }} }}",
-        name, base_name, keyword_unsafe_, ToString(base_type), ToString(type),
-        ConvertDowncast("__p", type, path, /*never_null=*/false)));
-  }
-  if (!UsesVTable(decl)) {
+// The calls of the destructor that the dynamic type of an object selects.
+void Converter::EmitVirtualDestructors(const clang::CXXRecordDecl *decl) {
+  auto call = ConvertVirtualDeleteCall(decl);
+  if (call.empty()) {
     return;
   }
-  auto cast = std::format("__f({}, ::std::any::TypeId::of::<__D>())",
-                          CopyPointer("__p"));
+  auto name = GetRecordName(decl);
+  auto type = ctx_.getCanonicalTagType(decl);
+  StrCat(std::format("impl {} {{ {} fn delete_virtual(__p: {}) {{ {} }} }}",
+                     name, keyword_unsafe_, ToString(ctx_.getPointerType(type)),
+                     call));
   StrCat(std::format(
-      "impl Polymorphic for {} {{ {} fn dynamic_cast<__D: 'static>(__p: {}) -> "
-      "{} {{ if __p.is_null() {{ return {}; }} let __p = {}; let __f = "
-      "{}.__cast; {} }} }}",
-      name, keyword_unsafe_, ToString(type), GetGenericPointer("__D"),
-      GetNullPointer(),
-      ConvertToVPtrBase("__p", decl, GetVPtrPaths(decl).front()),
-      ReadVPtr("__p"), ConvertGenericCastResult(cast, "__D")));
-  if (auto call = ConvertVirtualDeleteCall(decl); !call.empty()) {
-    StrCat(std::format("impl {} {{ {} fn delete_virtual(__p: {}) {{ {} }} }}",
-                       name, keyword_unsafe_, ToString(type), call));
-    StrCat(std::format(
-        "impl {0} {{ {1} fn destroy_virtual(this: LvalueRef<{0}>) {{ "
-        "let __p = {2}; {3} }} }}",
-        name, keyword_unsafe_,
-        GetReferredObjectPointer("this", ctx_.getLValueReferenceType(
-                                             ctx_.getCanonicalTagType(decl))),
-        ConvertVirtualDeleteCall(decl, "__destroy")));
-  }
+      "impl {0} {{ {1} fn destroy_virtual(this: LvalueRef<{0}>) {{ "
+      "let __p = {2}; {3} }} }}",
+      name, keyword_unsafe_,
+      GetReferredObjectPointer("this", ctx_.getLValueReferenceType(type)),
+      ConvertVirtualDeleteCall(decl, "__destroy")));
 }
 
 std::string Converter::GetGenericPointer(const std::string &type) const {
   return "*mut " + type;
-}
-
-const char *Converter::GetNullPointer() const {
-  return "::std::ptr::null_mut()";
-}
-
-std::string Converter::ConvertGenericCastResult(const std::string &result,
-                                                const std::string &type) const {
-  return std::format("{} as *mut {}", result, type);
 }
 
 // The name of the type of an object, or null for the object at a null pointer.
@@ -10559,7 +10563,8 @@ void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
   }
   auto *default_ctor = GetConvertedDefaultConstructor(decl);
   if (default_ctor && !IsTriviallyDefaultConstructible(decl) &&
-      HasValueDefaultConstructor(decl)) {
+      HasValueDefaultConstructor(decl) &&
+      converted_record_traits_.emplace(GetRecordName(decl), "Default").second) {
     StrCat(keyword::kImpl, "Default for", GetRecordName(decl));
     PushBrace impl_brace(*this);
     StrCat("fn default() -> Self");

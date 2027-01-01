@@ -102,7 +102,7 @@ pub struct R_int_ {
     #[offset(4)]
     pub max: i32,
 }
-pub fn test_si1_0() {
+pub fn test_si1_1() {
     let p: Value<P> = <Value<P> as ZeroInitialization>::zero_init();
     {
         (field_ptr!(p.as_pointer(), a)).write({ 3 });
@@ -199,7 +199,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_si1_0() });
+    ({ test_si1_1() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

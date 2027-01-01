@@ -71,79 +71,6 @@ pub struct std___cpp2rust_tuple_elements_0__int__E__G_ {
     #[offset(0)]
     pub element: i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__E__G_>
-    for std___cpp2rust_tuple_elements_0__int__E__G_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__E__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__E__G_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__E__G_>
-    for std___cpp2rust_tuple_elements_1__E__G_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__E__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__E__G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__int__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int__E__G_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2__G_> for std___cpp2rust_tuple_elements_0__int__E__G_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__E__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2__G_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__E__G_> for std___cpp2rust_tuple_elements_2__G_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__E__G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__E__G_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_0__int__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int__E__G_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_3_> for std___cpp2rust_tuple_elements_0__int__E__G_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__int__E__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_3_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__E__G_> for std___cpp2rust_tuple_elements_3_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_3_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__int__E__G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_2__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_2__G_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_1__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__E__G_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_0__int__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__int__E__G_,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int__E__G_ {}
 impl std___cpp2rust_tuple_elements_1__E__G_ {
     pub fn constructor_2_1(
@@ -175,48 +102,6 @@ pub struct std___cpp2rust_tuple_elements_1__E__G_ {
     #[byte_size(1)]
     pub element: E,
 }
-impl Upcast<std___cpp2rust_tuple_elements_2__G_> for std___cpp2rust_tuple_elements_1__E__G_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__E__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2__G_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__E__G_> for std___cpp2rust_tuple_elements_2__G_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__E__G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__E__G_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_3_> for std___cpp2rust_tuple_elements_1__E__G_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__E__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_3_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__E__G_> for std___cpp2rust_tuple_elements_3_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_3_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__E__G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_2__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_2__G_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_1__E__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__E__G_,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_tuple_elements_1__E__G_ {}
 impl std___cpp2rust_tuple_elements_2__G_ {
     pub fn constructor_2_1(
@@ -241,25 +126,6 @@ pub struct std___cpp2rust_tuple_elements_2__G_ {
     #[offset(0)]
     #[byte_size(1)]
     pub element: G,
-}
-impl Upcast<std___cpp2rust_tuple_elements_3_> for std___cpp2rust_tuple_elements_2__G_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2__G_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_3_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_2__G_> for std___cpp2rust_tuple_elements_3_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_3_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2__G_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_2__G_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_2__G_,
-                __base
-            ))
-        })
-    }
 }
 impl std___cpp2rust_tuple_elements_2__G_ {}
 #[derive(TypeTraits)]
@@ -308,48 +174,6 @@ pub struct std___cpp2rust_tuple_elements_0__E__int_ {
     #[byte_size(1)]
     pub element: E,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_0__E__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__E__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__E__int_> for std___cpp2rust_tuple_elements_1__int_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__E__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_0__E__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__E__int_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__E__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0__E__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__E__int_> for std___cpp2rust_tuple_elements_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0__E__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__int_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_tuple_elements_0__E__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_0__E__int_,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_tuple_elements_0__E__int_ {}
 impl std___cpp2rust_tuple_elements_1__int_ {
     pub fn constructor_2_1(
@@ -373,25 +197,6 @@ pub struct std___cpp2rust_tuple_elements_1__int_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     #[offset(0)]
     pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__int_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1__int_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_2_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_2_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1__int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tuple_elements_1__int_>(offset_of_field!(
-                std___cpp2rust_tuple_elements_1__int_,
-                __base
-            ))
-        })
-    }
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
 #[derive(TypeTraits)]

@@ -1069,73 +1069,6 @@ pub struct std___cpp2rust_alternatives_0__int__std_basic_string_char___double_ {
     pub __base: std___cpp2rust_alternatives_1__std_basic_string_char___double_,
     pub value: *mut i32,
 }
-impl Upcast<std___cpp2rust_alternatives_1__std_basic_string_char___double_>
-    for std___cpp2rust_alternatives_0__int__std_basic_string_char___double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_,
-    ) -> *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__std_basic_string_char___double_>
-    for std___cpp2rust_alternatives_1__std_basic_string_char___double_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_,
-    ) -> *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__int__std_basic_string_char___double_,
-            __base
-        ) as *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_)
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2__double_>
-    for std___cpp2rust_alternatives_0__int__std_basic_string_char___double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_,
-    ) -> *mut std___cpp2rust_alternatives_2__double_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_alternatives_2__double_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__std_basic_string_char___double_>
-    for std___cpp2rust_alternatives_2__double_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2__double_,
-    ) -> *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__int__std_basic_string_char___double_,
-            __base.__base
-        ) as *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_)
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_3_>
-    for std___cpp2rust_alternatives_0__int__std_basic_string_char___double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_,
-    ) -> *mut std___cpp2rust_alternatives_3_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_alternatives_3_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__std_basic_string_char___double_>
-    for std___cpp2rust_alternatives_3_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_3_,
-    ) -> *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__int__std_basic_string_char___double_,
-            __base.__base.__base
-        ) as *mut std___cpp2rust_alternatives_0__int__std_basic_string_char___double_)
-    }
-}
 impl std___cpp2rust_alternatives_0__int__std_basic_string_char___double_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1157,50 +1090,6 @@ pub struct std___cpp2rust_alternatives_1__std_basic_string_char___double_ {
     pub __base: std___cpp2rust_alternatives_2__double_,
     pub value: *mut Vec<libc::c_char>,
 }
-impl Upcast<std___cpp2rust_alternatives_2__double_>
-    for std___cpp2rust_alternatives_1__std_basic_string_char___double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_,
-    ) -> *mut std___cpp2rust_alternatives_2__double_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_2__double_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__std_basic_string_char___double_>
-    for std___cpp2rust_alternatives_2__double_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2__double_,
-    ) -> *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_1__std_basic_string_char___double_,
-            __base
-        ) as *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_)
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_3_>
-    for std___cpp2rust_alternatives_1__std_basic_string_char___double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_,
-    ) -> *mut std___cpp2rust_alternatives_3_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_alternatives_3_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__std_basic_string_char___double_>
-    for std___cpp2rust_alternatives_3_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_3_,
-    ) -> *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_1__std_basic_string_char___double_,
-            __base.__base
-        ) as *mut std___cpp2rust_alternatives_1__std_basic_string_char___double_)
-    }
-}
 impl std___cpp2rust_alternatives_1__std_basic_string_char___double_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1221,21 +1110,6 @@ impl Default for std___cpp2rust_alternatives_1__std_basic_string_char___double_ 
 pub struct std___cpp2rust_alternatives_2__double_ {
     pub __base: std___cpp2rust_alternatives_3_,
     pub value: *mut f64,
-}
-impl Upcast<std___cpp2rust_alternatives_3_> for std___cpp2rust_alternatives_2__double_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_2__double_,
-    ) -> *mut std___cpp2rust_alternatives_3_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_3_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_2__double_> for std___cpp2rust_alternatives_3_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_3_,
-    ) -> *mut std___cpp2rust_alternatives_2__double_ {
-        (derived_ptr!(__p, std___cpp2rust_alternatives_2__double_, __base)
-            as *mut std___cpp2rust_alternatives_2__double_)
-    }
 }
 impl std___cpp2rust_alternatives_2__double_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1273,39 +1147,6 @@ pub struct std___cpp2rust_alternatives_0__Circle__Sq_ {
     pub __base: std___cpp2rust_alternatives_1__Sq_,
     pub value: *mut Circle,
 }
-impl Upcast<std___cpp2rust_alternatives_1__Sq_> for std___cpp2rust_alternatives_0__Circle__Sq_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__Circle__Sq_,
-    ) -> *mut std___cpp2rust_alternatives_1__Sq_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_1__Sq_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__Circle__Sq_> for std___cpp2rust_alternatives_1__Sq_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_1__Sq_,
-    ) -> *mut std___cpp2rust_alternatives_0__Circle__Sq_ {
-        (derived_ptr!(__p, std___cpp2rust_alternatives_0__Circle__Sq_, __base)
-            as *mut std___cpp2rust_alternatives_0__Circle__Sq_)
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_0__Circle__Sq_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__Circle__Sq_,
-    ) -> *mut std___cpp2rust_alternatives_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_alternatives_2_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__Circle__Sq_> for std___cpp2rust_alternatives_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2_,
-    ) -> *mut std___cpp2rust_alternatives_0__Circle__Sq_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__Circle__Sq_,
-            __base.__base
-        ) as *mut std___cpp2rust_alternatives_0__Circle__Sq_)
-    }
-}
 impl std___cpp2rust_alternatives_0__Circle__Sq_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1326,21 +1167,6 @@ impl Default for std___cpp2rust_alternatives_0__Circle__Sq_ {
 pub struct std___cpp2rust_alternatives_1__Sq_ {
     pub __base: std___cpp2rust_alternatives_2_,
     pub value: *mut Sq,
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_1__Sq_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_1__Sq_,
-    ) -> *mut std___cpp2rust_alternatives_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_2_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__Sq_> for std___cpp2rust_alternatives_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2_,
-    ) -> *mut std___cpp2rust_alternatives_1__Sq_ {
-        (derived_ptr!(__p, std___cpp2rust_alternatives_1__Sq_, __base)
-            as *mut std___cpp2rust_alternatives_1__Sq_)
-    }
 }
 impl std___cpp2rust_alternatives_1__Sq_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1378,48 +1204,6 @@ pub struct std___cpp2rust_alternatives_0__std_monostate__int_ {
     pub __base: std___cpp2rust_alternatives_1__int_,
     pub value: *mut std_monostate,
 }
-impl Upcast<std___cpp2rust_alternatives_1__int_>
-    for std___cpp2rust_alternatives_0__std_monostate__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__std_monostate__int_,
-    ) -> *mut std___cpp2rust_alternatives_1__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_1__int_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__std_monostate__int_>
-    for std___cpp2rust_alternatives_1__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_1__int_,
-    ) -> *mut std___cpp2rust_alternatives_0__std_monostate__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__std_monostate__int_,
-            __base
-        ) as *mut std___cpp2rust_alternatives_0__std_monostate__int_)
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_0__std_monostate__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__std_monostate__int_,
-    ) -> *mut std___cpp2rust_alternatives_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_alternatives_2_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__std_monostate__int_>
-    for std___cpp2rust_alternatives_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2_,
-    ) -> *mut std___cpp2rust_alternatives_0__std_monostate__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__std_monostate__int_,
-            __base.__base
-        ) as *mut std___cpp2rust_alternatives_0__std_monostate__int_)
-    }
-}
 impl std___cpp2rust_alternatives_0__std_monostate__int_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1440,21 +1224,6 @@ impl Default for std___cpp2rust_alternatives_0__std_monostate__int_ {
 pub struct std___cpp2rust_alternatives_1__int_ {
     pub __base: std___cpp2rust_alternatives_2_,
     pub value: *mut i32,
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_1__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_1__int_,
-    ) -> *mut std___cpp2rust_alternatives_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_2_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__int_> for std___cpp2rust_alternatives_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2_,
-    ) -> *mut std___cpp2rust_alternatives_1__int_ {
-        (derived_ptr!(__p, std___cpp2rust_alternatives_1__int_, __base)
-            as *mut std___cpp2rust_alternatives_1__int_)
-    }
 }
 impl std___cpp2rust_alternatives_1__int_ {
     pub unsafe fn constructor_1(this: *mut Self) {

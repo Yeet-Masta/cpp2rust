@@ -559,9 +559,11 @@ unsafe fn main_0() -> i32 {
         (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ((((::std::arch::is_x86_feature_detected!("sse2") as bool) as i32) != (0)) as i32),
     );
-    ({
-        let _ = ((text).as_mut_ptr() as *const ::libc::c_void);
-    });
+    {
+        {
+            let _ = ((text).as_mut_ptr() as *const ::libc::c_void);
+        }
+    };
     ::libcc2rs::simd!(_mm_pause());
     ::libcc2rs::simd!(_mm_sfence());
     let mut r0: ::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16> =

@@ -902,16 +902,6 @@ ConverterRefCount::GetGenericPointer(const std::string &type) const {
   return std::format("Ptr<{}>", type);
 }
 
-const char *ConverterRefCount::GetNullPointer() const { return "Ptr::null()"; }
-
-std::string
-ConverterRefCount::ConvertGenericCastResult(const std::string &result,
-                                            const std::string &type) const {
-  return std::format(
-      "{}.map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<{}>>().unwrap())",
-      result, type);
-}
-
 std::string
 ConverterRefCount::ConvertToVPtrBase(const std::string &ptr,
                                      const clang::CXXRecordDecl *decl,
@@ -1951,14 +1941,6 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
 
   switch (expr->getStmtClass()) {
   case clang::Stmt::CXXReinterpretCastExprClass:
-    if (ConvertFunctionPointerCast(expr)) {
-      return false;
-    }
-    assert(expr->getType()->isPointerType() &&
-           "Only pointer casts are supported in reinterpret_cast");
-    EmitFresh(ToString(expr->getSubExpr()) +
-              ConvertReinterpretCast(expr->getType()));
-    return false;
   case clang::Stmt::CStyleCastExprClass:
   case clang::Stmt::CXXStaticCastExprClass:
     if (ConvertFunctionPointerCast(expr)) {

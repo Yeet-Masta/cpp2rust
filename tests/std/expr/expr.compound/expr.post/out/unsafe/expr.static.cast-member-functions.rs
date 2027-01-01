@@ -24,25 +24,6 @@ pub struct p13_derived_to_base_data_member_AddsValue {
     pub __base: p13_derived_to_base_data_member_LacksValue,
     pub value: i32,
 }
-impl Upcast<p13_derived_to_base_data_member_LacksValue>
-    for p13_derived_to_base_data_member_AddsValue
-{
-    unsafe fn upcast(
-        __p: *mut p13_derived_to_base_data_member_AddsValue,
-    ) -> *mut p13_derived_to_base_data_member_LacksValue {
-        (base_ptr!(__p, __base) as *mut p13_derived_to_base_data_member_LacksValue)
-    }
-}
-impl Downcast<p13_derived_to_base_data_member_AddsValue>
-    for p13_derived_to_base_data_member_LacksValue
-{
-    unsafe fn downcast(
-        __p: *mut p13_derived_to_base_data_member_LacksValue,
-    ) -> *mut p13_derived_to_base_data_member_AddsValue {
-        (derived_ptr!(__p, p13_derived_to_base_data_member_AddsValue, __base)
-            as *mut p13_derived_to_base_data_member_AddsValue)
-    }
-}
 pub unsafe fn test_0() {
     let mut pm: DataMemberPointer = (DataMemberPointer::from_offset(::std::mem::offset_of!(
         p13_derived_to_base_data_member_AddsValue,
@@ -77,28 +58,6 @@ pub struct p13_derived_to_base_member_function_LacksIncrement {
 pub struct p13_derived_to_base_member_function_AddsIncrement {
     pub __base: p13_derived_to_base_member_function_LacksIncrement,
     pub value: i32,
-}
-impl Upcast<p13_derived_to_base_member_function_LacksIncrement>
-    for p13_derived_to_base_member_function_AddsIncrement
-{
-    unsafe fn upcast(
-        __p: *mut p13_derived_to_base_member_function_AddsIncrement,
-    ) -> *mut p13_derived_to_base_member_function_LacksIncrement {
-        (base_ptr!(__p, __base) as *mut p13_derived_to_base_member_function_LacksIncrement)
-    }
-}
-impl Downcast<p13_derived_to_base_member_function_AddsIncrement>
-    for p13_derived_to_base_member_function_LacksIncrement
-{
-    unsafe fn downcast(
-        __p: *mut p13_derived_to_base_member_function_LacksIncrement,
-    ) -> *mut p13_derived_to_base_member_function_AddsIncrement {
-        (derived_ptr!(
-            __p,
-            p13_derived_to_base_member_function_AddsIncrement,
-            __base
-        ) as *mut p13_derived_to_base_member_function_AddsIncrement)
-    }
 }
 impl p13_derived_to_base_member_function_AddsIncrement {
     pub unsafe fn increment(this: LvalueRef<Self>) {
@@ -151,36 +110,6 @@ pub struct p13_null_converts_to_null_InheritsValue {
     pub __base: p13_null_converts_to_null_Precedes,
     pub __base_1: p13_null_converts_to_null_DeclaresValue,
 }
-impl Upcast<p13_null_converts_to_null_Precedes> for p13_null_converts_to_null_InheritsValue {
-    unsafe fn upcast(
-        __p: *mut p13_null_converts_to_null_InheritsValue,
-    ) -> *mut p13_null_converts_to_null_Precedes {
-        (base_ptr!(__p, __base) as *mut p13_null_converts_to_null_Precedes)
-    }
-}
-impl Downcast<p13_null_converts_to_null_InheritsValue> for p13_null_converts_to_null_Precedes {
-    unsafe fn downcast(
-        __p: *mut p13_null_converts_to_null_Precedes,
-    ) -> *mut p13_null_converts_to_null_InheritsValue {
-        (derived_ptr!(__p, p13_null_converts_to_null_InheritsValue, __base)
-            as *mut p13_null_converts_to_null_InheritsValue)
-    }
-}
-impl Upcast<p13_null_converts_to_null_DeclaresValue> for p13_null_converts_to_null_InheritsValue {
-    unsafe fn upcast(
-        __p: *mut p13_null_converts_to_null_InheritsValue,
-    ) -> *mut p13_null_converts_to_null_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p13_null_converts_to_null_DeclaresValue)
-    }
-}
-impl Downcast<p13_null_converts_to_null_InheritsValue> for p13_null_converts_to_null_DeclaresValue {
-    unsafe fn downcast(
-        __p: *mut p13_null_converts_to_null_DeclaresValue,
-    ) -> *mut p13_null_converts_to_null_InheritsValue {
-        (derived_ptr!(__p, p13_null_converts_to_null_InheritsValue, __base_1)
-            as *mut p13_null_converts_to_null_InheritsValue)
-    }
-}
 pub unsafe fn test_2() {
     let mut derived_pm: DataMemberPointer = DataMemberPointer::null();
     let mut base_pm: DataMemberPointer = (derived_pm).convert(
@@ -212,44 +141,6 @@ pub struct p13_round_trip_yields_original_DeclaresValue {
 pub struct p13_round_trip_yields_original_InheritsValue {
     pub __base: p13_round_trip_yields_original_Precedes,
     pub __base_1: p13_round_trip_yields_original_DeclaresValue,
-}
-impl Upcast<p13_round_trip_yields_original_Precedes>
-    for p13_round_trip_yields_original_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p13_round_trip_yields_original_InheritsValue,
-    ) -> *mut p13_round_trip_yields_original_Precedes {
-        (base_ptr!(__p, __base) as *mut p13_round_trip_yields_original_Precedes)
-    }
-}
-impl Downcast<p13_round_trip_yields_original_InheritsValue>
-    for p13_round_trip_yields_original_Precedes
-{
-    unsafe fn downcast(
-        __p: *mut p13_round_trip_yields_original_Precedes,
-    ) -> *mut p13_round_trip_yields_original_InheritsValue {
-        (derived_ptr!(__p, p13_round_trip_yields_original_InheritsValue, __base)
-            as *mut p13_round_trip_yields_original_InheritsValue)
-    }
-}
-impl Upcast<p13_round_trip_yields_original_DeclaresValue>
-    for p13_round_trip_yields_original_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p13_round_trip_yields_original_InheritsValue,
-    ) -> *mut p13_round_trip_yields_original_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p13_round_trip_yields_original_DeclaresValue)
-    }
-}
-impl Downcast<p13_round_trip_yields_original_InheritsValue>
-    for p13_round_trip_yields_original_DeclaresValue
-{
-    unsafe fn downcast(
-        __p: *mut p13_round_trip_yields_original_DeclaresValue,
-    ) -> *mut p13_round_trip_yields_original_InheritsValue {
-        (derived_ptr!(__p, p13_round_trip_yields_original_InheritsValue, __base_1)
-            as *mut p13_round_trip_yields_original_InheritsValue)
-    }
 }
 pub unsafe fn test_3() {
     let mut derived_pm: DataMemberPointer = (DataMemberPointer::from_offset(

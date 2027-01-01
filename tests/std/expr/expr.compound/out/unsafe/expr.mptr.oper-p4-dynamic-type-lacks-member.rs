@@ -24,16 +24,6 @@ pub struct AddsValue {
     pub __base: LacksValue,
     pub value: i32,
 }
-impl Upcast<LacksValue> for AddsValue {
-    unsafe fn upcast(__p: *mut AddsValue) -> *mut LacksValue {
-        (base_ptr!(__p, __base) as *mut LacksValue)
-    }
-}
-impl Downcast<AddsValue> for LacksValue {
-    unsafe fn downcast(__p: *mut LacksValue) -> *mut AddsValue {
-        (derived_ptr!(__p, AddsValue, __base) as *mut AddsValue)
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

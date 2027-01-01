@@ -91,11 +91,10 @@ fn main_0() -> i32 {
                 }
             } == 0)
         );
-        let mut fd: i32 = libcc2rs::c_openat(
-            ::libc::AT_FDCWD,
+        let mut fd: i32 = libcc2rs::c_open(
             (Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")),
             (::libc::O_RDONLY),
-            &Box::<[VaArg]>::from([]),
+            Box::<[VaArg]>::from([]),
         );
         assert!((fd >= 0));
         assert!((FdRegistry::close((fd)) == 0));

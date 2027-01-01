@@ -135,13 +135,15 @@ pub fn c_munmap(address: AnyPtr, size: usize) -> i32 {
 }
 
 /// A mapping that grows moves to new memory.
+// Pointers to variadic functions take the further arguments in a box.
 #[cfg(target_os = "linux")]
+#[allow(clippy::boxed_local)]
 pub fn c_mremap(
     address: AnyPtr,
     old_size: usize,
     new_size: usize,
     flags: i32,
-    _va: &[crate::VaArg],
+    _va: Box<[crate::VaArg]>,
 ) -> AnyPtr {
     let fail = |error: i32| {
         cpp2rust_errno().write(error);

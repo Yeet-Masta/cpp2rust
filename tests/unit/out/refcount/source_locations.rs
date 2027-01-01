@@ -108,7 +108,7 @@ impl Entry_ {
     }
 }
 libcc2rs::shared_static!(
-    pub static entries_0: Value<CxxVector<Entry_>> = {
+    pub static entries_1: Value<CxxVector<Entry_>> = {
         let __static: Value<CxxVector<Entry_>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<Entry_>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -117,18 +117,18 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                entries_0.with(Value::clone).as_pointer(),
+                entries_1.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn note_1(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
+pub fn note_2(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
     let v = v.const_cast();
     {
         temporary!(__tmp_0: Value<Entry_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (entries_0.with(|v| v.as_pointer())).bind_lvalue(),
+            (entries_1.with(|v| v.as_pointer())).bind_lvalue(),
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new(Entry_ {
                     text: (v.read())
@@ -144,12 +144,12 @@ pub fn note_1(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
         )
     };
 }
-pub fn note_2(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
+pub fn note_3(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
     let v = v.const_cast();
     {
         temporary!(__tmp_1: Value<Entry_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back(
-            (entries_0.with(|v| v.as_pointer())).bind_lvalue(),
+            (entries_1.with(|v| v.as_pointer())).bind_lvalue(),
             (temporary!(
                 __tmp_1 = Rc::new(RefCell::new(Entry_ {
                     text: libcc2rs::format_c(b"%f", &[VaArg::Double((v.read()) as f64)])
@@ -164,13 +164,13 @@ pub fn note_2(v: LvalueRef<Const<f64>>, mut l: std_source_location) {
         )
     };
 }
-pub fn line_of_3(mut l: i32) -> i32 {
+pub fn line_of_4(mut l: i32) -> i32 {
     return l;
 }
-pub fn caller_4(mut f: Ptr<i8>) -> Ptr<i8> {
+pub fn caller_5(mut f: Ptr<i8>) -> Ptr<i8> {
     return f;
 }
-pub fn file_5(mut f: Ptr<i8>) -> Ptr<i8> {
+pub fn file_6(mut f: Ptr<i8>) -> Ptr<i8> {
     let mut s: Ptr<i8> = {
         let __t = (('/' as i8) as i32) as i8;
         match (f)
@@ -330,7 +330,7 @@ impl Error {
         field!(this, l_).write({ (*_a0.upgrade().deref()).l_.clone() });
     }
 }
-pub fn fails_6() {
+pub fn fails_7() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<Error as ZeroInitialization>::zero_init());
@@ -371,7 +371,7 @@ pub fn fails_6() {
     );
 }
 libcc2rs::shared_static!(
-    pub static global_7: Value<std_source_location> = {
+    pub static global_8: Value<std_source_location> = {
         temporary!(__tmp_6: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Rc::new(RefCell::new(
             ({
@@ -399,7 +399,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_8: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_7 = Rc::new(RefCell::new(1)));
-            note_1(
+            note_2(
                 LvalueRef::bind(__tmp_7.as_pointer()),
                 ({
                     std_source_location::current(
@@ -427,7 +427,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_10: Value<std_source_location___impl > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     ({
                         temporary!(__tmp_9 = Rc::new(RefCell::new(((i as f64) * 2.5_f64))));
-                        note_2(
+                        note_3(
                             LvalueRef::bind(__tmp_9.as_pointer()),
                             ({
                                 std_source_location::current(
@@ -455,10 +455,10 @@ fn main_0() -> i32 {
     }
     {
         let __begin1: Value<RandomAccessIterator<Entry_>> = Rc::new(RefCell::new(
-            (*entries_0.with(Value::clone).borrow()).begin(),
+            (*entries_1.with(Value::clone).borrow()).begin(),
         ));
         let __end1: Value<RandomAccessIterator<Entry_>> =
-            Rc::new(RefCell::new((*entries_0.with(Value::clone).borrow()).end()));
+            Rc::new(RefCell::new((*entries_1.with(Value::clone).borrow()).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -475,10 +475,10 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%d %d %s %s\n",
-        ({ line_of_3((58_u32 as i32),) }),
-        ({ line_of_3(3,) }),
-        ({ caller_4(Ptr::<i8>::from_string_literal(b"main"),) }),
-        ({ file_5(Ptr::<i8>::from_string_literal(b"source_locations.cpp"),) })
+        ({ line_of_4((58_u32 as i32),) }),
+        ({ line_of_4(3,) }),
+        ({ caller_5(Ptr::<i8>::from_string_literal(b"main"),) }),
+        ({ file_6(Ptr::<i8>::from_string_literal(b"source_locations.cpp"),) })
     );
     printf!(b"%d\n", 59_u32);
     object!(t, Tracked::constructor_1());
@@ -496,7 +496,7 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", a.line);
     match ::libcc2rs::catch::<()>(&["5Error"], || {
-        ({ fails_6() });
+        ({ fails_7() });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -538,7 +538,7 @@ fn main_0() -> i32 {
     printf!(
         b"%u %u\n",
         ({ std_source_location::line(LvalueRef::bind(c.as_pointer()),) }),
-        ({ std_source_location::line(LvalueRef::bind(global_7.with(|v| v.as_pointer())),) })
+        ({ std_source_location::line(LvalueRef::bind(global_8.with(|v| v.as_pointer())),) })
     );
     let copy: Value<std_source_location> = Rc::new(RefCell::new((*c.borrow()).clone()));
     (*copy.borrow_mut()) = (*none.borrow()).clone();
@@ -589,6 +589,6 @@ impl Constructor<(RvalueRef<Self>,)> for Entry_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = entries_0.with(|_| ());
-    let _ = global_7.with(|_| ());
+    let _ = entries_1.with(|_| ());
+    let _ = global_8.with(|_| ());
 }

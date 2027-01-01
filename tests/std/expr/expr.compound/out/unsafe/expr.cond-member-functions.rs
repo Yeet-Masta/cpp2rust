@@ -33,50 +33,6 @@ pub struct p7_4_base_and_derived_pointer_to_member_InheritsValue {
     pub __base_1: p7_4_base_and_derived_pointer_to_member_DeclaresValue,
     pub own: i32,
 }
-impl Upcast<p7_4_base_and_derived_pointer_to_member_Precedes>
-    for p7_4_base_and_derived_pointer_to_member_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p7_4_base_and_derived_pointer_to_member_InheritsValue,
-    ) -> *mut p7_4_base_and_derived_pointer_to_member_Precedes {
-        (base_ptr!(__p, __base) as *mut p7_4_base_and_derived_pointer_to_member_Precedes)
-    }
-}
-impl Downcast<p7_4_base_and_derived_pointer_to_member_InheritsValue>
-    for p7_4_base_and_derived_pointer_to_member_Precedes
-{
-    unsafe fn downcast(
-        __p: *mut p7_4_base_and_derived_pointer_to_member_Precedes,
-    ) -> *mut p7_4_base_and_derived_pointer_to_member_InheritsValue {
-        (derived_ptr!(
-            __p,
-            p7_4_base_and_derived_pointer_to_member_InheritsValue,
-            __base
-        ) as *mut p7_4_base_and_derived_pointer_to_member_InheritsValue)
-    }
-}
-impl Upcast<p7_4_base_and_derived_pointer_to_member_DeclaresValue>
-    for p7_4_base_and_derived_pointer_to_member_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p7_4_base_and_derived_pointer_to_member_InheritsValue,
-    ) -> *mut p7_4_base_and_derived_pointer_to_member_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p7_4_base_and_derived_pointer_to_member_DeclaresValue)
-    }
-}
-impl Downcast<p7_4_base_and_derived_pointer_to_member_InheritsValue>
-    for p7_4_base_and_derived_pointer_to_member_DeclaresValue
-{
-    unsafe fn downcast(
-        __p: *mut p7_4_base_and_derived_pointer_to_member_DeclaresValue,
-    ) -> *mut p7_4_base_and_derived_pointer_to_member_InheritsValue {
-        (derived_ptr!(
-            __p,
-            p7_4_base_and_derived_pointer_to_member_InheritsValue,
-            __base_1
-        ) as *mut p7_4_base_and_derived_pointer_to_member_InheritsValue)
-    }
-}
 pub unsafe fn test_0() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p7_4_base_and_derived_pointer_to_member_DeclaresValue,

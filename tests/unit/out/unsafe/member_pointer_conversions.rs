@@ -362,18 +362,6 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_int__Base_ref__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_base_int__Base_ref__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_base_int__Base_ref__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_int__Base_ref__int_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
@@ -528,40 +516,6 @@ impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
         ))
     }
 }
-impl Upcast<std___cpp2rust_callable_base_int__Base_ref__int_>
-    for std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_,
-    ) -> *mut std___cpp2rust_callable_base_int__Base_ref__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__Base_ref__int_)
-    }
-}
-impl Downcast<std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_>
-    for std___cpp2rust_callable_base_int__Base_ref__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_int__Base_ref__int_,
-    ) -> *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_,
-            __base
-        ) as *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__Base_ref__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_ {
     unsafe fn delete_virtual(
         __p: *mut std___cpp2rust_callable_int__Base_ptr__int___int__Base_ref__int_,
@@ -709,53 +663,6 @@ pub struct std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placehol
     pub __base: std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__,
     pub element: *mut Derived,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__>
-    for std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__,
-    ) -> *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__>
-    for std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__,
-    ) -> *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__,
-            __base
-        )
-            as *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__,
-            __base.__base
-        )
-            as *mut std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__Derived_ptr__std___cpp2rust_placeholder_1__ {}
 impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
     pub unsafe fn constructor_2_1(
@@ -776,28 +683,6 @@ impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
 pub struct std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: std___cpp2rust_placeholder_1_,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__ {}
 #[repr(C)]
@@ -1160,16 +1045,6 @@ impl Base {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Base {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Base) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
         let __p = (__p as *mut Base);
@@ -1268,36 +1143,6 @@ impl Derived {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Derived), __base_1) as *mut Base)),
             __a0,
         )
-    }
-}
-impl Upcast<Other> for Derived {
-    unsafe fn upcast(__p: *mut Derived) -> *mut Other {
-        (base_ptr!(__p, __base) as *mut Other)
-    }
-}
-impl Downcast<Derived> for Other {
-    unsafe fn downcast(__p: *mut Other) -> *mut Derived {
-        (derived_ptr!(__p, Derived, __base) as *mut Derived)
-    }
-}
-impl Upcast<Base> for Derived {
-    unsafe fn upcast(__p: *mut Derived) -> *mut Base {
-        (base_ptr!(__p, __base_1) as *mut Base)
-    }
-}
-impl Downcast<Derived> for Base {
-    unsafe fn downcast(__p: *mut Base) -> *mut Derived {
-        (derived_ptr!(__p, Derived, __base_1) as *mut Derived)
-    }
-}
-impl Polymorphic for Derived {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Derived) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base_1) as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Derived {

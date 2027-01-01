@@ -84,16 +84,6 @@ pub struct D {
     #[byte_size(4)]
     pub __base: B,
 }
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
 pub fn rb_0(mut b: Ptr<B>) -> Ptr<B> {
     printf!(b"r ");
     return b;
@@ -293,17 +283,6 @@ impl V {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for V {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<V>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl V {
     pub fn f(this: LvalueRef<Self>, i: ParameterObject<I>, k: LvalueRef<Const<i32>>) -> i32 {
         let i = i.as_pointer();
@@ -375,27 +354,6 @@ impl W {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<V> for W {
-    fn upcast(__p: Ptr<W>) -> Ptr<V> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<W> for V {
-    fn downcast(__p: Ptr<V>) -> Ptr<W> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<W>(offset_of_field!(W, __base)))
-    }
-}
-impl Polymorphic for W {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<W>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl W {

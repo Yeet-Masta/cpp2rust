@@ -314,11 +314,10 @@ pub fn globs_4() {
     if !(!(libcc2rs::c_mkdtemp((dir.decay()))).is_null()) {
         return;
     }
-    let mut d: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut d: i32 = libcc2rs::c_open(
         (dir.decay()),
         (::libc::O_RDONLY | 65536),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     let mut names: [Ptr<i8>; 3] = [
         Ptr::<i8>::from_string_literal(b"b.c"),
@@ -334,7 +333,7 @@ pub fn globs_4() {
                         (d),
                         ((names[(i) as usize]).clone()),
                         (::libc::O_CREAT | ::libc::O_WRONLY),
-                        &Box::<[VaArg]>::from([(420).into()]),
+                        Box::<[VaArg]>::from([(420).into()]),
                     )),
                 );
             }

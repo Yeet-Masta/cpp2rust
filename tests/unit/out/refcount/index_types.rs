@@ -116,7 +116,7 @@ impl A {
     }
 }
 libcc2rs::shared_static!(
-    pub static a_1: Value<A> = {
+    pub static a_2: Value<A> = {
         let __static: Value<A> = Rc::new(RefCell::new({
             let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             A::constructor_1(__v.as_pointer());
@@ -124,7 +124,7 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                a_1.with(Value::clone).as_pointer(),
+                a_2.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -140,18 +140,18 @@ impl P {
     pub fn constructor_1(this: Ptr<Self>) {
         printf!(
             b"%d\n",
-            ({ A::f(LvalueRef::bind(a_1.with(|v| v.as_pointer())), 1_u64,) })
+            ({ A::f(LvalueRef::bind(a_2.with(|v| v.as_pointer())), 1_u64,) })
         );
     }
 }
 libcc2rs::shared_static!(
-    pub static p_2: Value<P> = Rc::new(RefCell::new({
+    pub static p_3: Value<P> = Rc::new(RefCell::new({
         let __v: Value<P> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         P::constructor_1(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 pub fn __cpp2rust_init_globals() {
-    let _ = a_1.with(|_| ());
-    let _ = p_2.with(|_| ());
+    let _ = a_2.with(|_| ());
+    let _ = p_3.with(|_| ());
 }

@@ -529,53 +529,6 @@ pub struct std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delet
     pub __base: std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___,
     pub value: *mut N,
 }
-impl Upcast<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___,
-    ) -> *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___,
-    ) -> *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___,
-            __base
-        )
-            as *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___)
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2_>
-    for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___,
-    ) -> *mut std___cpp2rust_alternatives_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_alternatives_2_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2_,
-    ) -> *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___,
-            __base.__base
-        )
-            as *mut std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___)
-    }
-}
 impl std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -593,28 +546,6 @@ impl Default for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default
 pub struct std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
     pub __base: std___cpp2rust_alternatives_2_,
     pub value: *mut std_unique_ptr_M__std_default_delete_M__,
-}
-impl Upcast<std___cpp2rust_alternatives_2_>
-    for std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___,
-    ) -> *mut std___cpp2rust_alternatives_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_alternatives_2_)
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_alternatives_2_,
-    ) -> *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___,
-            __base
-        ) as *mut std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___)
-    }
 }
 impl std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
     pub unsafe fn constructor_1(this: *mut Self) {

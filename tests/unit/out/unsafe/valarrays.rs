@@ -1628,20 +1628,6 @@ impl std_cpp2rust_selection_int__std_slice_ {}
 pub struct std_slice_array_bool_ {
     pub __base: std_cpp2rust_selection_bool__std_slice_,
 }
-impl Upcast<std_cpp2rust_selection_bool__std_slice_> for std_slice_array_bool_ {
-    unsafe fn upcast(
-        __p: *mut std_slice_array_bool_,
-    ) -> *mut std_cpp2rust_selection_bool__std_slice_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_bool__std_slice_)
-    }
-}
-impl Downcast<std_slice_array_bool_> for std_cpp2rust_selection_bool__std_slice_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_bool__std_slice_,
-    ) -> *mut std_slice_array_bool_ {
-        (derived_ptr!(__p, std_slice_array_bool_, __base) as *mut std_slice_array_bool_)
-    }
-}
 impl std_slice_array_bool_ {}
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1660,21 +1646,6 @@ impl std_slice_array_bool_ {}
 pub struct std_slice_array_unsigned_long_ {
     pub __base: std_cpp2rust_selection_unsigned_long__std_slice_,
 }
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_slice_> for std_slice_array_unsigned_long_ {
-    unsafe fn upcast(
-        __p: *mut std_slice_array_unsigned_long_,
-    ) -> *mut std_cpp2rust_selection_unsigned_long__std_slice_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_unsigned_long__std_slice_)
-    }
-}
-impl Downcast<std_slice_array_unsigned_long_> for std_cpp2rust_selection_unsigned_long__std_slice_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_unsigned_long__std_slice_,
-    ) -> *mut std_slice_array_unsigned_long_ {
-        (derived_ptr!(__p, std_slice_array_unsigned_long_, __base)
-            as *mut std_slice_array_unsigned_long_)
-    }
-}
 impl std_slice_array_unsigned_long_ {}
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1692,20 +1663,6 @@ impl std_slice_array_unsigned_long_ {}
 )]
 pub struct std_slice_array_double_ {
     pub __base: std_cpp2rust_selection_double__std_slice_,
-}
-impl Upcast<std_cpp2rust_selection_double__std_slice_> for std_slice_array_double_ {
-    unsafe fn upcast(
-        __p: *mut std_slice_array_double_,
-    ) -> *mut std_cpp2rust_selection_double__std_slice_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_double__std_slice_)
-    }
-}
-impl Downcast<std_slice_array_double_> for std_cpp2rust_selection_double__std_slice_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_double__std_slice_,
-    ) -> *mut std_slice_array_double_ {
-        (derived_ptr!(__p, std_slice_array_double_, __base) as *mut std_slice_array_double_)
-    }
 }
 impl std_slice_array_double_ {
     pub unsafe fn constructor_1(
@@ -1758,20 +1715,6 @@ impl std_slice_array_double_ {
 pub struct std_slice_array_int_ {
     pub __base: std_cpp2rust_selection_int__std_slice_,
 }
-impl Upcast<std_cpp2rust_selection_int__std_slice_> for std_slice_array_int_ {
-    unsafe fn upcast(
-        __p: *mut std_slice_array_int_,
-    ) -> *mut std_cpp2rust_selection_int__std_slice_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_int__std_slice_)
-    }
-}
-impl Downcast<std_slice_array_int_> for std_cpp2rust_selection_int__std_slice_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_int__std_slice_,
-    ) -> *mut std_slice_array_int_ {
-        (derived_ptr!(__p, std_slice_array_int_, __base) as *mut std_slice_array_int_)
-    }
-}
 impl std_slice_array_int_ {}
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1779,20 +1722,6 @@ impl std_slice_array_int_ {}
 #[derive(CppRecord, Destructible)]
 pub struct std_gslice_array_bool_ {
     pub __base: std_cpp2rust_selection_bool__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_bool__std_cpp2rust_indices_> for std_gslice_array_bool_ {
-    unsafe fn upcast(
-        __p: *mut std_gslice_array_bool_,
-    ) -> *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_gslice_array_bool_> for std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_,
-    ) -> *mut std_gslice_array_bool_ {
-        (derived_ptr!(__p, std_gslice_array_bool_, __base) as *mut std_gslice_array_bool_)
-    }
 }
 impl std_gslice_array_bool_ {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_gslice_array_bool_>>) {
@@ -1809,25 +1738,6 @@ impl std_gslice_array_bool_ {
 #[derive(CppRecord, Destructible)]
 pub struct std_gslice_array_unsigned_long_ {
     pub __base: std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>
-    for std_gslice_array_unsigned_long_
-{
-    unsafe fn upcast(
-        __p: *mut std_gslice_array_unsigned_long_,
-    ) -> *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_gslice_array_unsigned_long_>
-    for std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_
-{
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-    ) -> *mut std_gslice_array_unsigned_long_ {
-        (derived_ptr!(__p, std_gslice_array_unsigned_long_, __base)
-            as *mut std_gslice_array_unsigned_long_)
-    }
 }
 impl std_gslice_array_unsigned_long_ {
     pub unsafe fn constructor_2(
@@ -1848,20 +1758,6 @@ impl std_gslice_array_unsigned_long_ {
 pub struct std_gslice_array_double_ {
     pub __base: std_cpp2rust_selection_double__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_double__std_cpp2rust_indices_> for std_gslice_array_double_ {
-    unsafe fn upcast(
-        __p: *mut std_gslice_array_double_,
-    ) -> *mut std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_double__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_gslice_array_double_> for std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_double__std_cpp2rust_indices_,
-    ) -> *mut std_gslice_array_double_ {
-        (derived_ptr!(__p, std_gslice_array_double_, __base) as *mut std_gslice_array_double_)
-    }
-}
 impl std_gslice_array_double_ {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_gslice_array_double_>>) {
         let _a0 = (_a0.as_ptr() as *const std_gslice_array_double_);
@@ -1877,20 +1773,6 @@ impl std_gslice_array_double_ {
 #[derive(CppRecord, Destructible)]
 pub struct std_gslice_array_int_ {
     pub __base: std_cpp2rust_selection_int__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_int__std_cpp2rust_indices_> for std_gslice_array_int_ {
-    unsafe fn upcast(
-        __p: *mut std_gslice_array_int_,
-    ) -> *mut std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_int__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_gslice_array_int_> for std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_int__std_cpp2rust_indices_,
-    ) -> *mut std_gslice_array_int_ {
-        (derived_ptr!(__p, std_gslice_array_int_, __base) as *mut std_gslice_array_int_)
-    }
 }
 impl std_gslice_array_int_ {
     pub unsafe fn constructor_1(
@@ -1928,20 +1810,6 @@ impl std_gslice_array_int_ {
 pub struct std_mask_array_bool_ {
     pub __base: std_cpp2rust_selection_bool__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_bool__std_cpp2rust_indices_> for std_mask_array_bool_ {
-    unsafe fn upcast(
-        __p: *mut std_mask_array_bool_,
-    ) -> *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_mask_array_bool_> for std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_,
-    ) -> *mut std_mask_array_bool_ {
-        (derived_ptr!(__p, std_mask_array_bool_, __base) as *mut std_mask_array_bool_)
-    }
-}
 impl std_mask_array_bool_ {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_mask_array_bool_>>) {
         let _a0 = (_a0.as_ptr() as *const std_mask_array_bool_);
@@ -1957,25 +1825,6 @@ impl std_mask_array_bool_ {
 #[derive(CppRecord, Destructible)]
 pub struct std_mask_array_unsigned_long_ {
     pub __base: std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>
-    for std_mask_array_unsigned_long_
-{
-    unsafe fn upcast(
-        __p: *mut std_mask_array_unsigned_long_,
-    ) -> *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_mask_array_unsigned_long_>
-    for std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_
-{
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-    ) -> *mut std_mask_array_unsigned_long_ {
-        (derived_ptr!(__p, std_mask_array_unsigned_long_, __base)
-            as *mut std_mask_array_unsigned_long_)
-    }
 }
 impl std_mask_array_unsigned_long_ {
     pub unsafe fn constructor_2(
@@ -1996,20 +1845,6 @@ impl std_mask_array_unsigned_long_ {
 pub struct std_mask_array_double_ {
     pub __base: std_cpp2rust_selection_double__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_double__std_cpp2rust_indices_> for std_mask_array_double_ {
-    unsafe fn upcast(
-        __p: *mut std_mask_array_double_,
-    ) -> *mut std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_double__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_mask_array_double_> for std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_double__std_cpp2rust_indices_,
-    ) -> *mut std_mask_array_double_ {
-        (derived_ptr!(__p, std_mask_array_double_, __base) as *mut std_mask_array_double_)
-    }
-}
 impl std_mask_array_double_ {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_mask_array_double_>>) {
         let _a0 = (_a0.as_ptr() as *const std_mask_array_double_);
@@ -2025,20 +1860,6 @@ impl std_mask_array_double_ {
 #[derive(CppRecord, Destructible)]
 pub struct std_mask_array_int_ {
     pub __base: std_cpp2rust_selection_int__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_int__std_cpp2rust_indices_> for std_mask_array_int_ {
-    unsafe fn upcast(
-        __p: *mut std_mask_array_int_,
-    ) -> *mut std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_int__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_mask_array_int_> for std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_int__std_cpp2rust_indices_,
-    ) -> *mut std_mask_array_int_ {
-        (derived_ptr!(__p, std_mask_array_int_, __base) as *mut std_mask_array_int_)
-    }
 }
 impl std_mask_array_int_ {
     pub unsafe fn constructor_1(
@@ -2076,20 +1897,6 @@ impl std_mask_array_int_ {
 pub struct std_indirect_array_bool_ {
     pub __base: std_cpp2rust_selection_bool__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_bool__std_cpp2rust_indices_> for std_indirect_array_bool_ {
-    unsafe fn upcast(
-        __p: *mut std_indirect_array_bool_,
-    ) -> *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_indirect_array_bool_> for std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_bool__std_cpp2rust_indices_,
-    ) -> *mut std_indirect_array_bool_ {
-        (derived_ptr!(__p, std_indirect_array_bool_, __base) as *mut std_indirect_array_bool_)
-    }
-}
 impl std_indirect_array_bool_ {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_indirect_array_bool_>>) {
         let _a0 = (_a0.as_ptr() as *const std_indirect_array_bool_);
@@ -2105,25 +1912,6 @@ impl std_indirect_array_bool_ {
 #[derive(CppRecord, Destructible)]
 pub struct std_indirect_array_unsigned_long_ {
     pub __base: std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>
-    for std_indirect_array_unsigned_long_
-{
-    unsafe fn upcast(
-        __p: *mut std_indirect_array_unsigned_long_,
-    ) -> *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_indirect_array_unsigned_long_>
-    for std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_
-{
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-    ) -> *mut std_indirect_array_unsigned_long_ {
-        (derived_ptr!(__p, std_indirect_array_unsigned_long_, __base)
-            as *mut std_indirect_array_unsigned_long_)
-    }
 }
 impl std_indirect_array_unsigned_long_ {
     pub unsafe fn constructor_2(
@@ -2144,20 +1932,6 @@ impl std_indirect_array_unsigned_long_ {
 pub struct std_indirect_array_double_ {
     pub __base: std_cpp2rust_selection_double__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_double__std_cpp2rust_indices_> for std_indirect_array_double_ {
-    unsafe fn upcast(
-        __p: *mut std_indirect_array_double_,
-    ) -> *mut std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_double__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_indirect_array_double_> for std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_double__std_cpp2rust_indices_,
-    ) -> *mut std_indirect_array_double_ {
-        (derived_ptr!(__p, std_indirect_array_double_, __base) as *mut std_indirect_array_double_)
-    }
-}
 impl std_indirect_array_double_ {
     pub unsafe fn constructor_2(
         this: *mut Self,
@@ -2176,20 +1950,6 @@ impl std_indirect_array_double_ {
 #[derive(CppRecord, Destructible)]
 pub struct std_indirect_array_int_ {
     pub __base: std_cpp2rust_selection_int__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_int__std_cpp2rust_indices_> for std_indirect_array_int_ {
-    unsafe fn upcast(
-        __p: *mut std_indirect_array_int_,
-    ) -> *mut std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-        (base_ptr!(__p, __base) as *mut std_cpp2rust_selection_int__std_cpp2rust_indices_)
-    }
-}
-impl Downcast<std_indirect_array_int_> for std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-    unsafe fn downcast(
-        __p: *mut std_cpp2rust_selection_int__std_cpp2rust_indices_,
-    ) -> *mut std_indirect_array_int_ {
-        (derived_ptr!(__p, std_indirect_array_int_, __base) as *mut std_indirect_array_int_)
-    }
 }
 impl std_indirect_array_int_ {
     pub unsafe fn constructor_1(

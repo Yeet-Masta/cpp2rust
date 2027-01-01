@@ -53,16 +53,6 @@ impl B {
         __f(this)
     }
 }
-impl Polymorphic for B {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut B) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl B {
     unsafe fn delete_virtual(__p: *mut B) {
         let __p = (__p as *mut B);
@@ -154,26 +144,6 @@ impl D {
         ))
     }
 }
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
-impl Polymorphic for D {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut D) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl D {
     unsafe fn delete_virtual(__p: *mut D) {
         let __p = (base_ptr!(__p, __base) as *mut B);
@@ -260,36 +230,6 @@ impl E {
         B::f_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *mut E), __base.__base) as *mut B),
         ))
-    }
-}
-impl Upcast<D> for E {
-    unsafe fn upcast(__p: *mut E) -> *mut D {
-        (base_ptr!(__p, __base) as *mut D)
-    }
-}
-impl Downcast<E> for D {
-    unsafe fn downcast(__p: *mut D) -> *mut E {
-        (derived_ptr!(__p, E, __base) as *mut E)
-    }
-}
-impl Upcast<B> for E {
-    unsafe fn upcast(__p: *mut E) -> *mut B {
-        (base_ptr!(__p, __base.__base) as *mut B)
-    }
-}
-impl Downcast<E> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut E {
-        (derived_ptr!(__p, E, __base.__base) as *mut E)
-    }
-}
-impl Polymorphic for E {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut E) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl E {

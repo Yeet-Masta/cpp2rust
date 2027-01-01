@@ -319,24 +319,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Versi
     #[byte_size(12)]
     pub value: (Value<table29_member_operator_Version>, Value<i32>),
 }
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>
-    for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_table29_member_operator_Version__int__, __base)))
-    }
-}
 pub fn __cpp2rust_tree_next_9(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
@@ -770,8 +752,6 @@ impl std_map_table29_member_operator_Version__int__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ , }
-impl Upcast<std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_> for std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ {  fn upcast(__p: Ptr< std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ > ) -> Ptr< std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___> for std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_ > ) -> Ptr< std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___>(offset_of_field!(std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___, __base))) } }
 impl std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ { pub  fn constructor_1(this: Ptr<Self>, ) { std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::constructor_1(field_ptr!(this, __base)) ;
 } pub fn operator_index_3 ( this: LvalueRef<Self> , key: LvalueRef<Const<table29_member_operator_Version >>, ) -> LvalueRef<i32 > { let this = this.as_pointer(); let key = key.const_cast(); return LvalueRef ::bind ( { temporary!(__tmp_4: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_table29_member_operator_Version__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(((*((*temporary!(__tmp_4, ( { std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___::try_emplace_8 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_map_table29_member_operator_Version__int__std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int___ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_tree_table29_member_operator_Version__std_pair_const_table29_member_operator_Version__int___std___cpp2rust_key_of_map_table29_member_operator_Version__int___std_less_table29_member_operator_Version___std_allocator_std_pair_const_table29_member_operator_Version__int____true_::constructor_10(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;

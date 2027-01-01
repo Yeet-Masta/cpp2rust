@@ -211,19 +211,6 @@ impl std___cpp2rust_callable_base_int__Base_ref__int_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_int__Base_ref__int_ {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___cpp2rust_callable_base_int__Base_ref__int_>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_callable_base_int__Base_ref__int_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_base_int__Base_ref__int_>) {
         let __p = __p.clone();
@@ -355,37 +342,6 @@ impl std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
         std___cpp2rust_callable_base_int__Base_ref__int_::type__virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_int__Base_ref__int_>
-    for std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_>,
-    ) -> Ptr<std___cpp2rust_callable_base_int__Base_ref__int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_>
-    for std___cpp2rust_callable_base_int__Base_ref__int_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_int__Base_ref__int_>,
-    ) -> Ptr<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_>(offset_of_field!(std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_, __base)))
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
@@ -521,17 +477,6 @@ impl Base {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Base {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Base>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Base {
     fn delete_virtual(__p: Ptr<Base>) {
         let __p = __p.clone();
@@ -608,27 +553,6 @@ impl D1 {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<Base> for D1 {
-    fn upcast(__p: Ptr<D1>) -> Ptr<Base> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D1> for Base {
-    fn downcast(__p: Ptr<Base>) -> Ptr<D1> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D1>(offset_of_field!(D1, __base)))
-    }
-}
-impl Polymorphic for D1 {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<D1>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl D1 {
@@ -726,27 +650,6 @@ impl D2 {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<Base> for D2 {
-    fn upcast(__p: Ptr<D2>) -> Ptr<Base> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D2> for Base {
-    fn downcast(__p: Ptr<Base>) -> Ptr<D2> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D2>(offset_of_field!(D2, __base)))
-    }
-}
-impl Polymorphic for D2 {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<D2>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl D2 {

@@ -60,16 +60,6 @@ pub struct D {
     pub __base: V,
     pub z: i32,
 }
-impl Upcast<V> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut V {
-        (base_ptr!(__p, __base) as *mut V)
-    }
-}
-impl Downcast<D> for V {
-    unsafe fn downcast(__p: *mut V) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
 impl D {
     pub unsafe fn constructor_1(this: *mut Self) {
         V::constructor_1(&raw mut (*this).__base);

@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -478,29 +467,6 @@ impl std_runtime_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_runtime_error {
     fn delete_virtual(__p: Ptr<std_runtime_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -705,17 +671,6 @@ impl std_error_category {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for std_error_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_error_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_error_category {
     fn delete_virtual(__p: Ptr<std_error_category>) {
         let __p = __p.clone();
@@ -754,7 +709,7 @@ impl std_error_category {
 }
 impl std_error_condition {
     pub fn constructor_3_1(this: Ptr<Self>, mut e: std_errc) {
-        this.write(({ make_error_condition_10(e) }));
+        this.write(({ make_error_condition_11(e) }));
     }
 }
 #[derive(TypeTraits)]
@@ -799,7 +754,7 @@ impl std_error_condition {
             std_error_condition::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ generic_category_11() }).const_cast()),
+                LvalueRef::bind(({ generic_category_12() }).const_cast()),
             )
         });
     }
@@ -832,14 +787,14 @@ impl Default for std_error_condition {
         {
             std_error_condition {
                 value_: 0,
-                category_: (({ generic_category_11() }).const_cast()),
+                category_: (({ generic_category_12() }).const_cast()),
             }
         }
     }
 }
 impl std_error_code {
     pub fn constructor_3_1(this: Ptr<Self>, mut e: my) {
-        this.write(({ make_error_code_12(e) }));
+        this.write(({ make_error_code_13(e) }));
     }
 }
 #[derive(TypeTraits)]
@@ -884,7 +839,7 @@ impl std_error_code {
             std_error_code::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ system_category_13() }).const_cast()),
+                LvalueRef::bind(({ system_category_14() }).const_cast()),
             )
         });
     }
@@ -928,7 +883,7 @@ impl std_error_code {
         let this = this.as_pointer();
         return LvalueRef::bind(
             ({
-                let __rhs = ({ make_error_code_12(e) });
+                let __rhs = ({ make_error_code_13(e) });
                 this.write(__rhs);
                 this
             })
@@ -941,35 +896,35 @@ impl Default for std_error_code {
         {
             std_error_code {
                 value_: 0,
-                category_: (({ system_category_13() }).const_cast()),
+                category_: (({ system_category_14() }).const_cast()),
             }
         }
     }
 }
-pub fn make_error_code_14(mut e: std_errc) -> std_error_code {
+pub fn make_error_code_15(mut e: std_errc) -> std_error_code {
     return {
         let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_code::constructor_2(
             __v.as_pointer(),
             (e as i32),
-            LvalueRef::bind(({ generic_category_11() }).const_cast()),
+            LvalueRef::bind(({ generic_category_12() }).const_cast()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn make_error_condition_10(mut e: std_errc) -> std_error_condition {
+pub fn make_error_condition_11(mut e: std_errc) -> std_error_condition {
     return {
         let __v: Value<std_error_condition> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_condition::constructor_2(
             __v.as_pointer(),
             (e as i32),
-            LvalueRef::bind(({ generic_category_11() }).const_cast()),
+            LvalueRef::bind(({ generic_category_12() }).const_cast()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_eq_15(
+pub fn operator_eq_16(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_code>>,
 ) -> bool {
@@ -988,7 +943,7 @@ pub fn operator_eq_15(
         ({ std_error_code::value(LvalueRef::bind((b).clone())) })
     });
 }
-pub fn operator_eq_16(
+pub fn operator_eq_17(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -1007,7 +962,7 @@ pub fn operator_eq_16(
         ({ std_error_condition::value(LvalueRef::bind((b).clone())) })
     });
 }
-pub fn operator_eq_17(
+pub fn operator_eq_18(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -1097,7 +1052,7 @@ impl std_error_category {
                         })
                     ))
                 );
-                operator_eq_16(
+                operator_eq_17(
                     LvalueRef::bind(__tmp_2.as_pointer()),
                     LvalueRef::bind((condition).clone()),
                 )
@@ -1213,32 +1168,6 @@ impl std___cpp2rust_generic_category {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_generic_category {
-    fn upcast(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_generic_category> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_generic_category> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
-                std___cpp2rust_generic_category,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___cpp2rust_generic_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_generic_category {
@@ -1382,32 +1311,6 @@ impl std___cpp2rust_system_category {
         )
     }
 }
-impl Upcast<std_error_category> for std___cpp2rust_system_category {
-    fn upcast(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_system_category> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_system_category> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
-                std___cpp2rust_system_category,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___cpp2rust_system_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_system_category {
     fn delete_virtual(__p: Ptr<std___cpp2rust_system_category>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -1448,7 +1351,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 __v.as_pointer(),
                 code,
-                LvalueRef::bind(({ generic_category_11() }).const_cast()),
+                LvalueRef::bind(({ generic_category_12() }).const_cast()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -1459,15 +1362,15 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub fn generic_category_11() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_18.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_18.with(|v| v.as_pointer()), __base));
-}
-pub fn system_category_13() -> LvalueRef<Const<std_error_category>> {
+pub fn generic_category_12() -> LvalueRef<Const<std_error_category>> {
     let _ = category_19.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_19.with(|v| v.as_pointer()), __base));
 }
-pub fn operator_shl_20(
+pub fn system_category_14() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_20.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_20.with(|v| v.as_pointer()), __base));
+}
+pub fn operator_shl_21(
     os: LvalueRef<Stream>,
     code: LvalueRef<Const<std_error_code>>,
 ) -> LvalueRef<Stream> {
@@ -1564,42 +1467,6 @@ impl std_system_error {
             ))
         },
     };
-}
-impl Upcast<std_runtime_error> for std_system_error {
-    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_system_error> for std_runtime_error {
-    fn downcast(__p: Ptr<std_runtime_error>) -> Ptr<std_system_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_system_error {
-    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_system_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_system_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_system_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_system_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
 }
 impl std_system_error {
     fn delete_virtual(__p: Ptr<std_system_error>) {
@@ -1839,7 +1706,7 @@ impl std_system_error {
     }
 }
 libcc2rs::shared_static!(
-    static category_18: Value<std___cpp2rust_generic_category> = {
+    static category_19: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1848,14 +1715,14 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_18.with(Value::clone).as_pointer(),
+                category_19.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 libcc2rs::shared_static!(
-    static category_19: Value<std___cpp2rust_system_category> = {
+    static category_20: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1864,7 +1731,7 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_19.with(Value::clone).as_pointer(),
+                category_20.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -2013,32 +1880,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_error_code__int__ {
     #[byte_size(24)]
     pub value: (Value<std_error_code>, Value<i32>),
 }
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_std_error_code__int__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_std_error_code__int__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_error_code__int__>
-    for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_std_error_code__int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_error_code__int__>(
-                offset_of_field!(
-                    std___cpp2rust_tree_node_std_pair_const_std_error_code__int__,
-                    __base
-                ),
-            )
-        })
-    }
-}
-pub fn __cpp2rust_tree_next_21(
+pub fn __cpp2rust_tree_next_22(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if !((field!(link, right).cloned()).is_null()) {
@@ -2059,7 +1901,7 @@ pub fn __cpp2rust_tree_next_21(
         (link).clone()
     };
 }
-pub fn __cpp2rust_tree_previous_22(
+pub fn __cpp2rust_tree_previous_23(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if (field!(link, red).read())
@@ -2082,7 +1924,7 @@ pub fn __cpp2rust_tree_previous_22(
     }
     return parent;
 }
-pub fn __cpp2rust_tree_replace_23(
+pub fn __cpp2rust_tree_replace_24(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut from: Ptr<std___cpp2rust_tree_link>,
     mut to: Ptr<std___cpp2rust_tree_link>,
@@ -2099,7 +1941,7 @@ pub fn __cpp2rust_tree_replace_23(
         field!(to, parent).write((parent).clone());
     }
 }
-pub fn __cpp2rust_tree_rotate_left_24(
+pub fn __cpp2rust_tree_rotate_left_25(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -2108,11 +1950,11 @@ pub fn __cpp2rust_tree_rotate_left_24(
     if !((field!(up, left).cloned()).is_null()) {
         field!(field!(up, left).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_23((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_24((header).clone(), (link).clone(), (up).clone()) });
     field!(up, left).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_rotate_right_25(
+pub fn __cpp2rust_tree_rotate_right_26(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -2121,11 +1963,11 @@ pub fn __cpp2rust_tree_rotate_right_25(
     if !((field!(up, right).cloned()).is_null()) {
         field!(field!(up, right).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_23((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_24((header).clone(), (link).clone(), (up).clone()) });
     field!(up, right).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_insert_26(
+pub fn __cpp2rust_tree_insert_27(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut parent: Ptr<std___cpp2rust_tree_link>,
     mut left: bool,
@@ -2171,22 +2013,22 @@ pub fn __cpp2rust_tree_insert_26(
         }
         if parent_left {
             if ({ (link).clone() } == { field!(parent, right).cloned() }) {
-                ({ __cpp2rust_tree_rotate_left_24((header).clone(), (parent).clone()) });
+                ({ __cpp2rust_tree_rotate_left_25((header).clone(), (parent).clone()) });
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
             }
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
-            ({ __cpp2rust_tree_rotate_right_25((header).clone(), (grandparent).clone()) });
+            ({ __cpp2rust_tree_rotate_right_26((header).clone(), (grandparent).clone()) });
         } else {
             if ({ (link).clone() } == { field!(parent, left).cloned() }) {
-                ({ __cpp2rust_tree_rotate_right_25((header).clone(), (parent).clone()) });
+                ({ __cpp2rust_tree_rotate_right_26((header).clone(), (parent).clone()) });
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
             }
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
-            ({ __cpp2rust_tree_rotate_left_24((header).clone(), (grandparent).clone()) });
+            ({ __cpp2rust_tree_rotate_left_25((header).clone(), (grandparent).clone()) });
         }
     }
     field!(field!(header, parent).cloned(), red).write(false);
@@ -2244,7 +2086,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_> {
         let this = this.as_pointer();
-        let __rhs = ({ __cpp2rust_tree_next_21(field!(this, __link_).cloned()) });
+        let __rhs = ({ __cpp2rust_tree_next_22(field!(this, __link_).cloned()) });
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -2255,7 +2097,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ {
         let this = this.as_pointer();
         let mut old: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ =
             (*this.upgrade().deref()).clone();
-        let __rhs = ({ __cpp2rust_tree_next_21(field!(this, __link_).cloned()) });
+        let __rhs = ({ __cpp2rust_tree_next_22(field!(this, __link_).cloned()) });
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -2305,7 +2147,7 @@ impl IteratorTraits for std___cpp2rust_tree_iterator_std_pair_const_std_error_co
     type Reference = LvalueRef<Const<(Value<std_error_code>, Value<i32>)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_eq_27(
+pub fn operator_eq_28(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_>>,
 ) -> bool {
@@ -2358,7 +2200,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) } ) )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_11: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! ( ( { temporary!(__tmp_11 = Rc::new(RefCell::new(( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) } ) ))); operator_eq_27 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_11.as_pointer() ) , ) } ) ) } { 'for_body: { { temporary!(__tmp_12: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
+'loop_: while { temporary!(__tmp_11: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! ( ( { temporary!(__tmp_11 = Rc::new(RefCell::new(( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) } ) ))); operator_eq_28 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_11.as_pointer() ) , ) } ) ) } { 'for_body: { { temporary!(__tmp_12: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) } ) ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__new_75_struct_std_pair_const_class_std_error_code__int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (( { std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) } ) ).as_pointer() ) , ) } ) , ) } ) } ;
 } std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
@@ -2379,12 +2221,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if ({ (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }) { return parent ;
-} previous = ( { __cpp2rust_tree_previous_22 ( (parent ).clone() , ) } ) ;
+} previous = ( { __cpp2rust_tree_previous_23 ( (parent ).clone() , ) } ) ;
 } return if ( { std_less_std_error_code_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__key ( previous , ) } ) ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_std_error_code__int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ { let this = this.as_pointer(); let mut left : bool = ( ({ (parent ).clone() } == { field!(this , header_).cloned()  }) ) || ( ( { std_less_std_error_code_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (( { std___cpp2rust_key_of_map_std_error_code__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) } ) ).const_cast() ) , LvalueRef ::bind ( (( { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::__key ( (parent ).clone() , ) } ) ).const_cast() ) , ) } ) ) ;
 ;
 ;
-( { __cpp2rust_tree_insert_26 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
+( { __cpp2rust_tree_insert_27 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) } ) ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -2487,8 +2329,6 @@ impl std_map_std_error_code__int__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ , }
-impl Upcast<std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_> for std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ {  fn upcast(__p: Ptr< std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ > ) -> Ptr< std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___> for std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_ > ) -> Ptr< std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___>(offset_of_field!(std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___, __base))) } }
 impl std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___ { pub  fn constructor_1(this: Ptr<Self>, ) { std___cpp2rust_tree_std_error_code__std_pair_const_std_error_code__int___std___cpp2rust_key_of_map_std_error_code__int___std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int____true_::constructor_1(field_ptr!(this, __base)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); } pub fn operator_index_3 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_error_code >>, ) -> LvalueRef<i32 > { let this = this.as_pointer(); let key = key.const_cast(); return LvalueRef ::bind ( { temporary!(__tmp_15: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_14: Value<std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_14 = Rc::new(RefCell::new(((*((*temporary!(__tmp_15, ( { std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___::try_emplace_8 ( LvalueRef::bind(this.clone()) , __tmp_15.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
@@ -2600,27 +2440,6 @@ impl Cat {
         )
     }
 }
-impl Upcast<std_error_category> for Cat {
-    fn upcast(__p: Ptr<Cat>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Cat> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<Cat> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Cat>(offset_of_field!(Cat, __base)))
-    }
-}
-impl Polymorphic for Cat {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Cat>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Cat {
     fn delete_virtual(__p: Ptr<Cat>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -2684,12 +2503,12 @@ impl Cat {
         field!(field!(this, __base), __vptr).write(VPtr::new(&Cat::__VTABLE_0));
     }
 }
-pub fn cat_28() -> LvalueRef<Const<std_error_category>> {
-    let _ = c_29.with(|_| ());
-    return LvalueRef::bind(field_ptr!(c_29.with(|v| v.as_pointer()), __base));
+pub fn cat_29() -> LvalueRef<Const<std_error_category>> {
+    let _ = c_30.with(|_| ());
+    return LvalueRef::bind(field_ptr!(c_30.with(|v| v.as_pointer()), __base));
 }
 libcc2rs::shared_static!(
-    static c_29: Value<Cat> = {
+    static c_30: Value<Cat> = {
         let __static: Value<Cat> = Rc::new(RefCell::new({
             let __v: Value<Cat> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Cat::constructor_1(__v.as_pointer());
@@ -2697,19 +2516,19 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                c_29.with(Value::clone).as_pointer(),
+                c_30.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn make_error_code_12(mut m: my) -> std_error_code {
+pub fn make_error_code_13(mut m: my) -> std_error_code {
     return {
         let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_code::constructor_2(
             __v.as_pointer(),
             (m as i32),
-            LvalueRef::bind(({ cat_28() }).const_cast()),
+            LvalueRef::bind(({ cat_29() }).const_cast()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
@@ -2721,7 +2540,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let e: Value<std_error_code> = Rc::new(RefCell::new(<std_error_code>::default()));
     match (({
-        operator_shl_20(
+        operator_shl_21(
             LvalueRef::bind(
                 match (
                     {
@@ -2762,7 +2581,7 @@ fn main_0() -> i32 {
                             match (
                                 match (
                                     match (({
-                                        operator_shl_20(
+                                        operator_shl_21(
                                             LvalueRef::bind(libcc2rs::cout()),
                                             LvalueRef::bind(e.as_pointer()),
                                         )
@@ -2816,7 +2635,7 @@ fn main_0() -> i32 {
                                             std_errc_invalid_argument
                                         )
                                     );
-                                    operator_eq_17(
+                                    operator_eq_18(
                                         LvalueRef::bind(e.as_pointer()),
                                         LvalueRef::bind(__tmp_31.as_pointer()),
                                     )
@@ -2837,7 +2656,7 @@ fn main_0() -> i32 {
                                         std_errc_io_error
                                     )
                                 );
-                                operator_eq_17(
+                                operator_eq_18(
                                     LvalueRef::bind(e.as_pointer()),
                                     LvalueRef::bind(__tmp_33.as_pointer()),
                                 )
@@ -2855,7 +2674,7 @@ fn main_0() -> i32 {
                                 __tmp_35,
                                 std_error_code::constructor_3_1(__tmp_35.as_pointer(), my_bad)
                             );
-                            operator_eq_15(
+                            operator_eq_16(
                                 LvalueRef::bind(e.as_pointer()),
                                 LvalueRef::bind(__tmp_35.as_pointer()),
                             )
@@ -2873,7 +2692,7 @@ fn main_0() -> i32 {
                             __tmp_37,
                             std_error_code::constructor_3_1(__tmp_37.as_pointer(), my_worse)
                         );
-                        operator_eq_15(
+                        operator_eq_16(
                             LvalueRef::bind(e.as_pointer()),
                             LvalueRef::bind(__tmp_37.as_pointer()),
                         )
@@ -2899,7 +2718,7 @@ fn main_0() -> i32 {
                 std_system_error::constructor_6(
                     __p.clone(),
                     libc::ENOENT,
-                    LvalueRef::bind(({ generic_category_11() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_12() }).const_cast()),
                     Ptr::<i8>::from_string_literal(b"open"),
                 );
                 __p
@@ -2926,7 +2745,7 @@ fn main_0() -> i32 {
                     match (
                         match (
                             match (({
-                                operator_shl_20(
+                                operator_shl_21(
                                     LvalueRef::bind({
                                         {
                                             let mut __tmp_41 = {
@@ -2972,7 +2791,7 @@ fn main_0() -> i32 {
                                             std_errc_no_such_file_or_directory
                                         )
                                     );
-                                    operator_eq_17(
+                                    operator_eq_18(
                                         LvalueRef::bind(
                                             ({
                                                 std_system_error::code(LvalueRef::bind((x).clone()))
@@ -3053,7 +2872,7 @@ fn main_0() -> i32 {
         s,
         std_error_code::constructor_2(
             libc::EAGAIN,
-            LvalueRef::bind(({ system_category_13() }).const_cast())
+            LvalueRef::bind(({ system_category_14() }).const_cast())
         )
     );
     {
@@ -3094,7 +2913,7 @@ fn main_0() -> i32 {
                                     std_errc_resource_unavailable_try_again
                                 )
                             );
-                            operator_eq_17(
+                            operator_eq_18(
                                 LvalueRef::bind(s.as_pointer()),
                                 LvalueRef::bind(__tmp_50.as_pointer()),
                             )
@@ -3187,7 +3006,7 @@ fn main_0() -> i32 {
                         ({
                             temporary!(
                                 __tmp_58 = Rc::new(RefCell::new(
-                                    ({ make_error_code_14(std_errc_io_error,) })
+                                    ({ make_error_code_15(std_errc_io_error,) })
                                 ))
                             );
                             operator_cmp_0(

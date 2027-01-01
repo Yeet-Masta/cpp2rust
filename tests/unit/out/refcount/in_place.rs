@@ -128,17 +128,6 @@ impl std___any_value {
         __f(this)
     }
 }
-impl Polymorphic for std___any_value {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___any_value>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___any_value {
     fn delete_virtual(__p: Ptr<std___any_value>) {
         let __p = __p.clone();
@@ -271,29 +260,6 @@ impl std___any_holder_P_ {
         std___any_value::type__virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std___any_value> for std___any_holder_P_ {
-    fn upcast(__p: Ptr<std___any_holder_P_>) -> Ptr<std___any_value> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___any_holder_P_> for std___any_value {
-    fn downcast(__p: Ptr<std___any_value>) -> Ptr<std___any_holder_P_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___any_holder_P_>(offset_of_field!(std___any_holder_P_, __base))
-        })
-    }
-}
-impl Polymorphic for std___any_holder_P_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___any_holder_P_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___any_holder_P_ {
@@ -750,48 +716,6 @@ pub struct std___cpp2rust_alternatives_0__int__P_ {
     #[byte_size(8)]
     pub value: Ptr<i32>,
 }
-impl Upcast<std___cpp2rust_alternatives_1__P_> for std___cpp2rust_alternatives_0__int__P_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_0__int__P_>,
-    ) -> Ptr<std___cpp2rust_alternatives_1__P_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__P_> for std___cpp2rust_alternatives_1__P_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_1__P_>,
-    ) -> Ptr<std___cpp2rust_alternatives_0__int__P_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_alternatives_0__int__P_>(offset_of_field!(
-                std___cpp2rust_alternatives_0__int__P_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_0__int__P_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_0__int__P_>,
-    ) -> Ptr<std___cpp2rust_alternatives_2_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__P_> for std___cpp2rust_alternatives_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_2_>,
-    ) -> Ptr<std___cpp2rust_alternatives_0__int__P_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_alternatives_1__P_>(offset_of_field!(
-                std___cpp2rust_alternatives_1__P_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_alternatives_0__int__P_>(offset_of_field!(
-                std___cpp2rust_alternatives_0__int__P_,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_alternatives_0__int__P_ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -816,23 +740,6 @@ pub struct std___cpp2rust_alternatives_1__P_ {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<P>,
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_1__P_ {
-    fn upcast(__p: Ptr<std___cpp2rust_alternatives_1__P_>) -> Ptr<std___cpp2rust_alternatives_2_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__P_> for std___cpp2rust_alternatives_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_2_>,
-    ) -> Ptr<std___cpp2rust_alternatives_1__P_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_alternatives_1__P_>(offset_of_field!(
-                std___cpp2rust_alternatives_1__P_,
-                __base
-            ))
-        })
-    }
 }
 impl std___cpp2rust_alternatives_1__P_ {
     pub fn constructor_1(this: Ptr<Self>) {

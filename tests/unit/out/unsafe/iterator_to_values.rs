@@ -117,17 +117,6 @@ pub struct std___cpp2rust_list_node_int_ {
     pub __base: std___cpp2rust_list_link,
     pub value: i32,
 }
-impl Upcast<std___cpp2rust_list_link> for std___cpp2rust_list_node_int_ {
-    unsafe fn upcast(__p: *mut std___cpp2rust_list_node_int_) -> *mut std___cpp2rust_list_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_list_link)
-    }
-}
-impl Downcast<std___cpp2rust_list_node_int_> for std___cpp2rust_list_link {
-    unsafe fn downcast(__p: *mut std___cpp2rust_list_link) -> *mut std___cpp2rust_list_node_int_ {
-        (derived_ptr!(__p, std___cpp2rust_list_node_int_, __base)
-            as *mut std___cpp2rust_list_node_int_)
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

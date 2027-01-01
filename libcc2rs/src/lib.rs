@@ -27,11 +27,10 @@ pub mod __field {
 }
 
 mod hierarchy;
-pub use hierarchy::{
-    Downcast, DowncastUnsafe, Polymorphic, PolymorphicUnsafe, Upcast, UpcastUnsafe,
-};
 
 pub mod c_api;
+mod variadic;
+pub use variadic::*;
 pub(crate) mod cancel;
 pub mod math;
 
@@ -293,7 +292,6 @@ pub mod unsafe_model {
     pub use crate::DestructibleUnsafe as Destructible;
     pub use crate::DivisionAssignmentUnsafe as DivisionAssignment;
     pub use crate::DivisionUnsafe as Division;
-    pub use crate::DowncastUnsafe as Downcast;
     pub use crate::EqualityComparableUnsafe as EqualityComparable;
     pub use crate::EqualityComparableWithUnsafe as EqualityComparableWith;
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
@@ -320,7 +318,6 @@ pub mod unsafe_model {
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerToMemberUnsafe as PointerToMember;
-    pub use crate::PolymorphicUnsafe as Polymorphic;
     pub use crate::PostfixDecrementUnsafe as PostfixDecrement;
     pub use crate::PostfixIncrementUnsafe as PostfixIncrement;
     pub use crate::PredicateUnsafe as Predicate;
@@ -357,7 +354,6 @@ pub mod unsafe_model {
     pub use crate::TriviallyMoveConstructibleUnsafe as TriviallyMoveConstructible;
     pub use crate::UnaryMinusUnsafe as UnaryMinus;
     pub use crate::UnaryPlusUnsafe as UnaryPlus;
-    pub use crate::UpcastUnsafe as Upcast;
     pub use crate::ValueInitializationUnsafe as ValueInitialization;
     pub use crate::VirtualBaseUnsafe as VirtualBase;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
@@ -366,10 +362,16 @@ pub mod unsafe_model {
     pub use crate::assign_unsafe as assign;
     pub use crate::c_aligned_malloc_unsafe as c_aligned_malloc;
     pub use crate::c_calloc_unsafe as c_calloc;
+    pub use crate::c_fcntl_unsafe as c_fcntl;
     pub use crate::c_fread_unsafe as c_fread;
     pub use crate::c_free_unsafe as c_free;
     pub use crate::c_fwrite_unsafe as c_fwrite;
+    pub use crate::c_ioctl_unsafe as c_ioctl;
     pub use crate::c_malloc_unsafe as c_malloc;
+    #[cfg(target_os = "linux")]
+    pub use crate::c_mremap_unsafe as c_mremap;
+    pub use crate::c_open_unsafe as c_open;
+    pub use crate::c_openat_unsafe as c_openat;
     pub use crate::c_realloc_unsafe as c_realloc;
     pub use crate::c_stderr_unsafe as c_stderr;
     pub use crate::c_stdin_unsafe as c_stdin;

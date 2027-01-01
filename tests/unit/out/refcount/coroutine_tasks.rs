@@ -408,7 +408,7 @@ impl Destructible for Tr {
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, n)));
     }
 }
-pub fn words_2(
+pub fn words_3(
     __return: Ptr<Gen_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     v: ParameterObject<CxxVector<Vec<i8>>>,
     p: ParameterObject<Tr>,
@@ -768,7 +768,7 @@ impl Default for Task {
         }
     }
 }
-pub fn leaf_3(mut x: i32) -> Task {
+pub fn leaf_4(mut x: i32) -> Task {
     let __promise = Ptr::alloc(Task_promise_type {
         r: x,
         cont: <std_coroutine_handle_void_>::default(),
@@ -909,7 +909,7 @@ pub fn leaf_3(mut x: i32) -> Task {
     });
     __object
 }
-pub fn mid_4(mut n: i32) -> Task {
+pub fn mid_5(mut n: i32) -> Task {
     let __promise = Ptr::alloc(Task_promise_type {
         r: n,
         cont: <std_coroutine_handle_void_>::default(),
@@ -973,7 +973,7 @@ pub fn mid_4(mut n: i32) -> Task {
 { let mut i : i32 = 0 ;
 ;
 ;
-'loop_: while ( i < n ) { 'for_body: { { temporary!(__tmp_14: Value<Task > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs = { let __awaiter_6: Ptr< Task >  = temporary!(__tmp_14 = Rc::new(RefCell::new(( { leaf_3 ( i , ) } ) ))) ;if !(( { Task::await_ready ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_6 = __awaiter_6.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_16: Value<std_coroutine_handle_Task_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_15: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(( { Task::await_suspend ( LvalueRef::bind((__awaiter_6 ).clone()) , ( { std_coroutine_handle_Task_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(( { std_coroutine_handle_Task_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Task::await_resume ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) } ;
+'loop_: while ( i < n ) { 'for_body: { { temporary!(__tmp_14: Value<Task > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs = { let __awaiter_6: Ptr< Task >  = temporary!(__tmp_14 = Rc::new(RefCell::new(( { leaf_4 ( i , ) } ) ))) ;if !(( { Task::await_ready ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) ){ let __await_suspend = { let __awaiter_6 = __awaiter_6.clone();let __frame = __frame.clone(); move ||  { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_16: Value<std_coroutine_handle_Task_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_15: Value<std_coroutine_handle_void_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { std_coroutine_handle_void_::address ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(( { Task::await_suspend ( LvalueRef::bind((__awaiter_6 ).clone()) , ( { std_coroutine_handle_Task_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(( { std_coroutine_handle_Task_promise_type_::from_address ( __frame.clone() , ) } ) )))) , ) } ) , ) } ) )))) , ) } ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Task::await_resume ( LvalueRef::bind((__awaiter_6 ).clone()) , ) } ) } ;
 (*s.borrow_mut()) += __rhs } ;
 } i . prefix_inc () ;
 } } ( { Task_promise_type::return_value ( LvalueRef::bind((__promise ).clone()) , { (*s.borrow())  } , ) } ) ;
@@ -1265,7 +1265,7 @@ fn main_0() -> i32 {
                             },
                         }))
                     );
-                    words_2(
+                    words_3(
                         g.clone(),
                         ParameterObject::bind(__tmp_30.as_pointer()),
                         ParameterObject::bind(__tmp_32.as_pointer()),
@@ -1350,7 +1350,7 @@ fn main_0() -> i32 {
                             },
                         }))
                     );
-                    words_2(
+                    words_3(
                         g.clone(),
                         ParameterObject::bind(__tmp_33.as_pointer()),
                         ParameterObject::bind(__tmp_35.as_pointer()),
@@ -1372,7 +1372,7 @@ fn main_0() -> i32 {
             false => -1,
         }
     };
-    let t: Value<Task> = Rc::new(RefCell::new(({ mid_4(5) })));
+    let t: Value<Task> = Rc::new(RefCell::new(({ mid_5(5) })));
     ({
         std_coroutine_handle_Task_promise_type_::resume(LvalueRef::bind(field_ptr!(
             t.as_pointer(),

@@ -43,17 +43,6 @@ impl Shape {
         __f(this)
     }
 }
-impl Polymorphic for Shape {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Shape>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Shape {
     fn delete_virtual(__p: Ptr<Shape>) {
         let __p = __p.clone();
@@ -162,27 +151,6 @@ impl Square {
         ))
     }
 }
-impl Upcast<Shape> for Square {
-    fn upcast(__p: Ptr<Square>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Square> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Square> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Square>(offset_of_field!(Square, __base)))
-    }
-}
-impl Polymorphic for Square {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Square>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Square {
     fn delete_virtual(__p: Ptr<Square>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -278,27 +246,6 @@ impl Circle {
         Shape::area_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<Shape> for Circle {
-    fn upcast(__p: Ptr<Circle>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Circle> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Circle> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Circle>(offset_of_field!(Circle, __base)))
-    }
-}
-impl Polymorphic for Circle {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Circle>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Circle {

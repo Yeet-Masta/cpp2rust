@@ -1732,21 +1732,6 @@ pub struct std_slice_array_bool_ {
     #[byte_size(32)]
     pub __base: std_cpp2rust_selection_bool__std_slice_,
 }
-impl Upcast<std_cpp2rust_selection_bool__std_slice_> for std_slice_array_bool_ {
-    fn upcast(__p: Ptr<std_slice_array_bool_>) -> Ptr<std_cpp2rust_selection_bool__std_slice_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_slice_array_bool_> for std_cpp2rust_selection_bool__std_slice_ {
-    fn downcast(__p: Ptr<std_cpp2rust_selection_bool__std_slice_>) -> Ptr<std_slice_array_bool_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_slice_array_bool_>(offset_of_field!(
-                std_slice_array_bool_,
-                __base
-            ))
-        })
-    }
-}
 impl std_slice_array_bool_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1760,25 +1745,6 @@ pub struct std_slice_array_unsigned_long_ {
     #[byte_size(32)]
     pub __base: std_cpp2rust_selection_unsigned_long__std_slice_,
 }
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_slice_> for std_slice_array_unsigned_long_ {
-    fn upcast(
-        __p: Ptr<std_slice_array_unsigned_long_>,
-    ) -> Ptr<std_cpp2rust_selection_unsigned_long__std_slice_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_slice_array_unsigned_long_> for std_cpp2rust_selection_unsigned_long__std_slice_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_unsigned_long__std_slice_>,
-    ) -> Ptr<std_slice_array_unsigned_long_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_slice_array_unsigned_long_>(offset_of_field!(
-                std_slice_array_unsigned_long_,
-                __base
-            ))
-        })
-    }
-}
 impl std_slice_array_unsigned_long_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1791,23 +1757,6 @@ pub struct std_slice_array_double_ {
     #[offset(0)]
     #[byte_size(32)]
     pub __base: std_cpp2rust_selection_double__std_slice_,
-}
-impl Upcast<std_cpp2rust_selection_double__std_slice_> for std_slice_array_double_ {
-    fn upcast(__p: Ptr<std_slice_array_double_>) -> Ptr<std_cpp2rust_selection_double__std_slice_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_slice_array_double_> for std_cpp2rust_selection_double__std_slice_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_double__std_slice_>,
-    ) -> Ptr<std_slice_array_double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_slice_array_double_>(offset_of_field!(
-                std_slice_array_double_,
-                __base
-            ))
-        })
-    }
 }
 impl std_slice_array_double_ {
     pub fn constructor_1(
@@ -1859,18 +1808,6 @@ pub struct std_slice_array_int_ {
     #[byte_size(32)]
     pub __base: std_cpp2rust_selection_int__std_slice_,
 }
-impl Upcast<std_cpp2rust_selection_int__std_slice_> for std_slice_array_int_ {
-    fn upcast(__p: Ptr<std_slice_array_int_>) -> Ptr<std_cpp2rust_selection_int__std_slice_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_slice_array_int_> for std_cpp2rust_selection_int__std_slice_ {
-    fn downcast(__p: Ptr<std_cpp2rust_selection_int__std_slice_>) -> Ptr<std_slice_array_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_slice_array_int_>(offset_of_field!(std_slice_array_int_, __base))
-        })
-    }
-}
 impl std_slice_array_int_ {}
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -1880,25 +1817,6 @@ pub struct std_gslice_array_bool_ {
     #[offset(0)]
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_bool__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_bool__std_cpp2rust_indices_> for std_gslice_array_bool_ {
-    fn upcast(
-        __p: Ptr<std_gslice_array_bool_>,
-    ) -> Ptr<std_cpp2rust_selection_bool__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_gslice_array_bool_> for std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_bool__std_cpp2rust_indices_>,
-    ) -> Ptr<std_gslice_array_bool_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_gslice_array_bool_>(offset_of_field!(
-                std_gslice_array_bool_,
-                __base
-            ))
-        })
-    }
 }
 impl std_gslice_array_bool_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_gslice_array_bool_>>) {
@@ -1918,29 +1836,6 @@ pub struct std_gslice_array_unsigned_long_ {
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>
-    for std_gslice_array_unsigned_long_
-{
-    fn upcast(
-        __p: Ptr<std_gslice_array_unsigned_long_>,
-    ) -> Ptr<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_gslice_array_unsigned_long_>
-    for std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_
-{
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>,
-    ) -> Ptr<std_gslice_array_unsigned_long_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_gslice_array_unsigned_long_>(offset_of_field!(
-                std_gslice_array_unsigned_long_,
-                __base
-            ))
-        })
-    }
-}
 impl std_gslice_array_unsigned_long_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_gslice_array_unsigned_long_>>) {
         let _a0 = _a0.const_cast();
@@ -1959,25 +1854,6 @@ pub struct std_gslice_array_double_ {
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_double__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_double__std_cpp2rust_indices_> for std_gslice_array_double_ {
-    fn upcast(
-        __p: Ptr<std_gslice_array_double_>,
-    ) -> Ptr<std_cpp2rust_selection_double__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_gslice_array_double_> for std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_double__std_cpp2rust_indices_>,
-    ) -> Ptr<std_gslice_array_double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_gslice_array_double_>(offset_of_field!(
-                std_gslice_array_double_,
-                __base
-            ))
-        })
-    }
-}
 impl std_gslice_array_double_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_gslice_array_double_>>) {
         let _a0 = _a0.const_cast();
@@ -1995,25 +1871,6 @@ pub struct std_gslice_array_int_ {
     #[offset(0)]
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_int__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_int__std_cpp2rust_indices_> for std_gslice_array_int_ {
-    fn upcast(
-        __p: Ptr<std_gslice_array_int_>,
-    ) -> Ptr<std_cpp2rust_selection_int__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_gslice_array_int_> for std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_int__std_cpp2rust_indices_>,
-    ) -> Ptr<std_gslice_array_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_gslice_array_int_>(offset_of_field!(
-                std_gslice_array_int_,
-                __base
-            ))
-        })
-    }
 }
 impl std_gslice_array_int_ {
     pub fn constructor_1(
@@ -2055,22 +1912,6 @@ pub struct std_mask_array_bool_ {
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_bool__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_bool__std_cpp2rust_indices_> for std_mask_array_bool_ {
-    fn upcast(
-        __p: Ptr<std_mask_array_bool_>,
-    ) -> Ptr<std_cpp2rust_selection_bool__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_mask_array_bool_> for std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_bool__std_cpp2rust_indices_>,
-    ) -> Ptr<std_mask_array_bool_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_mask_array_bool_>(offset_of_field!(std_mask_array_bool_, __base))
-        })
-    }
-}
 impl std_mask_array_bool_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_mask_array_bool_>>) {
         let _a0 = _a0.const_cast();
@@ -2088,29 +1929,6 @@ pub struct std_mask_array_unsigned_long_ {
     #[offset(0)]
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>
-    for std_mask_array_unsigned_long_
-{
-    fn upcast(
-        __p: Ptr<std_mask_array_unsigned_long_>,
-    ) -> Ptr<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_mask_array_unsigned_long_>
-    for std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_
-{
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>,
-    ) -> Ptr<std_mask_array_unsigned_long_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_mask_array_unsigned_long_>(offset_of_field!(
-                std_mask_array_unsigned_long_,
-                __base
-            ))
-        })
-    }
 }
 impl std_mask_array_unsigned_long_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_mask_array_unsigned_long_>>) {
@@ -2130,25 +1948,6 @@ pub struct std_mask_array_double_ {
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_double__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_double__std_cpp2rust_indices_> for std_mask_array_double_ {
-    fn upcast(
-        __p: Ptr<std_mask_array_double_>,
-    ) -> Ptr<std_cpp2rust_selection_double__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_mask_array_double_> for std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_double__std_cpp2rust_indices_>,
-    ) -> Ptr<std_mask_array_double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_mask_array_double_>(offset_of_field!(
-                std_mask_array_double_,
-                __base
-            ))
-        })
-    }
-}
 impl std_mask_array_double_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_mask_array_double_>>) {
         let _a0 = _a0.const_cast();
@@ -2166,22 +1965,6 @@ pub struct std_mask_array_int_ {
     #[offset(0)]
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_int__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_int__std_cpp2rust_indices_> for std_mask_array_int_ {
-    fn upcast(
-        __p: Ptr<std_mask_array_int_>,
-    ) -> Ptr<std_cpp2rust_selection_int__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_mask_array_int_> for std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_int__std_cpp2rust_indices_>,
-    ) -> Ptr<std_mask_array_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_mask_array_int_>(offset_of_field!(std_mask_array_int_, __base))
-        })
-    }
 }
 impl std_mask_array_int_ {
     pub fn constructor_1(
@@ -2223,25 +2006,6 @@ pub struct std_indirect_array_bool_ {
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_bool__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_bool__std_cpp2rust_indices_> for std_indirect_array_bool_ {
-    fn upcast(
-        __p: Ptr<std_indirect_array_bool_>,
-    ) -> Ptr<std_cpp2rust_selection_bool__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_indirect_array_bool_> for std_cpp2rust_selection_bool__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_bool__std_cpp2rust_indices_>,
-    ) -> Ptr<std_indirect_array_bool_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_indirect_array_bool_>(offset_of_field!(
-                std_indirect_array_bool_,
-                __base
-            ))
-        })
-    }
-}
 impl std_indirect_array_bool_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_indirect_array_bool_>>) {
         let _a0 = _a0.const_cast();
@@ -2259,29 +2023,6 @@ pub struct std_indirect_array_unsigned_long_ {
     #[offset(0)]
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>
-    for std_indirect_array_unsigned_long_
-{
-    fn upcast(
-        __p: Ptr<std_indirect_array_unsigned_long_>,
-    ) -> Ptr<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_indirect_array_unsigned_long_>
-    for std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_
-{
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_unsigned_long__std_cpp2rust_indices_>,
-    ) -> Ptr<std_indirect_array_unsigned_long_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_indirect_array_unsigned_long_>(offset_of_field!(
-                std_indirect_array_unsigned_long_,
-                __base
-            ))
-        })
-    }
 }
 impl std_indirect_array_unsigned_long_ {
     pub fn constructor_2(
@@ -2304,25 +2045,6 @@ pub struct std_indirect_array_double_ {
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_double__std_cpp2rust_indices_,
 }
-impl Upcast<std_cpp2rust_selection_double__std_cpp2rust_indices_> for std_indirect_array_double_ {
-    fn upcast(
-        __p: Ptr<std_indirect_array_double_>,
-    ) -> Ptr<std_cpp2rust_selection_double__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_indirect_array_double_> for std_cpp2rust_selection_double__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_double__std_cpp2rust_indices_>,
-    ) -> Ptr<std_indirect_array_double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_indirect_array_double_>(offset_of_field!(
-                std_indirect_array_double_,
-                __base
-            ))
-        })
-    }
-}
 impl std_indirect_array_double_ {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_indirect_array_double_>>) {
         let _a0 = _a0.const_cast();
@@ -2340,25 +2062,6 @@ pub struct std_indirect_array_int_ {
     #[offset(0)]
     #[byte_size(24)]
     pub __base: std_cpp2rust_selection_int__std_cpp2rust_indices_,
-}
-impl Upcast<std_cpp2rust_selection_int__std_cpp2rust_indices_> for std_indirect_array_int_ {
-    fn upcast(
-        __p: Ptr<std_indirect_array_int_>,
-    ) -> Ptr<std_cpp2rust_selection_int__std_cpp2rust_indices_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_indirect_array_int_> for std_cpp2rust_selection_int__std_cpp2rust_indices_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_selection_int__std_cpp2rust_indices_>,
-    ) -> Ptr<std_indirect_array_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_indirect_array_int_>(offset_of_field!(
-                std_indirect_array_int_,
-                __base
-            ))
-        })
-    }
 }
 impl std_indirect_array_int_ {
     pub fn constructor_1(

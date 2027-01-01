@@ -53,7 +53,9 @@ pub fn c_dup_from(fd: i32, min: i32, close_on_exec: bool) -> i32 {
     result
 }
 
-pub fn c_fcntl(fd: i32, cmd: i32, va: &[VaArg]) -> i32 {
+// Pointers to variadic functions take the further arguments in a box.
+#[allow(clippy::boxed_local)]
+pub fn c_fcntl(fd: i32, cmd: i32, va: Box<[VaArg]>) -> i32 {
     let int = || va.first().map_or(0, i32::get);
     let lock = || Ptr::<Flock>::get(&va[0]);
     let call = |arg: FcntlArg| {

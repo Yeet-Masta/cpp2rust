@@ -288,16 +288,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -1645,8 +1635,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std
         i32,
     ),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ { unsafe fn upcast(__p: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ) -> *mut std___cpp2rust_tree_link  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link ) } }
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__> for std___cpp2rust_tree_link { unsafe fn downcast(__p: *mut std___cpp2rust_tree_link ) -> *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__  { (derived_ptr!(__p, std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__, __base) as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ) } }
 impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ { pub unsafe fn constructor_5(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); Constructor::construct((&raw mut (*this).value), ((& ( * _a0 ) . value ).bind_lvalue_const(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).value));
  } }); } pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); Constructor::construct((&raw mut (*this).value), ((& mut ( * _a0 ) . value ).bind_rvalue(),)) ;
@@ -1675,8 +1663,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__st
         i32,
     ),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ { unsafe fn upcast(__p: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ ) -> *mut std___cpp2rust_tree_link  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link ) } }
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__> for std___cpp2rust_tree_link { unsafe fn downcast(__p: *mut std___cpp2rust_tree_link ) -> *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__  { (derived_ptr!(__p, std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__, __base) as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ ) } }
 impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ { pub unsafe fn constructor_5(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); Constructor::construct((&raw mut (*this).value), ((& ( * _a0 ) . value ).bind_lvalue_const(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).value));
  } }); } pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); Constructor::construct((&raw mut (*this).value), ((& mut ( * _a0 ) . value ).bind_rvalue(),)) ;
@@ -1705,8 +1691,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__st
         i32,
     ),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ { unsafe fn upcast(__p: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ ) -> *mut std___cpp2rust_tree_link  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link ) } }
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__> for std___cpp2rust_tree_link { unsafe fn downcast(__p: *mut std___cpp2rust_tree_link ) -> *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__  { (derived_ptr!(__p, std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__, __base) as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ ) } }
 impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ { pub unsafe fn constructor_5(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); Constructor::construct((&raw mut (*this).value), ((& ( * _a0 ) . value ).bind_lvalue_const(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).value));
  } }); } pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); Constructor::construct((&raw mut (*this).value), ((& mut ( * _a0 ) . value ).bind_rvalue(),)) ;
@@ -2449,8 +2433,6 @@ impl std_map_std_basic_string_wchar_t___int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ { pub __base : std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ , }
-impl Upcast<std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_> for std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ { unsafe fn upcast(__p: *mut std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ) -> *mut std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ) } }
-impl Downcast<std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___> for std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ) -> *mut std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___  { (derived_ptr!(__p, std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___, __base) as *mut std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ) } }
 impl std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::constructor_1(&raw mut (*this).__base) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ >, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ); let key = (key.as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ); return LvalueRef ::bind ( { temporary!(__tmp_9: (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_9, std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_9 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
@@ -2487,8 +2469,6 @@ impl std_map_std_basic_string_char16_t___int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___ { pub __base : std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_ , }
-impl Upcast<std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_> for std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___ { unsafe fn upcast(__p: *mut std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___ ) -> *mut std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_ ) } }
-impl Downcast<std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___> for std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_ ) -> *mut std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___  { (derived_ptr!(__p, std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___, __base) as *mut std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___ ) } }
 impl std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std___cpp2rust_key_of_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int____true_::constructor_1(&raw mut (*this).__base) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ >, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___ ); let key = (key.as_ptr() as *mut std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ ); return LvalueRef ::bind ( { temporary!(__tmp_11: (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_11, std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_11 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
@@ -2525,8 +2505,6 @@ impl std_map_std_basic_string_char32_t___int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___ { pub __base : std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_ , }
-impl Upcast<std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_> for std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___ { unsafe fn upcast(__p: *mut std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___ ) -> *mut std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_ ) } }
-impl Downcast<std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___> for std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_ ) -> *mut std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___  { (derived_ptr!(__p, std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___, __base) as *mut std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___ ) } }
 impl std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std___cpp2rust_key_of_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int____true_::constructor_1(&raw mut (*this).__base) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ >, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___ ); let key = (key.as_ptr() as *mut std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ ); return LvalueRef ::bind ( { temporary!(__tmp_13: (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_13, std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_13 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
@@ -7342,26 +7320,6 @@ impl std_logic_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_logic_error {
     unsafe fn delete_virtual(__p: *mut std_logic_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -7512,36 +7470,6 @@ impl std_length_error {
         },
     };
 }
-impl Upcast<std_logic_error> for std_length_error {
-    unsafe fn upcast(__p: *mut std_length_error) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_length_error> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_length_error {
-        (derived_ptr!(__p, std_length_error, __base) as *mut std_length_error)
-    }
-}
-impl Upcast<std_exception> for std_length_error {
-    unsafe fn upcast(__p: *mut std_length_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_length_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_length_error {
-        (derived_ptr!(__p, std_length_error, __base.__base) as *mut std_length_error)
-    }
-}
-impl Polymorphic for std_length_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_length_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_length_error {
     unsafe fn delete_virtual(__p: *mut std_length_error) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -7657,36 +7585,6 @@ impl std_out_of_range {
         },
     };
 }
-impl Upcast<std_logic_error> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base) as *mut std_out_of_range)
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base.__base) as *mut std_out_of_range)
-    }
-}
-impl Polymorphic for std_out_of_range {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_out_of_range) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -7796,23 +7694,21 @@ pub struct std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std
         i32,
     ),
 }
-impl Upcast<std___cpp2rust_hash_link> for std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ { unsafe fn upcast(__p: *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ) -> *mut std___cpp2rust_hash_link  { (base_ptr!(__p, __base) as *mut std___cpp2rust_hash_link ) } }
-impl Downcast<std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__> for std___cpp2rust_hash_link { unsafe fn downcast(__p: *mut std___cpp2rust_hash_link ) -> *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__  { (derived_ptr!(__p, std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__, __base) as *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ) } }
 impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ { pub unsafe fn constructor_5(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ >>, ) { let _a0 = (_a0.as_ptr() as *const std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).code).write(( * _a0 ) . code ); Constructor::construct((&raw mut (*this).value), ((& ( * _a0 ) . value ).bind_lvalue_const(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).value));
  } }); } pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ >, ) { let _a0 = (_a0.as_ptr() as *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ); (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).code).write(( * _a0 ) . code ); Constructor::construct((&raw mut (*this).value), ((& mut ( * _a0 ) . value ).bind_rvalue(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).value));
  } }); } }
-pub unsafe fn __cpp2rust_next_bucket_count_100(mut n: usize) -> usize {
+pub unsafe fn __cpp2rust_next_bucket_count_101(mut n: usize) -> usize {
     if ((n) < (14_usize)) {
-        return ((*libcc2rs::LazyStatic::get(&raw mut small_101))[(n)] as usize);
+        return ((*libcc2rs::LazyStatic::get(&raw mut small_102))[(n)] as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div((::std::mem::size_of::<u32>() as usize));
     let mut first: usize = 0_usize;
     'loop_: while ((count) > (0_usize)) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if (((*libcc2rs::LazyStatic::get(&raw mut primes_102))[((first).wrapping_add(half))]
+        if (((*libcc2rs::LazyStatic::get(&raw mut primes_103))[((first).wrapping_add(half))]
             as usize)
             < (n))
         {
@@ -7826,7 +7722,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_100(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div((::std::mem::size_of::<u32>() as usize))))
     {
-        ((*libcc2rs::LazyStatic::get(&raw mut primes_102))[(first)] as usize)
+        ((*libcc2rs::LazyStatic::get(&raw mut primes_103))[(first)] as usize)
     } else {
         ((n) | (1_usize))
     };
@@ -7862,7 +7758,7 @@ pub struct std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t_
 }
 impl std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___true_ { }
 impl IteratorTraits for std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___true_ { type DifferenceType = isize ; type ValueType = (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) ; type Pointer = *const (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) ; type Reference = LvalueRef<Const<(std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) >>; type IteratorCategory = ForwardIteratorTag ; }
-pub unsafe fn operator_ne_103(
+pub unsafe fn operator_ne_104(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ >>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ >>,
 ) -> bool {
@@ -7922,13 +7818,13 @@ swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).b
 } else { { let mut position : std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ = std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::begin_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_32: std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_  = & position ; temporary!(__tmp_32 = std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_103 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_32 ) , ) } ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_, bool)  = ZeroInitialization::zero_init(); ( { let _node: *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__  = std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::__new_69_struct_std_pair_const_class_std_basic_string_wchar_t___int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) ) ) ) , ) ; std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __v , _node , ) } ) ;
+'loop_: while { temporary!(__tmp_32: std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_  = & position ; temporary!(__tmp_32 = std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_104 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_32 ) , ) } ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_, bool)  = ZeroInitialization::zero_init(); ( { let _node: *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__  = std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::__new_69_struct_std_pair_const_class_std_basic_string_wchar_t___int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) ) ) ) , ) ; std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __v , _node , ) } ) ;
 } ;
 } std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__, __base) as *const std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ) ) . value ) , ) ).as_ptr() as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ) ) ;
 } unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ); return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__, __base) as *const std___cpp2rust_hash_node_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
-} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ); let mut count : usize = __cpp2rust_next_bucket_count_100 ( n , ) ;
+} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ); let mut count : usize = __cpp2rust_next_bucket_count_101 ( n , ) ;
 ;
 ;
 if ( ( n ) != ( 0_usize ) ) { ( * this ) . next_resize_ = ( ( ( ( ( count as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
@@ -8095,13 +7991,13 @@ std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___st
 } else { std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_101: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_102: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_102: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_103: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -8350,8 +8246,6 @@ static mut primes_102: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ { pub __base : std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ , }
-impl Upcast<std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_> for std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ { unsafe fn upcast(__p: *mut std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ) -> *mut std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ) } }
-impl Downcast<std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___> for std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_ ) -> *mut std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___  { (derived_ptr!(__p, std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___, __base) as *mut std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ) } }
 impl std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ { pub unsafe fn constructor_1(this: *mut Self, ) { { temporary!(__tmp_33: std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ = ZeroInitialization::zero_init());temporary!(__tmp_34: std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ = ZeroInitialization::zero_init());temporary!(__tmp_35: CxxAllocator<(std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32)> = ZeroInitialization::zero_init());std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::constructor_1(&raw mut (*this).__base, 0_usize , LvalueRef::bind(temporary!(__tmp_33 = <std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ >::default() ) ), LvalueRef::bind(temporary!(__tmp_34 = <std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ >::default() ) ), LvalueRef::bind(temporary!(__tmp_35 = CxxAllocator::zero_init() ) )) } ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn operator_index_3 ( this: LvalueRef<Self> , key: RvalueRef<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ >, ) -> LvalueRef<i32 > { let this = (this.as_ptr() as *mut std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ); let key = (key.as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ); let mut code : usize = std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t___ :: operator_call_1_class_std_basic_string_char_ ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) , LvalueRef ::bind ( key ) , ) ;
@@ -8368,7 +8262,7 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { 
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___ ); std___cpp2rust_hash_table_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std___cpp2rust_key_of_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } }
-pub unsafe fn show_104(
+pub unsafe fn show_105(
     s: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
     >,
@@ -8410,7 +8304,7 @@ pub unsafe fn show_104(
         )) as u32),
     );
 }
-pub unsafe fn show_105(s: LvalueRef<Const<Vec<libc::c_char>>>) {
+pub unsafe fn show_106(s: LvalueRef<Const<Vec<libc::c_char>>>) {
     let s = (s.as_ptr() as *const Vec<libc::c_char>);
     libc::printf(c"%zu:".as_ptr() as *const libc::c_char, ((*s).len() - 1));
     {
@@ -8433,7 +8327,7 @@ pub unsafe fn show_105(s: LvalueRef<Const<Vec<libc::c_char>>>) {
         ((*(*s).as_ptr().offset(((*s).len() - 1) as isize)) as u32),
     );
 }
-pub unsafe fn show_106(
+pub unsafe fn show_107(
     s: LvalueRef<
         Const<std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__>,
     >,
@@ -8472,7 +8366,7 @@ pub unsafe fn show_106(
         )) as u32),
     );
 }
-pub unsafe fn show_107(
+pub unsafe fn show_108(
     s: LvalueRef<
         Const<std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__>,
     >,
@@ -8511,7 +8405,7 @@ pub unsafe fn show_107(
         )),
     );
 }
-pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
+pub unsafe fn test_109(mut abc: *const i32, mut cd: *const i32) {
     object!(
         a,
         (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__),
@@ -8525,14 +8419,14 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
         )
     );
-    show_104(LvalueRef::bind(&a));
-    show_104(LvalueRef::bind(&e));
+    show_105(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&e));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_add_assign_66 ( LvalueRef::bind(&raw mut a ) , cd , ) ;
     ({
         let _other: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & a ;
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_add_assign_65 ( LvalueRef::bind(&raw mut a ) , LvalueRef ::bind ( _other ) , )
     });
-    show_104(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&a));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_60(
         LvalueRef::bind(&raw mut a),
         3_usize,
@@ -8542,7 +8436,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
         LvalueRef::bind(&raw mut a),
         (*cd.offset((1) as isize)),
     );
-    show_104(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&a));
     libc::printf(
         c"%zu %zu %zu %d\n".as_ptr() as *const libc::c_char,
         (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::find_123(
@@ -8577,7 +8471,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
             4_usize,
         )
     );
-    show_104(LvalueRef::bind(&b));
+    show_105(LvalueRef::bind(&b));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_85(
         LvalueRef::bind(&raw mut b),
         1_usize,
@@ -8585,20 +8479,20 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
         0_usize,
         2_usize,
     );
-    show_104(LvalueRef::bind(&b));
+    show_105(LvalueRef::bind(&b));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93(
         LvalueRef::bind(&raw mut b),
         0_usize,
         1_usize,
     );
-    show_104(LvalueRef::bind(&b));
+    show_105(LvalueRef::bind(&b));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::replace_97(
         LvalueRef::bind(&raw mut b),
         1_usize,
         2_usize,
         abc,
     );
-    show_104(LvalueRef::bind(&b));
+    show_105(LvalueRef::bind(&b));
     ({
         let _position: *const i32 =
             (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24(
@@ -8612,7 +8506,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
             (*cd.offset((0) as isize)),
         )
     });
-    show_104(LvalueRef::bind(&b));
+    show_105(LvalueRef::bind(&b));
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
         (({
@@ -8642,7 +8536,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
                     operator_add_69(&raw mut __tmp_38, LvalueRef::bind(_a), LvalueRef::bind(&b))
                 })
             );
-            show_104(LvalueRef::bind(&mut __tmp_38))
+            show_105(LvalueRef::bind(&mut __tmp_38))
         })
     };
     {
@@ -8655,7 +8549,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
                     operator_add_70(&raw mut __tmp_39, _a, LvalueRef::bind(&b))
                 })
             );
-            show_104(LvalueRef::bind(&mut __tmp_39))
+            show_105(LvalueRef::bind(&mut __tmp_39))
         })
     };
     {
@@ -8672,7 +8566,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
                     )
                 })
             );
-            show_104(LvalueRef::bind(&mut __tmp_40))
+            show_105(LvalueRef::bind(&mut __tmp_40))
         })
     };
     {
@@ -8685,7 +8579,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
                     operator_add_72(&raw mut __tmp_41, RvalueRef::bind(_a), cd)
                 })
             );
-            show_104(LvalueRef::bind(&mut __tmp_41))
+            show_105(LvalueRef::bind(&mut __tmp_41))
         })
     };
     object!(
@@ -8694,31 +8588,31 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
             RvalueRef::bind(&mut a)
         )
     );
-    show_104(LvalueRef::bind(&m));
-    show_104(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&m));
+    show_105(LvalueRef::bind(&a));
     assign!(a = m);
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::operator_assign_19(
         LvalueRef::bind(&raw mut m),
         abc,
     );
     swap((&mut a).bind_lvalue(), (&mut m).bind_lvalue());
-    show_104(LvalueRef::bind(&a));
-    show_104(LvalueRef::bind(&m));
+    show_105(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&m));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::resize_42(
         LvalueRef::bind(&raw mut m),
         3_usize,
     );
-    show_104(LvalueRef::bind(&m));
+    show_105(LvalueRef::bind(&m));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::resize_41(
         LvalueRef::bind(&raw mut m),
         5_usize,
         (*cd.offset((1) as isize)),
     );
-    show_104(LvalueRef::bind(&m));
+    show_105(LvalueRef::bind(&m));
     std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::clear(
         LvalueRef::bind(&raw mut m),
     );
-    show_104(LvalueRef::bind(&m));
+    show_105(LvalueRef::bind(&m));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::empty(
@@ -8774,19 +8668,19 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26(
                 LvalueRef::bind(&raw mut a),
             );
-        reverse_109(_first, _last)
+        reverse_110(_first, _last)
     });
-    show_104(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&a));
     {
         temporary!(__tmp_45: CxxAllocator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_44: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_44, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(&raw mut __tmp_44, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::rbegin_28 ( LvalueRef::bind(&raw mut a ) , ) , std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::rend_30 ( LvalueRef::bind(&raw mut a ) , ) , LvalueRef::bind(temporary!(__tmp_45 = CxxAllocator::zero_init() ) )) );
-            show_104(LvalueRef::bind(&mut __tmp_44))
+            show_105(LvalueRef::bind(&mut __tmp_44))
         })
     };
     ({
-        let _first: *const i32  = ( ( { let _first: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(&raw mut a ) , ) ; let _last: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ; remove_110 ( _first , _last , LvalueRef ::bind ( & ( * abc . offset ( ( 0 ) as isize ) ) ) , ) } ) ) .cast_const() ;
+        let _first: *const i32  = ( ( { let _first: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(&raw mut a ) , ) ; let _last: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ; remove_111 ( _first , _last , LvalueRef ::bind ( & ( * abc . offset ( ( 0 ) as isize ) ) ) , ) } ) ) .cast_const() ;
         let _last: *const i32 =
             (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26(
                 LvalueRef::bind(&raw mut a),
@@ -8798,7 +8692,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
             _last,
         )
     });
-    show_104(LvalueRef::bind(&a));
+    show_105(LvalueRef::bind(&a));
     object!(k, std_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_less_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___::constructor_1());
     {
         temporary!(__tmp_47: CxxAllocator<i32> = ZeroInitialization::zero_init());
@@ -8825,7 +8719,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
             'for_body: {
                 let p : *mut (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin0 ) , ) ).as_ptr() as *mut (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__, i32) ) ) ;
                 libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*p).1));
-                show_104(LvalueRef::bind(&(*p).0));
+                show_105(LvalueRef::bind(&(*p).0));
             }
             std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut __begin0 ) , ) ;
         }
@@ -8878,7 +8772,7 @@ pub unsafe fn test_108(mut abc: *const i32, mut cd: *const i32) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
+pub unsafe fn test_112(mut abc: *const u16, mut cd: *const u16) {
     object!(
         a,
         (std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__),
@@ -8888,14 +8782,14 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
         }
     );
     object!(e, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_1());
-    show_106(LvalueRef::bind(&a));
-    show_106(LvalueRef::bind(&e));
+    show_107(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&e));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: operator_add_assign_66 ( LvalueRef::bind(&raw mut a ) , cd , ) ;
     ({
         let _other: *const std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__  = & a ;
         std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: operator_add_assign_65 ( LvalueRef::bind(&raw mut a ) , LvalueRef ::bind ( _other ) , )
     });
-    show_106(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&a));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::append_60(
         LvalueRef::bind(&raw mut a),
         3_usize,
@@ -8905,7 +8799,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
         LvalueRef::bind(&raw mut a),
         (*cd.offset((1) as isize)),
     );
-    show_106(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&a));
     libc::printf(
         c"%zu %zu %zu %d\n".as_ptr() as *const libc::c_char,
         (std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::find_123(
@@ -8940,7 +8834,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
             4_usize,
         )
     );
-    show_106(LvalueRef::bind(&b));
+    show_107(LvalueRef::bind(&b));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::insert_85(
         LvalueRef::bind(&raw mut b),
         1_usize,
@@ -8948,20 +8842,20 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
         0_usize,
         2_usize,
     );
-    show_106(LvalueRef::bind(&b));
+    show_107(LvalueRef::bind(&b));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::erase_93(
         LvalueRef::bind(&raw mut b),
         0_usize,
         1_usize,
     );
-    show_106(LvalueRef::bind(&b));
+    show_107(LvalueRef::bind(&b));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::replace_97(
         LvalueRef::bind(&raw mut b),
         1_usize,
         2_usize,
         abc,
     );
-    show_106(LvalueRef::bind(&b));
+    show_107(LvalueRef::bind(&b));
     ({
         let _position: *const u16  = ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::begin_24 ( LvalueRef::bind(&raw mut b ) , ) ) .cast_const() ;
         std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::insert_88(
@@ -8971,7 +8865,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
             (*cd.offset((0) as isize)),
         )
     });
-    show_106(LvalueRef::bind(&b));
+    show_107(LvalueRef::bind(&b));
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
         (({
@@ -9001,7 +8895,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
                     operator_add_81(&raw mut __tmp_54, LvalueRef::bind(_a), LvalueRef::bind(&b))
                 })
             );
-            show_106(LvalueRef::bind(&mut __tmp_54))
+            show_107(LvalueRef::bind(&mut __tmp_54))
         })
     };
     {
@@ -9014,7 +8908,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
                     operator_add_82(&raw mut __tmp_55, _a, LvalueRef::bind(&b))
                 })
             );
-            show_106(LvalueRef::bind(&mut __tmp_55))
+            show_107(LvalueRef::bind(&mut __tmp_55))
         })
     };
     {
@@ -9031,7 +8925,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
                     )
                 })
             );
-            show_106(LvalueRef::bind(&mut __tmp_56))
+            show_107(LvalueRef::bind(&mut __tmp_56))
         })
     };
     {
@@ -9044,32 +8938,32 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
                     operator_add_84(&raw mut __tmp_57, RvalueRef::bind(_a), cd)
                 })
             );
-            show_106(LvalueRef::bind(&mut __tmp_57))
+            show_107(LvalueRef::bind(&mut __tmp_57))
         })
     };
     object!(m, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_4(RvalueRef::bind(& mut a )));
-    show_106(LvalueRef::bind(&m));
-    show_106(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&m));
+    show_107(LvalueRef::bind(&a));
     assign!(a = m);
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ :: operator_assign_19 ( LvalueRef::bind(&raw mut m ) , abc , ) ;
     swap((&mut a).bind_lvalue(), (&mut m).bind_lvalue());
-    show_106(LvalueRef::bind(&a));
-    show_106(LvalueRef::bind(&m));
+    show_107(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&m));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::resize_42(
         LvalueRef::bind(&raw mut m),
         3_usize,
     );
-    show_106(LvalueRef::bind(&m));
+    show_107(LvalueRef::bind(&m));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::resize_41(
         LvalueRef::bind(&raw mut m),
         5_usize,
         (*cd.offset((1) as isize)),
     );
-    show_106(LvalueRef::bind(&m));
+    show_107(LvalueRef::bind(&m));
     std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::clear(
         LvalueRef::bind(&raw mut m),
     );
-    show_106(LvalueRef::bind(&m));
+    show_107(LvalueRef::bind(&m));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::empty(
@@ -9122,19 +9016,19 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
             std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::end_26(
                 LvalueRef::bind(&raw mut a),
             );
-        reverse_112(_first, _last)
+        reverse_113(_first, _last)
     });
-    show_106(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&a));
     {
         temporary!(__tmp_61: CxxAllocator<u16> = ZeroInitialization::zero_init());
         temporary!(__tmp_60: std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__ = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_60, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::constructor_12_1(&raw mut __tmp_60, std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::rbegin_28 ( LvalueRef::bind(&raw mut a ) , ) , std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::rend_30 ( LvalueRef::bind(&raw mut a ) , ) , LvalueRef::bind(temporary!(__tmp_61 = CxxAllocator::zero_init() ) )) );
-            show_106(LvalueRef::bind(&mut __tmp_60))
+            show_107(LvalueRef::bind(&mut __tmp_60))
         })
     };
     ({
-        let _first: *const u16  = ( ( { let _first: *mut u16  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::begin_24 ( LvalueRef::bind(&raw mut a ) , ) ; let _last: *mut u16  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ; remove_113 ( _first , _last , LvalueRef ::bind ( & ( * abc . offset ( ( 0 ) as isize ) ) ) , ) } ) ) .cast_const() ;
+        let _first: *const u16  = ( ( { let _first: *mut u16  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::begin_24 ( LvalueRef::bind(&raw mut a ) , ) ; let _last: *mut u16  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ; remove_114 ( _first , _last , LvalueRef ::bind ( & ( * abc . offset ( ( 0 ) as isize ) ) ) , ) } ) ) .cast_const() ;
         let _last: *const u16  = ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ) .cast_const() ;
         std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::erase_95(
             LvalueRef::bind(&raw mut a),
@@ -9142,7 +9036,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
             _last,
         )
     });
-    show_106(LvalueRef::bind(&a));
+    show_107(LvalueRef::bind(&a));
     object!(k, std_map_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int__std_less_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t_____std_allocator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___::constructor_1());
     {
         temporary!(__tmp_63: CxxAllocator<u16> = ZeroInitialization::zero_init());
@@ -9169,7 +9063,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
             'for_body: {
                 let p : *mut (std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__, i32) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin0 ) , ) ).as_ptr() as *mut (std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__, i32) ) ) ;
                 libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*p).1));
-                show_106(LvalueRef::bind(&(*p).0));
+                show_107(LvalueRef::bind(&(*p).0));
             }
             std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t____int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut __begin0 ) , ) ;
         }
@@ -9214,7 +9108,7 @@ pub unsafe fn test_111(mut abc: *const u16, mut cd: *const u16) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
+pub unsafe fn test_115(mut abc: *const u32, mut cd: *const u32) {
     object!(
         a,
         (std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__),
@@ -9224,14 +9118,14 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
         }
     );
     object!(e, std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_1());
-    show_107(LvalueRef::bind(&a));
-    show_107(LvalueRef::bind(&e));
+    show_108(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&e));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: operator_add_assign_66 ( LvalueRef::bind(&raw mut a ) , cd , ) ;
     ({
         let _other: *const std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__  = & a ;
         std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: operator_add_assign_65 ( LvalueRef::bind(&raw mut a ) , LvalueRef ::bind ( _other ) , )
     });
-    show_107(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&a));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_60(
         LvalueRef::bind(&raw mut a),
         3_usize,
@@ -9241,7 +9135,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
         LvalueRef::bind(&raw mut a),
         (*cd.offset((1) as isize)),
     );
-    show_107(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&a));
     libc::printf(
         c"%zu %zu %zu %d\n".as_ptr() as *const libc::c_char,
         (std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::find_123(
@@ -9276,7 +9170,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
             4_usize,
         )
     );
-    show_107(LvalueRef::bind(&b));
+    show_108(LvalueRef::bind(&b));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::insert_85(
         LvalueRef::bind(&raw mut b),
         1_usize,
@@ -9284,20 +9178,20 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
         0_usize,
         2_usize,
     );
-    show_107(LvalueRef::bind(&b));
+    show_108(LvalueRef::bind(&b));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::erase_93(
         LvalueRef::bind(&raw mut b),
         0_usize,
         1_usize,
     );
-    show_107(LvalueRef::bind(&b));
+    show_108(LvalueRef::bind(&b));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::replace_97(
         LvalueRef::bind(&raw mut b),
         1_usize,
         2_usize,
         abc,
     );
-    show_107(LvalueRef::bind(&b));
+    show_108(LvalueRef::bind(&b));
     ({
         let _position: *const u32  = ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::begin_24 ( LvalueRef::bind(&raw mut b ) , ) ) .cast_const() ;
         std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::insert_88(
@@ -9307,7 +9201,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
             (*cd.offset((0) as isize)),
         )
     });
-    show_107(LvalueRef::bind(&b));
+    show_108(LvalueRef::bind(&b));
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
         (({
@@ -9337,7 +9231,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
                     operator_add_91(&raw mut __tmp_70, LvalueRef::bind(_a), LvalueRef::bind(&b))
                 })
             );
-            show_107(LvalueRef::bind(&mut __tmp_70))
+            show_108(LvalueRef::bind(&mut __tmp_70))
         })
     };
     {
@@ -9350,7 +9244,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
                     operator_add_92(&raw mut __tmp_71, _a, LvalueRef::bind(&b))
                 })
             );
-            show_107(LvalueRef::bind(&mut __tmp_71))
+            show_108(LvalueRef::bind(&mut __tmp_71))
         })
     };
     {
@@ -9367,7 +9261,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
                     )
                 })
             );
-            show_107(LvalueRef::bind(&mut __tmp_72))
+            show_108(LvalueRef::bind(&mut __tmp_72))
         })
     };
     {
@@ -9380,32 +9274,32 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
                     operator_add_94(&raw mut __tmp_73, RvalueRef::bind(_a), cd)
                 })
             );
-            show_107(LvalueRef::bind(&mut __tmp_73))
+            show_108(LvalueRef::bind(&mut __tmp_73))
         })
     };
     object!(m, std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_4(RvalueRef::bind(& mut a )));
-    show_107(LvalueRef::bind(&m));
-    show_107(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&m));
+    show_108(LvalueRef::bind(&a));
     assign!(a = m);
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ :: operator_assign_19 ( LvalueRef::bind(&raw mut m ) , abc , ) ;
     swap((&mut a).bind_lvalue(), (&mut m).bind_lvalue());
-    show_107(LvalueRef::bind(&a));
-    show_107(LvalueRef::bind(&m));
+    show_108(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&m));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::resize_42(
         LvalueRef::bind(&raw mut m),
         3_usize,
     );
-    show_107(LvalueRef::bind(&m));
+    show_108(LvalueRef::bind(&m));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::resize_41(
         LvalueRef::bind(&raw mut m),
         5_usize,
         (*cd.offset((1) as isize)),
     );
-    show_107(LvalueRef::bind(&m));
+    show_108(LvalueRef::bind(&m));
     std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::clear(
         LvalueRef::bind(&raw mut m),
     );
-    show_107(LvalueRef::bind(&m));
+    show_108(LvalueRef::bind(&m));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::empty(
@@ -9458,19 +9352,19 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
             std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::end_26(
                 LvalueRef::bind(&raw mut a),
             );
-        reverse_115(_first, _last)
+        reverse_116(_first, _last)
     });
-    show_107(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&a));
     {
         temporary!(__tmp_77: CxxAllocator<u32> = ZeroInitialization::zero_init());
         temporary!(__tmp_76: std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__ = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_76, std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_12_1(&raw mut __tmp_76, std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::rbegin_28 ( LvalueRef::bind(&raw mut a ) , ) , std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::rend_30 ( LvalueRef::bind(&raw mut a ) , ) , LvalueRef::bind(temporary!(__tmp_77 = CxxAllocator::zero_init() ) )) );
-            show_107(LvalueRef::bind(&mut __tmp_76))
+            show_108(LvalueRef::bind(&mut __tmp_76))
         })
     };
     ({
-        let _first: *const u32  = ( ( { let _first: *mut u32  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::begin_24 ( LvalueRef::bind(&raw mut a ) , ) ; let _last: *mut u32  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ; remove_116 ( _first , _last , LvalueRef ::bind ( & ( * abc . offset ( ( 0 ) as isize ) ) ) , ) } ) ) .cast_const() ;
+        let _first: *const u32  = ( ( { let _first: *mut u32  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::begin_24 ( LvalueRef::bind(&raw mut a ) , ) ; let _last: *mut u32  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ; remove_117 ( _first , _last , LvalueRef ::bind ( & ( * abc . offset ( ( 0 ) as isize ) ) ) , ) } ) ) .cast_const() ;
         let _last: *const u32  = ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::end_26 ( LvalueRef::bind(&raw mut a ) , ) ) .cast_const() ;
         std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::erase_95(
             LvalueRef::bind(&raw mut a),
@@ -9478,7 +9372,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
             _last,
         )
     });
-    show_107(LvalueRef::bind(&a));
+    show_108(LvalueRef::bind(&a));
     object!(k, std_map_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int__std_less_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t_____std_allocator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___::constructor_1());
     {
         temporary!(__tmp_79: CxxAllocator<u32> = ZeroInitialization::zero_init());
@@ -9505,7 +9399,7 @@ pub unsafe fn test_114(mut abc: *const u32, mut cd: *const u32) {
             'for_body: {
                 let p : *mut (std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__, i32) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin0 ) , ) ).as_ptr() as *mut (std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__, i32) ) ) ;
                 libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*p).1));
-                show_107(LvalueRef::bind(&(*p).0));
+                show_108(LvalueRef::bind(&(*p).0));
             }
             std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t____int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut __begin0 ) , ) ;
         }
@@ -9557,15 +9451,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_108(
+    test_109(
         [97 as i32, 98 as i32, 99 as i32, 0 as i32].as_ptr(),
         [99 as i32, 100 as i32, 0 as i32].as_ptr(),
     );
-    test_111(
+    test_112(
         [97 as u16, 98 as u16, 99 as u16, 0 as u16].as_ptr(),
         [99 as u16, 100 as u16, 0 as u16].as_ptr(),
     );
-    test_114(
+    test_115(
         [97 as u32, 98 as u32, 99 as u32, 0 as u32].as_ptr(),
         [99 as u32, 100 as u32, 0 as u32].as_ptr(),
     );
@@ -9623,7 +9517,7 @@ _elements.constructed(); } )  as *const std_basic_string_wchar_t__std_char_trait
             (&mut __end1).bind_lvalue_const(),
         ) {
             let s : *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = & mut ( * ((Indirection::indirection((& mut __begin1 ).bind_lvalue_const())).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ ) ) ;
-            show_104(LvalueRef::bind(s));
+            show_105(LvalueRef::bind(s));
         }
     }
     object!(um, std_unordered_map_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int__std_hash_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_equal_to_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t_____std_allocator_std_pair_const_std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t____int___::constructor_1());
@@ -9666,7 +9560,7 @@ _elements.constructed(); } )  as *const std_basic_string_wchar_t__std_char_trait
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_assign_21 ( LvalueRef::bind(&raw mut w ) , ParameterObject::bind(& mut __tmp_100) , )
         })
     };
-    show_104(LvalueRef::bind(&w));
+    show_105(LvalueRef::bind(&w));
     {
         temporary!(__tmp_103: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_102: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -9677,7 +9571,7 @@ _elements.constructed(); } )  as *const std_basic_string_wchar_t__std_char_trait
                     let _first: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(&raw mut w ) , ) ;
                     let _last: *mut i32  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26 ( LvalueRef::bind(&raw mut w ) , ) ;
                     temporary!(__tmp_103 = CxxAllocator::zero_init());
-                    basic_string_construct_117(
+                    basic_string_construct_118(
                         &raw mut __tmp_102,
                         _first,
                         _last,
@@ -9685,21 +9579,21 @@ _elements.constructed(); } )  as *const std_basic_string_wchar_t__std_char_trait
                     )
                 })
             );
-            show_105(LvalueRef::bind(&mut __tmp_102))
+            show_106(LvalueRef::bind(&mut __tmp_102))
         })
     };
     0
 }
-pub unsafe fn iter_swap_118(mut a: *mut i32, mut b: *mut i32) {
+pub unsafe fn iter_swap_119(mut a: *mut i32, mut b: *mut i32) {
     swap((a).bind_lvalue(), (b).bind_lvalue());
 }
-pub unsafe fn iter_swap_119(mut a: *mut u16, mut b: *mut u16) {
+pub unsafe fn iter_swap_120(mut a: *mut u16, mut b: *mut u16) {
     swap((a).bind_lvalue(), (b).bind_lvalue());
 }
-pub unsafe fn iter_swap_120(mut a: *mut u32, mut b: *mut u32) {
+pub unsafe fn iter_swap_121(mut a: *mut u32, mut b: *mut u32) {
     swap((a).bind_lvalue(), (b).bind_lvalue());
 }
-pub unsafe fn remove_110(
+pub unsafe fn remove_111(
     mut first: *mut i32,
     mut last: *mut i32,
     value: LvalueRef<Const<i32>>,
@@ -9724,7 +9618,7 @@ pub unsafe fn remove_110(
     }
     return out;
 }
-pub unsafe fn remove_113(
+pub unsafe fn remove_114(
     mut first: *mut u16,
     mut last: *mut u16,
     value: LvalueRef<Const<u16>>,
@@ -9749,7 +9643,7 @@ pub unsafe fn remove_113(
     }
     return out;
 }
-pub unsafe fn remove_116(
+pub unsafe fn remove_117(
     mut first: *mut u32,
     mut last: *mut u32,
     value: LvalueRef<Const<u32>>,
@@ -9774,17 +9668,7 @@ pub unsafe fn remove_116(
     }
     return out;
 }
-pub unsafe fn reverse_109(mut first: *mut i32, mut last: *mut i32) {
-    'loop_: while ((first) != (last)) {
-        last.prefix_dec();
-        if ((first) == (last)) {
-            return;
-        }
-        iter_swap_118(first, last);
-        first.prefix_inc();
-    }
-}
-pub unsafe fn reverse_112(mut first: *mut u16, mut last: *mut u16) {
+pub unsafe fn reverse_110(mut first: *mut i32, mut last: *mut i32) {
     'loop_: while ((first) != (last)) {
         last.prefix_dec();
         if ((first) == (last)) {
@@ -9794,13 +9678,23 @@ pub unsafe fn reverse_112(mut first: *mut u16, mut last: *mut u16) {
         first.prefix_inc();
     }
 }
-pub unsafe fn reverse_115(mut first: *mut u32, mut last: *mut u32) {
+pub unsafe fn reverse_113(mut first: *mut u16, mut last: *mut u16) {
     'loop_: while ((first) != (last)) {
         last.prefix_dec();
         if ((first) == (last)) {
             return;
         }
         iter_swap_120(first, last);
+        first.prefix_inc();
+    }
+}
+pub unsafe fn reverse_116(mut first: *mut u32, mut last: *mut u32) {
+    'loop_: while ((first) != (last)) {
+        last.prefix_dec();
+        if ((first) == (last)) {
+            return;
+        }
+        iter_swap_121(first, last);
         first.prefix_inc();
     }
 }
@@ -9842,7 +9736,7 @@ pub unsafe fn throwing___throw_out_of_range_76(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn basic_string_construct_117(
+pub unsafe fn basic_string_construct_118(
     __return: *mut Vec<libc::c_char>,
     mut first: *mut i32,
     mut last: *mut i32,

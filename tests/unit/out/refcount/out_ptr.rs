@@ -132,24 +132,6 @@ pub struct std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref
     #[byte_size(8)]
     pub element: Ptr<FnPtr<fn(Ptr<i32>)>>,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1_>
-    for std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_1_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>
-    for std___cpp2rust_tuple_elements_1_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tuple_elements_1_>,
-    ) -> Ptr<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>(offset_of_field!(std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_, __base)))
-    }
-}
 impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
     pub fn constructor_7(
         this: Ptr<Self>,
@@ -612,17 +594,6 @@ impl std___control_block {
         __f(this, __a0)
     }
 }
-impl Polymorphic for std___control_block {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___control_block>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___control_block {
     fn delete_virtual(__p: Ptr<std___control_block>) {
         let __p = __p.clone();
@@ -809,40 +780,6 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<std___control_block> for std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
-    fn upcast(
-        __p: Ptr<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>,
-    ) -> Ptr<std___control_block> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__> for std___control_block {
-    fn downcast(
-        __p: Ptr<std___control_block>,
-    ) -> Ptr<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>(
-                offset_of_field!(
-                    std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__,
-                    __base
-                ),
-            )
-        })
-    }
-}
-impl Polymorphic for std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {

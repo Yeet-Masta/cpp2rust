@@ -305,21 +305,19 @@ pub fn test_ftruncate_5() {
     };
 }
 pub fn test_open_6() {
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"/dev/null")),
         (0),
-        &Box::<[VaArg]>::from([(420).into()]),
+        Box::<[VaArg]>::from([(420).into()]),
     );
     assert!((fd >= -1_i32));
     if (fd >= 0) {
         FdRegistry::close((fd));
     }
-    fd = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    fd = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"/dev/null")),
         (0),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     assert!((fd >= -1_i32));
     if (fd >= 0) {
@@ -327,8 +325,8 @@ pub fn test_open_6() {
     }
 }
 pub fn test_fcntl_7() {
-    assert!((libcc2rs::c_fcntl((0), (1), &Box::<[VaArg]>::from([])) >= -1_i32));
-    let mut duped: i32 = libcc2rs::c_fcntl((0), (0), &Box::<[VaArg]>::from([(100).into()]));
+    assert!((libcc2rs::c_fcntl((0), (1), Box::<[VaArg]>::from([])) >= -1_i32));
+    let mut duped: i32 = libcc2rs::c_fcntl((0), (0), Box::<[VaArg]>::from([(100).into()]));
     assert!((duped >= -1_i32));
     if (duped >= 0) {
         FdRegistry::close((duped));
@@ -340,7 +338,7 @@ pub fn test_ioctl_8() {
         (libcc2rs::c_ioctl(
             (0),
             (0_u64),
-            &Box::<[VaArg]>::from([(arg.as_pointer()).into(),])
+            Box::<[VaArg]>::from([(arg.as_pointer()).into(),])
         ) >= -1_i32)
     );
 }

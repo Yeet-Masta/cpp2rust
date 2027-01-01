@@ -99,16 +99,6 @@ pub struct M {
     #[offset(8)]
     pub n: i32,
 }
-impl Upcast<B> for M {
-    fn upcast(__p: Ptr<M>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<M> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<M> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<M>(offset_of_field!(M, __base)))
-    }
-}
 impl M {
     pub fn constructor_1(this: Ptr<Self>, mut n: i32) {
         B::constructor_1(field_ptr!(this, __base));
@@ -184,17 +174,6 @@ impl V {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Polymorphic for V {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<V>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
 }
 impl V {
     fn delete_virtual(__p: Ptr<V>) {
@@ -281,27 +260,6 @@ impl W {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Upcast<V> for W {
-    fn upcast(__p: Ptr<W>) -> Ptr<V> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<W> for V {
-    fn downcast(__p: Ptr<V>) -> Ptr<W> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<W>(offset_of_field!(W, __base)))
-    }
-}
-impl Polymorphic for W {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<W>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
 }
 impl W {
     fn delete_virtual(__p: Ptr<W>) {

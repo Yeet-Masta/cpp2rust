@@ -144,18 +144,6 @@ impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p4_1_pure_virtual_member_pointer_HasPureVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p4_1_pure_virtual_member_pointer_HasPureVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl p4_1_pure_virtual_member_pointer_HasPureVirtual {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(
@@ -241,40 +229,6 @@ impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
                 __base
             ) as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual),
         ))
-    }
-}
-impl Upcast<p4_1_pure_virtual_member_pointer_HasPureVirtual>
-    for p4_1_pure_virtual_member_pointer_OverridesPureVirtual
-{
-    unsafe fn upcast(
-        __p: *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
-    ) -> *mut p4_1_pure_virtual_member_pointer_HasPureVirtual {
-        (base_ptr!(__p, __base) as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual)
-    }
-}
-impl Downcast<p4_1_pure_virtual_member_pointer_OverridesPureVirtual>
-    for p4_1_pure_virtual_member_pointer_HasPureVirtual
-{
-    unsafe fn downcast(
-        __p: *mut p4_1_pure_virtual_member_pointer_HasPureVirtual,
-    ) -> *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
-        (derived_ptr!(
-            __p,
-            p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
-            __base
-        ) as *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual)
-    }
-}
-impl Polymorphic for p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p4_1_pure_virtual_member_pointer_OverridesPureVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut p4_1_pure_virtual_member_pointer_HasPureVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl p4_1_pure_virtual_member_pointer_OverridesPureVirtual {
@@ -377,18 +331,6 @@ impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p4_1_pure_virtual_qualified_call_HasPureVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p4_1_pure_virtual_qualified_call_HasPureVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl p4_1_pure_virtual_qualified_call_HasPureVirtual {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(
@@ -480,40 +422,6 @@ impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
                 __base
             ) as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual),
         ))
-    }
-}
-impl Upcast<p4_1_pure_virtual_qualified_call_HasPureVirtual>
-    for p4_1_pure_virtual_qualified_call_OverridesPureVirtual
-{
-    unsafe fn upcast(
-        __p: *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
-    ) -> *mut p4_1_pure_virtual_qualified_call_HasPureVirtual {
-        (base_ptr!(__p, __base) as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual)
-    }
-}
-impl Downcast<p4_1_pure_virtual_qualified_call_OverridesPureVirtual>
-    for p4_1_pure_virtual_qualified_call_HasPureVirtual
-{
-    unsafe fn downcast(
-        __p: *mut p4_1_pure_virtual_qualified_call_HasPureVirtual,
-    ) -> *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
-        (derived_ptr!(
-            __p,
-            p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
-            __base
-        ) as *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual)
-    }
-}
-impl Polymorphic for p4_1_pure_virtual_qualified_call_OverridesPureVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p4_1_pure_virtual_qualified_call_OverridesPureVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut p4_1_pure_virtual_qualified_call_HasPureVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl p4_1_pure_virtual_qualified_call_OverridesPureVirtual {

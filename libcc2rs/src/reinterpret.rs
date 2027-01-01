@@ -445,6 +445,16 @@ impl OriginalAlloc {
         self.value().unwrap().strong_count() == 0
     }
 
+    // As is_freed, for storage that may be a part of a Value. That of a vector
+    // in it isn't known to be freed.
+    pub(crate) fn is_value_freed(&self) -> bool {
+        match &self.storage {
+            Storage::Alloc(weak) => weak.strong_count() == 0,
+            Storage::Field(root, _) => root.strong_count() == 0,
+            Storage::Nested(_) => false,
+        }
+    }
+
     // The address of the buffer of the elements of nested storage that are
     // in one of their own, and its byte capacity.
     pub(crate) fn own_buffer(&self) -> Option<(usize, usize)> {

@@ -24,16 +24,6 @@ pub struct FirstDerived {
     pub __base: CommonBase,
     pub value: i32,
 }
-impl Upcast<CommonBase> for FirstDerived {
-    unsafe fn upcast(__p: *mut FirstDerived) -> *mut CommonBase {
-        (base_ptr!(__p, __base) as *mut CommonBase)
-    }
-}
-impl Downcast<FirstDerived> for CommonBase {
-    unsafe fn downcast(__p: *mut CommonBase) -> *mut FirstDerived {
-        (derived_ptr!(__p, FirstDerived, __base) as *mut FirstDerived)
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -42,16 +32,6 @@ impl Downcast<FirstDerived> for CommonBase {
 pub struct SecondDerived {
     pub __base: CommonBase,
     pub value: i32,
-}
-impl Upcast<CommonBase> for SecondDerived {
-    unsafe fn upcast(__p: *mut SecondDerived) -> *mut CommonBase {
-        (base_ptr!(__p, __base) as *mut CommonBase)
-    }
-}
-impl Downcast<SecondDerived> for CommonBase {
-    unsafe fn downcast(__p: *mut CommonBase) -> *mut SecondDerived {
-        (derived_ptr!(__p, SecondDerived, __base) as *mut SecondDerived)
-    }
 }
 pub fn main() {
     unsafe {

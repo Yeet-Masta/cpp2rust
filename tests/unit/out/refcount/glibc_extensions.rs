@@ -87,7 +87,7 @@ fn main_0() -> i32 {
         (page),
         ((3_usize).wrapping_mul(page)),
         (1),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     )
     .reinterpret_cast::<i8>();
     elem!(m, (2_usize).wrapping_mul(page)).write((('x' as i32) as i8));
@@ -151,11 +151,10 @@ fn main_0() -> i32 {
     libcc2rs::c_fflush((libcc2rs::c_stdout()));
     let mut pid: i32 = libcc2rs::c_fork();
     if !(pid != 0) {
-        let mut fd: i32 = libcc2rs::c_openat(
-            ::libc::AT_FDCWD,
+        let mut fd: i32 = libcc2rs::c_open(
             (Ptr::<i8>::from_string_literal(b"/bin/echo")),
             (::libc::O_RDONLY),
-            &Box::<[VaArg]>::from([]),
+            Box::<[VaArg]>::from([]),
         );
         let args: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
             Ptr::<i8>::from_string_literal(b"echo"),

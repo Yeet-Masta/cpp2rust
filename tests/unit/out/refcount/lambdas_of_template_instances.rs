@@ -438,17 +438,6 @@ impl std___cpp2rust_callable_base_void_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_void_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_callable_base_void_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_callable_base_void_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_base_void_>) {
         let __p = __p.clone();
@@ -545,17 +534,6 @@ impl std___cpp2rust_callable_base_int_ {
     ) -> LvalueRef<Const<std_type_info>> {
         let __f = this.const_cast().with(|__s| __s.__vptr).get().type_;
         __f(this)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_base_int_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_callable_base_int_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable_base_int_ {
@@ -657,17 +635,6 @@ impl std___cpp2rust_callable_base_double_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_double_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_callable_base_double_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_callable_base_double_ {
     fn delete_virtual(__p: Ptr<std___cpp2rust_callable_base_double_>) {
         let __p = __p.clone();
@@ -765,17 +732,6 @@ impl std___cpp2rust_callable_base_int__int_ {
     ) -> LvalueRef<Const<std_type_info>> {
         let __f = this.const_cast().with(|__s| __s.__vptr).get().type_;
         __f(this)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_base_int__int_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_callable_base_int__int_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable_base_int__int_ {
@@ -886,19 +842,6 @@ impl std___cpp2rust_callable_base_double__double_ {
     ) -> LvalueRef<Const<std_type_info>> {
         let __f = this.const_cast().with(|__s| __s.__vptr).get().type_;
         __f(this)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_base_double__double_ {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___cpp2rust_callable_base_double__double_>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable_base_double__double_ {
@@ -1025,40 +968,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_void_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_>,
-    ) -> Ptr<std___cpp2rust_callable_base_void_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_>
-    for std___cpp2rust_callable_base_void_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_void_>,
-    ) -> Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ {
@@ -1226,44 +1135,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_void_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2
-{
-    fn upcast(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2,
-        >,
-    ) -> Ptr<std___cpp2rust_callable_base_void_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2>
-    for std___cpp2rust_callable_base_void_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_void_>,
-    ) -> Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2,
-        >,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 {
@@ -1436,44 +1307,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         ))
     }
 }
-impl Upcast<std___cpp2rust_callable_base_void_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3
-{
-    fn upcast(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3,
-        >,
-    ) -> Ptr<std___cpp2rust_callable_base_void_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3>
-    for std___cpp2rust_callable_base_void_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_void_>,
-    ) -> Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3,
-        >,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 {
     fn delete_virtual(
         __p: Ptr<
@@ -1643,40 +1476,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
         ))
     }
 }
-impl Upcast<std___cpp2rust_callable_base_int_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>,
-    ) -> Ptr<std___cpp2rust_callable_base_int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>
-    for std___cpp2rust_callable_base_int_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_int_>,
-    ) -> Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ {
     fn delete_virtual(
         __p: Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>,
@@ -1799,44 +1598,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
         std___cpp2rust_callable_base_double_::type__virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_double_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_
-{
-    fn upcast(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_,
-        >,
-    ) -> Ptr<std___cpp2rust_callable_base_double_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>
-    for std___cpp2rust_callable_base_double_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_double_>,
-    ) -> Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_,
-        >,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ {
@@ -1963,45 +1724,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         ))
     }
 }
-impl Upcast<std___cpp2rust_callable_base_int__int_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_
-{
-    fn upcast(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_,
-        >,
-    ) -> Ptr<std___cpp2rust_callable_base_int__int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl
-    Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>
-    for std___cpp2rust_callable_base_int__int_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_callable_base_int__int_>,
-    ) -> Ptr<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<
-            std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_,
-        >,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ {
     fn delete_virtual(
         __p: Ptr<
@@ -2123,31 +1845,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         std___cpp2rust_callable_base_double__double_::type__virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_double__double_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_
-{
-    fn upcast(
-        __p: Ptr< std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ >,
-    ) -> Ptr<std___cpp2rust_callable_base_double__double_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_> for std___cpp2rust_callable_base_double__double_ {  fn downcast(__p: Ptr< std___cpp2rust_callable_base_double__double_ > ) -> Ptr< std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>(offset_of_field!(std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base))) } }
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr< std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ >,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ {

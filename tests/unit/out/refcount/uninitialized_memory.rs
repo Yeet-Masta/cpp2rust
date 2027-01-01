@@ -40,10 +40,10 @@ fn main_0() -> i32 {
     let raw_: Value<Box<[u8]>> =
         Rc::new(RefCell::new((0..128).map(|_| 0_u8).collect::<Box<[u8]>>()));
     let mut t: Ptr<T> = raw_.decay().reinterpret_cast::<T>();
-    ({ construct_at_0((t).clone(), Ptr::<i8>::from_string_literal(b"a")) });
-    ({ construct_at_0(t.offset((1) as isize), Ptr::<i8>::from_string_literal(b"b")) });
-    ({ destroy_at_1((t).clone()) });
-    ({ destroy_at_1(t.offset((1) as isize)) });
+    ({ construct_at_1((t).clone(), Ptr::<i8>::from_string_literal(b"a")) });
+    ({ construct_at_1(t.offset((1) as isize), Ptr::<i8>::from_string_literal(b"b")) });
+    ({ destroy_at_2((t).clone()) });
+    ({ destroy_at_2(t.offset((1) as isize)) });
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -70,8 +70,8 @@ fn main_0() -> i32 {
         );
     };
     let _dtor_src = DestroyGuard::new(&src);
-    ({ uninitialized_copy_2(src.decay(), src.decay().offset((3) as isize), (t).clone()) });
-    ({ destroy_3((t).clone(), t.offset((3) as isize)) });
+    ({ uninitialized_copy_3(src.decay(), src.decay().offset((3) as isize), (t).clone()) });
+    ({ destroy_4((t).clone(), t.offset((3) as isize)) });
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -87,10 +87,10 @@ fn main_0() -> i32 {
                 __tmp_0,
                 T::constructor_1(__tmp_0.as_pointer(), Ptr::<i8>::from_string_literal(b"f"))
             );
-            uninitialized_fill_n_4((t).clone(), 2, LvalueRef::bind(__tmp_0.as_pointer()))
+            uninitialized_fill_n_5((t).clone(), 2, LvalueRef::bind(__tmp_0.as_pointer()))
         })
     };
-    ({ destroy_n_5((t).clone(), 2) });
+    ({ destroy_n_6((t).clone(), 2) });
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -102,9 +102,9 @@ fn main_0() -> i32 {
     {
         let __v: Value<(Value<Ptr<T>>, Value<Ptr<T>>)> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        ({ uninitialized_move_n_6(__v.as_pointer(), src.decay(), 2, (t).clone()) });
+        ({ uninitialized_move_n_7(__v.as_pointer(), src.decay(), 2, (t).clone()) });
     };
-    ({ destroy_n_5((t).clone(), 2) });
+    ({ destroy_n_6((t).clone(), 2) });
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -113,8 +113,8 @@ fn main_0() -> i32 {
             false => -1,
         }
     };
-    ({ uninitialized_default_construct_n_7((t).clone(), 2) });
-    ({ destroy_n_5((t).clone(), 2) });
+    ({ uninitialized_default_construct_n_8((t).clone(), 2) });
+    ({ destroy_n_6((t).clone(), 2) });
     {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"")).to_c_u8_bytes();
         __bytes.push(b'\n');
@@ -125,9 +125,9 @@ fn main_0() -> i32 {
     };
     let ib: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
-    ({ uninitialized_value_construct_8(ib.decay(), ib.decay().offset((4) as isize)) });
+    ({ uninitialized_value_construct_9(ib.decay(), ib.decay().offset((4) as isize)) });
     printf!(b"%d\n", (*ib.borrow())[(3) as usize]);
-    ({ uninitialized_copy_n_9(Ptr::<i8>::from_string_literal(b"abc"), 3, ib.decay()) });
+    ({ uninitialized_copy_n_10(Ptr::<i8>::from_string_literal(b"abc"), 3, ib.decay()) });
     printf!(b"%d\n", (*ib.borrow())[(2) as usize]);
     let mut s: Ptr<Vec<i8>> = libcc2rs::c_malloc((32usize)).reinterpret_cast::<Vec<i8>>();
     {
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
         ({
             temporary!(__tmp_1 = Rc::new(RefCell::new(3)));
             temporary!(__tmp_2 = Rc::new(RefCell::new(('q' as i8))));
-            construct_at_10(
+            construct_at_11(
                 (s).clone(),
                 RvalueRef::bind(__tmp_1.as_pointer()),
                 RvalueRef::bind(__tmp_2.as_pointer()),
@@ -144,31 +144,31 @@ fn main_0() -> i32 {
         })
     };
     printf!(b"%s\n", (s.decay()));
-    ({ destroy_at_11((s).clone()) });
+    ({ destroy_at_12((s).clone()) });
     libcc2rs::c_free(((s).to_any()));
     return 0;
 }
-pub fn raw_address_12(object: LvalueRef<T>) -> AnyPtr {
+pub fn raw_address_13(object: LvalueRef<T>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_13(object: LvalueRef<i32>) -> AnyPtr {
+pub fn raw_address_14(object: LvalueRef<i32>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_14(object: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn raw_address_15(object: LvalueRef<Vec<i8>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn destroy_object_15(mut location: Ptr<T>) {
+pub fn destroy_object_16(mut location: Ptr<T>) {
     {
         ({ <T as Destructible>::destroy(LvalueRef::bind((location).clone())) });
     }
 }
-pub fn destroy_object_16(mut location: Ptr<i32>) {
+pub fn destroy_object_17(mut location: Ptr<i32>) {
     {}
 }
-pub fn destroy_object_17(mut location: Ptr<Vec<i8>>) {
+pub fn destroy_object_18(mut location: Ptr<Vec<i8>>) {
     {
         Destructible::destroy(ReferenceBinding::bind_lvalue((location).clone()));
     }
@@ -201,7 +201,7 @@ impl Destructible for cpp2rust_library_ConstructedRange_T_ptr_ {
                 (field!(this, current).cloned().read())
             }) {
                 'for_body: {
-                    ({ destroy_object_15((field!(this, first).cloned())) });
+                    ({ destroy_object_16((field!(this, first).cloned())) });
                 }
                 field!(this, first).with_mut(|__v| {
                     __v.prefix_inc();
@@ -238,7 +238,7 @@ impl Destructible for cpp2rust_library_ConstructedRange_int_ptr_ {
                 (field!(this, current).cloned().read())
             }) {
                 'for_body: {
-                    ({ destroy_object_16((field!(this, first).cloned())) });
+                    ({ destroy_object_17((field!(this, first).cloned())) });
                 }
                 field!(this, first).with_mut(|__v| {
                     __v.prefix_inc();
@@ -247,7 +247,7 @@ impl Destructible for cpp2rust_library_ConstructedRange_int_ptr_ {
         }
     }
 }
-pub fn uninitialized_copy_2(mut first: Ptr<T>, mut last: Ptr<T>, result: Ptr<T>) -> Ptr<T> {
+pub fn uninitialized_copy_3(mut first: Ptr<T>, mut last: Ptr<T>, result: Ptr<T>) -> Ptr<T> {
     let result: Value<Ptr<T>> = Rc::new(RefCell::new(result));
     object!(
         constructed,
@@ -258,7 +258,7 @@ pub fn uninitialized_copy_2(mut first: Ptr<T>, mut last: Ptr<T>, result: Ptr<T>)
     'loop_: while ({ (first).clone() } != { (last).clone() }) {
         'for_body: {
             {
-                let __p = ({ raw_address_12(LvalueRef::bind({ (*result.borrow()).clone() })) })
+                let __p = ({ raw_address_13(LvalueRef::bind({ (*result.borrow()).clone() })) })
                     .reinterpret_cast::<T>();
                 (__p.clone()).write({ (*first.upgrade().deref()).clone() });
                 __p
@@ -272,7 +272,7 @@ pub fn uninitialized_copy_2(mut first: Ptr<T>, mut last: Ptr<T>, result: Ptr<T>)
     (*constructed.borrow_mut()).done = true;
     return (*result.borrow()).clone();
 }
-pub fn uninitialized_copy_n_9(mut first: Ptr<i8>, mut n: i32, result: Ptr<i32>) -> Ptr<i32> {
+pub fn uninitialized_copy_n_10(mut first: Ptr<i8>, mut n: i32, result: Ptr<i32>) -> Ptr<i32> {
     let result: Value<Ptr<i32>> = Rc::new(RefCell::new(result));
     object!(
         constructed,
@@ -283,7 +283,7 @@ pub fn uninitialized_copy_n_9(mut first: Ptr<i8>, mut n: i32, result: Ptr<i32>) 
     'loop_: while (n > 0) {
         'for_body: {
             {
-                let __p = ({ raw_address_13(LvalueRef::bind({ (*result.borrow()).clone() })) })
+                let __p = ({ raw_address_14(LvalueRef::bind({ (*result.borrow()).clone() })) })
                     .reinterpret_cast::<i32>();
                 (__p.clone()).write(((first.read()) as i32));
                 __p
@@ -300,7 +300,7 @@ pub fn uninitialized_copy_n_9(mut first: Ptr<i8>, mut n: i32, result: Ptr<i32>) 
     (*constructed.borrow_mut()).done = true;
     return (*result.borrow()).clone();
 }
-pub fn uninitialized_fill_n_4(first: Ptr<T>, mut n: i32, x: LvalueRef<Const<T>>) -> Ptr<T> {
+pub fn uninitialized_fill_n_5(first: Ptr<T>, mut n: i32, x: LvalueRef<Const<T>>) -> Ptr<T> {
     let x = x.const_cast();
     let first: Value<Ptr<T>> = Rc::new(RefCell::new(first));
     object!(
@@ -312,7 +312,7 @@ pub fn uninitialized_fill_n_4(first: Ptr<T>, mut n: i32, x: LvalueRef<Const<T>>)
     'loop_: while (n > 0) {
         'for_body: {
             {
-                let __p = ({ raw_address_12(LvalueRef::bind({ (*first.borrow()).clone() })) })
+                let __p = ({ raw_address_13(LvalueRef::bind({ (*first.borrow()).clone() })) })
                     .reinterpret_cast::<T>();
                 (__p.clone()).write({ (*x.upgrade().deref()).clone() });
                 __p
@@ -326,7 +326,7 @@ pub fn uninitialized_fill_n_4(first: Ptr<T>, mut n: i32, x: LvalueRef<Const<T>>)
     (*constructed.borrow_mut()).done = true;
     return (*first.borrow()).clone();
 }
-pub fn uninitialized_default_construct_n_7(first: Ptr<T>, mut n: i32) -> Ptr<T> {
+pub fn uninitialized_default_construct_n_8(first: Ptr<T>, mut n: i32) -> Ptr<T> {
     let first: Value<Ptr<T>> = Rc::new(RefCell::new(first));
     object!(
         constructed,
@@ -337,7 +337,7 @@ pub fn uninitialized_default_construct_n_7(first: Ptr<T>, mut n: i32) -> Ptr<T> 
     'loop_: while (n > 0) {
         'for_body: {
             {
-                let __p = ({ raw_address_12(LvalueRef::bind({ (*first.borrow()).clone() })) })
+                let __p = ({ raw_address_13(LvalueRef::bind({ (*first.borrow()).clone() })) })
                     .reinterpret_cast::<T>();
                 T::constructor_1(__p.clone(), Ptr::<i8>::from_string_literal(b"d"));
                 __p
@@ -351,7 +351,7 @@ pub fn uninitialized_default_construct_n_7(first: Ptr<T>, mut n: i32) -> Ptr<T> 
     (*constructed.borrow_mut()).done = true;
     return (*first.borrow()).clone();
 }
-pub fn uninitialized_value_construct_8(first: Ptr<i32>, mut last: Ptr<i32>) {
+pub fn uninitialized_value_construct_9(first: Ptr<i32>, mut last: Ptr<i32>) {
     let first: Value<Ptr<i32>> = Rc::new(RefCell::new(first));
     object!(
         constructed,
@@ -362,7 +362,7 @@ pub fn uninitialized_value_construct_8(first: Ptr<i32>, mut last: Ptr<i32>) {
     'loop_: while ({ (*first.borrow()).clone() } != { (last).clone() }) {
         'for_body: {
             {
-                let __p = ({ raw_address_13(LvalueRef::bind({ (*first.borrow()).clone() })) })
+                let __p = ({ raw_address_14(LvalueRef::bind({ (*first.borrow()).clone() })) })
                     .reinterpret_cast::<i32>();
                 (__p.clone()).write(0_i32);
                 __p
@@ -372,7 +372,7 @@ pub fn uninitialized_value_construct_8(first: Ptr<i32>, mut last: Ptr<i32>) {
     }
     (*constructed.borrow_mut()).done = true;
 }
-pub fn uninitialized_move_n_6(
+pub fn uninitialized_move_n_7(
     __return: Ptr<(Value<Ptr<T>>, Value<Ptr<T>>)>,
     mut first: Ptr<T>,
     mut n: i32,
@@ -388,7 +388,7 @@ pub fn uninitialized_move_n_6(
     'loop_: while (n > 0) {
         'for_body: {
             {
-                let __p = ({ raw_address_12(LvalueRef::bind({ (*result.borrow()).clone() })) })
+                let __p = ({ raw_address_13(LvalueRef::bind({ (*result.borrow()).clone() })) })
                     .reinterpret_cast::<T>();
                 (__p.clone()).write({ (*first.upgrade().deref()).clone() });
                 __p
@@ -409,24 +409,24 @@ pub fn uninitialized_move_n_6(
     ));
     return;
 }
-pub fn destroy_at_1(mut location: Ptr<T>) {
-    ({ destroy_object_15((location).clone()) });
+pub fn destroy_at_2(mut location: Ptr<T>) {
+    ({ destroy_object_16((location).clone()) });
 }
-pub fn destroy_at_11(mut location: Ptr<Vec<i8>>) {
-    ({ destroy_object_17((location).clone()) });
+pub fn destroy_at_12(mut location: Ptr<Vec<i8>>) {
+    ({ destroy_object_18((location).clone()) });
 }
-pub fn destroy_3(mut first: Ptr<T>, mut last: Ptr<T>) {
+pub fn destroy_4(mut first: Ptr<T>, mut last: Ptr<T>) {
     'loop_: while ({ (first).clone() } != { (last).clone() }) {
         'for_body: {
-            ({ destroy_object_15((first).clone()) });
+            ({ destroy_object_16((first).clone()) });
         }
         first.prefix_inc();
     }
 }
-pub fn destroy_n_5(mut first: Ptr<T>, mut n: i32) -> Ptr<T> {
+pub fn destroy_n_6(mut first: Ptr<T>, mut n: i32) -> Ptr<T> {
     'loop_: while (n > 0) {
         'for_body: {
-            ({ destroy_object_15((first).clone()) });
+            ({ destroy_object_16((first).clone()) });
         }
         {
             &(first.prefix_inc());
@@ -435,18 +435,18 @@ pub fn destroy_n_5(mut first: Ptr<T>, mut n: i32) -> Ptr<T> {
     }
     return first;
 }
-pub fn construct_at_0(mut location: Ptr<T>, args: Ptr<i8>) -> Ptr<T> {
+pub fn construct_at_1(mut location: Ptr<T>, args: Ptr<i8>) -> Ptr<T> {
     {
         return {
             let __p =
-                ({ raw_address_12(LvalueRef::bind((location).clone())) }).reinterpret_cast::<T>();
+                ({ raw_address_13(LvalueRef::bind((location).clone())) }).reinterpret_cast::<T>();
             T::constructor_1(__p.clone(), (args).clone());
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_10(
+pub fn construct_at_11(
     mut location: Ptr<Vec<i8>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i8>,
@@ -455,7 +455,7 @@ pub fn construct_at_10(
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = ({ raw_address_14(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_15(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write(
                 vec![(args_2.read()); ((args_1.read()) as usize) as usize]

@@ -47,16 +47,6 @@ pub struct B {
     pub __base: A,
     pub b: i32,
 }
-impl Upcast<A> for B {
-    unsafe fn upcast(__p: *mut B) -> *mut A {
-        (base_ptr!(__p, __base) as *mut A)
-    }
-}
-impl Downcast<B> for A {
-    unsafe fn downcast(__p: *mut A) -> *mut B {
-        (derived_ptr!(__p, B, __base) as *mut B)
-    }
-}
 impl B {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
         {
@@ -95,26 +85,6 @@ pub struct C {
     pub __base: B,
     pub a: i32,
 }
-impl Upcast<B> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<C> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut C {
-        (derived_ptr!(__p, C, __base) as *mut C)
-    }
-}
-impl Upcast<A> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut A {
-        (base_ptr!(__p, __base.__base) as *mut A)
-    }
-}
-impl Downcast<C> for A {
-    unsafe fn downcast(__p: *mut A) -> *mut C {
-        (derived_ptr!(__p, C, __base.__base) as *mut C)
-    }
-}
 impl C {
     pub unsafe fn constructor_1(this: *mut Self) {
         B::constructor_1(&raw mut (*this).__base, 7);
@@ -148,16 +118,6 @@ pub struct Q {
     pub __base: P,
     pub z: i32,
 }
-impl Upcast<P> for Q {
-    unsafe fn upcast(__p: *mut Q) -> *mut P {
-        (base_ptr!(__p, __base) as *mut P)
-    }
-}
-impl Downcast<Q> for P {
-    unsafe fn downcast(__p: *mut P) -> *mut Q {
-        (derived_ptr!(__p, Q, __base) as *mut Q)
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -167,16 +127,6 @@ pub struct Q2 {
     pub __base: P,
     pub z: i32,
     pub w: i32,
-}
-impl Upcast<P> for Q2 {
-    unsafe fn upcast(__p: *mut Q2) -> *mut P {
-        (base_ptr!(__p, __base) as *mut P)
-    }
-}
-impl Downcast<Q2> for P {
-    unsafe fn downcast(__p: *mut P) -> *mut Q2 {
-        (derived_ptr!(__p, Q2, __base) as *mut Q2)
-    }
 }
 impl Q2 {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -211,20 +161,10 @@ pub struct F {
     pub __base: Empty,
     pub v: i32,
 }
-impl Upcast<Empty> for F {
-    unsafe fn upcast(__p: *mut F) -> *mut Empty {
-        (base_ptr!(__p, __base) as *mut Empty)
-    }
-}
-impl Downcast<F> for Empty {
-    unsafe fn downcast(__p: *mut Empty) -> *mut F {
-        (derived_ptr!(__p, F, __base) as *mut F)
-    }
-}
-pub unsafe fn up_0(mut c: *mut C) -> *mut A {
+pub unsafe fn up_1(mut c: *mut C) -> *mut A {
     return (base_ptr!(c, __base.__base) as *mut A);
 }
-pub unsafe fn sum_1(mut p: *const P) -> i32 {
+pub unsafe fn sum_2(mut p: *const P) -> i32 {
     return if !(p).is_null() {
         (((*p).x) + ((*p).y))
     } else {
@@ -277,16 +217,6 @@ impl Base_double_ {
 pub struct Der_int_ {
     pub __base: Base_int_,
 }
-impl Upcast<Base_int_> for Der_int_ {
-    unsafe fn upcast(__p: *mut Der_int_) -> *mut Base_int_ {
-        (base_ptr!(__p, __base) as *mut Base_int_)
-    }
-}
-impl Downcast<Der_int_> for Base_int_ {
-    unsafe fn downcast(__p: *mut Base_int_) -> *mut Der_int_ {
-        (derived_ptr!(__p, Der_int_, __base) as *mut Der_int_)
-    }
-}
 impl Der_int_ {
     pub unsafe fn thrice(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Der_int_);
@@ -300,16 +230,6 @@ impl Der_int_ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Der_double_ {
     pub __base: Base_double_,
-}
-impl Upcast<Base_double_> for Der_double_ {
-    unsafe fn upcast(__p: *mut Der_double_) -> *mut Base_double_ {
-        (base_ptr!(__p, __base) as *mut Base_double_)
-    }
-}
-impl Downcast<Der_double_> for Base_double_ {
-    unsafe fn downcast(__p: *mut Base_double_) -> *mut Der_double_ {
-        (derived_ptr!(__p, Der_double_, __base) as *mut Der_double_)
-    }
 }
 impl Der_double_ {
     pub unsafe fn thrice(this: LvalueRef<Self>) -> f64 {
@@ -333,7 +253,7 @@ unsafe fn main_0() -> i32 {
         (A::id(LvalueRef::bind(&raw const c.__base.__base))),
         ((c.__base.__base.name).as_ptr()),
     );
-    let mut a: *mut A = up_0((&mut c as *mut C));
+    let mut a: *mut A = up_1((&mut c as *mut C));
     (*a).a = 9;
     {
         let __s =
@@ -347,7 +267,7 @@ unsafe fn main_0() -> i32 {
         ((c.__base.__base.name).as_ptr()),
         ((*(derived_ptr!(a, C, __base.__base) as *mut C)).a),
     );
-    let mut n: *mut A = up_0(std::ptr::null_mut());
+    let mut n: *mut A = up_1(std::ptr::null_mut());
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (((n).is_null()) as i32),
@@ -369,7 +289,7 @@ unsafe fn main_0() -> i32 {
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
         ((q.__base.x) + (q.z)),
         ((r.__base.y) + (r.z)),
-        (sum_1((&q.__base as *const P))),
+        (sum_2((&q.__base as *const P))),
         (((t.__base.x) + (t.z)) + (t.w)),
     );
     let mut arr: [Q; 3] = [
@@ -415,7 +335,7 @@ unsafe fn main_0() -> i32 {
     (*pp).y = 3;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (sum_1((pp).cast_const())),
+        (sum_2((pp).cast_const())),
         ((*(derived_ptr!(pp, Q, __base) as *mut Q)).z),
     );
     let mut sl: P = (*(v).element((1_usize))).__base;

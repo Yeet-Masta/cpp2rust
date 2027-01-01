@@ -78,16 +78,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -176,26 +166,6 @@ impl std_runtime_error {
             (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
                 as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_runtime_error {
@@ -363,16 +333,6 @@ impl std_error_category {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for std_error_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_error_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_error_category {
     unsafe fn delete_virtual(__p: *mut std_error_category) {
         let __p = (__p as *mut std_error_category);
@@ -454,7 +414,7 @@ impl std_error_condition {
         std_error_condition::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind(((generic_category_0()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((generic_category_1()).as_ptr() as *const std_error_category)),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -487,7 +447,7 @@ impl Default for std_error_condition {
         unsafe {
             std_error_condition {
                 value_: 0,
-                category_: ((generic_category_0()).as_ptr() as *const std_error_category),
+                category_: ((generic_category_1()).as_ptr() as *const std_error_category),
             }
         }
     }
@@ -529,7 +489,7 @@ impl std_error_code {
         std_error_code::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind(((system_category_1()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((system_category_2()).as_ptr() as *const std_error_category)),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -572,12 +532,12 @@ impl Default for std_error_code {
         unsafe {
             std_error_code {
                 value_: 0,
-                category_: ((system_category_1()).as_ptr() as *const std_error_category),
+                category_: ((system_category_2()).as_ptr() as *const std_error_category),
             }
         }
     }
 }
-pub unsafe fn operator_eq_2(
+pub unsafe fn operator_eq_3(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -625,7 +585,7 @@ impl std_error_category {
                         code,
                     )
                 );
-                operator_eq_2(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(condition))
+                operator_eq_3(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(condition))
             })
         };
     }
@@ -748,27 +708,6 @@ impl std___cpp2rust_generic_category {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_generic_category {
-    unsafe fn upcast(__p: *mut std___cpp2rust_generic_category) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<std___cpp2rust_generic_category> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut std___cpp2rust_generic_category {
-        (derived_ptr!(__p, std___cpp2rust_generic_category, __base)
-            as *mut std___cpp2rust_generic_category)
-    }
-}
-impl Polymorphic for std___cpp2rust_generic_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_generic_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_generic_category {
@@ -936,27 +875,6 @@ impl std___cpp2rust_system_category {
         )
     }
 }
-impl Upcast<std_error_category> for std___cpp2rust_system_category {
-    unsafe fn upcast(__p: *mut std___cpp2rust_system_category) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<std___cpp2rust_system_category> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut std___cpp2rust_system_category {
-        (derived_ptr!(__p, std___cpp2rust_system_category, __base)
-            as *mut std___cpp2rust_system_category)
-    }
-}
-impl Polymorphic for std___cpp2rust_system_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_system_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_system_category {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_system_category) {
         let __p = (base_ptr!(__p, __base) as *mut std_error_category);
@@ -1003,7 +921,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 &raw mut __v,
                 code,
-                LvalueRef::bind(((generic_category_0()).as_ptr() as *const std_error_category)),
+                LvalueRef::bind(((generic_category_1()).as_ptr() as *const std_error_category)),
             );
             __v
         };
@@ -1014,13 +932,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub unsafe fn generic_category_0() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_3);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_3)).__base);
-}
-pub unsafe fn system_category_1() -> LvalueRef<Const<std_error_category>> {
+pub unsafe fn generic_category_1() -> LvalueRef<Const<std_error_category>> {
     libcc2rs::LazyStatic::get(&raw mut category_4);
     return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_4)).__base);
+}
+pub unsafe fn system_category_2() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_5);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_5)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1074,36 +992,6 @@ impl std_system_error {
             ))
         },
     };
-}
-impl Upcast<std_runtime_error> for std_system_error {
-    unsafe fn upcast(__p: *mut std_system_error) -> *mut std_runtime_error {
-        (base_ptr!(__p, __base) as *mut std_runtime_error)
-    }
-}
-impl Downcast<std_system_error> for std_runtime_error {
-    unsafe fn downcast(__p: *mut std_runtime_error) -> *mut std_system_error {
-        (derived_ptr!(__p, std_system_error, __base) as *mut std_system_error)
-    }
-}
-impl Upcast<std_exception> for std_system_error {
-    unsafe fn upcast(__p: *mut std_system_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_system_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_system_error {
-        (derived_ptr!(__p, std_system_error, __base.__base) as *mut std_system_error)
-    }
-}
-impl Polymorphic for std_system_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_system_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_system_error {
     unsafe fn delete_virtual(__p: *mut std_system_error) {
@@ -1272,7 +1160,7 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_3: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
@@ -1282,13 +1170,13 @@ static mut category_3: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_3,
+                    &raw mut category_4,
                 )))
             });
             __static
         }
     });
-static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
@@ -1298,7 +1186,7 @@ static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_4,
+                    &raw mut category_5,
                 )))
             });
             __static
@@ -1459,7 +1347,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_5(
+pub unsafe fn make_unique_6(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -1470,7 +1358,7 @@ pub unsafe fn make_unique_5(
     );
     return;
 }
-pub unsafe fn __cpp2rust_check_thread_6(mut error: i32) {
+pub unsafe fn __cpp2rust_check_thread_7(mut error: i32) {
     if ((error) != (0)) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1479,7 +1367,7 @@ pub unsafe fn __cpp2rust_check_thread_6(mut error: i32) {
                 std_system_error::constructor_4(
                     __p,
                     error,
-                    LvalueRef::bind(((generic_category_0()).as_ptr() as *const std_error_category)),
+                    LvalueRef::bind(((generic_category_1()).as_ptr() as *const std_error_category)),
                 );
                 __p
             },
@@ -1507,7 +1395,7 @@ impl std_mutex {
     }
     pub unsafe fn lock(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_mutex);
-        __cpp2rust_check_thread_6(libc::pthread_mutex_lock(
+        __cpp2rust_check_thread_7(libc::pthread_mutex_lock(
             (&mut (*this).mutex_ as *mut ::libc::pthread_mutex_t),
         ));
     }
@@ -1545,7 +1433,7 @@ impl std_nullopt_t {
         (&raw mut (*this).__empty).write(0);
     }
 }
-pub static mut nullopt_7: libcc2rs::LazyStatic<std_nullopt_t> =
+pub static mut nullopt_8: libcc2rs::LazyStatic<std_nullopt_t> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
@@ -1930,7 +1818,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_9,
                 ({
                     temporary!(__tmp_10 = 4);
-                    make_unique_5(&raw mut __tmp_9, RvalueRef::bind(&mut __tmp_10))
+                    make_unique_6(&raw mut __tmp_9, RvalueRef::bind(&mut __tmp_10))
                 })
             );
             std_optional_std_unique_ptr_int__std_default_delete_int___ :: operator_assign_16_class_std_unique_ptr_int__0 ( LvalueRef::bind(&raw mut n . p ) , RvalueRef ::bind ( & mut __tmp_9 ) , )
@@ -1987,7 +1875,7 @@ unsafe fn main_0() -> i32 {
     };
     std_optional_std_unique_ptr_int__std_default_delete_int___::operator_assign_12(
         LvalueRef::bind(&raw mut m.p),
-        (*libcc2rs::LazyStatic::get(&raw mut nullopt_7)),
+        (*libcc2rs::LazyStatic::get(&raw mut nullopt_8)),
     );
     let mut mu: std_optional_std_mutex_ = <std_optional_std_mutex_>::default();
     let _dtor_mu = DestroyGuard::new(&raw mut mu);
@@ -2091,5 +1979,5 @@ impl MoveAssignable for std_optional_std_basic_string_char__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut nullopt_7);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_8);
 }

@@ -44,16 +44,6 @@ impl V {
         __f(this, __a0)
     }
 }
-impl Polymorphic for V {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut V) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl V {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(&V::__VTABLE_0));
@@ -165,26 +155,6 @@ impl P {
         )
     }
 }
-impl Upcast<V> for P {
-    unsafe fn upcast(__p: *mut P) -> *mut V {
-        (base_ptr!(__p, __base) as *mut V)
-    }
-}
-impl Downcast<P> for V {
-    unsafe fn downcast(__p: *mut V) -> *mut P {
-        (derived_ptr!(__p, P, __base) as *mut P)
-    }
-}
-impl Polymorphic for P {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut P) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl P {
     pub unsafe fn visit_1(this: LvalueRef<Self>, a: LvalueRef<Const<A>>) {
         let this = (this.as_ptr() as *mut P);
@@ -263,26 +233,6 @@ impl Q {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Q), __base) as *mut V)),
             __a0,
         )
-    }
-}
-impl Upcast<V> for Q {
-    unsafe fn upcast(__p: *mut Q) -> *mut V {
-        (base_ptr!(__p, __base) as *mut V)
-    }
-}
-impl Downcast<Q> for V {
-    unsafe fn downcast(__p: *mut V) -> *mut Q {
-        (derived_ptr!(__p, Q, __base) as *mut Q)
-    }
-}
-impl Polymorphic for Q {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Q) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Q {

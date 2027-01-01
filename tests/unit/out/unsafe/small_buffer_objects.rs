@@ -49,16 +49,6 @@ impl Shape {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Shape {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Shape) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Shape {
     unsafe fn delete_virtual(__p: *mut Shape) {
         let __p = (__p as *mut Shape);
@@ -159,26 +149,6 @@ impl Sq {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Sq), __base) as *mut Shape)),
             __a0,
         )
-    }
-}
-impl Upcast<Shape> for Sq {
-    unsafe fn upcast(__p: *mut Sq) -> *mut Shape {
-        (base_ptr!(__p, __base) as *mut Shape)
-    }
-}
-impl Downcast<Sq> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Sq {
-        (derived_ptr!(__p, Sq, __base) as *mut Sq)
-    }
-}
-impl Polymorphic for Sq {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Sq) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Sq {
@@ -288,26 +258,6 @@ impl Named {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *mut Named), __base) as *mut Shape)),
             __a0,
         )
-    }
-}
-impl Upcast<Shape> for Named {
-    unsafe fn upcast(__p: *mut Named) -> *mut Shape {
-        (base_ptr!(__p, __base) as *mut Shape)
-    }
-}
-impl Downcast<Named> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Named {
-        (derived_ptr!(__p, Named, __base) as *mut Named)
-    }
-}
-impl Polymorphic for Named {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Named) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Named {
@@ -536,7 +486,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_84_26_()
     -> *const Fn_std_basic_string_char___int___Ops {
-        return (&raw const (*libcc2rs::LazyStatic::get(&raw mut o_0))
+        return (&raw const (*libcc2rs::LazyStatic::get(&raw mut o_2))
             as *const Fn_std_basic_string_char___int___Ops);
     }
 }
@@ -630,10 +580,10 @@ impl Fn_int__int__ {
         });
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_92_15_() -> *const Fn_int__int___Ops {
-        return (&raw const (*libcc2rs::LazyStatic::get(&raw mut o_1)) as *const Fn_int__int___Ops);
+        return (&raw const (*libcc2rs::LazyStatic::get(&raw mut o_3)) as *const Fn_int__int___Ops);
     }
     unsafe fn ops_1_class__lambda_at_small_buffer_objects_cpp_93_15_() -> *const Fn_int__int___Ops {
-        return (&raw const (*libcc2rs::LazyStatic::get(&raw mut o_2)) as *const Fn_int__int___Ops);
+        return (&raw const (*libcc2rs::LazyStatic::get(&raw mut o_4)) as *const Fn_int__int___Ops);
     }
 }
 impl Destructible for Fn_int__int__ {
@@ -646,7 +596,7 @@ impl Destructible for Fn_int__int__ {
         });
     }
 }
-static mut o_0: libcc2rs::LazyStatic<Fn_std_basic_string_char___int___Ops> =
+static mut o_2: libcc2rs::LazyStatic<Fn_std_basic_string_char___int___Ops> =
     libcc2rs::LazyStatic::new(|| unsafe {
         Fn_std_basic_string_char___int___Ops {
             call: Some(
@@ -673,7 +623,7 @@ static mut o_0: libcc2rs::LazyStatic<Fn_std_basic_string_char___int___Ops> =
             ),
         }
     });
-static mut o_1: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut o_3: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::new(|| unsafe {
     Fn_int__int___Ops {
         call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {
@@ -696,7 +646,7 @@ static mut o_1: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::
         ),
     }
 });
-static mut o_2: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut o_4: libcc2rs::LazyStatic<Fn_int__int___Ops> = libcc2rs::LazyStatic::new(|| unsafe {
     Fn_int__int___Ops {
         call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {
@@ -725,18 +675,11 @@ unsafe fn main_0() -> i32 {
     {
         object!(a, (Holder), |a| {
             temporary!(__tmp_2: f64 = ZeroInitialization::zero_init());
-            Holder::constructor_1_1(
-                a,
-                unsafe { copy_constructed(&Tag::new()) },
-                RvalueRef::bind(temporary!(__tmp_2 = 3_f64)),
-            )
+            Holder::constructor_1_1(a, Tag::new(), RvalueRef::bind(temporary!(__tmp_2 = 3_f64)))
         });
         object!(
             b,
-            Holder::constructor_1_2(
-                unsafe { copy_constructed(&Tag::new()) },
-                &std::mem::transmute(*b"abc\0")
-            )
+            Holder::constructor_1_2(Tag::new(), &std::mem::transmute(*b"abc\0"))
         );
         {
             match ((match ((match ((match (({
@@ -979,7 +922,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Fn_int__int__ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_3 {
+pub struct anon_1 {
     __empty: u8,
 }
 #[repr(C)]
@@ -989,6 +932,6 @@ pub struct anon_3 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union std_aligned_storage_48__16__type {
     pub __data: [u8; 48],
-    pub __align: anon_3,
+    pub __align: anon_1,
 }
 pub unsafe fn __cpp2rust_init_globals() {}

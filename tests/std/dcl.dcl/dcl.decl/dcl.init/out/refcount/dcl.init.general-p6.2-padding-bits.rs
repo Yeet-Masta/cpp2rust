@@ -97,7 +97,7 @@ pub fn test_5() {
     });
     ({
         check_zero_bytes_4(
-            (static_padded_array_3.with(|v| v.as_pointer())).reinterpret_cast::<u8>(),
+            (static_padded_array_3.with(|v| v.decay())).reinterpret_cast::<u8>(),
             (16usize as u64),
         )
     });

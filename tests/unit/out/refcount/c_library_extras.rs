@@ -458,11 +458,10 @@ fn main_0() -> i32 {
     );
     FdRegistry::close(({ (*fds.borrow())[(0) as usize] }));
     FdRegistry::close(({ (*fds.borrow())[(1) as usize] }));
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"cpp2rust_uio.tmp")),
         ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
-        &Box::<[VaArg]>::from([(384).into()]),
+        Box::<[VaArg]>::from([(384).into()]),
     );
     let c: Value<Box<[i8]>> = Rc::new(RefCell::new(vec![0i8; 6].into_boxed_slice()));
     printf!(

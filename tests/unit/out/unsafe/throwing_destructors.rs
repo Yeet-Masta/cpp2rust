@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -152,26 +142,6 @@ impl std_runtime_error {
             (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
                 as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_runtime_error {
@@ -357,16 +327,6 @@ pub struct Der {
     pub __base: Th,
     pub c: Q,
 }
-impl Upcast<Th> for Der {
-    unsafe fn upcast(__p: *mut Der) -> *mut Th {
-        (base_ptr!(__p, __base) as *mut Th)
-    }
-}
-impl Downcast<Der> for Th {
-    unsafe fn downcast(__p: *mut Th) -> *mut Der {
-        (derived_ptr!(__p, Der, __base) as *mut Der)
-    }
-}
 impl Der {
     pub unsafe fn constructor_1(this: *mut Self) {
         Th::constructor_1(&raw mut (*this).__base);
@@ -446,8 +406,8 @@ pub struct Arr {
 }
 impl Arr {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).i).write((*libcc2rs::LazyStatic::get(&raw mut left_0)));
-        if (((*libcc2rs::LazyStatic::get(&raw mut left_0)).postfix_inc()) == (2)) {
+        (&raw mut (*this).i).write((*libcc2rs::LazyStatic::get(&raw mut left_1)));
+        if (((*libcc2rs::LazyStatic::get(&raw mut left_1)).postfix_inc()) == (2)) {
             ::libcc2rs::throw_unsafe(
                 (Box::leak(Box::new(7)) as *mut i32),
                 "int",
@@ -463,7 +423,7 @@ impl Destructible for Arr {
         libc::printf(c"~A%d ".as_ptr() as *const libc::c_char, ((*this).i));
     }
 }
-pub static mut left_0: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut left_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -550,7 +510,7 @@ unsafe fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    (*libcc2rs::LazyStatic::get(&raw mut left_0)) = 0;
+    (*libcc2rs::LazyStatic::get(&raw mut left_1)) = 0;
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         let mut p: *mut Arr = libcc2rs::leak_array({
             let __n = (5_usize) as usize;
@@ -641,5 +601,5 @@ unsafe fn main_0() -> i32 {
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut left_0);
+    libcc2rs::LazyStatic::get(&raw mut left_1);
 }

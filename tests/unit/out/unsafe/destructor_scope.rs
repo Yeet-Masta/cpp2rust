@@ -95,16 +95,6 @@ pub struct M {
     pub t: T,
     pub n: i32,
 }
-impl Upcast<B> for M {
-    unsafe fn upcast(__p: *mut M) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<M> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut M {
-        (derived_ptr!(__p, M, __base) as *mut M)
-    }
-}
 impl M {
     pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
         B::constructor_1(&raw mut (*this).__base);
@@ -179,16 +169,6 @@ impl V {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Polymorphic for V {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut V) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl V {
     unsafe fn delete_virtual(__p: *mut V) {
@@ -270,26 +250,6 @@ impl W {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Upcast<V> for W {
-    unsafe fn upcast(__p: *mut W) -> *mut V {
-        (base_ptr!(__p, __base) as *mut V)
-    }
-}
-impl Downcast<W> for V {
-    unsafe fn downcast(__p: *mut V) -> *mut W {
-        (derived_ptr!(__p, W, __base) as *mut W)
-    }
-}
-impl Polymorphic for W {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut W) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl W {
     unsafe fn delete_virtual(__p: *mut W) {

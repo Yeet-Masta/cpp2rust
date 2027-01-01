@@ -127,16 +127,6 @@ impl std___any_value {
         __f(this)
     }
 }
-impl Polymorphic for std___any_value {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_value) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___any_value {
     unsafe fn delete_virtual(__p: *mut std___any_value) {
         let __p = (__p as *mut std___any_value);
@@ -269,26 +259,6 @@ impl std___any_holder_Point_ {
             (base_ptr!((this.as_ptr() as *const std___any_holder_Point_), __base)
                 as *const std___any_value),
         ))
-    }
-}
-impl Upcast<std___any_value> for std___any_holder_Point_ {
-    unsafe fn upcast(__p: *mut std___any_holder_Point_) -> *mut std___any_value {
-        (base_ptr!(__p, __base) as *mut std___any_value)
-    }
-}
-impl Downcast<std___any_holder_Point_> for std___any_value {
-    unsafe fn downcast(__p: *mut std___any_value) -> *mut std___any_holder_Point_ {
-        (derived_ptr!(__p, std___any_holder_Point_, __base) as *mut std___any_holder_Point_)
-    }
-}
-impl Polymorphic for std___any_holder_Point_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_holder_Point_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___any_holder_Point_ {
@@ -442,26 +412,6 @@ impl std___any_holder_int_ {
             (base_ptr!((this.as_ptr() as *const std___any_holder_int_), __base)
                 as *const std___any_value),
         ))
-    }
-}
-impl Upcast<std___any_value> for std___any_holder_int_ {
-    unsafe fn upcast(__p: *mut std___any_holder_int_) -> *mut std___any_value {
-        (base_ptr!(__p, __base) as *mut std___any_value)
-    }
-}
-impl Downcast<std___any_holder_int_> for std___any_value {
-    unsafe fn downcast(__p: *mut std___any_value) -> *mut std___any_holder_int_ {
-        (derived_ptr!(__p, std___any_holder_int_, __base) as *mut std___any_holder_int_)
-    }
-}
-impl Polymorphic for std___any_holder_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___any_holder_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___any_value);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___any_holder_int_ {

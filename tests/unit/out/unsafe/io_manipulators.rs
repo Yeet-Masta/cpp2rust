@@ -302,18 +302,6 @@ impl std___cpp2rust_callable_base_int__int_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_int__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_base_int__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_base_int__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_int__int_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
@@ -480,40 +468,6 @@ impl std___cpp2rust_callable_int__ptr__int___int__int_ {
                 __base
             ) as *const std___cpp2rust_callable_base_int__int_),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_int__int_>
-    for std___cpp2rust_callable_int__ptr__int___int__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_,
-    ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-    }
-}
-impl Downcast<std___cpp2rust_callable_int__ptr__int___int__int_>
-    for std___cpp2rust_callable_base_int__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_int__int_,
-    ) -> *mut std___cpp2rust_callable_int__ptr__int___int__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_callable_int__ptr__int___int__int_,
-            __base
-        ) as *mut std___cpp2rust_callable_int__ptr__int___int__int_)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_int__ptr__int___int__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_int__ptr__int___int__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable_int__ptr__int___int__int_ {
@@ -722,33 +676,6 @@ impl std___cpp2rust_callable_Tag__int__int_ {
                 __base
             ) as *const std___cpp2rust_callable_base_int__int_),
         ))
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_int__int_> for std___cpp2rust_callable_Tag__int__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable_Tag__int__int_,
-    ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-    }
-}
-impl Downcast<std___cpp2rust_callable_Tag__int__int_> for std___cpp2rust_callable_base_int__int_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_int__int_,
-    ) -> *mut std___cpp2rust_callable_Tag__int__int_ {
-        (derived_ptr!(__p, std___cpp2rust_callable_Tag__int__int_, __base)
-            as *mut std___cpp2rust_callable_Tag__int__int_)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_Tag__int__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_Tag__int__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable_Tag__int__int_ {

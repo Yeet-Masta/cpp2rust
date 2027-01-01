@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -295,23 +284,6 @@ pub struct std_hash_std_optional_int__ {
     #[byte_size(1)]
     pub __base: std_cpp2rust_optional_hash_int__void_,
 }
-impl Upcast<std_cpp2rust_optional_hash_int__void_> for std_hash_std_optional_int__ {
-    fn upcast(__p: Ptr<std_hash_std_optional_int__>) -> Ptr<std_cpp2rust_optional_hash_int__void_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_hash_std_optional_int__> for std_cpp2rust_optional_hash_int__void_ {
-    fn downcast(
-        __p: Ptr<std_cpp2rust_optional_hash_int__void_>,
-    ) -> Ptr<std_hash_std_optional_int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_hash_std_optional_int__>(offset_of_field!(
-                std_hash_std_optional_int__,
-                __base
-            ))
-        })
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -417,29 +389,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_logic_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_logic_error {
@@ -604,42 +553,6 @@ impl std_out_of_range {
             ))
         },
     };
-}
-impl Upcast<std_logic_error> for std_out_of_range {
-    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_out_of_range> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_out_of_range> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
-        })
-    }
-}
-impl Polymorphic for std_out_of_range {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_out_of_range>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
 }
 impl std_out_of_range {
     fn delete_virtual(__p: Ptr<std_out_of_range>) {
@@ -819,7 +732,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn make_unique_12(
+pub fn make_unique_13(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: LvalueRef<i32>,
 ) {
@@ -893,32 +806,6 @@ impl std_bad_optional_access {
         ))
     }
 }
-impl Upcast<std_exception> for std_bad_optional_access {
-    fn upcast(__p: Ptr<std_bad_optional_access>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_bad_optional_access> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_bad_optional_access> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_bad_optional_access>(offset_of_field!(
-                std_bad_optional_access,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std_bad_optional_access {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_bad_optional_access>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_bad_optional_access {
     fn delete_virtual(__p: Ptr<std_bad_optional_access>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -988,7 +875,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 libcc2rs::shared_static!(
-    pub static nullopt_13: Value<std_nullopt_t> = Rc::new(RefCell::new({
+    pub static nullopt_14: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1063,7 +950,7 @@ impl std_optional_int_ {
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if (field!(this, value_).cloned()).is_null() {
-            ({ throwing___throw_bad_optional_access_14() });
+            ({ throwing___throw_bad_optional_access_15() });
         }
     }
 }
@@ -1369,7 +1256,7 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
     ) {
         let list = list.as_pointer();
         let _a0: Value<Tag<()>> = Rc::new(RefCell::new(_a0));
-        field!(this, value_).write({ let __p = Ptr::alloc(<Vec<i8>  as ZeroInitialization>::zero_init()); { temporary!(__tmp_1: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_2: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_1 = Rc::new(RefCell::new(((*list.upgrade().deref()) ).clone() ))); temporary!(__tmp_2 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))); basic_string_construct_15 ( __p.clone() , ParameterObject::bind(__tmp_1.as_pointer()) , LvalueRef ::bind ( __tmp_2.as_pointer() ) , ) } ) } ;
+        field!(this, value_).write({ let __p = Ptr::alloc(<Vec<i8>  as ZeroInitialization>::zero_init()); { temporary!(__tmp_1: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_2: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( { temporary!(__tmp_1 = Rc::new(RefCell::new(((*list.upgrade().deref()) ).clone() ))); temporary!(__tmp_2 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))); basic_string_construct_16 ( __p.clone() , ParameterObject::bind(__tmp_1.as_pointer()) , LvalueRef ::bind ( __tmp_2.as_pointer() ) , ) } ) } ;
 __p } );
     }
 }
@@ -1416,7 +1303,7 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if (field!(this, value_).cloned()).is_null() {
-            ({ throwing___throw_bad_optional_access_14() });
+            ({ throwing___throw_bad_optional_access_15() });
         }
     }
     pub fn operator_assign_16_const_char__ref_arr6arr_0(
@@ -1672,7 +1559,7 @@ impl std_optional_Loud_ {
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if (field!(this, value_).cloned()).is_null() {
-            ({ throwing___throw_bad_optional_access_14() });
+            ({ throwing___throw_bad_optional_access_15() });
         }
     }
     pub fn emplace_19_int(this: LvalueRef<Self>, args: RvalueRef<i32>) -> LvalueRef<Loud> {
@@ -1925,7 +1812,7 @@ impl std_optional_FromOptional_ {}
 impl std_optional_Loud_ {}
 impl std_optional_std_unique_ptr_int__std_default_delete_int___ {}
 impl std_optional_std_vector_int__std_allocator_int___ {}
-pub fn operator_eq_16(
+pub fn operator_eq_17(
     a: LvalueRef<Const<std_optional_Loud_>>,
     b: LvalueRef<Const<std_optional_Loud_>>,
 ) -> bool {
@@ -1966,11 +1853,11 @@ pub fn operator_eq_0(
                 .read())
         }));
 }
-pub fn operator_eq_17(a: LvalueRef<Const<std_optional_int_>>, mut _a1: std_nullopt_t) -> bool {
+pub fn operator_eq_18(a: LvalueRef<Const<std_optional_int_>>, mut _a1: std_nullopt_t) -> bool {
     let a = a.const_cast();
     return !({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) });
 }
-pub fn operator_eq_18(
+pub fn operator_eq_19(
     a: LvalueRef<
         Const<std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     >,
@@ -1979,7 +1866,7 @@ pub fn operator_eq_18(
     let a = a.const_cast();
     return ( ( { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind((a ).clone()) , ) } ) ) && ( match ((( { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_25 ( LvalueRef::bind((a ).clone()) , ) } ) ).const_cast() ,) { (__tmp_4,) => { (b ).with_c_str(|__s| ((*__tmp_4.upgrade().deref()) )[..((*__tmp_4.upgrade().deref()) ).len().saturating_sub(1)] == *__s) } } ) ;
 }
-pub fn operator_ne_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_int_>>) -> bool {
+pub fn operator_ne_20(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_int_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return (!({ std_optional_int_::has_value(LvalueRef::bind((b).clone())) }))
@@ -1989,7 +1876,7 @@ pub fn operator_ne_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_
                 .read())
         });
 }
-pub fn operator_lt_20(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<i32>>) -> bool {
+pub fn operator_lt_21(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return (!({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) }))
@@ -1999,7 +1886,7 @@ pub fn operator_lt_20(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const
                 .read())
         } < { (b.read()) });
 }
-pub fn operator_lt_21(a: LvalueRef<Const<std_optional_Loud_>>, b: LvalueRef<Const<Loud>>) -> bool {
+pub fn operator_lt_22(a: LvalueRef<Const<std_optional_Loud_>>, b: LvalueRef<Const<Loud>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return (!({ std_optional_Loud_::has_value(LvalueRef::bind((a).clone())) }))
@@ -2015,7 +1902,7 @@ pub fn operator_lt_21(a: LvalueRef<Const<std_optional_Loud_>>, b: LvalueRef<Cons
             }),
         ));
 }
-pub fn operator_lt_22(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_int_>>) -> bool {
+pub fn operator_lt_23(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_int_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({ std_optional_int_::has_value(LvalueRef::bind((b).clone())) })
@@ -2025,7 +1912,7 @@ pub fn operator_lt_22(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_
                 .read())
         });
 }
-pub fn operator_gt_23(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_int_>>) -> bool {
+pub fn operator_gt_24(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_int_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return (!({ std_optional_int_::has_value(LvalueRef::bind((b).clone())) }))
@@ -2035,7 +1922,7 @@ pub fn operator_gt_23(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<std_optional_
                 .read())
         });
 }
-pub fn operator_ge_24(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<i32>>) -> bool {
+pub fn operator_ge_25(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) })
@@ -2045,7 +1932,7 @@ pub fn operator_ge_24(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const
                 .read())
         } >= { (b.read()) });
 }
-pub fn operator_cmp_25(
+pub fn operator_cmp_26(
     a: LvalueRef<Const<std_optional_int_>>,
     b: LvalueRef<Const<std_optional_int_>>,
 ) -> libcc2rs::StrongOrdering {
@@ -2068,7 +1955,7 @@ pub fn operator_cmp_25(
         &(({ std_optional_int_::has_value(LvalueRef::bind((b).clone())) }) as i32),
     ));
 }
-pub fn operator_cmp_26(
+pub fn operator_cmp_27(
     a: LvalueRef<Const<std_optional_double_>>,
     b: LvalueRef<Const<std_optional_int_>>,
 ) -> libcc2rs::PartialOrdering {
@@ -2093,7 +1980,7 @@ pub fn operator_cmp_26(
         ))),
     );
 }
-pub fn operator_cmp_27(
+pub fn operator_cmp_28(
     a: LvalueRef<Const<std_optional_int_>>,
     mut _a1: std_nullopt_t,
 ) -> libcc2rs::StrongOrdering {
@@ -2103,7 +1990,7 @@ pub fn operator_cmp_27(
         &(false as i32),
     ));
 }
-pub fn operator_cmp_28(
+pub fn operator_cmp_29(
     a: LvalueRef<Const<std_optional_int_>>,
     b: LvalueRef<Const<i32>>,
 ) -> libcc2rs::StrongOrdering {
@@ -2119,17 +2006,17 @@ pub fn operator_cmp_28(
     }
     return (*libcc2rs::strong_ordering_less().upgrade().deref());
 }
-pub fn swap_29(a: LvalueRef<std_optional_Loud_>, b: LvalueRef<std_optional_Loud_>) {
+pub fn swap_30(a: LvalueRef<std_optional_Loud_>, b: LvalueRef<std_optional_Loud_>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     ({ std_optional_Loud_::swap(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
 }
-pub fn make_optional_30(__return: Ptr<std_optional_int_>, value: RvalueRef<i32>) {
+pub fn make_optional_31(__return: Ptr<std_optional_int_>, value: RvalueRef<i32>) {
     let value = value.as_pointer();
     std_optional_int_::constructor_6_1(__return.clone(), RvalueRef::bind((value).clone()));
     return;
 }
-pub fn make_optional_31(
+pub fn make_optional_32(
     __return: Ptr<std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     args_0: RvalueRef<i32>,
     args_1: RvalueRef<i8>,
@@ -2139,7 +2026,7 @@ pub fn make_optional_31(
     std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_9_3(__return.clone(), Tag::new() , RvalueRef::bind((args_0 ).clone() ), RvalueRef::bind((args_1 ).clone() )) ;
     return;
 }
-pub fn make_optional_32(
+pub fn make_optional_33(
     __return: Ptr<std_optional_std_vector_int__std_allocator_int___>,
     list: ParameterObject<CxxInitializerList<i32>>,
 ) {
@@ -2330,25 +2217,6 @@ pub struct std___cpp2rust_hash_node_std_optional_int__ {
     #[byte_size(8)]
     pub value: std_optional_int_,
 }
-impl Upcast<std___cpp2rust_hash_link> for std___cpp2rust_hash_node_std_optional_int__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_hash_node_std_optional_int__>,
-    ) -> Ptr<std___cpp2rust_hash_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_hash_node_std_optional_int__> for std___cpp2rust_hash_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_hash_link>,
-    ) -> Ptr<std___cpp2rust_hash_node_std_optional_int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_hash_node_std_optional_int__>(offset_of_field!(
-                std___cpp2rust_hash_node_std_optional_int__,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_hash_node_std_optional_int__ {
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -2387,11 +2255,11 @@ impl std___cpp2rust_hash_node_std_optional_int__ {
         });
     }
 }
-pub fn __cpp2rust_next_bucket_count_33(mut n: usize) -> usize {
+pub fn __cpp2rust_next_bucket_count_34(mut n: usize) -> usize {
     if (n < 14_usize) {
         return (({
             let __idx0 = (n) as usize;
-            small_34.with(|rc| rc.borrow()[__idx0])
+            small_35.with(|rc| rc.borrow()[__idx0])
         }) as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
@@ -2401,7 +2269,7 @@ pub fn __cpp2rust_next_bucket_count_33(mut n: usize) -> usize {
         let mut half: usize = (count).wrapping_div(2_usize);
         if ((({
             let __idx0 = ((first).wrapping_add(half)) as usize;
-            primes_35.with(|rc| rc.borrow()[__idx0])
+            primes_36.with(|rc| rc.borrow()[__idx0])
         }) as usize)
             < n)
         {
@@ -2417,7 +2285,7 @@ pub fn __cpp2rust_next_bucket_count_33(mut n: usize) -> usize {
     {
         (({
             let __idx0 = (first) as usize;
-            primes_35.with(|rc| rc.borrow()[__idx0])
+            primes_36.with(|rc| rc.borrow()[__idx0])
         }) as usize)
     } else {
         (n | 1_usize)
@@ -2486,7 +2354,7 @@ impl Default for std___cpp2rust_hash_iterator_std_optional_int___true_ {
         }
     }
 }
-pub fn operator_eq_36(
+pub fn operator_eq_37(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_optional_int___true_>>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_optional_int___true_>>,
 ) -> bool {
@@ -2571,13 +2439,13 @@ swap((field_ptr!(this , equal_) ).bind_lvalue(), (field_ptr!(other , equal_) ).b
 } else { { let position : Value<std___cpp2rust_hash_iterator_std_optional_int___true_ > = Rc::new(RefCell::new(( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::begin_21 ( LvalueRef::bind((other ).clone()) , ) } ) )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_7: Value<std___cpp2rust_hash_iterator_std_optional_int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! ( ( { temporary!(__tmp_7 = Rc::new(RefCell::new(( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::end_24 ( LvalueRef::bind((other ).clone()) , ) } ) ))); operator_eq_36 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_7.as_pointer() ) , ) } ) ) } { 'for_body: { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_optional_int___true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::__insert_node ( LvalueRef::bind(this.clone()) , __v.as_pointer() , ( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::__new_75_class_std_optional_int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (( { std___cpp2rust_hash_iterator_std_optional_int___true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) } ) ).const_cast() ) , ) } ) , ) } ) ;
+'loop_: while { temporary!(__tmp_7: Value<std___cpp2rust_hash_iterator_std_optional_int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! ( ( { temporary!(__tmp_7 = Rc::new(RefCell::new(( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::end_24 ( LvalueRef::bind((other ).clone()) , ) } ) ))); operator_eq_37 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_7.as_pointer() ) , ) } ) ) } { 'for_body: { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_optional_int___true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); ( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::__insert_node ( LvalueRef::bind(this.clone()) , __v.as_pointer() , ( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::__new_75_class_std_optional_int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (( { std___cpp2rust_hash_iterator_std_optional_int___true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) } ) ).const_cast() ) , ) } ) , ) } ) ;
 } ;
 } std___cpp2rust_hash_iterator_std_optional_int___true_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
 } } fn __key ( mut link : Ptr< std___cpp2rust_hash_link > , ) -> LvalueRef<Const<std_optional_int_ >> { return LvalueRef ::bind ( (( { std___cpp2rust_key_of_set_std_optional_int__::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_optional_int__>(offset_of_field!(std___cpp2rust_hash_node_std_optional_int__, __base))) , value) ) , ) } ) ).const_cast() ) ;
 } fn __bucket ( this: LvalueRef<Const<Self>> , mut link : Ptr< std___cpp2rust_hash_link > , ) -> usize { let this = this.const_cast(); return ( field!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_optional_int__>(offset_of_field!(std___cpp2rust_hash_node_std_optional_int__, __base))) , code).read() ) . wrapping_rem ( field!(this , bucket_count_).read() ) ;
-} fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = this.as_pointer(); let mut count : usize = ( { __cpp2rust_next_bucket_count_33 ( n , ) } ) ;
+} fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = this.as_pointer(); let mut count : usize = ( { __cpp2rust_next_bucket_count_34 ( n , ) } ) ;
 ;
 ;
 if ( n != 0_usize ) { field!(this , next_resize_) .write( ( ( ( ( count as f64 ) * ( field!(this , max_load_factor_).read() as f64 ) ) ) as usize ) ) ;
@@ -2740,13 +2608,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 libcc2rs::shared_static!(
-    static small_34: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static small_35: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
 libcc2rs::shared_static!(
-    static primes_35: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static primes_36: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
         23_u32,
@@ -2994,8 +2862,6 @@ libcc2rs::shared_static!(
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
 pub struct std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ { #[offset(0)] #[byte_size(56)] pub __base : std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_ , }
-impl Upcast<std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_> for std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ {  fn upcast(__p: Ptr< std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ > ) -> Ptr< std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___> for std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_ > ) -> Ptr< std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___>(offset_of_field!(std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___, __base))) } }
 impl std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ { pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::constructor_13(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_unordered_set_std_optional_int___std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int___ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::constructor_15(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
@@ -3156,7 +3022,7 @@ impl FromOptional {
     }
 }
 libcc2rs::shared_static!(
-    pub static conv_37: Value<bool> = Rc::new(RefCell::new(false));
+    pub static conv_38: Value<bool> = Rc::new(RefCell::new(false));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -3249,7 +3115,7 @@ fn main_0() -> i32 {
                                                         {
                                                             (libcc2rs::is_lt(
                                                                 ({
-                                                                    operator_cmp_25(
+                                                                    operator_cmp_26(
                                                                         LvalueRef::bind(
                                                                             a.as_pointer(),
                                                                         ),
@@ -3273,7 +3139,7 @@ fn main_0() -> i32 {
                                                     {
                                                         (libcc2rs::is_gt(
                                                             ({
-                                                                operator_cmp_25(
+                                                                operator_cmp_26(
                                                                     LvalueRef::bind(a.as_pointer()),
                                                                     LvalueRef::bind(c.as_pointer()),
                                                                 )
@@ -3291,7 +3157,7 @@ fn main_0() -> i32 {
                                                 {
                                                     (libcc2rs::is_lt(
                                                         ({
-                                                            operator_cmp_25(
+                                                            operator_cmp_26(
                                                                 LvalueRef::bind(b.as_pointer()),
                                                                 LvalueRef::bind(a.as_pointer()),
                                                             )
@@ -3309,7 +3175,7 @@ fn main_0() -> i32 {
                                             {
                                                 (libcc2rs::is_lteq(
                                                     ({
-                                                        operator_cmp_25(
+                                                        operator_cmp_26(
                                                             LvalueRef::bind(b.as_pointer()),
                                                             LvalueRef::bind(b.as_pointer()),
                                                         )
@@ -3327,7 +3193,7 @@ fn main_0() -> i32 {
                                         {
                                             ({
                                                 temporary!(__tmp_33 = Rc::new(RefCell::new(3)));
-                                                operator_ge_24(
+                                                operator_ge_25(
                                                     LvalueRef::bind(a.as_pointer()),
                                                     LvalueRef::bind(__tmp_33.as_pointer()),
                                                 )
@@ -3343,7 +3209,7 @@ fn main_0() -> i32 {
                                     {
                                         ({
                                             temporary!(__tmp_35 = Rc::new(RefCell::new(3)));
-                                            operator_ne_19(
+                                            operator_ne_20(
                                                 LvalueRef::bind(__tmp_35.as_pointer()),
                                                 LvalueRef::bind(a.as_pointer()),
                                             )
@@ -3358,7 +3224,7 @@ fn main_0() -> i32 {
                                 {
                                     ({
                                         temporary!(__tmp_37 = Rc::new(RefCell::new(4)));
-                                        operator_gt_23(
+                                        operator_gt_24(
                                             LvalueRef::bind(__tmp_37.as_pointer()),
                                             LvalueRef::bind(a.as_pointer()),
                                         )
@@ -3372,9 +3238,9 @@ fn main_0() -> i32 {
                             },
                             {
                                 ({
-                                    operator_eq_17(
+                                    operator_eq_18(
                                         LvalueRef::bind(b.as_pointer()),
-                                        nullopt_13.with(|rc| *rc.borrow()),
+                                        nullopt_14.with(|rc| *rc.borrow()),
                                     )
                                 })
                             },
@@ -3386,9 +3252,9 @@ fn main_0() -> i32 {
                         },
                         {
                             (!({
-                                operator_eq_17(
+                                operator_eq_18(
                                     LvalueRef::bind(a.as_pointer()),
-                                    nullopt_13.with(|rc| *rc.borrow()),
+                                    nullopt_14.with(|rc| *rc.borrow()),
                                 )
                             }))
                         },
@@ -3401,7 +3267,7 @@ fn main_0() -> i32 {
                     {
                         ({
                             temporary!(__tmp_41 = Rc::new(RefCell::new(0)));
-                            operator_lt_20(
+                            operator_lt_21(
                                 LvalueRef::bind(b.as_pointer()),
                                 LvalueRef::bind(__tmp_41.as_pointer()),
                             )
@@ -3416,7 +3282,7 @@ fn main_0() -> i32 {
                 {
                     ({
                         temporary!(__tmp_43 = Rc::new(RefCell::new(0)));
-                        operator_lt_22(
+                        operator_lt_23(
                             LvalueRef::bind(__tmp_43.as_pointer()),
                             LvalueRef::bind(b.as_pointer()),
                         )
@@ -3444,7 +3310,7 @@ fn main_0() -> i32 {
                             let mut __tmp_47 = {
                                 (libcc2rs::is_lt(
                                     ({
-                                        operator_cmp_25(
+                                        operator_cmp_26(
                                             LvalueRef::bind(a.as_pointer()),
                                             LvalueRef::bind(c.as_pointer()),
                                         )
@@ -3458,7 +3324,7 @@ fn main_0() -> i32 {
                             (libcc2rs::is_eq(
                                 ({
                                     temporary!(__tmp_49 = Rc::new(RefCell::new(3)));
-                                    operator_cmp_28(
+                                    operator_cmp_29(
                                         LvalueRef::bind(a.as_pointer()),
                                         LvalueRef::bind(__tmp_49.as_pointer()),
                                     )
@@ -3474,9 +3340,9 @@ fn main_0() -> i32 {
                     {
                         (libcc2rs::is_gt(
                             ({
-                                operator_cmp_27(
+                                operator_cmp_28(
                                     LvalueRef::bind(a.as_pointer()),
-                                    nullopt_13.with(|rc| *rc.borrow()),
+                                    nullopt_14.with(|rc| *rc.borrow()),
                                 )
                             }),
                         ))
@@ -3499,7 +3365,7 @@ fn main_0() -> i32 {
                                     ))
                                 )
                             );
-                            operator_cmp_26(
+                            operator_cmp_27(
                                 LvalueRef::bind(__tmp_52.as_pointer()),
                                 LvalueRef::bind(a.as_pointer()),
                             )
@@ -3563,7 +3429,7 @@ fn main_0() -> i32 {
     };
     std_optional_std_optional_int__::operator_assign_12(
         LvalueRef::bind(m.as_pointer()),
-        nullopt_13.with(|rc| *rc.borrow()),
+        nullopt_14.with(|rc| *rc.borrow()),
     );
     ({ std_optional_std_optional_int__::emplace_19(LvalueRef::bind(m.as_pointer())) });
     {
@@ -3634,9 +3500,9 @@ fn main_0() -> i32 {
                     LvalueRef::bind(sv.as_pointer()),
                 )
             }) {
-                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(fromview.clone(), RvalueRef::bind(temporary!(__tmp_66, ( { temporary!(__tmp_67 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))); basic_string_construct_39 ( __tmp_66.as_pointer() , LvalueRef ::bind ( (( { std_optional_std_basic_string_view_char__std_char_traits_char___ :: operator_deref_26 ( LvalueRef::bind(sv .as_pointer() ) , ) } ) ).as_pointer() ) , LvalueRef ::bind ( __tmp_67.as_pointer() ) , ) } ) ) )) ;
+                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_2(fromview.clone(), RvalueRef::bind(temporary!(__tmp_66, ( { temporary!(__tmp_67 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))); basic_string_construct_40 ( __tmp_66.as_pointer() , LvalueRef ::bind ( (( { std_optional_std_basic_string_view_char__std_char_traits_char___ :: operator_deref_26 ( LvalueRef::bind(sv .as_pointer() ) , ) } ) ).as_pointer() ) , LvalueRef ::bind ( __tmp_67.as_pointer() ) , ) } ) ) )) ;
             } else {
-                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(fromview.clone(), nullopt_13 .with(|rc| *rc.borrow()) ) ;
+                std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_2(fromview.clone(), nullopt_14 .with(|rc| *rc.borrow()) ) ;
             }
         }
     );
@@ -3684,7 +3550,7 @@ fn main_0() -> i32 {
                 },
                 {
                     ({
-                        operator_eq_18(
+                        operator_eq_19(
                             LvalueRef::bind(s.as_pointer()),
                             Ptr::<i8>::from_string_literal(b"there"),
                         )
@@ -3783,7 +3649,7 @@ fn main_0() -> i32 {
         assign!(k = RvalueRef(l));
         std_optional_Loud_::operator_assign_12(
             LvalueRef::bind(l.as_pointer()),
-            nullopt_13.with(|rc| *rc.borrow()),
+            nullopt_14.with(|rc| *rc.borrow()),
         );
         assign!(l = k);
         {
@@ -3792,7 +3658,7 @@ fn main_0() -> i32 {
                 {
                     let mut __tmp_86 = {
                         ({
-                            operator_eq_16(
+                            operator_eq_17(
                                 LvalueRef::bind(l.as_pointer()),
                                 LvalueRef::bind(k.as_pointer()),
                             )
@@ -3804,7 +3670,7 @@ fn main_0() -> i32 {
                 {
                     ({
                         temporary!(__tmp_88, Loud::constructor_1(__tmp_88.as_pointer(), 9));
-                        operator_lt_21(
+                        operator_lt_22(
                             LvalueRef::bind(l.as_pointer()),
                             LvalueRef::bind(__tmp_88.as_pointer()),
                         )
@@ -3827,7 +3693,7 @@ fn main_0() -> i32 {
             })
         };
         ({
-            swap_29(
+            swap_30(
                 LvalueRef::bind(l.as_pointer()),
                 LvalueRef::bind(k.as_pointer()),
             )
@@ -3901,7 +3767,7 @@ fn main_0() -> i32 {
                 {
                     temporary!(__tmp_95: Value<std_unique_ptr_int__std_default_delete_int__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_94: Value<std_optional_std_unique_ptr_int__std_default_delete_int___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    CxxVector::push_back((&mut v ), (temporary!(__tmp_94, std_optional_std_unique_ptr_int__std_default_delete_int___::constructor_6_1(__tmp_94.as_pointer(), RvalueRef::bind(temporary!(__tmp_95, ( { make_unique_12 ( __tmp_95.as_pointer() , LvalueRef ::bind ( i .as_pointer() ) , ) } ) ) )) )).bind_rvalue())
+                    CxxVector::push_back((&mut v ), (temporary!(__tmp_94, std_optional_std_unique_ptr_int__std_default_delete_int___::constructor_6_1(__tmp_94.as_pointer(), RvalueRef::bind(temporary!(__tmp_95, ( { make_unique_13 ( __tmp_95.as_pointer() , LvalueRef ::bind ( i .as_pointer() ) , ) } ) ) )) )).bind_rvalue())
                 };
             }
             (*i.borrow_mut()).prefix_inc();
@@ -3990,7 +3856,7 @@ _elements.constructed(); } ).decay() ), 4) )))) , 0_usize , LvalueRef::bind(temp
                                 __tmp_105,
                                 std_optional_int_::constructor_2(
                                     __tmp_105.as_pointer(),
-                                    nullopt_13.with(|rc| *rc.borrow())
+                                    nullopt_14.with(|rc| *rc.borrow())
                                 )
                             );
                             std___cpp2rust_hash_table_std_optional_int___std_optional_int___std___cpp2rust_key_of_set_std_optional_int____std_hash_std_optional_int____std_equal_to_std_optional_int____std_allocator_std_optional_int____true_::count ( LvalueRef::bind(field_ptr!(h .as_pointer() , __base) ) , LvalueRef ::bind ( __tmp_105.as_pointer() ) , )
@@ -4088,7 +3954,7 @@ _elements.constructed(); } ).decay() ), 4) )))) , 0_usize , LvalueRef::bind(temp
                         3
                     )))
                 );
-                make_optional_32(mk.clone(), ParameterObject::bind(__tmp_112.as_pointer()))
+                make_optional_33(mk.clone(), ParameterObject::bind(__tmp_112.as_pointer()))
             })
         }
     );
@@ -4114,7 +3980,7 @@ _elements.constructed(); } ).decay() ), 4) )))) , 0_usize , LvalueRef::bind(temp
                                 __tmp_118,
                                 ({
                                     temporary!(__tmp_119 = Rc::new(RefCell::new(5)));
-                                    make_optional_30(
+                                    make_optional_31(
                                         __tmp_118.as_pointer(),
                                         RvalueRef::bind(__tmp_119.as_pointer()),
                                     )
@@ -4131,7 +3997,7 @@ _elements.constructed(); } ).decay() ), 4) )))) , 0_usize , LvalueRef::bind(temp
                     }
                 },
                 {
-                    ((*(( { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::value_33 ( RvalueRef::bind(temporary!(__tmp_121, ( { temporary!(__tmp_122 = Rc::new(RefCell::new(2 ))); temporary!(__tmp_123 = Rc::new(RefCell::new(( 'z' as i8 ) ))); make_optional_31 ( __tmp_121.as_pointer() , RvalueRef ::bind ( __tmp_122.as_pointer() ) , RvalueRef ::bind ( __tmp_123.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().upgrade().deref()) ).clone()
+                    ((*(( { std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::value_33 ( RvalueRef::bind(temporary!(__tmp_121, ( { temporary!(__tmp_122 = Rc::new(RefCell::new(2 ))); temporary!(__tmp_123 = Rc::new(RefCell::new(( 'z' as i8 ) ))); make_optional_32 ( __tmp_121.as_pointer() , RvalueRef ::bind ( __tmp_122.as_pointer() ) , RvalueRef ::bind ( __tmp_123.as_pointer() ) , ) } ) )) , ) } ) ).as_pointer().upgrade().deref()) ).clone()
                 },
             ) {
                 (__tmp_114, mut __tmp_120) => {
@@ -4145,7 +4011,7 @@ _elements.constructed(); } ).decay() ), 4) )))) , 0_usize , LvalueRef::bind(temp
     };
     0
 }
-pub fn throwing___throw_out_of_range_40(mut what: Ptr<i8>) {
+pub fn throwing___throw_out_of_range_41(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
@@ -4164,7 +4030,7 @@ pub fn throwing___throw_out_of_range_40(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_optional_access_14() {
+pub fn throwing___throw_bad_optional_access_15() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_optional_access as ZeroInitialization>::zero_init());
@@ -4180,7 +4046,7 @@ pub fn throwing___throw_bad_optional_access_14() {
         ],
     );
 }
-pub fn basic_string_construct_15(
+pub fn basic_string_construct_16(
     __return: Ptr<Vec<i8>>,
     list: ParameterObject<CxxInitializerList<i8>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -4197,7 +4063,7 @@ pub fn basic_string_construct_15(
     });
     return;
 }
-pub fn basic_string_construct_39(
+pub fn basic_string_construct_40(
     __return: Ptr<Vec<i8>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -4431,6 +4297,6 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = nullopt_13.with(|_| ());
-    let _ = conv_37.with(|_| ());
+    let _ = nullopt_14.with(|_| ());
+    let _ = conv_38.with(|_| ());
 }

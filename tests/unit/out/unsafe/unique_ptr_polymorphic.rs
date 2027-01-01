@@ -510,16 +510,6 @@ impl A {
         __f(this, __a0)
     }
 }
-impl Polymorphic for A {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut A) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl A {
     unsafe fn delete_virtual(__p: *mut A) {
         let __p = (__p as *mut A);
@@ -604,26 +594,6 @@ impl B {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *const B), __base) as *const A)),
             __a0,
         )
-    }
-}
-impl Upcast<A> for B {
-    unsafe fn upcast(__p: *mut B) -> *mut A {
-        (base_ptr!(__p, __base) as *mut A)
-    }
-}
-impl Downcast<B> for A {
-    unsafe fn downcast(__p: *mut A) -> *mut B {
-        (derived_ptr!(__p, B, __base) as *mut B)
-    }
-}
-impl Polymorphic for B {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut B) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl B {
@@ -733,26 +703,6 @@ impl C {
         )
     }
 }
-impl Upcast<A> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut A {
-        (base_ptr!(__p, __base) as *mut A)
-    }
-}
-impl Downcast<C> for A {
-    unsafe fn downcast(__p: *mut A) -> *mut C {
-        (derived_ptr!(__p, C, __base) as *mut C)
-    }
-}
-impl Polymorphic for C {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut C) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl C {
     unsafe fn delete_virtual(__p: *mut C) {
         let __p = (base_ptr!(__p, __base) as *mut A);
@@ -810,7 +760,7 @@ impl C {
         (&raw mut (*this).n).write((*_a0).n);
     }
 }
-pub unsafe fn make_5(__return: *mut std_unique_ptr_A__std_default_delete_A__, mut i: i32) {
+pub unsafe fn make_6(__return: *mut std_unique_ptr_A__std_default_delete_A__, mut i: i32) {
     if (((i) % (2)) != 0) {
         {
             temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -847,7 +797,7 @@ pub unsafe fn make_5(__return: *mut std_unique_ptr_A__std_default_delete_A__, mu
     };
     return;
 }
-pub unsafe fn use_6(a: LvalueRef<Const<A>>) {
+pub unsafe fn use_7(a: LvalueRef<Const<A>>) {
     let a = (a.as_ptr() as *const A);
     {
         temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -861,7 +811,7 @@ pub unsafe fn use_6(a: LvalueRef<Const<A>>) {
         )
     };
 }
-pub unsafe fn take_7(a: ParameterObject<std_unique_ptr_A__std_default_delete_A__>) {
+pub unsafe fn take_8(a: ParameterObject<std_unique_ptr_A__std_default_delete_A__>) {
     let a = (a.as_ptr() as *mut std_unique_ptr_A__std_default_delete_A__);
     {
         temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -903,7 +853,7 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_9: std_unique_ptr_A__std_default_delete_A__ = ZeroInitialization::zero_init());
                     CxxVector::push_back(
                         (&mut v).bind_lvalue(),
-                        (temporary!(__tmp_9, make_5(&raw mut __tmp_9, i,))).bind_rvalue(),
+                        (temporary!(__tmp_9, make_6(&raw mut __tmp_9, i,))).bind_rvalue(),
                     )
                 };
             }
@@ -921,7 +871,7 @@ unsafe fn main_0() -> i32 {
             let p: *mut std_unique_ptr_A__std_default_delete_A__ =
                 &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *mut std_unique_ptr_A__std_default_delete_A__));
-            use_6(LvalueRef::bind(
+            use_7(LvalueRef::bind(
                 &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
                     &raw const (*p),
                 )))
@@ -980,7 +930,7 @@ unsafe fn main_0() -> i32 {
             std_unique_ptr_A__std_default_delete_A__ :: operator_assign_11_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(&raw mut p ) , RvalueRef ::bind ( & mut __tmp_11 ) , )
         })
     };
-    use_6(LvalueRef::bind(
+    use_7(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const p,
         )))
@@ -1009,7 +959,7 @@ unsafe fn main_0() -> i32 {
             __base
         ) as *mut A),
     );
-    use_6(LvalueRef::bind(
+    use_7(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const p,
         )))
@@ -1025,7 +975,7 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(&mut p)
                 )
             );
-            take_7(ParameterObject::bind(&mut __tmp_14))
+            take_8(ParameterObject::bind(&mut __tmp_14))
         })
     };
     libc::printf(
@@ -1042,12 +992,12 @@ unsafe fn main_0() -> i32 {
         std_unique_ptr_B__std_default_delete_B__::get(LvalueRef::bind(&raw const b),),
         __base
     ) as *mut A);
-    use_6(LvalueRef::bind(&(*raw_)));
+    use_7(LvalueRef::bind(&(*raw_)));
     object!(
         up,
         std_unique_ptr_A__std_default_delete_A__::constructor_7_2(RvalueRef::bind(&mut b))
     );
-    use_6(LvalueRef::bind(
+    use_7(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const up,
         )))

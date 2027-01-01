@@ -114,8 +114,6 @@ crate::thread::runtime_static! {
     });
 }
 
-// The address of byte `offset` of the Value, which is given addresses if it
-// has none.
 /// Gives the allocation of the pointer an address with the alignment.
 pub(crate) fn align_address(pointer: &crate::AnyPtr, align: usize) {
     ESCAPED.with_borrow_mut(|escaped| {
@@ -127,6 +125,8 @@ pub(crate) fn align_address(pointer: &crate::AnyPtr, align: usize) {
     pointer.to_int();
 }
 
+// The address of byte `offset` of the Value, which is given addresses if it
+// has none.
 pub(crate) fn address_of(value: OriginalAlloc, offset: usize) -> usize {
     let key = value.key();
     let capacity = value.byte_capacity();
@@ -161,6 +161,40 @@ pub(crate) fn address_of(value: OriginalAlloc, offset: usize) -> usize {
             root,
             parts: HashMap::new(),
         });
+        address.wrapping_add(offset)
+    })
+}
+
+// The address that byte `offset` of a freed Value had, or one that no object is
+// at. Bytes that hold a pointer to it may still be copied, e.g., with those of
+// the struct that it is a field of.
+pub(crate) fn address_of_freed(value: Option<OriginalAlloc>, offset: usize) -> usize {
+    const MAX_LEN: usize = 1 << 32;
+    ESCAPED.with_borrow_mut(|escaped| {
+        if let Some(value) = &value
+            && let Some(&(address, _)) = escaped.by_key.get(&value.key())
+        {
+            return address.wrapping_add(offset);
+        }
+        // The size of the Value isn't known, but it is at least that.
+        let len = if offset <= MAX_LEN { offset } else { 0 };
+        let address = escaped
+            .next_address
+            .checked_next_multiple_of(ALIGN)
+            .unwrap_or_else(|| out_of_addresses());
+        escaped.next_address = address
+            .checked_add(len + 1)
+            .unwrap_or_else(|| out_of_addresses());
+        if let Some(value) = value {
+            escaped.push(Entry {
+                address,
+                len,
+                key: value.key(),
+                value,
+                root: None,
+                parts: HashMap::new(),
+            });
+        }
         address.wrapping_add(offset)
     })
 }
@@ -316,6 +350,21 @@ mod tests {
         for p in ptrs.iter().skip(1).step_by(2) {
             p.delete();
         }
+    }
+
+    #[test]
+    fn freed_pointers_have_addresses() {
+        let known = Ptr::alloc_array(vec![1u32; 4].into_boxed_slice());
+        let address = known.to_int();
+        known.delete();
+        assert_eq!(known.offset(1).to_int(), address + 4);
+        let unknown = Ptr::alloc_array(vec![1u32; 4].into_boxed_slice());
+        unknown.delete();
+        let address = unknown.offset(2).to_int();
+        assert_eq!(unknown.to_int() + 8, address);
+        assert!(matches!(find(address), Found::Freed));
+        let other = Ptr::alloc(7u32);
+        assert!(other.to_int() > address);
     }
 
     #[test]

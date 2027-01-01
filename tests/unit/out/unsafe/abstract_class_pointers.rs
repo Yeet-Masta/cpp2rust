@@ -42,16 +42,6 @@ impl Obs {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Obs {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Obs) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Obs);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Obs {
     unsafe fn delete_virtual(__p: *mut Obs) {
         let __p = (__p as *mut Obs);
@@ -132,26 +122,6 @@ impl P {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *mut P), __base) as *mut Obs)),
             __a0,
         )
-    }
-}
-impl Upcast<Obs> for P {
-    unsafe fn upcast(__p: *mut P) -> *mut Obs {
-        (base_ptr!(__p, __base) as *mut Obs)
-    }
-}
-impl Downcast<P> for Obs {
-    unsafe fn downcast(__p: *mut Obs) -> *mut P {
-        (derived_ptr!(__p, P, __base) as *mut P)
-    }
-}
-impl Polymorphic for P {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut P) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Obs);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl P {

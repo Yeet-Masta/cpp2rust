@@ -33,7 +33,7 @@ fn f7(a0: AnyPtr, a1: usize) -> i32 {
 
 #[cfg(target_os = "linux")]
 fn f8(a0: AnyPtr, a1: usize, a2: usize, a3: i32, va: Box<[VaArg]>) -> AnyPtr {
-    libcc2rs::c_mremap(a0, a1, a2, a3, &va)
+    libcc2rs::c_mremap(a0, a1, a2, a3, va)
 }
 
 #[cfg(target_os = "linux")]

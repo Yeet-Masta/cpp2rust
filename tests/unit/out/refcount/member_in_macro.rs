@@ -72,16 +72,6 @@ pub struct N_Mz_int_ {
     #[byte_size(24)]
     pub __base: N_Bz_int_,
 }
-impl Upcast<N_Bz_int_> for N_Mz_int_ {
-    fn upcast(__p: Ptr<N_Mz_int_>) -> Ptr<N_Bz_int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<N_Mz_int_> for N_Bz_int_ {
-    fn downcast(__p: Ptr<N_Bz_int_>) -> Ptr<N_Mz_int_> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<N_Mz_int_>(offset_of_field!(N_Mz_int_, __base)))
-    }
-}
 impl N_Mz_int_ {
     pub fn operator_index(this: LvalueRef<Self>, k: LvalueRef<Const<i32>>) -> LvalueRef<i32> {
         let this = this.as_pointer();

@@ -694,7 +694,7 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub fn raw_address_19(object: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn raw_address_20(object: LvalueRef<Vec<i8>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
@@ -707,7 +707,7 @@ pub fn construct_at_14(
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = ({ raw_address_19(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_20(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write(
                 vec![(args_2.read()); ((args_1.read()) as usize) as usize]

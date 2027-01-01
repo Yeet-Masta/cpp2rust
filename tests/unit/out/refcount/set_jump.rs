@@ -297,7 +297,10 @@ pub fn in_loop_12() -> i32 {
                     (*total.borrow_mut()) += 100;
                 }
                 '__l1: {
-                    (*i.borrow_mut()).postfix_inc();
+                    ::libcc2rs::VolatileAccess::new().get({
+                        let __value = (*i.borrow_mut()).postfix_inc();
+                        __value
+                    });
                     goto!('__l0);
                 }
                 '__l2: {

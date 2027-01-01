@@ -27,29 +27,6 @@ pub struct p13_derived_to_base_data_member_AddsValue {
     #[offset(4)]
     pub value: i32,
 }
-impl Upcast<p13_derived_to_base_data_member_LacksValue>
-    for p13_derived_to_base_data_member_AddsValue
-{
-    fn upcast(
-        __p: Ptr<p13_derived_to_base_data_member_AddsValue>,
-    ) -> Ptr<p13_derived_to_base_data_member_LacksValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p13_derived_to_base_data_member_AddsValue>
-    for p13_derived_to_base_data_member_LacksValue
-{
-    fn downcast(
-        __p: Ptr<p13_derived_to_base_data_member_LacksValue>,
-    ) -> Ptr<p13_derived_to_base_data_member_AddsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p13_derived_to_base_data_member_AddsValue>(offset_of_field!(
-                p13_derived_to_base_data_member_AddsValue,
-                __base
-            ))
-        })
-    }
-}
 pub fn test_0() {
     let mut pm: DataMemberPointer = (DataMemberPointer::from_offset(offset_of_field!(
         p13_derived_to_base_data_member_AddsValue,
@@ -88,29 +65,6 @@ pub struct p13_derived_to_base_member_function_AddsIncrement {
     pub __base: p13_derived_to_base_member_function_LacksIncrement,
     #[offset(4)]
     pub value: i32,
-}
-impl Upcast<p13_derived_to_base_member_function_LacksIncrement>
-    for p13_derived_to_base_member_function_AddsIncrement
-{
-    fn upcast(
-        __p: Ptr<p13_derived_to_base_member_function_AddsIncrement>,
-    ) -> Ptr<p13_derived_to_base_member_function_LacksIncrement> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p13_derived_to_base_member_function_AddsIncrement>
-    for p13_derived_to_base_member_function_LacksIncrement
-{
-    fn downcast(
-        __p: Ptr<p13_derived_to_base_member_function_LacksIncrement>,
-    ) -> Ptr<p13_derived_to_base_member_function_AddsIncrement> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p13_derived_to_base_member_function_AddsIncrement>(offset_of_field!(
-                p13_derived_to_base_member_function_AddsIncrement,
-                __base
-            ))
-        })
-    }
 }
 impl p13_derived_to_base_member_function_AddsIncrement {
     pub fn increment(this: LvalueRef<Self>) {
@@ -181,44 +135,6 @@ pub struct p13_null_converts_to_null_InheritsValue {
     #[byte_size(4)]
     pub __base_1: p13_null_converts_to_null_DeclaresValue,
 }
-impl Upcast<p13_null_converts_to_null_Precedes> for p13_null_converts_to_null_InheritsValue {
-    fn upcast(
-        __p: Ptr<p13_null_converts_to_null_InheritsValue>,
-    ) -> Ptr<p13_null_converts_to_null_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p13_null_converts_to_null_InheritsValue> for p13_null_converts_to_null_Precedes {
-    fn downcast(
-        __p: Ptr<p13_null_converts_to_null_Precedes>,
-    ) -> Ptr<p13_null_converts_to_null_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p13_null_converts_to_null_InheritsValue>(offset_of_field!(
-                p13_null_converts_to_null_InheritsValue,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p13_null_converts_to_null_DeclaresValue> for p13_null_converts_to_null_InheritsValue {
-    fn upcast(
-        __p: Ptr<p13_null_converts_to_null_InheritsValue>,
-    ) -> Ptr<p13_null_converts_to_null_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p13_null_converts_to_null_InheritsValue> for p13_null_converts_to_null_DeclaresValue {
-    fn downcast(
-        __p: Ptr<p13_null_converts_to_null_DeclaresValue>,
-    ) -> Ptr<p13_null_converts_to_null_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p13_null_converts_to_null_InheritsValue>(offset_of_field!(
-                p13_null_converts_to_null_InheritsValue,
-                __base_1
-            ))
-        })
-    }
-}
 pub fn test_2() {
     let mut derived_pm: DataMemberPointer = DataMemberPointer::null();
     let mut base_pm: DataMemberPointer = (derived_pm)
@@ -255,52 +171,6 @@ pub struct p13_round_trip_yields_original_InheritsValue {
     #[offset(4)]
     #[byte_size(4)]
     pub __base_1: p13_round_trip_yields_original_DeclaresValue,
-}
-impl Upcast<p13_round_trip_yields_original_Precedes>
-    for p13_round_trip_yields_original_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p13_round_trip_yields_original_InheritsValue>,
-    ) -> Ptr<p13_round_trip_yields_original_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p13_round_trip_yields_original_InheritsValue>
-    for p13_round_trip_yields_original_Precedes
-{
-    fn downcast(
-        __p: Ptr<p13_round_trip_yields_original_Precedes>,
-    ) -> Ptr<p13_round_trip_yields_original_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p13_round_trip_yields_original_InheritsValue>(offset_of_field!(
-                p13_round_trip_yields_original_InheritsValue,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p13_round_trip_yields_original_DeclaresValue>
-    for p13_round_trip_yields_original_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p13_round_trip_yields_original_InheritsValue>,
-    ) -> Ptr<p13_round_trip_yields_original_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p13_round_trip_yields_original_InheritsValue>
-    for p13_round_trip_yields_original_DeclaresValue
-{
-    fn downcast(
-        __p: Ptr<p13_round_trip_yields_original_DeclaresValue>,
-    ) -> Ptr<p13_round_trip_yields_original_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p13_round_trip_yields_original_InheritsValue>(offset_of_field!(
-                p13_round_trip_yields_original_InheritsValue,
-                __base_1
-            ))
-        })
-    }
 }
 pub fn test_3() {
     let mut derived_pm: DataMemberPointer = (DataMemberPointer::from_offset(offset_of_field!(

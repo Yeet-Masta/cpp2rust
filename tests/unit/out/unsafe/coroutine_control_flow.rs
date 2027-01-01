@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -135,43 +125,6 @@ pub struct std___cpp2rust_tuple_elements_0__double__int_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_,
     pub element: f64,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__int_>
-    for std___cpp2rust_tuple_elements_0__double__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__double__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__int_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__double__int_>
-    for std___cpp2rust_tuple_elements_1__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__double__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__double__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__double__int_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__double__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__double__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__double__int_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__double__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__double__int_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__double__int_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__double__int_ {}
 impl std___cpp2rust_tuple_elements_1__int_ {
     pub unsafe fn constructor_2_1(
@@ -192,21 +145,6 @@ impl std___cpp2rust_tuple_elements_1__int_ {
 pub struct std___cpp2rust_tuple_elements_1__int_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__int_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
 #[repr(C)]
@@ -252,41 +190,6 @@ impl std___cpp2rust_tuple_elements_0__char__int_ {
 pub struct std___cpp2rust_tuple_elements_0__char__int_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_,
     pub element: libc::c_char,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_0__char__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__char__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__int_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__char__int_>
-    for std___cpp2rust_tuple_elements_1__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__char__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__char__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__char__int_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__char__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__char__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__char__int_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__char__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__char__int_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__char__int_)
-    }
 }
 impl std___cpp2rust_tuple_elements_0__char__int_ {}
 #[repr(C)]
@@ -1483,26 +1386,6 @@ impl std_logic_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_logic_error {
     unsafe fn delete_virtual(__p: *mut std_logic_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -1654,26 +1537,6 @@ impl std_runtime_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_runtime_error {
     unsafe fn delete_virtual(__p: *mut std_runtime_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -1785,7 +1648,7 @@ impl std_nullopt_t {
         (&raw mut (*this).__empty).write(0);
     }
 }
-pub static mut nullopt_20: libcc2rs::LazyStatic<std_nullopt_t> =
+pub static mut nullopt_21: libcc2rs::LazyStatic<std_nullopt_t> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
@@ -2222,7 +2085,7 @@ impl Destructible
         std_coroutine_handle_Generator_std_basic_string_char__std_char_traits_char___std_allocator_char____promise_type_::destroy ( LvalueRef::bind(&raw const ( * this ) . h ) , ) ;
     }
 }
-pub unsafe fn iota_21(__return: *mut Generator_int_, mut from: i32, mut to: i32) {
+pub unsafe fn iota_22(__return: *mut Generator_int_, mut from: i32, mut to: i32) {
     let __promise = {
         let __p: *mut Generator_int__promise_type =
             Box::leak(Box::new(<Generator_int__promise_type>::zero_init()));
@@ -2328,7 +2191,7 @@ pub struct Node {
     pub l: *mut Node,
     pub r: *mut Node,
 }
-pub unsafe fn walk_22(__return: *mut Generator_int_, mut n: *mut Node) {
+pub unsafe fn walk_23(__return: *mut Generator_int_, mut n: *mut Node) {
     let __promise = {
         let __p: *mut Generator_int__promise_type =
             Box::leak(Box::new(<Generator_int__promise_type>::zero_init()));
@@ -2383,7 +2246,7 @@ pub unsafe fn walk_22(__return: *mut Generator_int_, mut n: *mut Node) {
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { if ! ( ! ( n ).is_null() ) { Generator_int__promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
-} { temporary!(__tmp_9: Generator_int_ = ZeroInitialization::zero_init()); let __range1 : *mut Generator_int_ = temporary!(__tmp_9, walk_22 ( &raw mut __tmp_9 , ( * n ) . l , ) ) ;
+} { temporary!(__tmp_9: Generator_int_ = ZeroInitialization::zero_init()); let __range1 : *mut Generator_int_ = temporary!(__tmp_9, walk_23 ( &raw mut __tmp_9 , ( * n ) . l , ) ) ;
 ;
 ;
 let mut __begin1 : Generator_int__iterator = Generator_int_::begin ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
@@ -2398,7 +2261,7 @@ let mut __end1 : std_default_sentinel_t = Generator_int_::end ( LvalueRef::bind(
 { temporary!(__tmp_10: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_4: *mut std_suspend_always  = temporary!(__tmp_10 = Generator_int__promise_type::yield_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & v ) , ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_11: std_coroutine_handle_Generator_int__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_11 = std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) } } ;
 } Generator_int__iterator :: operator_inc ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
 } } { temporary!(__tmp_12: std_suspend_always = ZeroInitialization::zero_init());{ let __awaiter_5: *mut std_suspend_always  = temporary!(__tmp_12 = Generator_int__promise_type::yield_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , LvalueRef ::bind ( & ( * n ) . v ) , ) ) ;if !(std_suspend_always::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_13: std_coroutine_handle_Generator_int__promise_type_ = ZeroInitialization::zero_init());std_suspend_always::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , std_coroutine_handle_Generator_int__promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_13 = std_coroutine_handle_Generator_int__promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } std_suspend_always::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , ) } } ;
-{ temporary!(__tmp_14: Generator_int_ = ZeroInitialization::zero_init()); let __range1 : *mut Generator_int_ = temporary!(__tmp_14, walk_22 ( &raw mut __tmp_14 , ( * n ) . r , ) ) ;
+{ temporary!(__tmp_14: Generator_int_ = ZeroInitialization::zero_init()); let __range1 : *mut Generator_int_ = temporary!(__tmp_14, walk_23 ( &raw mut __tmp_14 , ( * n ) . r , ) ) ;
 ;
 ;
 let mut __begin1 : Generator_int__iterator = Generator_int_::begin ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
@@ -2453,7 +2316,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
         }
     });
 }
-pub unsafe fn words_23(
+pub unsafe fn words_24(
     __return: *mut Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___,
     v: ParameterObject<CxxVector<Vec<libc::c_char>>>,
 ) {
@@ -2593,9 +2456,9 @@ pub struct Scheduler {
     pub ready: std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___,
 }
 impl Scheduler {
-    pub unsafe fn next(this: LvalueRef<Self>) -> A_24 {
+    pub unsafe fn next(this: LvalueRef<Self>) -> A_25 {
         let this = (this.as_ptr() as *mut Scheduler);
-        return A_24 { s: &mut (*this) };
+        return A_25 { s: &mut (*this) };
     }
     pub unsafe fn run(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Scheduler);
@@ -2641,20 +2504,20 @@ std_coroutine_handle_void_::resume ( LvalueRef::bind(&raw const h ) , ) ;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct A_24 {
+pub struct A_25 {
     pub s: *mut Scheduler,
 }
-impl A_24 {
+impl A_25 {
     pub unsafe fn await_ready(this: LvalueRef<Self>) -> bool {
-        let this = (this.as_ptr() as *mut A_24);
+        let this = (this.as_ptr() as *mut A_25);
         return false;
     }
     pub unsafe fn await_suspend(this: LvalueRef<Self>, mut h: std_coroutine_handle_void_) {
-        let this = (this.as_ptr() as *mut A_24);
+        let this = (this.as_ptr() as *mut A_25);
         std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_45 ( LvalueRef::bind(&raw mut ( * ( * this ) . s ) . ready ) , LvalueRef ::bind ( & h ) , ) ;
     }
     pub unsafe fn await_resume(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut A_24);
+        let this = (this.as_ptr() as *mut A_25);
     }
 }
 #[repr(C)]
@@ -2767,7 +2630,7 @@ impl Truth {
         return (*this).b;
     }
 }
-pub unsafe fn worker_25(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
+pub unsafe fn worker_26(s: LvalueRef<Scheduler>, mut id: i32, mut n: i32) -> Detached {
     let s = (s.as_ptr() as *mut Scheduler);
     let __promise = (Box::leak(Box::<Detached_promise_type>::new(
         <Detached_promise_type>::default(),
@@ -2820,11 +2683,11 @@ let mut r : i32 = 0_i32 ;
 goto_block! ( { '__entry: { left = n ;
 ;
 ;
-} 'again: { { temporary!(__tmp_28: A_24 = ZeroInitialization::zero_init());{ let __awaiter_12: *mut A_24  = temporary!(__tmp_28 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_29: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_29 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , ) } } ;
+} 'again: { { temporary!(__tmp_28: A_25 = ZeroInitialization::zero_init());{ let __awaiter_12: *mut A_25  = temporary!(__tmp_28 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_29: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_29 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_12 ) ) , ) } } ;
 libc:: printf ( c"worker %d left %d\n" .as_ptr() as *const libc::c_char , ( id ) , ( left ) , ) ;
 if ( ( ( * left .prefix_dec() ) ) > ( 0 ) ) { goto!('again) ;
 } if { temporary!(__tmp_30: Truth = ZeroInitialization::zero_init());temporary!(__tmp_32: Truth = ZeroInitialization::zero_init());( { let __awaiter_13: *mut Truth  = temporary!(__tmp_30 = Truth { b : ( ( id ) == ( 1 ) ) , } ) ;if !(Truth::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_13 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_31: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());Truth::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_13 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_31 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Truth::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_13 ) ) , ) } ) && ( ! ( { let __awaiter_14: *mut Truth  = temporary!(__tmp_32 = Truth { b : false , } ) ;if !(Truth::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_14 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_33: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());Truth::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_14 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_33 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Truth::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_14 ) ) , ) } ) ) } { libc:: printf ( c"yes %d\n" .as_ptr() as *const libc::c_char , ( id ) , ) ;
-} 'loop_: while { temporary!(__tmp_34: Truth = ZeroInitialization::zero_init());{ let __awaiter_15: *mut Truth  = temporary!(__tmp_34 = Truth { b : ( ( left .postfix_inc() ) < ( 1 ) ) , } ) ;if !(Truth::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_15 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_35: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());Truth::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_15 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_35 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Truth::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_15 ) ) , ) } } { { temporary!(__tmp_36: A_24 = ZeroInitialization::zero_init());{ let __awaiter_16: *mut A_24  = temporary!(__tmp_36 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_16 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_37: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_16 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_37 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_16 ) ) , ) } } ;
+} 'loop_: while { temporary!(__tmp_34: Truth = ZeroInitialization::zero_init());{ let __awaiter_15: *mut Truth  = temporary!(__tmp_34 = Truth { b : ( ( left .postfix_inc() ) < ( 1 ) ) , } ) ;if !(Truth::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_15 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_35: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());Truth::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_15 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_35 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Truth::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_15 ) ) , ) } } { { temporary!(__tmp_36: A_25 = ZeroInitialization::zero_init());{ let __awaiter_16: *mut A_25  = temporary!(__tmp_36 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_16 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_37: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_16 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_37 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_16 ) ) , ) } } ;
 } r = if { temporary!(__tmp_38: Truth = ZeroInitialization::zero_init());{ let __awaiter_17: *mut Truth  = temporary!(__tmp_38 = Truth { b : true , } ) ;if !(Truth::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_39: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());Truth::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_39 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Truth::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_17 ) ) , ) } } { 5 } else { if { temporary!(__tmp_40: Truth = ZeroInitialization::zero_init());{ let __awaiter_18: *mut Truth  = temporary!(__tmp_40 = Truth { b : false , } ) ;if !(Truth::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_41: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());Truth::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_41 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Truth::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_18 ) ) , ) } } { 6 } else { 7 } } ;
 ;
 ;
@@ -2835,10 +2698,10 @@ libc:: printf ( c"%s\n" .as_ptr() as *const libc::c_char , ( std_logic_error::wh
 } else { unreachable!() } } _ => unreachable!(), } ;
 let mut __do_while = true ;
 'loop_: while __do_while || ( true ) { __do_while = false ;
-{ temporary!(__tmp_44: A_24 = ZeroInitialization::zero_init());{ let __awaiter_20: *mut A_24  = temporary!(__tmp_44 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_45: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_45 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) } } ;
+{ temporary!(__tmp_44: A_25 = ZeroInitialization::zero_init());{ let __awaiter_20: *mut A_25  = temporary!(__tmp_44 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_45: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_45 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_20 ) ) , ) } } ;
 if ( ( left ) > ( 3 ) ) { break ;
 } left .postfix_inc() ;
-} switch! ( match id { __v if __v == 1  => { { temporary!(__tmp_46: A_24 = ZeroInitialization::zero_init());{ let __awaiter_21: *mut A_24  = temporary!(__tmp_46 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_21 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_47: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_21 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_47 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_21 ) ) , ) } } ;
+} switch! ( match id { __v if __v == 1  => { { temporary!(__tmp_46: A_25 = ZeroInitialization::zero_init());{ let __awaiter_21: *mut A_25  = temporary!(__tmp_46 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_21 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_47: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_21 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_47 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_21 ) ) , ) } } ;
 ;
 ;
 }, __v if __v == 2  => { libc:: printf ( c"case 2 (%d)\n" .as_ptr() as *const libc::c_char , ( id ) , ) ;
@@ -2985,16 +2848,6 @@ impl Default for Opt_promise_type {
 pub struct Opt {
     pub __base: std_optional_int_,
 }
-impl Upcast<std_optional_int_> for Opt {
-    unsafe fn upcast(__p: *mut Opt) -> *mut std_optional_int_ {
-        (base_ptr!(__p, __base) as *mut std_optional_int_)
-    }
-}
-impl Downcast<Opt> for std_optional_int_ {
-    unsafe fn downcast(__p: *mut std_optional_int_) -> *mut Opt {
-        (derived_ptr!(__p, Opt, __base) as *mut Opt)
-    }
-}
 impl Opt {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Opt>>) {
         let _a0 = (_a0.as_ptr() as *const Opt);
@@ -3088,7 +2941,7 @@ impl Default for OptAwait {
         }
     }
 }
-pub unsafe fn operator_co_await_26(__return: *mut OptAwait, o: ParameterObject<std_optional_int_>) {
+pub unsafe fn operator_co_await_27(__return: *mut OptAwait, o: ParameterObject<std_optional_int_>) {
     let o = (o.as_ptr() as *mut std_optional_int_);
     {
         std_optional_int_::constructor_4(&raw mut (*__return).o, LvalueRef::bind(o));
@@ -3101,7 +2954,7 @@ pub unsafe fn operator_co_await_26(__return: *mut OptAwait, o: ParameterObject<s
     };
     return;
 }
-pub unsafe fn addopt_27(
+pub unsafe fn addopt_28(
     __return: *mut std_optional_int_,
     a: ParameterObject<std_optional_int_>,
     b: ParameterObject<std_optional_int_>,
@@ -3184,7 +3037,7 @@ pub unsafe fn addopt_27(
                         std_suspend_never::await_resume(LvalueRef::bind(&raw const (*__awaiter_23)))
                     }
                 };
-                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_56: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_55: OptAwait = ZeroInitialization::zero_init());temporary!(__tmp_59: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_58: OptAwait = ZeroInitialization::zero_init());Opt_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , ( ( { let __awaiter_24: *mut OptAwait  = temporary!(__tmp_55, ( { temporary!(__tmp_56, std_optional_int_::constructor_4(&raw mut __tmp_56, LvalueRef::bind(a )) ); operator_co_await_26 ( &raw mut __tmp_55 , ParameterObject::bind(& mut __tmp_56) , ) } ) ) ;if !(OptAwait::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_57: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_57 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) } ) + ( { let __awaiter_25: *mut OptAwait  = temporary!(__tmp_58, ( { temporary!(__tmp_59, std_optional_int_::constructor_4(&raw mut __tmp_59, LvalueRef::bind(b )) ); operator_co_await_26 ( &raw mut __tmp_58 , ParameterObject::bind(& mut __tmp_59) , ) } ) ) ;if !(OptAwait::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_60: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_60 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) } ) ) , ) } ;
+                let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_56: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_55: OptAwait = ZeroInitialization::zero_init());temporary!(__tmp_59: std_optional_int_ = ZeroInitialization::zero_init());temporary!(__tmp_58: OptAwait = ZeroInitialization::zero_init());Opt_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , ( ( { let __awaiter_24: *mut OptAwait  = temporary!(__tmp_55, ( { temporary!(__tmp_56, std_optional_int_::constructor_4(&raw mut __tmp_56, LvalueRef::bind(a )) ); operator_co_await_27 ( &raw mut __tmp_55 , ParameterObject::bind(& mut __tmp_56) , ) } ) ) ;if !(OptAwait::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_57: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_57 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_24 ) ) , ) } ) + ( { let __awaiter_25: *mut OptAwait  = temporary!(__tmp_58, ( { temporary!(__tmp_59, std_optional_int_::constructor_4(&raw mut __tmp_59, LvalueRef::bind(b )) ); operator_co_await_27 ( &raw mut __tmp_58 , ParameterObject::bind(& mut __tmp_59) , ) } ) ) ;if !(OptAwait::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_60: std_coroutine_handle_Opt_promise_type_ = ZeroInitialization::zero_init());OptAwait::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , std_coroutine_handle_Opt_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_60 = std_coroutine_handle_Opt_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } OptAwait::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_25 ) ) , ) } ) ) , ) } ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 } ; ::libcc2rs::Flow::Next } }).await;
@@ -3236,7 +3089,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_63: Generator_int_ = ZeroInitialization::zero_init());
-        let __range1: *mut Generator_int_ = temporary!(__tmp_63, iota_21(&raw mut __tmp_63, 1, 5,));
+        let __range1: *mut Generator_int_ = temporary!(__tmp_63, iota_22(&raw mut __tmp_63, 1, 5,));
         let mut __begin1: Generator_int__iterator =
             Generator_int_::begin(LvalueRef::bind(&raw mut (*__range1)));
         let mut __end1: std_default_sentinel_t =
@@ -3273,7 +3126,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_64: Generator_int_ = ZeroInitialization::zero_init());
         let __range1: *mut Generator_int_ =
-            temporary!(__tmp_64, walk_22(&raw mut __tmp_64, (&mut b as *mut Node),));
+            temporary!(__tmp_64, walk_23(&raw mut __tmp_64, (&mut b as *mut Node),));
         let mut __begin1: Generator_int__iterator =
             Generator_int_::begin(LvalueRef::bind(&raw mut (*__range1)));
         let mut __end1: std_default_sentinel_t =
@@ -3296,7 +3149,7 @@ unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
         {
             temporary!(__tmp_65: Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___ = ZeroInitialization::zero_init());
-            let __range1 : *mut Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___ = { temporary!(__tmp_67: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_66: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_65, ( { temporary!(__tmp_66, Constructor::construct((&raw mut __tmp_66), ((& mut (CxxInitializerList::new(((temporary!(__tmp_67 = [ std::slice::from_raw_parts((c"x" .as_ptr() ), (0..).take_while(|&i| *(c"x" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , std::slice::from_raw_parts((c"yy" .as_ptr() ), (0..).take_while(|&i| *(c"yy" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , ] )  as *const Vec<libc::c_char> )), 2) )).bind_parameter_object(),)) ); words_23 ( &raw mut __tmp_65 , ParameterObject::bind(& mut __tmp_66) , ) } ) ) } ;
+            let __range1 : *mut Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___ = { temporary!(__tmp_67: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());temporary!(__tmp_66: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init());temporary!(__tmp_65, ( { temporary!(__tmp_66, Constructor::construct((&raw mut __tmp_66), ((& mut (CxxInitializerList::new(((temporary!(__tmp_67 = [ std::slice::from_raw_parts((c"x" .as_ptr() ), (0..).take_while(|&i| *(c"x" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , std::slice::from_raw_parts((c"yy" .as_ptr() ), (0..).take_while(|&i| *(c"yy" .as_ptr() ).add(i) != 0).count() + 1).to_vec() , ] )  as *const Vec<libc::c_char> )), 2) )).bind_parameter_object(),)) ); words_24 ( &raw mut __tmp_65 , ParameterObject::bind(& mut __tmp_66) , ) } ) ) } ;
             let mut __begin1 : Generator_std_basic_string_char___iterator = Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut ( * __range1 ) ) , ) ;
             let mut __end1: std_default_sentinel_t =
                 Generator_std_basic_string_char__std_char_traits_char___std_allocator_char___::end(
@@ -3333,9 +3186,9 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     object!(s, Scheduler::constructor_1());
-    worker_25(LvalueRef::bind(&mut s), 1, 2);
-    worker_25(LvalueRef::bind(&mut s), 2, 3);
-    worker_25(LvalueRef::bind(&mut s), 3, 1);
+    worker_26(LvalueRef::bind(&mut s), 1, 2);
+    worker_26(LvalueRef::bind(&mut s), 2, 3);
+    worker_26(LvalueRef::bind(&mut s), 3, 1);
     Scheduler::run(LvalueRef::bind(&raw mut s));
     object!(r, (std_optional_int_), |r| {
         temporary!(__tmp_69: i32 = ZeroInitialization::zero_init());
@@ -3357,7 +3210,7 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(temporary!(__tmp_71 = 2))
                 )
             );
-            addopt_27(
+            addopt_28(
                 r,
                 ParameterObject::bind(&mut __tmp_68),
                 ParameterObject::bind(&mut __tmp_70),
@@ -3398,10 +3251,10 @@ unsafe fn main_0() -> i32 {
                         __tmp_76,
                         std_optional_int_::constructor_2(
                             &raw mut __tmp_76,
-                            (*libcc2rs::LazyStatic::get(&raw mut nullopt_20))
+                            (*libcc2rs::LazyStatic::get(&raw mut nullopt_21))
                         )
                     );
-                    addopt_27(
+                    addopt_28(
                         &raw mut __tmp_73,
                         ParameterObject::bind(&mut __tmp_74),
                         ParameterObject::bind(&mut __tmp_76),
@@ -3469,15 +3322,15 @@ unsafe fn main_0() -> i32 {
                                 ))
                             }
                         };
-                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_79: A_24 = ZeroInitialization::zero_init());{ let __awaiter_28: *mut A_24  = temporary!(__tmp_79 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_28 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_80: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_28 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_80 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_28 ) ) , ) } } ;
+                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_79: A_25 = ZeroInitialization::zero_init());{ let __awaiter_28: *mut A_25  = temporary!(__tmp_79 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_28 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_80: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_28 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_80 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_28 ) ) , ) } } ;
 libc:: printf ( c"generic %d %zu\n" .as_ptr() as *const libc::c_char , ( ( x as i32 ) ) , ( 0 ) , ) ;
-object!(__decomp_28, (std_tuple_double__int_ ), |__decomp_28| { temporary!(__tmp_81: i32 = ZeroInitialization::zero_init());std_tuple_double__int_::constructor_3_1(__decomp_28, LvalueRef::bind(& mut x ), RvalueRef::bind(temporary!(__tmp_81 = 2 ) ))  }); ;
-let p : *mut f64 = ((get_3 ( RvalueRef ::bind ( & mut __decomp_28 ) , ) ).as_ptr() as *mut f64 ) ;
+object!(__decomp_29, (std_tuple_double__int_ ), |__decomp_29| { temporary!(__tmp_81: i32 = ZeroInitialization::zero_init());std_tuple_double__int_::constructor_3_1(__decomp_29, LvalueRef::bind(& mut x ), RvalueRef::bind(temporary!(__tmp_81 = 2 ) ))  }); ;
+let p : *mut f64 = ((get_3 ( RvalueRef ::bind ( & mut __decomp_29 ) , ) ).as_ptr() as *mut f64 ) ;
 ;
-let q : *mut i32 = ((get_4 ( RvalueRef ::bind ( & mut __decomp_28 ) , ) ).as_ptr() as *mut i32 ) ;
+let q : *mut i32 = ((get_4 ( RvalueRef ::bind ( & mut __decomp_29 ) , ) ).as_ptr() as *mut i32 ) ;
 ;
 ;
-{ temporary!(__tmp_82: A_24 = ZeroInitialization::zero_init());{ let __awaiter_29: *mut A_24  = temporary!(__tmp_82 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_29 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_83: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_29 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_83 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_29 ) ) , ) } } ;
+{ temporary!(__tmp_82: A_25 = ZeroInitialization::zero_init());{ let __awaiter_29: *mut A_25  = temporary!(__tmp_82 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_29 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_83: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_29 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_83 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_29 ) ) , ) } } ;
 libc:: printf ( c"%d %d\n" .as_ptr() as *const libc::c_char , ( ( ( * p ) as i32 ) ) , ( ( * q ) ) , ) ;
 } Detached_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -3575,15 +3428,15 @@ return ::libcc2rs::Flow::Return ( () ) ;
                                 ))
                             }
                         };
-                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_88: A_24 = ZeroInitialization::zero_init());{ let __awaiter_32: *mut A_24  = temporary!(__tmp_88 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_32 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_89: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_32 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_89 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_32 ) ) , ) } } ;
+                        let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_88: A_25 = ZeroInitialization::zero_init());{ let __awaiter_32: *mut A_25  = temporary!(__tmp_88 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_32 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_89: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_32 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_89 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_32 ) ) , ) } } ;
 libc:: printf ( c"generic %d %zu\n" .as_ptr() as *const libc::c_char , ( ( x as i32 ) ) , ( 2 ) , ) ;
-object!(__decomp_29, (std_tuple_char__int_ ), |__decomp_29| { temporary!(__tmp_90: i32 = ZeroInitialization::zero_init());std_tuple_char__int_::constructor_3_1(__decomp_29, LvalueRef::bind(& mut x ), RvalueRef::bind(temporary!(__tmp_90 = 2 ) ))  }); ;
-let p : *mut libc::c_char = ((get_5 ( RvalueRef ::bind ( & mut __decomp_29 ) , ) ).as_ptr() as *mut libc::c_char ) ;
+object!(__decomp_30, (std_tuple_char__int_ ), |__decomp_30| { temporary!(__tmp_90: i32 = ZeroInitialization::zero_init());std_tuple_char__int_::constructor_3_1(__decomp_30, LvalueRef::bind(& mut x ), RvalueRef::bind(temporary!(__tmp_90 = 2 ) ))  }); ;
+let p : *mut libc::c_char = ((get_5 ( RvalueRef ::bind ( & mut __decomp_30 ) , ) ).as_ptr() as *mut libc::c_char ) ;
 ;
-let q : *mut i32 = ((get_6 ( RvalueRef ::bind ( & mut __decomp_29 ) , ) ).as_ptr() as *mut i32 ) ;
+let q : *mut i32 = ((get_6 ( RvalueRef ::bind ( & mut __decomp_30 ) , ) ).as_ptr() as *mut i32 ) ;
 ;
 ;
-{ temporary!(__tmp_91: A_24 = ZeroInitialization::zero_init());{ let __awaiter_33: *mut A_24  = temporary!(__tmp_91 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_24::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_33 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_92: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_24::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_33 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_92 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_24::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_33 ) ) , ) } } ;
+{ temporary!(__tmp_91: A_25 = ZeroInitialization::zero_init());{ let __awaiter_33: *mut A_25  = temporary!(__tmp_91 = Scheduler::next ( LvalueRef::bind(&raw mut ( * s ) ) , ) ) ;if !(A_25::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_33 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_92: std_coroutine_handle_Detached_promise_type_ = ZeroInitialization::zero_init());A_25::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_33 ) ) , std_coroutine_handle_Detached_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_92 = std_coroutine_handle_Detached_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } A_25::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_33 ) ) , ) } } ;
 libc:: printf ( c"%d %d\n" .as_ptr() as *const libc::c_char , ( ( ( * p ) as i32 ) ) , ( ( * q ) ) , ) ;
 } Detached_promise_type::return_void ( LvalueRef::bind(&raw mut ( * __promise ) ) , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -3658,5 +3511,5 @@ impl MoveAssignable for std_tuple_double__int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut nullopt_20);
+    libcc2rs::LazyStatic::get(&raw mut nullopt_21);
 }

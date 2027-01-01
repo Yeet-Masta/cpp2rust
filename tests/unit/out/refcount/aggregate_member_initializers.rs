@@ -147,7 +147,7 @@ impl L {
         );
     }
 }
-pub fn make_0(__return: Ptr<P>, mut n: i32) {
+pub fn make_1(__return: Ptr<P>, mut n: i32) {
     {
         (field_ptr!(__return.clone(), w)).write(n);
         (field_ptr!(__return.clone(), h)).write((n + 1));
@@ -246,12 +246,12 @@ impl H {
         field!(this, o).write({ (*_a0.upgrade().deref()).o });
     }
 }
-pub fn sum_1(o: LvalueRef<Const<Out>>) -> i32 {
+pub fn sum_2(o: LvalueRef<Const<Out>>) -> i32 {
     let o = o.const_cast();
     return field!(o, s).read();
 }
 libcc2rs::shared_static!(
-    pub static g_2: Value<Out> = Rc::new(RefCell::new({
+    pub static g_3: Value<Out> = Rc::new(RefCell::new({
         let __v: Value<Out> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             (field_ptr!(__v.as_pointer(), x)).write(5);
@@ -372,7 +372,7 @@ fn main_0() -> i32 {
         (({ { (*p.borrow()).self_.clone() } } == { (p.as_pointer()) }) as i32),
         { (*p.borrow()).t }
     );
-    object!(q, (P), |q| ({ make_0(q.clone(), 4,) }));
+    object!(q, (P), |q| ({ make_1(q.clone(), 4,) }));
     printf!(
         b"%d %s %d\n",
         { (*q.borrow()).area },
@@ -460,7 +460,7 @@ fn main_0() -> i32 {
                         );
                     }
                 });
-                sum_1(LvalueRef::bind(__tmp_4.as_pointer()))
+                sum_2(LvalueRef::bind(__tmp_4.as_pointer()))
             }),
             ({
                 temporary!(__tmp_5, {
@@ -492,7 +492,7 @@ fn main_0() -> i32 {
                     }
                     (field_ptr!(__tmp_5.as_pointer(), s)).write(1);
                 });
-                sum_1(LvalueRef::bind(__tmp_5.as_pointer()))
+                sum_2(LvalueRef::bind(__tmp_5.as_pointer()))
             })
         )
     };
@@ -570,7 +570,7 @@ fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_11: Value<M > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(b"%d %d\n", { g_2.with(|rc| *rc.borrow()).s }, {
+        printf!(b"%d %d\n", { g_3.with(|rc| *rc.borrow()).s }, {
             ({
                 M::mk(LvalueRef::bind(temporary!(
                     __tmp_11 = Rc::new(RefCell::new(M { z: 3 }))
@@ -679,5 +679,5 @@ impl Constructor<(RvalueRef<Self>,)> for P {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = g_2.with(|_| ());
+    let _ = g_3.with(|_| ());
 }

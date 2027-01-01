@@ -533,17 +533,6 @@ pub struct std___cpp2rust_list_node_int_ {
     pub __base: std___cpp2rust_list_link,
     pub value: i32,
 }
-impl Upcast<std___cpp2rust_list_link> for std___cpp2rust_list_node_int_ {
-    unsafe fn upcast(__p: *mut std___cpp2rust_list_node_int_) -> *mut std___cpp2rust_list_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_list_link)
-    }
-}
-impl Downcast<std___cpp2rust_list_node_int_> for std___cpp2rust_list_link {
-    unsafe fn downcast(__p: *mut std___cpp2rust_list_link) -> *mut std___cpp2rust_list_node_int_ {
-        (derived_ptr!(__p, std___cpp2rust_list_node_int_, __base)
-            as *mut std___cpp2rust_list_node_int_)
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3115,10 +3104,10 @@ std_stack_std_basic_string_char___std_deque_std_basic_string_char___std_allocato
             std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::emplace_19_int_int ( LvalueRef::bind(&raw mut pc ) , RvalueRef ::bind ( & mut __tmp_41 ) , RvalueRef ::bind ( & mut __tmp_42 ) , )
         })
     };
-    'loop_: while ! ( std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::empty ( LvalueRef::bind(&raw const pc ) , ) ) { object!(__decomp_41, ((i32, i32) ), |__decomp_41| Constructor::construct((__decomp_41), ((((std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::top ( LvalueRef::bind(&raw const pc ) , ) ).as_ptr() as *const (i32, i32) ) ).bind_lvalue_const(),)) ); ;
-let a : *mut i32 = &mut *(__decomp_41 ).get_mut::<0>() ;
+    'loop_: while ! ( std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::empty ( LvalueRef::bind(&raw const pc ) , ) ) { object!(__decomp_42, ((i32, i32) ), |__decomp_42| Constructor::construct((__decomp_42), ((((std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::top ( LvalueRef::bind(&raw const pc ) , ) ).as_ptr() as *const (i32, i32) ) ).bind_lvalue_const(),)) ); ;
+let a : *mut i32 = &mut *(__decomp_42 ).get_mut::<0>() ;
 ;
-let b : *mut i32 = &mut *(__decomp_41 ).get_mut::<1>() ;
+let b : *mut i32 = &mut *(__decomp_42 ).get_mut::<1>() ;
 ;
 ;
 std_priority_queue_std_pair_int__int___std_vector_std_pair_int__int___std_allocator_std_pair_int__int______lambda_at_stack_queue_cpp_49_14__::pop ( LvalueRef::bind(&raw mut pc ) , ) ;
@@ -3396,7 +3385,7 @@ pub unsafe fn push_heap_39(
         child = parent;
     }
 }
-pub unsafe fn sift_down_42(
+pub unsafe fn sift_down_43(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3465,7 +3454,7 @@ pub unsafe fn sift_down_42(
         parent = child;
     }
 }
-pub unsafe fn sift_down_43(
+pub unsafe fn sift_down_44(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3534,7 +3523,7 @@ pub unsafe fn sift_down_43(
         parent = child;
     }
 }
-pub unsafe fn sift_down_44(
+pub unsafe fn sift_down_45(
     first: ParameterObject<RandomAccessIterator<(i32, i32)>>,
     mut parent: i64,
     mut n: i64,
@@ -3673,7 +3662,7 @@ pub unsafe fn pop_heap_35(
                 );
                 let _parent: i64 = (((n) - (n)) as i64);
                 let _n: i64 = (n as i64);
-                sift_down_42(ParameterObject::bind(&mut __tmp_51), _parent, _n, comp)
+                sift_down_43(ParameterObject::bind(&mut __tmp_51), _parent, _n, comp)
             })
         };
     }
@@ -3715,7 +3704,7 @@ pub unsafe fn pop_heap_37(
                 );
                 let _parent: i64 = (((n) - (n)) as i64);
                 let _n: i64 = (n as i64);
-                sift_down_43(ParameterObject::bind(&mut __tmp_52), _parent, _n, comp)
+                sift_down_44(ParameterObject::bind(&mut __tmp_52), _parent, _n, comp)
             })
         };
     }
@@ -3757,7 +3746,7 @@ pub unsafe fn pop_heap_40(
                 );
                 let _parent: i64 = (((n) - (n)) as i64);
                 let _n: i64 = (n as i64);
-                sift_down_44(
+                sift_down_45(
                     ParameterObject::bind(&mut __tmp_53),
                     _parent,
                     _n,

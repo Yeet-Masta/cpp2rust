@@ -130,16 +130,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -354,13 +344,13 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__6: libcc2rs::LazyStatic<bool> =
+static mut copies__7: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__9: libcc2rs::LazyStatic<bool> =
+static mut moves__10: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__12: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__13: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__17: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__18: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -497,7 +487,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         ({
             let _to: *mut *mut Noisy = &mut (*this).value_;
             let _from: *mut *mut Vec<libc::c_char> = &mut (*this).error_;
-            cpp2rust_reinit_expected_20(
+            cpp2rust_reinit_expected_21(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(value),
@@ -514,7 +504,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         ({
             let _to: *mut *mut Noisy = &mut (*this).value_;
             let _from: *mut *mut Vec<libc::c_char> = &mut (*this).error_;
-            cpp2rust_reinit_expected_21(
+            cpp2rust_reinit_expected_22(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(value),
@@ -536,7 +526,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         ({
             let _to: *mut *mut Vec<libc::c_char> = &mut (*this).error_;
             let _from: *mut *mut Noisy = &mut (*this).value_;
-            cpp2rust_reinit_expected_22(
+            cpp2rust_reinit_expected_23(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 LvalueRef::bind(error),
@@ -562,7 +552,7 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         ({
             let _to: *mut *mut Vec<libc::c_char> = &mut (*this).error_;
             let _from: *mut *mut Noisy = &mut (*this).value_;
-            cpp2rust_reinit_expected_23(
+            cpp2rust_reinit_expected_24(
                 LvalueRef::bind(_to),
                 LvalueRef::bind(_from),
                 RvalueRef::bind(error),
@@ -670,13 +660,13 @@ impl std_expected_double__ParseError_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__24: libcc2rs::LazyStatic<bool> =
+static mut copies__25: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__27: libcc2rs::LazyStatic<bool> =
+static mut moves__28: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__30: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__31: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__35: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__36: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -745,7 +735,7 @@ impl std_expected_double__ParseError_ {
         }
         std_expected_double__ParseError_::constructor_12_3(
             __return,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_38)),
+            (*libcc2rs::LazyStatic::get(&raw mut unexpect_39)),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -795,7 +785,7 @@ impl std_expected_double__ParseError_ {
         }
         std_expected_double__ParseError_::constructor_12_3(
             __return,
-            (*libcc2rs::LazyStatic::get(&raw mut unexpect_38)),
+            (*libcc2rs::LazyStatic::get(&raw mut unexpect_39)),
             RvalueRef::bind(&mut (*(*this).error_)),
         );
         return;
@@ -857,13 +847,13 @@ impl std_expected_double__std_basic_string_char__std_char_traits_char___std_allo
         });
     }
 }
-static mut copies__39: libcc2rs::LazyStatic<bool> =
+static mut copies__40: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__40: libcc2rs::LazyStatic<bool> =
+static mut moves__41: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__41: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__42: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__42: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__43: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -923,13 +913,13 @@ impl std_expected_double__int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__43: libcc2rs::LazyStatic<bool> =
+static mut copies__44: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__45: libcc2rs::LazyStatic<bool> =
+static mut moves__46: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__47: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__48: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__50: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__51: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1002,13 +992,13 @@ impl std_expected_std_unique_ptr_int__std_default_delete_int____int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__52: libcc2rs::LazyStatic<bool> =
+static mut copies__53: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (false) && (true) });
-static mut moves__54: libcc2rs::LazyStatic<bool> =
+static mut moves__55: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__56: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__57: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (false) && (false) && (true) && ((true) || (true)) });
-static mut move_assigns__59: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__60: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1150,9 +1140,9 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
         __invoke_5(RvalueRef::bind(f), RvalueRef::bind(args));
     }
 }
-static mut copy_assigns__61: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__62: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut move_assigns__62: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__63: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1219,7 +1209,7 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
             __invoke_4(__return, RvalueRef::bind(f));
             return;
         }
-        std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(__return, (*libcc2rs::LazyStatic::get(&raw mut unexpect_38)) , LvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
+        std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_1(__return, (*libcc2rs::LazyStatic::get(&raw mut unexpect_39)) , LvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
         return;
     }
     unsafe fn assign_error_49_const_char_ptr(
@@ -1292,13 +1282,13 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
             .write((Box::leak(Box::new((*args).clone())) as *mut Vec<libc::c_char>));
     }
 }
-static mut copies__63: libcc2rs::LazyStatic<bool> =
+static mut copies__64: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__64: libcc2rs::LazyStatic<bool> =
+static mut moves__65: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__65: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__66: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__66: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__67: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1321,7 +1311,7 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
             std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_12_2(__return, <std_cpp2rust_invoke_value_t >::default() , RvalueRef::bind(f ), RvalueRef::bind(& mut ( * ( * this ) . value_ ) )) ;
             return;
         }
-        std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_1(__return, (*libcc2rs::LazyStatic::get(&raw mut unexpect_38)) , RvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
+        std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_1(__return, (*libcc2rs::LazyStatic::get(&raw mut unexpect_39)) , RvalueRef::bind(& mut ( * ( * this ) . error_ ) )) ;
         return;
     }
 }
@@ -1377,13 +1367,13 @@ impl std_expected_long__std_basic_string_char__std_char_traits_char___std_alloca
         }
     }
 }
-static mut copies__67: libcc2rs::LazyStatic<bool> =
+static mut copies__68: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__69: libcc2rs::LazyStatic<bool> =
+static mut moves__70: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__71: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__72: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__74: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__75: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1446,13 +1436,13 @@ impl std_expected_int__const_char_ptr_ {
             .write((Box::leak(Box::new((*args).as_ptr())) as *mut *const libc::c_char));
     }
 }
-static mut copies__76: libcc2rs::LazyStatic<bool> =
+static mut copies__77: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__78: libcc2rs::LazyStatic<bool> =
+static mut moves__79: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__80: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__81: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__83: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__84: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1500,9 +1490,9 @@ impl std_expected_void__int_ {
         (&raw mut (*this).error_).write((Box::leak(Box::new((*args))) as *mut i32));
     }
 }
-static mut copy_assigns__85: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__86: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut move_assigns__86: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__87: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1563,13 +1553,13 @@ impl std_expected_std_vector_int__std_allocator_int____int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__87: libcc2rs::LazyStatic<bool> =
+static mut copies__88: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__89: libcc2rs::LazyStatic<bool> =
+static mut moves__90: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__91: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__92: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__94: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__95: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1625,13 +1615,13 @@ impl std_expected_bool__int_ {
         (&raw mut (*this).error_).write(std::ptr::null_mut());
     }
 }
-static mut copies__96: libcc2rs::LazyStatic<bool> =
+static mut copies__97: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut moves__98: libcc2rs::LazyStatic<bool> =
+static mut moves__99: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) });
-static mut copy_assigns__100: libcc2rs::LazyStatic<bool> =
+static mut copy_assigns__101: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
-static mut move_assigns__103: libcc2rs::LazyStatic<bool> =
+static mut move_assigns__104: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { (true) && (true) && (true) && ((true) || (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1723,27 +1713,6 @@ impl std_bad_expected_access_void_ {
                 __base
             ) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_bad_expected_access_void_ {
-    unsafe fn upcast(__p: *mut std_bad_expected_access_void_) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_expected_access_void_> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_expected_access_void_ {
-        (derived_ptr!(__p, std_bad_expected_access_void_, __base)
-            as *mut std_bad_expected_access_void_)
-    }
-}
-impl Polymorphic for std_bad_expected_access_void_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_bad_expected_access_void_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_bad_expected_access_void_ {
@@ -1856,44 +1825,6 @@ impl std_bad_expected_access_ParseError_ {
             ))
         },
     };
-}
-impl Upcast<std_bad_expected_access_void_> for std_bad_expected_access_ParseError_ {
-    unsafe fn upcast(
-        __p: *mut std_bad_expected_access_ParseError_,
-    ) -> *mut std_bad_expected_access_void_ {
-        (base_ptr!(__p, __base) as *mut std_bad_expected_access_void_)
-    }
-}
-impl Downcast<std_bad_expected_access_ParseError_> for std_bad_expected_access_void_ {
-    unsafe fn downcast(
-        __p: *mut std_bad_expected_access_void_,
-    ) -> *mut std_bad_expected_access_ParseError_ {
-        (derived_ptr!(__p, std_bad_expected_access_ParseError_, __base)
-            as *mut std_bad_expected_access_ParseError_)
-    }
-}
-impl Upcast<std_exception> for std_bad_expected_access_ParseError_ {
-    unsafe fn upcast(__p: *mut std_bad_expected_access_ParseError_) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_expected_access_ParseError_> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_expected_access_ParseError_ {
-        (derived_ptr!(__p, std_bad_expected_access_ParseError_, __base.__base)
-            as *mut std_bad_expected_access_ParseError_)
-    }
-}
-impl Polymorphic for std_bad_expected_access_ParseError_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std_bad_expected_access_ParseError_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_bad_expected_access_ParseError_ {
     unsafe fn delete_virtual(__p: *mut std_bad_expected_access_ParseError_) {
@@ -2038,40 +1969,6 @@ impl std_bad_expected_access_int_ {
         },
     };
 }
-impl Upcast<std_bad_expected_access_void_> for std_bad_expected_access_int_ {
-    unsafe fn upcast(__p: *mut std_bad_expected_access_int_) -> *mut std_bad_expected_access_void_ {
-        (base_ptr!(__p, __base) as *mut std_bad_expected_access_void_)
-    }
-}
-impl Downcast<std_bad_expected_access_int_> for std_bad_expected_access_void_ {
-    unsafe fn downcast(
-        __p: *mut std_bad_expected_access_void_,
-    ) -> *mut std_bad_expected_access_int_ {
-        (derived_ptr!(__p, std_bad_expected_access_int_, __base)
-            as *mut std_bad_expected_access_int_)
-    }
-}
-impl Upcast<std_exception> for std_bad_expected_access_int_ {
-    unsafe fn upcast(__p: *mut std_bad_expected_access_int_) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_expected_access_int_> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_expected_access_int_ {
-        (derived_ptr!(__p, std_bad_expected_access_int_, __base.__base)
-            as *mut std_bad_expected_access_int_)
-    }
-}
-impl Polymorphic for std_bad_expected_access_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_bad_expected_access_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_bad_expected_access_int_ {
     unsafe fn delete_virtual(__p: *mut std_bad_expected_access_int_) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -2144,7 +2041,7 @@ impl std_bad_expected_access_int_ {
 pub struct std_unexpect_t {
     __empty: u8,
 }
-pub static mut unexpect_38: libcc2rs::LazyStatic<std_unexpect_t> =
+pub static mut unexpect_39: libcc2rs::LazyStatic<std_unexpect_t> =
     libcc2rs::LazyStatic::new(|| unsafe { <std_unexpect_t>::default() });
 impl std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 impl std_unexpected_const_char_ptr_ {}
@@ -2160,7 +2057,7 @@ pub struct std_cpp2rust_expected_unusable {
     __empty: u8,
 }
 impl std_cpp2rust_expected_unusable {}
-pub unsafe fn cpp2rust_reinit_expected_20(
+pub unsafe fn cpp2rust_reinit_expected_21(
     to: LvalueRef<*mut Noisy>,
     from: LvalueRef<*mut Vec<libc::c_char>>,
     arg: LvalueRef<Noisy>,
@@ -2187,7 +2084,7 @@ pub unsafe fn cpp2rust_reinit_expected_20(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_22(
+pub unsafe fn cpp2rust_reinit_expected_23(
     to: LvalueRef<*mut Vec<libc::c_char>>,
     from: LvalueRef<*mut Noisy>,
     arg: LvalueRef<Vec<libc::c_char>>,
@@ -2212,7 +2109,7 @@ pub unsafe fn cpp2rust_reinit_expected_22(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_23(
+pub unsafe fn cpp2rust_reinit_expected_24(
     to: LvalueRef<*mut Vec<libc::c_char>>,
     from: LvalueRef<*mut Noisy>,
     arg: RvalueRef<*const libc::c_char>,
@@ -2244,7 +2141,7 @@ pub unsafe fn cpp2rust_reinit_expected_23(
         }
     }
 }
-pub unsafe fn cpp2rust_reinit_expected_21(
+pub unsafe fn cpp2rust_reinit_expected_22(
     to: LvalueRef<*mut Noisy>,
     from: LvalueRef<*mut Vec<libc::c_char>>,
     arg: RvalueRef<Noisy>,
@@ -2305,7 +2202,7 @@ impl std_expected_int__const_char_ptr_ {}
 impl std_expected_void__int_ {}
 impl std_expected_std_vector_int__std_allocator_int____int_ {}
 impl std_expected_bool__int_ {}
-pub unsafe fn operator_eq_105(
+pub unsafe fn operator_eq_106(
     a: LvalueRef<
         Const<
             std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2323,7 +2220,7 @@ pub unsafe fn operator_eq_105(
 }
     return if std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) { ( ( ( * ((std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_28 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const i64 ) ) ) == ( ( * ((std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_28 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const i64 ) ) ) ) } else { (&( * ((std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_38 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) == (&( * ((std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_38 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) } ;
 }
-pub unsafe fn operator_eq_106(
+pub unsafe fn operator_eq_107(
     a: LvalueRef<
         Const<
             std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2335,7 +2232,7 @@ pub unsafe fn operator_eq_106(
     let b = (b.as_ptr() as *const i64);
     return ( std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) && ( ( ( ( * ((std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_28 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const i64 ) ) ) == ( ( * b ) ) ) ) ;
 }
-pub unsafe fn operator_eq_107(
+pub unsafe fn operator_eq_108(
     a: LvalueRef<
         Const<
             std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2349,7 +2246,7 @@ pub unsafe fn operator_eq_107(
     let b = (b.as_ptr() as *const std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
     return ( ! ( std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) ) && ( (&( * ((std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_27 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) == (&( * ((std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::error_8 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) ) ;
 }
-pub unsafe fn operator_eq_108(
+pub unsafe fn operator_eq_109(
     a: LvalueRef<
         Const<
             std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -2363,7 +2260,7 @@ pub unsafe fn operator_eq_108(
     let b = (b.as_ptr() as *const std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
     return ( ! ( std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * a ) ) , ) ) ) && ( (&( * ((std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::error_38 ( LvalueRef::bind(&raw const ( * a ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) == (&( * ((std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::error_8 ( LvalueRef::bind(&raw const ( * b ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) ) ;
 }
-pub unsafe fn swap_109(
+pub unsafe fn swap_110(
     a: LvalueRef<
         std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     >,
@@ -2428,26 +2325,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const std_logic_error), __base) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_logic_error {
@@ -2600,36 +2477,6 @@ impl std_invalid_argument {
         },
     };
 }
-impl Upcast<std_logic_error> for std_invalid_argument {
-    unsafe fn upcast(__p: *mut std_invalid_argument) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_invalid_argument> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_invalid_argument {
-        (derived_ptr!(__p, std_invalid_argument, __base) as *mut std_invalid_argument)
-    }
-}
-impl Upcast<std_exception> for std_invalid_argument {
-    unsafe fn upcast(__p: *mut std_invalid_argument) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_invalid_argument> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_invalid_argument {
-        (derived_ptr!(__p, std_invalid_argument, __base.__base) as *mut std_invalid_argument)
-    }
-}
-impl Polymorphic for std_invalid_argument {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_invalid_argument) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_invalid_argument {
     unsafe fn delete_virtual(__p: *mut std_invalid_argument) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -2744,36 +2591,6 @@ impl std_out_of_range {
             ))
         },
     };
-}
-impl Upcast<std_logic_error> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base) as *mut std_out_of_range)
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base.__base) as *mut std_out_of_range)
-    }
-}
-impl Polymorphic for std_out_of_range {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_out_of_range) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
@@ -2955,7 +2772,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn operator_eq_110(
+pub unsafe fn operator_eq_111(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -2964,7 +2781,7 @@ pub unsafe fn operator_eq_110(
         &raw const (*p),
     )));
 }
-pub unsafe fn make_unique_111(
+pub unsafe fn make_unique_112(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -3096,7 +2913,7 @@ impl Destructible for Noisy {
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).n));
     }
 }
-pub unsafe fn make_112(
+pub unsafe fn make_113(
     __return: *mut std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     mut i: i32,
 ) {
@@ -3155,14 +2972,14 @@ impl ParseError {
         });
     }
 }
-pub unsafe fn number_113(
+pub unsafe fn number_114(
     __return: *mut std_expected_double__ParseError_,
     s: LvalueRef<Const<Vec<libc::c_char>>>,
 ) {
     let s = (s.as_ptr() as *const Vec<libc::c_char>);
     match ::libcc2rs::catch::<()>(&["St16invalid_argument"], || unsafe {
         let mut n: usize = 0_usize;
-        let mut d: f64 = stod_114(LvalueRef::bind(s), (&mut n as *mut usize));
+        let mut d: f64 = stod_115(LvalueRef::bind(s), (&mut n as *mut usize));
         if ((n) != ((*s).len() - 1)) {
             {
                 temporary!(__tmp_15: ParseError = ZeroInitialization::zero_init());
@@ -3229,7 +3046,7 @@ pub unsafe fn number_113(
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn divide_115(__return: *mut std_expected_double__ParseError_, mut a: f64, mut b: f64) {
+pub unsafe fn divide_116(__return: *mut std_expected_double__ParseError_, mut a: f64, mut b: f64) {
     if ((b) == (0_f64)) {
         {
             temporary!(__tmp_19: ParseError = ZeroInitialization::zero_init());
@@ -3276,8 +3093,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        object!(a, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |a| make_112 ( a , 1 , ) );
-        object!(b, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |b| make_112 ( b , - 1_i32 , ) );
+        object!(a, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |a| make_113 ( a , 1 , ) );
+        object!(b, (std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |b| make_113 ( b , - 1_i32 , ) );
         {
             match (({
                 {
@@ -3302,7 +3119,7 @@ unsafe fn main_0() -> i32 {
                 );
             }
         };
-        swap_109(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b));
+        swap_110(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b));
         {
             match (({
                 match (({
@@ -3459,7 +3276,7 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let mut s: *const libc::c_char = (*__begin1);
-            object!(r, (std_expected_double__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |r| { temporary!(__tmp_37: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_36: std_expected_double__ParseError_ = ZeroInitialization::zero_init());temporary!(__tmp_38: FnPtr<fn(*mut std_expected_double__ParseError_ ,f64 ,)> = ZeroInitialization::zero_init());temporary!(__tmp_35: std_expected_double__ParseError_ = ZeroInitialization::zero_init());temporary!(__tmp_39: FnPtr<fn(f64 ,) -> f64 > = ZeroInitialization::zero_init());temporary!(__tmp_34: std_expected_double__ParseError_ = ZeroInitialization::zero_init());temporary!(__tmp_40: FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<ParseError >,)> = ZeroInitialization::zero_init());( { let __object = &mut ( * (temporary!(__tmp_34, ( { let __object = &mut ( * (temporary!(__tmp_35, ( { let __object = &mut ( * (temporary!(__tmp_36, ( { temporary!(__tmp_37 = std::slice::from_raw_parts((s ), (0..).take_while(|&i| *(s ).add(i) != 0).count() + 1).to_vec() ); number_113 ( &raw mut __tmp_36 , LvalueRef ::bind ( & mut __tmp_37 ) , ) } ) ) ) ) ; temporary!(__tmp_38 = FnPtr::<fn(*mut std_expected_double__ParseError_ ,f64 ,)>::new ( | __return: *mut std_expected_double__ParseError_ , mut d : f64 , | { unsafe { divide_115 ( __return , 3_f64 , d , ) ;
+            object!(r, (std_expected_double__std_basic_string_char__std_char_traits_char___std_allocator_char___ ), |r| { temporary!(__tmp_37: Vec<libc::c_char> = ZeroInitialization::zero_init());temporary!(__tmp_36: std_expected_double__ParseError_ = ZeroInitialization::zero_init());temporary!(__tmp_38: FnPtr<fn(*mut std_expected_double__ParseError_ ,f64 ,)> = ZeroInitialization::zero_init());temporary!(__tmp_35: std_expected_double__ParseError_ = ZeroInitialization::zero_init());temporary!(__tmp_39: FnPtr<fn(f64 ,) -> f64 > = ZeroInitialization::zero_init());temporary!(__tmp_34: std_expected_double__ParseError_ = ZeroInitialization::zero_init());temporary!(__tmp_40: FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<ParseError >,)> = ZeroInitialization::zero_init());( { let __object = &mut ( * (temporary!(__tmp_34, ( { let __object = &mut ( * (temporary!(__tmp_35, ( { let __object = &mut ( * (temporary!(__tmp_36, ( { temporary!(__tmp_37 = std::slice::from_raw_parts((s ), (0..).take_while(|&i| *(s ).add(i) != 0).count() + 1).to_vec() ); number_114 ( &raw mut __tmp_36 , LvalueRef ::bind ( & mut __tmp_37 ) , ) } ) ) ) ) ; temporary!(__tmp_38 = FnPtr::<fn(*mut std_expected_double__ParseError_ ,f64 ,)>::new ( | __return: *mut std_expected_double__ParseError_ , mut d : f64 , | { unsafe { divide_116 ( __return , 3_f64 , d , ) ;
 return ;
 ;
 } } ) ); std_expected_double__ParseError_::and_then_54_class__lambda_at_expected_values_cpp_67_28_ ( RvalueRef::bind(__object) , &raw mut __tmp_35 , RvalueRef ::bind ( & mut __tmp_38 ) , ) } ) ) ) ) ; temporary!(__tmp_39 = FnPtr::<fn(f64 ,) -> f64 >::new ( | mut d : f64 , | -> f64 { unsafe { return ( ( d ) + ( 1_f64 ) ) ;
@@ -3489,7 +3306,7 @@ return ;
                         )
                         .to_vec()
                     );
-                    number_113(&raw mut __tmp_43, LvalueRef::bind(&mut __tmp_44))
+                    number_114(&raw mut __tmp_43, LvalueRef::bind(&mut __tmp_44))
                 })
             )));
             temporary!(
@@ -3546,7 +3363,7 @@ return ;
                     __tmp_48,
                     ({
                         temporary!(__tmp_49 = 4);
-                        make_unique_111(&raw mut __tmp_48, RvalueRef::bind(&mut __tmp_49))
+                        make_unique_112(&raw mut __tmp_48, RvalueRef::bind(&mut __tmp_49))
                     })
                 )),
             )
@@ -3575,7 +3392,7 @@ return ;
         } as *mut Stream),)
         {
             (__tmp_50,) => {
-                (( * __tmp_50 ) ).put((( ( { let _p: *const std_unique_ptr_int__std_default_delete_int__  = ((std_expected_std_unique_ptr_int__std_default_delete_int____int_::value_35 ( LvalueRef::bind(&raw mut p ) , ) ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) ; operator_eq_110 ( LvalueRef ::bind ( _p ) , std::ptr::null_mut() , ) } ) ) ));
+                (( * __tmp_50 ) ).put((( ( { let _p: *const std_unique_ptr_int__std_default_delete_int__  = ((std_expected_std_unique_ptr_int__std_default_delete_int____int_::value_35 ( LvalueRef::bind(&raw mut p ) , ) ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) ; operator_eq_111 ( LvalueRef ::bind ( _p ) , std::ptr::null_mut() , ) } ) ) ));
             }
         };
         {
@@ -3650,7 +3467,7 @@ return ;
         } as *mut Stream),)
         {
             (__tmp_55,) => {
-                (( * __tmp_55 ) ).put((( ( { let _a: *const std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & v ; temporary!(__tmp_58, std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_3_1(&raw mut __tmp_58, RvalueRef::bind(temporary!(__tmp_59 = std::slice::from_raw_parts((c"oops" .as_ptr() ), (0..).take_while(|&i| *(c"oops" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) )) ); operator_eq_107 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_58 ) , ) } ) ) ));
+                (( * __tmp_55 ) ).put((( ( { let _a: *const std_expected_void__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & v ; temporary!(__tmp_58, std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_3_1(&raw mut __tmp_58, RvalueRef::bind(temporary!(__tmp_59 = std::slice::from_raw_parts((c"oops" .as_ptr() ), (0..).take_while(|&i| *(c"oops" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) )) ); operator_eq_108 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_58 ) , ) } ) ) ));
             }
         }
     };
@@ -3737,7 +3554,7 @@ return ;
         (std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___),
         |widened2| {
             temporary!(__tmp_68: std_expected_int__const_char_ptr_ = ZeroInitialization::zero_init());
-            std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(widened2, RvalueRef::bind(temporary!(__tmp_68, std_expected_int__const_char_ptr_::constructor_12_2(&raw mut __tmp_68, (*libcc2rs::LazyStatic::get(&raw mut unexpect_38)) , & std::mem::transmute(*b"e\0") ) ) ))
+            std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(widened2, RvalueRef::bind(temporary!(__tmp_68, std_expected_int__const_char_ptr_::constructor_12_2(&raw mut __tmp_68, (*libcc2rs::LazyStatic::get(&raw mut unexpect_39)) , & std::mem::transmute(*b"e\0") ) ) ))
         }
     );
     {
@@ -3751,7 +3568,7 @@ return ;
                     ({
                         let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened ;
                         temporary!(__tmp_73 = 5_i64);
-                        operator_eq_106(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_73))
+                        operator_eq_107(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_73))
                     })
                 };
                 {
@@ -3761,19 +3578,19 @@ return ;
             } as *mut Stream),)
             {
                 (__tmp_71,) => {
-                    (( * __tmp_71 ) ).put((( ( { let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened ; operator_eq_105 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & widened2 ) , ) } ) ) ));
+                    (( * __tmp_71 ) ).put((( ( { let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened ; operator_eq_106 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & widened2 ) , ) } ) ) ));
                     &raw mut (*__tmp_71)
                 }
             } as *mut Stream),)
             {
                 (__tmp_70,) => {
-                    (( * __tmp_70 ) ).put((( ( { let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened2 ; temporary!(__tmp_74, std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_3_1(&raw mut __tmp_74, RvalueRef::bind(temporary!(__tmp_75 = std::slice::from_raw_parts((c"e" .as_ptr() ), (0..).take_while(|&i| *(c"e" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) )) ); operator_eq_108 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_74 ) , ) } ) ) ));
+                    (( * __tmp_70 ) ).put((( ( { let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened2 ; temporary!(__tmp_74, std_unexpected_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_3_1(&raw mut __tmp_74, RvalueRef::bind(temporary!(__tmp_75 = std::slice::from_raw_parts((c"e" .as_ptr() ), (0..).take_while(|&i| *(c"e" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) )) ); operator_eq_109 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_74 ) , ) } ) ) ));
                     &raw mut (*__tmp_70)
                 }
             } as *mut Stream),)
             {
                 (__tmp_69,) => {
-                    (( * __tmp_69 ) ).put((( ! ( ( { let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened ; temporary!(__tmp_76 = 6_i64 ); operator_eq_106 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_76 ) , ) } ) ) ) ));
+                    (( * __tmp_69 ) ).put((( ! ( ( { let _a: *const std_expected_long__std_basic_string_char__std_char_traits_char___std_allocator_char___  = & widened ; temporary!(__tmp_76 = 6_i64 ); operator_eq_107 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_76 ) , ) } ) ) ) ));
                 }
             };
             {
@@ -3798,7 +3615,7 @@ return ;
                             )
                             .to_vec()
                         );
-                        number_113(&raw mut __tmp_77, LvalueRef::bind(&mut __tmp_78))
+                        number_114(&raw mut __tmp_77, LvalueRef::bind(&mut __tmp_78))
                     })
                 ))),
             ))
@@ -3865,7 +3682,7 @@ return ;
                     __tmp_80,
                     std_expected_void__int_::constructor_10_1(
                         &raw mut __tmp_80,
-                        (*libcc2rs::LazyStatic::get(&raw mut unexpect_38)),
+                        (*libcc2rs::LazyStatic::get(&raw mut unexpect_39)),
                         RvalueRef::bind(temporary!(__tmp_81 = 3))
                     )
                 ))),
@@ -3985,7 +3802,7 @@ return ;
     };
     0
 }
-pub unsafe fn throwing___throw_invalid_argument_116(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_invalid_argument_117(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_invalid_argument =
@@ -4005,7 +3822,7 @@ pub unsafe fn throwing___throw_invalid_argument_116(mut what: *const libc::c_cha
         ],
     );
 }
-pub unsafe fn throwing___throw_out_of_range_117(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_out_of_range_118(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_out_of_range = Box::leak(Box::new(<std_out_of_range>::zero_init()));
@@ -4024,7 +3841,7 @@ pub unsafe fn throwing___throw_out_of_range_117(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn stod_114(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mut usize) -> f64 {
+pub unsafe fn stod_115(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mut usize) -> f64 {
     let string = (string.as_ptr() as *const Vec<libc::c_char>);
     let mut begin: *const libc::c_char = (*string).as_ptr();
     let mut after: *mut libc::c_char = std::ptr::null_mut();
@@ -4032,10 +3849,10 @@ pub unsafe fn stod_114(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mu
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut value: f64 = libc::strtod((begin), (&mut after as *mut *mut libc::c_char));
     if (((after).cast_const()) == (begin)) {
-        throwing___throw_invalid_argument_116(c"stod".as_ptr());
+        throwing___throw_invalid_argument_117(c"stod".as_ptr());
     }
     if ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE)) {
-        throwing___throw_out_of_range_117(c"stod".as_ptr());
+        throwing___throw_out_of_range_118(c"stod".as_ptr());
     }
     (*libcc2rs::cpp2rust_errno_unsafe()) = saved;
     if !((end).is_null()) {
@@ -4210,49 +4027,49 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut copies__6);
-    libcc2rs::LazyStatic::get(&raw mut moves__9);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__12);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__17);
-    libcc2rs::LazyStatic::get(&raw mut copies__24);
-    libcc2rs::LazyStatic::get(&raw mut moves__27);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__30);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__35);
-    libcc2rs::LazyStatic::get(&raw mut copies__39);
-    libcc2rs::LazyStatic::get(&raw mut moves__40);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__41);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__42);
-    libcc2rs::LazyStatic::get(&raw mut copies__43);
-    libcc2rs::LazyStatic::get(&raw mut moves__45);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__47);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__50);
-    libcc2rs::LazyStatic::get(&raw mut copies__52);
-    libcc2rs::LazyStatic::get(&raw mut moves__54);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__56);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__59);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__61);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__62);
-    libcc2rs::LazyStatic::get(&raw mut copies__63);
-    libcc2rs::LazyStatic::get(&raw mut moves__64);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__65);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__66);
-    libcc2rs::LazyStatic::get(&raw mut copies__67);
-    libcc2rs::LazyStatic::get(&raw mut moves__69);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__71);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__74);
-    libcc2rs::LazyStatic::get(&raw mut copies__76);
-    libcc2rs::LazyStatic::get(&raw mut moves__78);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__80);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__83);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__85);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__86);
-    libcc2rs::LazyStatic::get(&raw mut copies__87);
-    libcc2rs::LazyStatic::get(&raw mut moves__89);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__91);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__94);
-    libcc2rs::LazyStatic::get(&raw mut copies__96);
-    libcc2rs::LazyStatic::get(&raw mut moves__98);
-    libcc2rs::LazyStatic::get(&raw mut copy_assigns__100);
-    libcc2rs::LazyStatic::get(&raw mut move_assigns__103);
-    libcc2rs::LazyStatic::get(&raw mut unexpect_38);
+    libcc2rs::LazyStatic::get(&raw mut copies__7);
+    libcc2rs::LazyStatic::get(&raw mut moves__10);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__13);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__18);
+    libcc2rs::LazyStatic::get(&raw mut copies__25);
+    libcc2rs::LazyStatic::get(&raw mut moves__28);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__31);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__36);
+    libcc2rs::LazyStatic::get(&raw mut copies__40);
+    libcc2rs::LazyStatic::get(&raw mut moves__41);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__42);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__43);
+    libcc2rs::LazyStatic::get(&raw mut copies__44);
+    libcc2rs::LazyStatic::get(&raw mut moves__46);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__48);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__51);
+    libcc2rs::LazyStatic::get(&raw mut copies__53);
+    libcc2rs::LazyStatic::get(&raw mut moves__55);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__57);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__60);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__62);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__63);
+    libcc2rs::LazyStatic::get(&raw mut copies__64);
+    libcc2rs::LazyStatic::get(&raw mut moves__65);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__66);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__67);
+    libcc2rs::LazyStatic::get(&raw mut copies__68);
+    libcc2rs::LazyStatic::get(&raw mut moves__70);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__72);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__75);
+    libcc2rs::LazyStatic::get(&raw mut copies__77);
+    libcc2rs::LazyStatic::get(&raw mut moves__79);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__81);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__84);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__86);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__87);
+    libcc2rs::LazyStatic::get(&raw mut copies__88);
+    libcc2rs::LazyStatic::get(&raw mut moves__90);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__92);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__95);
+    libcc2rs::LazyStatic::get(&raw mut copies__97);
+    libcc2rs::LazyStatic::get(&raw mut moves__99);
+    libcc2rs::LazyStatic::get(&raw mut copy_assigns__101);
+    libcc2rs::LazyStatic::get(&raw mut move_assigns__104);
+    libcc2rs::LazyStatic::get(&raw mut unexpect_39);
 }

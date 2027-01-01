@@ -15,9 +15,16 @@ constexpr bool cpp2rust_assert_fail(bool condition) {
   return false;
 }
 #endif // CPP2RUST_ASSERT_FAIL_DEFINED
-#define assert(expr) cpp2rust_assert_fail(static_cast<bool>(expr))
 #else
 #include <stdbool.h>
 bool cpp2rust_assert_fail(bool condition) __attribute__((noreturn));
-#define assert(expr) cpp2rust_assert_fail(expr)
 #endif // __cplusplus
+
+// The file may be included again, after another definition of NDEBUG.
+#ifdef NDEBUG
+#define assert(...) ((void)0)
+#elif defined(__cplusplus)
+#define assert(...) cpp2rust_assert_fail(static_cast<bool>(__VA_ARGS__))
+#else
+#define assert(...) cpp2rust_assert_fail(__VA_ARGS__)
+#endif

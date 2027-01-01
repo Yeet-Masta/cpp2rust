@@ -4,16 +4,15 @@
 use libcc2rs::*;
 
 fn f1(a0: Ptr<i8>, a1: u32) -> i32 {
-    libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    libcc2rs::c_open(
         a0,
         ::libc::O_CREAT | ::libc::O_WRONLY | ::libc::O_TRUNC,
-        &[VaArg::from(a1 as i32)],
+        Box::new([VaArg::from(a1 as i32)]),
     )
 }
 
 fn f2(a0: i32, a1: Ptr<i8>, a2: i32, va: Box<[VaArg]>) -> i32 {
-    libcc2rs::c_openat(a0, a1, a2, &va)
+    libcc2rs::c_openat(a0, a1, a2, va)
 }
 
 fn f3(a0: Ptr<i32>, a1: i32) -> i32 {

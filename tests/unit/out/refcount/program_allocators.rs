@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -154,29 +143,6 @@ impl std_bad_alloc {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_bad_alloc {
-    fn upcast(__p: Ptr<std_bad_alloc>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_bad_alloc> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_bad_alloc> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_bad_alloc>(offset_of_field!(std_bad_alloc, __base))
-        })
-    }
-}
-impl Polymorphic for std_bad_alloc {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_bad_alloc>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_bad_alloc {
@@ -961,17 +927,6 @@ impl Any_Base {
         __f(this)
     }
 }
-impl Polymorphic for Any_Base {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Any_Base>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Any_Base {
     fn delete_virtual(__p: Ptr<Any_Base>) {
         let __p = __p.clone();
@@ -1069,29 +1024,6 @@ impl Any_Model_int_ {
         ))
     }
 }
-impl Upcast<Any_Base> for Any_Model_int_ {
-    fn upcast(__p: Ptr<Any_Model_int_>) -> Ptr<Any_Base> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Any_Model_int_> for Any_Base {
-    fn downcast(__p: Ptr<Any_Base>) -> Ptr<Any_Model_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<Any_Model_int_>(offset_of_field!(Any_Model_int_, __base))
-        })
-    }
-}
-impl Polymorphic for Any_Model_int_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Any_Model_int_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Any_Model_int_ {
     fn delete_virtual(__p: Ptr<Any_Model_int_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -1133,7 +1065,7 @@ impl Any_Model_int_ {
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({ type_info_of_2(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+            ({ type_info_of_3(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Any_Model_int_>>) {
@@ -1231,37 +1163,6 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
         ))
     }
 }
-impl Upcast<Any_Base>
-    for Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___
-{
-    fn upcast(
-        __p: Ptr<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
-    ) -> Ptr<Any_Base> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>
-    for Any_Base
-{
-    fn downcast(
-        __p: Ptr<Any_Base>,
-    ) -> Ptr<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>(offset_of_field!(Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base)))
-    }
-}
-impl Polymorphic for Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     fn delete_virtual(
         __p: Ptr<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
@@ -1300,7 +1201,7 @@ __p } } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         let this = this.const_cast();
         return LvalueRef::bind(
             ({
-                type_info_of_2(Ptr::<i8>::from_string_literal(
+                type_info_of_3(Ptr::<i8>::from_string_literal(
                     b"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
                 ))
             })
@@ -1402,7 +1303,7 @@ impl Any {
                     ),
                     LvalueRef::bind(
                         ({
-                            type_info_of_2(Ptr::<i8>::from_string_literal(
+                            type_info_of_3(Ptr::<i8>::from_string_literal(
                                 b"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
                             ))
                         })
@@ -1425,7 +1326,7 @@ impl Any {
                             .const_cast(),
                     ),
                     LvalueRef::bind(
-                        ({ type_info_of_2(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+                        ({ type_info_of_3(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
                     ),
                 )
             }) {
@@ -1983,7 +1884,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 }
             },
-            { ({ to_integer_3(({ (*raw_.borrow())[(4) as usize] }) | (240_u8)) }) },
+            { ({ to_integer_4(({ (*raw_.borrow())[(4) as usize] }) | (240_u8)) }) },
         ) {
             (__tmp_38, mut __tmp_39) => {
                 __tmp_38.with_mut(|__v: &mut Stream| __v.put((__tmp_39)));
@@ -1995,7 +1896,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn to_integer_3(mut b: u8) -> i32 {
+pub fn to_integer_4(mut b: u8) -> i32 {
     return (b as i32);
 }
 pub fn exchange_1(
@@ -2008,12 +1909,12 @@ pub fn exchange_1(
     object.write((value.read()));
     return old;
 }
-pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
+pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_4> = (*first_5.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_5> = (*first_6.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ({
@@ -2041,31 +1942,31 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_4 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_5 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_5.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_6.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_5.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!((*first_5.with(Value::clone).borrow()), info));
+    first_6.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!((*first_6.with(Value::clone).borrow()), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_4 {
+pub struct Node_5 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_4>,
+    pub next: Ptr<Node_5>,
 }
 libcc2rs::shared_static!(
-    static first_5: Value<Ptr<Node_4>> = Rc::new(RefCell::new(Ptr::<Node_4>::null()));
+    static first_6: Value<Ptr<Node_5>> = Rc::new(RefCell::new(Ptr::<Node_5>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)>
     for std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__

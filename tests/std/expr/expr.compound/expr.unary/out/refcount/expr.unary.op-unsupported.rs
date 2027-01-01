@@ -73,31 +73,6 @@ pub struct p3_1_member_named_through_derived_class_InheritsValue {
     #[offset(4)]
     pub own: i32,
 }
-impl Upcast<p3_1_member_named_through_derived_class_DeclaresValue>
-    for p3_1_member_named_through_derived_class_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p3_1_member_named_through_derived_class_InheritsValue>,
-    ) -> Ptr<p3_1_member_named_through_derived_class_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p3_1_member_named_through_derived_class_InheritsValue>
-    for p3_1_member_named_through_derived_class_DeclaresValue
-{
-    fn downcast(
-        __p: Ptr<p3_1_member_named_through_derived_class_DeclaresValue>,
-    ) -> Ptr<p3_1_member_named_through_derived_class_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p3_1_member_named_through_derived_class_InheritsValue>(
-                offset_of_field!(
-                    p3_1_member_named_through_derived_class_InheritsValue,
-                    __base
-                ),
-            )
-        })
-    }
-}
 pub fn test_2() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p3_1_member_named_through_derived_class_DeclaresValue,

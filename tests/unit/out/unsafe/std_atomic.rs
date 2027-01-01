@@ -45,29 +45,6 @@ impl std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
 pub struct std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
     pub __base: std___cpp2rust_atomic_object_double_,
 }
-impl Upcast<std___cpp2rust_atomic_object_double_>
-    for std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__,
-    ) -> *mut std___cpp2rust_atomic_object_double_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_double_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__>
-    for std___cpp2rust_atomic_object_double_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_double_,
-    ) -> *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__,
-            __base
-        )
-            as *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__)
-    }
-}
 impl std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -128,28 +105,6 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
     pub __base: std___cpp2rust_atomic_object_P_,
-}
-impl Upcast<std___cpp2rust_atomic_object_P_>
-    for std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__,
-    ) -> *mut std___cpp2rust_atomic_object_P_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_P_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__>
-    for std___cpp2rust_atomic_object_P_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_P_,
-    ) -> *mut std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__,
-            __base
-        ) as *mut std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__)
-    }
 }
 impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
     pub unsafe fn load(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> P {
@@ -215,28 +170,6 @@ impl std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
 pub struct std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
     pub __base: std___cpp2rust_atomic_object_E_,
 }
-impl Upcast<std___cpp2rust_atomic_object_E_>
-    for std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__,
-    ) -> *mut std___cpp2rust_atomic_object_E_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_E_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__>
-    for std___cpp2rust_atomic_object_E_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_E_,
-    ) -> *mut std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__,
-            __base
-        ) as *mut std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__)
-    }
-}
 impl std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -297,28 +230,6 @@ pub static mut is_always_lock_free_9: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub __base: std___cpp2rust_atomic_object_int_,
-}
-impl Upcast<std___cpp2rust_atomic_object_int_>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_object_int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_int_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_object_int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_,
-    ) -> *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-            __base
-        ) as *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__)
-    }
 }
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -414,28 +325,6 @@ impl std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
 pub struct std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
     pub __base: std___cpp2rust_atomic_object_bool_,
 }
-impl Upcast<std___cpp2rust_atomic_object_bool_>
-    for std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__,
-    ) -> *mut std___cpp2rust_atomic_object_bool_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_bool_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__>
-    for std___cpp2rust_atomic_object_bool_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_bool_,
-    ) -> *mut std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__,
-            __base
-        ) as *mut std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__)
-    }
-}
 impl std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -494,27 +383,6 @@ pub struct std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_obj
 {
     pub __base: std___cpp2rust_atomic_object_unsigned_long_,
 }
-impl Upcast<std___cpp2rust_atomic_object_unsigned_long_>
-    for std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    ) -> *mut std___cpp2rust_atomic_object_unsigned_long_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_unsigned_long_)
-    }
-}
-impl
-    Downcast<
-        std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    > for std___cpp2rust_atomic_object_unsigned_long_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_unsigned_long_,
-    ) -> *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-    {
-        (derived_ptr!(__p, std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__, __base) as *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ )
-    }
-}
 impl std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -568,28 +436,6 @@ impl std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
 pub struct std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
     pub __base: std___cpp2rust_atomic_object_S_ptr_,
 }
-impl Upcast<std___cpp2rust_atomic_object_S_ptr_>
-    for std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-    ) -> *mut std___cpp2rust_atomic_object_S_ptr_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_S_ptr_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__>
-    for std___cpp2rust_atomic_object_S_ptr_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_S_ptr_,
-    ) -> *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-            __base
-        ) as *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__)
-    }
-}
 impl std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -638,29 +484,6 @@ impl std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr_
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
     pub __base: std___cpp2rust_atomic_object_int_ptr_,
-}
-impl Upcast<std___cpp2rust_atomic_object_int_ptr_>
-    for std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-    ) -> *mut std___cpp2rust_atomic_object_int_ptr_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_int_ptr_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__>
-    for std___cpp2rust_atomic_object_int_ptr_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_ptr_,
-    ) -> *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-            __base
-        )
-            as *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__)
-    }
 }
 impl std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -725,51 +548,6 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub __base: std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-            __base
-        ) as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_object_int_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_int_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_object_int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_,
-    ) -> *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-            __base.__base
-        ) as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__)
-    }
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -910,44 +688,6 @@ pub struct std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_ob
     pub __base:
         std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
 }
-impl
-    Upcast<std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__>
-    for std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    ) -> *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-    {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ )
-    }
-}
-impl
-    Downcast<
-        std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    > for std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-{
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ ) -> *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__{
-        (derived_ptr!(__p, std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__, __base) as *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ )
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_unsigned_long_>
-    for std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    ) -> *mut std___cpp2rust_atomic_object_unsigned_long_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_unsigned_long_)
-    }
-}
-impl
-    Downcast<
-        std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    > for std___cpp2rust_atomic_object_unsigned_long_
-{
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_unsigned_long_ ) -> *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__{
-        (derived_ptr!(__p, std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__, __base.__base) as *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ )
-    }
-}
 impl std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -990,53 +730,6 @@ impl std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
 pub struct std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
     pub __base: std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
 }
-impl Upcast<std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__>
-    for std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-    ) -> *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__>
-    for std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-    ) -> *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-            __base
-        )
-            as *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_S_ptr_>
-    for std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-    ) -> *mut std___cpp2rust_atomic_object_S_ptr_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_S_ptr_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__>
-    for std___cpp2rust_atomic_object_S_ptr_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_S_ptr_,
-    ) -> *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-            __base.__base
-        )
-            as *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__)
-    }
-}
 impl std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1063,53 +756,6 @@ impl std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
     pub __base: std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__>
-    for std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-    ) -> *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__>
-    for std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-    ) -> *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-            __base
-        )
-            as *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_ptr_>
-    for std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-    ) -> *mut std___cpp2rust_atomic_object_int_ptr_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_int_ptr_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__>
-    for std___cpp2rust_atomic_object_int_ptr_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_ptr_,
-    ) -> *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-            __base.__base
-        )
-            as *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__)
-    }
 }
 impl std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1178,53 +824,6 @@ impl std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
     pub __base: std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__,
-}
-impl Upcast<std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__>
-    for std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
-    ) -> *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__>
-    for std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__,
-    ) -> *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
-            __base
-        )
-            as *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_double_>
-    for std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
-    ) -> *mut std___cpp2rust_atomic_object_double_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_double_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__>
-    for std___cpp2rust_atomic_object_double_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_double_,
-    ) -> *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
-            __base.__base
-        )
-            as *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__)
-    }
 }
 impl std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1478,35 +1077,6 @@ impl Default for std___cpp2rust_atomic_object_E_ {
 pub struct std_atomic_bool_ {
     pub __base: std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__,
 }
-impl Upcast<std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__>
-    for std_atomic_bool_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_bool_,
-    ) -> *mut std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__)
-    }
-}
-impl Downcast<std_atomic_bool_>
-    for std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__,
-    ) -> *mut std_atomic_bool_ {
-        (derived_ptr!(__p, std_atomic_bool_, __base) as *mut std_atomic_bool_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_bool_> for std_atomic_bool_ {
-    unsafe fn upcast(__p: *mut std_atomic_bool_) -> *mut std___cpp2rust_atomic_object_bool_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_bool_)
-    }
-}
-impl Downcast<std_atomic_bool_> for std___cpp2rust_atomic_object_bool_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_bool_) -> *mut std_atomic_bool_ {
-        (derived_ptr!(__p, std_atomic_bool_, __base.__base) as *mut std_atomic_bool_)
-    }
-}
 impl std_atomic_bool_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1540,54 +1110,6 @@ impl Default for std_atomic_bool_ {
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_int_ {
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-}
-impl Upcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std_atomic_int_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_int_,
-    ) -> *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Downcast<std_atomic_int_>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std_atomic_int_ {
-        (derived_ptr!(__p, std_atomic_int_, __base) as *mut std_atomic_int_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std_atomic_int_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_int_,
-    ) -> *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
-        (base_ptr!(__p, __base.__base)
-            as *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Downcast<std_atomic_int_>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std_atomic_int_ {
-        (derived_ptr!(__p, std_atomic_int_, __base.__base) as *mut std_atomic_int_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_> for std_atomic_int_ {
-    unsafe fn upcast(__p: *mut std_atomic_int_) -> *mut std___cpp2rust_atomic_object_int_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_atomic_object_int_)
-    }
-}
-impl Downcast<std_atomic_int_> for std___cpp2rust_atomic_object_int_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_int_) -> *mut std_atomic_int_ {
-        (derived_ptr!(__p, std_atomic_int_, __base.__base.__base) as *mut std_atomic_int_)
-    }
 }
 impl std_atomic_int_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1628,60 +1150,6 @@ pub struct std_atomic_unsigned_long_ {
     pub __base:
         std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
 }
-impl
-    Upcast<
-        std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    > for std_atomic_unsigned_long_
-{
-    unsafe fn upcast(__p: *mut std_atomic_unsigned_long_ ) -> *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__{
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ )
-    }
-}
-impl Downcast<std_atomic_unsigned_long_>
-    for std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    ) -> *mut std_atomic_unsigned_long_ {
-        (derived_ptr!(__p, std_atomic_unsigned_long_, __base) as *mut std_atomic_unsigned_long_)
-    }
-}
-impl
-    Upcast<std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__>
-    for std_atomic_unsigned_long_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_unsigned_long_,
-    ) -> *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-    {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__ )
-    }
-}
-impl Downcast<std_atomic_unsigned_long_>
-    for std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__,
-    ) -> *mut std_atomic_unsigned_long_ {
-        (derived_ptr!(__p, std_atomic_unsigned_long_, __base.__base)
-            as *mut std_atomic_unsigned_long_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_unsigned_long_> for std_atomic_unsigned_long_ {
-    unsafe fn upcast(
-        __p: *mut std_atomic_unsigned_long_,
-    ) -> *mut std___cpp2rust_atomic_object_unsigned_long_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_atomic_object_unsigned_long_)
-    }
-}
-impl Downcast<std_atomic_unsigned_long_> for std___cpp2rust_atomic_object_unsigned_long_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_unsigned_long_,
-    ) -> *mut std_atomic_unsigned_long_ {
-        (derived_ptr!(__p, std_atomic_unsigned_long_, __base.__base.__base)
-            as *mut std_atomic_unsigned_long_)
-    }
-}
 impl std_atomic_unsigned_long_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1703,54 +1171,6 @@ impl Default for std_atomic_unsigned_long_ {
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_S_ptr_ {
     pub __base: std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-}
-impl Upcast<std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__>
-    for std_atomic_S_ptr_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_S_ptr_,
-    ) -> *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__)
-    }
-}
-impl Downcast<std_atomic_S_ptr_>
-    for std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_pointer_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-    ) -> *mut std_atomic_S_ptr_ {
-        (derived_ptr!(__p, std_atomic_S_ptr_, __base) as *mut std_atomic_S_ptr_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__>
-    for std_atomic_S_ptr_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_S_ptr_,
-    ) -> *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
-        (base_ptr!(__p, __base.__base)
-            as *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__)
-    }
-}
-impl Downcast<std_atomic_S_ptr_>
-    for std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__,
-    ) -> *mut std_atomic_S_ptr_ {
-        (derived_ptr!(__p, std_atomic_S_ptr_, __base.__base) as *mut std_atomic_S_ptr_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_S_ptr_> for std_atomic_S_ptr_ {
-    unsafe fn upcast(__p: *mut std_atomic_S_ptr_) -> *mut std___cpp2rust_atomic_object_S_ptr_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_atomic_object_S_ptr_)
-    }
-}
-impl Downcast<std_atomic_S_ptr_> for std___cpp2rust_atomic_object_S_ptr_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_S_ptr_) -> *mut std_atomic_S_ptr_ {
-        (derived_ptr!(__p, std_atomic_S_ptr_, __base.__base.__base) as *mut std_atomic_S_ptr_)
-    }
 }
 impl std_atomic_S_ptr_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1786,54 +1206,6 @@ impl Default for std_atomic_S_ptr_ {
 pub struct std_atomic_double_ {
     pub __base: std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
 }
-impl Upcast<std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__>
-    for std_atomic_double_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_double_,
-    ) -> *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__)
-    }
-}
-impl Downcast<std_atomic_double_>
-    for std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__,
-    ) -> *mut std_atomic_double_ {
-        (derived_ptr!(__p, std_atomic_double_, __base) as *mut std_atomic_double_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__>
-    for std_atomic_double_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_double_,
-    ) -> *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
-        (base_ptr!(__p, __base.__base)
-            as *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__)
-    }
-}
-impl Downcast<std_atomic_double_>
-    for std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__,
-    ) -> *mut std_atomic_double_ {
-        (derived_ptr!(__p, std_atomic_double_, __base.__base) as *mut std_atomic_double_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_double_> for std_atomic_double_ {
-    unsafe fn upcast(__p: *mut std_atomic_double_) -> *mut std___cpp2rust_atomic_object_double_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_atomic_object_double_)
-    }
-}
-impl Downcast<std_atomic_double_> for std___cpp2rust_atomic_object_double_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_double_) -> *mut std_atomic_double_ {
-        (derived_ptr!(__p, std_atomic_double_, __base.__base.__base) as *mut std_atomic_double_)
-    }
-}
 impl std_atomic_double_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1859,56 +1231,6 @@ impl Default for std_atomic_double_ {
 pub struct std_atomic_int_ptr_ {
     pub __base: std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
 }
-impl Upcast<std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__>
-    for std_atomic_int_ptr_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_int_ptr_,
-    ) -> *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__)
-    }
-}
-impl Downcast<std_atomic_int_ptr_>
-    for std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-    ) -> *mut std_atomic_int_ptr_ {
-        (derived_ptr!(__p, std_atomic_int_ptr_, __base) as *mut std_atomic_int_ptr_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__>
-    for std_atomic_int_ptr_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_int_ptr_,
-    ) -> *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__ {
-        (base_ptr!(__p, __base.__base)
-            as *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__)
-    }
-}
-impl Downcast<std_atomic_int_ptr_>
-    for std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__,
-    ) -> *mut std_atomic_int_ptr_ {
-        (derived_ptr!(__p, std_atomic_int_ptr_, __base.__base) as *mut std_atomic_int_ptr_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_ptr_> for std_atomic_int_ptr_ {
-    unsafe fn upcast(__p: *mut std_atomic_int_ptr_) -> *mut std___cpp2rust_atomic_object_int_ptr_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_atomic_object_int_ptr_)
-    }
-}
-impl Downcast<std_atomic_int_ptr_> for std___cpp2rust_atomic_object_int_ptr_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_ptr_,
-    ) -> *mut std_atomic_int_ptr_ {
-        (derived_ptr!(__p, std_atomic_int_ptr_, __base.__base.__base) as *mut std_atomic_int_ptr_)
-    }
-}
 impl std_atomic_int_ptr_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -1929,31 +1251,6 @@ impl Default for std_atomic_int_ptr_ {
 pub struct std_atomic_P_ {
     pub __base: std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__,
 }
-impl Upcast<std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__> for std_atomic_P_ {
-    unsafe fn upcast(
-        __p: *mut std_atomic_P_,
-    ) -> *mut std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__)
-    }
-}
-impl Downcast<std_atomic_P_> for std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__,
-    ) -> *mut std_atomic_P_ {
-        (derived_ptr!(__p, std_atomic_P_, __base) as *mut std_atomic_P_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_P_> for std_atomic_P_ {
-    unsafe fn upcast(__p: *mut std_atomic_P_) -> *mut std___cpp2rust_atomic_object_P_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_P_)
-    }
-}
-impl Downcast<std_atomic_P_> for std___cpp2rust_atomic_object_P_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_P_) -> *mut std_atomic_P_ {
-        (derived_ptr!(__p, std_atomic_P_, __base.__base) as *mut std_atomic_P_)
-    }
-}
 impl std_atomic_P_ {
     pub unsafe fn constructor_2(this: *mut Self, mut value: P) {
         std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__::constructor_2_1(
@@ -1968,31 +1265,6 @@ impl std_atomic_P_ {
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_atomic_E_ {
     pub __base: std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__,
-}
-impl Upcast<std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__> for std_atomic_E_ {
-    unsafe fn upcast(
-        __p: *mut std_atomic_E_,
-    ) -> *mut std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__)
-    }
-}
-impl Downcast<std_atomic_E_> for std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__,
-    ) -> *mut std_atomic_E_ {
-        (derived_ptr!(__p, std_atomic_E_, __base) as *mut std_atomic_E_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_E_> for std_atomic_E_ {
-    unsafe fn upcast(__p: *mut std_atomic_E_) -> *mut std___cpp2rust_atomic_object_E_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_E_)
-    }
-}
-impl Downcast<std_atomic_E_> for std___cpp2rust_atomic_object_E_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_E_) -> *mut std_atomic_E_ {
-        (derived_ptr!(__p, std_atomic_E_, __base.__base) as *mut std_atomic_E_)
-    }
 }
 impl std_atomic_E_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -2303,16 +1575,6 @@ impl std___control_block {
         __f(this, __a0)
     }
 }
-impl Polymorphic for std___control_block {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___control_block) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
@@ -2456,29 +1718,6 @@ impl std___pointer_block_std_atomic_int__ {
                 __base
             ) as *mut std___control_block),
         ))
-    }
-}
-impl Upcast<std___control_block> for std___pointer_block_std_atomic_int__ {
-    unsafe fn upcast(__p: *mut std___pointer_block_std_atomic_int__) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___pointer_block_std_atomic_int__> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___pointer_block_std_atomic_int__ {
-        (derived_ptr!(__p, std___pointer_block_std_atomic_int__, __base)
-            as *mut std___pointer_block_std_atomic_int__)
-    }
-}
-impl Polymorphic for std___pointer_block_std_atomic_int__ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___pointer_block_std_atomic_int__,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___pointer_block_std_atomic_int__ {

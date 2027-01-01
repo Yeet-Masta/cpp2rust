@@ -1044,10 +1044,6 @@ impl std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_al
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ , pub element : std_ranges_ref_view_std_vector_int__std_allocator_int___ , }
-impl Upcast<std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
-impl Downcast<std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn downcast(__p: *mut std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____, __base) as *mut std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_2_  { (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_ ) } }
-impl Downcast<std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_2_ { unsafe fn downcast(__p: *mut std___cpp2rust_tuple_elements_2_ ) -> *mut std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____, __base.__base) as *mut std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
 impl std___cpp2rust_tuple_elements_0__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { }
 impl std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ {
     pub unsafe fn constructor_2_1(
@@ -1071,16 +1067,6 @@ pub struct std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char_
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: std_ranges_ref_view_std_vector_char__std_allocator_char___,
 }
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_2_ { unsafe fn downcast(__p: *mut std___cpp2rust_tuple_elements_2_ ) -> *mut std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____, __base) as *mut std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
 impl std___cpp2rust_tuple_elements_1__std_ranges_ref_view_std_vector_char__std_allocator_char____ {}
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1109,10 +1095,6 @@ Constructor::construct((&raw mut (*this).element), ((first ).bind_rvalue(),)) ;
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub __base : std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , pub element : RandomAccessIterator<i32> , }
-impl Upcast<std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) } }
-impl Downcast<std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { unsafe fn downcast(__p: *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____, __base) as *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) } }
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_2_  { (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_ ) } }
-impl Downcast<std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_2_ { unsafe fn downcast(__p: *mut std___cpp2rust_tuple_elements_2_ ) -> *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____, __base.__base) as *mut std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) } }
 impl std___cpp2rust_tuple_elements_0____gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1(&raw mut (*this).__base) ;
 (&raw mut (*this).element).write(RandomAccessIterator::default() ); } }
 impl std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , first: RvalueRef<RandomAccessIterator<libc::c_char> >, ) { let first = (first.as_ptr() as *mut RandomAccessIterator<libc::c_char> ); (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); Constructor::construct((&raw mut (*this).element), ((first ).bind_rvalue(),)) ;
@@ -1127,8 +1109,6 @@ pub struct std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: RandomAccessIterator<libc::c_char>,
 }
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) -> *mut std___cpp2rust_tuple_elements_2_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_ ) } }
-impl Downcast<std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____> for std___cpp2rust_tuple_elements_2_ { unsafe fn downcast(__p: *mut std___cpp2rust_tuple_elements_2_ ) -> *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____, __base) as *mut std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ ) } }
 impl std___cpp2rust_tuple_elements_1____gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std___cpp2rust_tuple_elements_2_ >::default() ); (&raw mut (*this).element).write(RandomAccessIterator::default() ); } }
 impl std___cpp2rust_tuple_elements_0__int_ref__char_ref_ {
     pub unsafe fn constructor_2_1(
@@ -1156,50 +1136,6 @@ pub struct std___cpp2rust_tuple_elements_0__int_ref__char_ref_ {
     pub __base: std___cpp2rust_tuple_elements_1__char_ref_,
     pub element: *mut i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__char_ref_>
-    for std___cpp2rust_tuple_elements_0__int_ref__char_ref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__char_ref_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__char_ref_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_ref__char_ref_>
-    for std___cpp2rust_tuple_elements_1__char_ref_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__char_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_ref__char_ref_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__int_ref__char_ref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_ref__char_ref_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_ref__char_ref_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_ref__char_ref_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int_ref__char_ref_ {}
 impl std___cpp2rust_tuple_elements_1__char_ref_ {
     pub unsafe fn constructor_2_1(
@@ -1220,21 +1156,6 @@ impl std___cpp2rust_tuple_elements_1__char_ref_ {
 pub struct std___cpp2rust_tuple_elements_1__char_ref_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: *mut libc::c_char,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__char_ref_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__char_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__char_ref_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__char_ref_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__char_ref_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__char_ref_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__char_ref_ {}
 impl std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_ {
@@ -1263,50 +1184,6 @@ pub struct std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_ {
     pub __base: std___cpp2rust_tuple_elements_1__unsigned_long_,
     pub element: u64,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__unsigned_long_>
-    for std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__unsigned_long_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__unsigned_long_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_>
-    for std___cpp2rust_tuple_elements_1__unsigned_long_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__unsigned_long_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__unsigned_long__unsigned_long_ {}
 impl std___cpp2rust_tuple_elements_1__unsigned_long_ {
     pub unsafe fn constructor_2_1(
@@ -1327,23 +1204,6 @@ impl std___cpp2rust_tuple_elements_1__unsigned_long_ {
 pub struct std___cpp2rust_tuple_elements_1__unsigned_long_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: u64,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__unsigned_long_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__unsigned_long_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__unsigned_long_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__unsigned_long_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__unsigned_long_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__unsigned_long_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__unsigned_long_ {}
 impl std___cpp2rust_tuple_elements_0__long__int_ref_ {
@@ -1372,45 +1232,6 @@ pub struct std___cpp2rust_tuple_elements_0__long__int_ref_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_ref_,
     pub element: i64,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__int_ref_>
-    for std___cpp2rust_tuple_elements_0__long__int_ref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__long__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ref_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__int_ref_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__long__int_ref_>
-    for std___cpp2rust_tuple_elements_1__int_ref_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__long__int_ref_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__long__int_ref_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__long__int_ref_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__long__int_ref_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__long__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__long__int_ref_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__long__int_ref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__long__int_ref_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__long__int_ref_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__long__int_ref_ {}
 impl std___cpp2rust_tuple_elements_1__int_ref_ {
     pub unsafe fn constructor_2_1(
@@ -1431,21 +1252,6 @@ impl std___cpp2rust_tuple_elements_1__int_ref_ {
 pub struct std___cpp2rust_tuple_elements_1__int_ref_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: *mut i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__int_ref_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__int_ref_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ref_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__int_ref_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__int_ref_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__int_ref_ {}
 impl std___cpp2rust_tuple_elements_0__int_ref__int_ref_ {
@@ -1474,50 +1280,6 @@ pub struct std___cpp2rust_tuple_elements_0__int_ref__int_ref_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_ref_,
     pub element: *mut i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__int_ref_>
-    for std___cpp2rust_tuple_elements_0__int_ref__int_ref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ref_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__int_ref_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_ref__int_ref_>
-    for std___cpp2rust_tuple_elements_1__int_ref_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_ref__int_ref_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__int_ref__int_ref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_ref__int_ref_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_ref__int_ref_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_ref__int_ref_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int_ref__int_ref_ {}
 impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
     pub unsafe fn constructor_2_1(
@@ -1543,50 +1305,6 @@ impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
 pub struct std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
     pub __base: std___cpp2rust_tuple_elements_1__char_refref_,
     pub element: *mut i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1__char_refref_>
-    for std___cpp2rust_tuple_elements_0__int_refref__char_refref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__char_refref_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__char_refref_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_refref__char_refref_>
-    for std___cpp2rust_tuple_elements_1__char_refref_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__char_refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_refref__char_refref_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__int_refref__char_refref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_refref__char_refref_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_refref__char_refref_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_refref__char_refref_)
-    }
 }
 impl std___cpp2rust_tuple_elements_0__int_refref__char_refref_ {
     pub unsafe fn constructor_7(
@@ -1619,21 +1337,6 @@ impl std___cpp2rust_tuple_elements_1__char_refref_ {
 pub struct std___cpp2rust_tuple_elements_1__char_refref_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: *mut libc::c_char,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__char_refref_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__char_refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__char_refref_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__char_refref_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__char_refref_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__char_refref_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__char_refref_ {
     pub unsafe fn constructor_7(
@@ -3998,8 +3701,6 @@ impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_r
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub __base : std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ , _M_begin : *const u64 , _M_end : *const u64 , _M_size : std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized___Size_unsigned_long__false_ , }
-impl Upcast<std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__> for std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { unsafe fn upcast(__p: *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ ) -> *mut std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ ) } }
-impl Downcast<std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_> for std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ ) -> *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_  { (derived_ptr!(__p, std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_, __base) as *mut std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ ) } }
 impl std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized__ >::default() ); (&raw mut (*this)._M_begin).write(std::ptr::null() ); (&raw mut (*this)._M_end).write(std::ptr::null() ); std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized___Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
 } pub unsafe fn begin_8 ( this: LvalueRef<Const<Self>> , ) -> *const u64 { let this = (this.as_ptr() as *const std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ ); return ( * this ) . _M_begin ;
 } pub unsafe fn end ( this: LvalueRef<Const<Self>> , ) -> *const u64 { let this = (this.as_ptr() as *const std_ranges_subrange_const_unsigned_long_ptr__const_unsigned_long_ptr__std_ranges_subrange_kind_sized_ ); return ( * this ) . _M_end ;
@@ -4027,8 +3728,6 @@ impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int____
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { pub __base : std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ , _M_begin : RandomAccessIterator<i32> , _M_end : RandomAccessIterator<i32> , _M_size : std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_ , }
-impl Upcast<std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__> for std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { unsafe fn upcast(__p: *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ) -> *mut std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ ) } }
-impl Downcast<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_> for std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ ) -> *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_  { (derived_ptr!(__p, std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_, __base) as *mut std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ) } }
 impl std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized__ >::default() ); (&raw mut (*this)._M_begin).write(RandomAccessIterator::default() ); (&raw mut (*this)._M_end).write(RandomAccessIterator::default() ); std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_::constructor_1(&raw mut (*this)._M_size, 0_u64 ) ;
 } pub unsafe fn begin_8 ( this: LvalueRef<Const<Self>> , __return: *mut RandomAccessIterator<i32> , ) { let this = (this.as_ptr() as *const std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ ); Constructor::construct((__return), ((& ( * this ) . _M_begin ).bind_lvalue_const(),)) ;
 return ;
@@ -4185,26 +3884,6 @@ pub static mut adjacent_find_146: libcc2rs::LazyStatic<std_ranges___adjacent_fin
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_empty_view_std_tuple___ {
     pub __base: std_ranges_view_interface_std_ranges_empty_view_std_tuple____,
-}
-impl Upcast<std_ranges_view_interface_std_ranges_empty_view_std_tuple____>
-    for std_ranges_empty_view_std_tuple___
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_empty_view_std_tuple___,
-    ) -> *mut std_ranges_view_interface_std_ranges_empty_view_std_tuple____ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_view_interface_std_ranges_empty_view_std_tuple____)
-    }
-}
-impl Downcast<std_ranges_empty_view_std_tuple___>
-    for std_ranges_view_interface_std_ranges_empty_view_std_tuple____
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_view_interface_std_ranges_empty_view_std_tuple____,
-    ) -> *mut std_ranges_empty_view_std_tuple___ {
-        (derived_ptr!(__p, std_ranges_empty_view_std_tuple___, __base)
-            as *mut std_ranges_empty_view_std_tuple___)
-    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -4379,26 +4058,6 @@ pub struct std_ranges_single_view_std_tuple___ {
     pub __base: std_ranges_view_interface_std_ranges_single_view_std_tuple____,
     _M_value: std_ranges___detail___box_std_tuple___,
 }
-impl Upcast<std_ranges_view_interface_std_ranges_single_view_std_tuple____>
-    for std_ranges_single_view_std_tuple___
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_single_view_std_tuple___,
-    ) -> *mut std_ranges_view_interface_std_ranges_single_view_std_tuple____ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_view_interface_std_ranges_single_view_std_tuple____)
-    }
-}
-impl Downcast<std_ranges_single_view_std_tuple___>
-    for std_ranges_view_interface_std_ranges_single_view_std_tuple____
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_view_interface_std_ranges_single_view_std_tuple____,
-    ) -> *mut std_ranges_single_view_std_tuple___ {
-        (derived_ptr!(__p, std_ranges_single_view_std_tuple___, __base)
-            as *mut std_ranges_single_view_std_tuple___)
-    }
-}
 impl std_ranges_single_view_std_tuple___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -4489,8 +4148,6 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__ , pub _M_arg : i32 , }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__> for std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ { unsafe fn upcast(__p: *mut std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__  { (base_ptr!(__p, __base) as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__ ) } }
-impl Downcast<std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_> for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__ { unsafe fn downcast(__p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int__ ) -> *mut std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_  { (derived_ptr!(__p, std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_, __base) as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ ) } }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Chunk__int_ {
     pub unsafe fn operator_call_2_class_std_vector_int__ref(
         this: LvalueRef<Const<Self>>,
@@ -4522,8 +4179,6 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__ , pub _M_arg : i32 , }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__> for std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ { unsafe fn upcast(__p: *mut std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__  { (base_ptr!(__p, __base) as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__ ) } }
-impl Downcast<std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_> for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__ { unsafe fn downcast(__p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int__ ) -> *mut std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_  { (derived_ptr!(__p, std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_, __base) as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ ) } }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Slide__int_ {
     pub unsafe fn operator_call_2_class_std_vector_int__ref(
         this: LvalueRef<Const<Self>>,
@@ -4555,8 +4210,6 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__ , pub _M_arg : i32 , }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__> for std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ { unsafe fn upcast(__p: *mut std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__  { (base_ptr!(__p, __base) as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__ ) } }
-impl Downcast<std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_> for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__ { unsafe fn downcast(__p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int__ ) -> *mut std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_  { (derived_ptr!(__p, std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_, __base) as *mut std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ ) } }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__Stride__int_ {
     pub unsafe fn operator_call_2_class_std_vector_int__ref(
         this: LvalueRef<Const<Self>>,
@@ -4582,8 +4235,6 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_r
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ , pub _M_arg : FnPtr<fn(i32 ,i32 ,) -> bool > , }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___> for std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { unsafe fn upcast(__p: *mut std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___  { (base_ptr!(__p, __base) as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ ) } }
-impl Downcast<std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__> for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ { unsafe fn downcast(__p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33___ ) -> *mut std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__  { (derived_ptr!(__p, std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__, __base) as *mut std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ ) } }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ { pub unsafe fn operator_call_2_class_std_vector_int__ref ( this: LvalueRef<Const<Self>> , __return: *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ , r_: LvalueRef<CxxVector<i32> >, ) { let this = (this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__ChunkBy___lambda_at_ranges_views_cxx23_cpp_63_33__ ); let r_ = (r_.as_ptr() as *mut CxxVector<i32> ); { temporary!(__tmp_6: std_ranges_views__ChunkBy = ZeroInitialization::zero_init());std_ranges_views__ChunkBy :: operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_63_33__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = <std_ranges_views__ChunkBy >::default() ) ) ) ) , __return , LvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
 return ;
 ;
@@ -4595,8 +4246,6 @@ impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2__
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub __base : std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ , pub _M_arg : FnPtr<fn(i32 ,i32 ,) -> i32 > , }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___> for std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { unsafe fn upcast(__p: *mut std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___  { (base_ptr!(__p, __base) as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ ) } }
-impl Downcast<std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__> for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ { unsafe fn downcast(__p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24___ ) -> *mut std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__  { (derived_ptr!(__p, std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__, __base) as *mut std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ ) } }
 impl std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ { pub unsafe fn operator_call_2_class_std_vector_int__ref ( this: LvalueRef<Const<Self>> , r_: LvalueRef<CxxVector<i32> >, ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { let this = (this.as_ptr() as *const std_ranges_views___adaptor__Partial_std_ranges_views__AdjacentTransform_2____lambda_at_ranges_views_cxx23_cpp_82_24__ ); let r_ = (r_.as_ptr() as *mut CxxVector<i32> ); return { temporary!(__tmp_7: std_ranges_views__AdjacentTransform_2_ = ZeroInitialization::zero_init());std_ranges_views__AdjacentTransform_2_ :: operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_82_24__ref ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = <std_ranges_views__AdjacentTransform_2_ >::default() ) ) ) ) , LvalueRef ::bind ( r_ ) , LvalueRef ::bind ( & ( * this ) . _M_arg ) , ) } ;
 } }
 #[repr(C)]
@@ -4910,29 +4559,6 @@ pub struct std_ranges_ref_view_std_vector_int__std_allocator_int___ {
     pub __base: std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____,
     _M_r: *mut CxxVector<i32>,
 }
-impl Upcast<std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____>
-    for std_ranges_ref_view_std_vector_int__std_allocator_int___
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_ref_view_std_vector_int__std_allocator_int___,
-    ) -> *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____
-    {
-        (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____ )
-    }
-}
-impl Downcast<std_ranges_ref_view_std_vector_int__std_allocator_int___>
-    for std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_int__std_allocator_int____,
-    ) -> *mut std_ranges_ref_view_std_vector_int__std_allocator_int___ {
-        (derived_ptr!(
-            __p,
-            std_ranges_ref_view_std_vector_int__std_allocator_int___,
-            __base
-        ) as *mut std_ranges_ref_view_std_vector_int__std_allocator_int___)
-    }
-}
 impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>, __return: *mut RandomAccessIterator<i32>) {
         let this =
@@ -4979,29 +4605,6 @@ pub struct std_ranges_ref_view_std_vector_char__std_allocator_char___ {
     pub __base:
         std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____,
     _M_r: *mut CxxVector<libc::c_char>,
-}
-impl Upcast<std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____>
-    for std_ranges_ref_view_std_vector_char__std_allocator_char___
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_ref_view_std_vector_char__std_allocator_char___,
-    ) -> *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____
-    {
-        (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____ )
-    }
-}
-impl Downcast<std_ranges_ref_view_std_vector_char__std_allocator_char___>
-    for std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_view_interface_std_ranges_ref_view_std_vector_char__std_allocator_char____,
-    ) -> *mut std_ranges_ref_view_std_vector_char__std_allocator_char___ {
-        (derived_ptr!(
-            __p,
-            std_ranges_ref_view_std_vector_char__std_allocator_char___,
-            __base
-        ) as *mut std_ranges_ref_view_std_vector_char__std_allocator_char___)
-    }
 }
 impl std_ranges_ref_view_std_vector_char__std_allocator_char___ {
     pub unsafe fn begin(
@@ -5064,28 +4667,6 @@ pub struct std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
         std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____,
     _M_r: *const CxxVector<i32>,
 }
-impl
-    Upcast<
-        std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____,
-    > for std_ranges_ref_view_const_std_vector_int__std_allocator_int___
-{
-    unsafe fn upcast(__p: *mut std_ranges_ref_view_const_std_vector_int__std_allocator_int___ ) -> *mut std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____{
-        (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____ )
-    }
-}
-impl Downcast<std_ranges_ref_view_const_std_vector_int__std_allocator_int___>
-    for std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_view_interface_std_ranges_ref_view_const_std_vector_int__std_allocator_int____,
-    ) -> *mut std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
-        (derived_ptr!(
-            __p,
-            std_ranges_ref_view_const_std_vector_int__std_allocator_int___,
-            __base
-        ) as *mut std_ranges_ref_view_const_std_vector_int__std_allocator_int___)
-    }
-}
 impl std_ranges_ref_view_const_std_vector_int__std_allocator_int___ {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>, __return: *mut RandomAccessIterator<i32>) {
         let this = (this.as_ptr()
@@ -5117,25 +4698,6 @@ pub static mut _S_has_simple_call_op_162: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__All {
     pub __base: std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__All_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__All_>
-    for std_ranges_views__All
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__All,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__All_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__All_)
-    }
-}
-impl Downcast<std_ranges_views__All>
-    for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__All_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__All_,
-    ) -> *mut std_ranges_views__All {
-        (derived_ptr!(__p, std_ranges_views__All, __base) as *mut std_ranges_views__All)
-    }
 }
 impl std_ranges_views__All {
     pub unsafe fn _S_noexcept_1_class_std_vector_int__ref() -> bool {
@@ -5297,25 +4859,6 @@ pub static mut _S_arity_168: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::n
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__Take {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_>
-    for std_ranges_views__Take
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__Take,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_)
-    }
-}
-impl Downcast<std_ranges_views__Take>
-    for std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_,
-    ) -> *mut std_ranges_views__Take {
-        (derived_ptr!(__p, std_ranges_views__Take, __base) as *mut std_ranges_views__Take)
-    }
 }
 impl std_ranges_views__Take {
     pub unsafe fn operator_call_1_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______long ( this: LvalueRef<Const<Self>> , r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >, mut n_ : i64 , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_{
@@ -5844,8 +5387,6 @@ pub unsafe fn iter_move_187(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub __base : std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , pub _M_current : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , }
-impl Upcast<std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { unsafe fn upcast(__p: *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ) -> *mut std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (base_ptr!(__p, __base) as *mut std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
-impl Downcast<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_> for std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn downcast(__p: *mut std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  { (derived_ptr!(__p, std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_, __base) as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ) } }
 impl std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub unsafe fn constructor_1(this: *mut Self, mut current_: std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , ) { (&raw mut (*this).__base).write(<std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() ); (&raw mut (*this)._M_current).write(current_ .clone() ); } pub unsafe fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges___detail___zip_view_iter_cat_true__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() ); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1_1(&raw mut (*this)._M_current) ;
 } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
@@ -5889,8 +5430,6 @@ pub unsafe fn operator_cmp_188(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { pub __base : std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , pub _M_current : std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____ , }
-impl Upcast<std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { unsafe fn upcast(__p: *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ) -> *mut std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (base_ptr!(__p, __base) as *mut std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
-impl Downcast<std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_> for std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn downcast(__p: *mut std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  { (derived_ptr!(__p, std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_, __base) as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ) } }
 impl std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { pub unsafe fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges___detail___zip_view_iter_cat_false__std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >::default() ); std_tuple___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_char_ptr__std_vector_char__std_allocator_char____::constructor_1_1(&raw mut (*this)._M_current) ;
 } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_tuple_int_ref__char_ref_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ); let mut f_ : FnPtr<Generic> = lambda! ( Generic , { } , | i_: LvalueRef<Const<RandomAccessIterator<i32> >>, | -> LvalueRef<i32 > { let i_ = (i_.as_ptr() as *const RandomAccessIterator<i32> ); return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((i_ ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) ;
@@ -5916,8 +5455,6 @@ impl IteratorTraits for std_ranges_zip_view_std_ranges_ref_view_std_vector_int__
     MoveAssignable,
 )]
 pub struct std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ , _M_views : std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
-impl Upcast<std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____> for std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ ) } }
-impl Downcast<std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ ) -> *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____, __base) as *mut std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
 impl std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2(this: *mut Self, mut views__0: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut views__1: std_ranges_ref_view_std_vector_char__std_allocator_char___ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ >::default() ); std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_3_1(&raw mut (*this)._M_views, RvalueRef::bind(& mut views__0 ), RvalueRef::bind(& mut views__1 )) ;
 } pub unsafe fn begin_4 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this = (this.as_ptr() as *const std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { let mut __v: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = ZeroInitialization::zero_init(); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_1(&raw mut __v, __tuple_transform_174 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( & ( * this ) . _M_views ) , ) ) ;
 __v } ;
@@ -6010,8 +5547,6 @@ pub unsafe fn operator_eq_190(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { pub __base : std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ , _M_parent : *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , _M_inner : std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , }
-impl Upcast<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_> for std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { unsafe fn upcast(__p: *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ) -> *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_  { (base_ptr!(__p, __base) as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ ) } }
-impl Downcast<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_> for std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ { unsafe fn downcast(__p: *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ ) -> *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  { (derived_ptr!(__p, std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_, __base) as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ) } }
 impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { unsafe fn constructor_1(this: *mut Self, parent_: LvalueRef<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ >, mut inner_: std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , ) { let parent_ = (parent_.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ >::default() ); (&raw mut (*this)._M_parent).write((parent_ ) ); (&raw mut (*this)._M_inner).write(inner_ .clone() ); } pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_false_ >::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null_mut() ); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_2(&raw mut (*this)._M_inner) ;
 } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = (this.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ ); return { temporary!(__tmp_35: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_35 = lambda! ( Generic , { let this_ : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ = this ;
 } , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> i32 { let iters__0 = (iters__0.as_ptr() as *const RandomAccessIterator<i32> ); let iters__1 = (iters__1.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return __invoke_31 ( LvalueRef ::bind ( & mut ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ :: operator_deref_12 ( LvalueRef::bind(&raw mut ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *mut FnPtr<fn(i32 ,libc::c_char ,) -> i32 > ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) , ) ;
@@ -6027,8 +5562,6 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub __base : std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ , _M_parent : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , _M_inner : std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ , }
-impl Upcast<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_> for std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { unsafe fn upcast(__p: *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ) -> *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_  { (base_ptr!(__p, __base) as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ ) } }
-impl Downcast<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_> for std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ { unsafe fn downcast(__p: *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ ) -> *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  { (derived_ptr!(__p, std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_, __base) as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ) } }
 impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { pub unsafe fn constructor_2(this: *mut Self, ) { (&raw mut (*this).__base).write(<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char______iter_cat_true_ >::default() ); (&raw mut (*this)._M_parent).write(std::ptr::null() ); std_ranges_zip_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_2(&raw mut (*this)._M_inner) ;
 } pub unsafe fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = (this.as_ptr() as *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ ); return { temporary!(__tmp_36: FnPtr<Generic> = ZeroInitialization::zero_init());( { temporary!(__tmp_36 = lambda! ( Generic , { let this_ : *const std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ = this ;
 } , | iters__0: LvalueRef<Const<RandomAccessIterator<i32> >>, iters__1: LvalueRef<Const<RandomAccessIterator<libc::c_char> >>, | -> i32 { let iters__0 = (iters__0.as_ptr() as *const RandomAccessIterator<i32> ); let iters__1 = (iters__1.as_ptr() as *const RandomAccessIterator<libc::c_char> ); return __invoke_38 ( LvalueRef ::bind ( & ( * ((std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ :: operator_deref_13 ( LvalueRef::bind(&raw const ( * ( * this_ ) . _M_parent ) . _M_fun ) , ) ).as_ptr() as *const FnPtr<fn(i32 ,libc::c_char ,) -> i32 > ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__0 ).bind_lvalue_const())).as_ptr() as *mut i32 ) ) ) , LvalueRef ::bind ( & mut ( * ((Indirection::indirection((iters__1 ).bind_lvalue_const())).as_ptr() as *mut libc::c_char ) ) ) , ) ;
@@ -6042,8 +5575,6 @@ impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 pub struct std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ , _M_fun : std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__ , _M_zip : std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
-impl Upcast<std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____> for std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ ) } }
-impl Downcast<std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ ) -> *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____, __base) as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
 impl std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub unsafe fn constructor_2(this: *mut Self, mut fun_: FnPtr<fn(i32 ,libc::c_char ,) -> i32 > , mut views__1: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut views__2: std_ranges_ref_view_std_vector_char__std_allocator_char___ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ >::default() ); std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_73_34__::constructor_3(&raw mut (*this)._M_fun, RvalueRef::bind(& mut fun_ )) ;
 std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_2(&raw mut (*this)._M_zip, views__1 , views__2 ) ;
 } pub unsafe fn begin_3 ( this: LvalueRef<Self> , ) -> std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { let mut __v: std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_zip_transform_view__lambda_at_ranges_views_cxx23_cpp_73_34___std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_zip_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::begin_4 ( LvalueRef::bind(&raw const ( * this ) . _M_zip ) , ) ) ;
@@ -6348,8 +5879,6 @@ struct std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2____as_se
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ { pub __base : std_ranges_view_interface_std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2__ , pub _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , }
-impl Upcast<std_ranges_view_interface_std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2__> for std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ { unsafe fn upcast(__p: *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ ) -> *mut std_ranges_view_interface_std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2__  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2__ ) } }
-impl Downcast<std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_> for std_ranges_view_interface_std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2__ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2__ ) -> *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_  { (derived_ptr!(__p, std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_, __base) as *mut std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ ) } }
 impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ {
     pub unsafe fn constructor_2(
         this: *mut Self,
@@ -6397,26 +5926,6 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__Adjacent_2_ {
     pub __base: std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Adjacent_2__,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Adjacent_2__>
-    for std_ranges_views__Adjacent_2_
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__Adjacent_2_,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Adjacent_2__ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Adjacent_2__)
-    }
-}
-impl Downcast<std_ranges_views__Adjacent_2_>
-    for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Adjacent_2__
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Adjacent_2__,
-    ) -> *mut std_ranges_views__Adjacent_2_ {
-        (derived_ptr!(__p, std_ranges_views__Adjacent_2_, __base)
-            as *mut std_ranges_views__Adjacent_2_)
-    }
 }
 impl std_ranges_views__Adjacent_2_ {
     pub unsafe fn operator_call_1_class_std_vector_int__ref(
@@ -6526,8 +6035,6 @@ impl IteratorTraits for std_ranges_adjacent_transform_view_std_ranges_ref_view_s
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { pub __base : std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ , _M_fun : std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__ , _M_inner : std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_ , }
-impl Upcast<std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__> for std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { unsafe fn upcast(__p: *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ ) -> *mut std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ ) } }
-impl Downcast<std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_> for std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ ) -> *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_  { (derived_ptr!(__p, std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_, __base) as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ ) } }
 impl std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ { pub unsafe fn constructor_2(this: *mut Self, mut base_: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut fun_: FnPtr<fn(i32 ,i32 ,) -> i32 > , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2__ >::default() ); std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_82_24__::constructor_3(&raw mut (*this)._M_fun, RvalueRef::bind(& mut fun_ )) ;
 std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::constructor_2(&raw mut (*this)._M_inner, base_ ) ;
 } pub unsafe fn begin_3 ( this: LvalueRef<Self> , ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_ { let this = (this.as_ptr() as *mut std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_ ); return { let mut __v: std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_  = ZeroInitialization::zero_init(); std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_views_cxx23_cpp_82_24___2___Iterator_false_::constructor_1(&raw mut __v, LvalueRef::bind(& mut ( * this ) ), std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____2_::begin_4 ( LvalueRef::bind(&raw const ( * this ) . _M_inner ) , ) ) ;
@@ -6545,25 +6052,6 @@ pub static mut _S_has_simple_extra_args_203: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__AdjacentTransform_2_ {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__>
-    for std_ranges_views__AdjacentTransform_2_
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__AdjacentTransform_2_,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__ {
-        (base_ptr!(__p, __base) as *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__ )
-    }
-}
-impl Downcast<std_ranges_views__AdjacentTransform_2_>
-    for std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__AdjacentTransform_2__,
-    ) -> *mut std_ranges_views__AdjacentTransform_2_ {
-        (derived_ptr!(__p, std_ranges_views__AdjacentTransform_2_, __base)
-            as *mut std_ranges_views__AdjacentTransform_2_)
-    }
 }
 impl std_ranges_views__AdjacentTransform_2_ {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_82_24__ref ( this: LvalueRef<Const<Self>> , r_: LvalueRef<CxxVector<i32> >, f_: LvalueRef<Const<FnPtr<fn(i32 ,i32 ,) -> i32 > >>, ) -> std_ranges_adjacent_transform_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_82_24___2_{
@@ -6774,8 +6262,6 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { pub __base : std_ranges_view_interface_std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ , _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , _M_n : i64 , }
-impl Upcast<std_ranges_view_interface_std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____> for std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn upcast(__p: *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) -> *mut std_ranges_view_interface_std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) } }
-impl Downcast<std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____> for std_ranges_view_interface_std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) -> *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  { (derived_ptr!(__p, std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____, __base) as *mut std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) } }
 impl std_ranges_chunk_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
     pub unsafe fn constructor_1(
         this: *mut Self,
@@ -6832,25 +6318,6 @@ pub static mut _S_has_simple_extra_args_209: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__Chunk {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_>
-    for std_ranges_views__Chunk
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__Chunk,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_)
-    }
-}
-impl Downcast<std_ranges_views__Chunk>
-    for std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Chunk_,
-    ) -> *mut std_ranges_views__Chunk {
-        (derived_ptr!(__p, std_ranges_views__Chunk, __base) as *mut std_ranges_views__Chunk)
-    }
 }
 impl std_ranges_views__Chunk {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_long(
@@ -7098,8 +6565,6 @@ impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int_____Sentinel {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { pub __base : std_ranges_view_interface_std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ , _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , _M_n : i64 , _M_cached_begin : std_ranges___detail__Absent_std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int______0_ , _M_cached_end : std_ranges___detail__Absent_std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int______1_ , }
-impl Upcast<std_ranges_view_interface_std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____> for std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn upcast(__p: *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) -> *mut std_ranges_view_interface_std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) } }
-impl Downcast<std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____> for std_ranges_view_interface_std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) -> *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  { (derived_ptr!(__p, std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____, __base) as *mut std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) } }
 impl std_ranges_slide_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
     pub unsafe fn constructor_1(
         this: *mut Self,
@@ -7163,25 +6628,6 @@ pub static mut _S_has_simple_extra_args_218: libcc2rs::LazyStatic<bool> =
 pub struct std_ranges_views__Slide {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_,
 }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_>
-    for std_ranges_views__Slide
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__Slide,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_)
-    }
-}
-impl Downcast<std_ranges_views__Slide>
-    for std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Slide_,
-    ) -> *mut std_ranges_views__Slide {
-        (derived_ptr!(__p, std_ranges_views__Slide, __base) as *mut std_ranges_views__Slide)
-    }
-}
 impl std_ranges_views__Slide {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_long(
         this: LvalueRef<Const<Self>>,
@@ -7238,8 +6684,6 @@ impl IteratorTraits for std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_
 #[derive(Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ { pub __base : std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___ , pub _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , _M_pred : std_ranges___detail___box__lambda_at_ranges_views_cxx23_cpp_63_33__ , _M_cached_begin : std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____ , }
-impl Upcast<std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___> for std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ { unsafe fn upcast(__p: *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ) -> *mut std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___ ) } }
-impl Downcast<std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__> for std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33___ ) -> *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__  { (derived_ptr!(__p, std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__, __base) as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ) } }
 impl std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ { unsafe fn _M_find_next ( this: LvalueRef<Self> , __return: *mut RandomAccessIterator<i32> , current_ : ParameterObject<RandomAccessIterator<i32> > , ) { let current_ = (current_.as_ptr() as *mut RandomAccessIterator<i32> ); let this = (this.as_ptr() as *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ ); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
 { } } let mut pred_ : FnPtr<Generic> = lambda! ( Generic , { let this_ : *mut std_ranges_chunk_by_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_views_cxx23_cpp_63_33__ = this ;
@@ -7277,25 +6721,6 @@ pub static mut _S_has_simple_extra_args_222: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__ChunkBy {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_>
-    for std_ranges_views__ChunkBy
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__ChunkBy,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_)
-    }
-}
-impl Downcast<std_ranges_views__ChunkBy>
-    for std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__ChunkBy_,
-    ) -> *mut std_ranges_views__ChunkBy {
-        (derived_ptr!(__p, std_ranges_views__ChunkBy, __base) as *mut std_ranges_views__ChunkBy)
-    }
 }
 impl std_ranges_views__ChunkBy {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_const_class__lambda_at_ranges_views_cxx23_cpp_63_33__ref(
@@ -7396,25 +6821,6 @@ pub struct std_ranges_repeat_view_int__int_ {
     pub __base: std_ranges_view_interface_std_ranges_repeat_view_int__int__,
     _M_value: std_ranges___detail___box_int_,
     _M_bound: i32,
-}
-impl Upcast<std_ranges_view_interface_std_ranges_repeat_view_int__int__>
-    for std_ranges_repeat_view_int__int_
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_repeat_view_int__int_,
-    ) -> *mut std_ranges_view_interface_std_ranges_repeat_view_int__int__ {
-        (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_repeat_view_int__int__)
-    }
-}
-impl Downcast<std_ranges_repeat_view_int__int_>
-    for std_ranges_view_interface_std_ranges_repeat_view_int__int__
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_view_interface_std_ranges_repeat_view_int__int__,
-    ) -> *mut std_ranges_repeat_view_int__int_ {
-        (derived_ptr!(__p, std_ranges_repeat_view_int__int_, __base)
-            as *mut std_ranges_repeat_view_int__int_)
-    }
 }
 impl std_ranges_repeat_view_int__int_ {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -7587,30 +6993,6 @@ pub struct std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterato
     _M_stride: i64,
     _M_missing: i64,
 }
-impl Upcast<std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_true_>
-    for std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_,
-    ) -> *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_true_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_true_)
-    }
-}
-impl Downcast<std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_>
-    for std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_true_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_true_,
-    ) -> *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
-        (derived_ptr!(
-            __p,
-            std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_,
-            __base
-        )
-            as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_)
-    }
-}
 impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_true_ {
     unsafe fn constructor_1(
         this: *mut Self,
@@ -7715,30 +7097,6 @@ pub struct std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterato
     _M_stride: i64,
     _M_missing: i64,
 }
-impl Upcast<std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_false_>
-    for std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_,
-    ) -> *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_false_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_false_)
-    }
-}
-impl Downcast<std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_>
-    for std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_false_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int______iter_cat_false_,
-    ) -> *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_ {
-        (derived_ptr!(
-            __p,
-            std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_,
-            __base
-        )
-            as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_)
-    }
-}
 impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int_____Iterator_false_ {
     unsafe fn _S_iter_concept() -> RandomAccessIteratorTag {
         {
@@ -7776,8 +7134,6 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { pub __base : std_ranges_view_interface_std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ , _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , _M_stride : i64 , }
-impl Upcast<std_ranges_view_interface_std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____> for std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn upcast(__p: *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) -> *mut std_ranges_view_interface_std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) } }
-impl Downcast<std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____> for std_ranges_view_interface_std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) -> *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  { (derived_ptr!(__p, std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____, __base) as *mut std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) } }
 impl std_ranges_stride_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
     pub unsafe fn constructor_1(
         this: *mut Self,
@@ -7834,25 +7190,6 @@ pub static mut _S_has_simple_extra_args_231: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__Stride {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_>
-    for std_ranges_views__Stride
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__Stride,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_)
-    }
-}
-impl Downcast<std_ranges_views__Stride>
-    for std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Stride_,
-    ) -> *mut std_ranges_views__Stride {
-        (derived_ptr!(__p, std_ranges_views__Stride, __base) as *mut std_ranges_views__Stride)
-    }
 }
 impl std_ranges_views__Stride {
     pub unsafe fn operator_call_1_class_std_vector_int__ref_long(
@@ -7978,8 +7315,6 @@ impl IteratorTraits for std_ranges_cartesian_product_view_std_ranges_ref_view_st
     MoveAssignable,
 )]
 pub struct std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { pub __base : std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ , _M_bases : std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ , }
-impl Upcast<std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____> for std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn upcast(__p: *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) -> *mut std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ ) } }
-impl Downcast<std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____> for std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ ) -> *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____  { (derived_ptr!(__p, std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____, __base) as *mut std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ) } }
 impl std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ { unsafe fn _S_difference_type ( ) -> i64 { return 0_i64 ;
 } pub unsafe fn constructor_2(this: *mut Self, mut first_: std_ranges_ref_view_std_vector_int__std_allocator_int___ , mut rest_: std_ranges_ref_view_std_vector_char__std_allocator_char___ , ) { (&raw mut (*this).__base).write(<std_ranges_view_interface_std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char_____ >::default() ); std_tuple_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____::constructor_3_1(&raw mut (*this)._M_bases, RvalueRef::bind(& mut first_ ), RvalueRef::bind(& mut rest_ )) ;
 } pub unsafe fn begin_5 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_ { let this = (this.as_ptr() as *const std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____std_ranges_ref_view_std_vector_char__std_allocator_char____ ); return { let mut __v: std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_  = ZeroInitialization::zero_init(); std_ranges_cartesian_product_view_std_ranges_ref_view_std_vector_int____std_ranges_ref_view_std_vector_char_____Iterator_true_::constructor_1(&raw mut __v, LvalueRef::bind(& ( * this ) ), __tuple_transform_174 ( LvalueRef ::bind ( & (*libcc2rs::LazyStatic::get(&raw mut begin_121)) ) , LvalueRef ::bind ( & ( * this ) . _M_bases ) , ) ) ;
@@ -8036,8 +7371,6 @@ pub static mut cartesian_product_237: libcc2rs::LazyStatic<std_ranges_views__Car
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { pub __base : std_ranges_view_interface_std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ , pub _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , }
-impl Upcast<std_ranges_view_interface_std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____> for std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn upcast(__p: *mut std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) -> *mut std_ranges_view_interface_std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) } }
-impl Downcast<std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____> for std_ranges_view_interface_std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) -> *mut std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  { (derived_ptr!(__p, std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____, __base) as *mut std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) } }
 impl std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
     pub unsafe fn constructor_2(
         this: *mut Self,
@@ -8085,25 +7418,6 @@ impl std_ranges_as_rvalue_view_std_ranges_ref_view_std_vector_int__std_allocator
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__AsRvalue {
     pub __base: std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsRvalue_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsRvalue_>
-    for std_ranges_views__AsRvalue
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__AsRvalue,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsRvalue_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsRvalue_)
-    }
-}
-impl Downcast<std_ranges_views__AsRvalue>
-    for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsRvalue_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsRvalue_,
-    ) -> *mut std_ranges_views__AsRvalue {
-        (derived_ptr!(__p, std_ranges_views__AsRvalue, __base) as *mut std_ranges_views__AsRvalue)
-    }
 }
 impl std_ranges_views__AsRvalue {
     pub unsafe fn operator_call_1_class_std_vector_int__ref(
@@ -8255,8 +7569,6 @@ impl IteratorTraits
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { pub __base : std_ranges_view_interface_std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ , pub _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , }
-impl Upcast<std_ranges_view_interface_std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____> for std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ { unsafe fn upcast(__p: *mut std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) -> *mut std_ranges_view_interface_std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____  { (base_ptr!(__p, __base) as *mut std_ranges_view_interface_std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) } }
-impl Downcast<std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____> for std_ranges_view_interface_std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ { unsafe fn downcast(__p: *mut std_ranges_view_interface_std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int_____ ) -> *mut std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____  { (derived_ptr!(__p, std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____, __base) as *mut std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ ) } }
 impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator_int____ {
     pub unsafe fn constructor_2(
         this: *mut Self,
@@ -8303,25 +7615,6 @@ impl std_ranges_enumerate_view_std_ranges_ref_view_std_vector_int__std_allocator
 pub struct std_ranges_views__Enumerate {
     pub __base: std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Enumerate_,
 }
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Enumerate_>
-    for std_ranges_views__Enumerate
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__Enumerate,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Enumerate_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Enumerate_)
-    }
-}
-impl Downcast<std_ranges_views__Enumerate>
-    for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Enumerate_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Enumerate_,
-    ) -> *mut std_ranges_views__Enumerate {
-        (derived_ptr!(__p, std_ranges_views__Enumerate, __base) as *mut std_ranges_views__Enumerate)
-    }
-}
 impl std_ranges_views__Enumerate {
     pub unsafe fn operator_call_1_class_std_vector_int__ref(
         this: LvalueRef<Const<Self>>,
@@ -8348,25 +7641,6 @@ pub static mut __is_ref_view_241: libcc2rs::LazyStatic<bool> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges_views__AsConst {
     pub __base: std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsConst_,
-}
-impl Upcast<std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsConst_>
-    for std_ranges_views__AsConst
-{
-    unsafe fn upcast(
-        __p: *mut std_ranges_views__AsConst,
-    ) -> *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsConst_ {
-        (base_ptr!(__p, __base)
-            as *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsConst_)
-    }
-}
-impl Downcast<std_ranges_views__AsConst>
-    for std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsConst_
-{
-    unsafe fn downcast(
-        __p: *mut std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__AsConst_,
-    ) -> *mut std_ranges_views__AsConst {
-        (derived_ptr!(__p, std_ranges_views__AsConst, __base) as *mut std_ranges_views__AsConst)
-    }
 }
 impl std_ranges_views__AsConst {
     pub unsafe fn operator_call_1_class_std_vector_int__ref(

@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -207,29 +196,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_logic_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_logic_error {
@@ -395,42 +361,6 @@ impl std_out_of_range {
         },
     };
 }
-impl Upcast<std_logic_error> for std_out_of_range {
-    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_out_of_range> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    fn upcast(__p: Ptr<std_out_of_range>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_out_of_range> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_out_of_range>(offset_of_field!(std_out_of_range, __base))
-        })
-    }
-}
-impl Polymorphic for std_out_of_range {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_out_of_range>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_out_of_range {
     fn delete_virtual(__p: Ptr<std_out_of_range>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
@@ -501,7 +431,7 @@ impl std_out_of_range {
             .write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-pub fn operator_eq_0(
+pub fn operator_eq_1(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> bool {
@@ -509,7 +439,7 @@ pub fn operator_eq_0(
     let b = b.const_cast();
     return ({ field!(a, handle_).read() } == { field!(b, handle_).read() });
 }
-pub fn operator_cmp_1(
+pub fn operator_cmp_2(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> libcc2rs::StrongOrdering {
@@ -562,7 +492,7 @@ impl Default for std_stacktrace_entry {
         { std_stacktrace_entry { handle_: 0_usize } }
     }
 }
-pub fn operator_eq_2(
+pub fn operator_eq_3(
     a: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
     b: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) -> bool {
@@ -595,7 +525,7 @@ pub fn operator_eq_2(
         }) {
             'for_body: {
                 if !({
-                    operator_eq_0 ( LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((a ).clone()) , i , ) } ) ).const_cast() ) , LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((b ).clone()) , i , ) } ) ).const_cast() ) , )
+                    operator_eq_1 ( LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((a ).clone()) , i , ) } ) ).const_cast() ) , LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((b ).clone()) , i , ) } ) ).const_cast() ) , )
                 }) {
                     return false;
                 }
@@ -752,12 +682,12 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
         });
     }
 }
-pub fn to_string_3(__return: Ptr<Vec<i8>>, entry: LvalueRef<Const<std_stacktrace_entry>>) {
+pub fn to_string_4(__return: Ptr<Vec<i8>>, entry: LvalueRef<Const<std_stacktrace_entry>>) {
     let entry = entry.const_cast();
     ({ std_stacktrace_entry::description(LvalueRef::bind((entry).clone()), __return.clone()) });
     return;
 }
-pub fn to_string_4(
+pub fn to_string_5(
     __return: Ptr<Vec<i8>>,
     trace: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) {
@@ -781,7 +711,7 @@ pub fn to_string_4(
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 ({
-                                    to_string_3 ( __v.as_pointer() , LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) } ) ).const_cast() ) , )
+                                    to_string_4 ( __v.as_pointer() , LvalueRef ::bind ( (( { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) } ) ).const_cast() ) , )
                                 });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             });
@@ -798,7 +728,7 @@ pub fn to_string_4(
     __return.write((*text.borrow_mut()).take_chars());
     return;
 }
-pub fn operator_shl_5(
+pub fn operator_shl_6(
     os: LvalueRef<Stream>,
     entry: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> LvalueRef<Stream> {
@@ -808,7 +738,7 @@ pub fn operator_shl_5(
         let mut __tmp_1 = {
             {
                 let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ({ to_string_3(__v.as_pointer(), LvalueRef::bind((entry).clone())) });
+                ({ to_string_4(__v.as_pointer(), LvalueRef::bind((entry).clone())) });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -816,7 +746,7 @@ pub fn operator_shl_5(
         (os).clone()
     });
 }
-pub fn where_6(__return: Ptr<Vec<i8>>) {
+pub fn where_7(__return: Ptr<Vec<i8>>) {
     object!(text, (Vec<i8>), |text| {
         temporary!(__tmp_3: Value<CxxAllocator<std_stacktrace_entry> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<std_basic_stacktrace_std_allocator_std_stacktrace_entry__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -831,7 +761,7 @@ pub fn where_6(__return: Ptr<Vec<i8>>) {
                     )
                 })
             );
-            to_string_4(text.clone(), LvalueRef::bind(__tmp_2.as_pointer()))
+            to_string_5(text.clone(), LvalueRef::bind(__tmp_2.as_pointer()))
         })
     });
     __return.write({
@@ -905,7 +835,7 @@ fn main_0() -> i32 {
                     {
                         ({
                             temporary!(__tmp_11, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(__tmp_11.as_pointer()) );
-                            operator_eq_2(
+                            operator_eq_3(
                                 LvalueRef::bind(trace.as_pointer()),
                                 LvalueRef::bind(__tmp_11.as_pointer()),
                             )
@@ -921,7 +851,7 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        ({ where_6(__v.as_pointer()) });
+                        ({ where_7(__v.as_pointer()) });
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 },
@@ -964,7 +894,7 @@ fn main_0() -> i32 {
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .const_cast();
             match (({
-                operator_shl_5(
+                operator_shl_6(
                     LvalueRef::bind(libcc2rs::cout()),
                     LvalueRef::bind((entry).clone()),
                 )

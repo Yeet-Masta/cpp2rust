@@ -461,16 +461,6 @@ impl std___cpp2rust_callable_base_void_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_void_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_callable_base_void_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_void_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_base_void_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_void_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_void_);
@@ -574,16 +564,6 @@ impl std___cpp2rust_callable_base_int_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_callable_base_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_base_int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_int_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_int_);
@@ -685,18 +665,6 @@ impl std___cpp2rust_callable_base_double_ {
             .get()
             .type_;
         __f(this)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_base_double_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_base_double_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable_base_double_ {
@@ -807,18 +775,6 @@ impl std___cpp2rust_callable_base_int__int_ {
             .get()
             .type_;
         __f(this)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable_base_int__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_base_int__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_int__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable_base_int__int_ {
@@ -936,18 +892,6 @@ impl std___cpp2rust_callable_base_double__double_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_double__double_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_base_double__double_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_double__double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_base_double__double_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_double__double_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_double__double_);
@@ -1061,39 +1005,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         >,
     ) -> LvalueRef<Const<std_type_info>> {
         std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ ), __base) as *const std___cpp2rust_callable_base_void_ )), )
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_void_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_,
-    ) -> *mut std___cpp2rust_callable_base_void_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_>
-    for std___cpp2rust_callable_base_void_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_void_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_
-    {
-        (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ )
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void_ {
@@ -1258,39 +1169,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 ), __base) as *const std___cpp2rust_callable_base_void_ )), )
     }
 }
-impl Upcast<std___cpp2rust_callable_base_void_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2,
-    ) -> *mut std___cpp2rust_callable_base_void_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2>
-    for std___cpp2rust_callable_base_void_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_void_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2
-    {
-        (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 )
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2 {
     unsafe fn delete_virtual(
         __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__2,
@@ -1451,39 +1329,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18__
         >,
     ) -> LvalueRef<Const<std_type_info>> {
         std___cpp2rust_callable_base_void_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 ), __base) as *const std___cpp2rust_callable_base_void_ )), )
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_void_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3,
-    ) -> *mut std___cpp2rust_callable_base_void_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3>
-    for std___cpp2rust_callable_base_void_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_void_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3
-    {
-        (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 )
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_9_18___void__3 {
@@ -1648,39 +1493,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
         std___cpp2rust_callable_base_int_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ ), __base) as *const std___cpp2rust_callable_base_int_ )), )
     }
 }
-impl Upcast<std___cpp2rust_callable_base_int_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_,
-    ) -> *mut std___cpp2rust_callable_base_int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_>
-    for std___cpp2rust_callable_base_int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_int_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_
-    {
-        (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ )
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_ {
     unsafe fn delete_virtual(
         __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___int_,
@@ -1800,39 +1612,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12_
         std___cpp2rust_callable_base_double_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ ), __base) as *const std___cpp2rust_callable_base_double_ )), )
     }
 }
-impl Upcast<std___cpp2rust_callable_base_double_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_,
-    ) -> *mut std___cpp2rust_callable_base_double_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_>
-    for std___cpp2rust_callable_base_double_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_double_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_
-    {
-        (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ )
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_ {
     unsafe fn delete_virtual(
         __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_14_12___double_,
@@ -1947,40 +1726,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>>,
     ) -> LvalueRef<Const<std_type_info>> {
         std___cpp2rust_callable_base_int__int_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ ), __base) as *const std___cpp2rust_callable_base_int__int_ )), )
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_int__int_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_,
-    ) -> *mut std___cpp2rust_callable_base_int__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_)
-    }
-}
-impl
-    Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_>
-    for std___cpp2rust_callable_base_int__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_int__int_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_
-    {
-        (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ )
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_int__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___int__int_ {
@@ -2098,30 +1843,6 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         this: LvalueRef<Const<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_>>,
     ) -> LvalueRef<Const<std_type_info>> {
         std___cpp2rust_callable_base_double__double_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ), __base) as *const std___cpp2rust_callable_base_double__double_ )), )
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_double__double_>
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_,
-    ) -> *mut std___cpp2rust_callable_base_double__double_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double__double_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_> for std___cpp2rust_callable_base_double__double_ { unsafe fn downcast(__p: *mut std___cpp2rust_callable_base_double__double_ ) -> *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_  { (derived_ptr!(__p, std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_, __base) as *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ ) } }
-impl Polymorphic
-    for std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_double__double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10___double__double_ {

@@ -48,16 +48,6 @@ impl Base {
         },
     };
 }
-impl Polymorphic for Base {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Base) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
         let __p = (__p as *mut Base);
@@ -134,21 +124,6 @@ impl Derived {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Upcast<Base> for Derived {
-    unsafe fn upcast(__p: *mut Derived) -> *mut Base {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base)
-    }
-}
-impl Polymorphic for Derived {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Derived) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl Derived {
     unsafe fn delete_virtual(__p: *mut Derived) {

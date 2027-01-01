@@ -326,24 +326,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_Flags__int__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (Flags, i32),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_Flags__int__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_Flags__int__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_Flags__int__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_Flags__int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_Flags__int__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_Flags__int__)
-    }
-}
 pub unsafe fn __cpp2rust_tree_next_9(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
@@ -756,8 +738,6 @@ impl std_map_Flags__int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ { pub __base : std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_ , }
-impl Upcast<std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_> for std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ { unsafe fn upcast(__p: *mut std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ ) -> *mut std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_ ) } }
-impl Downcast<std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___> for std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_ ) -> *mut std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___  { (derived_ptr!(__p, std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___, __base) as *mut std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ ) } }
 impl std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_::constructor_1(&raw mut (*this).__base) ;

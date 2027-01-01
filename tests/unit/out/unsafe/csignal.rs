@@ -31,28 +31,6 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
 pub struct std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub __base: std___cpp2rust_atomic_object_int_,
 }
-impl Upcast<std___cpp2rust_atomic_object_int_>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_object_int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_atomic_object_int_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_object_int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_,
-    ) -> *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-            __base
-        ) as *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__)
-    }
-}
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub unsafe fn load(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> i32 {
         let this = (this.as_ptr()
@@ -78,51 +56,6 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub __base: std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-            __base
-        ) as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std___cpp2rust_atomic_object_int_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_atomic_object_int_)
-    }
-}
-impl Downcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_object_int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_object_int_,
-    ) -> *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-            __base.__base
-        ) as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__)
-    }
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub unsafe fn operator_inc_10(this: LvalueRef<Self>) -> i32 {
@@ -161,54 +94,6 @@ impl std___cpp2rust_atomic_object_int_ {
 )]
 pub struct std_atomic_int_ {
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-}
-impl Upcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std_atomic_int_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_int_,
-    ) -> *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Downcast<std_atomic_int_>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std_atomic_int_ {
-        (derived_ptr!(__p, std_atomic_int_, __base) as *mut std_atomic_int_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std_atomic_int_
-{
-    unsafe fn upcast(
-        __p: *mut std_atomic_int_,
-    ) -> *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
-        (base_ptr!(__p, __base.__base)
-            as *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__)
-    }
-}
-impl Downcast<std_atomic_int_>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-    ) -> *mut std_atomic_int_ {
-        (derived_ptr!(__p, std_atomic_int_, __base.__base) as *mut std_atomic_int_)
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_> for std_atomic_int_ {
-    unsafe fn upcast(__p: *mut std_atomic_int_) -> *mut std___cpp2rust_atomic_object_int_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_atomic_object_int_)
-    }
-}
-impl Downcast<std_atomic_int_> for std___cpp2rust_atomic_object_int_ {
-    unsafe fn downcast(__p: *mut std___cpp2rust_atomic_object_int_) -> *mut std_atomic_int_ {
-        (derived_ptr!(__p, std_atomic_int_, __base.__base.__base) as *mut std_atomic_int_)
-    }
 }
 impl std_atomic_int_ {
     pub unsafe fn constructor_2(this: *mut Self, mut value: i32) {

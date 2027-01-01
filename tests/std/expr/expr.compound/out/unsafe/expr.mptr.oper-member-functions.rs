@@ -33,38 +33,6 @@ pub struct p2_object_of_derived_class_InheritsValue {
     pub __base_1: p2_object_of_derived_class_DeclaresValue,
     pub own: i32,
 }
-impl Upcast<p2_object_of_derived_class_Precedes> for p2_object_of_derived_class_InheritsValue {
-    unsafe fn upcast(
-        __p: *mut p2_object_of_derived_class_InheritsValue,
-    ) -> *mut p2_object_of_derived_class_Precedes {
-        (base_ptr!(__p, __base) as *mut p2_object_of_derived_class_Precedes)
-    }
-}
-impl Downcast<p2_object_of_derived_class_InheritsValue> for p2_object_of_derived_class_Precedes {
-    unsafe fn downcast(
-        __p: *mut p2_object_of_derived_class_Precedes,
-    ) -> *mut p2_object_of_derived_class_InheritsValue {
-        (derived_ptr!(__p, p2_object_of_derived_class_InheritsValue, __base)
-            as *mut p2_object_of_derived_class_InheritsValue)
-    }
-}
-impl Upcast<p2_object_of_derived_class_DeclaresValue> for p2_object_of_derived_class_InheritsValue {
-    unsafe fn upcast(
-        __p: *mut p2_object_of_derived_class_InheritsValue,
-    ) -> *mut p2_object_of_derived_class_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p2_object_of_derived_class_DeclaresValue)
-    }
-}
-impl Downcast<p2_object_of_derived_class_InheritsValue>
-    for p2_object_of_derived_class_DeclaresValue
-{
-    unsafe fn downcast(
-        __p: *mut p2_object_of_derived_class_DeclaresValue,
-    ) -> *mut p2_object_of_derived_class_InheritsValue {
-        (derived_ptr!(__p, p2_object_of_derived_class_InheritsValue, __base_1)
-            as *mut p2_object_of_derived_class_InheritsValue)
-    }
-}
 pub unsafe fn test_0() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p2_object_of_derived_class_DeclaresValue,
@@ -115,50 +83,6 @@ pub struct p3_arrow_star_pointer_to_derived_class_InheritsValue {
     pub __base: p3_arrow_star_pointer_to_derived_class_Precedes,
     pub __base_1: p3_arrow_star_pointer_to_derived_class_DeclaresValue,
     pub own: i32,
-}
-impl Upcast<p3_arrow_star_pointer_to_derived_class_Precedes>
-    for p3_arrow_star_pointer_to_derived_class_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p3_arrow_star_pointer_to_derived_class_InheritsValue,
-    ) -> *mut p3_arrow_star_pointer_to_derived_class_Precedes {
-        (base_ptr!(__p, __base) as *mut p3_arrow_star_pointer_to_derived_class_Precedes)
-    }
-}
-impl Downcast<p3_arrow_star_pointer_to_derived_class_InheritsValue>
-    for p3_arrow_star_pointer_to_derived_class_Precedes
-{
-    unsafe fn downcast(
-        __p: *mut p3_arrow_star_pointer_to_derived_class_Precedes,
-    ) -> *mut p3_arrow_star_pointer_to_derived_class_InheritsValue {
-        (derived_ptr!(
-            __p,
-            p3_arrow_star_pointer_to_derived_class_InheritsValue,
-            __base
-        ) as *mut p3_arrow_star_pointer_to_derived_class_InheritsValue)
-    }
-}
-impl Upcast<p3_arrow_star_pointer_to_derived_class_DeclaresValue>
-    for p3_arrow_star_pointer_to_derived_class_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p3_arrow_star_pointer_to_derived_class_InheritsValue,
-    ) -> *mut p3_arrow_star_pointer_to_derived_class_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p3_arrow_star_pointer_to_derived_class_DeclaresValue)
-    }
-}
-impl Downcast<p3_arrow_star_pointer_to_derived_class_InheritsValue>
-    for p3_arrow_star_pointer_to_derived_class_DeclaresValue
-{
-    unsafe fn downcast(
-        __p: *mut p3_arrow_star_pointer_to_derived_class_DeclaresValue,
-    ) -> *mut p3_arrow_star_pointer_to_derived_class_InheritsValue {
-        (derived_ptr!(
-            __p,
-            p3_arrow_star_pointer_to_derived_class_InheritsValue,
-            __base_1
-        ) as *mut p3_arrow_star_pointer_to_derived_class_InheritsValue)
-    }
 }
 pub unsafe fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -284,18 +208,6 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p6_pointer_to_virtual_member_function_DeclaresVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p6_pointer_to_virtual_member_function_DeclaresVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
     pub unsafe fn run(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual);
@@ -388,41 +300,6 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
                 __base
             ) as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual),
         ))
-    }
-}
-impl Upcast<p6_pointer_to_virtual_member_function_DeclaresVirtual>
-    for p6_pointer_to_virtual_member_function_OverridesVirtual
-{
-    unsafe fn upcast(
-        __p: *mut p6_pointer_to_virtual_member_function_OverridesVirtual,
-    ) -> *mut p6_pointer_to_virtual_member_function_DeclaresVirtual {
-        (base_ptr!(__p, __base) as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual)
-    }
-}
-impl Downcast<p6_pointer_to_virtual_member_function_OverridesVirtual>
-    for p6_pointer_to_virtual_member_function_DeclaresVirtual
-{
-    unsafe fn downcast(
-        __p: *mut p6_pointer_to_virtual_member_function_DeclaresVirtual,
-    ) -> *mut p6_pointer_to_virtual_member_function_OverridesVirtual {
-        (derived_ptr!(
-            __p,
-            p6_pointer_to_virtual_member_function_OverridesVirtual,
-            __base
-        ) as *mut p6_pointer_to_virtual_member_function_OverridesVirtual)
-    }
-}
-impl Polymorphic for p6_pointer_to_virtual_member_function_OverridesVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p6_pointer_to_virtual_member_function_OverridesVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p =
-            (base_ptr!(__p, __base) as *mut p6_pointer_to_virtual_member_function_DeclaresVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl p6_pointer_to_virtual_member_function_OverridesVirtual {

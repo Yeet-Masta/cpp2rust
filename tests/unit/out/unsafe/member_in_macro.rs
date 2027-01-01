@@ -65,16 +65,6 @@ impl N_Bz_int_ {
 pub struct N_Mz_int_ {
     pub __base: N_Bz_int_,
 }
-impl Upcast<N_Bz_int_> for N_Mz_int_ {
-    unsafe fn upcast(__p: *mut N_Mz_int_) -> *mut N_Bz_int_ {
-        (base_ptr!(__p, __base) as *mut N_Bz_int_)
-    }
-}
-impl Downcast<N_Mz_int_> for N_Bz_int_ {
-    unsafe fn downcast(__p: *mut N_Bz_int_) -> *mut N_Mz_int_ {
-        (derived_ptr!(__p, N_Mz_int_, __base) as *mut N_Mz_int_)
-    }
-}
 impl N_Mz_int_ {
     pub unsafe fn operator_index(
         this: LvalueRef<Self>,

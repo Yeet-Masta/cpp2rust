@@ -56,7 +56,7 @@ public:
 
   bool RecordDerivesClone(const clang::RecordDecl *decl);
 
-  bool RecordDerivesCopyTrait(const clang::RecordDecl *decl);
+  bool RecordDerivesCopyTrait(const clang::RecordDecl *decl) override;
 
   void EmitByteSizeAttr(const clang::RecordDecl *decl) override;
 
@@ -541,9 +541,6 @@ private:
   std::string ConvertDynamicCastResult(const std::string &result,
                                        clang::QualType type) override;
   std::string GetGenericPointer(const std::string &type) const override;
-  const char *GetNullPointer() const override;
-  std::string ConvertGenericCastResult(const std::string &result,
-                                       const std::string &type) const override;
   std::string ConvertToVPtrBase(const std::string &ptr,
                                 const clang::CXXRecordDecl *decl,
                                 const BasePath &path) override;

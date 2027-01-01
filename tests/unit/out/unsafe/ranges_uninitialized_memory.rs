@@ -703,7 +703,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub unsafe fn raw_address_19(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_20(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
     let object = (object.as_ptr() as *mut Vec<libc::c_char>);
     return ((object) as *const ::libc::c_void).cast_mut();
 }
@@ -717,7 +717,7 @@ pub unsafe fn construct_at_14(
     {
         return {
             let __p: *mut Vec<libc::c_char> =
-                (raw_address_19(LvalueRef::bind(&mut (*location)))).cast();
+                (raw_address_20(LvalueRef::bind(&mut (*location)))).cast();
             (__p).write(
                 vec![(*args_2); ((*args_1) as usize) as usize]
                     .iter()

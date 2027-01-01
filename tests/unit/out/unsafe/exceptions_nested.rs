@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -140,16 +130,6 @@ impl std_nested_exception {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Polymorphic for std_nested_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_nested_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_nested_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_nested_exception {
     unsafe fn delete_virtual(__p: *mut std_nested_exception) {
@@ -304,49 +284,6 @@ impl std___with_nested_std_logic_error_ {
         },
     };
 }
-impl Upcast<std_logic_error> for std___with_nested_std_logic_error_ {
-    unsafe fn upcast(__p: *mut std___with_nested_std_logic_error_) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std___with_nested_std_logic_error_> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std___with_nested_std_logic_error_ {
-        (derived_ptr!(__p, std___with_nested_std_logic_error_, __base)
-            as *mut std___with_nested_std_logic_error_)
-    }
-}
-impl Upcast<std_exception> for std___with_nested_std_logic_error_ {
-    unsafe fn upcast(__p: *mut std___with_nested_std_logic_error_) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std___with_nested_std_logic_error_> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std___with_nested_std_logic_error_ {
-        (derived_ptr!(__p, std___with_nested_std_logic_error_, __base.__base)
-            as *mut std___with_nested_std_logic_error_)
-    }
-}
-impl Upcast<std_nested_exception> for std___with_nested_std_logic_error_ {
-    unsafe fn upcast(__p: *mut std___with_nested_std_logic_error_) -> *mut std_nested_exception {
-        (base_ptr!(__p, __base_1) as *mut std_nested_exception)
-    }
-}
-impl Downcast<std___with_nested_std_logic_error_> for std_nested_exception {
-    unsafe fn downcast(__p: *mut std_nested_exception) -> *mut std___with_nested_std_logic_error_ {
-        (derived_ptr!(__p, std___with_nested_std_logic_error_, __base_1)
-            as *mut std___with_nested_std_logic_error_)
-    }
-}
-impl Polymorphic for std___with_nested_std_logic_error_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___with_nested_std_logic_error_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___with_nested_std_logic_error_ {
     unsafe fn delete_virtual(__p: *mut std___with_nested_std_logic_error_) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -486,36 +423,6 @@ impl std___with_nested_Plain_ {
         },
     };
 }
-impl Upcast<Plain> for std___with_nested_Plain_ {
-    unsafe fn upcast(__p: *mut std___with_nested_Plain_) -> *mut Plain {
-        (base_ptr!(__p, __base) as *mut Plain)
-    }
-}
-impl Downcast<std___with_nested_Plain_> for Plain {
-    unsafe fn downcast(__p: *mut Plain) -> *mut std___with_nested_Plain_ {
-        (derived_ptr!(__p, std___with_nested_Plain_, __base) as *mut std___with_nested_Plain_)
-    }
-}
-impl Upcast<std_nested_exception> for std___with_nested_Plain_ {
-    unsafe fn upcast(__p: *mut std___with_nested_Plain_) -> *mut std_nested_exception {
-        (base_ptr!(__p, __base_1) as *mut std_nested_exception)
-    }
-}
-impl Downcast<std___with_nested_Plain_> for std_nested_exception {
-    unsafe fn downcast(__p: *mut std_nested_exception) -> *mut std___with_nested_Plain_ {
-        (derived_ptr!(__p, std___with_nested_Plain_, __base_1) as *mut std___with_nested_Plain_)
-    }
-}
-impl Polymorphic for std___with_nested_Plain_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___with_nested_Plain_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base_1) as *mut std_nested_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___with_nested_Plain_ {
     unsafe fn delete_virtual(__p: *mut std___with_nested_Plain_) {
         let __p = (base_ptr!(__p, __base_1) as *mut std_nested_exception);
@@ -575,7 +482,7 @@ impl std___with_nested_Plain_ {
         (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&std___with_nested_Plain_::__VTABLE_0));
     }
 }
-pub unsafe fn __throw_nested_0(object: RvalueRef<std_logic_error>, mut _a1: TrueType) {
+pub unsafe fn __throw_nested_1(object: RvalueRef<std_logic_error>, mut _a1: TrueType) {
     let object = (object.as_ptr() as *mut std_logic_error);
     ::libcc2rs::throw_unsafe(
         {
@@ -599,7 +506,7 @@ pub unsafe fn __throw_nested_0(object: RvalueRef<std_logic_error>, mut _a1: True
         ],
     );
 }
-pub unsafe fn __throw_nested_1(object: RvalueRef<Plain>, mut _a1: TrueType) {
+pub unsafe fn __throw_nested_2(object: RvalueRef<Plain>, mut _a1: TrueType) {
     let object = (object.as_ptr() as *mut Plain);
     ::libcc2rs::throw_unsafe(
         {
@@ -620,15 +527,15 @@ pub unsafe fn __throw_nested_1(object: RvalueRef<Plain>, mut _a1: TrueType) {
         ],
     );
 }
-pub unsafe fn throw_with_nested_2(object: RvalueRef<std_logic_error>) {
+pub unsafe fn throw_with_nested_3(object: RvalueRef<std_logic_error>) {
     let object = (object.as_ptr() as *mut std_logic_error);
-    __throw_nested_0(RvalueRef::bind(object), TrueType);
-}
-pub unsafe fn throw_with_nested_3(object: RvalueRef<Plain>) {
-    let object = (object.as_ptr() as *mut Plain);
     __throw_nested_1(RvalueRef::bind(object), TrueType);
 }
-pub unsafe fn __rethrow_nested_4(object: LvalueRef<Const<std_exception>>, mut _a1: TrueType) {
+pub unsafe fn throw_with_nested_4(object: RvalueRef<Plain>) {
+    let object = (object.as_ptr() as *mut Plain);
+    __throw_nested_2(RvalueRef::bind(object), TrueType);
+}
+pub unsafe fn __rethrow_nested_5(object: LvalueRef<Const<std_exception>>, mut _a1: TrueType) {
     let object = (object.as_ptr() as *const std_exception);
     let mut nested: *const std_nested_exception = {
         let __p = (object);
@@ -652,9 +559,9 @@ pub unsafe fn __rethrow_nested_4(object: LvalueRef<Const<std_exception>>, mut _a
         std_nested_exception::rethrow_nested(LvalueRef::bind(&raw const (*nested)));
     }
 }
-pub unsafe fn rethrow_if_nested_5(object: LvalueRef<Const<std_exception>>) {
+pub unsafe fn rethrow_if_nested_6(object: LvalueRef<Const<std_exception>>) {
     let object = (object.as_ptr() as *const std_exception);
-    __rethrow_nested_4(LvalueRef::bind(object), TrueType);
+    __rethrow_nested_5(LvalueRef::bind(object), TrueType);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -706,26 +613,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const std_logic_error), __base) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_logic_error {
@@ -878,36 +765,6 @@ impl std_domain_error {
         },
     };
 }
-impl Upcast<std_logic_error> for std_domain_error {
-    unsafe fn upcast(__p: *mut std_domain_error) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_domain_error> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_domain_error {
-        (derived_ptr!(__p, std_domain_error, __base) as *mut std_domain_error)
-    }
-}
-impl Upcast<std_exception> for std_domain_error {
-    unsafe fn upcast(__p: *mut std_domain_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_domain_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_domain_error {
-        (derived_ptr!(__p, std_domain_error, __base.__base) as *mut std_domain_error)
-    }
-}
-impl Polymorphic for std_domain_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_domain_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_domain_error {
     unsafe fn delete_virtual(__p: *mut std_domain_error) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -1023,36 +880,6 @@ impl std_length_error {
         },
     };
 }
-impl Upcast<std_logic_error> for std_length_error {
-    unsafe fn upcast(__p: *mut std_length_error) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_length_error> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_length_error {
-        (derived_ptr!(__p, std_length_error, __base) as *mut std_length_error)
-    }
-}
-impl Upcast<std_exception> for std_length_error {
-    unsafe fn upcast(__p: *mut std_length_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_length_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_length_error {
-        (derived_ptr!(__p, std_length_error, __base.__base) as *mut std_length_error)
-    }
-}
-impl Polymorphic for std_length_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_length_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_length_error {
     unsafe fn delete_virtual(__p: *mut std_length_error) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -1167,26 +994,6 @@ impl std_runtime_error {
             (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
                 as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_runtime_error {
@@ -1444,7 +1251,7 @@ impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_6(
+pub unsafe fn make_unique_7(
     __return: *mut std_unique_ptr_Resource__std_default_delete_Resource__,
     args: *const [libc::c_char; 6],
 ) {
@@ -1478,7 +1285,7 @@ pub unsafe fn make_unique_6(
 pub struct Plain {
     pub code: i32,
 }
-pub unsafe fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
+pub unsafe fn print_8(e: LvalueRef<Const<std_exception>>, mut level: i32) {
     let e = (e.as_ptr() as *const std_exception);
     libc::printf(
         c"%*s%s\n".as_ptr() as *const libc::c_char,
@@ -1487,14 +1294,14 @@ pub unsafe fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         (std_exception::what_virtual(LvalueRef::bind(&raw const (*e)))),
     );
     match ::libcc2rs::catch::<()>(&["St9exception", "..."], || unsafe {
-        rethrow_if_nested_5(LvalueRef::bind(e));
+        rethrow_if_nested_6(LvalueRef::bind(e));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
                 let n: *const std_exception = __thrown;
-                print_7(LvalueRef::bind(n), ((level) + (1)));
+                print_8(LvalueRef::bind(n), ((level) + (1)));
             } else {
                 libc::printf(c"other\n".as_ptr() as *const libc::c_char);
             }
@@ -1502,7 +1309,7 @@ pub unsafe fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn open_8(name: LvalueRef<Const<Vec<libc::c_char>>>) {
+pub unsafe fn open_9(name: LvalueRef<Const<Vec<libc::c_char>>>) {
     let name = (name.as_ptr() as *const Vec<libc::c_char>);
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -1547,7 +1354,7 @@ pub unsafe fn open_8(name: LvalueRef<Const<Vec<libc::c_char>>>) {
                         __tmp_4,
                         std_logic_error::constructor_2(&raw mut __tmp_4, c"open failed".as_ptr())
                     );
-                    throw_with_nested_2(RvalueRef::bind(&mut __tmp_4))
+                    throw_with_nested_3(RvalueRef::bind(&mut __tmp_4))
                 })
             };
         }
@@ -1685,7 +1492,7 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).v));
             }
         });
-        throwing_vector_reserve_9(LvalueRef::bind(&mut (*this).v), 2_usize);
+        throwing_vector_reserve_10(LvalueRef::bind(&mut (*this).v), 2_usize);
         &mut *CxxVector::emplace_back(
             (&mut (*this).v).bind_lvalue(),
             ((c"v0".as_ptr().cast::<[libc::c_char; 3]>() as *const [libc::c_char; 3]),),
@@ -1724,7 +1531,7 @@ impl Holder {
         });
     }
 }
-pub unsafe fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
+pub unsafe fn checked_div_11(mut a: i32, mut b: i32) -> i32 {
     if ((b) == (0)) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1747,7 +1554,7 @@ pub unsafe fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
     }
     return ((a) / (b));
 }
-pub unsafe fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
+pub unsafe fn checked_div_12(mut a: f64, mut b: f64) -> f64 {
     if ((b) == (0_f64)) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1770,7 +1577,7 @@ pub unsafe fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
     }
     return ((a) / (b));
 }
-pub unsafe fn depth_12(mut n: i32) -> i32 {
+pub unsafe fn depth_13(mut n: i32) -> i32 {
     object!(r, (Resource), |r| {
         temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -1806,7 +1613,7 @@ pub unsafe fn depth_12(mut n: i32) -> i32 {
         );
     }
     match ::libcc2rs::catch::<i32>(&["i"], || unsafe {
-        return ::libcc2rs::Flow::Return(depth_12(((n) - (1))));
+        return ::libcc2rs::Flow::Return(depth_13(((n) - (1))));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1826,7 +1633,7 @@ pub unsafe fn depth_12(mut n: i32) -> i32 {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn seven_13() -> i32 {
+pub unsafe fn seven_14() -> i32 {
     return 7;
 }
 pub fn main() {
@@ -1850,7 +1657,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                open_8(LvalueRef::bind(&mut __tmp_9))
+                open_9(LvalueRef::bind(&mut __tmp_9))
             })
         };
         ::libcc2rs::Flow::Next
@@ -1859,7 +1666,7 @@ unsafe fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
                 let e: *const std_exception = __thrown;
-                print_7(LvalueRef::bind(e), 0);
+                print_8(LvalueRef::bind(e), 0);
             } else {
                 unreachable!()
             }
@@ -1871,7 +1678,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_10: Plain = ZeroInitialization::zero_init());
             ({
                 temporary!(__tmp_10 = Plain { code: 1 });
-                throw_with_nested_3(RvalueRef::bind(&mut __tmp_10))
+                throw_with_nested_4(RvalueRef::bind(&mut __tmp_10))
             })
         };
         ::libcc2rs::Flow::Next
@@ -1928,11 +1735,11 @@ unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St11logic_error"], || unsafe {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
-            (checked_div_10(7, 2)),
+            (checked_div_11(7, 2)),
         );
         libc::printf(
             c"%g\n".as_ptr() as *const libc::c_char,
-            (checked_div_11(1_f64, 0_f64)),
+            (checked_div_12(1_f64, 0_f64)),
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -1951,7 +1758,7 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
-        depth_12(3);
+        depth_13(3);
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1972,7 +1779,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_11,
                 std_runtime_error::constructor_2(&raw mut __tmp_11, c"x".as_ptr())
             );
-            make_exception_ptr_14(ParameterObject::bind(&mut __tmp_11))
+            make_exception_ptr_15(ParameterObject::bind(&mut __tmp_11))
         })
     };
     let _dtor_a = DestroyGuard::new(&raw mut a);
@@ -2090,7 +1897,7 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["PFivE"], || unsafe {
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(Some(seven_13 as unsafe fn() -> i32)))
+            (Box::leak(Box::new(Some(seven_14 as unsafe fn() -> i32)))
                 as *mut Option<unsafe fn() -> i32>),
             "int (*)()",
             [("PFivE", |__p| Box::new(__p))],
@@ -2103,7 +1910,7 @@ unsafe fn main_0() -> i32 {
                 let mut f: Option<unsafe fn() -> i32> = (*__thrown);
                 libc::printf(
                     c"%d\n".as_ptr() as *const libc::c_char,
-                    (((f) == (Some(seven_13 as unsafe fn() -> i32))) as i32),
+                    (((f) == (Some(seven_14 as unsafe fn() -> i32))) as i32),
                 );
             } else {
                 unreachable!()
@@ -2136,12 +1943,12 @@ unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["Z4mainE5Base1"], || unsafe {
         match ::libcc2rs::catch::<()>(&["Z4mainE5Base2"], || unsafe {
             ::libcc2rs::throw_unsafe(
-                (Box::leak(Box::<Both_17>::new(<Both_17>::default())) as *mut Both_17),
+                (Box::leak(Box::<Both_18>::new(<Both_18>::default())) as *mut Both_18),
                 "Both",
                 [
                     ("Z4mainE4Both", |__p| Box::new(__p)),
                     ("Z4mainE5Base1", |__p| {
-                        Box::new((base_ptr!(__p, __base) as *mut Base1_15))
+                        Box::new((base_ptr!(__p, __base) as *mut Base1_16))
                     }),
                 ],
             );
@@ -2149,7 +1956,7 @@ unsafe fn main_0() -> i32 {
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
-                if let Some(__thrown) = __caught.get::<*mut Base2_16>("Z4mainE5Base2") {
+                if let Some(__thrown) = __caught.get::<*mut Base2_17>("Z4mainE5Base2") {
                     libc::printf(c"private\n".as_ptr() as *const libc::c_char);
                 } else {
                     unreachable!()
@@ -2161,8 +1968,8 @@ unsafe fn main_0() -> i32 {
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<*mut Base1_15>("Z4mainE5Base1") {
-                let x: *mut Base1_15 = __thrown;
+            if let Some(__thrown) = __caught.get::<*mut Base1_16>("Z4mainE5Base1") {
+                let x: *mut Base1_16 = __thrown;
                 libc::printf(c"base1 %d\n".as_ptr() as *const libc::c_char, ((*x).a));
             } else {
                 unreachable!()
@@ -2172,7 +1979,7 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["i", "Z4mainE1E"], || unsafe {
         ::libcc2rs::throw_unsafe(
-            (Box::leak(Box::new(E_18_A)) as *mut E_18),
+            (Box::leak(Box::new(E_19_A)) as *mut E_19),
             "E",
             [("Z4mainE1E", |__p| Box::new(__p))],
         );
@@ -2182,8 +1989,8 @@ unsafe fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
                 libc::printf(c"int\n".as_ptr() as *const libc::c_char);
-            } else if let Some(__thrown) = __caught.get::<*mut E_18>("Z4mainE1E") {
-                let mut e: E_18 = (*__thrown);
+            } else if let Some(__thrown) = __caught.get::<*mut E_19>("Z4mainE1E") {
+                let mut e: E_19 = (*__thrown);
                 libc::printf(c"enum %d\n".as_ptr() as *const libc::c_char, (e as i32));
             } else {
                 unreachable!()
@@ -2198,7 +2005,7 @@ unsafe fn main_0() -> i32 {
             object!(
                 p,
                 (std_unique_ptr_Resource__std_default_delete_Resource__),
-                |p| make_unique_6(p, &std::mem::transmute(*b"moved\0"),)
+                |p| make_unique_7(p, &std::mem::transmute(*b"moved\0"),)
             );
             if ((((*std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
                 LvalueRef::bind(&raw const p),
@@ -2322,17 +2129,17 @@ unsafe fn main_0() -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Base1_15 {
+pub struct Base1_16 {
     pub a: i32,
 }
-impl Base1_15 {
+impl Base1_16 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base1_15 {
+impl Default for Base1_16 {
     fn default() -> Self {
-        unsafe { Base1_15 { a: 1 } }
+        unsafe { Base1_16 { a: 1 } }
     }
 }
 #[repr(C)]
@@ -2340,17 +2147,17 @@ impl Default for Base1_15 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Base2_16 {
+pub struct Base2_17 {
     pub b: i32,
 }
-impl Base2_16 {
+impl Base2_17 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base2_16 {
+impl Default for Base2_17 {
     fn default() -> Self {
-        unsafe { Base2_16 { b: 2 } }
+        unsafe { Base2_17 { b: 2 } }
     }
 }
 #[repr(C)]
@@ -2358,48 +2165,28 @@ impl Default for Base2_16 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Both_17 {
-    pub __base: Base1_15,
-    pub __base_1: Base2_16,
+pub struct Both_18 {
+    pub __base: Base1_16,
+    pub __base_1: Base2_17,
 }
-impl Upcast<Base1_15> for Both_17 {
-    unsafe fn upcast(__p: *mut Both_17) -> *mut Base1_15 {
-        (base_ptr!(__p, __base) as *mut Base1_15)
-    }
-}
-impl Downcast<Both_17> for Base1_15 {
-    unsafe fn downcast(__p: *mut Base1_15) -> *mut Both_17 {
-        (derived_ptr!(__p, Both_17, __base) as *mut Both_17)
-    }
-}
-impl Upcast<Base2_16> for Both_17 {
-    unsafe fn upcast(__p: *mut Both_17) -> *mut Base2_16 {
-        (base_ptr!(__p, __base_1) as *mut Base2_16)
-    }
-}
-impl Downcast<Both_17> for Base2_16 {
-    unsafe fn downcast(__p: *mut Base2_16) -> *mut Both_17 {
-        (derived_ptr!(__p, Both_17, __base_1) as *mut Both_17)
-    }
-}
-impl Both_17 {
+impl Both_18 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Both_17 {
+impl Default for Both_18 {
     fn default() -> Self {
         unsafe {
-            Both_17 {
-                __base: <Base1_15>::default(),
-                __base_1: <Base2_16>::default(),
+            Both_18 {
+                __base: <Base1_16>::default(),
+                __base_1: <Base2_17>::default(),
             }
         }
     }
 }
-pub type E_18 = i32;
-pub const E_18_A: E_18 = 4;
-pub unsafe fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
+pub type E_19 = i32;
+pub const E_19_A: E_19 = 4;
+pub unsafe fn make_exception_ptr_15(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
     let object = (object.as_ptr() as *mut std_runtime_error);
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -2427,7 +2214,7 @@ pub unsafe fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) 
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn throwing___throw_length_error_19(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_20(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -2446,10 +2233,10 @@ pub unsafe fn throwing___throw_length_error_19(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing_vector_reserve_9(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
+pub unsafe fn throwing_vector_reserve_10(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
     let self_ = (self_.as_ptr() as *mut CxxVector<Resource>);
     if ((n) > ((*self_).max_size())) {
-        throwing___throw_length_error_19(c"vector::reserve".as_ptr());
+        throwing___throw_length_error_20(c"vector::reserve".as_ptr());
     }
     CxxVector::reserve((self_).bind_lvalue(), (n));
 }

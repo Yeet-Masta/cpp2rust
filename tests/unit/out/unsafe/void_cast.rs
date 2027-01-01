@@ -281,10 +281,12 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*libcc2rs::LazyStatic::get(&raw mut side_effect_counter_4)) == (2)));
     assert!(((v) == (99)));
-    ();
-    ();
+    {};
+    {};
     let mut err: i32 = 0;
-    (&(err = 42));
+    {
+        &(err = 42)
+    };
     assert!(((err) == (42)));
     let mut chosen: i32 = {
         &(err = 7);
@@ -312,7 +314,7 @@ unsafe fn main_0() -> i32 {
             });
         }
     });
-    ();
+    {};
     unused_noncopyable_param_6(LvalueRef::bind(&g));
     assert!(
         ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(

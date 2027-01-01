@@ -34,16 +34,6 @@ pub struct D {
     pub __base: B,
     pub y: i32,
 }
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
 impl D {
     pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const D);

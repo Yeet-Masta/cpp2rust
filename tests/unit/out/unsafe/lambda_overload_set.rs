@@ -81,7 +81,7 @@ impl Plain {
         return ((c as i32) + (1));
     }
 }
-pub unsafe fn call_0(
+pub unsafe fn call_1(
     f: LvalueRef<Const<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >>,
     mut x: i32,
 ) -> i32 {
@@ -160,7 +160,7 @@ return ;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (base),
-        (call_0(LvalueRef::bind(&o), 1)),
+        (call_1(LvalueRef::bind(&o), 1)),
     );
     let mut copy : Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ = o .clone() ;
     let _dtor_copy = DestroyGuard::new(&raw mut copy);

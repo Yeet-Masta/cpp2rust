@@ -80,16 +80,6 @@ pub struct D {
     #[offset(36)]
     pub e: i32,
 }
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
 impl D {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<D>) {
         let _a0 = _a0.as_pointer();
@@ -121,14 +111,14 @@ pub struct Swap {
     #[offset(4)]
     pub b: i32,
 }
-pub fn sw_0(x: LvalueRef<i32>, y: LvalueRef<i32>) {
+pub fn sw_1(x: LvalueRef<i32>, y: LvalueRef<i32>) {
     let x = x.as_pointer();
     let y = y.as_pointer();
     let mut t: i32 = (x.read());
     x.write((y.read()));
     y.write(t);
 }
-pub fn acc_1(p: LvalueRef<Swap>, q: LvalueRef<i32>) {
+pub fn acc_2(p: LvalueRef<Swap>, q: LvalueRef<i32>) {
     let p = p.as_pointer();
     let q = q.as_pointer();
     {
@@ -166,7 +156,7 @@ impl Destructible for T {
         printf!(b"~T%d ", field!(this, n).read());
     }
 }
-pub fn go_2(mut k: i32) -> i32 {
+pub fn go_3(mut k: i32) -> i32 {
     let i: Value<i32> = Rc::new(RefCell::new(0_i32));
     let t: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
     let mut _dtor_t = None;
@@ -248,21 +238,21 @@ fn main_0() -> i32 {
     );
     let x: Value<i32> = Rc::new(RefCell::new(4));
     ({
-        sw_0(
+        sw_1(
             LvalueRef::bind(x.as_pointer()),
             LvalueRef::bind(x.as_pointer()),
         )
     });
     let s: Value<Swap> = Rc::new(RefCell::new(Swap { a: 2, b: 3 }));
     ({
-        acc_1(
+        acc_2(
             LvalueRef::bind(s.as_pointer()),
             LvalueRef::bind(field_ptr!(s.as_pointer(), a)),
         )
     });
     printf!(b"%d %d\n", (*x.borrow()), { (*s.borrow()).a });
-    ({ go_2(1) });
-    ({ go_2(2) });
+    ({ go_3(1) });
+    ({ go_3(2) });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

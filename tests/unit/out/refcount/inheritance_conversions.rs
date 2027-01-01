@@ -59,16 +59,6 @@ pub struct X {
     #[byte_size(8)]
     pub m: T,
 }
-impl Upcast<T> for X {
-    fn upcast(__p: Ptr<X>) -> Ptr<T> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<X> for T {
-    fn downcast(__p: Ptr<T>) -> Ptr<X> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<X>(offset_of_field!(X, __base)))
-    }
-}
 impl X {
     pub fn constructor_1(this: Ptr<Self>) {
         T::constructor_1(
@@ -109,29 +99,6 @@ pub struct Y {
     pub k: T,
     #[offset(24)]
     pub v: i32,
-}
-impl Upcast<X> for Y {
-    fn upcast(__p: Ptr<Y>) -> Ptr<X> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Y> for X {
-    fn downcast(__p: Ptr<X>) -> Ptr<Y> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Y>(offset_of_field!(Y, __base)))
-    }
-}
-impl Upcast<T> for Y {
-    fn upcast(__p: Ptr<Y>) -> Ptr<T> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<Y> for T {
-    fn downcast(__p: Ptr<T>) -> Ptr<Y> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<X>(offset_of_field!(X, __base))
-                .derived_ptr::<Y>(offset_of_field!(Y, __base))
-        })
-    }
 }
 impl Y {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -209,26 +176,6 @@ pub struct LR {
     #[offset(8)]
     #[byte_size(8)]
     pub t: T,
-}
-impl Upcast<R> for LR {
-    fn upcast(__p: Ptr<LR>) -> Ptr<R> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<LR> for R {
-    fn downcast(__p: Ptr<R>) -> Ptr<LR> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<LR>(offset_of_field!(LR, __base)))
-    }
-}
-impl Upcast<L> for LR {
-    fn upcast(__p: Ptr<LR>) -> Ptr<L> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<LR> for L {
-    fn downcast(__p: Ptr<L>) -> Ptr<LR> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<LR>(offset_of_field!(LR, __base_1)))
-    }
 }
 impl LR {
     pub fn constructor_1(this: Ptr<Self>) {

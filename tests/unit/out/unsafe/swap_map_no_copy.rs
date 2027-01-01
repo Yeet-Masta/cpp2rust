@@ -334,24 +334,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, Tracked),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__Tracked__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__Tracked__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__Tracked__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__Tracked__)
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -795,8 +777,6 @@ impl std_map_int__Tracked__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_> for std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ { unsafe fn upcast(__p: *mut std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ ) } }
-impl Downcast<std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___> for std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ ) -> *mut std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___  { (derived_ptr!(__p, std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___, __base) as *mut std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ ) } }
 impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_::constructor_1(&raw mut (*this).__base) ;

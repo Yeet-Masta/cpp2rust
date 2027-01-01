@@ -107,7 +107,7 @@ impl A {
         );
     }
 }
-pub static mut a_1: libcc2rs::LazyStatic<A> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut a_2: libcc2rs::LazyStatic<A> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let __static: A = {
             let mut __v: A = ZeroInitialization::zero_init();
@@ -116,7 +116,7 @@ pub static mut a_1: libcc2rs::LazyStatic<A> = libcc2rs::LazyStatic::new(|| unsaf
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                &raw mut a_1,
+                &raw mut a_2,
             )))
         });
         __static
@@ -136,13 +136,13 @@ impl P {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             (A::f(
-                LvalueRef::bind(&raw mut (*libcc2rs::LazyStatic::get(&raw mut a_1))),
+                LvalueRef::bind(&raw mut (*libcc2rs::LazyStatic::get(&raw mut a_2))),
                 1_u64,
             )),
         );
     }
 }
-pub static mut p_2: libcc2rs::LazyStatic<P> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut p_3: libcc2rs::LazyStatic<P> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: P = ZeroInitialization::zero_init();
         P::constructor_1(&raw mut __v);
@@ -150,6 +150,6 @@ pub static mut p_2: libcc2rs::LazyStatic<P> = libcc2rs::LazyStatic::new(|| unsaf
     }
 });
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut a_1);
-    libcc2rs::LazyStatic::get(&raw mut p_2);
+    libcc2rs::LazyStatic::get(&raw mut a_2);
+    libcc2rs::LazyStatic::get(&raw mut p_3);
 }

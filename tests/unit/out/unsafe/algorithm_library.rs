@@ -385,24 +385,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__int__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, i32),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__int__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__int__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__int__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__int__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__int__)
-    }
-}
 pub unsafe fn __cpp2rust_tree_next_10(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
@@ -823,8 +805,6 @@ impl std_map_int__int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_> for std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ { unsafe fn upcast(__p: *mut std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ ) } }
-impl Downcast<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___> for std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ ) -> *mut std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___  { (derived_ptr!(__p, std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___, __base) as *mut std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ ) } }
 impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::constructor_1(&raw mut (*this).__base) ;
@@ -921,7 +901,7 @@ impl P {
         (&raw mut (*this).n).write(vec![0]);
     }
 }
-pub unsafe fn pr_17(mut t: *const libc::c_char, c: LvalueRef<Const<CxxVector<i32>>>) {
+pub unsafe fn pr_18(mut t: *const libc::c_char, c: LvalueRef<Const<CxxVector<i32>>>) {
     let c = (c.as_ptr() as *const CxxVector<i32>);
     libc::printf(c"%s:".as_ptr() as *const libc::c_char, (t));
     {
@@ -938,7 +918,7 @@ pub unsafe fn pr_17(mut t: *const libc::c_char, c: LvalueRef<Const<CxxVector<i32
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
 }
-pub unsafe fn odd_18(mut x: i32) -> bool {
+pub unsafe fn odd_19(mut x: i32) -> bool {
     return (((x) % (2)) != (0));
 }
 pub fn main() {
@@ -973,7 +953,7 @@ unsafe fn main_0() -> i32 {
                     )
                 );
                 temporary!(__tmp_7 = (v).end());
-                rotate_19(
+                rotate_20(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_5),
                     ParameterObject::bind(&mut __tmp_6),
@@ -982,18 +962,18 @@ unsafe fn main_0() -> i32 {
             });
         }
     };
-    pr_17(c"rot".as_ptr(), LvalueRef::bind(&v));
+    pr_18(c"rot".as_ptr(), LvalueRef::bind(&v));
     object!(m, (RandomAccessIterator<i32>), |m| {
         temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_9: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_8 = (v).begin());
             temporary!(__tmp_9 = (v).end());
-            partition_20(
+            partition_21(
                 m,
                 ParameterObject::bind(&mut __tmp_8),
                 ParameterObject::bind(&mut __tmp_9),
-                Some(odd_18 as unsafe fn(i32) -> bool),
+                Some(odd_19 as unsafe fn(i32) -> bool),
             )
         })
     });
@@ -1066,23 +1046,23 @@ unsafe fn main_0() -> i32 {
             ({
                 temporary!(__tmp_14 = (v).begin());
                 temporary!(__tmp_15 = (v).end());
-                stable_partition_21(
+                stable_partition_22(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_14),
                     ParameterObject::bind(&mut __tmp_15),
-                    Some(odd_18 as unsafe fn(i32) -> bool),
+                    Some(odd_19 as unsafe fn(i32) -> bool),
                 )
             });
         }
     };
-    pr_17(c"sp".as_ptr(), LvalueRef::bind(&v));
+    pr_18(c"sp".as_ptr(), LvalueRef::bind(&v));
     {
         temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_17: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_16 = (v).begin());
             temporary!(__tmp_17 = (v).end());
-            make_heap_22(
+            make_heap_23(
                 ParameterObject::bind(&mut __tmp_16),
                 ParameterObject::bind(&mut __tmp_17),
             )
@@ -1095,7 +1075,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_18 = (v).begin());
             temporary!(__tmp_19 = (v).end());
-            push_heap_23(
+            push_heap_24(
                 ParameterObject::bind(&mut __tmp_18),
                 ParameterObject::bind(&mut __tmp_19),
             )
@@ -1108,7 +1088,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_20 = (v).begin());
             temporary!(__tmp_21 = (v).end());
-            pop_heap_24(
+            pop_heap_25(
                 ParameterObject::bind(&mut __tmp_20),
                 ParameterObject::bind(&mut __tmp_21),
             )
@@ -1122,13 +1102,13 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_22 = (v).begin());
             temporary!(__tmp_23 = (v).end());
-            sort_heap_25(
+            sort_heap_26(
                 ParameterObject::bind(&mut __tmp_22),
                 ParameterObject::bind(&mut __tmp_23),
             )
         })
     };
-    pr_17(c"heap".as_ptr(), LvalueRef::bind(&v));
+    pr_18(c"heap".as_ptr(), LvalueRef::bind(&v));
     object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a),
         (
@@ -1154,7 +1134,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_25 = (a).end());
             temporary!(__tmp_26 = (b).begin());
             temporary!(__tmp_27 = (b).end());
-            set_union_26(
+            set_union_27(
                 ParameterObject::bind(&mut __tmp_24),
                 ParameterObject::bind(&mut __tmp_25),
                 ParameterObject::bind(&mut __tmp_26),
@@ -1163,7 +1143,7 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    pr_17(c"un".as_ptr(), LvalueRef::bind(&o));
+    pr_18(c"un".as_ptr(), LvalueRef::bind(&o));
     CxxVector::clear((&mut o).bind_lvalue());
     {
         temporary!(__tmp_28: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -1175,7 +1155,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_29 = (a).end());
             temporary!(__tmp_30 = (b).begin());
             temporary!(__tmp_31 = (b).end());
-            set_intersection_27(
+            set_intersection_28(
                 ParameterObject::bind(&mut __tmp_28),
                 ParameterObject::bind(&mut __tmp_29),
                 ParameterObject::bind(&mut __tmp_30),
@@ -1184,7 +1164,7 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    pr_17(c"in".as_ptr(), LvalueRef::bind(&o));
+    pr_18(c"in".as_ptr(), LvalueRef::bind(&o));
     CxxVector::clear((&mut o).bind_lvalue());
     {
         temporary!(__tmp_32: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -1196,7 +1176,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_33 = (a).end());
             temporary!(__tmp_34 = (b).begin());
             temporary!(__tmp_35 = (b).end());
-            merge_28(
+            merge_29(
                 ParameterObject::bind(&mut __tmp_32),
                 ParameterObject::bind(&mut __tmp_33),
                 ParameterObject::bind(&mut __tmp_34),
@@ -1205,7 +1185,7 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    pr_17(c"mg".as_ptr(), LvalueRef::bind(&o));
+    pr_18(c"mg".as_ptr(), LvalueRef::bind(&o));
     CxxVector::clear((&mut o).bind_lvalue());
     {
         temporary!(__tmp_36: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -1213,7 +1193,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_36 = (v).begin());
             temporary!(__tmp_37 = (v).end());
-            copy_if_29(
+            copy_if_30(
                 ParameterObject::bind(&mut __tmp_36),
                 ParameterObject::bind(&mut __tmp_37),
                 back_inserter_0(LvalueRef::bind(&mut o)),
@@ -1225,14 +1205,14 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    pr_17(c"ci".as_ptr(), LvalueRef::bind(&o));
+    pr_18(c"ci".as_ptr(), LvalueRef::bind(&o));
     let mut arr: [i32; 3] = [3, 1, 2];
     let mut __do_while = true;
     'loop_: while __do_while
         || ({
             let _first: *mut i32 = arr.as_mut_ptr();
             let _last: *mut i32 = arr.as_mut_ptr().offset((3) as isize);
-            next_permutation_30(_first, _last)
+            next_permutation_31(_first, _last)
         })
     {
         __do_while = false;
@@ -1288,7 +1268,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_39 = (ps).begin());
             temporary!(__tmp_40 = (ps).end());
-            sort_31(
+            sort_32(
                 ParameterObject::bind(&mut __tmp_39),
                 ParameterObject::bind(&mut __tmp_40),
                 FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(
@@ -1321,7 +1301,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_41 = (ps).begin());
             temporary!(__tmp_42 = (ps).end());
-            find_if_32(
+            find_if_33(
                 it,
                 ParameterObject::bind(&mut __tmp_41),
                 ParameterObject::bind(&mut __tmp_42),
@@ -1353,7 +1333,7 @@ unsafe fn main_0() -> i32 {
                 )
             );
             temporary!(__tmp_45 = (ps).end());
-            partial_sort_33(
+            partial_sort_34(
                 ParameterObject::bind(&mut __tmp_43),
                 ParameterObject::bind(&mut __tmp_44),
                 ParameterObject::bind(&mut __tmp_45),
@@ -1381,7 +1361,7 @@ unsafe fn main_0() -> i32 {
                         ({
                             temporary!(__tmp_48 = (ps).begin());
                             temporary!(__tmp_49 = (ps).end());
-                            remove_if_34(
+                            remove_if_35(
                                 &raw mut __tmp_47,
                                 ParameterObject::bind(&mut __tmp_48),
                                 ParameterObject::bind(&mut __tmp_49),
@@ -1426,7 +1406,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_51 = RandomAccessIterator::Vec((s).as_mut_ptr()));
             temporary!(__tmp_52 = RandomAccessIterator::Vec((s).as_mut_ptr().add((s).len() - 1)));
-            reverse_35(
+            reverse_36(
                 ParameterObject::bind(&mut __tmp_51),
                 ParameterObject::bind(&mut __tmp_52),
             )
@@ -1442,7 +1422,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_54 = RandomAccessIterator::Vec((s).as_mut_ptr().add((s).len() - 1)));
             temporary!(__tmp_55 = ('l' as libc::c_char));
             temporary!(__tmp_56 = ('L' as libc::c_char));
-            replace_36(
+            replace_37(
                 ParameterObject::bind(&mut __tmp_53),
                 ParameterObject::bind(&mut __tmp_54),
                 LvalueRef::bind(&mut __tmp_55),
@@ -1463,7 +1443,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_58 = RandomAccessIterator::Vec((s).as_mut_ptr().add((s).len() - 1))
                 );
                 temporary!(__tmp_59 = ('L' as libc::c_char));
-                count_37(
+                count_38(
                     ParameterObject::bind(&mut __tmp_57),
                     ParameterObject::bind(&mut __tmp_58),
                     LvalueRef::bind(&mut __tmp_59),
@@ -1485,7 +1465,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            accumulate_38(
+            accumulate_39(
                 j,
                 ParameterObject::bind(&mut __tmp_60),
                 ParameterObject::bind(&mut __tmp_61),
@@ -1533,7 +1513,7 @@ unsafe fn main_0() -> i32 {
                         3
                     )
                 );
-                min_39(ParameterObject::bind(&mut __tmp_63))
+                min_40(ParameterObject::bind(&mut __tmp_63))
             }),
             ({
                 temporary!(
@@ -1542,13 +1522,13 @@ unsafe fn main_0() -> i32 {
                         3
                     )
                 );
-                max_40(ParameterObject::bind(&mut __tmp_65))
+                max_41(ParameterObject::bind(&mut __tmp_65))
             }),
             (*(({
                 temporary!(__tmp_67 = 15);
                 temporary!(__tmp_68 = 0);
                 temporary!(__tmp_69 = 10);
-                clamp_41(
+                clamp_42(
                     LvalueRef::bind(&mut __tmp_67),
                     LvalueRef::bind(&mut __tmp_68),
                     LvalueRef::bind(&mut __tmp_69),
@@ -1559,8 +1539,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (gcd_42(12, 18)),
-        (lcm_43(4, 6)),
+        (gcd_43(12, 18)),
+        (lcm_44(4, 6)),
     );
     object!(
         mm,
@@ -1571,7 +1551,7 @@ unsafe fn main_0() -> i32 {
             ({
                 temporary!(__tmp_70 = (a).begin());
                 temporary!(__tmp_71 = (a).end());
-                minmax_element_44(
+                minmax_element_45(
                     mm,
                     ParameterObject::bind(&mut __tmp_70),
                     ParameterObject::bind(&mut __tmp_71),
@@ -1600,7 +1580,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_72 = (a).begin());
                 temporary!(__tmp_73 = (a).end());
                 temporary!(__tmp_74 = (b).begin());
-                inner_product_45(
+                inner_product_46(
                     ParameterObject::bind(&mut __tmp_72),
                     ParameterObject::bind(&mut __tmp_73),
                     ParameterObject::bind(&mut __tmp_74),
@@ -1611,7 +1591,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_75 = (a).begin());
                 temporary!(__tmp_76 = (a).end());
                 temporary!(__tmp_77 = (b).begin());
-                equal_46(
+                equal_47(
                     ParameterObject::bind(&mut __tmp_75),
                     ParameterObject::bind(&mut __tmp_76),
                     ParameterObject::bind(&mut __tmp_77),
@@ -1621,7 +1601,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_78 = (a).begin());
                 temporary!(__tmp_79 = (a).end());
                 temporary!(__tmp_80 = 5);
-                binary_search_47(
+                binary_search_48(
                     ParameterObject::bind(&mut __tmp_78),
                     ParameterObject::bind(&mut __tmp_79),
                     LvalueRef::bind(&mut __tmp_80),
@@ -1640,7 +1620,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_81 = (o).begin());
                 temporary!(__tmp_82 = (o).end());
                 temporary!(__tmp_83 = 7);
-                equal_range_48(
+                equal_range_49(
                     er,
                     ParameterObject::bind(&mut __tmp_81),
                     ParameterObject::bind(&mut __tmp_82),
@@ -1669,7 +1649,7 @@ unsafe fn main_0() -> i32 {
                         ((&mut (er).1).bind_lvalue_const(),)
                     )
                 );
-                distance_49(
+                distance_50(
                     ParameterObject::bind(&mut __tmp_84),
                     ParameterObject::bind(&mut __tmp_85),
                 )
@@ -1691,7 +1671,7 @@ unsafe fn main_0() -> i32 {
     let mut mi: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ({
         let _first: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_  = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut mp . __base ) , ) ;
         let _last: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_  = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut mp . __base ) , ) ;
-        find_if_50(
+        find_if_51(
             _first,
             _last,
             FnPtr::<fn(LvalueRef<Const<(i32, i32)>>) -> bool>::new(
@@ -1713,7 +1693,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_88: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());
-        libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char , ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_88 = next_51 ( std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut mp . __base ) , ) , 1_isize , ) ) ) ) ) , ) ) ).1 ) , )
+        libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char , ( (( * std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_88 = next_52 ( std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut mp . __base ) , ) , 1_isize , ) ) ) ) ) , ) ) ).1 ) , )
     };
     object!(f, (CxxVector<i32>), |f| Constructor::construct(
         (f),
@@ -1727,7 +1707,7 @@ unsafe fn main_0() -> i32 {
             ({
                 temporary!(__tmp_89 = (f).begin());
                 temporary!(__tmp_90 = 9);
-                fill_n_52(
+                fill_n_53(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_89),
                     2,
@@ -1750,7 +1730,7 @@ unsafe fn main_0() -> i32 {
                 )
             );
             temporary!(__tmp_92 = (f).end());
-            generate_53(
+            generate_54(
                 ParameterObject::bind(&mut __tmp_91),
                 ParameterObject::bind(&mut __tmp_92),
                 lambda!(
@@ -1764,7 +1744,7 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    pr_17(c"fg".as_ptr(), LvalueRef::bind(&f));
+    pr_18(c"fg".as_ptr(), LvalueRef::bind(&f));
     {
         temporary!(__tmp_93: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_94: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -1775,7 +1755,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_93 = (f).begin());
                 temporary!(__tmp_94 = (f).end());
                 temporary!(__tmp_95 = (f).begin());
-                partial_sum_54(
+                partial_sum_55(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_93),
                     ParameterObject::bind(&mut __tmp_94),
@@ -1784,7 +1764,7 @@ unsafe fn main_0() -> i32 {
             });
         }
     };
-    pr_17(c"ps".as_ptr(), LvalueRef::bind(&f));
+    pr_18(c"ps".as_ptr(), LvalueRef::bind(&f));
     {
         temporary!(__tmp_96: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_97: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -1793,7 +1773,7 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(__tmp_96 = (f).begin());
                 temporary!(__tmp_97 = (f).end());
-                is_sorted_55(
+                is_sorted_56(
                     ParameterObject::bind(&mut __tmp_96),
                     ParameterObject::bind(&mut __tmp_97),
                 )
@@ -1815,7 +1795,7 @@ unsafe fn main_0() -> i32 {
                 )
             );
             temporary!(__tmp_100 = (v).end());
-            nth_element_56(
+            nth_element_57(
                 ParameterObject::bind(&mut __tmp_98),
                 ParameterObject::bind(&mut __tmp_99),
                 ParameterObject::bind(&mut __tmp_100),
@@ -1836,7 +1816,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_101 = (a).begin());
                 temporary!(__tmp_102 = (a).end());
                 temporary!(__tmp_103 = (b).begin());
-                swap_ranges_57(
+                swap_ranges_58(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_101),
                     ParameterObject::bind(&mut __tmp_102),
@@ -1845,7 +1825,7 @@ unsafe fn main_0() -> i32 {
             });
         }
     };
-    pr_17(c"sr".as_ptr(), LvalueRef::bind(&a));
+    pr_18(c"sr".as_ptr(), LvalueRef::bind(&a));
     {
         temporary!(__tmp_104: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_105: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -1858,7 +1838,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_105 = (a).end());
                 temporary!(__tmp_106 = (b).begin());
                 temporary!(__tmp_107 = (b).end());
-                lexicographical_compare_58(
+                lexicographical_compare_59(
                     ParameterObject::bind(&mut __tmp_104),
                     ParameterObject::bind(&mut __tmp_105),
                     ParameterObject::bind(&mut __tmp_106),
@@ -1869,7 +1849,7 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-pub unsafe fn advance_by_59(
+pub unsafe fn advance_by_60(
     it: LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
     mut n: i64,
     mut _a2: BidirectionalIteratorTag,
@@ -1892,7 +1872,7 @@ pub unsafe fn advance_by_59(
         n.prefix_inc();
     }
 }
-pub unsafe fn advance_by_60(
+pub unsafe fn advance_by_61(
     it: LvalueRef<RandomAccessIterator<i32>>,
     mut n: i64,
     mut _a2: RandomAccessIteratorTag,
@@ -1904,18 +1884,18 @@ pub unsafe fn advance_by_60(
     )
     .as_ptr();
 }
-pub unsafe fn advance_61(it: LvalueRef<RandomAccessIterator<i32>>, mut n: i64) {
+pub unsafe fn advance_62(it: LvalueRef<RandomAccessIterator<i32>>, mut n: i64) {
     let it = (it.as_ptr() as *mut RandomAccessIterator<i32>);
-    advance_by_60(LvalueRef::bind(it), n, RandomAccessIteratorTag);
+    advance_by_61(LvalueRef::bind(it), n, RandomAccessIteratorTag);
 }
-pub unsafe fn advance_62(
+pub unsafe fn advance_63(
     it: LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
     mut n: i64,
 ) {
     let it = (it.as_ptr() as *mut std___cpp2rust_tree_iterator_std_pair_const_int__int___false_);
-    advance_by_59(LvalueRef::bind(it), n, BidirectionalIteratorTag);
+    advance_by_60(LvalueRef::bind(it), n, BidirectionalIteratorTag);
 }
-pub unsafe fn distance_between_63(
+pub unsafe fn distance_between_64(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut _a2: RandomAccessIteratorTag,
@@ -1932,7 +1912,7 @@ pub unsafe fn distance_between_63(
         __r
     };
 }
-pub unsafe fn distance_49(
+pub unsafe fn distance_50(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> isize {
@@ -1950,7 +1930,7 @@ pub unsafe fn distance_49(
                 __tmp_109,
                 Constructor::construct((&raw mut __tmp_109), ((last).bind_lvalue_const(),))
             );
-            distance_between_63(
+            distance_between_64(
                 ParameterObject::bind(&mut __tmp_108),
                 ParameterObject::bind(&mut __tmp_109),
                 RandomAccessIteratorTag,
@@ -1958,14 +1938,14 @@ pub unsafe fn distance_49(
         });
     };
 }
-pub unsafe fn next_51(
+pub unsafe fn next_52(
     mut it: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
     mut n: isize,
 ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
-    advance_62(LvalueRef::bind(&mut it), (n as i64));
+    advance_63(LvalueRef::bind(&mut it), (n as i64));
     return it;
 }
-pub unsafe fn find_if_32(
+pub unsafe fn find_if_33(
     __return: *mut RandomAccessIterator<P>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -1984,7 +1964,7 @@ pub unsafe fn find_if_32(
     Constructor::construct((__return), ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn find_if_50(
+pub unsafe fn find_if_51(
     mut first: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
     mut last: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_,
     mut pred: FnPtr<fn(LvalueRef<Const<(i32, i32)>>) -> bool>,
@@ -2004,7 +1984,7 @@ pub unsafe fn find_if_50(
     }
     return first;
 }
-pub unsafe fn count_37(
+pub unsafe fn count_38(
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
     value: LvalueRef<Const<libc::c_char>>,
@@ -2029,7 +2009,7 @@ pub unsafe fn count_37(
     }
     return n;
 }
-pub unsafe fn equal_46(
+pub unsafe fn equal_47(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -2054,7 +2034,7 @@ pub unsafe fn equal_46(
     }
     return true;
 }
-pub unsafe fn copy_if_29(
+pub unsafe fn copy_if_30(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut out: std_back_insert_iterator_std_vector_int__std_allocator_int___,
@@ -2080,7 +2060,7 @@ pub unsafe fn copy_if_29(
     }
     return out;
 }
-pub unsafe fn iter_swap_64(
+pub unsafe fn iter_swap_65(
     a: ParameterObject<RandomAccessIterator<i32>>,
     b: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -2091,10 +2071,10 @@ pub unsafe fn iter_swap_64(
         ((Indirection::indirection((b).bind_lvalue_const())).as_ptr() as *mut i32).bind_lvalue(),
     );
 }
-pub unsafe fn iter_swap_65(mut a: *mut i32, mut b: *mut i32) {
+pub unsafe fn iter_swap_66(mut a: *mut i32, mut b: *mut i32) {
     swap((a).bind_lvalue(), (b).bind_lvalue());
 }
-pub unsafe fn iter_swap_66(
+pub unsafe fn iter_swap_67(
     a: ParameterObject<RandomAccessIterator<libc::c_char>>,
     b: ParameterObject<RandomAccessIterator<libc::c_char>>,
 ) {
@@ -2107,7 +2087,7 @@ pub unsafe fn iter_swap_66(
             .bind_lvalue(),
     );
 }
-pub unsafe fn iter_swap_67(
+pub unsafe fn iter_swap_68(
     a: ParameterObject<RandomAccessIterator<P>>,
     b: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -2118,7 +2098,7 @@ pub unsafe fn iter_swap_67(
         ((Indirection::indirection((b).bind_lvalue_const())).as_ptr() as *mut P).bind_lvalue(),
     );
 }
-pub unsafe fn swap_ranges_57(
+pub unsafe fn swap_ranges_58(
     __return: *mut RandomAccessIterator<i32>,
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
@@ -2150,7 +2130,7 @@ pub unsafe fn swap_ranges_57(
                             ((first2).bind_lvalue_const(),)
                         )
                     );
-                    iter_swap_64(
+                    iter_swap_65(
                         ParameterObject::bind(&mut __tmp_110),
                         ParameterObject::bind(&mut __tmp_111),
                     )
@@ -2163,7 +2143,7 @@ pub unsafe fn swap_ranges_57(
     Constructor::construct((__return), ((first2).bind_rvalue(),));
     return;
 }
-pub unsafe fn replace_36(
+pub unsafe fn replace_37(
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
     old_value: LvalueRef<Const<libc::c_char>>,
@@ -2189,7 +2169,7 @@ pub unsafe fn replace_36(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn fill_n_52(
+pub unsafe fn fill_n_53(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut n: i32,
@@ -2211,7 +2191,7 @@ pub unsafe fn fill_n_52(
     Constructor::construct((__return), ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn generate_53(
+pub unsafe fn generate_54(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut gen_: FnPtr<fn() -> i32>,
@@ -2229,7 +2209,7 @@ pub unsafe fn generate_53(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn remove_if_34(
+pub unsafe fn remove_if_35(
     __return: *mut RandomAccessIterator<P>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -2280,17 +2260,17 @@ pub unsafe fn remove_if_34(
     Constructor::construct((__return), ((&mut out).bind_rvalue(),));
     return;
 }
-pub unsafe fn reverse_68(mut first: *mut i32, mut last: *mut i32) {
+pub unsafe fn reverse_69(mut first: *mut i32, mut last: *mut i32) {
     'loop_: while ((first) != (last)) {
         last.prefix_dec();
         if ((first) == (last)) {
             return;
         }
-        iter_swap_65(first, last);
+        iter_swap_66(first, last);
         first.prefix_inc();
     }
 }
-pub unsafe fn reverse_35(
+pub unsafe fn reverse_36(
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
 ) {
@@ -2319,7 +2299,7 @@ pub unsafe fn reverse_35(
                     __tmp_113,
                     Constructor::construct((&raw mut __tmp_113), ((last).bind_lvalue_const(),))
                 );
-                iter_swap_66(
+                iter_swap_67(
                     ParameterObject::bind(&mut __tmp_112),
                     ParameterObject::bind(&mut __tmp_113),
                 )
@@ -2328,7 +2308,7 @@ pub unsafe fn reverse_35(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn rotate_19(
+pub unsafe fn rotate_20(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     middle: ParameterObject<RandomAccessIterator<i32>>,
@@ -2389,7 +2369,7 @@ pub unsafe fn rotate_19(
                                 ((&mut read).bind_lvalue_const(),)
                             )
                         );
-                        iter_swap_64(
+                        iter_swap_65(
                             ParameterObject::bind(&mut __tmp_114),
                             ParameterObject::bind(&mut __tmp_115),
                         )
@@ -2425,7 +2405,7 @@ pub unsafe fn rotate_19(
                     __tmp_118,
                     Constructor::construct((&raw mut __tmp_118), ((last).bind_lvalue_const(),))
                 );
-                rotate_19(
+                rotate_20(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_116),
                     ParameterObject::bind(&mut __tmp_117),
@@ -2437,7 +2417,7 @@ pub unsafe fn rotate_19(
     Constructor::construct((__return), ((&mut write).bind_rvalue(),));
     return;
 }
-pub unsafe fn partition_20(
+pub unsafe fn partition_21(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2489,7 +2469,7 @@ pub unsafe fn partition_20(
                                 ((&mut it).bind_lvalue_const(),)
                             )
                         );
-                        iter_swap_64(
+                        iter_swap_65(
                             ParameterObject::bind(&mut __tmp_119),
                             ParameterObject::bind(&mut __tmp_120),
                         )
@@ -2503,7 +2483,7 @@ pub unsafe fn partition_20(
     Constructor::construct((__return), ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn stable_partition_21(
+pub unsafe fn stable_partition_22(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2569,7 +2549,7 @@ pub unsafe fn stable_partition_21(
                                     ((&mut next).bind_lvalue_const(),)
                                 )
                             );
-                            rotate_19(
+                            rotate_20(
                                 &raw mut __v,
                                 ParameterObject::bind(&mut __tmp_121),
                                 ParameterObject::bind(&mut __tmp_122),
@@ -2586,7 +2566,7 @@ pub unsafe fn stable_partition_21(
     Constructor::construct((__return), ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn is_sorted_until_69(
+pub unsafe fn is_sorted_until_70(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2621,7 +2601,7 @@ pub unsafe fn is_sorted_until_69(
     Constructor::construct((__return), ((last).bind_rvalue(),));
     return;
 }
-pub unsafe fn is_sorted_55(
+pub unsafe fn is_sorted_56(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> bool {
@@ -2646,7 +2626,7 @@ pub unsafe fn is_sorted_55(
                         __tmp_126,
                         Constructor::construct((&raw mut __tmp_126), ((last).bind_lvalue_const(),))
                     );
-                    is_sorted_until_69(
+                    is_sorted_until_70(
                         &raw mut __tmp_124,
                         ParameterObject::bind(&mut __tmp_125),
                         ParameterObject::bind(&mut __tmp_126),
@@ -2658,7 +2638,7 @@ pub unsafe fn is_sorted_55(
         )
     };
 }
-pub unsafe fn lower_bound_70(
+pub unsafe fn lower_bound_71(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2679,7 +2659,7 @@ pub unsafe fn lower_bound_70(
                 __tmp_128,
                 Constructor::construct((&raw mut __tmp_128), ((last).bind_lvalue_const(),))
             );
-            distance_49(
+            distance_50(
                 ParameterObject::bind(&mut __tmp_127),
                 ParameterObject::bind(&mut __tmp_128),
             )
@@ -2690,7 +2670,7 @@ pub unsafe fn lower_bound_70(
         object!(middle, (RandomAccessIterator<i32>), |middle| {
             Constructor::construct((middle), ((first).bind_lvalue_const(),))
         });
-        advance_61(LvalueRef::bind(&mut middle), (half as i64));
+        advance_62(LvalueRef::bind(&mut middle), (half as i64));
         if ((*((Indirection::indirection((&mut middle).bind_lvalue_const())).as_ptr() as *mut i32))
             < (*value))
         {
@@ -2705,7 +2685,7 @@ pub unsafe fn lower_bound_70(
     Constructor::construct((__return), ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn upper_bound_71(
+pub unsafe fn upper_bound_72(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2726,7 +2706,7 @@ pub unsafe fn upper_bound_71(
                 __tmp_130,
                 Constructor::construct((&raw mut __tmp_130), ((last).bind_lvalue_const(),))
             );
-            distance_49(
+            distance_50(
                 ParameterObject::bind(&mut __tmp_129),
                 ParameterObject::bind(&mut __tmp_130),
             )
@@ -2737,7 +2717,7 @@ pub unsafe fn upper_bound_71(
         object!(middle, (RandomAccessIterator<i32>), |middle| {
             Constructor::construct((middle), ((first).bind_lvalue_const(),))
         });
-        advance_61(LvalueRef::bind(&mut middle), (half as i64));
+        advance_62(LvalueRef::bind(&mut middle), (half as i64));
         if ((*value)
             < (*((Indirection::indirection((&mut middle).bind_lvalue_const())).as_ptr()
                 as *mut i32)))
@@ -2753,7 +2733,7 @@ pub unsafe fn upper_bound_71(
     Constructor::construct((__return), ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn equal_range_48(
+pub unsafe fn equal_range_49(
     __return: *mut (RandomAccessIterator<i32>, RandomAccessIterator<i32>),
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2782,7 +2762,7 @@ pub unsafe fn equal_range_48(
                         __tmp_132,
                         Constructor::construct((&raw mut __tmp_132), ((last).bind_lvalue_const(),))
                     );
-                    lower_bound_70(
+                    lower_bound_71(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_131),
                         ParameterObject::bind(&mut __tmp_132),
@@ -2805,7 +2785,7 @@ pub unsafe fn equal_range_48(
                         __tmp_134,
                         Constructor::construct((&raw mut __tmp_134), ((last).bind_lvalue_const(),))
                     );
-                    upper_bound_71(
+                    upper_bound_72(
                         &raw mut __v,
                         ParameterObject::bind(&mut __tmp_133),
                         ParameterObject::bind(&mut __tmp_134),
@@ -2818,7 +2798,7 @@ pub unsafe fn equal_range_48(
     });
     return;
 }
-pub unsafe fn binary_search_47(
+pub unsafe fn binary_search_48(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     value: LvalueRef<Const<i32>>,
@@ -2838,7 +2818,7 @@ pub unsafe fn binary_search_47(
                 __tmp_136,
                 Constructor::construct((&raw mut __tmp_136), ((last).bind_lvalue_const(),))
             );
-            lower_bound_70(
+            lower_bound_71(
                 it,
                 ParameterObject::bind(&mut __tmp_135),
                 ParameterObject::bind(&mut __tmp_136),
@@ -2852,7 +2832,7 @@ pub unsafe fn binary_search_47(
     )) && (!((*value)
         < (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))));
 }
-pub unsafe fn merge_28(
+pub unsafe fn merge_29(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -2892,7 +2872,7 @@ pub unsafe fn merge_28(
     }
     return out;
 }
-pub unsafe fn set_union_26(
+pub unsafe fn set_union_27(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -2942,7 +2922,7 @@ pub unsafe fn set_union_26(
     }
     return out;
 }
-pub unsafe fn set_intersection_27(
+pub unsafe fn set_intersection_28(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -2980,7 +2960,7 @@ pub unsafe fn set_intersection_27(
     }
     return out;
 }
-pub unsafe fn push_heap_23(
+pub unsafe fn push_heap_24(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3027,7 +3007,7 @@ pub unsafe fn push_heap_23(
         child = parent;
     }
 }
-pub unsafe fn sift_down_72(
+pub unsafe fn sift_down_73(
     first: ParameterObject<RandomAccessIterator<i32>>,
     mut parent: i64,
     mut n: i64,
@@ -3082,7 +3062,7 @@ pub unsafe fn sift_down_72(
         parent = child;
     }
 }
-pub unsafe fn sift_down_73(
+pub unsafe fn sift_down_74(
     first: ParameterObject<RandomAccessIterator<P>>,
     mut parent: i64,
     mut n: i64,
@@ -3150,7 +3130,7 @@ pub unsafe fn sift_down_73(
         parent = child;
     }
 }
-pub unsafe fn pop_heap_24(
+pub unsafe fn pop_heap_25(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3186,12 +3166,12 @@ pub unsafe fn pop_heap_24(
                 );
                 let _parent: i64 = (((n) - (n)) as i64);
                 let _n: i64 = (n as i64);
-                sift_down_72(ParameterObject::bind(&mut __tmp_137), _parent, _n)
+                sift_down_73(ParameterObject::bind(&mut __tmp_137), _parent, _n)
             })
         };
     }
 }
-pub unsafe fn pop_heap_74(
+pub unsafe fn pop_heap_75(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -3227,12 +3207,12 @@ pub unsafe fn pop_heap_74(
                 );
                 let _parent: i64 = (((n) - (n)) as i64);
                 let _n: i64 = (n as i64);
-                sift_down_73(ParameterObject::bind(&mut __tmp_138), _parent, _n)
+                sift_down_74(ParameterObject::bind(&mut __tmp_138), _parent, _n)
             })
         };
     }
 }
-pub unsafe fn make_heap_22(
+pub unsafe fn make_heap_23(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3261,7 +3241,7 @@ pub unsafe fn make_heap_22(
                             ((first).bind_lvalue_const(),)
                         )
                     );
-                    sift_down_72(
+                    sift_down_73(
                         ParameterObject::bind(&mut __tmp_139),
                         (i as i64),
                         (n as i64),
@@ -3271,7 +3251,7 @@ pub unsafe fn make_heap_22(
         }
     }
 }
-pub unsafe fn make_heap_75(
+pub unsafe fn make_heap_76(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -3300,7 +3280,7 @@ pub unsafe fn make_heap_75(
                             ((first).bind_lvalue_const(),)
                         )
                     );
-                    sift_down_73(
+                    sift_down_74(
                         ParameterObject::bind(&mut __tmp_140),
                         (i as i64),
                         (n as i64),
@@ -3310,7 +3290,7 @@ pub unsafe fn make_heap_75(
         }
     }
 }
-pub unsafe fn sort_heap_25(
+pub unsafe fn sort_heap_26(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -3342,7 +3322,7 @@ pub unsafe fn sort_heap_25(
                         __tmp_142,
                         Constructor::construct((&raw mut __tmp_142), ((last).bind_lvalue_const(),))
                     );
-                    pop_heap_24(
+                    pop_heap_25(
                         ParameterObject::bind(&mut __tmp_141),
                         ParameterObject::bind(&mut __tmp_142),
                     )
@@ -3352,7 +3332,7 @@ pub unsafe fn sort_heap_25(
         PrefixDecrement::prefix_decrement((last).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn sort_heap_76(
+pub unsafe fn sort_heap_77(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
 ) {
@@ -3384,7 +3364,7 @@ pub unsafe fn sort_heap_76(
                         __tmp_144,
                         Constructor::construct((&raw mut __tmp_144), ((last).bind_lvalue_const(),))
                     );
-                    pop_heap_74(
+                    pop_heap_75(
                         ParameterObject::bind(&mut __tmp_143),
                         ParameterObject::bind(&mut __tmp_144),
                     )
@@ -3394,7 +3374,7 @@ pub unsafe fn sort_heap_76(
         PrefixDecrement::prefix_decrement((last).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn sort_31(
+pub unsafe fn sort_32(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     mut comp: FnPtr<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>,
@@ -3419,7 +3399,7 @@ pub unsafe fn sort_31(
         )
     };
 }
-pub unsafe fn partial_sort_33(
+pub unsafe fn partial_sort_34(
     first: ParameterObject<RandomAccessIterator<P>>,
     middle: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -3439,7 +3419,7 @@ pub unsafe fn partial_sort_33(
                 __tmp_148,
                 Constructor::construct((&raw mut __tmp_148), ((middle).bind_lvalue_const(),))
             );
-            make_heap_75(
+            make_heap_76(
                 ParameterObject::bind(&mut __tmp_147),
                 ParameterObject::bind(&mut __tmp_148),
             )
@@ -3484,7 +3464,7 @@ pub unsafe fn partial_sort_33(
                                     ((first).bind_lvalue_const(),)
                                 )
                             );
-                            iter_swap_67(
+                            iter_swap_68(
                                 ParameterObject::bind(&mut __tmp_149),
                                 ParameterObject::bind(&mut __tmp_150),
                             )
@@ -3518,7 +3498,7 @@ pub unsafe fn partial_sort_33(
                                 );
                                 __r
                             }) as i64);
-                            sift_down_73(ParameterObject::bind(&mut __tmp_151), _parent, _n)
+                            sift_down_74(ParameterObject::bind(&mut __tmp_151), _parent, _n)
                         })
                     };
                 }
@@ -3538,14 +3518,14 @@ pub unsafe fn partial_sort_33(
                 __tmp_153,
                 Constructor::construct((&raw mut __tmp_153), ((middle).bind_lvalue_const(),))
             );
-            sort_heap_76(
+            sort_heap_77(
                 ParameterObject::bind(&mut __tmp_152),
                 ParameterObject::bind(&mut __tmp_153),
             )
         })
     };
 }
-pub unsafe fn nth_element_56(
+pub unsafe fn nth_element_57(
     first: ParameterObject<RandomAccessIterator<i32>>,
     nth: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -3604,7 +3584,7 @@ pub unsafe fn nth_element_56(
         }
     };
 }
-pub unsafe fn min_39(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
+pub unsafe fn min_40(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     let list = (list.as_ptr() as *mut CxxInitializerList<i32>);
     let mut result: *const i32 = (*list).begin();
     {
@@ -3620,7 +3600,7 @@ pub unsafe fn min_39(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     }
     return (*result);
 }
-pub unsafe fn max_40(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
+pub unsafe fn max_41(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     let list = (list.as_ptr() as *mut CxxInitializerList<i32>);
     let mut result: *const i32 = (*list).begin();
     {
@@ -3636,7 +3616,7 @@ pub unsafe fn max_40(list: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     }
     return (*result);
 }
-pub unsafe fn clamp_41(
+pub unsafe fn clamp_42(
     value: LvalueRef<Const<i32>>,
     low: LvalueRef<Const<i32>>,
     high: LvalueRef<Const<i32>>,
@@ -3654,7 +3634,7 @@ pub unsafe fn clamp_41(
         })
     });
 }
-pub unsafe fn minmax_element_44(
+pub unsafe fn minmax_element_45(
     __return: *mut (RandomAccessIterator<i32>, RandomAccessIterator<i32>),
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -3707,7 +3687,7 @@ pub unsafe fn minmax_element_44(
     __return.write((((low).clone()), ((high).clone())));
     return;
 }
-pub unsafe fn lexicographical_compare_58(
+pub unsafe fn lexicographical_compare_59(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -3744,7 +3724,7 @@ pub unsafe fn lexicographical_compare_58(
     }
     return false;
 }
-pub unsafe fn next_permutation_30(mut first: *mut i32, mut last: *mut i32) -> bool {
+pub unsafe fn next_permutation_31(mut first: *mut i32, mut last: *mut i32) -> bool {
     if ((first) == (last)) {
         return false;
     }
@@ -3759,15 +3739,15 @@ pub unsafe fn next_permutation_30(mut first: *mut i32, mut last: *mut i32) -> bo
             'loop_: while !((*i) < (*j)) {
                 j.prefix_dec();
             }
-            iter_swap_65(i, j);
-            reverse_68(next, last);
+            iter_swap_66(i, j);
+            reverse_69(next, last);
             return true;
         }
     }
-    reverse_68(first, last);
+    reverse_69(first, last);
     return false;
 }
-pub unsafe fn accumulate_38(
+pub unsafe fn accumulate_39(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -3814,7 +3794,7 @@ pub unsafe fn accumulate_38(
     __return.write(std::mem::replace((&mut (*init)), vec![0]));
     return;
 }
-pub unsafe fn inner_product_45(
+pub unsafe fn inner_product_46(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -3839,7 +3819,7 @@ pub unsafe fn inner_product_45(
     }
     return init;
 }
-pub unsafe fn partial_sum_54(
+pub unsafe fn partial_sum_55(
     __return: *mut RandomAccessIterator<i32>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -3873,7 +3853,7 @@ pub unsafe fn partial_sum_54(
     Constructor::construct((__return), ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn gcd_42(mut m: i32, mut n: i32) -> i32 {
+pub unsafe fn gcd_43(mut m: i32, mut n: i32) -> i32 {
     let mut a: i32 = if ((m) < (0)) { -(m as i32) } else { (m as i32) };
     let mut b: i32 = if ((n) < (0)) { -(n as i32) } else { (n as i32) };
     'loop_: while ((b) != (0)) {
@@ -3883,13 +3863,13 @@ pub unsafe fn gcd_42(mut m: i32, mut n: i32) -> i32 {
     }
     return a;
 }
-pub unsafe fn lcm_43(mut m: i32, mut n: i32) -> i32 {
+pub unsafe fn lcm_44(mut m: i32, mut n: i32) -> i32 {
     if ((m) == (0)) || ((n) == (0)) {
         return 0;
     }
     let mut a: i32 = if ((m) < (0)) { -(m as i32) } else { (m as i32) };
     let mut b: i32 = if ((n) < (0)) { -(n as i32) } else { (n as i32) };
-    return (((a) / (gcd_42(a, b))) * (b));
+    return (((a) / (gcd_43(a, b))) * (b));
 }
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {

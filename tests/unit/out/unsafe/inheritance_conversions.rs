@@ -54,16 +54,6 @@ pub struct X {
     pub __base: T,
     pub m: T,
 }
-impl Upcast<T> for X {
-    unsafe fn upcast(__p: *mut X) -> *mut T {
-        (base_ptr!(__p, __base) as *mut T)
-    }
-}
-impl Downcast<X> for T {
-    unsafe fn downcast(__p: *mut T) -> *mut X {
-        (derived_ptr!(__p, X, __base) as *mut X)
-    }
-}
 impl X {
     pub unsafe fn constructor_1(this: *mut Self) {
         T::constructor_1(&raw mut (*this).__base, c"X".as_ptr());
@@ -93,26 +83,6 @@ pub struct Y {
     pub __base: X,
     pub k: T,
     pub v: i32,
-}
-impl Upcast<X> for Y {
-    unsafe fn upcast(__p: *mut Y) -> *mut X {
-        (base_ptr!(__p, __base) as *mut X)
-    }
-}
-impl Downcast<Y> for X {
-    unsafe fn downcast(__p: *mut X) -> *mut Y {
-        (derived_ptr!(__p, Y, __base) as *mut Y)
-    }
-}
-impl Upcast<T> for Y {
-    unsafe fn upcast(__p: *mut Y) -> *mut T {
-        (base_ptr!(__p, __base.__base) as *mut T)
-    }
-}
-impl Downcast<Y> for T {
-    unsafe fn downcast(__p: *mut T) -> *mut Y {
-        (derived_ptr!(__p, Y, __base.__base) as *mut Y)
-    }
 }
 impl Y {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -179,26 +149,6 @@ pub struct LR {
     pub __base: R,
     pub __base_1: L,
     pub t: T,
-}
-impl Upcast<R> for LR {
-    unsafe fn upcast(__p: *mut LR) -> *mut R {
-        (base_ptr!(__p, __base) as *mut R)
-    }
-}
-impl Downcast<LR> for R {
-    unsafe fn downcast(__p: *mut R) -> *mut LR {
-        (derived_ptr!(__p, LR, __base) as *mut LR)
-    }
-}
-impl Upcast<L> for LR {
-    unsafe fn upcast(__p: *mut LR) -> *mut L {
-        (base_ptr!(__p, __base_1) as *mut L)
-    }
-}
-impl Downcast<LR> for L {
-    unsafe fn downcast(__p: *mut L) -> *mut LR {
-        (derived_ptr!(__p, LR, __base_1) as *mut LR)
-    }
 }
 impl LR {
     pub unsafe fn constructor_1(this: *mut Self) {

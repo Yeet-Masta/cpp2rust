@@ -62,16 +62,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -185,95 +175,6 @@ pub struct std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {
     pub __base: std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
     pub element: i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {
-        (base_ptr!(__p, __base)
-            as *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2__double__char_>
-    for std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_2__double__char_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2__double__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_2__double__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_3__char_>
-    for std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_3__char_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_tuple_elements_3__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_3__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_3__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-            __base.__base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_4_>
-    for std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_4_ {
-        (base_ptr!(__p, __base.__base.__base.__base) as *mut std___cpp2rust_tuple_elements_4_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_4_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_4_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
-            __base.__base.__base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_ {}
 impl std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {
     pub unsafe fn constructor_2_1(
@@ -303,72 +204,6 @@ pub struct std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {
     pub __base: std___cpp2rust_tuple_elements_2__double__char_,
     pub element: *const libc::c_char,
 }
-impl Upcast<std___cpp2rust_tuple_elements_2__double__char_>
-    for std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_2__double__char_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2__double__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_2__double__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_3__char_>
-    for std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_3__char_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_3__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_3__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_3__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_4_>
-    for std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_4_ {
-        (base_ptr!(__p, __base.__base.__base) as *mut std___cpp2rust_tuple_elements_4_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_>
-    for std___cpp2rust_tuple_elements_4_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_4_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_,
-            __base.__base.__base
-        ) as *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_)
-    }
-}
 impl std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_ {}
 impl std___cpp2rust_tuple_elements_2__double__char_ {
     pub unsafe fn constructor_2_1(
@@ -396,43 +231,6 @@ pub struct std___cpp2rust_tuple_elements_2__double__char_ {
     pub __base: std___cpp2rust_tuple_elements_3__char_,
     pub element: f64,
 }
-impl Upcast<std___cpp2rust_tuple_elements_3__char_>
-    for std___cpp2rust_tuple_elements_2__double__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_2__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_3__char_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_3__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_2__double__char_>
-    for std___cpp2rust_tuple_elements_3__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_3__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_2__double__char_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_2__double__char_, __base)
-            as *mut std___cpp2rust_tuple_elements_2__double__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_4_> for std___cpp2rust_tuple_elements_2__double__char_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_2__double__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_4_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_4_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_2__double__char_> for std___cpp2rust_tuple_elements_4_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_4_,
-    ) -> *mut std___cpp2rust_tuple_elements_2__double__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_2__double__char_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_2__double__char_)
-    }
-}
 impl std___cpp2rust_tuple_elements_2__double__char_ {}
 impl std___cpp2rust_tuple_elements_3__char_ {
     pub unsafe fn constructor_2_1(
@@ -453,21 +251,6 @@ impl std___cpp2rust_tuple_elements_3__char_ {
 pub struct std___cpp2rust_tuple_elements_3__char_ {
     pub __base: std___cpp2rust_tuple_elements_4_,
     pub element: libc::c_char,
-}
-impl Upcast<std___cpp2rust_tuple_elements_4_> for std___cpp2rust_tuple_elements_3__char_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_3__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_4_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_4_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_3__char_> for std___cpp2rust_tuple_elements_4_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_4_,
-    ) -> *mut std___cpp2rust_tuple_elements_3__char_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_3__char_, __base)
-            as *mut std___cpp2rust_tuple_elements_3__char_)
-    }
 }
 impl std___cpp2rust_tuple_elements_3__char_ {}
 #[repr(C)]
@@ -656,26 +439,6 @@ impl std_logic_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_logic_error {
     unsafe fn delete_virtual(__p: *mut std_logic_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -826,36 +589,6 @@ impl std_out_of_range {
         },
     };
 }
-impl Upcast<std_logic_error> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base) as *mut std_out_of_range)
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base.__base) as *mut std_out_of_range)
-    }
-}
-impl Polymorphic for std_out_of_range {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_out_of_range) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -983,7 +716,7 @@ impl Destructible for std_unique_ptr_SList_std_basic_string_char__std_char_trait
 impl MoveAssignable for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) -> LvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ > { let _noexcept = ::libcc2rs::NoExcept::new(); let this = (this.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); let other = (other.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ ); ( { let _p: *mut SList_std_basic_string_char___Node  = std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) ; let _arg1: *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_  = & mut ( * other ) . data_ ; std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( LvalueRef::bind(&raw mut ( * this ) . data_ ) , _p , LvalueRef ::bind ( _arg1 ) , ) } ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-pub unsafe fn make_unique_10(
+pub unsafe fn make_unique_11(
     __return: *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__,
     args: RvalueRef<SList_std_basic_string_char___Node>,
 ) {
@@ -1237,7 +970,7 @@ impl SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
                                 }
                             });
                         });
-                        make_unique_10(&raw mut __tmp_2, RvalueRef::bind(&mut __tmp_3))
+                        make_unique_11(&raw mut __tmp_2, RvalueRef::bind(&mut __tmp_3))
                     })
                 );
                 assign!((*this).h_ = RvalueRef(__tmp_2))
@@ -1328,7 +1061,7 @@ pub struct TypeList_int__char_ {
 pub struct Map_TypeList_int_ref__char_ref___std_remove_reference_ {
     __empty: u8,
 }
-pub unsafe fn eachImpl_13(
+pub unsafe fn eachImpl_14(
     t: RvalueRef<std_tuple_int__const_char_ptr__double__char_>,
     f: RvalueRef<FnPtr<Generic>>,
     mut _a2: std_integer_sequence_unsigned_long__0__1__2__3_,
@@ -1364,13 +1097,13 @@ pub unsafe fn eachImpl_13(
         }
     };
 }
-pub unsafe fn each_14(
+pub unsafe fn each_15(
     t: RvalueRef<std_tuple_int__const_char_ptr__double__char_>,
     f: RvalueRef<FnPtr<Generic>>,
 ) {
     let t = (t.as_ptr() as *mut std_tuple_int__const_char_ptr__double__char_);
     let f = (f.as_ptr() as *mut FnPtr<Generic>);
-    eachImpl_13(
+    eachImpl_14(
         RvalueRef::bind(t),
         RvalueRef::bind(f),
         <std_integer_sequence_unsigned_long__0__1__2__3_>::default(),
@@ -1387,12 +1120,12 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
-        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_16)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracker>>) {
         let o = (o.as_ptr() as *const Tracker);
         (&raw mut (*this).v).write((*o).v);
-        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_16)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracker>) {
         let o = (o.as_ptr() as *mut Tracker);
@@ -1400,10 +1133,10 @@ impl Tracker {
             temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
             ({
                 temporary!(__tmp_4 = -1_i32);
-                exchange_16(LvalueRef::bind(&mut (*o).v), RvalueRef::bind(&mut __tmp_4))
+                exchange_17(LvalueRef::bind(&mut (*o).v), RvalueRef::bind(&mut __tmp_4))
             })
         });
-        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut live_16)).prefix_inc();
     }
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,
@@ -1418,7 +1151,7 @@ impl Tracker {
 impl Destructible for Tracker {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Tracker);
-        (*libcc2rs::LazyStatic::get(&raw mut live_15)).prefix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut live_16)).prefix_dec();
     }
 }
 impl CopyAssignable for Tracker {
@@ -1441,8 +1174,8 @@ impl MoveAssignable for Tracker {
         this
     }
 }
-pub static mut live_15: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub unsafe fn operator_add_17(
+pub static mut live_16: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub unsafe fn operator_add_18(
     __return: *mut BigInt,
     a: LvalueRef<Const<BigInt>>,
     b: LvalueRef<Const<BigInt>>,
@@ -1562,12 +1295,12 @@ impl BigInt {
             .collect::<Vec<_>>();
         let _dtor_s = DestroyGuard::new(&raw mut s);
         {
-            let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = next_18 ( vector_rbegin_19 ( LvalueRef ::bind ( & ( * this ) . d_ ) , ) , 1_isize , ) ;
+            let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = next_19 ( vector_rbegin_20 ( LvalueRef ::bind ( & ( * this ) . d_ ) , ) , 1_isize , ) ;
             'loop_: while {
                 temporary!(__tmp_9: std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = ZeroInitialization::zero_init());
                 !({
                     let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____  = & it ;
-                    temporary!(__tmp_9 = vector_rend_20(LvalueRef::bind(&(*this).d_),));
+                    temporary!(__tmp_9 = vector_rend_21(LvalueRef::bind(&(*this).d_),));
                     operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_9))
                 })
             } {
@@ -1650,7 +1383,7 @@ impl Destructible for Guard {
         };
     }
 }
-pub unsafe fn risky_21(mut d: i32) -> i32 {
+pub unsafe fn risky_22(mut d: i32) -> i32 {
     object!(g, Guard::constructor_1(c"risky".as_ptr()));
     if ((d) == (0)) {
         ::libcc2rs::throw_unsafe(
@@ -1674,7 +1407,7 @@ pub unsafe fn risky_21(mut d: i32) -> i32 {
     }
     match ::libcc2rs::catch::<i32>(&["St11logic_error"], || unsafe {
         object!(h, Guard::constructor_1(c"inner".as_ptr()));
-        return ::libcc2rs::Flow::Return(((risky_21(((d) - (1)))) + (1)));
+        return ::libcc2rs::Flow::Return(((risky_22(((d) - (1)))) + (1)));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1764,7 +1497,7 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_15)));
+                    (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_16)));
                 }
             };
             {
@@ -1774,7 +1507,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_15)));
+            (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_16)));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
@@ -1860,7 +1593,7 @@ unsafe fn main_0() -> i32 {
                     (({
                         let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ;
                         let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ;
-                        distance_22(_first, _last)
+                        distance_23(_first, _last)
                     }) as i64)
                 };
                 {
@@ -1870,13 +1603,13 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream),)
             {
                 (__tmp_17,) => {
-                    (( * __tmp_17 ) ).put((( ( { let __object = & ( * (temporary!(__tmp_19 = ( { let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ; let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ; find_23 ( _first , _last , & std::mem::transmute(*b"b\0") , ) } ) ) ) ) ; temporary!(__tmp_20 = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ); SList_std_basic_string_char___iterator :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_20 ) , ) } ) ) ));
+                    (( * __tmp_17 ) ).put((( ( { let __object = & ( * (temporary!(__tmp_19 = ( { let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ; let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ; find_24 ( _first , _last , & std::mem::transmute(*b"b\0") , ) } ) ) ) ) ; temporary!(__tmp_20 = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ); SList_std_basic_string_char___iterator :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_20 ) , ) } ) ) ));
                     &raw mut (*__tmp_17)
                 }
             } as *mut Stream),)
             {
                 (__tmp_16,) => {
-                    (( * __tmp_16 ) ).put((( ( ((( * ( SList_std_basic_string_char___iterator :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_21 = next_24 ( SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) , 1_isize , ) ) ) ) ) , ) ) .cast_const() ) ).len() - 1) ) as u64 ) ));
+                    (( * __tmp_16 ) ).put((( ( ((( * ( SList_std_basic_string_char___iterator :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_21 = next_25 ( SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) , 1_isize , ) ) ) ) ) , ) ) .cast_const() ) ).len() - 1) ) as u64 ) ));
                 }
             };
             {
@@ -2001,7 +1734,7 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            each_14(
+            each_15(
                 RvalueRef::bind(&mut __tmp_22),
                 RvalueRef::bind(&mut __tmp_26),
             )
@@ -2028,7 +1761,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 object!(c, (BigInt), |c| ({
                     let _a: *const BigInt = &a;
-                    operator_add_17(c, LvalueRef::bind(_a), LvalueRef::bind(&b))
+                    operator_add_18(c, LvalueRef::bind(_a), LvalueRef::bind(&b))
                 }));
                 assign!(a = RvalueRef(b));
                 assign!(b = RvalueRef(c));
@@ -2071,7 +1804,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_30 = { risky_21(3) };
+            let mut __tmp_30 = { risky_22(3) };
             (*libcc2rs::cout_unsafe()).put((__tmp_30));
         };
         {
@@ -2134,7 +1867,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_36 = (tv).begin());
             temporary!(__tmp_37 = (tv).end());
-            sort_25(
+            sort_26(
                 ParameterObject::bind(&mut __tmp_36),
                 ParameterObject::bind(&mut __tmp_37),
                 lambda!(
@@ -2181,7 +1914,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_15)));
+            (*libcc2rs::cout_unsafe()).put((*libcc2rs::LazyStatic::get(&raw mut live_16)));
         };
         {
             (*libcc2rs::cout_unsafe()).put(('\n' as libc::c_char));
@@ -2189,7 +1922,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn advance_by_26(
+pub unsafe fn advance_by_27(
     it: LvalueRef<SList_std_basic_string_char___iterator>,
     mut n: i64,
     mut _a2: InputIteratorTag,
@@ -2202,7 +1935,7 @@ pub unsafe fn advance_by_26(
         n.prefix_dec();
     }
 }
-pub unsafe fn advance_by_27(
+pub unsafe fn advance_by_28(
     it: LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ >,
     mut n: i64,
     mut _a2: RandomAccessIteratorTag,
@@ -2210,18 +1943,18 @@ pub unsafe fn advance_by_27(
     let it = (it.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ );
     std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: operator_add_assign ( LvalueRef::bind(&raw mut ( * it ) ) , ( n as isize ) , ) ;
 }
-pub unsafe fn advance_28(
+pub unsafe fn advance_29(
     it: LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ >,
     mut n: i64,
 ) {
     let it = (it.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ );
-    advance_by_27(LvalueRef::bind(it), n, RandomAccessIteratorTag);
+    advance_by_28(LvalueRef::bind(it), n, RandomAccessIteratorTag);
 }
-pub unsafe fn advance_29(it: LvalueRef<SList_std_basic_string_char___iterator>, mut n: i64) {
+pub unsafe fn advance_30(it: LvalueRef<SList_std_basic_string_char___iterator>, mut n: i64) {
     let it = (it.as_ptr() as *mut SList_std_basic_string_char___iterator);
-    advance_by_26(LvalueRef::bind(it), n, InputIteratorTag);
+    advance_by_27(LvalueRef::bind(it), n, InputIteratorTag);
 }
-pub unsafe fn distance_between_30(
+pub unsafe fn distance_between_31(
     mut first: SList_std_basic_string_char___iterator,
     mut last: SList_std_basic_string_char___iterator,
     mut _a2: InputIteratorTag,
@@ -2238,23 +1971,23 @@ pub unsafe fn distance_between_30(
     }
     return n;
 }
-pub unsafe fn distance_22(
+pub unsafe fn distance_23(
     mut first: SList_std_basic_string_char___iterator,
     mut last: SList_std_basic_string_char___iterator,
 ) -> isize {
-    return distance_between_30(first, last, InputIteratorTag);
-}pub unsafe fn next_18 ( mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ , mut n : isize , ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
-    advance_28(LvalueRef::bind(&mut it), (n as i64));
+    return distance_between_31(first, last, InputIteratorTag);
+}pub unsafe fn next_19 ( mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ , mut n : isize , ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
+    advance_29(LvalueRef::bind(&mut it), (n as i64));
     return it.clone();
 }
-pub unsafe fn next_24(
+pub unsafe fn next_25(
     mut it: SList_std_basic_string_char___iterator,
     mut n: isize,
 ) -> SList_std_basic_string_char___iterator {
-    advance_29(LvalueRef::bind(&mut it), (n as i64));
+    advance_30(LvalueRef::bind(&mut it), (n as i64));
     return it;
 }
-pub unsafe fn find_23(
+pub unsafe fn find_24(
     mut first: SList_std_basic_string_char___iterator,
     mut last: SList_std_basic_string_char___iterator,
     value: *const [libc::c_char; 2],
@@ -2283,7 +2016,7 @@ pub unsafe fn find_23(
     }
     return first;
 }
-pub unsafe fn sort_25(
+pub unsafe fn sort_26(
     first: ParameterObject<RandomAccessIterator<Tracker>>,
     last: ParameterObject<RandomAccessIterator<Tracker>>,
     mut comp: FnPtr<Generic>,
@@ -2302,7 +2035,7 @@ pub unsafe fn sort_25(
                 __tmp_41,
                 Constructor::construct((&raw mut __tmp_41), ((last).bind_lvalue_const(),))
             );
-            stable_sort_generic_31(
+            stable_sort_generic_32(
                 ParameterObject::bind(&mut __tmp_40),
                 ParameterObject::bind(&mut __tmp_41),
                 comp.copy_from(),
@@ -2310,7 +2043,7 @@ pub unsafe fn sort_25(
         })
     };
 }
-pub unsafe fn stable_sort_generic_31(
+pub unsafe fn stable_sort_generic_32(
     first: ParameterObject<RandomAccessIterator<Tracker>>,
     last: ParameterObject<RandomAccessIterator<Tracker>>,
     mut comp: FnPtr<Generic>,
@@ -2347,13 +2080,13 @@ pub unsafe fn stable_sort_generic_31(
         )
     };
 }
-pub unsafe fn exchange_16(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 {
+pub unsafe fn exchange_17(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 {
     let object = (object.as_ptr() as *mut i32);
     let value = (value.as_ptr() as *mut i32);
     let mut old: i32 = (*object);
     (*object) = (*value);
     return old;
-}pub unsafe fn vector_rbegin_19 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
+}pub unsafe fn vector_rbegin_20 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
     let self_ = (self_.as_ptr() as *const CxxVector<u32>);
     {
         temporary!(__tmp_44: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
@@ -2363,7 +2096,7 @@ pub unsafe fn exchange_16(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 
             __v
         };
     };
-}pub unsafe fn vector_rend_20 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
+}pub unsafe fn vector_rend_21 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
     let self_ = (self_.as_ptr() as *const CxxVector<u32>);
     {
         temporary!(__tmp_45: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
@@ -2399,5 +2132,5 @@ impl MoveAssignable for std_tuple_int__const_char_ptr__double__char_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut live_15);
+    libcc2rs::LazyStatic::get(&raw mut live_16);
 }

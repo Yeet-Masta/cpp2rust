@@ -11,11 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"/dev/null")),
         (::libc::O_RDONLY),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     FdRegistry::close((fd));
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..4).map(|_| 0_i8).collect::<Box<[i8]>>()));

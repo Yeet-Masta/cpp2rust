@@ -80,16 +80,6 @@ impl B {
 pub struct D {
     pub __base: B,
 }
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
 pub unsafe fn rb_0(mut b: *mut B) -> *mut B {
     libc::printf(c"r ".as_ptr() as *const libc::c_char);
     return b;
@@ -265,16 +255,6 @@ impl V {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for V {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut V) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl V {
     pub unsafe fn f(this: LvalueRef<Self>, i: ParameterObject<I>, k: LvalueRef<Const<i32>>) -> i32 {
         let i = (i.as_ptr() as *mut I);
@@ -340,26 +320,6 @@ impl W {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<V> for W {
-    unsafe fn upcast(__p: *mut W) -> *mut V {
-        (base_ptr!(__p, __base) as *mut V)
-    }
-}
-impl Downcast<W> for V {
-    unsafe fn downcast(__p: *mut V) -> *mut W {
-        (derived_ptr!(__p, W, __base) as *mut W)
-    }
-}
-impl Polymorphic for W {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut W) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut V);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl W {

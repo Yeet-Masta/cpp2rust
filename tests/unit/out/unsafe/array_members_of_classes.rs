@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
         __s.push(0);
         (loc[(1) as usize]) = __s;
     };
-    libcc2rs::LazyStatic::get(&raw mut st_0);
+    libcc2rs::LazyStatic::get(&raw mut st_1);
     let mut p: *mut B = libcc2rs::leak_array({
         let __n = (2_usize) as usize;
         let __p: &mut [B] = Box::leak((0..__n).map(|_| <B>::zero_init()).collect::<Box<[B]>>());
@@ -226,7 +226,7 @@ unsafe fn main_0() -> i32 {
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        (&(*libcc2rs::LazyStatic::get(&raw mut st_0))[(0) as usize]),
+                        (&(*libcc2rs::LazyStatic::get(&raw mut st_1))[(0) as usize]),
                     ));
                 }
             };
@@ -257,13 +257,13 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-static mut st_0: libcc2rs::LazyStatic<[Vec<libc::c_char>; 2]> =
+static mut st_1: libcc2rs::LazyStatic<[Vec<libc::c_char>; 2]> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: [Vec<libc::c_char>; 2] = std::array::from_fn::<_, 2, _>(|_| vec![0]);
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut st_0,
+                    &raw mut st_1,
                 )))
             });
             __static

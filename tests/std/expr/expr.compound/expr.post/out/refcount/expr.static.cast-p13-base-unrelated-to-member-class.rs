@@ -37,30 +37,6 @@ pub struct InheritsBoth {
     #[byte_size(4)]
     pub __base_1: Unrelated,
 }
-impl Upcast<DeclaresValue> for InheritsBoth {
-    fn upcast(__p: Ptr<InheritsBoth>) -> Ptr<DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<InheritsBoth> for DeclaresValue {
-    fn downcast(__p: Ptr<DeclaresValue>) -> Ptr<InheritsBoth> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<InheritsBoth>(offset_of_field!(InheritsBoth, __base))
-        })
-    }
-}
-impl Upcast<Unrelated> for InheritsBoth {
-    fn upcast(__p: Ptr<InheritsBoth>) -> Ptr<Unrelated> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<InheritsBoth> for Unrelated {
-    fn downcast(__p: Ptr<Unrelated>) -> Ptr<InheritsBoth> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<InheritsBoth>(offset_of_field!(InheritsBoth, __base_1))
-        })
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

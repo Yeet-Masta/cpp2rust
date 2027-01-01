@@ -42,16 +42,6 @@ impl Shape {
         __f(this)
     }
 }
-impl Polymorphic for Shape {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Shape) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Shape {
     unsafe fn delete_virtual(__p: *mut Shape) {
         let __p = (__p as *mut Shape);
@@ -157,26 +147,6 @@ impl Square {
         ))
     }
 }
-impl Upcast<Shape> for Square {
-    unsafe fn upcast(__p: *mut Square) -> *mut Shape {
-        (base_ptr!(__p, __base) as *mut Shape)
-    }
-}
-impl Downcast<Square> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Square {
-        (derived_ptr!(__p, Square, __base) as *mut Square)
-    }
-}
-impl Polymorphic for Square {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Square) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Square {
     unsafe fn delete_virtual(__p: *mut Square) {
         let __p = (base_ptr!(__p, __base) as *mut Shape);
@@ -261,26 +231,6 @@ impl Circle {
         Shape::area_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Circle), __base) as *const Shape),
         ))
-    }
-}
-impl Upcast<Shape> for Circle {
-    unsafe fn upcast(__p: *mut Circle) -> *mut Shape {
-        (base_ptr!(__p, __base) as *mut Shape)
-    }
-}
-impl Downcast<Circle> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Circle {
-        (derived_ptr!(__p, Circle, __base) as *mut Circle)
-    }
-}
-impl Polymorphic for Circle {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Circle) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Circle {

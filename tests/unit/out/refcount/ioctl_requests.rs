@@ -41,7 +41,7 @@ fn main_0() -> i32 {
         libcc2rs::c_ioctl(
             ({ (*fds.borrow())[(0) as usize] }),
             (21531_u64),
-            &Box::<[VaArg]>::from([(n.as_pointer()).into(),])
+            Box::<[VaArg]>::from([(n.as_pointer()).into(),])
         )
     );
     printf!(b"%d\n", (*n.borrow()));
@@ -51,7 +51,7 @@ fn main_0() -> i32 {
         libcc2rs::c_ioctl(
             ({ (*fds.borrow())[(0) as usize] }),
             (21537_u64),
-            &Box::<[VaArg]>::from([(on.as_pointer()).into(),])
+            Box::<[VaArg]>::from([(on.as_pointer()).into(),])
         )
     );
     printf!(
@@ -59,7 +59,7 @@ fn main_0() -> i32 {
         (((libcc2rs::c_fcntl(
             ({ (*fds.borrow())[(0) as usize] }),
             (3),
-            &Box::<[VaArg]>::from([])
+            Box::<[VaArg]>::from([])
         ) & ::libc::O_NONBLOCK)
             != 0) as i32)
     );
@@ -72,7 +72,7 @@ fn main_0() -> i32 {
     let mut r: i32 = libcc2rs::c_ioctl(
         ({ (*fds.borrow())[(0) as usize] }),
         (21523_u64),
-        &Box::<[VaArg]>::from([(ws.as_pointer()).into()]),
+        Box::<[VaArg]>::from([(ws.as_pointer()).into()]),
     );
     printf!(
         b"%d %d %d\n",
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
     r = libcc2rs::c_ioctl(
         ({ (*fds.borrow())[(0) as usize] }),
         (0_u64),
-        &Box::<[VaArg]>::from([(n.as_pointer()).into()]),
+        Box::<[VaArg]>::from([(n.as_pointer()).into()]),
     );
     printf!(
         b"%d %d\n",
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
     r = libcc2rs::c_ioctl(
         ({ (*fds.borrow())[(0) as usize] }),
         (21585_u64),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     printf!(
         b"%d %d\n",
@@ -102,7 +102,7 @@ fn main_0() -> i32 {
         (libcc2rs::c_fcntl(
             ({ (*fds.borrow())[(0) as usize] }),
             (1),
-            &Box::<[VaArg]>::from([])
+            Box::<[VaArg]>::from([])
         ) & 1)
     );
     FdRegistry::close(({ (*fds.borrow())[(0) as usize] }));

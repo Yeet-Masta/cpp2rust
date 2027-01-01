@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -150,26 +140,6 @@ impl std_bad_alloc {
         std_exception::what_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const std_bad_alloc), __base) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_bad_alloc {
-    unsafe fn upcast(__p: *mut std_bad_alloc) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_alloc> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_alloc {
-        (derived_ptr!(__p, std_bad_alloc, __base) as *mut std_bad_alloc)
-    }
-}
-impl Polymorphic for std_bad_alloc {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_bad_alloc) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_bad_alloc {
@@ -923,16 +893,6 @@ impl Any_Base {
         __f(this)
     }
 }
-impl Polymorphic for Any_Base {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Any_Base) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Any_Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Any_Base {
     unsafe fn delete_virtual(__p: *mut Any_Base) {
         let __p = (__p as *mut Any_Base);
@@ -1027,26 +987,6 @@ impl Any_Model_int_ {
         ))
     }
 }
-impl Upcast<Any_Base> for Any_Model_int_ {
-    unsafe fn upcast(__p: *mut Any_Model_int_) -> *mut Any_Base {
-        (base_ptr!(__p, __base) as *mut Any_Base)
-    }
-}
-impl Downcast<Any_Model_int_> for Any_Base {
-    unsafe fn downcast(__p: *mut Any_Base) -> *mut Any_Model_int_ {
-        (derived_ptr!(__p, Any_Model_int_, __base) as *mut Any_Model_int_)
-    }
-}
-impl Polymorphic for Any_Model_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Any_Model_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Any_Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Any_Model_int_ {
     unsafe fn delete_virtual(__p: *mut Any_Model_int_) {
         let __p = (base_ptr!(__p, __base) as *mut Any_Base);
@@ -1090,7 +1030,7 @@ impl Any_Model_int_ {
     }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = (this.as_ptr() as *const Any_Model_int_);
-        return LvalueRef::bind(((type_info_of_2(c"i".as_ptr())).as_ptr() as *const std_type_info));
+        return LvalueRef::bind(((type_info_of_3(c"i".as_ptr())).as_ptr() as *const std_type_info));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Any_Model_int_>>) {
         let _a0 = (_a0.as_ptr() as *const Any_Model_int_);
@@ -1170,41 +1110,6 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
         Any_Base::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ ), __base) as *const Any_Base )), )
     }
 }
-impl Upcast<Any_Base>
-    for Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___
-{
-    unsafe fn upcast(
-        __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___,
-    ) -> *mut Any_Base {
-        (base_ptr!(__p, __base) as *mut Any_Base)
-    }
-}
-impl Downcast<Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___>
-    for Any_Base
-{
-    unsafe fn downcast(
-        __p: *mut Any_Base,
-    ) -> *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-        (derived_ptr!(
-            __p,
-            Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            __base
-        )
-            as *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___)
-    }
-}
-impl Polymorphic for Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Any_Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     unsafe fn delete_virtual(
         __p: *mut Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -1265,7 +1170,7 @@ impl Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char_
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = (this.as_ptr() as *const Any_Model_std_basic_string_char__std_char_traits_char___std_allocator_char___ );
         return LvalueRef::bind(
-            ((type_info_of_2(c"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE".as_ptr()))
+            ((type_info_of_3(c"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE".as_ptr()))
                 .as_ptr() as *const std_type_info),
         );
     }
@@ -1352,7 +1257,7 @@ impl Any {
                     .as_ptr() as *const std_type_info)),
                 ),
                 LvalueRef::bind(
-                    ((type_info_of_2(
+                    ((type_info_of_3(
                         c"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE".as_ptr(),
                     ))
                     .as_ptr() as *const std_type_info),
@@ -1373,7 +1278,7 @@ impl Any {
                     )))
                     .as_ptr() as *const std_type_info)),
                 ),
-                LvalueRef::bind(((type_info_of_2(c"i".as_ptr())).as_ptr() as *const std_type_info)),
+                LvalueRef::bind(((type_info_of_3(c"i".as_ptr())).as_ptr() as *const std_type_info)),
             )) {
             (&mut (*(derived_ptr!((*this).p_, Any_Model_int_, __base) as *mut Any_Model_int_)).v
                 as *mut i32)
@@ -1901,7 +1806,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream),)
         {
             (__tmp_36,) => {
-                (*__tmp_36).put((to_integer_3((raw_[(4) as usize]) | (240_u8))));
+                (*__tmp_36).put((to_integer_4((raw_[(4) as usize]) | (240_u8))));
             }
         };
         {
@@ -1910,7 +1815,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn to_integer_3(mut b: u8) -> i32 {
+pub unsafe fn to_integer_4(mut b: u8) -> i32 {
     return (b as i32);
 }
 pub unsafe fn exchange_1(
@@ -1923,12 +1828,12 @@ pub unsafe fn exchange_1(
     (*object) = (*value);
     return old;
 }
-pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_4 = (*libcc2rs::LazyStatic::get(&raw mut first_5));
+        let mut node: *mut Node_5 = (*libcc2rs::LazyStatic::get(&raw mut first_6));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -1942,26 +1847,26 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_5)) = {
-        let __p: *mut Node_4 = Box::leak(Box::new(<Node_4>::zero_init()));
+    (*libcc2rs::LazyStatic::get(&raw mut first_6)) = {
+        let __p: *mut Node_5 = Box::leak(Box::new(<Node_5>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_5)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_6)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_5))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_6))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_4 {
+pub struct Node_5 {
     pub info: std_type_info,
-    pub next: *mut Node_4,
+    pub next: *mut Node_5,
 }
-static mut first_5: libcc2rs::LazyStatic<*mut Node_4> =
+static mut first_6: libcc2rs::LazyStatic<*mut Node_5> =
     libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)>
     for std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__

@@ -157,52 +157,6 @@ pub struct std___cpp2rust_alternatives_0__int__double_ {
     #[byte_size(8)]
     pub value: Ptr<i32>,
 }
-impl Upcast<std___cpp2rust_alternatives_1__double_>
-    for std___cpp2rust_alternatives_0__int__double_
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_0__int__double_>,
-    ) -> Ptr<std___cpp2rust_alternatives_1__double_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__double_>
-    for std___cpp2rust_alternatives_1__double_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_1__double_>,
-    ) -> Ptr<std___cpp2rust_alternatives_0__int__double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_alternatives_0__int__double_>(offset_of_field!(
-                std___cpp2rust_alternatives_0__int__double_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_0__int__double_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_0__int__double_>,
-    ) -> Ptr<std___cpp2rust_alternatives_2_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__int__double_> for std___cpp2rust_alternatives_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_2_>,
-    ) -> Ptr<std___cpp2rust_alternatives_0__int__double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_alternatives_1__double_>(offset_of_field!(
-                std___cpp2rust_alternatives_1__double_,
-                __base
-            ))
-            .derived_ptr::<std___cpp2rust_alternatives_0__int__double_>(offset_of_field!(
-                std___cpp2rust_alternatives_0__int__double_,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_alternatives_0__int__double_ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -227,25 +181,6 @@ pub struct std___cpp2rust_alternatives_1__double_ {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<f64>,
-}
-impl Upcast<std___cpp2rust_alternatives_2_> for std___cpp2rust_alternatives_1__double_ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_1__double_>,
-    ) -> Ptr<std___cpp2rust_alternatives_2_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__double_> for std___cpp2rust_alternatives_2_ {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_2_>,
-    ) -> Ptr<std___cpp2rust_alternatives_1__double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_alternatives_1__double_>(offset_of_field!(
-                std___cpp2rust_alternatives_1__double_,
-                __base
-            ))
-        })
-    }
 }
 impl std___cpp2rust_alternatives_1__double_ {
     pub fn constructor_1(this: Ptr<Self>) {

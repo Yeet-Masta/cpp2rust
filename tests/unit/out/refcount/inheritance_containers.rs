@@ -67,26 +67,6 @@ pub struct C {
     #[offset(8)]
     pub c: i32,
 }
-impl Upcast<A> for C {
-    fn upcast(__p: Ptr<C>) -> Ptr<A> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<C> for A {
-    fn downcast(__p: Ptr<A>) -> Ptr<C> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<C>(offset_of_field!(C, __base)))
-    }
-}
-impl Upcast<B> for C {
-    fn upcast(__p: Ptr<C>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<C> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<C> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<C>(offset_of_field!(C, __base_1)))
-    }
-}
 impl C {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());

@@ -497,21 +497,6 @@ pub struct std___cpp2rust_hash_node_std_filesystem_path_ {
     pub code: usize,
     pub value: std_filesystem_path,
 }
-impl Upcast<std___cpp2rust_hash_link> for std___cpp2rust_hash_node_std_filesystem_path_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_hash_node_std_filesystem_path_,
-    ) -> *mut std___cpp2rust_hash_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_hash_link)
-    }
-}
-impl Downcast<std___cpp2rust_hash_node_std_filesystem_path_> for std___cpp2rust_hash_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_hash_link,
-    ) -> *mut std___cpp2rust_hash_node_std_filesystem_path_ {
-        (derived_ptr!(__p, std___cpp2rust_hash_node_std_filesystem_path_, __base)
-            as *mut std___cpp2rust_hash_node_std_filesystem_path_)
-    }
-}
 impl std___cpp2rust_hash_node_std_filesystem_path_ {
     pub unsafe fn constructor_6(
         this: *mut Self,
@@ -526,16 +511,16 @@ impl std___cpp2rust_hash_node_std_filesystem_path_ {
         );
     }
 }
-pub unsafe fn __cpp2rust_next_bucket_count_15(mut n: usize) -> usize {
+pub unsafe fn __cpp2rust_next_bucket_count_16(mut n: usize) -> usize {
     if ((n) < (14_usize)) {
-        return ((*libcc2rs::LazyStatic::get(&raw mut small_16))[(n)] as usize);
+        return ((*libcc2rs::LazyStatic::get(&raw mut small_17))[(n)] as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div((::std::mem::size_of::<u32>() as usize));
     let mut first: usize = 0_usize;
     'loop_: while ((count) > (0_usize)) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if (((*libcc2rs::LazyStatic::get(&raw mut primes_17))[((first).wrapping_add(half))]
+        if (((*libcc2rs::LazyStatic::get(&raw mut primes_18))[((first).wrapping_add(half))]
             as usize)
             < (n))
         {
@@ -549,7 +534,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_15(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div((::std::mem::size_of::<u32>() as usize))))
     {
-        ((*libcc2rs::LazyStatic::get(&raw mut primes_17))[(first)] as usize)
+        ((*libcc2rs::LazyStatic::get(&raw mut primes_18))[(first)] as usize)
     } else {
         ((n) | (1_usize))
     };
@@ -616,7 +601,7 @@ impl Default for std___cpp2rust_hash_iterator_std_filesystem_path__true_ {
         }
     }
 }
-pub unsafe fn operator_ne_18(
+pub unsafe fn operator_ne_19(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_filesystem_path__true_>>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_filesystem_path__true_>>,
 ) -> bool {
@@ -683,13 +668,13 @@ swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).b
 } else { { let mut position : std___cpp2rust_hash_iterator_std_filesystem_path__true_ = std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::begin_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_0: std___cpp2rust_hash_iterator_std_filesystem_path__true_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_hash_iterator_std_filesystem_path__true_  = & position ; temporary!(__tmp_0 = std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_18 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) } ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_filesystem_path__true_, bool)  = ZeroInitialization::zero_init(); ( { let _node: *mut std___cpp2rust_hash_node_std_filesystem_path_  = std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::__new_69_class_std_filesystem_path ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_filesystem_path__true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_filesystem_path ) )  as *mut std_filesystem_path) ) ) , ) ; std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __v , _node , ) } ) ;
+'loop_: while { temporary!(__tmp_0: std___cpp2rust_hash_iterator_std_filesystem_path__true_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_hash_iterator_std_filesystem_path__true_  = & position ; temporary!(__tmp_0 = std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_19 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) } ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_filesystem_path__true_, bool)  = ZeroInitialization::zero_init(); ( { let _node: *mut std___cpp2rust_hash_node_std_filesystem_path_  = std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::__new_69_class_std_filesystem_path ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_filesystem_path__true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_filesystem_path ) )  as *mut std_filesystem_path) ) ) , ) ; std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __v , _node , ) } ) ;
 } ;
 } std___cpp2rust_hash_iterator_std_filesystem_path__true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<std_filesystem_path >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_filesystem_path_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_filesystem_path_, __base) as *const std___cpp2rust_hash_node_std_filesystem_path_ ) ) . value ) , ) ).as_ptr() as *const std_filesystem_path ) ) ;
 } unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ ); return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_filesystem_path_, __base) as *const std___cpp2rust_hash_node_std_filesystem_path_ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
-} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ ); let mut count : usize = __cpp2rust_next_bucket_count_15 ( n , ) ;
+} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ ); let mut count : usize = __cpp2rust_next_bucket_count_16 ( n , ) ;
 ;
 ;
 if ( ( n ) != ( 0_usize ) ) { ( * this ) . next_resize_ = ( ( ( ( ( count as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
@@ -860,13 +845,13 @@ std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2ru
 } else { std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::__take ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-static mut small_16: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_17: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_17: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_18: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -1142,7 +1127,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             temporary!(__tmp_1: libc::c_char = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_1 = (0 as libc::c_char));
-                char_traits_eq_20(
+                char_traits_eq_21(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_1),
                 )
@@ -1183,10 +1168,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_22: libcc2rs::LazyStatic<usize> =
+pub static mut npos_23: libcc2rs::LazyStatic<usize> =
     libcc2rs::LazyStatic::new(|| unsafe { (-1_i32 as usize) });
-pub type anon_23 = usize;
-pub const anon_23___local: anon_23 = 3;
+pub type anon_24 = usize;
+pub const anon_24___local: anon_24 = 3;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1284,10 +1269,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = (this.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__);
-        return if (((*this).capacity_) > (anon_23___local as usize)) {
+        return if (((*this).capacity_) > (anon_24___local as usize)) {
             (*this).capacity_
         } else {
-            (anon_23___local as usize)
+            (anon_24___local as usize)
         };
     }
     pub unsafe fn operator_index_49(
@@ -1414,7 +1399,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_2 = 0_i32);
-                char_traits_eq_24(
+                char_traits_eq_25(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_2),
                 )
@@ -1488,7 +1473,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity(
                 LvalueRef::bind(this),
             ),
-        ))) && ((n) > (anon_23___local as usize))
+        ))) && ((n) > (anon_24___local as usize))
         {
             ( 2_usize ) . wrapping_mul ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this ) , ) )
         } else {
@@ -1569,13 +1554,13 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut preferred_separator_25: libcc2rs::LazyStatic<libc::c_char> =
+pub static mut preferred_separator_26: libcc2rs::LazyStatic<libc::c_char> =
     libcc2rs::LazyStatic::new(|| unsafe { ('/' as libc::c_char) });
 pub type std_filesystem_path_format = u8;
 pub const std_filesystem_path_format_native_format: std_filesystem_path_format = 0;
 pub const std_filesystem_path_format_generic_format: std_filesystem_path_format = 1;
 pub const std_filesystem_path_format_auto_format: std_filesystem_path_format = 2;
-pub unsafe fn operator_div_26(
+pub unsafe fn operator_div_27(
     __return: *mut std_filesystem_path,
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
@@ -1599,7 +1584,7 @@ pub unsafe fn operator_eq_1(
         LvalueRef::bind(b),
     )) == (0));
 }
-pub unsafe fn operator_ne_27(
+pub unsafe fn operator_ne_28(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
@@ -1621,7 +1606,7 @@ pub unsafe fn operator_lt_2(
         LvalueRef::bind(b),
     )) < (0));
 }
-pub unsafe fn operator_le_28(
+pub unsafe fn operator_le_29(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
@@ -1632,7 +1617,7 @@ pub unsafe fn operator_le_28(
         LvalueRef::bind(b),
     )) <= (0));
 }
-pub unsafe fn operator_gt_29(
+pub unsafe fn operator_gt_30(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
@@ -1643,7 +1628,7 @@ pub unsafe fn operator_gt_29(
         LvalueRef::bind(b),
     )) > (0));
 }
-pub unsafe fn operator_ge_30(
+pub unsafe fn operator_ge_31(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
@@ -1654,7 +1639,7 @@ pub unsafe fn operator_ge_30(
         LvalueRef::bind(b),
     )) >= (0));
 }
-pub unsafe fn operator_shl_31(
+pub unsafe fn operator_shl_32(
     os: LvalueRef<Stream>,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) -> LvalueRef<Stream> {
@@ -1676,7 +1661,7 @@ pub unsafe fn operator_shl_31(
         })
     });
 }
-pub unsafe fn operator_shr_32(
+pub unsafe fn operator_shr_33(
     is: LvalueRef<Stream>,
     p: LvalueRef<std_filesystem_path>,
 ) -> LvalueRef<Stream> {
@@ -1786,7 +1771,7 @@ impl std_filesystem_path {
             temporary!(__tmp_5: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             ({
                 temporary!(__tmp_5 = CxxAllocator::zero_init());
-                basic_string_construct_33(
+                basic_string_construct_34(
                     &raw mut (*this).pathname_,
                     LvalueRef::bind(&s),
                     LvalueRef::bind(&mut __tmp_5),
@@ -1970,7 +1955,7 @@ impl std_filesystem_path {
         mut s: std_basic_string_view_char__std_char_traits_char__,
     ) -> LvalueRef<std_filesystem_path> {
         let this = (this.as_ptr() as *mut std_filesystem_path);
-        basic_string_operator_PlusEqual_34(
+        basic_string_operator_PlusEqual_35(
             LvalueRef::bind(&mut (*this).pathname_),
             LvalueRef::bind(&s),
         );
@@ -2082,7 +2067,7 @@ impl std_filesystem_path {
         ({
             let _self_: *mut Vec<libc::c_char> = &mut (*this).pathname_;
             let _other: *mut Vec<libc::c_char> = &mut (*other).pathname_;
-            basic_string_swap_35(LvalueRef::bind(_self_), LvalueRef::bind(_other))
+            basic_string_swap_36(LvalueRef::bind(_self_), LvalueRef::bind(_other))
         });
     }
     pub unsafe fn native(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<libc::c_char>>> {
@@ -2633,7 +2618,7 @@ impl MoveAssignable for std_filesystem_path {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_eq_36(
+pub unsafe fn operator_eq_37(
     a: LvalueRef<Const<std_filesystem_path_iterator>>,
     b: LvalueRef<Const<std_filesystem_path_iterator>>,
 ) -> bool {
@@ -2641,7 +2626,7 @@ pub unsafe fn operator_eq_36(
     let b = (b.as_ptr() as *const std_filesystem_path_iterator);
     return (((*a).path_) == ((*b).path_)) && (((*a).position_) == ((*b).position_));
 }
-pub unsafe fn operator_ne_37(
+pub unsafe fn operator_ne_38(
     a: LvalueRef<Const<std_filesystem_path_iterator>>,
     b: LvalueRef<Const<std_filesystem_path_iterator>>,
 ) -> bool {
@@ -2649,7 +2634,7 @@ pub unsafe fn operator_ne_37(
     let b = (b.as_ptr() as *const std_filesystem_path_iterator);
     return !({
         let _a: *const std_filesystem_path_iterator = a;
-        operator_eq_36(LvalueRef::bind(_a), LvalueRef::bind(b))
+        operator_eq_37(LvalueRef::bind(_a), LvalueRef::bind(b))
     });
 }
 #[repr(C)]
@@ -2901,10 +2886,10 @@ impl std_filesystem_path {
         });
         'loop_: while ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) && ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) {
             let order: i32 = (*((std_filesystem_path::native(LvalueRef::bind(
                 &raw const (*std_filesystem_path_iterator::operator_arrow(LvalueRef::bind(
@@ -2929,13 +2914,13 @@ impl std_filesystem_path {
         }
         return if ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) {
             1
         } else {
             if ({
                 let _a: *const std_filesystem_path_iterator = &b;
-                operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+                operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
             }) {
                 -1_i32
             } else {
@@ -2971,7 +2956,7 @@ impl std_filesystem_path {
                         __tmp_24,
                         std_filesystem_path::end(LvalueRef::bind(this), &raw mut __tmp_24,)
                     );
-                    operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_24))
+                    operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_24))
                 })
             } {
                 'for_body: {
@@ -3128,10 +3113,10 @@ impl std_filesystem_path {
         });
         'loop_: while ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) && ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) && ({
             let _a: *const std_filesystem_path =
                 &(*((std_filesystem_path_iterator::operator_deref(LvalueRef::bind(&raw const a)))
@@ -3146,10 +3131,10 @@ impl std_filesystem_path {
         }
         if ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_eq_36(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_eq_37(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) && ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_eq_36(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_eq_37(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) {
             std_filesystem_path::constructor_7(
                 __return,
@@ -3161,7 +3146,7 @@ impl std_filesystem_path {
         let mut depth: i32 = 0;
         'loop_: while ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) {
             'for_body: {
                 if (*((std_filesystem_path::native(LvalueRef::bind(
@@ -3205,7 +3190,7 @@ impl std_filesystem_path {
         if ((depth) == (0))
             && (({
                 let _a: *const std_filesystem_path_iterator = &a;
-                operator_eq_36(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+                operator_eq_37(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
             }) || (std_filesystem_path::empty(LvalueRef::bind(
                 &raw const (*std_filesystem_path_iterator::operator_arrow(LvalueRef::bind(
                     &raw const a,
@@ -3245,7 +3230,7 @@ impl std_filesystem_path {
             }
             'loop_: while ({
                 let _a: *const std_filesystem_path_iterator = &a;
-                operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+                operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
             }) {
                 'for_body: {
                     std_filesystem_path::operator_div_assign(
@@ -3266,7 +3251,7 @@ impl std_filesystem_path {
         return;
     }
 }
-pub unsafe fn swap_38(a: LvalueRef<std_filesystem_path>, b: LvalueRef<std_filesystem_path>) {
+pub unsafe fn swap_39(a: LvalueRef<std_filesystem_path>, b: LvalueRef<std_filesystem_path>) {
     let a = (a.as_ptr() as *mut std_filesystem_path);
     let b = (b.as_ptr() as *mut std_filesystem_path);
     std_filesystem_path::swap(LvalueRef::bind(&raw mut (*a)), LvalueRef::bind(b));
@@ -3286,7 +3271,7 @@ pub unsafe fn hash_value_0(p: LvalueRef<Const<std_filesystem_path>>) -> usize {
                     __tmp_27,
                     std_filesystem_path::end(LvalueRef::bind(&raw const (*p)), &raw mut __tmp_27,)
                 );
-                operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_27))
+                operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_27))
             })
         } {
             'for_body: {
@@ -3359,21 +3344,6 @@ pub struct std___cpp2rust_tree_node_std_filesystem_path_ {
     pub __base: std___cpp2rust_tree_link,
     pub value: std_filesystem_path,
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_filesystem_path_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_filesystem_path_,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_filesystem_path_> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_filesystem_path_ {
-        (derived_ptr!(__p, std___cpp2rust_tree_node_std_filesystem_path_, __base)
-            as *mut std___cpp2rust_tree_node_std_filesystem_path_)
-    }
-}
 impl std___cpp2rust_tree_node_std_filesystem_path_ {
     pub unsafe fn constructor_6(
         this: *mut Self,
@@ -3387,7 +3357,7 @@ impl std___cpp2rust_tree_node_std_filesystem_path_ {
         );
     }
 }
-pub unsafe fn __cpp2rust_tree_next_39(
+pub unsafe fn __cpp2rust_tree_next_40(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if !(((*link).right).is_null()) {
@@ -3408,7 +3378,7 @@ pub unsafe fn __cpp2rust_tree_next_39(
         link
     };
 }
-pub unsafe fn __cpp2rust_tree_previous_40(
+pub unsafe fn __cpp2rust_tree_previous_41(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if ((*link).red) && ((((*link).parent).is_null()) || (((*(*link).parent).parent) == (link))) {
@@ -3428,7 +3398,7 @@ pub unsafe fn __cpp2rust_tree_previous_40(
     }
     return parent;
 }
-pub unsafe fn __cpp2rust_tree_replace_41(
+pub unsafe fn __cpp2rust_tree_replace_42(
     mut header: *mut std___cpp2rust_tree_link,
     mut from: *mut std___cpp2rust_tree_link,
     mut to: *mut std___cpp2rust_tree_link,
@@ -3445,7 +3415,7 @@ pub unsafe fn __cpp2rust_tree_replace_41(
         (*to).parent = parent;
     }
 }
-pub unsafe fn __cpp2rust_tree_rotate_left_42(
+pub unsafe fn __cpp2rust_tree_rotate_left_43(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -3454,11 +3424,11 @@ pub unsafe fn __cpp2rust_tree_rotate_left_42(
     if !(((*up).left).is_null()) {
         (*(*up).left).parent = link;
     }
-    __cpp2rust_tree_replace_41(header, link, up);
+    __cpp2rust_tree_replace_42(header, link, up);
     (*up).left = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_rotate_right_43(
+pub unsafe fn __cpp2rust_tree_rotate_right_44(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -3467,11 +3437,11 @@ pub unsafe fn __cpp2rust_tree_rotate_right_43(
     if !(((*up).right).is_null()) {
         (*(*up).right).parent = link;
     }
-    __cpp2rust_tree_replace_41(header, link, up);
+    __cpp2rust_tree_replace_42(header, link, up);
     (*up).right = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_insert_44(
+pub unsafe fn __cpp2rust_tree_insert_45(
     mut header: *mut std___cpp2rust_tree_link,
     mut parent: *mut std___cpp2rust_tree_link,
     mut left: bool,
@@ -3514,22 +3484,22 @@ pub unsafe fn __cpp2rust_tree_insert_44(
         }
         if parent_left {
             if ((link) == ((*parent).right)) {
-                __cpp2rust_tree_rotate_left_42(header, parent);
+                __cpp2rust_tree_rotate_left_43(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_right_43(header, grandparent);
+            __cpp2rust_tree_rotate_right_44(header, grandparent);
         } else {
             if ((link) == ((*parent).left)) {
-                __cpp2rust_tree_rotate_right_43(header, parent);
+                __cpp2rust_tree_rotate_right_44(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_left_42(header, grandparent);
+            __cpp2rust_tree_rotate_left_43(header, grandparent);
         }
     }
     (*(*header).parent).red = false;
@@ -3567,7 +3537,7 @@ impl std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_filesystem_path__true_> {
         let this = (this.as_ptr() as *mut std___cpp2rust_tree_iterator_std_filesystem_path__true_);
-        (*this).__link_ = __cpp2rust_tree_next_39((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_40((*this).__link_);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_7(
@@ -3576,7 +3546,7 @@ impl std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
     ) -> std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
         let this = (this.as_ptr() as *mut std___cpp2rust_tree_iterator_std_filesystem_path__true_);
         let mut old: std___cpp2rust_tree_iterator_std_filesystem_path__true_ = (*this);
-        (*this).__link_ = __cpp2rust_tree_next_39((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_40((*this).__link_);
         return old;
     }
 }
@@ -3596,7 +3566,7 @@ impl Default for std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
         }
     }
 }
-pub unsafe fn operator_ne_45(
+pub unsafe fn operator_ne_46(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_filesystem_path__true_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_filesystem_path__true_>>,
 ) -> bool {
@@ -3639,7 +3609,7 @@ return ;
 } { let mut position : std___cpp2rust_tree_iterator_std_filesystem_path__true_ = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::begin_18 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_28: std___cpp2rust_tree_iterator_std_filesystem_path__true_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_tree_iterator_std_filesystem_path__true_  = & position ; temporary!(__tmp_28 = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_45 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_28 ) , ) } ) } { 'for_body: { ( { let _hint: std___cpp2rust_tree_iterator_std_filesystem_path__true_  = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(this ) , ) ; let _node: *mut std___cpp2rust_tree_node_std_filesystem_path_  = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__new_75_class_std_filesystem_path ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_tree_iterator_std_filesystem_path__true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_filesystem_path ) )  as *mut std_filesystem_path) ) ) , ) ; std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_hint ( LvalueRef::bind(this ) , _hint , _node , ) } ) ;
+'loop_: while { temporary!(__tmp_28: std___cpp2rust_tree_iterator_std_filesystem_path__true_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_tree_iterator_std_filesystem_path__true_  = & position ; temporary!(__tmp_28 = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_46 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_28 ) , ) } ) } { 'for_body: { ( { let _hint: std___cpp2rust_tree_iterator_std_filesystem_path__true_  = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(this ) , ) ; let _node: *mut std___cpp2rust_tree_node_std_filesystem_path_  = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__new_75_class_std_filesystem_path ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_tree_iterator_std_filesystem_path__true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_filesystem_path ) )  as *mut std_filesystem_path) ) ) , ) ; std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_hint ( LvalueRef::bind(this ) , _hint , _node , ) } ) ;
 } std___cpp2rust_tree_iterator_std_filesystem_path__true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 } unsafe fn __key ( mut link : *const std___cpp2rust_tree_link , ) -> LvalueRef<Const<std_filesystem_path >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_filesystem_path_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_tree_node_std_filesystem_path_, __base) as *const std___cpp2rust_tree_node_std_filesystem_path_ ) ) . value ) , ) ).as_ptr() as *const std_filesystem_path ) ) ;
@@ -3659,12 +3629,12 @@ link = if left { ( * link ) . left } else { ( * link ) . right } ;
 ;
 ;
 if left { if ( ( parent ) == ( ( * ( * this ) . header_ ) . left ) ) { return parent ;
-} previous = __cpp2rust_tree_previous_40 ( parent , ) ;
+} previous = __cpp2rust_tree_previous_41 ( parent , ) ;
 } return if std_less_std_filesystem_path_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__key ( ( previous ) .cast_const() , ) ).as_ptr() as *const std_filesystem_path ) ) , LvalueRef ::bind ( key ) , ) { parent } else { std::ptr::null_mut() } ;
 } unsafe fn __attach ( this: LvalueRef<Self> , mut parent : *mut std___cpp2rust_tree_link , mut node : *mut std___cpp2rust_tree_node_std_filesystem_path_ , ) -> std___cpp2rust_tree_iterator_std_filesystem_path__true_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_ ); let mut left : bool = ( ( ( parent ) == ( ( * this ) . header_ ) ) ) || ( std_less_std_filesystem_path_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_set_std_filesystem_path_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_filesystem_path ) ) , LvalueRef ::bind ( ((std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__key ( ( parent ) .cast_const() , ) ).as_ptr() as *const std_filesystem_path ) ) , ) ) ;
 ;
 ;
-__cpp2rust_tree_insert_44 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
+__cpp2rust_tree_insert_45 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
 ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_tree_iterator_std_filesystem_path__true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_filesystem_path__true_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) ) ;
 __v } ;
@@ -3755,8 +3725,6 @@ swap(((& mut ( * this ) . size_  as *mut usize).cast::<u64>()).bind_lvalue(), ((
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__ { pub __base : std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_ , }
-impl Upcast<std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_> for std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__ { unsafe fn upcast(__p: *mut std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__ ) -> *mut std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_ ) } }
-impl Downcast<std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__> for std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_ ) -> *mut std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__  { (derived_ptr!(__p, std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__, __base) as *mut std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__ ) } }
 impl
     std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__
 {
@@ -3788,8 +3756,6 @@ impl
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ { pub __base : std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ , }
-impl Upcast<std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_> for std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ { unsafe fn upcast(__p: *mut std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ ) -> *mut std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ ) } }
-impl Downcast<std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__> for std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ { unsafe fn downcast(__p: *mut std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_ ) -> *mut std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__  { (derived_ptr!(__p, std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__, __base) as *mut std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ ) } }
 impl std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ { pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ >>, ) { let _a0 = (_a0.as_ptr() as *const std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ ); std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::constructor_13(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ >, ) { let _a0 = (_a0.as_ptr() as *mut std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__ ); std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_13(this: *mut Self, __a0: ParameterObject<CxxInitializerList<std_filesystem_path> >, mut __a1: usize , __a2: LvalueRef<Const<std_hash_std_filesystem_path_ >>, __a3: LvalueRef<Const<std_equal_to_std_filesystem_path_ >>, __a4: LvalueRef<Const<CxxAllocator<std_filesystem_path> >>, ) { let __a0 = (__a0.as_ptr() as *mut CxxInitializerList<std_filesystem_path> ); let __a2 = (__a2.as_ptr() as *const std_hash_std_filesystem_path_ ); let __a3 = (__a3.as_ptr() as *const std_equal_to_std_filesystem_path_ ); let __a4 = (__a4.as_ptr() as *const CxxAllocator<std_filesystem_path> ); std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::constructor_9(&raw mut (*this).__base, ParameterObject::bind(__a0) , __a1 , LvalueRef::bind(__a2 ), LvalueRef::bind(__a3 ), LvalueRef::bind(__a4 )) ;
@@ -3907,7 +3873,7 @@ unsafe fn main_0() -> i32 {
                                                         &raw mut __tmp_48,
                                                     )
                                                 );
-                                                operator_shl_31(
+                                                operator_shl_32(
                                                     LvalueRef::bind(_os),
                                                     LvalueRef::bind(&mut __tmp_48),
                                                 )
@@ -3934,7 +3900,7 @@ unsafe fn main_0() -> i32 {
                                                     &raw mut __tmp_49,
                                                 )
                                             );
-                                            operator_shl_31(
+                                            operator_shl_32(
                                                 LvalueRef::bind(_os),
                                                 LvalueRef::bind(&mut __tmp_49),
                                             )
@@ -3961,7 +3927,7 @@ unsafe fn main_0() -> i32 {
                                                 &raw mut __tmp_50,
                                             )
                                         );
-                                        operator_shl_31(
+                                        operator_shl_32(
                                             LvalueRef::bind(_os),
                                             LvalueRef::bind(&mut __tmp_50),
                                         )
@@ -3987,7 +3953,7 @@ unsafe fn main_0() -> i32 {
                                             &raw mut __tmp_51,
                                         )
                                     );
-                                    operator_shl_31(
+                                    operator_shl_32(
                                         LvalueRef::bind(_os),
                                         LvalueRef::bind(&mut __tmp_51),
                                     )
@@ -4013,7 +3979,7 @@ unsafe fn main_0() -> i32 {
                                         &raw mut __tmp_52,
                                     )
                                 );
-                                operator_shl_31(
+                                operator_shl_32(
                                     LvalueRef::bind(_os),
                                     LvalueRef::bind(&mut __tmp_52),
                                 )
@@ -4039,7 +4005,7 @@ unsafe fn main_0() -> i32 {
                                     &raw mut __tmp_53,
                                 )
                             );
-                            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_53))
+                            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_53))
                         })
                         .as_ptr()
                             as *mut Stream)
@@ -4062,7 +4028,7 @@ unsafe fn main_0() -> i32 {
                                 &raw mut __tmp_54,
                             )
                         );
-                        operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_54))
+                        operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_54))
                     })
                     .as_ptr()
                         as *mut Stream)
@@ -4155,7 +4121,7 @@ unsafe fn main_0() -> i32 {
                 });
                 'loop_: while ({
                     let _a: *const std_filesystem_path_iterator = &__begin2;
-                    operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&__end2))
+                    operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&__end2))
                 }) {
                     'for_body: {
                         let e: *const std_filesystem_path =
@@ -4208,7 +4174,7 @@ unsafe fn main_0() -> i32 {
                             &raw mut __tmp_56,
                         )
                     );
-                    operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_56))
+                    operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_56))
                 })
             } {
                 std_filesystem_path_iterator::operator_dec_7(LvalueRef::bind(&raw mut it));
@@ -4287,14 +4253,14 @@ unsafe fn main_0() -> i32 {
                                         __tmp_61,
                                         ({
                                             let _a: *const std_filesystem_path = &x;
-                                            operator_div_26(
+                                            operator_div_27(
                                                 &raw mut __tmp_61,
                                                 LvalueRef::bind(_a),
                                                 LvalueRef::bind(&y),
                                             )
                                         })
                                     );
-                                    operator_shl_31(
+                                    operator_shl_32(
                                         LvalueRef::bind(_os),
                                         LvalueRef::bind(&mut __tmp_61),
                                     )
@@ -4351,7 +4317,7 @@ unsafe fn main_0() -> i32 {
                                         LvalueRef::bind(&y),
                                     )
                                 );
-                                operator_shl_31(
+                                operator_shl_32(
                                     LvalueRef::bind(_os),
                                     LvalueRef::bind(&mut __tmp_62),
                                 )
@@ -4366,7 +4332,7 @@ unsafe fn main_0() -> i32 {
                                     LvalueRef::bind(&y),
                                 )
                             );
-                            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_63))
+                            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_63))
                         })
                         .as_ptr() as *mut Stream) as *mut Stream),)
                         {
@@ -4402,7 +4368,7 @@ unsafe fn main_0() -> i32 {
                         let _os: *mut Stream = &mut (*(({
                             let _os: *mut Stream = &mut (*(({
                                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                                operator_shl_31(
+                                operator_shl_32(
                                     LvalueRef::bind(_os),
                                     LvalueRef::bind(
                                         (({
@@ -4442,7 +4408,7 @@ unsafe fn main_0() -> i32 {
                             })
                             .as_ptr()
                                 as *mut std_filesystem_path);
-                            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(_p))
                         })
                         .as_ptr()
                             as *mut Stream));
@@ -4458,7 +4424,7 @@ unsafe fn main_0() -> i32 {
                         })
                         .as_ptr()
                             as *mut std_filesystem_path);
-                        operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path = (({
@@ -4477,13 +4443,13 @@ unsafe fn main_0() -> i32 {
                     })
                     .as_ptr()
                         as *mut std_filesystem_path);
-                    operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream));
                 let _p: *const std_filesystem_path =
                     ((std_filesystem_path::remove_filename(LvalueRef::bind(&raw mut p))).as_ptr()
                         as *mut std_filesystem_path);
-                operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(_p))
             })
             .as_ptr() as *mut Stream));
             let _p: *const std_filesystem_path = (({
@@ -4502,7 +4468,7 @@ unsafe fn main_0() -> i32 {
             })
             .as_ptr()
                 as *mut std_filesystem_path);
-            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(_p))
+            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(_p))
         })
         .as_ptr() as *mut Stream) as *mut Stream),)
         {
@@ -4588,7 +4554,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_76: Vec<libc::c_char> = ZeroInitialization::zero_init());
         match ((match (((({
             let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&p))
+            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&p))
         })
         .as_ptr() as *mut Stream) as *mut Stream),)
         {
@@ -4627,7 +4593,7 @@ unsafe fn main_0() -> i32 {
                         std_filesystem_path_format_auto_format
                     )
                 );
-                operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_78))
+                operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_78))
             })
             .as_ptr() as *mut Stream));
             temporary!(
@@ -4638,7 +4604,7 @@ unsafe fn main_0() -> i32 {
                     std_filesystem_path_format_auto_format
                 )
             );
-            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_79))
+            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_79))
         })
         .as_ptr() as *mut Stream) as *mut Stream),)
         {
@@ -4658,7 +4624,7 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_81)[4], c"a/b/" .as
         let mut __end1 : std___cpp2rust_tree_iterator_std_filesystem_path__true_ = std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(&raw mut set . __base ) , ) ;
         'loop_: while ({
             let _a: *const std___cpp2rust_tree_iterator_std_filesystem_path__true_ = &__begin1;
-            operator_ne_45(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
+            operator_ne_46(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
                 let q: *const std_filesystem_path =
@@ -4668,7 +4634,7 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_81)[4], c"a/b/" .as
                     .as_ptr() as *const std_filesystem_path));
                 match (((({
                     let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                    operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(q))
+                    operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(q))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream),)
                 {
@@ -4779,7 +4745,7 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_84)[2], c"x" .as_pt
                     &mut (*libcc2rs::cout_unsafe())
                 }
             });
-        operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&q))
+        operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&q))
     })
     .as_ptr() as *mut Stream) as *mut Stream),)
     {
@@ -4787,14 +4753,14 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_84)[2], c"x" .as_pt
             (*__tmp_95).put(('\n' as libc::c_char));
         }
     };
-    swap_38(LvalueRef::bind(&mut p), LvalueRef::bind(&mut q));
+    swap_39(LvalueRef::bind(&mut p), LvalueRef::bind(&mut q));
     match (((({
         let _os: *mut Stream = &mut (*(({
             let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&p))
+            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&p))
         })
         .as_ptr() as *mut Stream));
-        operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&q))
+        operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&q))
     })
     .as_ptr() as *mut Stream) as *mut Stream),)
     {
@@ -4826,18 +4792,18 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_84)[2], c"x" .as_pt
     ({
         let _is: *mut Stream = &mut (*(({
             let _is: *mut Stream = &mut is;
-            operator_shr_32(LvalueRef::bind(_is), LvalueRef::bind(&mut r1))
+            operator_shr_33(LvalueRef::bind(_is), LvalueRef::bind(&mut r1))
         })
         .as_ptr() as *mut Stream));
-        operator_shr_32(LvalueRef::bind(_is), LvalueRef::bind(&mut r2))
+        operator_shr_33(LvalueRef::bind(_is), LvalueRef::bind(&mut r2))
     });
     match (((({
         let _os: *mut Stream = &mut (*(({
             let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&r1))
+            operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&r1))
         })
         .as_ptr() as *mut Stream));
-        operator_shl_31(LvalueRef::bind(_os), LvalueRef::bind(&r2))
+        operator_shl_32(LvalueRef::bind(_os), LvalueRef::bind(&r2))
     })
     .as_ptr() as *mut Stream) as *mut Stream),)
     {
@@ -4893,7 +4859,7 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_84)[2], c"x" .as_pt
                                     &raw mut __tmp_104,
                                 )
                             );
-                            distance_46(
+                            distance_47(
                                 ParameterObject::bind(&mut __tmp_103),
                                 ParameterObject::bind(&mut __tmp_104),
                             )
@@ -4965,14 +4931,14 @@ std_filesystem_path::constructor_7(&raw mut (*&raw mut __tmp_84)[2], c"x" .as_pt
                         std_filesystem_path_format_auto_format
                     )
                 );
-                operator_ne_27(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_111))
+                operator_ne_28(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_111))
             })
     } {
         libc::puts((c"ok".as_ptr()));
     }
     0
 }
-pub unsafe fn distance_between_47(
+pub unsafe fn distance_between_48(
     first: ParameterObject<std_filesystem_path_iterator>,
     last: ParameterObject<std_filesystem_path_iterator>,
     mut _a2: InputIteratorTag,
@@ -4982,7 +4948,7 @@ pub unsafe fn distance_between_47(
     let mut n: isize = 0_isize;
     'loop_: while ({
         let _a: *const std_filesystem_path_iterator = first;
-        operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(last))
+        operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(last))
     }) {
         'for_body: {
             n.prefix_inc();
@@ -4991,7 +4957,7 @@ pub unsafe fn distance_between_47(
     }
     return n;
 }
-pub unsafe fn distance_46(
+pub unsafe fn distance_47(
     first: ParameterObject<std_filesystem_path_iterator>,
     last: ParameterObject<std_filesystem_path_iterator>,
 ) -> isize {
@@ -5003,7 +4969,7 @@ pub unsafe fn distance_46(
         ({
             temporary!(__tmp_112 = (*first).clone());
             temporary!(__tmp_113 = (*last).clone());
-            distance_between_47(
+            distance_between_48(
                 ParameterObject::bind(&mut __tmp_112),
                 ParameterObject::bind(&mut __tmp_113),
                 InputIteratorTag,
@@ -5011,7 +4977,7 @@ pub unsafe fn distance_46(
         })
     };
 }
-pub unsafe fn basic_string_swap_35(
+pub unsafe fn basic_string_swap_36(
     self_: LvalueRef<Vec<libc::c_char>>,
     other: LvalueRef<Vec<libc::c_char>>,
 ) {
@@ -5019,7 +4985,7 @@ pub unsafe fn basic_string_swap_35(
     let other = (other.as_ptr() as *mut Vec<libc::c_char>);
     swap((self_).bind_lvalue(), (other).bind_lvalue());
 }
-pub unsafe fn basic_string_construct_33(
+pub unsafe fn basic_string_construct_34(
     __return: *mut Vec<libc::c_char>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -5043,7 +5009,7 @@ pub unsafe fn basic_string_construct_33(
     );
     return;
 }
-pub unsafe fn basic_string_operator_PlusEqual_34(
+pub unsafe fn basic_string_operator_PlusEqual_35(
     self_: LvalueRef<Vec<libc::c_char>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
 ) -> LvalueRef<Vec<libc::c_char>> {
@@ -5070,7 +5036,7 @@ pub unsafe fn basic_string_operator_PlusEqual_34(
         }
     });
 }
-pub unsafe fn char_traits_eq_20(
+pub unsafe fn char_traits_eq_21(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -5078,7 +5044,7 @@ pub unsafe fn char_traits_eq_20(
     let b = (b.as_ptr() as *const libc::c_char);
     return (((*a) as i32) == ((*b) as i32));
 }
-pub unsafe fn char_traits_eq_24(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+pub unsafe fn char_traits_eq_25(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = (a.as_ptr() as *const i32);
     let b = (b.as_ptr() as *const i32);
     return ((*a) == (*b));
@@ -5263,7 +5229,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_eq_36(LvalueRef::bind(_a), LvalueRef::bind(b))
+                operator_eq_37(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -5278,7 +5244,7 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         __return.write(
             ({
                 let _a: *const Self = a;
-                operator_ne_37(LvalueRef::bind(_a), LvalueRef::bind(b))
+                operator_ne_38(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
     }
@@ -5309,6 +5275,6 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut npos_22);
-    libcc2rs::LazyStatic::get(&raw mut preferred_separator_25);
+    libcc2rs::LazyStatic::get(&raw mut npos_23);
+    libcc2rs::LazyStatic::get(&raw mut preferred_separator_26);
 }

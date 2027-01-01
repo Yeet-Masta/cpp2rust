@@ -389,7 +389,7 @@ impl Destructible for Tr {
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).n));
     }
 }
-pub unsafe fn words_2(
+pub unsafe fn words_3(
     __return: *mut Gen_std_basic_string_char__std_char_traits_char___std_allocator_char___,
     v: ParameterObject<CxxVector<Vec<libc::c_char>>>,
     p: ParameterObject<Tr>,
@@ -671,7 +671,7 @@ impl Default for Task {
         }
     }
 }
-pub unsafe fn leaf_3(mut x: i32) -> Task {
+pub unsafe fn leaf_4(mut x: i32) -> Task {
     let __promise = (Box::leak(Box::new(Task_promise_type {
         r: x,
         cont: <std_coroutine_handle_void_>::default(),
@@ -769,7 +769,7 @@ pub unsafe fn leaf_3(mut x: i32) -> Task {
     });
     __object
 }
-pub unsafe fn mid_4(mut n: i32) -> Task {
+pub unsafe fn mid_5(mut n: i32) -> Task {
     let __promise = (Box::leak(Box::new(Task_promise_type {
         r: n,
         cont: <std_coroutine_handle_void_>::default(),
@@ -821,7 +821,7 @@ pub unsafe fn mid_4(mut n: i32) -> Task {
 { let mut i : i32 = 0 ;
 ;
 ;
-'loop_: while ( ( i ) < ( n ) ) { 'for_body: { { temporary!(__tmp_14: Task = ZeroInitialization::zero_init());s += { let __awaiter_6: *mut Task  = temporary!(__tmp_14 = leaf_3 ( i , ) ) ;if !(Task::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_16: std_coroutine_handle_Task_promise_type_ = ZeroInitialization::zero_init());temporary!(__tmp_15: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_15 = Task::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , std_coroutine_handle_Task_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_16 = std_coroutine_handle_Task_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Task::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , ) } } ;
+'loop_: while ( ( i ) < ( n ) ) { 'for_body: { { temporary!(__tmp_14: Task = ZeroInitialization::zero_init());s += { let __awaiter_6: *mut Task  = temporary!(__tmp_14 = leaf_4 ( i , ) ) ;if !(Task::await_ready ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , ) ){ let __await_suspend = {  move || unsafe { ::libcc2rs::coroutine::Resumption::Transfer({ temporary!(__tmp_16: std_coroutine_handle_Task_promise_type_ = ZeroInitialization::zero_init());temporary!(__tmp_15: std_coroutine_handle_void_ = ZeroInitialization::zero_init());std_coroutine_handle_void_::address ( LvalueRef::bind(& ( * (temporary!(__tmp_15 = Task::await_suspend ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , std_coroutine_handle_Task_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_16 = std_coroutine_handle_Task_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) ) ) ) ) , ) } ) } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Task::await_resume ( LvalueRef::bind(&raw mut ( * __awaiter_6 ) ) , ) } } ;
 } i .prefix_inc() ;
 } } Task_promise_type::return_value ( LvalueRef::bind(&raw mut ( * __promise ) ) , s , ) ;
 return ::libcc2rs::Flow::Return ( () ) ;
@@ -1046,7 +1046,7 @@ unsafe fn main_0() -> i32 {
                             .to_vec(),
                         }
                     );
-                    words_2(
+                    words_3(
                         g,
                         ParameterObject::bind(&mut __tmp_30),
                         ParameterObject::bind(&mut __tmp_32),
@@ -1125,7 +1125,7 @@ unsafe fn main_0() -> i32 {
                             .to_vec(),
                         }
                     );
-                    words_2(
+                    words_3(
                         g,
                         ParameterObject::bind(&mut __tmp_33),
                         ParameterObject::bind(&mut __tmp_35),
@@ -1138,7 +1138,7 @@ unsafe fn main_0() -> i32 {
         );
     }
     libc::puts((c"".as_ptr()));
-    let mut t: Task = mid_4(5);
+    let mut t: Task = mid_5(5);
     std_coroutine_handle_Task_promise_type_::resume(LvalueRef::bind(&raw const t.h));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,

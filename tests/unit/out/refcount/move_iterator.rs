@@ -527,25 +527,6 @@ pub struct std___cpp2rust_list_node_std_basic_string_char__ {
     #[byte_size(32)]
     pub value: Vec<i8>,
 }
-impl Upcast<std___cpp2rust_list_link> for std___cpp2rust_list_node_std_basic_string_char__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_list_node_std_basic_string_char__>,
-    ) -> Ptr<std___cpp2rust_list_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_list_node_std_basic_string_char__> for std___cpp2rust_list_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_list_link>,
-    ) -> Ptr<std___cpp2rust_list_node_std_basic_string_char__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_list_node_std_basic_string_char__>(offset_of_field!(
-                std___cpp2rust_list_node_std_basic_string_char__,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_list_node_std_basic_string_char__ {
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -960,7 +941,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn operator_eq_16(
+pub fn operator_eq_17(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -969,7 +950,7 @@ pub fn operator_eq_16(
         std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn make_unique_17(
+pub fn make_unique_18(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: LvalueRef<i32>,
 ) {
@@ -980,7 +961,7 @@ pub fn make_unique_17(
     );
     return;
 }
-pub fn construct_and_compare_18() {
+pub fn construct_and_compare_19() {
     object!(mut a, (CxxVector<Vec<i8>>), |a| {
         temporary!(__tmp_26: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
@@ -1151,7 +1132,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ construct_and_compare_18() });
+    ({ construct_and_compare_19() });
     object!(
         mut v,
         (CxxVector<std_unique_ptr_int__std_default_delete_int__>),
@@ -1168,7 +1149,7 @@ fn main_0() -> i32 {
                         (temporary!(
                             __tmp_47,
                             ({
-                                make_unique_17(
+                                make_unique_18(
                                     __tmp_47.as_pointer(),
                                     LvalueRef::bind(i.as_pointer()),
                                 )
@@ -1234,7 +1215,7 @@ fn main_0() -> i32 {
             },
             {
                 ({
-                    operator_eq_16(
+                    operator_eq_17(
                         LvalueRef::bind((v).element((0_usize))),
                         Ptr::<()>::null().to_any(),
                     )
@@ -1325,7 +1306,7 @@ fn main_0() -> i32 {
         )
     };
     ({
-        copy_19(
+        copy_20(
             ({
                 make_move_iterator_13(
                     ({
@@ -1476,7 +1457,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            accumulate_20(
+            accumulate_21(
                 t.clone(),
                 { (*b.borrow()).clone() },
                 { (*e.borrow()).clone() },
@@ -1531,7 +1512,7 @@ fn main_0() -> i32 {
         }
     };
     0
-}pub fn copy_19 ( first : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , last : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
+}pub fn copy_20 ( first : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , last : std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__ , out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
     let first: Value<
         std_move_iterator_std___cpp2rust_list_iterator_std_basic_string_char___false__,
     > = Rc::new(RefCell::new(first));
@@ -1553,7 +1534,7 @@ fn main_0() -> i32 {
     }
     return (*out.borrow()).clone();
 }
-pub fn accumulate_20(
+pub fn accumulate_21(
     __return: Ptr<Vec<i8>>,
     first : std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____,
     last : std_move_iterator___gnu_cxx___normal_iterator_std_basic_string_char__ptr__std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____,

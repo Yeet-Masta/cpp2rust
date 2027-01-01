@@ -139,7 +139,7 @@ impl L {
         );
     }
 }
-pub unsafe fn make_0(__return: *mut P, mut n: i32) {
+pub unsafe fn make_1(__return: *mut P, mut n: i32) {
     {
         (&raw mut (*__return).w).write(n);
         (&raw mut (*__return).h).write(((n) + (1)));
@@ -271,11 +271,11 @@ impl H {
         (&raw mut (*this).o).write((*_a0).o);
     }
 }
-pub unsafe fn sum_1(o: LvalueRef<Const<Out>>) -> i32 {
+pub unsafe fn sum_2(o: LvalueRef<Const<Out>>) -> i32 {
     let o = (o.as_ptr() as *const Out);
     return (*o).s;
 }
-pub static mut g_2: libcc2rs::LazyStatic<Out> = libcc2rs::LazyStatic::new(|| unsafe {
+pub static mut g_3: libcc2rs::LazyStatic<Out> = libcc2rs::LazyStatic::new(|| unsafe {
     {
         let mut __v: Out = ZeroInitialization::zero_init();
         {
@@ -414,7 +414,7 @@ unsafe fn main_0() -> i32 {
         (((p.self_) == (&mut p as *mut P)) as i32),
         (p.t),
     );
-    object!(q, (P), |q| make_0(q, 4,));
+    object!(q, (P), |q| make_1(q, 4,));
     libc::printf(
         c"%d %s %d\n".as_ptr() as *const libc::c_char,
         (q.area),
@@ -495,7 +495,7 @@ unsafe fn main_0() -> i32 {
                         (__field).write((((*this).in_.b) + ((*this).in2.b)));
                     }
                 });
-                sum_1(LvalueRef::bind(&mut __tmp_4))
+                sum_2(LvalueRef::bind(&mut __tmp_4))
             }),
             ({
                 temporary!(__tmp_5, {
@@ -522,7 +522,7 @@ unsafe fn main_0() -> i32 {
                     }
                     (&raw mut (*&raw mut __tmp_5).s).write(1);
                 });
-                sum_1(LvalueRef::bind(&mut __tmp_5))
+                sum_2(LvalueRef::bind(&mut __tmp_5))
             }),
         )
     };
@@ -637,7 +637,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: M = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            ((*libcc2rs::LazyStatic::get(&raw mut g_2)).s),
+            ((*libcc2rs::LazyStatic::get(&raw mut g_3)).s),
             (M::mk(LvalueRef::bind(&mut (*(temporary!(__tmp_11 = M { z: 3 }))))).s),
         )
     };
@@ -759,5 +759,5 @@ impl Constructor<(RvalueRef<Self>,)> for P {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut g_2);
+    libcc2rs::LazyStatic::get(&raw mut g_3);
 }

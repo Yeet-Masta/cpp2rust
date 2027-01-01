@@ -61,26 +61,6 @@ pub struct C {
     pub __base_1: B,
     pub c: i32,
 }
-impl Upcast<A> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut A {
-        (base_ptr!(__p, __base) as *mut A)
-    }
-}
-impl Downcast<C> for A {
-    unsafe fn downcast(__p: *mut A) -> *mut C {
-        (derived_ptr!(__p, C, __base) as *mut C)
-    }
-}
-impl Upcast<B> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut B {
-        (base_ptr!(__p, __base_1) as *mut B)
-    }
-}
-impl Downcast<C> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut C {
-        (derived_ptr!(__p, C, __base_1) as *mut C)
-    }
-}
 impl C {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());

@@ -187,7 +187,7 @@ impl Destructible for Cell {
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(40)]
-pub struct anon_0 {
+pub struct anon_1 {
     #[offset(0)]
     #[byte_size(40)]
     #[array_len(40)]
@@ -197,7 +197,7 @@ pub struct anon_0 {
     #[byte_size(40)]
     pub val: P,
 }
-impl anon_0 {
+impl anon_1 {
     pub fn val(this: Ptr<Self>) -> Ptr<P> {
         field_ptr!(this, val)
     }
@@ -205,9 +205,9 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
+impl Default for anon_1 {
     fn default() -> Self {
-        <anon_0 as ZeroInitialization>::zero_init()
+        <anon_1 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -217,25 +217,25 @@ pub struct Opt {
     pub has: bool,
     #[offset(8)]
     #[byte_size(40)]
-    pub anon_0: anon_0,
+    pub anon_1: anon_1,
 }
 impl Opt {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, has).write(false);
-        field!(this, anon_0).write({
-            let __u: Value<anon_0> =
-                Rc::new(RefCell::new(<anon_0 as ZeroInitialization>::zero_init()));
-            anon_0::none(__u.as_pointer()).write(0_i8);
+        field!(this, anon_1).write({
+            let __u: Value<anon_1> =
+                Rc::new(RefCell::new(<anon_1 as ZeroInitialization>::zero_init()));
+            anon_1::none(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
     }
     pub fn constructor_2(this: Ptr<Self>, mut x: i32) {
         field!(this, has).write(true);
-        field!(this, anon_0).write(<anon_0 as ZeroInitialization>::zero_init());
+        field!(this, anon_1).write(<anon_1 as ZeroInitialization>::zero_init());
         {
             temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             P::constructor_1(
-                anon_0::val((field_ptr!(this, anon_0))),
+                anon_1::val((field_ptr!(this, anon_1))),
                 x,
                 ParameterObject::bind(temporary!(
                     __tmp_2 = Rc::new(RefCell::new({
@@ -249,11 +249,11 @@ impl Opt {
     }
     pub fn operator_arrow(this: LvalueRef<Self>) -> Ptr<P> {
         let this = this.as_pointer();
-        return (anon_0::val(field_ptr!(this, anon_0))).clone();
+        return (anon_1::val(field_ptr!(this, anon_1))).clone();
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<P>> {
         let this = this.const_cast();
-        return LvalueRef::bind((anon_0::val(field_ptr!(this, anon_0))).clone());
+        return LvalueRef::bind((anon_1::val(field_ptr!(this, anon_1))).clone());
     }
 }
 impl Destructible for Opt {
@@ -262,11 +262,11 @@ impl Destructible for Opt {
         if field!(this, has).read() {
             ({
                 <P as Destructible>::destroy(LvalueRef::bind(
-                    (anon_0::val(field_ptr!(this, anon_0))).clone(),
+                    (anon_1::val(field_ptr!(this, anon_1))).clone(),
                 ))
             });
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_0)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_1)));
     }
 }
 #[derive(TypeTraits, CppRecord)]

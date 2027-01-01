@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -444,24 +434,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__D__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, D),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__D__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__D__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__D__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__D__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__D__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__D__)
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__D__ {
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -498,7 +470,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__D__ {
         });
     }
 }
-pub unsafe fn __cpp2rust_tree_next_9(
+pub unsafe fn __cpp2rust_tree_next_10(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if !(((*link).right).is_null()) {
@@ -519,7 +491,7 @@ pub unsafe fn __cpp2rust_tree_next_9(
         link
     };
 }
-pub unsafe fn __cpp2rust_tree_previous_10(
+pub unsafe fn __cpp2rust_tree_previous_11(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if ((*link).red) && ((((*link).parent).is_null()) || (((*(*link).parent).parent) == (link))) {
@@ -539,7 +511,7 @@ pub unsafe fn __cpp2rust_tree_previous_10(
     }
     return parent;
 }
-pub unsafe fn __cpp2rust_tree_replace_11(
+pub unsafe fn __cpp2rust_tree_replace_12(
     mut header: *mut std___cpp2rust_tree_link,
     mut from: *mut std___cpp2rust_tree_link,
     mut to: *mut std___cpp2rust_tree_link,
@@ -556,7 +528,7 @@ pub unsafe fn __cpp2rust_tree_replace_11(
         (*to).parent = parent;
     }
 }
-pub unsafe fn __cpp2rust_tree_rotate_left_12(
+pub unsafe fn __cpp2rust_tree_rotate_left_13(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -565,11 +537,11 @@ pub unsafe fn __cpp2rust_tree_rotate_left_12(
     if !(((*up).left).is_null()) {
         (*(*up).left).parent = link;
     }
-    __cpp2rust_tree_replace_11(header, link, up);
+    __cpp2rust_tree_replace_12(header, link, up);
     (*up).left = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_rotate_right_13(
+pub unsafe fn __cpp2rust_tree_rotate_right_14(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -578,11 +550,11 @@ pub unsafe fn __cpp2rust_tree_rotate_right_13(
     if !(((*up).right).is_null()) {
         (*(*up).right).parent = link;
     }
-    __cpp2rust_tree_replace_11(header, link, up);
+    __cpp2rust_tree_replace_12(header, link, up);
     (*up).right = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_insert_14(
+pub unsafe fn __cpp2rust_tree_insert_15(
     mut header: *mut std___cpp2rust_tree_link,
     mut parent: *mut std___cpp2rust_tree_link,
     mut left: bool,
@@ -625,22 +597,22 @@ pub unsafe fn __cpp2rust_tree_insert_14(
         }
         if parent_left {
             if ((link) == ((*parent).right)) {
-                __cpp2rust_tree_rotate_left_12(header, parent);
+                __cpp2rust_tree_rotate_left_13(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_right_13(header, grandparent);
+            __cpp2rust_tree_rotate_right_14(header, grandparent);
         } else {
             if ((link) == ((*parent).left)) {
-                __cpp2rust_tree_rotate_right_13(header, parent);
+                __cpp2rust_tree_rotate_right_14(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_left_12(header, grandparent);
+            __cpp2rust_tree_rotate_left_13(header, grandparent);
         }
     }
     (*(*header).parent).red = false;
@@ -687,7 +659,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ {
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_int__D___false_> {
         let this =
             (this.as_ptr() as *mut std___cpp2rust_tree_iterator_std_pair_const_int__D___false_);
-        (*this).__link_ = __cpp2rust_tree_next_9((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_10((*this).__link_);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_7(
@@ -697,7 +669,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ {
         let this =
             (this.as_ptr() as *mut std___cpp2rust_tree_iterator_std_pair_const_int__D___false_);
         let mut old: std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ = (*this);
-        (*this).__link_ = __cpp2rust_tree_next_9((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_10((*this).__link_);
         return old;
     }
 }
@@ -743,7 +715,7 @@ impl IteratorTraits for std___cpp2rust_tree_iterator_std_pair_const_int__D___tru
     type Reference = LvalueRef<Const<(i32, D)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub unsafe fn operator_ne_15(
+pub unsafe fn operator_ne_16(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_int__D___false_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_int__D___false_>>,
 ) -> bool {
@@ -788,7 +760,7 @@ return ;
 } { let mut position : std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ = std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::begin_18 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_0: std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__D___false_  = & position ; temporary!(__tmp_0 = std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_15 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) } ) } { 'for_body: { { temporary!(__tmp_1: std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ = ZeroInitialization::zero_init());( { let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__D___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__D___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__D___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_1 = std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
+'loop_: while { temporary!(__tmp_0: std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ = ZeroInitialization::zero_init());( { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__D___false_  = & position ; temporary!(__tmp_0 = std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_16 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) } ) } { 'for_body: { { temporary!(__tmp_1: std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ = ZeroInitialization::zero_init());( { let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__D___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__D___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__D___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_1 = std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
 __v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__D__  = std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::__new_75_struct_std_pair_const_int__struct_D_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (i32, D) ) ) ) , ) ; std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::__insert_hint ( LvalueRef::bind(this ) , _hint , _node , ) } ) } ;
 } std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
@@ -809,12 +781,12 @@ link = if left { ( * link ) . left } else { ( * link ) . right } ;
 ;
 ;
 if left { if ( ( parent ) == ( ( * ( * this ) . header_ ) . left ) ) { return parent ;
-} previous = __cpp2rust_tree_previous_10 ( parent , ) ;
+} previous = __cpp2rust_tree_previous_11 ( parent , ) ;
 } return if std_less_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::__key ( ( previous ) .cast_const() , ) ).as_ptr() as *const i32 ) ) , LvalueRef ::bind ( key ) , ) { parent } else { std::ptr::null_mut() } ;
 } unsafe fn __attach ( this: LvalueRef<Self> , mut parent : *mut std___cpp2rust_tree_link , mut node : *mut std___cpp2rust_tree_node_std_pair_const_int__D__ , ) -> std___cpp2rust_tree_iterator_std_pair_const_int__D___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_ ); let mut left : bool = ( ( ( parent ) == ( ( * this ) . header_ ) ) ) || ( std_less_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_int__D_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const i32 ) ) , LvalueRef ::bind ( ((std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::__key ( ( parent ) .cast_const() , ) ).as_ptr() as *const i32 ) ) , ) ) ;
 ;
 ;
-__cpp2rust_tree_insert_14 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
+__cpp2rust_tree_insert_15 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
 ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__D___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__D___false_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) ) ;
 __v } ;
@@ -913,8 +885,6 @@ impl std_map_int__D__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_> for std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___ { unsafe fn upcast(__p: *mut std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_ ) } }
-impl Downcast<std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___> for std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_ ) -> *mut std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___  { (derived_ptr!(__p, std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___, __base) as *mut std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___ ) } }
 impl std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_int__std_pair_const_int__D___std___cpp2rust_key_of_map_int__D___std_less_int___std_allocator_std_pair_const_int__D____true_::constructor_1(&raw mut (*this).__base) ;
@@ -1039,11 +1009,6 @@ pub struct B {
     pub __vbase_ptr: *mut A,
     pub __vbase: VirtualBase<A>,
 }
-impl Upcast<A> for B {
-    unsafe fn upcast(__p: *mut B) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
 impl B {
     pub unsafe fn constructor_1(this: *mut Self, mut t: i32) {
         Self::constructor_1_base(this, true, t)
@@ -1122,11 +1087,6 @@ pub struct C {
     #[not_assigned]
     pub __vbase_ptr: *mut A,
     pub __vbase: VirtualBase<A>,
-}
-impl Upcast<A> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
 }
 impl C {
     pub unsafe fn constructor_1(this: *mut Self, mut t: i32) {
@@ -1209,31 +1169,6 @@ pub struct D {
     pub __vbase: VirtualBase<A>,
     pub __base: B,
     pub __base_1: C,
-}
-impl Upcast<A> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
-impl Upcast<C> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut C {
-        (base_ptr!(__p, __base_1) as *mut C)
-    }
-}
-impl Downcast<D> for C {
-    unsafe fn downcast(__p: *mut C) -> *mut D {
-        (derived_ptr!(__p, D, __base_1) as *mut D)
-    }
 }
 impl D {
     pub unsafe fn constructor_1(this: *mut Self, mut t: i32) {
@@ -1397,21 +1332,6 @@ impl E1 {
         ))
     }
 }
-impl Upcast<std_exception> for E1 {
-    unsafe fn upcast(__p: *mut E1) -> *mut std_exception {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception)
-    }
-}
-impl Polymorphic for E1 {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut E1) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl E1 {
     unsafe fn delete_virtual(__p: *mut E1) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception);
@@ -1546,21 +1466,6 @@ impl E2 {
             ))
         },
     };
-}
-impl Upcast<std_exception> for E2 {
-    unsafe fn upcast(__p: *mut E2) -> *mut std_exception {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception)
-    }
-}
-impl Polymorphic for E2 {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut E2) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl E2 {
     unsafe fn delete_virtual(__p: *mut E2) {
@@ -1702,41 +1607,6 @@ impl E3 {
             ))
         },
     };
-}
-impl Upcast<std_exception> for E3 {
-    unsafe fn upcast(__p: *mut E3) -> *mut std_exception {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception)
-    }
-}
-impl Upcast<E1> for E3 {
-    unsafe fn upcast(__p: *mut E3) -> *mut E1 {
-        (base_ptr!(__p, __base) as *mut E1)
-    }
-}
-impl Downcast<E3> for E1 {
-    unsafe fn downcast(__p: *mut E1) -> *mut E3 {
-        (derived_ptr!(__p, E3, __base) as *mut E3)
-    }
-}
-impl Upcast<E2> for E3 {
-    unsafe fn upcast(__p: *mut E3) -> *mut E2 {
-        (base_ptr!(__p, __base_1) as *mut E2)
-    }
-}
-impl Downcast<E3> for E2 {
-    unsafe fn downcast(__p: *mut E2) -> *mut E3 {
-        (derived_ptr!(__p, E3, __base_1) as *mut E3)
-    }
-}
-impl Polymorphic for E3 {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut E3) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl E3 {
     unsafe fn delete_virtual(__p: *mut E3) {
@@ -1935,16 +1805,6 @@ impl Base_int_ {
         __f(this)
     }
 }
-impl Polymorphic for Base_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Base_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Base_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Base_int_ {
     unsafe fn delete_virtual(__p: *mut Base_int_) {
         let __p = (__p as *mut Base_int_);
@@ -2021,16 +1881,6 @@ impl Base_double_ {
     pub unsafe fn get_virtual(this: LvalueRef<Const<Base_double_>>) -> f64 {
         let __f = (*(this.as_ptr() as *const Base_double_)).__vptr.get().get;
         __f(this)
-    }
-}
-impl Polymorphic for Base_double_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Base_double_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Base_double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Base_double_ {
@@ -2110,21 +1960,6 @@ impl L_int_ {
             ))
         },
     };
-}
-impl Upcast<Base_int_> for L_int_ {
-    unsafe fn upcast(__p: *mut L_int_) -> *mut Base_int_ {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_)
-    }
-}
-impl Polymorphic for L_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut L_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl L_int_ {
     unsafe fn delete_virtual(__p: *mut L_int_) {
@@ -2246,21 +2081,6 @@ impl L_double_ {
             ))
         },
     };
-}
-impl Upcast<Base_double_> for L_double_ {
-    unsafe fn upcast(__p: *mut L_double_) -> *mut Base_double_ {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_)
-    }
-}
-impl Polymorphic for L_double_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut L_double_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl L_double_ {
     unsafe fn delete_virtual(__p: *mut L_double_) {
@@ -2384,21 +2204,6 @@ impl R_int_ {
         ))
     }
 }
-impl Upcast<Base_int_> for R_int_ {
-    unsafe fn upcast(__p: *mut R_int_) -> *mut Base_int_ {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_)
-    }
-}
-impl Polymorphic for R_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut R_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl R_int_ {
     unsafe fn delete_virtual(__p: *mut R_int_) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_);
@@ -2520,21 +2325,6 @@ impl R_double_ {
             (virtual_base_ptr!((this.as_ptr() as *const R_double_), __vbase_ptr)
                 as *const Base_double_),
         ))
-    }
-}
-impl Upcast<Base_double_> for R_double_ {
-    unsafe fn upcast(__p: *mut R_double_) -> *mut Base_double_ {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_)
-    }
-}
-impl Polymorphic for R_double_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut R_double_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl R_double_ {
@@ -2665,41 +2455,6 @@ impl LR_int_ {
             ))
         },
     };
-}
-impl Upcast<Base_int_> for LR_int_ {
-    unsafe fn upcast(__p: *mut LR_int_) -> *mut Base_int_ {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_)
-    }
-}
-impl Upcast<L_int_> for LR_int_ {
-    unsafe fn upcast(__p: *mut LR_int_) -> *mut L_int_ {
-        (base_ptr!(__p, __base) as *mut L_int_)
-    }
-}
-impl Downcast<LR_int_> for L_int_ {
-    unsafe fn downcast(__p: *mut L_int_) -> *mut LR_int_ {
-        (derived_ptr!(__p, LR_int_, __base) as *mut LR_int_)
-    }
-}
-impl Upcast<R_int_> for LR_int_ {
-    unsafe fn upcast(__p: *mut LR_int_) -> *mut R_int_ {
-        (base_ptr!(__p, __base_1) as *mut R_int_)
-    }
-}
-impl Downcast<LR_int_> for R_int_ {
-    unsafe fn downcast(__p: *mut R_int_) -> *mut LR_int_ {
-        (derived_ptr!(__p, LR_int_, __base_1) as *mut LR_int_)
-    }
-}
-impl Polymorphic for LR_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut LR_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl LR_int_ {
     unsafe fn delete_virtual(__p: *mut LR_int_) {
@@ -2854,41 +2609,6 @@ impl LR_double_ {
         },
     };
 }
-impl Upcast<Base_double_> for LR_double_ {
-    unsafe fn upcast(__p: *mut LR_double_) -> *mut Base_double_ {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_)
-    }
-}
-impl Upcast<L_double_> for LR_double_ {
-    unsafe fn upcast(__p: *mut LR_double_) -> *mut L_double_ {
-        (base_ptr!(__p, __base) as *mut L_double_)
-    }
-}
-impl Downcast<LR_double_> for L_double_ {
-    unsafe fn downcast(__p: *mut L_double_) -> *mut LR_double_ {
-        (derived_ptr!(__p, LR_double_, __base) as *mut LR_double_)
-    }
-}
-impl Upcast<R_double_> for LR_double_ {
-    unsafe fn upcast(__p: *mut LR_double_) -> *mut R_double_ {
-        (base_ptr!(__p, __base_1) as *mut R_double_)
-    }
-}
-impl Downcast<LR_double_> for R_double_ {
-    unsafe fn downcast(__p: *mut R_double_) -> *mut LR_double_ {
-        (derived_ptr!(__p, LR_double_, __base_1) as *mut LR_double_)
-    }
-}
-impl Polymorphic for LR_double_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut LR_double_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl LR_double_ {
     unsafe fn delete_virtual(__p: *mut LR_double_) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut Base_double_);
@@ -2999,11 +2719,6 @@ pub struct Del {
     pub __vbase_ptr: *mut A,
     pub __vbase: VirtualBase<A>,
     pub k: i32,
-}
-impl Upcast<A> for Del {
-    unsafe fn upcast(__p: *mut Del) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
 }
 impl Del {
     pub unsafe fn constructor_1(
@@ -3163,21 +2878,6 @@ pub struct Del2 {
     pub __vbase: VirtualBase<A>,
     pub __base: Del,
 }
-impl Upcast<A> for Del2 {
-    unsafe fn upcast(__p: *mut Del2) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
-impl Upcast<Del> for Del2 {
-    unsafe fn upcast(__p: *mut Del2) -> *mut Del {
-        (base_ptr!(__p, __base) as *mut Del)
-    }
-}
-impl Downcast<Del2> for Del {
-    unsafe fn downcast(__p: *mut Del) -> *mut Del2 {
-        (derived_ptr!(__p, Del2, __base) as *mut Del2)
-    }
-}
 impl Del2 {
     pub unsafe fn constructor_1(this: *mut Self) {
         Self::constructor_1_base(this, true)
@@ -3299,11 +2999,6 @@ pub struct Priv {
     #[not_assigned]
     pub __vbase_ptr: *mut A,
     pub __vbase: VirtualBase<A>,
-}
-impl Upcast<A> for Priv {
-    unsafe fn upcast(__p: *mut Priv) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
 }
 impl Priv {
     pub unsafe fn constructor_1(this: *mut Self) {

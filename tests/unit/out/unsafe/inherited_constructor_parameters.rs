@@ -71,16 +71,6 @@ pub struct D {
     pub __base: B,
     pub e: i32,
 }
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
 impl D {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<D>) {
         let _a0 = (_a0.as_ptr() as *mut D);
@@ -107,14 +97,14 @@ pub struct Swap {
     pub a: i32,
     pub b: i32,
 }
-pub unsafe fn sw_0(x: LvalueRef<i32>, y: LvalueRef<i32>) {
+pub unsafe fn sw_1(x: LvalueRef<i32>, y: LvalueRef<i32>) {
     let x = (x.as_ptr() as *mut i32);
     let y = (y.as_ptr() as *mut i32);
     let mut t: i32 = (*x);
     (*x) = (*y);
     (*y) = t;
 }
-pub unsafe fn acc_1(p: LvalueRef<Swap>, q: LvalueRef<i32>) {
+pub unsafe fn acc_2(p: LvalueRef<Swap>, q: LvalueRef<i32>) {
     let p = (p.as_ptr() as *mut Swap);
     let q = (q.as_ptr() as *mut i32);
     (*p).a += (*q);
@@ -145,7 +135,7 @@ impl Destructible for T {
         libc::printf(c"~T%d ".as_ptr() as *const libc::c_char, ((*this).n));
     }
 }
-pub unsafe fn go_2(mut k: i32) -> i32 {
+pub unsafe fn go_3(mut k: i32) -> i32 {
     let mut i: i32 = 0_i32;
     let mut t: T = unsafe { <T>::zero_init() };
     let mut _dtor_t = None;
@@ -231,17 +221,17 @@ unsafe fn main_0() -> i32 {
     ({
         let _x: *mut i32 = &mut x;
         let _y: *mut i32 = &mut x;
-        sw_0(LvalueRef::bind(_x), LvalueRef::bind(_y))
+        sw_1(LvalueRef::bind(_x), LvalueRef::bind(_y))
     });
     let mut s: Swap = Swap { a: 2, b: 3 };
     ({
         let _p: *mut Swap = &mut s;
         let _q: *mut i32 = &mut s.a;
-        acc_1(LvalueRef::bind(_p), LvalueRef::bind(_q))
+        acc_2(LvalueRef::bind(_p), LvalueRef::bind(_q))
     });
     libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, (x), (s.a));
-    go_2(1);
-    go_2(2);
+    go_3(1);
+    go_3(2);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

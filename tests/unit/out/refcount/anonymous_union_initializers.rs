@@ -286,12 +286,12 @@ impl D {
         });
     }
 }
-pub type anon_6 = u32;
-pub const anon_6_I: anon_6 = 0;
-pub const anon_6_T: anon_6 = 1;
+pub type anon_8 = u32;
+pub const anon_8_I: anon_8 = 0;
+pub const anon_8_T: anon_8 = 1;
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(32)]
-pub struct anon_7 {
+pub struct anon_6 {
     #[offset(0)]
     #[byte_size(32)]
     #[array_len(32)]
@@ -301,7 +301,7 @@ pub struct anon_7 {
     #[byte_size(32)]
     pub t: Vec<i8>,
 }
-impl anon_7 {
+impl anon_6 {
     pub fn i(this: Ptr<Self>) -> Ptr<i32> {
         this.reinterpret_cast()
     }
@@ -309,9 +309,9 @@ impl anon_7 {
         field_ptr!(this, t)
     }
 }
-impl Default for anon_7 {
+impl Default for anon_6 {
     fn default() -> Self {
-        <anon_7 as ZeroInitialization>::zero_init()
+        <anon_6 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits)]
@@ -320,57 +320,57 @@ impl Default for anon_7 {
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
-    pub k: anon_6,
+    pub k: anon_8,
     #[offset(8)]
     #[byte_size(32)]
-    pub anon_7: anon_7,
+    pub anon_6: anon_6,
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, k).write(anon_6_I);
-        field!(this, anon_7).write({
-            let __u: Value<anon_7> =
-                Rc::new(RefCell::new(<anon_7 as ZeroInitialization>::zero_init()));
-            anon_7::i(__u.as_pointer()).write(v);
+        field!(this, k).write(anon_8_I);
+        field!(this, anon_6).write({
+            let __u: Value<anon_6> =
+                Rc::new(RefCell::new(<anon_6 as ZeroInitialization>::zero_init()));
+            anon_6::i(__u.as_pointer()).write(v);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
     }
     pub fn constructor_2(this: Ptr<Self>, v: ParameterObject<Vec<i8>>) {
         let v = v.as_pointer();
-        field!(this, k).write(anon_6_T);
-        field!(this, anon_7).write({
-            let __u: Value<anon_7> =
-                Rc::new(RefCell::new(<anon_7 as ZeroInitialization>::zero_init()));
-            anon_7::t(__u.as_pointer()).write(v.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        field!(this, k).write(anon_8_T);
+        field!(this, anon_6).write({
+            let __u: Value<anon_6> =
+                Rc::new(RefCell::new(<anon_6 as ZeroInitialization>::zero_init()));
+            anon_6::t(__u.as_pointer()).write(v.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<S>>) {
         let o = o.const_cast();
         field!(this, k).write(field!(o, k).read());
-        field!(this, anon_7).write(<anon_7>::default());
-        if ((field!(this, k).read() as i32) == (anon_6_T as i32)) {
+        field!(this, anon_6).write(<anon_6>::default());
+        if ((field!(this, k).read() as i32) == (anon_8_T as i32)) {
             {
                 let __p =
-                    ((anon_7::t(field_ptr!(this, anon_7))).to_any()).reinterpret_cast::<Vec<i8>>();
+                    ((anon_6::t(field_ptr!(this, anon_6))).to_any()).reinterpret_cast::<Vec<i8>>();
                 (__p.clone())
-                    .write({ (*anon_7::t(field_ptr!(o, anon_7)).upgrade().deref()).clone() });
+                    .write({ (*anon_6::t(field_ptr!(o, anon_6)).upgrade().deref()).clone() });
                 __p
             };
         } else {
-            anon_7::i(field_ptr!(this, anon_7)).write((anon_7::i(field_ptr!(o, anon_7)).read()));
+            anon_6::i(field_ptr!(this, anon_6)).write((anon_6::i(field_ptr!(o, anon_6)).read()));
         }
     }
 }
 impl Destructible for S {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        if ((field!(this, k).read() as i32) == (anon_6_T as i32)) {
+        if ((field!(this, k).read() as i32) == (anon_8_T as i32)) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                (anon_7::t(field_ptr!(this, anon_7))).clone(),
+                (anon_6::t(field_ptr!(this, anon_6))).clone(),
             ));
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_7)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_6)));
     }
 }
 pub fn main() {
@@ -503,13 +503,13 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let mut __tmp_14 = { (anon_7::i(field_ptr!(s.as_pointer(), anon_7)).read()) };
+                    let mut __tmp_14 = { (anon_6::i(field_ptr!(s.as_pointer(), anon_6)).read()) };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_14)));
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
                         __v.put_str(&string_bytes(
-                            (&(*anon_7::t(field_ptr!(t.as_pointer(), anon_7))
+                            (&(*anon_6::t(field_ptr!(t.as_pointer(), anon_6))
                                 .upgrade()
                                 .deref())),
                         ))
@@ -519,7 +519,7 @@ fn main_0() -> i32 {
             {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
                     __v.put_str(&string_bytes(
-                        (&(*anon_7::t(field_ptr!(u.as_pointer(), anon_7))
+                        (&(*anon_6::t(field_ptr!(u.as_pointer(), anon_6))
                             .upgrade()
                             .deref())),
                     ))

@@ -58,16 +58,6 @@ impl A {
         __f(this)
     }
 }
-impl Polymorphic for A {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut A) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl A {
     unsafe fn delete_virtual(__p: *mut A) {
         let __p = (__p as *mut A);
@@ -186,21 +176,6 @@ impl B {
         A::f_virtual(LvalueRef::bind(
             (virtual_base_ptr!((this.as_ptr() as *const B), __vbase_ptr) as *const A),
         ))
-    }
-}
-impl Upcast<A> for B {
-    unsafe fn upcast(__p: *mut B) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
-impl Polymorphic for B {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut B) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl B {
@@ -358,21 +333,6 @@ impl C {
     pub unsafe fn h_virtual(this: LvalueRef<C>) -> i32 {
         let __f = (*(this.as_ptr() as *mut C)).__vptr.get().h;
         __f(this)
-    }
-}
-impl Upcast<A> for C {
-    unsafe fn upcast(__p: *mut C) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
-impl Polymorphic for C {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut C) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl C {
@@ -545,41 +505,6 @@ impl D {
         C::h_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *mut D), __base_1) as *mut C),
         ))
-    }
-}
-impl Upcast<A> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
-impl Upcast<C> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut C {
-        (base_ptr!(__p, __base_1) as *mut C)
-    }
-}
-impl Downcast<D> for C {
-    unsafe fn downcast(__p: *mut C) -> *mut D {
-        (derived_ptr!(__p, D, __base_1) as *mut D)
-    }
-}
-impl Polymorphic for D {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut D) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl D {
@@ -792,51 +717,6 @@ impl E {
         ))
     }
 }
-impl Upcast<A> for E {
-    unsafe fn upcast(__p: *mut E) -> *mut A {
-        (virtual_base_ptr!(__p, __vbase_ptr) as *mut A)
-    }
-}
-impl Upcast<D> for E {
-    unsafe fn upcast(__p: *mut E) -> *mut D {
-        (base_ptr!(__p, __base) as *mut D)
-    }
-}
-impl Downcast<E> for D {
-    unsafe fn downcast(__p: *mut D) -> *mut E {
-        (derived_ptr!(__p, E, __base) as *mut E)
-    }
-}
-impl Upcast<B> for E {
-    unsafe fn upcast(__p: *mut E) -> *mut B {
-        (base_ptr!(__p, __base.__base) as *mut B)
-    }
-}
-impl Downcast<E> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut E {
-        (derived_ptr!(__p, E, __base.__base) as *mut E)
-    }
-}
-impl Upcast<C> for E {
-    unsafe fn upcast(__p: *mut E) -> *mut C {
-        (base_ptr!(__p, __base.__base_1) as *mut C)
-    }
-}
-impl Downcast<E> for C {
-    unsafe fn downcast(__p: *mut C) -> *mut E {
-        (derived_ptr!(__p, E, __base.__base_1) as *mut E)
-    }
-}
-impl Polymorphic for E {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut E) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl E {
     unsafe fn delete_virtual(__p: *mut E) {
         let __p = (virtual_base_ptr!(__p, __vbase_ptr) as *mut A);
@@ -925,7 +805,7 @@ impl E {
         (&raw mut (*this).e).write(5);
     }
 }
-pub unsafe fn use_0(a: LvalueRef<A>) -> i32 {
+pub unsafe fn use_1(a: LvalueRef<A>) -> i32 {
     let a = (a.as_ptr() as *mut A);
     return ((A::f_virtual(LvalueRef::bind(&raw const (*a))))
         + (A::g_virtual(LvalueRef::bind(&raw mut (*a)))));
@@ -942,7 +822,7 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"\n%d %d\n".as_ptr() as *const libc::c_char,
             ((*b.__vbase_ptr).a),
-            (use_0(LvalueRef::bind(&mut (*b.__vbase_ptr)))),
+            (use_1(LvalueRef::bind(&mut (*b.__vbase_ptr)))),
         );
     }
     {
@@ -956,7 +836,7 @@ unsafe fn main_0() -> i32 {
             ((*(*b).__vbase_ptr).a),
             ((*(*c).__vbase_ptr).a),
             ((*a).a),
-            (use_0(LvalueRef::bind(&mut (*d.__vbase_ptr)))),
+            (use_1(LvalueRef::bind(&mut (*d.__vbase_ptr)))),
             (C::h_virtual(LvalueRef::bind(&raw mut (*c)))),
         );
         (*(*b).__vbase_ptr).a = 9;
@@ -994,7 +874,7 @@ unsafe fn main_0() -> i32 {
         ) as *mut A);
         libc::printf(
             c"\n%d\n".as_ptr() as *const libc::c_char,
-            (use_0(LvalueRef::bind(&mut (*p)))),
+            (use_1(LvalueRef::bind(&mut (*p)))),
         );
         let mut c: *mut C = {
             let __p = p;

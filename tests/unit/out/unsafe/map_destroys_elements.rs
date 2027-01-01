@@ -844,24 +844,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__T__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, T),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__T__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__T__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__T__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__T__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__T__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__T__)
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__T__ {
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -936,24 +918,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_T__int__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (T, i32),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_T__int__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_T__int__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_T__int__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_T__int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_T__int__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_T__int__)
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_T__int__ {
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -1017,28 +981,6 @@ impl std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___ {
 pub struct std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, std_shared_ptr_T_),
-}
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___>
-    for std___cpp2rust_tree_link
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___)
-    }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__std_shared_ptr_T___ {
     pub unsafe fn constructor_5(
@@ -2377,8 +2319,6 @@ impl std_map_int__T__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_> for std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___ { unsafe fn upcast(__p: *mut std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_ ) } }
-impl Downcast<std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___> for std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_ ) -> *mut std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___  { (derived_ptr!(__p, std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___, __base) as *mut std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___ ) } }
 impl std_map_int__T__std_less_int___std_allocator_std_pair_const_int__T___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_int__std_pair_const_int__T___std___cpp2rust_key_of_map_int__T___std_less_int___std_allocator_std_pair_const_int__T____true_::constructor_1(&raw mut (*this).__base) ;
@@ -2520,8 +2460,6 @@ impl std_map_T__int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ { pub __base : std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_ , }
-impl Upcast<std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_> for std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ { unsafe fn upcast(__p: *mut std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ ) -> *mut std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_ ) } }
-impl Downcast<std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___> for std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_ ) -> *mut std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___  { (derived_ptr!(__p, std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___, __base) as *mut std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ ) } }
 impl std_map_T__int__std_less_T___std_allocator_std_pair_const_T__int___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_T__std_pair_const_T__int___std___cpp2rust_key_of_map_T__int___std_less_T___std_allocator_std_pair_const_T__int____true_::constructor_1(&raw mut (*this).__base) ;
@@ -2645,8 +2583,6 @@ impl std_map_int__std_shared_ptr_T___value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_> for std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ { unsafe fn upcast(__p: *mut std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_ ) } }
-impl Downcast<std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____> for std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_ ) -> *mut std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____  { (derived_ptr!(__p, std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____, __base) as *mut std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ ) } }
 impl std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_::constructor_1(&raw mut (*this).__base) ;
 } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<i32 >, ) -> LvalueRef<std_shared_ptr_T_ > { let this = (this.as_ptr() as *mut std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ ); let key = (key.as_ptr() as *mut i32 ); return LvalueRef ::bind ( { temporary!(__tmp_28: (std___cpp2rust_tree_iterator_std_pair_const_int__std_shared_ptr_T____false_, bool) = ZeroInitialization::zero_init());& mut (( * std___cpp2rust_tree_iterator_std_pair_const_int__std_shared_ptr_T____false_ :: operator_arrow ( LvalueRef::bind(& ((*temporary!(__tmp_28, std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_28 , RvalueRef ::bind ( key ) , ) ) ) ).0 ) , ) ) ).1 } ) ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ >>, ) { let _a0 = (_a0.as_ptr() as *const std_map_int__std_shared_ptr_T___std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T____ ); std___cpp2rust_tree_int__std_pair_const_int__std_shared_ptr_T____std___cpp2rust_key_of_map_int__std_shared_ptr_T____std_less_int___std_allocator_std_pair_const_int__std_shared_ptr_T_____true_::constructor_10(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
@@ -2937,16 +2873,6 @@ impl std___control_block {
         __f(this, __a0)
     }
 }
-impl Polymorphic for std___control_block {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___control_block) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
@@ -3086,26 +3012,6 @@ impl std___pointer_block_T_ {
             (base_ptr!((this.as_ptr() as *mut std___pointer_block_T_), __base)
                 as *mut std___control_block),
         ))
-    }
-}
-impl Upcast<std___control_block> for std___pointer_block_T_ {
-    unsafe fn upcast(__p: *mut std___pointer_block_T_) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___pointer_block_T_> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___pointer_block_T_ {
-        (derived_ptr!(__p, std___pointer_block_T_, __base) as *mut std___pointer_block_T_)
-    }
-}
-impl Polymorphic for std___pointer_block_T_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___pointer_block_T_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___pointer_block_T_ {

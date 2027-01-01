@@ -11,11 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"/dev/null")),
         (::libc::O_RDONLY),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     FdRegistry::close((fd));
     return if (FdRegistry::close((fd)) == -1_i32) {

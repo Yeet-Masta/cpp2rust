@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -215,26 +205,6 @@ impl std_bad_typeid {
         ))
     }
 }
-impl Upcast<std_exception> for std_bad_typeid {
-    unsafe fn upcast(__p: *mut std_bad_typeid) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_typeid> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_typeid {
-        (derived_ptr!(__p, std_bad_typeid, __base) as *mut std_bad_typeid)
-    }
-}
-impl Polymorphic for std_bad_typeid {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_bad_typeid) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_bad_typeid {
     unsafe fn delete_virtual(__p: *mut std_bad_typeid) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -363,26 +333,6 @@ impl std_bad_function_call {
             (base_ptr!((this.as_ptr() as *const std_bad_function_call), __base)
                 as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_bad_function_call {
-    unsafe fn upcast(__p: *mut std_bad_function_call) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_function_call> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_function_call {
-        (derived_ptr!(__p, std_bad_function_call, __base) as *mut std_bad_function_call)
-    }
-}
-impl Polymorphic for std_bad_function_call {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_bad_function_call) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_bad_function_call {
@@ -567,18 +517,6 @@ impl std___cpp2rust_callable_base_void__int_ {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_callable_base_void__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable_base_void__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_callable_base_void__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_callable_base_void__int_ {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_callable_base_void__int_) {
         let __p = (__p as *mut std___cpp2rust_callable_base_void__int_);
@@ -695,41 +633,6 @@ impl std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ {
         >,
     ) -> LvalueRef<Const<std_type_info>> {
         std___cpp2rust_callable_base_void__int_::type__virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *const std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ ), __base) as *const std___cpp2rust_callable_base_void__int_ )), )
-    }
-}
-impl Upcast<std___cpp2rust_callable_base_void__int_>
-    for std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_,
-    ) -> *mut std___cpp2rust_callable_base_void__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__int_)
-    }
-}
-impl Downcast<std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_>
-    for std___cpp2rust_callable_base_void__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_callable_base_void__int_,
-    ) -> *mut std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_,
-            __base
-        )
-            as *mut std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_)
-    }
-}
-impl Polymorphic for std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_callable_base_void__int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_callable__lambda_at_exceptions_std_cpp_109_32___void__int_ {
@@ -1118,24 +1021,6 @@ impl std___cpp2rust_tree_node_std_pair_const_int__int__ {
 pub struct std___cpp2rust_tree_node_std_pair_const_int__int__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, i32),
-}
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__int__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__int__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__int__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__int__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__int__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__int__)
-    }
 }
 pub unsafe fn __cpp2rust_tree_next_10(
     mut link: *mut std___cpp2rust_tree_link,
@@ -1546,8 +1431,6 @@ impl std_map_int__int__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_> for std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ { unsafe fn upcast(__p: *mut std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ ) } }
-impl Downcast<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___> for std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ ) -> *mut std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___  { (derived_ptr!(__p, std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___, __base) as *mut std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ ) } }
 impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
     pub unsafe fn constructor_3(
         this: *mut Self,
@@ -1643,26 +1526,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const std_logic_error), __base) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    unsafe fn upcast(__p: *mut std_logic_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_logic_error {
-        (derived_ptr!(__p, std_logic_error, __base) as *mut std_logic_error)
-    }
-}
-impl Polymorphic for std_logic_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_logic_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_logic_error {
@@ -1815,36 +1678,6 @@ impl std_invalid_argument {
         },
     };
 }
-impl Upcast<std_logic_error> for std_invalid_argument {
-    unsafe fn upcast(__p: *mut std_invalid_argument) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_invalid_argument> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_invalid_argument {
-        (derived_ptr!(__p, std_invalid_argument, __base) as *mut std_invalid_argument)
-    }
-}
-impl Upcast<std_exception> for std_invalid_argument {
-    unsafe fn upcast(__p: *mut std_invalid_argument) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_invalid_argument> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_invalid_argument {
-        (derived_ptr!(__p, std_invalid_argument, __base.__base) as *mut std_invalid_argument)
-    }
-}
-impl Polymorphic for std_invalid_argument {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_invalid_argument) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_invalid_argument {
     unsafe fn delete_virtual(__p: *mut std_invalid_argument) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -1960,36 +1793,6 @@ impl std_out_of_range {
         },
     };
 }
-impl Upcast<std_logic_error> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_logic_error {
-        (base_ptr!(__p, __base) as *mut std_logic_error)
-    }
-}
-impl Downcast<std_out_of_range> for std_logic_error {
-    unsafe fn downcast(__p: *mut std_logic_error) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base) as *mut std_out_of_range)
-    }
-}
-impl Upcast<std_exception> for std_out_of_range {
-    unsafe fn upcast(__p: *mut std_out_of_range) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_out_of_range> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_out_of_range {
-        (derived_ptr!(__p, std_out_of_range, __base.__base) as *mut std_out_of_range)
-    }
-}
-impl Polymorphic for std_out_of_range {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_out_of_range) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_out_of_range {
     unsafe fn delete_virtual(__p: *mut std_out_of_range) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -2104,26 +1907,6 @@ impl std_runtime_error {
             (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
                 as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_runtime_error {
@@ -2276,36 +2059,6 @@ impl std_range_error {
         },
     };
 }
-impl Upcast<std_runtime_error> for std_range_error {
-    unsafe fn upcast(__p: *mut std_range_error) -> *mut std_runtime_error {
-        (base_ptr!(__p, __base) as *mut std_runtime_error)
-    }
-}
-impl Downcast<std_range_error> for std_runtime_error {
-    unsafe fn downcast(__p: *mut std_runtime_error) -> *mut std_range_error {
-        (derived_ptr!(__p, std_range_error, __base) as *mut std_range_error)
-    }
-}
-impl Upcast<std_exception> for std_range_error {
-    unsafe fn upcast(__p: *mut std_range_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_range_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_range_error {
-        (derived_ptr!(__p, std_range_error, __base.__base) as *mut std_range_error)
-    }
-}
-impl Polymorphic for std_range_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_range_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_range_error {
     unsafe fn delete_virtual(__p: *mut std_range_error) {
         let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
@@ -2420,36 +2173,6 @@ impl std_overflow_error {
             ))
         },
     };
-}
-impl Upcast<std_runtime_error> for std_overflow_error {
-    unsafe fn upcast(__p: *mut std_overflow_error) -> *mut std_runtime_error {
-        (base_ptr!(__p, __base) as *mut std_runtime_error)
-    }
-}
-impl Downcast<std_overflow_error> for std_runtime_error {
-    unsafe fn downcast(__p: *mut std_runtime_error) -> *mut std_overflow_error {
-        (derived_ptr!(__p, std_overflow_error, __base) as *mut std_overflow_error)
-    }
-}
-impl Upcast<std_exception> for std_overflow_error {
-    unsafe fn upcast(__p: *mut std_overflow_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_overflow_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_overflow_error {
-        (derived_ptr!(__p, std_overflow_error, __base.__base) as *mut std_overflow_error)
-    }
-}
-impl Polymorphic for std_overflow_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_overflow_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_overflow_error {
     unsafe fn delete_virtual(__p: *mut std_overflow_error) {
@@ -2588,7 +2311,7 @@ impl Destructible for std_unique_ptr_G__std_default_delete_G__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_17(
+pub unsafe fn make_unique_18(
     __return: *mut std_unique_ptr_G__std_default_delete_G__,
     args: RvalueRef<G>,
 ) {
@@ -2739,16 +2462,6 @@ impl std___control_block {
         __f(this, __a0)
     }
 }
-impl Polymorphic for std___control_block {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___control_block) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
@@ -2888,26 +2601,6 @@ impl std___pointer_block_G_ {
             (base_ptr!((this.as_ptr() as *mut std___pointer_block_G_), __base)
                 as *mut std___control_block),
         ))
-    }
-}
-impl Upcast<std___control_block> for std___pointer_block_G_ {
-    unsafe fn upcast(__p: *mut std___pointer_block_G_) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___pointer_block_G_> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___pointer_block_G_ {
-        (derived_ptr!(__p, std___pointer_block_G_, __base) as *mut std___pointer_block_G_)
-    }
-}
-impl Polymorphic for std___pointer_block_G_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___pointer_block_G_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___pointer_block_G_ {
@@ -3079,7 +2772,7 @@ impl Two {
         }
     }
 }
-pub unsafe fn ftb_18(mut x: i32) -> i32 {
+pub unsafe fn ftb_19(mut x: i32) -> i32 {
     match ::libcc2rs::catch::<i32>(&["i"], || unsafe {
         if (x != 0) {
             ::libcc2rs::throw_unsafe(
@@ -3161,36 +2854,6 @@ impl MyError {
         std_exception::what_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const MyError), __base.__base) as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_runtime_error> for MyError {
-    unsafe fn upcast(__p: *mut MyError) -> *mut std_runtime_error {
-        (base_ptr!(__p, __base) as *mut std_runtime_error)
-    }
-}
-impl Downcast<MyError> for std_runtime_error {
-    unsafe fn downcast(__p: *mut std_runtime_error) -> *mut MyError {
-        (derived_ptr!(__p, MyError, __base) as *mut MyError)
-    }
-}
-impl Upcast<std_exception> for MyError {
-    unsafe fn upcast(__p: *mut MyError) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<MyError> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut MyError {
-        (derived_ptr!(__p, MyError, __base.__base) as *mut MyError)
-    }
-}
-impl Polymorphic for MyError {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut MyError) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl MyError {
@@ -3276,34 +2939,6 @@ impl Destructible for Unc {
         );
     }
 }
-pub unsafe fn attempt_19(mut f: FnPtr<fn()>) {
-    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || unsafe {
-        f.call();
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) =
-                __caught.get::<*mut std_invalid_argument>("St16invalid_argument")
-            {
-                let e: *const std_invalid_argument = __thrown;
-                libc::printf(
-                    c"ia %s\n".as_ptr() as *const libc::c_char,
-                    (std_logic_error::what_virtual(LvalueRef::bind(&raw const (*e).__base))),
-                );
-            } else if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
-                let e: *const std_exception = __thrown;
-                libc::printf(
-                    c"ex %s\n".as_ptr() as *const libc::c_char,
-                    (std_exception::what_virtual(LvalueRef::bind(&raw const (*e)))),
-                );
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
-}
 pub unsafe fn attempt_20(mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || unsafe {
         f.call();
@@ -3333,6 +2968,34 @@ pub unsafe fn attempt_20(mut f: FnPtr<fn()>) {
     };
 }
 pub unsafe fn attempt_21(mut f: FnPtr<fn()>) {
+    match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || unsafe {
+        f.call();
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) =
+                __caught.get::<*mut std_invalid_argument>("St16invalid_argument")
+            {
+                let e: *const std_invalid_argument = __thrown;
+                libc::printf(
+                    c"ia %s\n".as_ptr() as *const libc::c_char,
+                    (std_logic_error::what_virtual(LvalueRef::bind(&raw const (*e).__base))),
+                );
+            } else if let Some(__thrown) = __caught.get::<*mut std_exception>("St9exception") {
+                let e: *const std_exception = __thrown;
+                libc::printf(
+                    c"ex %s\n".as_ptr() as *const libc::c_char,
+                    (std_exception::what_virtual(LvalueRef::bind(&raw const (*e)))),
+                );
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
+}
+pub unsafe fn attempt_22(mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["St16invalid_argument", "St9exception"], || unsafe {
         f.call();
         ::libcc2rs::Flow::Next
@@ -3422,8 +3085,8 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (ftb_18(0)),
-        (ftb_18(3)),
+        (ftb_19(0)),
+        (ftb_19(3)),
     );
     match ::libcc2rs::catch::<()>(&["St13runtime_error"], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -3506,7 +3169,7 @@ unsafe fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    attempt_19(FnPtr::<fn()>::new(|| unsafe {
+    attempt_20(FnPtr::<fn()>::new(|| unsafe {
         ::libcc2rs::throw_unsafe(
             {
                 let __p: *mut std_invalid_argument =
@@ -3526,7 +3189,7 @@ unsafe fn main_0() -> i32 {
             ],
         );
     }));
-    attempt_20(FnPtr::<fn()>::new(|| unsafe {
+    attempt_21(FnPtr::<fn()>::new(|| unsafe {
         ::libcc2rs::throw_unsafe(
             {
                 let __p: *mut std_overflow_error =
@@ -3546,7 +3209,7 @@ unsafe fn main_0() -> i32 {
             ],
         );
     }));
-    attempt_21(FnPtr::<fn()>::new(|| unsafe {
+    attempt_22(FnPtr::<fn()>::new(|| unsafe {
         let mut t: Throwing = <Throwing>::default();
         Throwing::operator_assign_1(LvalueRef::bind(&raw mut t), 3);
     }));
@@ -3605,7 +3268,7 @@ unsafe fn main_0() -> i32 {
             _ => unreachable!(),
         };
     }
-    let mut q: ExceptionPtr = make_exception_ptr_22(5);
+    let mut q: ExceptionPtr = make_exception_ptr_23(5);
     let _dtor_q = DestroyGuard::new(&raw mut q);
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         libcc2rs::rethrow_exception((q.clone()));
@@ -3680,7 +3343,7 @@ unsafe fn main_0() -> i32 {
                         n: c"uniq".as_ptr(),
                     }
                 );
-                make_unique_17(u, RvalueRef::bind(&mut __tmp_7))
+                make_unique_18(u, RvalueRef::bind(&mut __tmp_7))
             })
         });
         object!(v, (CxxVector<G>), |v| Constructor::construct((v), ()));
@@ -3820,9 +3483,9 @@ unsafe fn main_0() -> i32 {
             operator_eq_16(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
-                let __decomp_23 : *mut (i32, i32) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut (i32, i32) ) ) ;
-                let k: *const i32 = &mut *(*__decomp_23).get_mut::<0>();
-                let v: *mut i32 = &mut *(*__decomp_23).get_mut::<1>();
+                let __decomp_24 : *mut (i32, i32) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut (i32, i32) ) ) ;
+                let k: *const i32 = &mut *(*__decomp_24).get_mut::<0>();
+                let v: *mut i32 = &mut *(*__decomp_24).get_mut::<1>();
                 match ::libcc2rs::catch::<()>(&["..."], || unsafe {
                     total += (*k);
                     if ((*k) == (1)) {
@@ -3847,7 +3510,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (total));
     0
 }
-pub unsafe fn make_exception_ptr_22(mut object: i32) -> ExceptionPtr {
+pub unsafe fn make_exception_ptr_23(mut object: i32) -> ExceptionPtr {
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
             (Box::leak(Box::new(object)) as *mut i32),
@@ -3866,10 +3529,10 @@ pub unsafe fn make_exception_ptr_22(mut object: i32) -> ExceptionPtr {
 }
 pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
-        throwing___throw_bad_typeid_26();
+        throwing___throw_bad_typeid_27();
     }
     {
-        let mut node: *mut Node_24 = (*libcc2rs::LazyStatic::get(&raw mut first_25));
+        let mut node: *mut Node_25 = (*libcc2rs::LazyStatic::get(&raw mut first_26));
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if ((libc::strcmp(
@@ -3883,17 +3546,17 @@ pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*libcc2rs::LazyStatic::get(&raw mut first_25)) = {
-        let __p: *mut Node_24 = Box::leak(Box::new(<Node_24>::zero_init()));
+    (*libcc2rs::LazyStatic::get(&raw mut first_26)) = {
+        let __p: *mut Node_25 = Box::leak(Box::new(<Node_25>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_25)));
+            (&raw mut (*__p).next).write((*libcc2rs::LazyStatic::get(&raw mut first_26)));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_25))).info);
+    return LvalueRef::bind(&(*(*libcc2rs::LazyStatic::get(&raw mut first_26))).info);
 }
-pub unsafe fn throwing___throw_bad_typeid_26() {
+pub unsafe fn throwing___throw_bad_typeid_27() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_typeid = Box::leak(Box::new(<std_bad_typeid>::zero_init()));
@@ -3931,11 +3594,11 @@ pub unsafe fn throwing___throw_bad_function_call_0() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_24 {
+pub struct Node_25 {
     pub info: std_type_info,
-    pub next: *mut Node_24,
+    pub next: *mut Node_25,
 }
-static mut first_25: libcc2rs::LazyStatic<*mut Node_24> =
+static mut first_26: libcc2rs::LazyStatic<*mut Node_25> =
     libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {

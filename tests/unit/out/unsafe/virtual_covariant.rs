@@ -327,26 +327,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, *mut Node),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__>
-    for std___cpp2rust_tree_link
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__)
-    }
-}
 pub unsafe fn __cpp2rust_tree_next_9(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
@@ -761,8 +741,6 @@ impl std_map_int__Node_ptr__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_> for std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ { unsafe fn upcast(__p: *mut std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ ) } }
-impl Downcast<std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___> for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ ) -> *mut std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___  { (derived_ptr!(__p, std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___, __base) as *mut std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ ) } }
 impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::constructor_1(&raw mut (*this).__base) ;
@@ -877,16 +855,6 @@ impl Node {
     ) -> LvalueRef<Const<Vec<libc::c_char>>> {
         let __f = (*(this.as_ptr() as *const Node)).__vptr.get().label;
         __f(this)
-    }
-}
-impl Polymorphic for Node {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Node) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Node);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Node {
@@ -1006,26 +974,6 @@ impl Num {
         (derived_ptr!(__r, Num, __base) as *mut Num)
     }
 }
-impl Upcast<Node> for Num {
-    unsafe fn upcast(__p: *mut Num) -> *mut Node {
-        (base_ptr!(__p, __base) as *mut Node)
-    }
-}
-impl Downcast<Num> for Node {
-    unsafe fn downcast(__p: *mut Node) -> *mut Num {
-        (derived_ptr!(__p, Num, __base) as *mut Num)
-    }
-}
-impl Polymorphic for Num {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Num) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Node);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Num {
     unsafe fn delete_virtual(__p: *mut Num) {
         let __p = (base_ptr!(__p, __base) as *mut Node);
@@ -1143,26 +1091,6 @@ impl Bin {
         Node::label_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Bin), __base) as *const Node),
         ))
-    }
-}
-impl Upcast<Node> for Bin {
-    unsafe fn upcast(__p: *mut Bin) -> *mut Node {
-        (base_ptr!(__p, __base) as *mut Node)
-    }
-}
-impl Downcast<Bin> for Node {
-    unsafe fn downcast(__p: *mut Node) -> *mut Bin {
-        (derived_ptr!(__p, Bin, __base) as *mut Bin)
-    }
-}
-impl Polymorphic for Bin {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Bin) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Node);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Bin {
@@ -1307,16 +1235,6 @@ pub struct I1 {
     pub __base: CRTP_I1_,
     pub x: i32,
 }
-impl Upcast<CRTP_I1_> for I1 {
-    unsafe fn upcast(__p: *mut I1) -> *mut CRTP_I1_ {
-        (base_ptr!(__p, __base) as *mut CRTP_I1_)
-    }
-}
-impl Downcast<I1> for CRTP_I1_ {
-    unsafe fn downcast(__p: *mut CRTP_I1_) -> *mut I1 {
-        (derived_ptr!(__p, I1, __base) as *mut I1)
-    }
-}
 impl I1 {
     pub unsafe fn impl_(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut I1);
@@ -1384,16 +1302,6 @@ impl Handler_int_ {
     pub unsafe fn handle_virtual(this: LvalueRef<Handler_int_>, __a0: i32) -> i32 {
         let __f = (*(this.as_ptr() as *mut Handler_int_)).__vptr.get().handle;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for Handler_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Handler_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Handler_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Handler_int_ {
@@ -1492,16 +1400,6 @@ impl Handler_std_basic_string_char__ {
             .get()
             .handle;
         __f(this, __a0, __a1)
-    }
-}
-impl Polymorphic for Handler_std_basic_string_char__ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Handler_std_basic_string_char__) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Handler_std_basic_string_char__);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Handler_std_basic_string_char__ {
@@ -1634,26 +1532,6 @@ impl Dbl {
         )
     }
 }
-impl Upcast<Handler_int_> for Dbl {
-    unsafe fn upcast(__p: *mut Dbl) -> *mut Handler_int_ {
-        (base_ptr!(__p, __base) as *mut Handler_int_)
-    }
-}
-impl Downcast<Dbl> for Handler_int_ {
-    unsafe fn downcast(__p: *mut Handler_int_) -> *mut Dbl {
-        (derived_ptr!(__p, Dbl, __base) as *mut Dbl)
-    }
-}
-impl Polymorphic for Dbl {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Dbl) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Handler_int_);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Dbl {
     unsafe fn delete_virtual(__p: *mut Dbl) {
         let __p = (base_ptr!(__p, __base) as *mut Handler_int_);
@@ -1751,26 +1629,6 @@ impl Cat {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<Handler_std_basic_string_char__> for Cat {
-    unsafe fn upcast(__p: *mut Cat) -> *mut Handler_std_basic_string_char__ {
-        (base_ptr!(__p, __base) as *mut Handler_std_basic_string_char__)
-    }
-}
-impl Downcast<Cat> for Handler_std_basic_string_char__ {
-    unsafe fn downcast(__p: *mut Handler_std_basic_string_char__) -> *mut Cat {
-        (derived_ptr!(__p, Cat, __base) as *mut Cat)
-    }
-}
-impl Polymorphic for Cat {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Cat) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Handler_std_basic_string_char__);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Cat {
@@ -1876,16 +1734,6 @@ impl Cmp {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for Cmp {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Cmp) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Cmp);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Cmp {
     unsafe fn delete_virtual(__p: *mut Cmp) {
         let __p = (__p as *mut Cmp);
@@ -1976,26 +1824,6 @@ impl Rev {
         )
     }
 }
-impl Upcast<Cmp> for Rev {
-    unsafe fn upcast(__p: *mut Rev) -> *mut Cmp {
-        (base_ptr!(__p, __base) as *mut Cmp)
-    }
-}
-impl Downcast<Rev> for Cmp {
-    unsafe fn downcast(__p: *mut Cmp) -> *mut Rev {
-        (derived_ptr!(__p, Rev, __base) as *mut Rev)
-    }
-}
-impl Polymorphic for Rev {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Rev) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Cmp);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Rev {
     unsafe fn delete_virtual(__p: *mut Rev) {
         let __p = (base_ptr!(__p, __base) as *mut Cmp);
@@ -2031,7 +1859,7 @@ impl Rev {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&Rev::__VTABLE_0));
     }
 }
-pub unsafe fn ask_17(c: LvalueRef<Const<Cmp>>, mut a: i32, mut b: i32) -> bool {
+pub unsafe fn ask_18(c: LvalueRef<Const<Cmp>>, mut a: i32, mut b: i32) -> bool {
     let c = (c.as_ptr() as *const Cmp);
     return Cmp::operator_call_virtual(LvalueRef::bind(&raw const (*c)), a, b);
 }
@@ -2087,16 +1915,6 @@ impl Acc {
     pub unsafe fn wd_3_virtual(this: LvalueRef<Acc>, __a0: i32) {
         let __f = (*(this.as_ptr() as *mut Acc)).__vptr.get().wd_3;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for Acc {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Acc) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Acc);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Acc {
@@ -2211,26 +2029,6 @@ impl Sav {
         )
     }
 }
-impl Upcast<Acc> for Sav {
-    unsafe fn upcast(__p: *mut Sav) -> *mut Acc {
-        (base_ptr!(__p, __base) as *mut Acc)
-    }
-}
-impl Downcast<Sav> for Acc {
-    unsafe fn downcast(__p: *mut Acc) -> *mut Sav {
-        (derived_ptr!(__p, Sav, __base) as *mut Sav)
-    }
-}
-impl Polymorphic for Sav {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Sav) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Acc);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Sav {
     unsafe fn delete_virtual(__p: *mut Sav) {
         let __p = (base_ptr!(__p, __base) as *mut Acc);
@@ -2318,16 +2116,6 @@ impl Log {
         __f(this)
     }
 }
-impl Polymorphic for Log {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Log) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Log);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Log {
     unsafe fn delete_virtual(__p: *mut Log) {
         let __p = (__p as *mut Log);
@@ -2346,12 +2134,12 @@ impl Log {
 impl Log {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).__vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_19)).postfix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Log>>) {
         let _a0 = (_a0.as_ptr() as *const Log);
         (&raw mut (*this).__vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)).postfix_inc();
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_19)).postfix_inc();
     }
     pub unsafe fn id(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Log);
@@ -2362,13 +2150,13 @@ impl Destructible for Log {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut Log);
         (&raw mut (*this).__vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)).postfix_dec();
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_19)).postfix_dec();
     }
     unsafe fn delete_object(this: *mut Self) {
         Self::delete_virtual(this)
     }
 }
-pub static mut cnt_18: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub static mut cnt_19: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -2413,26 +2201,6 @@ impl Log2 {
         Log::id_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *mut Log2), __base) as *mut Log),
         ))
-    }
-}
-impl Upcast<Log> for Log2 {
-    unsafe fn upcast(__p: *mut Log2) -> *mut Log {
-        (base_ptr!(__p, __base) as *mut Log)
-    }
-}
-impl Downcast<Log2> for Log {
-    unsafe fn downcast(__p: *mut Log) -> *mut Log2 {
-        (derived_ptr!(__p, Log2, __base) as *mut Log2)
-    }
-}
-impl Polymorphic for Log2 {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Log2) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Log);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Log2 {
@@ -2611,8 +2379,8 @@ unsafe fn main_0() -> i32 {
     object!(q, Cmp::constructor_1());
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (ask_17(LvalueRef::bind(&r.__base), 1, 2) as i32),
-        (ask_17(LvalueRef::bind(&q), 1, 2) as i32),
+        (ask_18(LvalueRef::bind(&r.__base), 1, 2) as i32),
+        (ask_18(LvalueRef::bind(&q), 1, 2) as i32),
     );
     object!(s, Sav::constructor_4(100));
     let mut a: *mut Acc = (&mut s.__base as *mut Acc);
@@ -2629,7 +2397,7 @@ unsafe fn main_0() -> i32 {
         let mut p: *mut Log = (&mut l.__base as *mut Log);
         libc::printf(
             c"%d %d %d\n".as_ptr() as *const libc::c_char,
-            (*libcc2rs::LazyStatic::get(&raw mut cnt_18)),
+            (*libcc2rs::LazyStatic::get(&raw mut cnt_19)),
             (Log::id_virtual(LvalueRef::bind(&raw mut (*p)))),
             (Log::id(LvalueRef::bind(&raw mut m))),
         );
@@ -2641,13 +2409,13 @@ unsafe fn main_0() -> i32 {
         let z: *mut Log = &mut arr[(1) as usize].__base;
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (*libcc2rs::LazyStatic::get(&raw mut cnt_18)),
+            (*libcc2rs::LazyStatic::get(&raw mut cnt_19)),
             (Log::id_virtual(LvalueRef::bind(&raw mut (*z)))),
         );
     }
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (*libcc2rs::LazyStatic::get(&raw mut cnt_18)),
+        (*libcc2rs::LazyStatic::get(&raw mut cnt_19)),
     );
     object!(mm, std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___::constructor_1());
     {
@@ -2730,5 +2498,5 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut cnt_18);
+    libcc2rs::LazyStatic::get(&raw mut cnt_19);
 }

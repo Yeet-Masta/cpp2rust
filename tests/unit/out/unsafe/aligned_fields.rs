@@ -78,16 +78,6 @@ pub struct Der {
     __pad0: [u8; 7],
     pub k: i32,
 }
-impl Upcast<Base> for Der {
-    unsafe fn upcast(__p: *mut Der) -> *mut Base {
-        (base_ptr!(__p, __base) as *mut Base)
-    }
-}
-impl Downcast<Der> for Base {
-    unsafe fn downcast(__p: *mut Base) -> *mut Der {
-        (derived_ptr!(__p, Der, __base) as *mut Der)
-    }
-}
 impl Der {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());

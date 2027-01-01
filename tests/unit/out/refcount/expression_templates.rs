@@ -151,16 +151,6 @@ pub struct V {
     #[array_len(2)]
     pub x: Box<[f64]>,
 }
-impl Upcast<Expr_V_> for V {
-    fn upcast(__p: Ptr<V>) -> Ptr<Expr_V_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<V> for Expr_V_ {
-    fn downcast(__p: Ptr<Expr_V_>) -> Ptr<V> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<V>(offset_of_field!(V, __base)))
-    }
-}
 impl V {
     pub fn constructor_1(this: Ptr<Self>, mut a: f64, mut b: f64) {
         field!(this, __base).write(<Expr_V_>::default());
@@ -186,16 +176,6 @@ pub struct Add_V__V_ {
     #[offset(8)]
     #[byte_size(8)]
     pub r: Ptr<V>,
-}
-impl Upcast<Expr_Add_V__V__> for Add_V__V_ {
-    fn upcast(__p: Ptr<Add_V__V_>) -> Ptr<Expr_Add_V__V__> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Add_V__V_> for Expr_Add_V__V__ {
-    fn downcast(__p: Ptr<Expr_Add_V__V__>) -> Ptr<Add_V__V_> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Add_V__V_>(offset_of_field!(Add_V__V_, __base)))
-    }
 }
 impl Add_V__V_ {
     pub fn constructor_1(this: Ptr<Self>, l: LvalueRef<Const<V>>, r: LvalueRef<Const<V>>) {
@@ -228,18 +208,6 @@ pub struct Add_Add_V__V___V_ {
     #[byte_size(8)]
     pub r: Ptr<V>,
 }
-impl Upcast<Expr_Add_Add_V__V___V__> for Add_Add_V__V___V_ {
-    fn upcast(__p: Ptr<Add_Add_V__V___V_>) -> Ptr<Expr_Add_Add_V__V___V__> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Add_Add_V__V___V_> for Expr_Add_Add_V__V___V__ {
-    fn downcast(__p: Ptr<Expr_Add_Add_V__V___V__>) -> Ptr<Add_Add_V__V___V_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<Add_Add_V__V___V_>(offset_of_field!(Add_Add_V__V___V_, __base))
-        })
-    }
-}
 impl Add_Add_V__V___V_ {
     pub fn constructor_1(this: Ptr<Self>, l: LvalueRef<Const<Add_V__V_>>, r: LvalueRef<Const<V>>) {
         let l = l.const_cast();
@@ -269,18 +237,6 @@ pub struct Add_V__Add_V__V__ {
     #[offset(8)]
     #[byte_size(8)]
     pub r: Ptr<Add_V__V_>,
-}
-impl Upcast<Expr_Add_V__Add_V__V___> for Add_V__Add_V__V__ {
-    fn upcast(__p: Ptr<Add_V__Add_V__V__>) -> Ptr<Expr_Add_V__Add_V__V___> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Add_V__Add_V__V__> for Expr_Add_V__Add_V__V___ {
-    fn downcast(__p: Ptr<Expr_Add_V__Add_V__V___>) -> Ptr<Add_V__Add_V__V__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<Add_V__Add_V__V__>(offset_of_field!(Add_V__Add_V__V__, __base))
-        })
-    }
 }
 impl Add_V__Add_V__V__ {
     pub fn constructor_1(this: Ptr<Self>, l: LvalueRef<Const<V>>, r: LvalueRef<Const<Add_V__V_>>) {

@@ -268,16 +268,6 @@ pub struct Derived {
     #[byte_size(4)]
     pub c: Counted,
 }
-impl Upcast<EmptyBase> for Derived {
-    fn upcast(__p: Ptr<Derived>) -> Ptr<EmptyBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Derived> for EmptyBase {
-    fn downcast(__p: Ptr<EmptyBase>) -> Ptr<Derived> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Derived>(offset_of_field!(Derived, __base)))
-    }
-}
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __base).write(<EmptyBase>::default());

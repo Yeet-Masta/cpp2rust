@@ -328,7 +328,7 @@ impl Destructible for Noisy {
         };
     }
 }
-pub unsafe fn operator_shl_2(
+pub unsafe fn operator_shl_3(
     out: LvalueRef<Stream>,
     noisy: LvalueRef<Const<Noisy>>,
 ) -> LvalueRef<Stream> {
@@ -347,7 +347,7 @@ pub unsafe fn operator_shl_2(
         }),
     );
 }
-pub unsafe fn next_3(i: LvalueRef<i32>) -> i32 {
+pub unsafe fn next_4(i: LvalueRef<i32>) -> i32 {
     let i = (i.as_ptr() as *mut i32);
     return (*(*i).prefix_inc());
 }
@@ -391,7 +391,7 @@ unsafe fn main_0() -> i32 {
                         let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
                         temporary!(
                             __tmp_11 = Point {
-                                x: next_3(LvalueRef::bind(&mut i),),
+                                x: next_4(LvalueRef::bind(&mut i),),
                                 y: 0,
                             }
                         );
@@ -408,7 +408,7 @@ unsafe fn main_0() -> i32 {
                     });
                     temporary!(
                         __tmp_12 = Point {
-                            x: next_3(LvalueRef::bind(&mut i),),
+                            x: next_4(LvalueRef::bind(&mut i),),
                             y: 0,
                         }
                     );
@@ -424,7 +424,7 @@ unsafe fn main_0() -> i32 {
                 });
                 temporary!(
                     __tmp_13 = Point {
-                        x: next_3(LvalueRef::bind(&mut i),),
+                        x: next_4(LvalueRef::bind(&mut i),),
                         y: 0,
                     }
                 );
@@ -445,7 +445,7 @@ unsafe fn main_0() -> i32 {
                         });
                         temporary!(
                             __tmp_17 = Point {
-                                x: next_3(LvalueRef::bind(&mut i),),
+                                x: next_4(LvalueRef::bind(&mut i),),
                                 y: 0,
                             }
                         );
@@ -462,7 +462,7 @@ unsafe fn main_0() -> i32 {
                     });
                     temporary!(
                         __tmp_18 = Point {
-                            x: next_3(LvalueRef::bind(&mut i),),
+                            x: next_4(LvalueRef::bind(&mut i),),
                             y: 0,
                         }
                     );
@@ -478,7 +478,7 @@ unsafe fn main_0() -> i32 {
                 });
                 temporary!(
                     __tmp_19 = Point {
-                        x: next_3(LvalueRef::bind(&mut i),),
+                        x: next_4(LvalueRef::bind(&mut i),),
                         y: 0,
                     }
                 );
@@ -696,11 +696,11 @@ unsafe fn main_0() -> i32 {
             let _out: *mut Stream = &mut (*(({
                 let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
                 temporary!(__tmp_33 = Noisy { id: 1 });
-                operator_shl_2(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_33))
+                operator_shl_3(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_33))
             })
             .as_ptr() as *mut Stream));
             temporary!(__tmp_34 = Noisy { id: 2 });
-            operator_shl_2(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_34))
+            operator_shl_3(LvalueRef::bind(_out), LvalueRef::bind(&mut __tmp_34))
         })
         .as_ptr() as *mut Stream) as *mut Stream),)
         {

@@ -55,17 +55,6 @@ impl B {
         __f(this, __a0)
     }
 }
-impl Polymorphic for B {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<B>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl B {
     fn delete_virtual(__p: Ptr<B>) {
         let __p = __p.clone();
@@ -171,27 +160,6 @@ impl D {
         )
     }
 }
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
-impl Polymorphic for D {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<D>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl D {
     fn delete_virtual(__p: Ptr<D>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -274,12 +242,12 @@ impl Destructible for D {
         Self::delete_virtual(this)
     }
 }
-pub fn f_0(__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>) {
+pub fn f_1(__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>) {
     let b = b.const_cast();
     ({ B::n_virtual(LvalueRef::bind((b).clone()), __return.clone()) });
     return;
 }
-pub fn g_1(__return: Ptr<Vec<i8>>, b: RvalueRef<B>) {
+pub fn g_2(__return: Ptr<Vec<i8>>, b: RvalueRef<B>) {
     let b = b.as_pointer();
     __return.write({
         let mut __tmp2 = ({
@@ -294,7 +262,7 @@ pub fn g_1(__return: Ptr<Vec<i8>>, b: RvalueRef<B>) {
     });
     return;
 }
-pub fn mk_2(__return: Ptr<D>) {
+pub fn mk_3(__return: Ptr<D>) {
     {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         D::constructor_1(
@@ -363,26 +331,6 @@ pub struct Q {
     #[offset(8)]
     pub q: i32,
 }
-impl Upcast<P> for Q {
-    fn upcast(__p: Ptr<Q>) -> Ptr<P> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Q> for P {
-    fn downcast(__p: Ptr<P>) -> Ptr<Q> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base)))
-    }
-}
-impl Upcast<M> for Q {
-    fn upcast(__p: Ptr<Q>) -> Ptr<M> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<Q> for M {
-    fn downcast(__p: Ptr<M>) -> Ptr<Q> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base_1)))
-    }
-}
 impl Q {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -404,7 +352,7 @@ impl Default for Q {
         }
     }
 }
-pub fn h_3(m: LvalueRef<Const<M>>) -> i32 {
+pub fn h_4(m: LvalueRef<Const<M>>) -> i32 {
     let m = m.const_cast();
     return ({ field!(m, m).read() } + {
         field!(
@@ -424,12 +372,12 @@ pub struct R {
     #[byte_size(8)]
     pub r: Ptr<B>,
 }
-pub fn dflt_4(__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>) {
+pub fn dflt_5(__return: Ptr<Vec<i8>>, b: LvalueRef<Const<B>>) {
     let b = b.const_cast();
     ({ B::n_virtual(LvalueRef::bind((b).clone()), __return.clone()) });
     return;
 }
-pub fn pass_5(b: LvalueRef<Const<B>>) -> LvalueRef<Const<B>> {
+pub fn pass_6(b: LvalueRef<Const<B>>) -> LvalueRef<Const<B>> {
     let b = b.const_cast();
     return LvalueRef::bind((b).clone());
 }
@@ -448,7 +396,7 @@ fn main_0() -> i32 {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         ({
-                            f_0(
+                            f_1(
                                 __v.as_pointer(),
                                 LvalueRef::bind(
                                     (match temporary!(
@@ -498,12 +446,12 @@ fn main_0() -> i32 {
                                         let __v: Value<Vec<i8>> =
                                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                         ({
-                                            f_0(
+                                            f_1(
                                                 __v.as_pointer(),
                                                 LvalueRef::bind(
                                                     (match temporary!(
                                                         __tmp_9,
-                                                        ({ mk_2(__tmp_9.as_pointer(),) })
+                                                        ({ mk_3(__tmp_9.as_pointer(),) })
                                                     ) {
                                                         __tmp_8 => field_ptr!(__tmp_8, __base),
                                                     }),
@@ -527,12 +475,12 @@ fn main_0() -> i32 {
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 ({
-                                    g_1(
+                                    g_2(
                                         __v.as_pointer(),
                                         RvalueRef::bind(
                                             (match temporary!(
                                                 __tmp_12,
-                                                ({ mk_2(__tmp_12.as_pointer(),) })
+                                                ({ mk_3(__tmp_12.as_pointer(),) })
                                             ) {
                                                 __tmp_11 => field_ptr!(__tmp_11, __base),
                                             }),
@@ -559,7 +507,7 @@ fn main_0() -> i32 {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         ({
-                            dflt_4(
+                            dflt_5(
                                 __v.as_pointer(),
                                 LvalueRef::bind(
                                     (match temporary!(
@@ -641,7 +589,7 @@ fn main_0() -> i32 {
     };
     temporary!(__tmp_21: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
     let c: Ptr<B> = field_ptr!(
-        temporary!(__tmp_21, ({ mk_2(__tmp_21.as_pointer(),) })),
+        temporary!(__tmp_21, ({ mk_3(__tmp_21.as_pointer(),) })),
         __base
     );
     {
@@ -670,7 +618,7 @@ fn main_0() -> i32 {
                     {
                         let mut __tmp_25 = {
                             ({
-                                h_3(LvalueRef::bind(
+                                h_4(LvalueRef::bind(
                                     (match temporary!(
                                         __tmp_27 = Rc::new(RefCell::new(<Q>::default()))
                                     ) {
@@ -684,7 +632,7 @@ fn main_0() -> i32 {
                     },
                     {
                         ({
-                            h_3(LvalueRef::bind(
+                            h_4(LvalueRef::bind(
                                 (match temporary!(
                                     __tmp_30,
                                     Q::constructor_2(__tmp_30.as_pointer(), 9)
@@ -702,7 +650,7 @@ fn main_0() -> i32 {
                 },
                 {
                     ({
-                        h_3(LvalueRef::bind(
+                        h_4(LvalueRef::bind(
                             (match temporary!(__tmp_33 = Rc::new(RefCell::new(<Q>::default()))) {
                                 __tmp_32 => field_ptr!(__tmp_32, __base_1),
                             }),
@@ -780,7 +728,7 @@ fn main_0() -> i32 {
                             B::n_virtual(
                                 LvalueRef::bind(
                                     ({
-                                        pass_5(LvalueRef::bind(
+                                        pass_6(LvalueRef::bind(
                                             (match temporary!(
                                                 __tmp_39,
                                                 D::constructor_1(
@@ -882,15 +830,15 @@ fn main_0() -> i32 {
     );
     {
         {
-            let mut __tmp_44 = { ({ h_3(LvalueRef::bind((m).clone())) }) };
+            let mut __tmp_44 = { ({ h_4(LvalueRef::bind((m).clone())) }) };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((__tmp_44)));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(('\n' as i8)));
         }
     };
-    st_6_guard.init(||  { let __static: Ptr< B >  = { let __tmp_45 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_45.init({ temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_46 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"st" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_45.as_value().as_pointer())) })); __tmp_45.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = st_6.with(|_| ()); });
+    st_7_guard.init(||  { let __static: Ptr< B >  = { let __tmp_45 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_45.init({ temporary!(__tmp_46: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_46 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"st" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_45.as_value().as_pointer())) })); __tmp_45.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = st_7.with(|_| ()); });
     {
         {
             let mut __tmp_47 = {
@@ -899,7 +847,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     ({
                         B::n_virtual(
-                            LvalueRef::bind((st_6.with(Ptr::clone)).clone()),
+                            LvalueRef::bind((st_7.with(Ptr::clone)).clone()),
                             __v.as_pointer(),
                         )
                     });
@@ -968,7 +916,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_
     0
 }
 libcc2rs::shared_static!(
-    static st_6: Ptr<B> = libcc2rs::take_static_value();
+    static st_7: Ptr<B> = libcc2rs::take_static_value();
 );
-static st_6_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static st_7_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn __cpp2rust_init_globals() {}

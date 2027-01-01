@@ -42,17 +42,6 @@ impl DeclaresVirtual {
         __f(this)
     }
 }
-impl Polymorphic for DeclaresVirtual {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<DeclaresVirtual>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl DeclaresVirtual {
     pub fn run(this: LvalueRef<Self>) {
         let this = this.as_pointer();

@@ -32,31 +32,6 @@ pub struct std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ 
     #[byte_size(4)]
     pub __base: std___cpp2rust_atomic_object_int_,
 }
-impl Upcast<std___cpp2rust_atomic_object_int_>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>,
-    ) -> Ptr<std___cpp2rust_atomic_object_int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_object_int_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_atomic_object_int_>,
-    ) -> Ptr<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>(
-                offset_of_field!(
-                    std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-                    __base
-                ),
-            )
-        })
-    }
-}
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub fn load(this: LvalueRef<Const<Self>>, mut _a0: std_memory_order) -> i32 {
         let this = this.const_cast();
@@ -87,55 +62,6 @@ pub struct std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
     #[offset(0)]
     #[byte_size(4)]
     pub __base: std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>,
-    ) -> Ptr<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>,
-    ) -> Ptr<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>(offset_of_field!(std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__, __base)))
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>,
-    ) -> Ptr<std___cpp2rust_atomic_object_int_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std___cpp2rust_atomic_object_int_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_atomic_object_int_>,
-    ) -> Ptr<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>(
-                offset_of_field!(
-                    std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-                    __base
-                ),
-            )
-            .derived_ptr::<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>(
-                offset_of_field!(
-                    std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-                    __base
-                ),
-            )
-        })
-    }
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub fn operator_inc_10(this: LvalueRef<Self>) -> i32 {
@@ -179,68 +105,6 @@ pub struct std_atomic_int_ {
     #[offset(0)]
     #[byte_size(4)]
     pub __base: std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-}
-impl Upcast<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>
-    for std_atomic_int_
-{
-    fn upcast(
-        __p: Ptr<std_atomic_int_>,
-    ) -> Ptr<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_atomic_int_>
-    for std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>,
-    ) -> Ptr<std_atomic_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_atomic_int_>(offset_of_field!(std_atomic_int_, __base))
-        })
-    }
-}
-impl Upcast<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>
-    for std_atomic_int_
-{
-    fn upcast(
-        __p: Ptr<std_atomic_int_>,
-    ) -> Ptr<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_atomic_int_>
-    for std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>,
-    ) -> Ptr<std_atomic_int_> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>(offset_of_field!(std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__, __base)).derived_ptr::<std_atomic_int_>(offset_of_field!(std_atomic_int_, __base)))
-    }
-}
-impl Upcast<std___cpp2rust_atomic_object_int_> for std_atomic_int_ {
-    fn upcast(__p: Ptr<std_atomic_int_>) -> Ptr<std___cpp2rust_atomic_object_int_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base))
-    }
-}
-impl Downcast<std_atomic_int_> for std___cpp2rust_atomic_object_int_ {
-    fn downcast(__p: Ptr<std___cpp2rust_atomic_object_int_>) -> Ptr<std_atomic_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__>(
-                offset_of_field!(
-                    std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
-                    __base
-                ),
-            )
-            .derived_ptr::<std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__>(
-                offset_of_field!(
-                    std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__,
-                    __base
-                ),
-            )
-            .derived_ptr::<std_atomic_int_>(offset_of_field!(std_atomic_int_, __base))
-        })
-    }
 }
 impl std_atomic_int_ {
     pub fn constructor_2(this: Ptr<Self>, value: i32) {

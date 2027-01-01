@@ -98,8 +98,7 @@ does so. `temporary!` does the same until the end of the statement.
 
 The bases of a class are its first fields, `__base`, `__base_1`, and so on, and
 a conversion to a base is the pointer to the field (`base_ptr!`, `field_ptr!`).
-The conversion back subtracts its offset (`derived_ptr`). `Upcast` and
-`Downcast` do so in code that is generic in the class.
+The conversion back subtracts its offset (`derived_ptr`).
 
 A class with virtual functions has a vtable, a struct of function pointers, and
 its objects point to it from the field `__vptr`. Given

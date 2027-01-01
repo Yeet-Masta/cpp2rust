@@ -65,18 +65,6 @@ impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut p1_null_distinct_from_member_function_HasVirtualAndNonVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl p1_null_distinct_from_member_function_HasVirtualAndNonVirtual {
     pub unsafe fn first_virtual(this: LvalueRef<Self>) {
         let this =
@@ -178,44 +166,6 @@ pub struct p2_base_to_derived_data_member_InheritsValue {
     pub __base_1: p2_base_to_derived_data_member_DeclaresValue,
     pub own: i32,
 }
-impl Upcast<p2_base_to_derived_data_member_Precedes>
-    for p2_base_to_derived_data_member_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p2_base_to_derived_data_member_InheritsValue,
-    ) -> *mut p2_base_to_derived_data_member_Precedes {
-        (base_ptr!(__p, __base) as *mut p2_base_to_derived_data_member_Precedes)
-    }
-}
-impl Downcast<p2_base_to_derived_data_member_InheritsValue>
-    for p2_base_to_derived_data_member_Precedes
-{
-    unsafe fn downcast(
-        __p: *mut p2_base_to_derived_data_member_Precedes,
-    ) -> *mut p2_base_to_derived_data_member_InheritsValue {
-        (derived_ptr!(__p, p2_base_to_derived_data_member_InheritsValue, __base)
-            as *mut p2_base_to_derived_data_member_InheritsValue)
-    }
-}
-impl Upcast<p2_base_to_derived_data_member_DeclaresValue>
-    for p2_base_to_derived_data_member_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p2_base_to_derived_data_member_InheritsValue,
-    ) -> *mut p2_base_to_derived_data_member_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p2_base_to_derived_data_member_DeclaresValue)
-    }
-}
-impl Downcast<p2_base_to_derived_data_member_InheritsValue>
-    for p2_base_to_derived_data_member_DeclaresValue
-{
-    unsafe fn downcast(
-        __p: *mut p2_base_to_derived_data_member_DeclaresValue,
-    ) -> *mut p2_base_to_derived_data_member_InheritsValue {
-        (derived_ptr!(__p, p2_base_to_derived_data_member_InheritsValue, __base_1)
-            as *mut p2_base_to_derived_data_member_InheritsValue)
-    }
-}
 pub unsafe fn test_2() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p2_base_to_derived_data_member_DeclaresValue,
@@ -274,50 +224,6 @@ pub struct p2_base_to_derived_member_function_InheritsIncrement {
     pub __base_1: p2_base_to_derived_member_function_DeclaresIncrement,
     pub own: i32,
 }
-impl Upcast<p2_base_to_derived_member_function_Precedes>
-    for p2_base_to_derived_member_function_InheritsIncrement
-{
-    unsafe fn upcast(
-        __p: *mut p2_base_to_derived_member_function_InheritsIncrement,
-    ) -> *mut p2_base_to_derived_member_function_Precedes {
-        (base_ptr!(__p, __base) as *mut p2_base_to_derived_member_function_Precedes)
-    }
-}
-impl Downcast<p2_base_to_derived_member_function_InheritsIncrement>
-    for p2_base_to_derived_member_function_Precedes
-{
-    unsafe fn downcast(
-        __p: *mut p2_base_to_derived_member_function_Precedes,
-    ) -> *mut p2_base_to_derived_member_function_InheritsIncrement {
-        (derived_ptr!(
-            __p,
-            p2_base_to_derived_member_function_InheritsIncrement,
-            __base
-        ) as *mut p2_base_to_derived_member_function_InheritsIncrement)
-    }
-}
-impl Upcast<p2_base_to_derived_member_function_DeclaresIncrement>
-    for p2_base_to_derived_member_function_InheritsIncrement
-{
-    unsafe fn upcast(
-        __p: *mut p2_base_to_derived_member_function_InheritsIncrement,
-    ) -> *mut p2_base_to_derived_member_function_DeclaresIncrement {
-        (base_ptr!(__p, __base_1) as *mut p2_base_to_derived_member_function_DeclaresIncrement)
-    }
-}
-impl Downcast<p2_base_to_derived_member_function_InheritsIncrement>
-    for p2_base_to_derived_member_function_DeclaresIncrement
-{
-    unsafe fn downcast(
-        __p: *mut p2_base_to_derived_member_function_DeclaresIncrement,
-    ) -> *mut p2_base_to_derived_member_function_InheritsIncrement {
-        (derived_ptr!(
-            __p,
-            p2_base_to_derived_member_function_InheritsIncrement,
-            __base_1
-        ) as *mut p2_base_to_derived_member_function_InheritsIncrement)
-    }
-}
 pub unsafe fn test_3() {
     let mut base_pmf: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<p2_base_to_derived_member_function_DeclaresIncrement>)>,
@@ -374,36 +280,6 @@ impl p2_null_converts_to_null_DeclaresValue {
 pub struct p2_null_converts_to_null_InheritsValue {
     pub __base: p2_null_converts_to_null_Precedes,
     pub __base_1: p2_null_converts_to_null_DeclaresValue,
-}
-impl Upcast<p2_null_converts_to_null_Precedes> for p2_null_converts_to_null_InheritsValue {
-    unsafe fn upcast(
-        __p: *mut p2_null_converts_to_null_InheritsValue,
-    ) -> *mut p2_null_converts_to_null_Precedes {
-        (base_ptr!(__p, __base) as *mut p2_null_converts_to_null_Precedes)
-    }
-}
-impl Downcast<p2_null_converts_to_null_InheritsValue> for p2_null_converts_to_null_Precedes {
-    unsafe fn downcast(
-        __p: *mut p2_null_converts_to_null_Precedes,
-    ) -> *mut p2_null_converts_to_null_InheritsValue {
-        (derived_ptr!(__p, p2_null_converts_to_null_InheritsValue, __base)
-            as *mut p2_null_converts_to_null_InheritsValue)
-    }
-}
-impl Upcast<p2_null_converts_to_null_DeclaresValue> for p2_null_converts_to_null_InheritsValue {
-    unsafe fn upcast(
-        __p: *mut p2_null_converts_to_null_InheritsValue,
-    ) -> *mut p2_null_converts_to_null_DeclaresValue {
-        (base_ptr!(__p, __base_1) as *mut p2_null_converts_to_null_DeclaresValue)
-    }
-}
-impl Downcast<p2_null_converts_to_null_InheritsValue> for p2_null_converts_to_null_DeclaresValue {
-    unsafe fn downcast(
-        __p: *mut p2_null_converts_to_null_DeclaresValue,
-    ) -> *mut p2_null_converts_to_null_InheritsValue {
-        (derived_ptr!(__p, p2_null_converts_to_null_InheritsValue, __base_1)
-            as *mut p2_null_converts_to_null_InheritsValue)
-    }
 }
 pub unsafe fn test_4() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::null();

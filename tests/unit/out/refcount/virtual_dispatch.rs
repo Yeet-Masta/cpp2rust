@@ -55,17 +55,6 @@ impl B {
         __f(this)
     }
 }
-impl Polymorphic for B {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<B>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl B {
     fn delete_virtual(__p: Ptr<B>) {
         let __p = __p.clone();
@@ -160,27 +149,6 @@ impl D {
         B::f_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
-impl Polymorphic for D {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<D>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl D {
@@ -291,40 +259,6 @@ impl E {
         B::f_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)),
         ))
-    }
-}
-impl Upcast<D> for E {
-    fn upcast(__p: Ptr<E>) -> Ptr<D> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<E> for D {
-    fn downcast(__p: Ptr<D>) -> Ptr<E> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<E>(offset_of_field!(E, __base)))
-    }
-}
-impl Upcast<B> for E {
-    fn upcast(__p: Ptr<E>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<E> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<E> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<D>(offset_of_field!(D, __base))
-                .derived_ptr::<E>(offset_of_field!(E, __base))
-        })
-    }
-}
-impl Polymorphic for E {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<E>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl E {

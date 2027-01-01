@@ -930,27 +930,6 @@ pub struct std___cpp2rust_list_node_std_vector_int__Arena_int___ {
     #[byte_size(32)]
     pub value: CxxVector<i32, Arena_int_>,
 }
-impl Upcast<std___cpp2rust_list_link> for std___cpp2rust_list_node_std_vector_int__Arena_int___ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___>,
-    ) -> Ptr<std___cpp2rust_list_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_list_node_std_vector_int__Arena_int___> for std___cpp2rust_list_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_list_link>,
-    ) -> Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_list_node_std_vector_int__Arena_int___>(
-                offset_of_field!(
-                    std___cpp2rust_list_node_std_vector_int__Arena_int___,
-                    __base
-                ),
-            )
-        })
-    }
-}
 impl std___cpp2rust_list_node_std_vector_int__Arena_int___ {
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -1200,24 +1179,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_in
     #[offset(32)]
     #[byte_size(40)]
     pub value: (Value<i32>, Value<CxxVector<i32, Arena_int_>>),
-}
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>
-    for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____, __base)))
-    }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ {
     pub fn constructor_6(
@@ -1674,8 +1635,6 @@ impl std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocat
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { #[offset(0)] #[byte_size(32)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_> for std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ {  fn upcast(__p: Ptr< std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______> for std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ > ) -> Ptr< std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______>(offset_of_field!(std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______, __base))) } }
 impl std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { pub fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<i32 >, ) -> LvalueRef<CxxVector<i32, Arena_int_> > { let this = this.as_pointer(); let key = key.as_pointer(); return LvalueRef ::bind ( { temporary!(__tmp_9: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_8: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(((*((*temporary!(__tmp_9, ( { std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::try_emplace_9 ( LvalueRef::bind(this.clone()) , __tmp_9.as_pointer() , RvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::constructor_10(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_map_int__std_vector_int__Arena_int____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::constructor_12(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
@@ -1743,31 +1702,6 @@ pub struct std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {
     #[offset(4)]
     #[byte_size(1)]
     inner_: std___cpp2rust_scoped_inner_Arena_std_vector_int__Arena_int____,
-}
-impl Upcast<Arena_std_vector_int__Arena_int___>
-    for std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____
-{
-    fn upcast(
-        __p: Ptr<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____>,
-    ) -> Ptr<Arena_std_vector_int__Arena_int___> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____>
-    for Arena_std_vector_int__Arena_int___
-{
-    fn downcast(
-        __p: Ptr<Arena_std_vector_int__Arena_int___>,
-    ) -> Ptr<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____>(
-                offset_of_field!(
-                    std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____,
-                    __base
-                ),
-            )
-        })
-    }
 }
 impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {
     pub fn constructor_3(
@@ -1944,24 +1878,6 @@ pub struct std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Aren
     #[byte_size(8)]
     inner_: std___cpp2rust_scoped_inner_Arena_std_vector_int__Arena_int_____Arena_int__,
 }
-impl Upcast<Arena_std_vector_int__Arena_int___>
-    for std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__
-{
-    fn upcast(
-        __p: Ptr<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__>,
-    ) -> Ptr<Arena_std_vector_int__Arena_int___> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__>
-    for Arena_std_vector_int__Arena_int___
-{
-    fn downcast(
-        __p: Ptr<Arena_std_vector_int__Arena_int___>,
-    ) -> Ptr<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__>(offset_of_field!(std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__, __base)))
-    }
-}
 impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__ {
     pub fn constructor_3(
         this: Ptr<Self>,
@@ -2046,21 +1962,6 @@ pub struct std_scoped_allocator_adaptor_Arena_int__ {
     #[offset(4)]
     #[byte_size(1)]
     inner_: std___cpp2rust_scoped_inner_Arena_int__,
-}
-impl Upcast<Arena_int_> for std_scoped_allocator_adaptor_Arena_int__ {
-    fn upcast(__p: Ptr<std_scoped_allocator_adaptor_Arena_int__>) -> Ptr<Arena_int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_scoped_allocator_adaptor_Arena_int__> for Arena_int_ {
-    fn downcast(__p: Ptr<Arena_int_>) -> Ptr<std_scoped_allocator_adaptor_Arena_int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_scoped_allocator_adaptor_Arena_int__>(offset_of_field!(
-                std_scoped_allocator_adaptor_Arena_int__,
-                __base
-            ))
-        })
-    }
 }
 impl std_scoped_allocator_adaptor_Arena_int__ {
     pub fn constructor_3(
@@ -2149,27 +2050,6 @@ pub struct std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int
     #[offset(4)]
     #[byte_size(1)]
     inner_: std___cpp2rust_scoped_inner_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
-}
-impl Upcast<Arena_std_pair_const_int__std_vector_int__Arena_int____>
-    for std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____
-{
-    fn upcast(
-        __p: Ptr<
-            std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
-        >,
-    ) -> Ptr<Arena_std_pair_const_int__std_vector_int__Arena_int____> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____>
-    for Arena_std_pair_const_int__std_vector_int__Arena_int____
-{
-    fn downcast(
-        __p: Ptr<Arena_std_pair_const_int__std_vector_int__Arena_int____>,
-    ) -> Ptr<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____>
-    {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____>(offset_of_field!(std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____, __base)))
-    }
 }
 impl std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ {
     pub fn constructor_3(
@@ -2427,8 +2307,6 @@ std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena
 #[memberwise(copy_assign)]
 #[byte_size(12)]
 pub struct std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ { #[offset(0)] #[byte_size(4)] pub __base : Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ , #[offset(4)] #[byte_size(8)] inner_ : std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ , }
-impl Upcast<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____> for std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ {  fn upcast(__p: Ptr< std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ > ) -> Ptr< Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__> for Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ {  fn downcast(__p: Ptr< Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ > ) -> Ptr< std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__>(offset_of_field!(std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__, __base))) } }
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ { pub  fn constructor_3(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >>, ) { let other = other.const_cast(); field!(this, __base).write((*(( { std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::outer_allocator_9 ( LvalueRef::bind((other ).clone()) , ) } ) ).const_cast().upgrade().deref()) ); std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::constructor_5(field_ptr!(this, inner_), LvalueRef::bind(field_ptr!(other , inner_) )) ;
 } pub fn outer_allocator_8 ( this: LvalueRef<Self> , ) -> LvalueRef<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ > { let this = this.as_pointer(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
 } pub fn outer_allocator_9 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
@@ -2445,8 +2323,6 @@ std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__s
 #[memberwise(copy_assign)]
 #[byte_size(8)]
 pub struct std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { #[offset(0)] #[byte_size(4)] pub __base : Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ , #[offset(4)] #[byte_size(1)] inner_ : std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ , }
-impl Upcast<Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____> for std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ {  fn upcast(__p: Ptr< std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ > ) -> Ptr< Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______> for Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ {  fn downcast(__p: Ptr< Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ > ) -> Ptr< std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______>(offset_of_field!(std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______, __base))) } }
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { pub  fn constructor_3(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >>, ) { let other = other.const_cast(); field!(this, __base).write((*(( { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_9 ( LvalueRef::bind((other ).clone()) , ) } ) ).const_cast().upgrade().deref()) ); field!(this, inner_).write(field!(other, inner_).read() ); } pub fn outer_allocator_8 ( this: LvalueRef<Self> , ) -> LvalueRef<Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ > { let this = this.as_pointer(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
 } pub fn outer_allocator_9 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
 } pub fn allocate ( this: LvalueRef<Self> , mut count : usize , ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.as_pointer(); return ( { allocator_traits_allocate_37 ( LvalueRef ::bind ( (( { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) } ) ).as_pointer() ) , count , ) } ) ;

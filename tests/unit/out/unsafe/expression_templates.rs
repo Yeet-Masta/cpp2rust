@@ -149,16 +149,6 @@ pub struct V {
     pub __base: Expr_V_,
     pub x: [f64; 2],
 }
-impl Upcast<Expr_V_> for V {
-    unsafe fn upcast(__p: *mut V) -> *mut Expr_V_ {
-        (base_ptr!(__p, __base) as *mut Expr_V_)
-    }
-}
-impl Downcast<V> for Expr_V_ {
-    unsafe fn downcast(__p: *mut Expr_V_) -> *mut V {
-        (derived_ptr!(__p, V, __base) as *mut V)
-    }
-}
 impl V {
     pub unsafe fn constructor_1(this: *mut Self, mut a: f64, mut b: f64) {
         (&raw mut (*this).__base).write(<Expr_V_>::default());
@@ -178,16 +168,6 @@ pub struct Add_V__V_ {
     pub __base: Expr_Add_V__V__,
     pub l: *const V,
     pub r: *const V,
-}
-impl Upcast<Expr_Add_V__V__> for Add_V__V_ {
-    unsafe fn upcast(__p: *mut Add_V__V_) -> *mut Expr_Add_V__V__ {
-        (base_ptr!(__p, __base) as *mut Expr_Add_V__V__)
-    }
-}
-impl Downcast<Add_V__V_> for Expr_Add_V__V__ {
-    unsafe fn downcast(__p: *mut Expr_Add_V__V__) -> *mut Add_V__V_ {
-        (derived_ptr!(__p, Add_V__V_, __base) as *mut Add_V__V_)
-    }
 }
 impl Add_V__V_ {
     pub unsafe fn constructor_1(this: *mut Self, l: LvalueRef<Const<V>>, r: LvalueRef<Const<V>>) {
@@ -212,16 +192,6 @@ pub struct Add_Add_V__V___V_ {
     pub __base: Expr_Add_Add_V__V___V__,
     pub l: *const Add_V__V_,
     pub r: *const V,
-}
-impl Upcast<Expr_Add_Add_V__V___V__> for Add_Add_V__V___V_ {
-    unsafe fn upcast(__p: *mut Add_Add_V__V___V_) -> *mut Expr_Add_Add_V__V___V__ {
-        (base_ptr!(__p, __base) as *mut Expr_Add_Add_V__V___V__)
-    }
-}
-impl Downcast<Add_Add_V__V___V_> for Expr_Add_Add_V__V___V__ {
-    unsafe fn downcast(__p: *mut Expr_Add_Add_V__V___V__) -> *mut Add_Add_V__V___V_ {
-        (derived_ptr!(__p, Add_Add_V__V___V_, __base) as *mut Add_Add_V__V___V_)
-    }
 }
 impl Add_Add_V__V___V_ {
     pub unsafe fn constructor_1(
@@ -250,16 +220,6 @@ pub struct Add_V__Add_V__V__ {
     pub __base: Expr_Add_V__Add_V__V___,
     pub l: *const V,
     pub r: *const Add_V__V_,
-}
-impl Upcast<Expr_Add_V__Add_V__V___> for Add_V__Add_V__V__ {
-    unsafe fn upcast(__p: *mut Add_V__Add_V__V__) -> *mut Expr_Add_V__Add_V__V___ {
-        (base_ptr!(__p, __base) as *mut Expr_Add_V__Add_V__V___)
-    }
-}
-impl Downcast<Add_V__Add_V__V__> for Expr_Add_V__Add_V__V___ {
-    unsafe fn downcast(__p: *mut Expr_Add_V__Add_V__V___) -> *mut Add_V__Add_V__V__ {
-        (derived_ptr!(__p, Add_V__Add_V__V__, __base) as *mut Add_V__Add_V__V__)
-    }
 }
 impl Add_V__Add_V__V__ {
     pub unsafe fn constructor_1(

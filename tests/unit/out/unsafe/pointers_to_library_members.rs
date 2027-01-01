@@ -110,16 +110,6 @@ impl B {
         __f(this, __a0)
     }
 }
-impl Polymorphic for B {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut B) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl B {
     pub unsafe fn f(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *mut B);
@@ -182,26 +172,6 @@ impl D {
             LvalueRef::bind((base_ptr!((this.as_ptr() as *mut D), __base) as *mut B)),
             __a0,
         )
-    }
-}
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
-impl Polymorphic for D {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut D) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl D {

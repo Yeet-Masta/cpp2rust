@@ -27,16 +27,6 @@ pub struct AddsValue {
     #[offset(4)]
     pub value: i32,
 }
-impl Upcast<LacksValue> for AddsValue {
-    fn upcast(__p: Ptr<AddsValue>) -> Ptr<LacksValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<AddsValue> for LacksValue {
-    fn downcast(__p: Ptr<LacksValue>) -> Ptr<AddsValue> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<AddsValue>(offset_of_field!(AddsValue, __base)))
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

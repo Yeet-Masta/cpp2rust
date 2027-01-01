@@ -602,17 +602,12 @@ pub fn files_and_ids_24() {
             (8)
         )
     );
-    let mut from: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
-        (path.decay()),
-        (::libc::O_RDONLY),
-        &Box::<[VaArg]>::from([]),
-    );
-    let mut to: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut from: i32 =
+        libcc2rs::c_open((path.decay()), (::libc::O_RDONLY), Box::<[VaArg]>::from([]));
+    let mut to: i32 = libcc2rs::c_open(
         (other.decay()),
         (::libc::O_RDWR | ::libc::O_TRUNC),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     let at: Value<::libc::off_t> = Rc::new(RefCell::new((7 as ::libc::off_t)));
     printf!(

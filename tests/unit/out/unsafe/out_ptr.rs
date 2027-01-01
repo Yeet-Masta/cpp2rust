@@ -120,28 +120,6 @@ pub struct std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref
     pub __base: std___cpp2rust_tuple_elements_1_,
     pub element: *mut FnPtr<fn(*mut i32)>,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1_>
-    for std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_>
-    for std___cpp2rust_tuple_elements_1_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1_,
-    ) -> *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_ {
     pub unsafe fn constructor_7(
         this: *mut Self,
@@ -611,16 +589,6 @@ impl std___control_block {
         __f(this, __a0)
     }
 }
-impl Polymorphic for std___control_block {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___control_block) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___control_block {
     unsafe fn delete_virtual(__p: *mut std___control_block) {
         let __p = (__p as *mut std___control_block);
@@ -806,36 +774,6 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
             ),
             __a0,
         )
-    }
-}
-impl Upcast<std___control_block> for std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
-    unsafe fn upcast(
-        __p: *mut std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__,
-    ) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__> for std___control_block {
-    unsafe fn downcast(
-        __p: *mut std___control_block,
-    ) -> *mut std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
-        (derived_ptr!(
-            __p,
-            std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__,
-            __base
-        ) as *mut std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__)
-    }
-}
-impl Polymorphic for std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {

@@ -139,11 +139,11 @@ impl Destructible for Cell {
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
-pub union anon_0 {
+pub union anon_1 {
     pub val: ::std::mem::ManuallyDrop<P>,
     pub none: libc::c_char,
 }
-impl Default for anon_0 {
+impl Default for anon_1 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -152,22 +152,22 @@ impl Default for anon_0 {
 #[derive(TypeTraits, CppRecord)]
 pub struct Opt {
     pub has: bool,
-    pub anon_0: anon_0,
+    pub anon_1: anon_1,
 }
 impl Opt {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).has).write(false);
-        (&raw mut (*this).anon_0).write(anon_0 {
+        (&raw mut (*this).anon_1).write(anon_1 {
             none: (0 as libc::c_char),
         });
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32) {
         (&raw mut (*this).has).write(true);
-        (&raw mut (*this).anon_0).write(unsafe { std::mem::zeroed() });
+        (&raw mut (*this).anon_1).write(unsafe { std::mem::zeroed() });
         {
             temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
             P::constructor_1(
-                (&raw const (*(&raw mut (*this).anon_0)).val)
+                (&raw const (*(&raw mut (*this).anon_1)).val)
                     .cast_mut()
                     .cast::<P>(),
                 x,
@@ -186,11 +186,11 @@ impl Opt {
     }
     pub unsafe fn operator_arrow(this: LvalueRef<Self>) -> *mut P {
         let this = (this.as_ptr() as *mut Opt);
-        return (&mut (*(&raw const (*this).anon_0.val).cast_mut().cast::<P>()) as *mut P);
+        return (&mut (*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()) as *mut P);
     }
     pub unsafe fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<P>> {
         let this = (this.as_ptr() as *const Opt);
-        return LvalueRef::bind(&(*(&raw const (*this).anon_0.val).cast_mut().cast::<P>()));
+        return LvalueRef::bind(&(*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()));
     }
 }
 impl Destructible for Opt {
@@ -198,10 +198,10 @@ impl Destructible for Opt {
         let this = (this.as_ptr() as *mut Opt);
         if (*this).has {
             <P as Destructible>::destroy(LvalueRef::bind(
-                &raw mut (*(&raw const (*this).anon_0.val).cast_mut().cast::<P>()),
+                &raw mut (*(&raw const (*this).anon_1.val).cast_mut().cast::<P>()),
             ));
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_1));
     }
 }
 #[repr(C)]

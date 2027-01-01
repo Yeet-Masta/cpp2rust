@@ -140,6 +140,7 @@ public:
   static void EmitGlobalInits(Model model, std::string &out);
 
   static void EmitDeferredImpls(std::string &out);
+  static void EmitRecursionLimit(std::string &out);
   static void EmitUndefinedRecordTraits(Model model, std::string &out);
 
   virtual bool VisitBuiltinType(clang::BuiltinType *type);
@@ -439,11 +440,8 @@ public:
   std::string ConvertVirtualDeleteCall(const clang::CXXRecordDecl *decl,
                                        std::string_view entry = "__delete");
   bool ConvertVirtualDelete(clang::CXXDeleteExpr *expr);
-  void EmitPointerConversions(const clang::CXXRecordDecl *decl);
   virtual std::string GetGenericPointer(const std::string &type) const;
-  virtual const char *GetNullPointer() const;
-  virtual std::string ConvertGenericCastResult(const std::string &result,
-                                               const std::string &type) const;
+  void EmitVirtualDestructors(const clang::CXXRecordDecl *decl);
   void EmitVTables(clang::CXXRecordDecl *decl);
 
   bool NeedsScopedDestructor(const clang::VarDecl *decl) const;
@@ -1722,6 +1720,8 @@ protected:
   bool ExprMapsValueToPointer(const clang::CallExpr *expr) const;
 
   bool RecordDerivesCopy(clang::QualType type);
+  // Whether the struct or union gets #[derive(Copy)].
+  virtual bool RecordDerivesCopyTrait(const clang::RecordDecl *decl);
 
   bool IsPassThroughRule(clang::Expr *expr);
 
@@ -2000,6 +2000,10 @@ protected:
   static std::map<std::string, std::map<std::string, const RecordTrait *>>
       declared_record_traits_;
   static std::set<std::pair<std::string, std::string>> converted_record_traits_;
+
+  // The number of records that are nested in each other as bases or members.
+  size_t GetRecordDepth(const clang::RecordDecl *decl);
+  static size_t max_record_depth_;
 
   void DeclareRecordTraits(const clang::CXXRecordDecl *decl);
 

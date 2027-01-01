@@ -1899,6 +1899,9 @@ impl<T: ByteRepr> Ptr<T> {
             PtrKind::Null => 0,
             PtrKind::Address(_) => self.offset,
             _ => {
+                if let Some((value, offset)) = self.freed_position() {
+                    return escape::address_of_freed(value, offset);
+                }
                 let (alloc, offset) = self.position();
                 let (value, offset) = alloc.in_value(offset);
                 let is_part = value.holds_objects() && offset < value.total_byte_len();
@@ -1909,6 +1912,36 @@ impl<T: ByteRepr> Ptr<T> {
                 address
             }
         }
+    }
+
+    // The Value that the pointer points into, if it was freed and a pointer to
+    // it alone can be made, and the offset in it.
+    fn freed_position(&self) -> Option<(Option<OriginalAlloc>, usize)> {
+        let elem_size = if T::VARIABLE_SIZE { 1 } else { T::byte_size() };
+        let offset = self.offset.wrapping_mul(elem_size);
+        let value = match &self.kind {
+            PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => OriginalAlloc::single(weak),
+            PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => OriginalAlloc::slice(weak),
+            PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => OriginalAlloc::slice(weak),
+            PtrKind::Field(root, field, shape) => {
+                let offset = match shape {
+                    FieldShape::Single => self.offset,
+                    _ => (*field as usize).wrapping_add(offset),
+                };
+                return (root.strong_count() == 0).then_some((None, offset));
+            }
+            PtrKind::Reinterpreted(data) => {
+                return data
+                    .alloc
+                    .is_value_freed()
+                    .then(|| match data.alloc.value() {
+                        Some(_) => (Some(data.alloc.clone()), self.offset),
+                        None => (None, self.offset),
+                    });
+            }
+            PtrKind::Nested(_) | PtrKind::Null | PtrKind::Address(_) => return None,
+        };
+        value.is_freed().then_some((Some(value), offset))
     }
 
     // The place of the pointer in the order of pointers.

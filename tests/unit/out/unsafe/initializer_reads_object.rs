@@ -84,7 +84,7 @@ pub struct R_int_ {
     pub min: i32,
     pub max: i32,
 }
-pub unsafe fn test_si1_0() {
+pub unsafe fn test_si1_1() {
     let mut p: P = unsafe { <P>::zero_init() };
     {
         (&raw mut (*&raw mut p).a).write({ 3 });
@@ -183,7 +183,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_si1_0();
+    test_si1_1();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

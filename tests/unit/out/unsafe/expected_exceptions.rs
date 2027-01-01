@@ -132,16 +132,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -1869,26 +1859,6 @@ impl std_runtime_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_runtime_error {
     unsafe fn delete_virtual(__p: *mut std_runtime_error) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -1987,7 +1957,7 @@ impl std_runtime_error {
         });
     }
 }
-pub static mut budget_51: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 100 });
+pub static mut budget_52: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 100 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2026,7 +1996,7 @@ impl Obj_1__true_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_1__true_>>) {
         let o = (o.as_ptr() as *const Obj_1__true_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_51)).prefix_dec()) < (0)) {
+        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2235,7 +2205,7 @@ impl Obj_2__true_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_2__true_>>) {
         let o = (o.as_ptr() as *const Obj_2__true_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_51)).prefix_dec()) < (0)) {
+        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2443,7 +2413,7 @@ impl Obj_1__false_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_1__false_>>) {
         let o = (o.as_ptr() as *const Obj_1__false_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_51)).prefix_dec()) < (0)) {
+        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2487,7 +2457,7 @@ impl Obj_1__false_ {
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Obj_1__false_>) {
         let o = (o.as_ptr() as *mut Obj_1__false_);
         (&raw mut (*this).v).write((*o).v);
-        if (!(false)) && ((*(*libcc2rs::LazyStatic::get(&raw mut budget_51)).prefix_dec()) < (0)) {
+        if (!(false)) && ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2665,7 +2635,7 @@ impl Obj_2__false_ {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Obj_2__false_>>) {
         let o = (o.as_ptr() as *const Obj_2__false_);
         (&raw mut (*this).v).write((*o).v);
-        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_51)).prefix_dec()) < (0)) {
+        if ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2709,7 +2679,7 @@ impl Obj_2__false_ {
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Obj_2__false_>) {
         let o = (o.as_ptr() as *mut Obj_2__false_);
         (&raw mut (*this).v).write((*o).v);
-        if (!(false)) && ((*(*libcc2rs::LazyStatic::get(&raw mut budget_51)).prefix_dec()) < (0)) {
+        if (!(false)) && ((*(*libcc2rs::LazyStatic::get(&raw mut budget_52)).prefix_dec()) < (0)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -2850,7 +2820,7 @@ impl Destructible for Obj_2__false_ {
         };
     }
 }
-pub unsafe fn show_52(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
+pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
     let x = (x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__);
     if std_expected_Obj_1__true___Obj_2__true__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
@@ -2903,7 +2873,7 @@ pub unsafe fn show_52(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true_
         };
     }
 }
-pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
+pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
     let x = (x.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__);
     if std_expected_Obj_1__false___Obj_2__true__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
@@ -2956,7 +2926,7 @@ pub unsafe fn show_53(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true
         };
     }
 }
-pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
+pub unsafe fn show_55(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
     let x = (x.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__);
     if std_expected_Obj_1__true___Obj_2__false__::to_bool(LvalueRef::bind(&raw const (*x))) {
         {
@@ -3009,7 +2979,7 @@ pub unsafe fn show_54(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false
         };
     }
 }
-pub unsafe fn run_55() {
+pub unsafe fn run_56() {
     {
         {
             {
@@ -3063,8 +3033,8 @@ pub unsafe fn run_55() {
             d,
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
-        show_52(LvalueRef::bind(&c));
-        show_52(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3077,9 +3047,9 @@ pub unsafe fn run_55() {
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
         assign!(c = b);
-        show_52(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&c));
         assign!(c = a);
-        show_52(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&c));
         assign!(c = a);
     }
     {
@@ -3097,8 +3067,8 @@ pub unsafe fn run_55() {
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
         assign!(c = RvalueRef(d));
-        show_52(LvalueRef::bind(&c));
-        show_52(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
         {
             temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_8: std_expected_Obj_1__true___Obj_2__true__ = ZeroInitialization::zero_init());
@@ -3114,7 +3084,7 @@ pub unsafe fn run_55() {
                 assign!(c = RvalueRef(__tmp_8))
             })
         };
-        show_52(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3134,14 +3104,14 @@ pub unsafe fn run_55() {
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_52(LvalueRef::bind(&c));
-        show_52(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
         std_expected_Obj_1__true___Obj_2__true__::swap(
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_52(LvalueRef::bind(&c));
-        show_52(LvalueRef::bind(&d));
+        show_53(LvalueRef::bind(&c));
+        show_53(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3153,7 +3123,7 @@ pub unsafe fn run_55() {
             c,
             std_expected_Obj_1__true___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
-        (*libcc2rs::LazyStatic::get(&raw mut budget_51)) = 0;
+        (*libcc2rs::LazyStatic::get(&raw mut budget_52)) = 0;
         match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
             assign!(c = b);
             {
@@ -3189,8 +3159,8 @@ pub unsafe fn run_55() {
             }
             _ => unreachable!(),
         };
-        (*libcc2rs::LazyStatic::get(&raw mut budget_51)) = 100;
-        show_52(LvalueRef::bind(&c));
+        (*libcc2rs::LazyStatic::get(&raw mut budget_52)) = 100;
+        show_53(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3223,7 +3193,7 @@ pub unsafe fn run_55() {
                 std_expected_Obj_1__true___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_12 ) , )
             })
         });
-        show_52(LvalueRef::bind(&r));
+        show_53(LvalueRef::bind(&r));
         object!(s, (std_expected_Obj_1__true___Obj_2__true__), |s| {
             temporary!(__tmp_13: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
             ({
@@ -3241,7 +3211,7 @@ pub unsafe fn run_55() {
                 std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_13 ) , )
             })
         });
-        show_52(LvalueRef::bind(&s));
+        show_53(LvalueRef::bind(&s));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3249,7 +3219,7 @@ pub unsafe fn run_55() {
         );
     };
 }
-pub unsafe fn run_56() {
+pub unsafe fn run_57() {
     {
         {
             {
@@ -3303,8 +3273,8 @@ pub unsafe fn run_56() {
             d,
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
-        show_53(LvalueRef::bind(&c));
-        show_53(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3317,9 +3287,9 @@ pub unsafe fn run_56() {
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
         assign!(c = b);
-        show_53(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&c));
         assign!(c = a);
-        show_53(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&c));
         assign!(c = a);
     }
     {
@@ -3337,8 +3307,8 @@ pub unsafe fn run_56() {
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&b))
         );
         assign!(c = RvalueRef(d));
-        show_53(LvalueRef::bind(&c));
-        show_53(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
         {
             temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_16: std_expected_Obj_1__false___Obj_2__true__ = ZeroInitialization::zero_init());
@@ -3354,7 +3324,7 @@ pub unsafe fn run_56() {
                 assign!(c = RvalueRef(__tmp_16))
             })
         };
-        show_53(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3374,14 +3344,14 @@ pub unsafe fn run_56() {
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_53(LvalueRef::bind(&c));
-        show_53(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
         std_expected_Obj_1__false___Obj_2__true__::swap(
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_53(LvalueRef::bind(&c));
-        show_53(LvalueRef::bind(&d));
+        show_54(LvalueRef::bind(&c));
+        show_54(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3393,7 +3363,7 @@ pub unsafe fn run_56() {
             c,
             std_expected_Obj_1__false___Obj_2__true__::constructor_3(LvalueRef::bind(&a))
         );
-        (*libcc2rs::LazyStatic::get(&raw mut budget_51)) = 0;
+        (*libcc2rs::LazyStatic::get(&raw mut budget_52)) = 0;
         match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
             assign!(c = b);
             {
@@ -3429,8 +3399,8 @@ pub unsafe fn run_56() {
             }
             _ => unreachable!(),
         };
-        (*libcc2rs::LazyStatic::get(&raw mut budget_51)) = 100;
-        show_53(LvalueRef::bind(&c));
+        (*libcc2rs::LazyStatic::get(&raw mut budget_52)) = 100;
+        show_54(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3463,7 +3433,7 @@ pub unsafe fn run_56() {
                 std_expected_Obj_1__false___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_20 ) , )
             })
         });
-        show_53(LvalueRef::bind(&r));
+        show_54(LvalueRef::bind(&r));
         object!(s, (std_expected_Obj_1__false___Obj_2__true__), |s| {
             temporary!(__tmp_21: FnPtr<fn(*mut Obj_2__true_ ,LvalueRef<Const<Obj_2__true_ >>,)> = ZeroInitialization::zero_init());
             ({
@@ -3481,7 +3451,7 @@ pub unsafe fn run_56() {
                 std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_21 ) , )
             })
         });
-        show_53(LvalueRef::bind(&s));
+        show_54(LvalueRef::bind(&s));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3489,7 +3459,7 @@ pub unsafe fn run_56() {
         );
     };
 }
-pub unsafe fn run_57() {
+pub unsafe fn run_58() {
     {
         {
             {
@@ -3543,8 +3513,8 @@ pub unsafe fn run_57() {
             d,
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&b))
         );
-        show_54(LvalueRef::bind(&c));
-        show_54(LvalueRef::bind(&d));
+        show_55(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3557,9 +3527,9 @@ pub unsafe fn run_57() {
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&a))
         );
         assign!(c = b);
-        show_54(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&c));
         assign!(c = a);
-        show_54(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&c));
         assign!(c = a);
     }
     {
@@ -3577,8 +3547,8 @@ pub unsafe fn run_57() {
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&b))
         );
         assign!(c = RvalueRef(d));
-        show_54(LvalueRef::bind(&c));
-        show_54(LvalueRef::bind(&d));
+        show_55(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&d));
         {
             temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_24: std_expected_Obj_1__true___Obj_2__false__ = ZeroInitialization::zero_init());
@@ -3594,7 +3564,7 @@ pub unsafe fn run_57() {
                 assign!(c = RvalueRef(__tmp_24))
             })
         };
-        show_54(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3614,14 +3584,14 @@ pub unsafe fn run_57() {
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_54(LvalueRef::bind(&c));
-        show_54(LvalueRef::bind(&d));
+        show_55(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&d));
         std_expected_Obj_1__true___Obj_2__false__::swap(
             LvalueRef::bind(&raw mut c),
             LvalueRef::bind(&mut d),
         );
-        show_54(LvalueRef::bind(&c));
-        show_54(LvalueRef::bind(&d));
+        show_55(LvalueRef::bind(&c));
+        show_55(LvalueRef::bind(&d));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3633,7 +3603,7 @@ pub unsafe fn run_57() {
             c,
             std_expected_Obj_1__true___Obj_2__false__::constructor_3(LvalueRef::bind(&a))
         );
-        (*libcc2rs::LazyStatic::get(&raw mut budget_51)) = 0;
+        (*libcc2rs::LazyStatic::get(&raw mut budget_52)) = 0;
         match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
             assign!(c = b);
             {
@@ -3669,8 +3639,8 @@ pub unsafe fn run_57() {
             }
             _ => unreachable!(),
         };
-        (*libcc2rs::LazyStatic::get(&raw mut budget_51)) = 100;
-        show_54(LvalueRef::bind(&c));
+        (*libcc2rs::LazyStatic::get(&raw mut budget_52)) = 100;
+        show_55(LvalueRef::bind(&c));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3703,7 +3673,7 @@ pub unsafe fn run_57() {
                 std_expected_Obj_1__true___Obj_2__false__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_28 ) , )
             })
         });
-        show_54(LvalueRef::bind(&r));
+        show_55(LvalueRef::bind(&r));
         object!(s, (std_expected_Obj_1__true___Obj_2__false__), |s| {
             temporary!(__tmp_29: FnPtr<fn(*mut Obj_2__false_ ,LvalueRef<Const<Obj_2__false_ >>,)> = ZeroInitialization::zero_init());
             ({
@@ -3722,7 +3692,7 @@ pub unsafe fn run_57() {
                 std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(&raw mut b ) , s , RvalueRef ::bind ( & mut __tmp_29 ) , )
             })
         });
-        show_54(LvalueRef::bind(&s));
+        show_55(LvalueRef::bind(&s));
     }
     {
         (*libcc2rs::cout_unsafe()).put_str(
@@ -3737,9 +3707,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    run_55();
     run_56();
     run_57();
+    run_58();
     {
         (*libcc2rs::cout_unsafe()).put_str(
             ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
@@ -3789,5 +3759,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut copy_assigns__42);
     libcc2rs::LazyStatic::get(&raw mut move_assigns__45);
     libcc2rs::LazyStatic::get(&raw mut unexpect_20);
-    libcc2rs::LazyStatic::get(&raw mut budget_51);
+    libcc2rs::LazyStatic::get(&raw mut budget_52);
 }

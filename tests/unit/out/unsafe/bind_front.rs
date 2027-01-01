@@ -152,41 +152,6 @@ pub struct std___cpp2rust_tuple_elements_0__int__int_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_,
     pub element: i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_0__int__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__int_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__int_>
-    for std___cpp2rust_tuple_elements_1__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__int__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__int__int_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__int__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__int_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int__int_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int__int_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int__int_ {}
 impl std___cpp2rust_tuple_elements_1__int_ {
     pub unsafe fn constructor_2_1(
@@ -207,21 +172,6 @@ impl std___cpp2rust_tuple_elements_1__int_ {
 pub struct std___cpp2rust_tuple_elements_1__int_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__int_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__int_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__int_ {}
 #[repr(C)]
@@ -268,43 +218,6 @@ pub struct std___cpp2rust_tuple_elements_0__S_ptr__int_ {
     pub __base: std___cpp2rust_tuple_elements_1__int_,
     pub element: *mut S,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__int_>
-    for std___cpp2rust_tuple_elements_0__S_ptr__int_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__S_ptr__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__int_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__int_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__S_ptr__int_>
-    for std___cpp2rust_tuple_elements_1__int_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__S_ptr__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__S_ptr__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__S_ptr__int_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__S_ptr__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__S_ptr__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__S_ptr__int_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__S_ptr__int_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__S_ptr__int_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__S_ptr__int_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__S_ptr__int_ {}
 impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___ {
     pub unsafe fn constructor_2_1(
@@ -328,29 +241,6 @@ impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int
 pub struct std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___ {
     pub __base: std___cpp2rust_tuple_elements_1_,
     pub element: std_unique_ptr_int__std_default_delete_int__,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1_>
-    for std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___,
-    ) -> *mut std___cpp2rust_tuple_elements_1_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___>
-    for std___cpp2rust_tuple_elements_1_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___,
-            __base
-        )
-            as *mut std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___)
-    }
 }
 impl std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___ {
     pub unsafe fn constructor_7(

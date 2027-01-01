@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -196,29 +185,6 @@ impl std_runtime_error {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_runtime_error {
@@ -416,17 +382,6 @@ impl std_error_category {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for std_error_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_error_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_error_category {
     fn delete_virtual(__p: Ptr<std_error_category>) {
         let __p = __p.clone();
@@ -512,7 +467,7 @@ impl std_error_condition {
             std_error_condition::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ generic_category_1() }).const_cast()),
+                LvalueRef::bind(({ generic_category_2() }).const_cast()),
             )
         });
     }
@@ -545,7 +500,7 @@ impl Default for std_error_condition {
         {
             std_error_condition {
                 value_: 0,
-                category_: (({ generic_category_1() }).const_cast()),
+                category_: (({ generic_category_2() }).const_cast()),
             }
         }
     }
@@ -591,7 +546,7 @@ impl std_error_code {
             std_error_code::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ system_category_2() }).const_cast()),
+                LvalueRef::bind(({ system_category_3() }).const_cast()),
             )
         });
     }
@@ -633,12 +588,12 @@ impl Default for std_error_code {
         {
             std_error_code {
                 value_: 0,
-                category_: (({ system_category_2() }).const_cast()),
+                category_: (({ system_category_3() }).const_cast()),
             }
         }
     }
 }
-pub fn operator_eq_3(
+pub fn operator_eq_4(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -696,7 +651,7 @@ impl std_error_category {
                         })
                     ))
                 );
-                operator_eq_3(
+                operator_eq_4(
                     LvalueRef::bind(__tmp_0.as_pointer()),
                     LvalueRef::bind((condition).clone()),
                 )
@@ -810,32 +765,6 @@ impl std___cpp2rust_generic_category {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_generic_category {
-    fn upcast(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_generic_category> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_generic_category> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
-                std___cpp2rust_generic_category,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___cpp2rust_generic_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_generic_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std___cpp2rust_generic_category {
@@ -977,32 +906,6 @@ impl std___cpp2rust_system_category {
         )
     }
 }
-impl Upcast<std_error_category> for std___cpp2rust_system_category {
-    fn upcast(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<std_error_category> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_system_category> for std_error_category {
-    fn downcast(__p: Ptr<std_error_category>) -> Ptr<std___cpp2rust_system_category> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
-                std___cpp2rust_system_category,
-                __base
-            ))
-        })
-    }
-}
-impl Polymorphic for std___cpp2rust_system_category {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_system_category>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_system_category {
     fn delete_virtual(__p: Ptr<std___cpp2rust_system_category>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -1043,7 +946,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 __v.as_pointer(),
                 code,
-                LvalueRef::bind(({ generic_category_1() }).const_cast()),
+                LvalueRef::bind(({ generic_category_2() }).const_cast()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -1054,13 +957,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub fn generic_category_1() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_4.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_4.with(|v| v.as_pointer()), __base));
-}
-pub fn system_category_2() -> LvalueRef<Const<std_error_category>> {
+pub fn generic_category_2() -> LvalueRef<Const<std_error_category>> {
     let _ = category_5.with(|_| ());
     return LvalueRef::bind(field_ptr!(category_5.with(|v| v.as_pointer()), __base));
+}
+pub fn system_category_3() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_6.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_6.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1124,42 +1027,6 @@ impl std_system_error {
             ))
         },
     };
-}
-impl Upcast<std_runtime_error> for std_system_error {
-    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_system_error> for std_runtime_error {
-    fn downcast(__p: Ptr<std_runtime_error>) -> Ptr<std_system_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_system_error {
-    fn upcast(__p: Ptr<std_system_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_system_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_system_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_system_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_system_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
 }
 impl std_system_error {
     fn delete_virtual(__p: Ptr<std_system_error>) {
@@ -1399,27 +1266,11 @@ impl std_system_error {
     }
 }
 libcc2rs::shared_static!(
-    static category_4: Value<std___cpp2rust_generic_category> = {
+    static category_5: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std___cpp2rust_generic_category::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_4.with(Value::clone).as_pointer(),
-            ))
-        });
-        __static
-    };
-);
-libcc2rs::shared_static!(
-    static category_5: Value<std___cpp2rust_system_category> = {
-        let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
-            let __v: Value<std___cpp2rust_system_category> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std___cpp2rust_system_category::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -1430,7 +1281,23 @@ libcc2rs::shared_static!(
         __static
     };
 );
-pub fn __cpp2rust_check_thread_6(mut error: i32) {
+libcc2rs::shared_static!(
+    static category_6: Value<std___cpp2rust_system_category> = {
+        let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
+            let __v: Value<std___cpp2rust_system_category> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std___cpp2rust_system_category::constructor_1(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                category_6.with(Value::clone).as_pointer(),
+            ))
+        });
+        __static
+    };
+);
+pub fn __cpp2rust_check_thread_7(mut error: i32) {
     if (error != 0) {
         ::libcc2rs::throw(
             {
@@ -1438,7 +1305,7 @@ pub fn __cpp2rust_check_thread_6(mut error: i32) {
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
-                    LvalueRef::bind(({ generic_category_1() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_2() }).const_cast()),
                 );
                 __p
             },
@@ -1571,17 +1438,6 @@ impl std___cpp2rust_thread_main {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_thread_main {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___cpp2rust_thread_main>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_thread_main {
     fn delete_virtual(__p: Ptr<std___cpp2rust_thread_main>) {
         let __p = __p.clone();
@@ -1678,39 +1534,6 @@ impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_1
         ))
     }
 }
-impl Upcast<std___cpp2rust_thread_main>
-    for std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__>,
-    ) -> Ptr<std___cpp2rust_thread_main> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__>
-    for std___cpp2rust_thread_main
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_thread_main>,
-    ) -> Ptr<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__>(offset_of_field!(std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__, __base)))
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__
-{
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__ {
     fn delete_virtual(
         __p: Ptr<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__>,
@@ -1777,7 +1600,7 @@ impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_1
         ({ __invoke_0(RvalueRef::bind(field_ptr!(this, f_))) });
     }
 }
-pub fn __cpp2rust_run_thread_7(mut main: AnyPtr) -> AnyPtr {
+pub fn __cpp2rust_run_thread_8(mut main: AnyPtr) -> AnyPtr {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(main .reinterpret_cast::<std___cpp2rust_thread_main>() ));
     ({
         std___cpp2rust_thread_main::run_virtual(LvalueRef::bind(
@@ -1795,30 +1618,30 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         ({
-            __cpp2rust_check_thread_6 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_7) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
+            __cpp2rust_check_thread_7 ( libcc2rs::c_pthread_create((( field_ptr!(field_ptr!(this , id_) , thread_) ) ), (Ptr::<PthreadAttr>::null() ), (FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_8) ), ((( { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) } ) ).to_any() )) , )
         });
         ({
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
         });
     }
 }
-pub fn operator_eq_8(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub fn operator_eq_9(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return (a.thread_ == b.thread_);
 }
-pub fn operator_ne_9(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return !({ operator_eq_8(a, b) });
+pub fn operator_ne_10(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return !({ operator_eq_9(a, b) });
 }
-pub fn operator_lt_10(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub fn operator_lt_11(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return (a.thread_ < b.thread_);
 }
-pub fn operator_gt_11(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return ({ operator_lt_10(b, a) });
+pub fn operator_gt_12(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return ({ operator_lt_11(b, a) });
 }
-pub fn operator_le_12(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return !({ operator_lt_10(b, a) });
+pub fn operator_le_13(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return !({ operator_lt_11(b, a) });
 }
-pub fn operator_ge_13(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return !({ operator_lt_10(a, b) });
+pub fn operator_ge_14(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return !({ operator_lt_11(a, b) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1875,12 +1698,12 @@ impl std_thread {
     }
     pub fn joinable(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !({ operator_eq_8(field!(this, id_).read(), <std_thread_id>::default()) });
+        return !({ operator_eq_9(field!(this, id_).read(), <std_thread_id>::default()) });
     }
     pub fn join(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({
-            __cpp2rust_check_thread_6(
+            __cpp2rust_check_thread_7(
                 if ({ std_thread::joinable(LvalueRef::bind(this.clone())) }) {
                     libcc2rs::c_pthread_join(
                         (field!(field!(this, id_), thread_).read()),
@@ -1897,7 +1720,7 @@ impl std_thread {
     pub fn detach(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         ({
-            __cpp2rust_check_thread_6(
+            __cpp2rust_check_thread_7(
                 if ({ std_thread::joinable(LvalueRef::bind(this.clone())) }) {
                     libcc2rs::c_pthread_detach((field!(field!(this, id_), thread_).read()))
                 } else {
@@ -2000,17 +1823,6 @@ impl B {
         __f(this)
     }
 }
-impl Polymorphic for B {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<B>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl B {
     fn delete_virtual(__p: Ptr<B>) {
         let __p = __p.clone();
@@ -2102,27 +1914,6 @@ impl D {
         B::n_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
-impl Polymorphic for D {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<D>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl D {
@@ -2236,33 +2027,33 @@ pub struct R {
     #[offset(8)]
     pub k: i32,
 }
-pub fn f_14(mut a: i32, s: LvalueRef<Const<Vec<i8>>>) -> i32 {
+pub fn f_15(mut a: i32, s: LvalueRef<Const<Vec<i8>>>) -> i32 {
     let s = s.const_cast();
-    b_15_guard.init(||  { let __static: Ptr< B >  = { let __tmp_6 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_6.init({ temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), a , ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new({let mut r = ({ ((*s.upgrade().deref()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"!" ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} )))) ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_6.as_value().as_pointer())) })); __tmp_6.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = b_15.with(|_| ()); });
-    return ({ B::n_virtual(LvalueRef::bind((b_15.with(Ptr::clone)).clone())) });
+    b_16_guard.init(||  { let __static: Ptr< B >  = { let __tmp_6 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_6.init({ temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), a , ParameterObject::bind(temporary!(__tmp_7 = Rc::new(RefCell::new({let mut r = ({ ((*s.upgrade().deref()) ).clone() }); r.pop(); (Ptr::<i8 >::from_string_literal(b"!" ) ).with_c_str(|__s| r.extend_from_slice(__s)); r.push(0); r} )))) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_6.as_value().as_pointer())) })); __tmp_6.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = b_16.with(|_| ()); });
+    return ({ B::n_virtual(LvalueRef::bind((b_16.with(Ptr::clone)).clone())) });
 }
 libcc2rs::shared_static!(
-    static b_15: Ptr<B> = libcc2rs::take_static_value();
+    static b_16: Ptr<B> = libcc2rs::take_static_value();
 );
-static b_15_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub fn g_16(mut a: i32) -> i32 {
-    r_17_guard.init(||  { let __static: Value<R >  = { let __tmp_8 = libcc2rs::StaticTemporary::<Value<D >>::new(); Rc::new(RefCell::new(R { r : field_ptr!({ __tmp_8.init({ temporary!(__tmp_9: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), a , ParameterObject::bind(temporary!(__tmp_9 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"agg" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_8.as_value().as_pointer())) })); __tmp_8.as_value().as_pointer() } , __base) , k : ( a * 2 ) , } )) } ; libcc2rs::put_static_value(__static); let _ = r_17.with(|_| ()); });
+static b_16_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub fn g_17(mut a: i32) -> i32 {
+    r_18_guard.init(||  { let __static: Value<R >  = { let __tmp_8 = libcc2rs::StaticTemporary::<Value<D >>::new(); Rc::new(RefCell::new(R { r : field_ptr!({ __tmp_8.init({ temporary!(__tmp_9: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), a , ParameterObject::bind(temporary!(__tmp_9 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"agg" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_exit_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_8.as_value().as_pointer())) })); __tmp_8.as_value().as_pointer() } , __base) , k : ( a * 2 ) , } )) } ; libcc2rs::put_static_value(__static); let _ = r_18.with(|_| ()); });
     return ({
         ({
             B::n_virtual(LvalueRef::bind(
-                ({ (*r_17.with(Value::clone).borrow()).r.clone() }).clone(),
+                ({ (*r_18.with(Value::clone).borrow()).r.clone() }).clone(),
             ))
         })
-    } + { { (*r_17.with(Value::clone).borrow()).k } });
+    } + { { (*r_18.with(Value::clone).borrow()).k } });
 }
 libcc2rs::shared_static!(
-    static r_17: Value<R> = libcc2rs::take_static_value();
+    static r_18: Value<R> = libcc2rs::take_static_value();
 );
-static r_17_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub fn h_18(mut a: i32) -> i32 {
-    x_19_guard.init(|| {
+static r_18_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub fn h_19(mut a: i32) -> i32 {
+    x_20_guard.init(|| {
         let __static: Ptr<i32> = {
             let __tmp_10 = libcc2rs::StaticTemporary::<Value<i32>>::new();
             {
@@ -2271,9 +2062,9 @@ pub fn h_18(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        let _ = x_19.with(|_| ());
+        let _ = x_20.with(|_| ());
     });
-    y_20_guard.init(|| {
+    y_21_guard.init(|| {
         let __static: Ptr<i32> = {
             let __tmp_11 = libcc2rs::StaticTemporary::<Value<i32>>::new();
             {
@@ -2282,21 +2073,21 @@ pub fn h_18(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        let _ = y_20.with(|_| ());
+        let _ = y_21.with(|_| ());
     });
-    y_20.with(Ptr::clone).with_mut(|__v| __v.postfix_inc());
-    return ({ ((x_19.with(Ptr::clone).read()) * 100) } + { (y_20.with(Ptr::clone).read()) });
+    y_21.with(Ptr::clone).with_mut(|__v| __v.postfix_inc());
+    return ({ ((x_20.with(Ptr::clone).read()) * 100) } + { (y_21.with(Ptr::clone).read()) });
 }
 libcc2rs::shared_static!(
-    static x_19: Ptr<i32> = libcc2rs::take_static_value();
+    static x_20: Ptr<i32> = libcc2rs::take_static_value();
 );
-static x_19_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static x_20_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 libcc2rs::shared_static!(
-    static y_20: Ptr<i32> = libcc2rs::take_static_value();
+    static y_21: Ptr<i32> = libcc2rs::take_static_value();
 );
-static y_20_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub fn arr_21(mut a: i32) -> i32 {
-    x_22_guard.init(|| {
+static y_21_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub fn arr_22(mut a: i32) -> i32 {
+    x_23_guard.init(|| {
         let __static: Ptr<i32> = {
             let __tmp_12 = libcc2rs::StaticTemporary::<Value<Box<[i32]>>>::new();
             {
@@ -2309,29 +2100,29 @@ pub fn arr_21(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        let _ = x_22.with(|_| ());
+        let _ = x_23.with(|_| ());
     });
-    return (((elem!(x_22.with(Ptr::clone), 0).read())
-        + ((elem!(x_22.with(Ptr::clone), 1).read()) * 10))
-        + ((elem!(x_22.with(Ptr::clone), 2).read()) * 100));
+    return (((elem!(x_23.with(Ptr::clone), 0).read())
+        + ((elem!(x_23.with(Ptr::clone), 1).read()) * 10))
+        + ((elem!(x_23.with(Ptr::clone), 2).read()) * 100));
 }
 libcc2rs::shared_static!(
-    static x_22: Ptr<i32> = libcc2rs::take_static_value();
+    static x_23: Ptr<i32> = libcc2rs::take_static_value();
 );
-static x_22_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub fn t_23(mut a: i32) -> i32 {
-    b_24_guard.with(|__guard| __guard.init(||  { let __static: Ptr< B >  = { let __tmp_13 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_13.init({ temporary!(__tmp_14: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), a , ParameterObject::bind(temporary!(__tmp_14 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"tl" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_thread_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_13.as_value().as_pointer())) })); __tmp_13.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = b_24.with(|_| ()); }));
-    return ({ B::n_virtual(LvalueRef::bind((b_24.with(Ptr::clone)).clone())) });
+static x_23_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub fn t_24(mut a: i32) -> i32 {
+    b_25_guard.with(|__guard| __guard.init(||  { let __static: Ptr< B >  = { let __tmp_13 = libcc2rs::StaticTemporary::<Value<D >>::new(); field_ptr!({ __tmp_13.init({ temporary!(__tmp_14: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Rc::new(RefCell::new({ let __v: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); D::constructor_1(__v.as_pointer(), a , ParameterObject::bind(temporary!(__tmp_14 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"tl" ) ).to_c_bytes(); __bytes.push(0); __bytes} )))) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) } );libcc2rs::register_thread_handler(Box::new(move ||  { Destructible::destroy(ReferenceBinding::bind_lvalue(__tmp_13.as_value().as_pointer())) })); __tmp_13.as_value().as_pointer() } , __base) } ; libcc2rs::put_static_value(__static); let _ = b_25.with(|_| ()); }));
+    return ({ B::n_virtual(LvalueRef::bind((b_25.with(Ptr::clone)).clone())) });
 }
 libcc2rs::thread_static!(
-    static b_24: Ptr<B> = libcc2rs::take_static_value();
+    static b_25: Ptr<B> = libcc2rs::take_static_value();
 );
 thread_local!(
-    static b_24_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+    static b_25_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 );
-pub fn name_25(mut i: i32) -> LvalueRef<Const<Vec<i8>>> {
-    n_26_guard.init(|| {
+pub fn name_26(mut i: i32) -> LvalueRef<Const<Vec<i8>>> {
+    n_27_guard.init(|| {
         let __static: Ptr<Vec<i8>> = {
             let __tmp_15 = libcc2rs::StaticTemporary::<Value<Vec<i8>>>::new();
             {
@@ -2357,14 +2148,14 @@ pub fn name_25(mut i: i32) -> LvalueRef<Const<Vec<i8>>> {
             }
         };
         libcc2rs::put_static_value(__static);
-        let _ = n_26.with(|_| ());
+        let _ = n_27.with(|_| ());
     });
-    return LvalueRef::bind((n_26.with(Ptr::clone)).clone());
+    return LvalueRef::bind((n_27.with(Ptr::clone)).clone());
 }
 libcc2rs::shared_static!(
-    static n_26: Ptr<Vec<i8>> = libcc2rs::take_static_value();
+    static n_27: Ptr<Vec<i8>> = libcc2rs::take_static_value();
 );
-static n_26_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static n_27_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -2381,7 +2172,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                f_14(-1_i32, LvalueRef::bind(__tmp_16.as_pointer()))
+                f_15(-1_i32, LvalueRef::bind(__tmp_16.as_pointer()))
             })
         };
         ::libcc2rs::Flow::Next
@@ -2412,7 +2203,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                f_14(5, LvalueRef::bind(__tmp_17.as_pointer()))
+                f_15(5, LvalueRef::bind(__tmp_17.as_pointer()))
             })
         )
     };
@@ -2428,20 +2219,20 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                f_14(7, LvalueRef::bind(__tmp_18.as_pointer()))
+                f_15(7, LvalueRef::bind(__tmp_18.as_pointer()))
             })
         )
     };
-    printf!(b"%d\n", ({ g_16(4,) }));
-    printf!(b"%d\n", ({ g_16(9,) }));
-    printf!(b"%d\n", ({ h_18(2,) }));
-    printf!(b"%d\n", ({ h_18(3,) }));
-    printf!(b"%d\n", ({ arr_21(1,) }));
-    printf!(b"%d\n", ({ arr_21(5,) }));
+    printf!(b"%d\n", ({ g_17(4,) }));
+    printf!(b"%d\n", ({ g_17(9,) }));
+    printf!(b"%d\n", ({ h_19(2,) }));
+    printf!(b"%d\n", ({ h_19(3,) }));
+    printf!(b"%d\n", ({ arr_22(1,) }));
+    printf!(b"%d\n", ({ arr_22(5,) }));
     printf!(
         b"%s %s\n",
-        (({ name_25(4,) }).const_cast().decay()),
-        (({ name_25(6,) }).const_cast().decay())
+        (({ name_26(4,) }).const_cast().decay()),
+        (({ name_26(6,) }).const_cast().decay())
     );
     {
         temporary!(__tmp_20: Value<FnPtr<fn()> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2454,8 +2245,8 @@ fn main_0() -> i32 {
                     RvalueRef::bind(temporary!(
                         __tmp_20 = Rc::new(RefCell::new(FnPtr::<fn()>::new(|| {
                             {
-                                printf!(b"%d\n", ({ t_23(3,) }));
-                                printf!(b"%d\n", ({ t_23(8,) }));
+                                printf!(b"%d\n", ({ t_24(3,) }));
+                                printf!(b"%d\n", ({ t_24(8,) }));
                             }
                         })))
                     ))

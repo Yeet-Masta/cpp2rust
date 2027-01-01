@@ -48,16 +48,6 @@ pub struct B {
     #[offset(40)]
     pub b: i32,
 }
-impl Upcast<A> for B {
-    fn upcast(__p: Ptr<B>) -> Ptr<A> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<B> for A {
-    fn downcast(__p: Ptr<A>) -> Ptr<B> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<B>(offset_of_field!(B, __base)))
-    }
-}
 impl B {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
         {
@@ -103,29 +93,6 @@ pub struct C {
     #[offset(44)]
     pub a: i32,
 }
-impl Upcast<B> for C {
-    fn upcast(__p: Ptr<C>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<C> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<C> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<C>(offset_of_field!(C, __base)))
-    }
-}
-impl Upcast<A> for C {
-    fn upcast(__p: Ptr<C>) -> Ptr<A> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<C> for A {
-    fn downcast(__p: Ptr<A>) -> Ptr<C> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<B>(offset_of_field!(B, __base))
-                .derived_ptr::<C>(offset_of_field!(C, __base))
-        })
-    }
-}
 impl C {
     pub fn constructor_1(this: Ptr<Self>) {
         B::constructor_1(field_ptr!(this, __base), 7);
@@ -168,16 +135,6 @@ pub struct Q {
     #[offset(8)]
     pub z: i32,
 }
-impl Upcast<P> for Q {
-    fn upcast(__p: Ptr<Q>) -> Ptr<P> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Q> for P {
-    fn downcast(__p: Ptr<P>) -> Ptr<Q> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base)))
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -191,16 +148,6 @@ pub struct Q2 {
     pub z: i32,
     #[offset(12)]
     pub w: i32,
-}
-impl Upcast<P> for Q2 {
-    fn upcast(__p: Ptr<Q2>) -> Ptr<P> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Q2> for P {
-    fn downcast(__p: Ptr<P>) -> Ptr<Q2> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Q2>(offset_of_field!(Q2, __base)))
-    }
 }
 impl Q2 {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -236,20 +183,10 @@ pub struct F {
     #[offset(0)]
     pub v: i32,
 }
-impl Upcast<Empty> for F {
-    fn upcast(__p: Ptr<F>) -> Ptr<Empty> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<F> for Empty {
-    fn downcast(__p: Ptr<Empty>) -> Ptr<F> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<F>(offset_of_field!(F, __base)))
-    }
-}
-pub fn up_0(mut c: Ptr<C>) -> Ptr<A> {
+pub fn up_1(mut c: Ptr<C>) -> Ptr<A> {
     return (c).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
 }
-pub fn sum_1(mut p: Ptr<P>) -> i32 {
+pub fn sum_2(mut p: Ptr<P>) -> i32 {
     return if !(p).is_null() {
         ({ field!(p, x).read() } + { field!(p, y).read() })
     } else {
@@ -306,16 +243,6 @@ pub struct Der_int_ {
     #[byte_size(4)]
     pub __base: Base_int_,
 }
-impl Upcast<Base_int_> for Der_int_ {
-    fn upcast(__p: Ptr<Der_int_>) -> Ptr<Base_int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Der_int_> for Base_int_ {
-    fn downcast(__p: Ptr<Base_int_>) -> Ptr<Der_int_> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Der_int_>(offset_of_field!(Der_int_, __base)))
-    }
-}
 impl Der_int_ {
     pub fn thrice(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -332,18 +259,6 @@ pub struct Der_double_ {
     #[offset(0)]
     #[byte_size(8)]
     pub __base: Base_double_,
-}
-impl Upcast<Base_double_> for Der_double_ {
-    fn upcast(__p: Ptr<Der_double_>) -> Ptr<Base_double_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Der_double_> for Base_double_ {
-    fn downcast(__p: Ptr<Base_double_>) -> Ptr<Der_double_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<Der_double_>(offset_of_field!(Der_double_, __base))
-        })
-    }
 }
 impl Der_double_ {
     pub fn thrice(this: LvalueRef<Self>) -> f64 {
@@ -370,7 +285,7 @@ fn main_0() -> i32 {
         }),
         (field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay())
     );
-    let mut a: Ptr<A> = ({ up_0((c.as_pointer())) });
+    let mut a: Ptr<A> = ({ up_1((c.as_pointer())) });
     field!(a, a).write(9);
     {
         let __s = (Ptr::<i8>::from_string_literal(b"!")).to_c_bytes();
@@ -389,7 +304,7 @@ fn main_0() -> i32 {
         )
         .read()
     );
-    let mut n: Ptr<A> = ({ up_0(Ptr::<C>::null()) });
+    let mut n: Ptr<A> = ({ up_1(Ptr::<C>::null()) });
     printf!(b"%d\n", (((n).is_null()) as i32));
     let q: Value<Q> = Rc::new(RefCell::new(Q {
         __base: P { x: 1, y: 2 },
@@ -408,7 +323,7 @@ fn main_0() -> i32 {
         b"%d %d %d %d\n",
         ({ { (*q.borrow()).__base }.x } + { (*q.borrow()).z }),
         ({ { (*r.borrow()).__base }.y } + { (*r.borrow()).z }),
-        ({ sum_1((field_ptr!(q.as_pointer(), __base)),) }),
+        ({ sum_2((field_ptr!(q.as_pointer(), __base)),) }),
         (({ { (*t.borrow()).__base }.x } + { (*t.borrow()).z }) + { (*t.borrow()).w })
     );
     let arr: Value<Box<[Q]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -452,7 +367,7 @@ fn main_0() -> i32 {
     field!(pp, y).write(3);
     printf!(
         b"%d %d\n",
-        ({ sum_1((pp).clone(),) }),
+        ({ sum_2((pp).clone(),) }),
         field!(
             (pp).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base))),
             z

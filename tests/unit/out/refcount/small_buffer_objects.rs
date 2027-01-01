@@ -51,17 +51,6 @@ impl Shape {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Shape {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Shape>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Shape {
     fn delete_virtual(__p: Ptr<Shape>) {
         let __p = __p.clone();
@@ -166,27 +155,6 @@ impl Sq {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<Shape> for Sq {
-    fn upcast(__p: Ptr<Sq>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Sq> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Sq> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Sq>(offset_of_field!(Sq, __base)))
-    }
-}
-impl Polymorphic for Sq {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Sq>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Sq {
@@ -306,27 +274,6 @@ impl Named {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<Shape> for Named {
-    fn upcast(__p: Ptr<Named>) -> Ptr<Shape> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Named> for Shape {
-    fn downcast(__p: Ptr<Shape>) -> Ptr<Named> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Named>(offset_of_field!(Named, __base)))
-    }
-}
-impl Polymorphic for Named {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Named>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Named {
@@ -539,7 +486,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_84_26_()
     -> Ptr<Fn_std_basic_string_char___int___Ops> {
-        return (o_0.with(|v| v.as_pointer()));
+        return (o_2.with(|v| v.as_pointer()));
     }
 }
 impl Destructible for Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ {
@@ -630,10 +577,10 @@ impl Fn_int__int__ {
         });
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_92_15_() -> Ptr<Fn_int__int___Ops> {
-        return (o_1.with(|v| v.as_pointer()));
+        return (o_3.with(|v| v.as_pointer()));
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_93_15_() -> Ptr<Fn_int__int___Ops> {
-        return (o_2.with(|v| v.as_pointer()));
+        return (o_4.with(|v| v.as_pointer()));
     }
 }
 impl Destructible for Fn_int__int__ {
@@ -647,7 +594,7 @@ impl Destructible for Fn_int__int__ {
     }
 }
 libcc2rs::shared_static!(
-    static o_0: Value<Fn_std_basic_string_char___int___Ops> =
+    static o_2: Value<Fn_std_basic_string_char___int___Ops> =
         Rc::new(RefCell::new(Fn_std_basic_string_char___int___Ops {
             call: FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
                 |__return: Ptr<Vec<i8>>, mut p: AnyPtr, mut a: i32| {
@@ -683,7 +630,7 @@ libcc2rs::shared_static!(
         }));
 );
 libcc2rs::shared_static!(
-    static o_1: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
+    static o_3: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return ({
@@ -717,7 +664,7 @@ libcc2rs::shared_static!(
     }));
 );
 libcc2rs::shared_static!(
-    static o_2: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
+    static o_4: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return ({
@@ -1072,7 +1019,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Fn_int__int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-pub struct anon_3 {}
+pub struct anon_1 {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1088,10 +1035,10 @@ impl std_aligned_storage_48__16__type {
     pub fn __data(this: Ptr<Self>) -> Ptr<u8> {
         this.reinterpret_cast()
     }
-    pub fn __align(this: Ptr<Self>) -> Ptr<anon_3> {
+    pub fn __align(this: Ptr<Self>) -> Ptr<anon_1> {
         this.reinterpret_cast()
     }
 }
 libcc2rs::foreign_struct!(std_aligned_storage_48__16__type);
-libcc2rs::foreign_struct!(anon_3);
+libcc2rs::foreign_struct!(anon_1);
 pub fn __cpp2rust_init_globals() {}

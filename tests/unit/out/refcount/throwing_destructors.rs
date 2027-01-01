@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -157,29 +146,6 @@ impl std_runtime_error {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_runtime_error {
@@ -383,16 +349,6 @@ pub struct Der {
     #[byte_size(8)]
     pub c: Q,
 }
-impl Upcast<Th> for Der {
-    fn upcast(__p: Ptr<Der>) -> Ptr<Th> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Der> for Th {
-    fn downcast(__p: Ptr<Th>) -> Ptr<Der> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Der>(offset_of_field!(Der, __base)))
-    }
-}
 impl Der {
     pub fn constructor_1(this: Ptr<Self>) {
         Th::constructor_1(field_ptr!(this, __base));
@@ -479,8 +435,8 @@ pub struct Arr {
 }
 impl Arr {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, i).write(left_0.with(|rc| *rc.borrow()));
-        if ((*left_0.with(Value::clone).borrow_mut()).postfix_inc() == 2) {
+        field!(this, i).write(left_1.with(|rc| *rc.borrow()));
+        if ((*left_1.with(Value::clone).borrow_mut()).postfix_inc() == 2) {
             ::libcc2rs::throw(Ptr::alloc(7), "int", [("i", |__p| Box::new(__p))]);
         }
     }
@@ -493,7 +449,7 @@ impl Destructible for Arr {
     }
 }
 libcc2rs::shared_static!(
-    pub static left_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static left_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -581,7 +537,7 @@ fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    left_0.with(|rc| *rc.borrow_mut() = 0);
+    left_1.with(|rc| *rc.borrow_mut() = 0);
     match ::libcc2rs::catch::<()>(&["i"], || {
         let mut p: Ptr<Arr> = {
             let __n = (5_usize) as usize;
@@ -666,5 +622,5 @@ fn main_0() -> i32 {
     0
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = left_0.with(|_| ());
+    let _ = left_1.with(|_| ());
 }

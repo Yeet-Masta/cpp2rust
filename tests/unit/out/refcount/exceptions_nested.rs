@@ -53,17 +53,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -145,17 +134,6 @@ impl std_nested_exception {
             Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         },
     };
-}
-impl Polymorphic for std_nested_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_nested_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
 }
 impl std_nested_exception {
     fn delete_virtual(__p: Ptr<std_nested_exception>) {
@@ -343,63 +321,6 @@ impl std___with_nested_std_logic_error_ {
             },
         };
 }
-impl Upcast<std_logic_error> for std___with_nested_std_logic_error_ {
-    fn upcast(__p: Ptr<std___with_nested_std_logic_error_>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___with_nested_std_logic_error_> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std___with_nested_std_logic_error_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___with_nested_std_logic_error_>(offset_of_field!(
-                std___with_nested_std_logic_error_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std_exception> for std___with_nested_std_logic_error_ {
-    fn upcast(__p: Ptr<std___with_nested_std_logic_error_>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___with_nested_std_logic_error_> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std___with_nested_std_logic_error_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std___with_nested_std_logic_error_>(offset_of_field!(
-                    std___with_nested_std_logic_error_,
-                    __base
-                ))
-        })
-    }
-}
-impl Upcast<std_nested_exception> for std___with_nested_std_logic_error_ {
-    fn upcast(__p: Ptr<std___with_nested_std_logic_error_>) -> Ptr<std_nested_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<std___with_nested_std_logic_error_> for std_nested_exception {
-    fn downcast(__p: Ptr<std_nested_exception>) -> Ptr<std___with_nested_std_logic_error_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___with_nested_std_logic_error_>(offset_of_field!(
-                std___with_nested_std_logic_error_,
-                __base_1
-            ))
-        })
-    }
-}
-impl Polymorphic for std___with_nested_std_logic_error_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___with_nested_std_logic_error_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___with_nested_std_logic_error_ {
     fn delete_virtual(__p: Ptr<std___with_nested_std_logic_error_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
@@ -553,47 +474,6 @@ impl std___with_nested_Plain_ {
         },
     };
 }
-impl Upcast<Plain> for std___with_nested_Plain_ {
-    fn upcast(__p: Ptr<std___with_nested_Plain_>) -> Ptr<Plain> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___with_nested_Plain_> for Plain {
-    fn downcast(__p: Ptr<Plain>) -> Ptr<std___with_nested_Plain_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___with_nested_Plain_>(offset_of_field!(
-                std___with_nested_Plain_,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<std_nested_exception> for std___with_nested_Plain_ {
-    fn upcast(__p: Ptr<std___with_nested_Plain_>) -> Ptr<std_nested_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<std___with_nested_Plain_> for std_nested_exception {
-    fn downcast(__p: Ptr<std_nested_exception>) -> Ptr<std___with_nested_Plain_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___with_nested_Plain_>(offset_of_field!(
-                std___with_nested_Plain_,
-                __base_1
-            ))
-        })
-    }
-}
-impl Polymorphic for std___with_nested_Plain_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std___with_nested_Plain_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base_1));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std___with_nested_Plain_ {
     fn delete_virtual(__p: Ptr<std___with_nested_Plain_>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base_1));
@@ -656,7 +536,7 @@ impl std___with_nested_Plain_ {
             .write(VPtr::new(&std___with_nested_Plain_::__VTABLE_0));
     }
 }
-pub fn __throw_nested_0(object: RvalueRef<std_logic_error>, _a1: TrueType) {
+pub fn __throw_nested_1(object: RvalueRef<std_logic_error>, _a1: TrueType) {
     let object = object.as_pointer();
     let _a1: Value<TrueType> = Rc::new(RefCell::new(_a1));
     ::libcc2rs::throw(
@@ -684,7 +564,7 @@ pub fn __throw_nested_0(object: RvalueRef<std_logic_error>, _a1: TrueType) {
         ],
     );
 }
-pub fn __throw_nested_1(object: RvalueRef<Plain>, _a1: TrueType) {
+pub fn __throw_nested_2(object: RvalueRef<Plain>, _a1: TrueType) {
     let object = object.as_pointer();
     let _a1: Value<TrueType> = Rc::new(RefCell::new(_a1));
     ::libcc2rs::throw(
@@ -705,15 +585,15 @@ pub fn __throw_nested_1(object: RvalueRef<Plain>, _a1: TrueType) {
         ],
     );
 }
-pub fn throw_with_nested_2(object: RvalueRef<std_logic_error>) {
-    let object = object.as_pointer();
-    ({ __throw_nested_0(RvalueRef::bind((object).clone()), TrueType) });
-}
-pub fn throw_with_nested_3(object: RvalueRef<Plain>) {
+pub fn throw_with_nested_3(object: RvalueRef<std_logic_error>) {
     let object = object.as_pointer();
     ({ __throw_nested_1(RvalueRef::bind((object).clone()), TrueType) });
 }
-pub fn __rethrow_nested_4(object: LvalueRef<Const<std_exception>>, _a1: TrueType) {
+pub fn throw_with_nested_4(object: RvalueRef<Plain>) {
+    let object = object.as_pointer();
+    ({ __throw_nested_2(RvalueRef::bind((object).clone()), TrueType) });
+}
+pub fn __rethrow_nested_5(object: LvalueRef<Const<std_exception>>, _a1: TrueType) {
     let object = object.const_cast();
     let _a1: Value<TrueType> = Rc::new(RefCell::new(_a1));
     let mut nested: Ptr<std_nested_exception> = {
@@ -747,9 +627,9 @@ pub fn __rethrow_nested_4(object: LvalueRef<Const<std_exception>>, _a1: TrueType
         ({ std_nested_exception::rethrow_nested(LvalueRef::bind((nested).clone())) });
     }
 }
-pub fn rethrow_if_nested_5(object: LvalueRef<Const<std_exception>>) {
+pub fn rethrow_if_nested_6(object: LvalueRef<Const<std_exception>>) {
     let object = object.const_cast();
-    ({ __rethrow_nested_4(LvalueRef::bind((object).clone()), TrueType) });
+    ({ __rethrow_nested_5(LvalueRef::bind((object).clone()), TrueType) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -807,29 +687,6 @@ impl std_logic_error {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_logic_error {
-    fn upcast(__p: Ptr<std_logic_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_logic_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_logic_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_logic_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_logic_error {
@@ -995,42 +852,6 @@ impl std_domain_error {
         },
     };
 }
-impl Upcast<std_logic_error> for std_domain_error {
-    fn upcast(__p: Ptr<std_domain_error>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_domain_error> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_domain_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_domain_error>(offset_of_field!(std_domain_error, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_domain_error {
-    fn upcast(__p: Ptr<std_domain_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_domain_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_domain_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_domain_error>(offset_of_field!(std_domain_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_domain_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_domain_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_domain_error {
     fn delete_virtual(__p: Ptr<std_domain_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
@@ -1161,42 +982,6 @@ impl std_length_error {
         },
     };
 }
-impl Upcast<std_logic_error> for std_length_error {
-    fn upcast(__p: Ptr<std_length_error>) -> Ptr<std_logic_error> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_length_error> for std_logic_error {
-    fn downcast(__p: Ptr<std_logic_error>) -> Ptr<std_length_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base))
-        })
-    }
-}
-impl Upcast<std_exception> for std_length_error {
-    fn upcast(__p: Ptr<std_length_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std_length_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_length_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_logic_error>(offset_of_field!(std_logic_error, __base))
-                .derived_ptr::<std_length_error>(offset_of_field!(std_length_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_length_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_length_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_length_error {
     fn delete_virtual(__p: Ptr<std_length_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
@@ -1323,29 +1108,6 @@ impl std_runtime_error {
         std_exception::what_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl std_runtime_error {
@@ -1608,7 +1370,7 @@ impl MoveAssignable for std_unique_ptr_Resource__std_default_delete_Resource__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn make_unique_6(
+pub fn make_unique_7(
     __return: Ptr<std_unique_ptr_Resource__std_default_delete_Resource__>,
     args: Ptr<i8>,
 ) {
@@ -1640,7 +1402,7 @@ pub struct Plain {
     #[offset(0)]
     pub code: i32,
 }
-pub fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
+pub fn print_8(e: LvalueRef<Const<std_exception>>, mut level: i32) {
     let e = e.const_cast();
     printf!(
         b"%*s%s\n",
@@ -1649,14 +1411,14 @@ pub fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         ({ std_exception::what_virtual(LvalueRef::bind((e).clone()),) })
     );
     match ::libcc2rs::catch::<()>(&["St9exception", "..."], || {
-        ({ rethrow_if_nested_5(LvalueRef::bind((e).clone())) });
+        ({ rethrow_if_nested_6(LvalueRef::bind((e).clone())) });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let n: Ptr<std_exception> = (__thrown).clone();
-                ({ print_7(LvalueRef::bind((n).clone()), (level + 1)) });
+                ({ print_8(LvalueRef::bind((n).clone()), (level + 1)) });
             } else {
                 printf!(b"other\n");
             }
@@ -1664,7 +1426,7 @@ pub fn print_7(e: LvalueRef<Const<std_exception>>, mut level: i32) {
         _ => unreachable!(),
     };
 }
-pub fn open_8(name: LvalueRef<Const<Vec<i8>>>) {
+pub fn open_9(name: LvalueRef<Const<Vec<i8>>>) {
     let name = name.const_cast();
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
@@ -1708,7 +1470,7 @@ pub fn open_8(name: LvalueRef<Const<Vec<i8>>>) {
                             Ptr::<i8>::from_string_literal(b"open failed")
                         )
                     );
-                    throw_with_nested_2(RvalueRef::bind(__tmp_3.as_pointer()))
+                    throw_with_nested_3(RvalueRef::bind(__tmp_3.as_pointer()))
                 })
             };
         }
@@ -1854,7 +1616,7 @@ impl Holder {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, v)));
             }
         });
-        ({ throwing_vector_reserve_9(LvalueRef::bind(field_ptr!(this, v)), 2_usize) });
+        ({ throwing_vector_reserve_10(LvalueRef::bind(field_ptr!(this, v)), 2_usize) });
         CxxVector::emplace_back(
             (field_ptr!(this, v)).bind_lvalue(),
             (Ptr::<i8>::from_string_literal(b"v0"),),
@@ -1893,7 +1655,7 @@ impl Holder {
         });
     }
 }
-pub fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
+pub fn checked_div_11(mut a: i32, mut b: i32) -> i32 {
     if (b == 0) {
         ::libcc2rs::throw(
             {
@@ -1918,7 +1680,7 @@ pub fn checked_div_10(mut a: i32, mut b: i32) -> i32 {
     }
     return (a / b);
 }
-pub fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
+pub fn checked_div_12(mut a: f64, mut b: f64) -> f64 {
     if (b == 0_f64) {
         ::libcc2rs::throw(
             {
@@ -1943,7 +1705,7 @@ pub fn checked_div_11(mut a: f64, mut b: f64) -> f64 {
     }
     return (a / b);
 }
-pub fn depth_12(mut n: i32) -> i32 {
+pub fn depth_13(mut n: i32) -> i32 {
     object!(r, (Resource), |r| {
         temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1974,7 +1736,7 @@ pub fn depth_12(mut n: i32) -> i32 {
         ::libcc2rs::throw(Ptr::alloc(n), "int", [("i", |__p| Box::new(__p))]);
     }
     match ::libcc2rs::catch::<i32>(&["i"], || {
-        return ::libcc2rs::Flow::Return(({ depth_12((n - 1)) }));
+        return ::libcc2rs::Flow::Return(({ depth_13((n - 1)) }));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1996,7 +1758,7 @@ pub fn depth_12(mut n: i32) -> i32 {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub fn seven_13() -> i32 {
+pub fn seven_14() -> i32 {
     return 7;
 }
 pub fn main() {
@@ -2015,7 +1777,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                open_8(LvalueRef::bind(__tmp_8.as_pointer()))
+                open_9(LvalueRef::bind(__tmp_8.as_pointer()))
             })
         };
         ::libcc2rs::Flow::Next
@@ -2024,7 +1786,7 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
                 let e: Ptr<std_exception> = (__thrown).clone();
-                ({ print_7(LvalueRef::bind((e).clone()), 0) });
+                ({ print_8(LvalueRef::bind((e).clone()), 0) });
             } else {
                 unreachable!()
             }
@@ -2036,7 +1798,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_9: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
                 temporary!(__tmp_9 = Rc::new(RefCell::new(Plain { code: 1 })));
-                throw_with_nested_3(RvalueRef::bind(__tmp_9.as_pointer()))
+                throw_with_nested_4(RvalueRef::bind(__tmp_9.as_pointer()))
             })
         };
         ::libcc2rs::Flow::Next
@@ -2087,8 +1849,8 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     match ::libcc2rs::catch::<()>(&["St11logic_error"], || {
-        printf!(b"%d\n", ({ checked_div_10(7, 2,) }));
-        printf!(b"%g\n", ({ checked_div_11(1_f64, 0_f64,) }));
+        printf!(b"%d\n", ({ checked_div_11(7, 2,) }));
+        printf!(b"%g\n", ({ checked_div_12(1_f64, 0_f64,) }));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -2106,7 +1868,7 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     match ::libcc2rs::catch::<()>(&["i"], || {
-        ({ depth_12(3) });
+        ({ depth_13(3) });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -2130,7 +1892,7 @@ fn main_0() -> i32 {
                     Ptr::<i8>::from_string_literal(b"x")
                 )
             );
-            make_exception_ptr_14(ParameterObject::bind(__tmp_10.as_pointer()))
+            make_exception_ptr_15(ParameterObject::bind(__tmp_10.as_pointer()))
         })
     }));
     let _dtor_a = DestroyGuard::new(&a);
@@ -2230,7 +1992,7 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["PFivE"], || {
         ::libcc2rs::throw(
-            Ptr::alloc(FnPtr::<fn() -> i32>::new(seven_13)),
+            Ptr::alloc(FnPtr::<fn() -> i32>::new(seven_14)),
             "int (*)()",
             [("PFivE", |__p| Box::new(__p))],
         );
@@ -2242,7 +2004,7 @@ fn main_0() -> i32 {
                 let mut f: FnPtr<fn() -> i32> = (__thrown.read());
                 printf!(
                     b"%d\n",
-                    (({ (f).clone() } == { FnPtr::<fn() -> i32>::new(seven_13) }) as i32)
+                    (({ (f).clone() } == { FnPtr::<fn() -> i32>::new(seven_14) }) as i32)
                 );
             } else {
                 unreachable!()
@@ -2272,7 +2034,7 @@ fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["Z4mainE5Base1"], || {
         match ::libcc2rs::catch::<()>(&["Z4mainE5Base2"], || {
             ::libcc2rs::throw(
-                Ptr::alloc(<Both_17>::default()),
+                Ptr::alloc(<Both_18>::default()),
                 "Both",
                 [
                     ("Z4mainE4Both", |__p| Box::new(__p)),
@@ -2285,7 +2047,7 @@ fn main_0() -> i32 {
         }) {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
-                if let Some(__thrown) = __caught.get::<Ptr<Base2_16>>("Z4mainE5Base2") {
+                if let Some(__thrown) = __caught.get::<Ptr<Base2_17>>("Z4mainE5Base2") {
                     printf!(b"private\n");
                 } else {
                     unreachable!()
@@ -2297,8 +2059,8 @@ fn main_0() -> i32 {
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<Base1_15>>("Z4mainE5Base1") {
-                let x: Ptr<Base1_15> = (__thrown).clone();
+            if let Some(__thrown) = __caught.get::<Ptr<Base1_16>>("Z4mainE5Base1") {
+                let x: Ptr<Base1_16> = (__thrown).clone();
                 printf!(b"base1 %d\n", field!(x, a).read());
             } else {
                 unreachable!()
@@ -2308,7 +2070,7 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["i", "Z4mainE1E"], || {
         ::libcc2rs::throw(
-            Ptr::alloc(E_18_A),
+            Ptr::alloc(E_19_A),
             "E",
             [("Z4mainE1E", |__p| Box::new(__p))],
         );
@@ -2318,8 +2080,8 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                 printf!(b"int\n");
-            } else if let Some(__thrown) = __caught.get::<Ptr<E_18>>("Z4mainE1E") {
-                let mut e: E_18 = (__thrown.read());
+            } else if let Some(__thrown) = __caught.get::<Ptr<E_19>>("Z4mainE1E") {
+                let mut e: E_19 = (__thrown.read());
                 printf!(b"enum %d\n", (e as i32));
             } else {
                 unreachable!()
@@ -2335,7 +2097,7 @@ fn main_0() -> i32 {
                 object!(
                     p,
                     (std_unique_ptr_Resource__std_default_delete_Resource__),
-                    |p| ({ make_unique_6(p.clone(), Ptr::<i8>::from_string_literal(b"moved"),) })
+                    |p| ({ make_unique_7(p.clone(), Ptr::<i8>::from_string_literal(b"moved"),) })
                 );
                 if ((((*({
                     std_unique_ptr_Resource__std_default_delete_Resource__::operator_arrow(
@@ -2462,18 +2224,18 @@ fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
-pub struct Base1_15 {
+pub struct Base1_16 {
     #[offset(0)]
     pub a: i32,
 }
-impl Base1_15 {
+impl Base1_16 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base1_15 {
+impl Default for Base1_16 {
     fn default() -> Self {
-        { Base1_15 { a: 1 } }
+        { Base1_16 { a: 1 } }
     }
 }
 #[derive(TypeTraits)]
@@ -2481,18 +2243,18 @@ impl Default for Base1_15 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
-pub struct Base2_16 {
+pub struct Base2_17 {
     #[offset(0)]
     pub b: i32,
 }
-impl Base2_16 {
+impl Base2_17 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Base2_16 {
+impl Default for Base2_17 {
     fn default() -> Self {
-        { Base2_16 { b: 2 } }
+        { Base2_17 { b: 2 } }
     }
 }
 #[derive(TypeTraits)]
@@ -2500,52 +2262,32 @@ impl Default for Base2_16 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
-pub struct Both_17 {
+pub struct Both_18 {
     #[offset(0)]
     #[byte_size(4)]
-    pub __base: Base1_15,
+    pub __base: Base1_16,
     #[offset(4)]
     #[byte_size(4)]
-    pub __base_1: Base2_16,
+    pub __base_1: Base2_17,
 }
-impl Upcast<Base1_15> for Both_17 {
-    fn upcast(__p: Ptr<Both_17>) -> Ptr<Base1_15> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Both_17> for Base1_15 {
-    fn downcast(__p: Ptr<Base1_15>) -> Ptr<Both_17> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Both_17>(offset_of_field!(Both_17, __base)))
-    }
-}
-impl Upcast<Base2_16> for Both_17 {
-    fn upcast(__p: Ptr<Both_17>) -> Ptr<Base2_16> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<Both_17> for Base2_16 {
-    fn downcast(__p: Ptr<Base2_16>) -> Ptr<Both_17> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Both_17>(offset_of_field!(Both_17, __base_1)))
-    }
-}
-impl Both_17 {
+impl Both_18 {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for Both_17 {
+impl Default for Both_18 {
     fn default() -> Self {
         {
-            Both_17 {
-                __base: <Base1_15>::default(),
-                __base_1: <Base2_16>::default(),
+            Both_18 {
+                __base: <Base1_16>::default(),
+                __base_1: <Base2_17>::default(),
             }
         }
     }
 }
-pub type E_18 = i32;
-pub const E_18_A: E_18 = 4;
-pub fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
+pub type E_19 = i32;
+pub const E_19_A: E_19 = 4;
+pub fn make_exception_ptr_15(object: ParameterObject<std_runtime_error>) -> ExceptionPtr {
     let object = object.as_pointer();
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
@@ -2572,7 +2314,7 @@ pub fn make_exception_ptr_14(object: ParameterObject<std_runtime_error>) -> Exce
     };
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_length_error_19(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_20(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -2591,10 +2333,10 @@ pub fn throwing___throw_length_error_19(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing_vector_reserve_9(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
+pub fn throwing_vector_reserve_10(self_: LvalueRef<CxxVector<Resource>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
-        ({ throwing___throw_length_error_19(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
+        ({ throwing___throw_length_error_20(Ptr::<i8>::from_string_literal(b"vector::reserve")) });
     }
     CxxVector::reserve(((self_).clone()).bind_lvalue(), (n));
 }

@@ -358,24 +358,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__Self__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (i32, Self_),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__Self__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_int__Self__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__Self__> for std___cpp2rust_tree_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__Self__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_int__Self__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_int__Self__)
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__Self__ {
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -839,8 +821,6 @@ impl std_map_int__Self__value_compare {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___ { pub __base : std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_> for std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___ { unsafe fn upcast(__p: *mut std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___ ) -> *mut std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_ ) } }
-impl Downcast<std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___> for std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_ ) -> *mut std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___  { (derived_ptr!(__p, std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___, __base) as *mut std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___ ) } }
 impl std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___ {
     pub unsafe fn constructor_1(this: *mut Self) {
         std___cpp2rust_tree_int__std_pair_const_int__Self___std___cpp2rust_key_of_map_int__Self___std_less_int___std_allocator_std_pair_const_int__Self____true_::constructor_1(&raw mut (*this).__base) ;

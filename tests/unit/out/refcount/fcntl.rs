@@ -32,7 +32,7 @@ fn main_0() -> i32 {
     let mut flags: i32 = libcc2rs::c_fcntl(
         ({ (*fds.borrow())[(0) as usize] }),
         (3),
-        &Box::<[VaArg]>::from([(0).into()]),
+        Box::<[VaArg]>::from([(0).into()]),
     );
     assert!((flags >= 0));
     assert!(((flags & ::libc::O_NONBLOCK) == 0));
@@ -40,13 +40,13 @@ fn main_0() -> i32 {
         (libcc2rs::c_fcntl(
             ({ (*fds.borrow())[(0) as usize] }),
             (4),
-            &Box::<[VaArg]>::from([(flags | ::libc::O_NONBLOCK).into(),])
+            Box::<[VaArg]>::from([(flags | ::libc::O_NONBLOCK).into(),])
         ) == 0)
     );
     flags = libcc2rs::c_fcntl(
         ({ (*fds.borrow())[(0) as usize] }),
         (3),
-        &Box::<[VaArg]>::from([(0).into()]),
+        Box::<[VaArg]>::from([(0).into()]),
     );
     assert!(((flags & ::libc::O_NONBLOCK) != 0));
     let b: Value<i8> = Rc::new(RefCell::new(0_i8));
@@ -61,7 +61,7 @@ fn main_0() -> i32 {
         ((libcc2rs::c_fcntl(
             ({ (*fds.borrow())[(0) as usize] }),
             (1),
-            &Box::<[VaArg]>::from([(0).into(),])
+            Box::<[VaArg]>::from([(0).into(),])
         ) & 1)
             == 0)
     );
@@ -69,14 +69,14 @@ fn main_0() -> i32 {
         (libcc2rs::c_fcntl(
             ({ (*fds.borrow())[(0) as usize] }),
             (2),
-            &Box::<[VaArg]>::from([(1).into(),])
+            Box::<[VaArg]>::from([(1).into(),])
         ) == 0)
     );
     assert!(
         ((libcc2rs::c_fcntl(
             ({ (*fds.borrow())[(0) as usize] }),
             (1),
-            &Box::<[VaArg]>::from([(0).into(),])
+            Box::<[VaArg]>::from([(0).into(),])
         ) & 1)
             != 0)
     );

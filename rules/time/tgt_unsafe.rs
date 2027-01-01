@@ -50,14 +50,8 @@ unsafe fn f7(a0: *const libc::c_char, a1: *const ::libc::timeval) -> i32 {
     libc::utimes(a0, a1)
 }
 
-#[cfg(target_os = "linux")]
-unsafe fn f8(a0: *mut libc::timeval, a1: *mut libc::timezone) -> i32 {
-    libc::gettimeofday(a0, a1 as *mut libc::timezone)
-}
-
-#[cfg(target_os = "macos")]
-unsafe fn f8(a0: *mut libc::timeval, a1: *mut libc::c_void) -> i32 {
-    libc::gettimeofday(a0, a1)
+unsafe fn f8(a0: *mut libc::timeval, a1: *mut ::libc::c_void) -> i32 {
+    libc::gettimeofday(a0, a1 as *mut _)
 }
 
 fn f9() -> libc::clockid_t {

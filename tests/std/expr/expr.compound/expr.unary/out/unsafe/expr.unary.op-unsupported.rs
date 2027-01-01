@@ -63,28 +63,6 @@ pub struct p3_1_member_named_through_derived_class_InheritsValue {
     pub __base: p3_1_member_named_through_derived_class_DeclaresValue,
     pub own: i32,
 }
-impl Upcast<p3_1_member_named_through_derived_class_DeclaresValue>
-    for p3_1_member_named_through_derived_class_InheritsValue
-{
-    unsafe fn upcast(
-        __p: *mut p3_1_member_named_through_derived_class_InheritsValue,
-    ) -> *mut p3_1_member_named_through_derived_class_DeclaresValue {
-        (base_ptr!(__p, __base) as *mut p3_1_member_named_through_derived_class_DeclaresValue)
-    }
-}
-impl Downcast<p3_1_member_named_through_derived_class_InheritsValue>
-    for p3_1_member_named_through_derived_class_DeclaresValue
-{
-    unsafe fn downcast(
-        __p: *mut p3_1_member_named_through_derived_class_DeclaresValue,
-    ) -> *mut p3_1_member_named_through_derived_class_InheritsValue {
-        (derived_ptr!(
-            __p,
-            p3_1_member_named_through_derived_class_InheritsValue,
-            __base
-        ) as *mut p3_1_member_named_through_derived_class_InheritsValue)
-    }
-}
 pub unsafe fn test_2() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p3_1_member_named_through_derived_class_DeclaresValue,

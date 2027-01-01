@@ -52,6 +52,7 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
   Converter::EmitUndefinedRecordTraits(model, rs_code);
   Converter::EmitDeferredImpls(rs_code);
   Converter::EmitGlobalInits(model, rs_code);
+  Converter::EmitRecursionLimit(rs_code);
   return rs_code;
 }
 
@@ -120,6 +121,7 @@ std::string TranspileDir(std::string_view build_dir, Model model,
   Converter::EmitUndefinedRecordTraits(model, rs_code);
   Converter::EmitDeferredImpls(rs_code);
   Converter::EmitGlobalInits(model, rs_code);
+  Converter::EmitRecursionLimit(rs_code);
   return rs_code;
 }
 } // namespace cpp2rust

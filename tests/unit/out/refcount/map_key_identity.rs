@@ -328,27 +328,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_Key__Mapped__ {
     #[byte_size(12)]
     pub value: (Value<Key>, Value<Mapped>),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_Key__Mapped__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_Key__Mapped__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_Key__Mapped__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_Key__Mapped__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_Key__Mapped__>(
-                offset_of_field!(
-                    std___cpp2rust_tree_node_std_pair_const_Key__Mapped__,
-                    __base
-                ),
-            )
-        })
-    }
-}
 pub fn __cpp2rust_tree_next_10(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
@@ -803,8 +782,6 @@ impl std_map_Key__Mapped__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_ , }
-impl Upcast<std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_> for std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ {  fn upcast(__p: Ptr< std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ > ) -> Ptr< std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___> for std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_ > ) -> Ptr< std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___>(offset_of_field!(std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___, __base))) } }
 impl std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::constructor_1(field_ptr!(this, __base)) ;
@@ -930,10 +907,12 @@ fn main_0() -> i32 {
     }));
     ok = {
         ((ok as i32)
-            & ((operator_eq_19(
-                LvalueRef::bind(distinct_a.as_pointer()),
-                LvalueRef::bind(distinct_b.as_pointer()),
-            )) as i32))
+            & (({
+                operator_eq_19(
+                    LvalueRef::bind(distinct_a.as_pointer()),
+                    LvalueRef::bind(distinct_b.as_pointer()),
+                )
+            }) as i32))
             != 0
     };
     object!(distinct, std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::constructor_1());
@@ -1059,10 +1038,12 @@ fn main_0() -> i32 {
     };
     ok = {
         ((ok as i32)
-            & ((operator_eq_19(
-                LvalueRef::bind(distinct_a.as_pointer()),
-                LvalueRef::bind(distinct_b.as_pointer()),
-            )) as i32))
+            & (({
+                operator_eq_19(
+                    LvalueRef::bind(distinct_a.as_pointer()),
+                    LvalueRef::bind(distinct_b.as_pointer()),
+                )
+            }) as i32))
             != 0
     };
     let mut distinct_count: usize = 0_usize;

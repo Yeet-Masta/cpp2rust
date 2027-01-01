@@ -1893,25 +1893,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__int__ {
     #[byte_size(8)]
     pub value: (Value<i32>, Value<i32>),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__int__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_int__int__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__int__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__int__>(offset_of_field!(
-                std___cpp2rust_tree_node_std_pair_const_int__int__,
-                __base
-            ))
-        })
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__ {
     pub fn constructor_1_2(this: Ptr<Self>, args: LvalueRef<Const<(Value<i16>, Value<u32>)>>) {
         let args = args.const_cast();
@@ -1951,31 +1932,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__ {
     #[offset(28)]
     #[byte_size(8)]
     pub value: (Value<i16>, Value<u32>),
-}
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__>
-    for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__>(
-                offset_of_field!(
-                    std___cpp2rust_tree_node_std_pair_const_short__unsigned_int__,
-                    __base
-                ),
-            )
-        })
-    }
 }
 impl std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__ {
     pub fn constructor_1_2(
@@ -2032,24 +1988,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__
     #[byte_size(24)]
     pub value: (Value<(Value<i32>, Value<i64>)>, Value<f64>),
 }
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__>
-    for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_pair_int__long___double__, __base)))
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__bool__ {
     pub fn constructor_1_2(this: Ptr<Self>, args: LvalueRef<Const<(Value<i32>, Value<bool>)>>) {
         let args = args.const_cast();
@@ -2093,24 +2031,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__bool__ {
     #[offset(28)]
     #[byte_size(8)]
     pub value: (Value<i32>, Value<bool>),
-}
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__bool__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_int__bool__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__bool__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__bool__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__bool__>(
-                offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__bool__, __base),
-            )
-        })
-    }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__Point__ {
     pub fn constructor_1_4(this: Ptr<Self>, args: LvalueRef<Const<(Value<i32>, Value<Point>)>>) {
@@ -2191,24 +2111,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__Point__ {
     #[byte_size(12)]
     pub value: (Value<i32>, Value<Point>),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__Point__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_int__Point__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__Point__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__Point__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Point__>(
-                offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__Point__, __base),
-            )
-        })
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_int_ptrconst__int__ {
     pub fn constructor_1_3(this: Ptr<Self>, args: LvalueRef<Const<(Value<Ptr<i32>>, Value<i32>)>>) {
         let args = args.const_cast();
@@ -2267,27 +2169,6 @@ pub struct std___cpp2rust_tree_node_std_pair_int_ptrconst__int__ {
     #[byte_size(16)]
     pub value: (Value<Ptr<i32>>, Value<i32>),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_int_ptrconst__int__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_int_ptrconst__int__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_int_ptrconst__int__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_int_ptrconst__int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_int_ptrconst__int__>(
-                offset_of_field!(
-                    std___cpp2rust_tree_node_std_pair_int_ptrconst__int__,
-                    __base
-                ),
-            )
-        })
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_long__int__ {
     pub fn constructor_1_2(this: Ptr<Self>, args: LvalueRef<Const<(Value<i64>, Value<i32>)>>) {
         let args = args.const_cast();
@@ -2327,24 +2208,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_long__int__ {
     #[offset(32)]
     #[byte_size(16)]
     pub value: (Value<i64>, Value<i32>),
-}
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_long__int__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_long__int__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_long__int__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_long__int__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_long__int__>(
-                offset_of_field!(std___cpp2rust_tree_node_std_pair_const_long__int__, __base),
-            )
-        })
-    }
 }
 pub fn __cpp2rust_tree_next_71(
     mut link: Ptr<std___cpp2rust_tree_link>,
@@ -4740,8 +4603,6 @@ impl std_map_int__int__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_> for std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {  fn upcast(__p: Ptr< std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___> for std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_ > ) -> Ptr< std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___>(offset_of_field!(std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___, __base))) } }
 impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::constructor_1(field_ptr!(this, __base)) ;
@@ -4985,8 +4846,6 @@ impl std_map_short__unsigned_int__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_ , }
-impl Upcast<std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_> for std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ {  fn upcast(__p: Ptr< std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ > ) -> Ptr< std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___> for std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_ > ) -> Ptr< std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___>(offset_of_field!(std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___, __base))) } }
 impl std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ { pub  fn constructor_1(this: Ptr<Self>, ) { std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_::constructor_1(field_ptr!(this, __base)) ;
 } pub fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<i16 >, ) -> LvalueRef<u32 > { let this = this.as_pointer(); let key = key.as_pointer(); return LvalueRef ::bind ( { temporary!(__tmp_39: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_short__unsigned_int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_38: Value<std___cpp2rust_tree_iterator_std_pair_const_short__unsigned_int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_short__unsigned_int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_38 = Rc::new(RefCell::new(((*((*temporary!(__tmp_39, ( { std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___::try_emplace_9 ( LvalueRef::bind(this.clone()) , __tmp_39.as_pointer() , RvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
 } pub fn at_5 ( this: LvalueRef<Self> , key: LvalueRef<Const<i16 >>, ) -> LvalueRef<u32 > { let this = this.as_pointer(); let key = key.const_cast(); let position : Value<std___cpp2rust_tree_iterator_std_pair_const_short__unsigned_int___false_ > = Rc::new(RefCell::new(( { std___cpp2rust_tree_short__std_pair_const_short__unsigned_int___std___cpp2rust_key_of_map_short__unsigned_int___std_less_short___std_allocator_std_pair_const_short__unsigned_int____true_::find_54 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) )) ;
@@ -5026,8 +4885,6 @@ impl std_map_std_pair_int__long___double__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_ , }
-impl Upcast<std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_> for std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ {  fn upcast(__p: Ptr< std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ > ) -> Ptr< std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___> for std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_ > ) -> Ptr< std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___>(offset_of_field!(std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___, __base))) } }
 impl std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ { pub  fn constructor_1(this: Ptr<Self>, ) { std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_::constructor_1(field_ptr!(this, __base)) ;
 } pub fn operator_index_3 ( this: LvalueRef<Self> , key: LvalueRef<Const<(Value<i32>, Value<i64>) >>, ) -> LvalueRef<f64 > { let this = this.as_pointer(); let key = key.const_cast(); return LvalueRef ::bind ( { temporary!(__tmp_43: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_std_pair_int__long___double___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_42: Value<std___cpp2rust_tree_iterator_std_pair_const_std_pair_int__long___double___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_std_pair_int__long___double___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_42 = Rc::new(RefCell::new(((*((*temporary!(__tmp_43, ( { std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___::try_emplace_8 ( LvalueRef::bind(this.clone()) , __tmp_43.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_tree_std_pair_int__long___std_pair_const_std_pair_int__long___double___std___cpp2rust_key_of_map_std_pair_int__long___double___std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double____true_::constructor_10(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
@@ -5062,8 +4919,6 @@ impl std_map_int__bool__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__bool___std___cpp2rust_key_of_map_int__bool___std_less_int___std_allocator_std_pair_const_int__bool____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__bool___std___cpp2rust_key_of_map_int__bool___std_less_int___std_allocator_std_pair_const_int__bool____true_> for std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ {  fn upcast(__p: Ptr< std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__bool___std___cpp2rust_key_of_map_int__bool___std_less_int___std_allocator_std_pair_const_int__bool____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___> for std___cpp2rust_tree_int__std_pair_const_int__bool___std___cpp2rust_key_of_map_int__bool___std_less_int___std_allocator_std_pair_const_int__bool____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__bool___std___cpp2rust_key_of_map_int__bool___std_less_int___std_allocator_std_pair_const_int__bool____true_ > ) -> Ptr< std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___>(offset_of_field!(std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___, __base))) } }
 impl std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int__std_pair_const_int__bool___std___cpp2rust_key_of_map_int__bool___std_less_int___std_allocator_std_pair_const_int__bool____true_::constructor_1(field_ptr!(this, __base)) ;
@@ -5146,8 +5001,6 @@ impl std_map_int__Point__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__Point___std___cpp2rust_key_of_map_int__Point___std_less_int___std_allocator_std_pair_const_int__Point____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__Point___std___cpp2rust_key_of_map_int__Point___std_less_int___std_allocator_std_pair_const_int__Point____true_> for std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___ {  fn upcast(__p: Ptr< std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__Point___std___cpp2rust_key_of_map_int__Point___std_less_int___std_allocator_std_pair_const_int__Point____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___> for std___cpp2rust_tree_int__std_pair_const_int__Point___std___cpp2rust_key_of_map_int__Point___std_less_int___std_allocator_std_pair_const_int__Point____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__Point___std___cpp2rust_key_of_map_int__Point___std_less_int___std_allocator_std_pair_const_int__Point____true_ > ) -> Ptr< std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___>(offset_of_field!(std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___, __base))) } }
 impl std_map_int__Point__std_less_int___std_allocator_std_pair_const_int__Point___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int__std_pair_const_int__Point___std___cpp2rust_key_of_map_int__Point___std_less_int___std_allocator_std_pair_const_int__Point____true_::constructor_1(field_ptr!(this, __base)) ;
@@ -5314,8 +5167,6 @@ impl std_map_int_ptr__int__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int_ptr__std_pair_int_ptrconst__int___std___cpp2rust_key_of_map_int_ptr__int___std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int____true_ , }
-impl Upcast<std___cpp2rust_tree_int_ptr__std_pair_int_ptrconst__int___std___cpp2rust_key_of_map_int_ptr__int___std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int____true_> for std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___ {  fn upcast(__p: Ptr< std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___ > ) -> Ptr< std___cpp2rust_tree_int_ptr__std_pair_int_ptrconst__int___std___cpp2rust_key_of_map_int_ptr__int___std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___> for std___cpp2rust_tree_int_ptr__std_pair_int_ptrconst__int___std___cpp2rust_key_of_map_int_ptr__int___std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int_ptr__std_pair_int_ptrconst__int___std___cpp2rust_key_of_map_int_ptr__int___std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int____true_ > ) -> Ptr< std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___>(offset_of_field!(std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___, __base))) } }
 impl std_map_int_ptr__int__std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int_ptr__std_pair_int_ptrconst__int___std___cpp2rust_key_of_map_int_ptr__int___std_less_int_ptr___std_allocator_std_pair_int_ptrconst__int____true_::constructor_1(field_ptr!(this, __base)) ;
@@ -5445,8 +5296,6 @@ impl std_map_long__int__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_long__std_pair_const_long__int___std___cpp2rust_key_of_map_long__int___std_less_long___std_allocator_std_pair_const_long__int____true_ , }
-impl Upcast<std___cpp2rust_tree_long__std_pair_const_long__int___std___cpp2rust_key_of_map_long__int___std_less_long___std_allocator_std_pair_const_long__int____true_> for std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___ {  fn upcast(__p: Ptr< std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___ > ) -> Ptr< std___cpp2rust_tree_long__std_pair_const_long__int___std___cpp2rust_key_of_map_long__int___std_less_long___std_allocator_std_pair_const_long__int____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___> for std___cpp2rust_tree_long__std_pair_const_long__int___std___cpp2rust_key_of_map_long__int___std_less_long___std_allocator_std_pair_const_long__int____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_long__std_pair_const_long__int___std___cpp2rust_key_of_map_long__int___std_less_long___std_allocator_std_pair_const_long__int____true_ > ) -> Ptr< std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___>(offset_of_field!(std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___, __base))) } }
 impl std_map_long__int__std_less_long___std_allocator_std_pair_const_long__int___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_long__std_pair_const_long__int___std___cpp2rust_key_of_map_long__int___std_less_long___std_allocator_std_pair_const_long__int____true_::constructor_1(field_ptr!(this, __base)) ;

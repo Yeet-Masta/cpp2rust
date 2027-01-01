@@ -572,9 +572,11 @@ fn main_0() -> i32 {
         b"%d\n",
         ((((::std::arch::is_x86_feature_detected!("sse2") as bool) as i32) != 0) as i32)
     );
-    ({
-        let _ = (text.decay()).to_any();
-    });
+    {
+        {
+            let _ = (text.decay()).to_any();
+        }
+    };
     ::libcc2rs::simd!(_mm_pause());
     ::libcc2rs::simd!(_mm_sfence());
     let r0: Value<::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>> =

@@ -76,11 +76,10 @@ fn main_0() -> i32 {
         }
     });
     libcc2rs::c_free(((own).to_any()));
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"a")),
         ((::libc::O_CREAT | ::libc::O_RDWR) | ::libc::O_TRUNC),
-        &Box::<[VaArg]>::from([(420).into()]),
+        Box::<[VaArg]>::from([(420).into()]),
     );
     libcc2rs::c_write(
         (fd),

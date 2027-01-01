@@ -278,10 +278,12 @@ fn main_0() -> i32 {
     };
     assert!((side_effect_counter_4.with(|rc| *rc.borrow()) == 2));
     assert!((v == 99));
-    ();
-    ();
+    {};
+    {};
     let mut err: i32 = 0;
-    (&(err = 42));
+    {
+        &(err = 42)
+    };
     assert!((err == 42));
     let mut chosen: i32 = {
         &(err = 7);
@@ -312,7 +314,7 @@ fn main_0() -> i32 {
             });
         }
     });
-    ();
+    {};
     ({ unused_noncopyable_param_6(LvalueRef::bind(g.as_pointer())) });
     assert!(
         ((({

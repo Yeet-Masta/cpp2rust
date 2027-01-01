@@ -529,7 +529,7 @@ impl S1 {
         CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
 }
-pub fn f0_3() -> i32 {
+pub fn f0_4() -> i32 {
     object!(
         mut x,
         (CxxVector<CxxVector<i32>>),
@@ -655,7 +655,7 @@ pub fn f0_3() -> i32 {
     return 0;
 }
 libcc2rs::shared_static!(
-    pub static g0_4: Value<i32> = Rc::new(RefCell::new(({ f0_3() })));
+    pub static g0_5: Value<i32> = Rc::new(RefCell::new(({ f0_4() })));
 );
 impl Constructor<()> for S0 {
     fn construct(__return: Ptr<Self>, __args: ()) {
@@ -713,5 +713,5 @@ impl MoveAssignable
 }
 pub fn __cpp2rust_init_globals() {
     let _ = npos_1.with(|_| ());
-    let _ = g0_4.with(|_| ());
+    let _ = g0_5.with(|_| ());
 }

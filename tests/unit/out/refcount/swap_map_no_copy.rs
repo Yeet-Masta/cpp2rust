@@ -331,27 +331,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     #[byte_size(8)]
     pub value: (Value<i32>, Value<Tracked>),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_int__Tracked__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__Tracked__> for std___cpp2rust_tree_link {
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__Tracked__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Tracked__>(
-                offset_of_field!(
-                    std___cpp2rust_tree_node_std_pair_const_int__Tracked__,
-                    __base
-                ),
-            )
-        })
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     pub fn constructor_5(
         this: Ptr<Self>,
@@ -820,8 +799,6 @@ impl std_map_int__Tracked__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_> for std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ {  fn upcast(__p: Ptr< std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___> for std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_ > ) -> Ptr< std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___>(offset_of_field!(std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___, __base))) } }
 impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_::constructor_1(field_ptr!(this, __base)) ;

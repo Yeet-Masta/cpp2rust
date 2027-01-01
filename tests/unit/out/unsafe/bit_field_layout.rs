@@ -175,16 +175,6 @@ impl Base {
         __f(this)
     }
 }
-impl Polymorphic for Base {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Base) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Base {
     unsafe fn delete_virtual(__p: *mut Base) {
         let __p = (__p as *mut Base);
@@ -264,26 +254,6 @@ impl Der {
         Base::get_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Der), __base) as *const Base),
         ))
-    }
-}
-impl Upcast<Base> for Der {
-    unsafe fn upcast(__p: *mut Der) -> *mut Base {
-        (base_ptr!(__p, __base) as *mut Base)
-    }
-}
-impl Downcast<Der> for Base {
-    unsafe fn downcast(__p: *mut Base) -> *mut Der {
-        (derived_ptr!(__p, Der, __base) as *mut Der)
-    }
-}
-impl Polymorphic for Der {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Der) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Der {

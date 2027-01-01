@@ -25,29 +25,6 @@ pub struct p4_6_data_member_of_repeated_base_FirstPath {
     #[byte_size(4)]
     pub __base: p4_6_data_member_of_repeated_base_RepeatedBase,
 }
-impl Upcast<p4_6_data_member_of_repeated_base_RepeatedBase>
-    for p4_6_data_member_of_repeated_base_FirstPath
-{
-    fn upcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_FirstPath>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_RepeatedBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_FirstPath>
-    for p4_6_data_member_of_repeated_base_RepeatedBase
-{
-    fn downcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_RepeatedBase>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_FirstPath> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_data_member_of_repeated_base_FirstPath>(offset_of_field!(
-                p4_6_data_member_of_repeated_base_FirstPath,
-                __base
-            ))
-        })
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -57,29 +34,6 @@ pub struct p4_6_data_member_of_repeated_base_SecondPath {
     #[offset(0)]
     #[byte_size(4)]
     pub __base: p4_6_data_member_of_repeated_base_RepeatedBase,
-}
-impl Upcast<p4_6_data_member_of_repeated_base_RepeatedBase>
-    for p4_6_data_member_of_repeated_base_SecondPath
-{
-    fn upcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_SecondPath>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_RepeatedBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_SecondPath>
-    for p4_6_data_member_of_repeated_base_RepeatedBase
-{
-    fn downcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_RepeatedBase>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_SecondPath> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_data_member_of_repeated_base_SecondPath>(offset_of_field!(
-                p4_6_data_member_of_repeated_base_SecondPath,
-                __base
-            ))
-        })
-    }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -93,52 +47,6 @@ pub struct p4_6_data_member_of_repeated_base_JoinsPaths {
     #[offset(4)]
     #[byte_size(4)]
     pub __base_1: p4_6_data_member_of_repeated_base_SecondPath,
-}
-impl Upcast<p4_6_data_member_of_repeated_base_FirstPath>
-    for p4_6_data_member_of_repeated_base_JoinsPaths
-{
-    fn upcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_JoinsPaths>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_FirstPath> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_JoinsPaths>
-    for p4_6_data_member_of_repeated_base_FirstPath
-{
-    fn downcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_FirstPath>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_JoinsPaths> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_data_member_of_repeated_base_JoinsPaths>(offset_of_field!(
-                p4_6_data_member_of_repeated_base_JoinsPaths,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p4_6_data_member_of_repeated_base_SecondPath>
-    for p4_6_data_member_of_repeated_base_JoinsPaths
-{
-    fn upcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_JoinsPaths>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_SecondPath> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p4_6_data_member_of_repeated_base_JoinsPaths>
-    for p4_6_data_member_of_repeated_base_SecondPath
-{
-    fn downcast(
-        __p: Ptr<p4_6_data_member_of_repeated_base_SecondPath>,
-    ) -> Ptr<p4_6_data_member_of_repeated_base_JoinsPaths> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_data_member_of_repeated_base_JoinsPaths>(offset_of_field!(
-                p4_6_data_member_of_repeated_base_JoinsPaths,
-                __base_1
-            ))
-        })
-    }
 }
 pub fn test_0() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
@@ -199,29 +107,6 @@ pub struct p4_6_member_function_of_repeated_base_FirstPath {
     #[byte_size(4)]
     pub __base: p4_6_member_function_of_repeated_base_RepeatedBase,
 }
-impl Upcast<p4_6_member_function_of_repeated_base_RepeatedBase>
-    for p4_6_member_function_of_repeated_base_FirstPath
-{
-    fn upcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_FirstPath>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_RepeatedBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_FirstPath>
-    for p4_6_member_function_of_repeated_base_RepeatedBase
-{
-    fn downcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_RepeatedBase>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_FirstPath> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_member_function_of_repeated_base_FirstPath>(offset_of_field!(
-                p4_6_member_function_of_repeated_base_FirstPath,
-                __base
-            ))
-        })
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -231,29 +116,6 @@ pub struct p4_6_member_function_of_repeated_base_SecondPath {
     #[offset(0)]
     #[byte_size(4)]
     pub __base: p4_6_member_function_of_repeated_base_RepeatedBase,
-}
-impl Upcast<p4_6_member_function_of_repeated_base_RepeatedBase>
-    for p4_6_member_function_of_repeated_base_SecondPath
-{
-    fn upcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_SecondPath>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_RepeatedBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_SecondPath>
-    for p4_6_member_function_of_repeated_base_RepeatedBase
-{
-    fn downcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_RepeatedBase>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_SecondPath> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_member_function_of_repeated_base_SecondPath>(offset_of_field!(
-                p4_6_member_function_of_repeated_base_SecondPath,
-                __base
-            ))
-        })
-    }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -267,52 +129,6 @@ pub struct p4_6_member_function_of_repeated_base_JoinsPaths {
     #[offset(4)]
     #[byte_size(4)]
     pub __base_1: p4_6_member_function_of_repeated_base_SecondPath,
-}
-impl Upcast<p4_6_member_function_of_repeated_base_FirstPath>
-    for p4_6_member_function_of_repeated_base_JoinsPaths
-{
-    fn upcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_JoinsPaths>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_FirstPath> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_JoinsPaths>
-    for p4_6_member_function_of_repeated_base_FirstPath
-{
-    fn downcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_FirstPath>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_JoinsPaths> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_member_function_of_repeated_base_JoinsPaths>(offset_of_field!(
-                p4_6_member_function_of_repeated_base_JoinsPaths,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p4_6_member_function_of_repeated_base_SecondPath>
-    for p4_6_member_function_of_repeated_base_JoinsPaths
-{
-    fn upcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_JoinsPaths>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_SecondPath> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p4_6_member_function_of_repeated_base_JoinsPaths>
-    for p4_6_member_function_of_repeated_base_SecondPath
-{
-    fn downcast(
-        __p: Ptr<p4_6_member_function_of_repeated_base_SecondPath>,
-    ) -> Ptr<p4_6_member_function_of_repeated_base_JoinsPaths> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p4_6_member_function_of_repeated_base_JoinsPaths>(offset_of_field!(
-                p4_6_member_function_of_repeated_base_JoinsPaths,
-                __base_1
-            ))
-        })
-    }
 }
 pub fn test_1() {
     let mut base_pmf: MemberFunctionPointer<

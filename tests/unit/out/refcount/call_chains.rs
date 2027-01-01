@@ -321,7 +321,7 @@ impl Destructible for Noisy {
         };
     }
 }
-pub fn operator_shl_2(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) -> LvalueRef<Stream> {
+pub fn operator_shl_3(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) -> LvalueRef<Stream> {
     let out = out.as_pointer();
     let noisy = noisy.const_cast();
     return LvalueRef::bind({
@@ -335,7 +335,7 @@ pub fn operator_shl_2(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) ->
         }
     });
 }
-pub fn next_3(i: LvalueRef<i32>) -> i32 {
+pub fn next_4(i: LvalueRef<i32>) -> i32 {
     let i = i.as_pointer();
     return i.with_mut(|__v| __v.prefix_inc().clone());
 }
@@ -378,7 +378,7 @@ fn main_0() -> i32 {
                     let _out: Ptr<Stream> = match (({
                         temporary!(
                             __tmp_18 = Rc::new(RefCell::new(Point {
-                                x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
+                                x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                                 y: 0,
                             }))
                         );
@@ -396,7 +396,7 @@ fn main_0() -> i32 {
                     };
                     temporary!(
                         __tmp_19 = Rc::new(RefCell::new(Point {
-                            x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
+                            x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                             y: 0,
                         }))
                     );
@@ -414,7 +414,7 @@ fn main_0() -> i32 {
                 };
                 temporary!(
                     __tmp_20 = Rc::new(RefCell::new(Point {
-                        x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
+                        x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                         y: 0,
                     }))
                 );
@@ -438,7 +438,7 @@ fn main_0() -> i32 {
                         };
                         temporary!(
                             __tmp_24 = Rc::new(RefCell::new(Point {
-                                x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
+                                x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                                 y: 0,
                             }))
                         );
@@ -456,7 +456,7 @@ fn main_0() -> i32 {
                     };
                     temporary!(
                         __tmp_25 = Rc::new(RefCell::new(Point {
-                            x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
+                            x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                             y: 0,
                         }))
                     );
@@ -474,7 +474,7 @@ fn main_0() -> i32 {
                 };
                 temporary!(
                     __tmp_26 = Rc::new(RefCell::new(Point {
-                        x: ({ next_3(LvalueRef::bind(i.as_pointer()),) }),
+                        x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                         y: 0,
                     }))
                 );
@@ -725,14 +725,14 @@ fn main_0() -> i32 {
         match (({
             let _out: Ptr<Stream> = ({
                 temporary!(__tmp_40 = Rc::new(RefCell::new(Noisy { id: 1 })));
-                operator_shl_2(
+                operator_shl_3(
                     LvalueRef::bind(libcc2rs::cout()),
                     LvalueRef::bind(__tmp_40.as_pointer()),
                 )
             })
             .as_pointer();
             temporary!(__tmp_41 = Rc::new(RefCell::new(Noisy { id: 2 })));
-            operator_shl_2(
+            operator_shl_3(
                 LvalueRef::bind(_out),
                 LvalueRef::bind(__tmp_41.as_pointer()),
             )

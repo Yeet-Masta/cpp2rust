@@ -149,17 +149,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_exception>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_exception {
     fn delete_virtual(__p: Ptr<std_exception>) {
         let __p = __p.clone();
@@ -2039,29 +2028,6 @@ impl std_runtime_error {
         ))
     }
 }
-impl Upcast<std_exception> for std_runtime_error {
-    fn upcast(__p: Ptr<std_runtime_error>) -> Ptr<std_exception> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    fn downcast(__p: Ptr<std_exception>) -> Ptr<std_runtime_error> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
-        })
-    }
-}
-impl Polymorphic for std_runtime_error {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<std_runtime_error>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl std_runtime_error {
     fn delete_virtual(__p: Ptr<std_runtime_error>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -2166,7 +2132,7 @@ impl std_runtime_error {
     }
 }
 libcc2rs::shared_static!(
-    pub static budget_51: Value<i32> = Rc::new(RefCell::new(100));
+    pub static budget_52: Value<i32> = Rc::new(RefCell::new(100));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2205,7 +2171,7 @@ impl Obj_1__true_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_1__true_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if ((*(*budget_51.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if ((*(*budget_52.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2402,7 +2368,7 @@ impl Obj_2__true_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_2__true_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if ((*(*budget_51.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if ((*(*budget_52.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2598,7 +2564,7 @@ impl Obj_1__false_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_1__false_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if ((*(*budget_51.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if ((*(*budget_52.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2642,7 +2608,7 @@ impl Obj_1__false_ {
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Obj_1__false_>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        if (!(false)) && ((*(*budget_51.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if (!(false)) && ((*(*budget_52.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2810,7 +2776,7 @@ impl Obj_2__false_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_2__false_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if ((*(*budget_51.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if ((*(*budget_52.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2854,7 +2820,7 @@ impl Obj_2__false_ {
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Obj_2__false_>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        if (!(false)) && ((*(*budget_51.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if (!(false)) && ((*(*budget_52.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2986,7 +2952,7 @@ impl Destructible for Obj_2__false_ {
         };
     }
 }
-pub fn show_52(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
+pub fn show_53(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
     let x = x.const_cast();
     if ({ std_expected_Obj_1__true___Obj_2__true__::to_bool(LvalueRef::bind((x).clone())) }) {
         {
@@ -3049,7 +3015,7 @@ pub fn show_52(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
         };
     }
 }
-pub fn show_53(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
+pub fn show_54(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
     let x = x.const_cast();
     if ({ std_expected_Obj_1__false___Obj_2__true__::to_bool(LvalueRef::bind((x).clone())) }) {
         {
@@ -3112,7 +3078,7 @@ pub fn show_53(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
         };
     }
 }
-pub fn show_54(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
+pub fn show_55(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
     let x = x.const_cast();
     if ({ std_expected_Obj_1__true___Obj_2__false__::to_bool(LvalueRef::bind((x).clone())) }) {
         {
@@ -3175,7 +3141,7 @@ pub fn show_54(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
         };
     }
 }
-pub fn run_55() {
+pub fn run_56() {
     {
         {
             {
@@ -3229,8 +3195,8 @@ pub fn run_55() {
                 b.as_pointer()
             ))
         );
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
-        ({ show_52(LvalueRef::bind(d.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(d.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nassign ")).to_c_u8_bytes();
@@ -3244,9 +3210,9 @@ pub fn run_55() {
             ))
         );
         assign!(c = b);
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
         assign!(c = a);
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
         assign!(c = a);
     }
     {
@@ -3267,8 +3233,8 @@ pub fn run_55() {
             ))
         );
         assign!(c = RvalueRef(d));
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
-        ({ show_52(LvalueRef::bind(d.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(d.as_pointer())) });
         {
             temporary!(__tmp_39: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_38: Value<std_expected_Obj_1__true___Obj_2__true__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3284,7 +3250,7 @@ pub fn run_55() {
                 assign!(c = RvalueRef(__tmp_38))
             })
         };
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nswap ")).to_c_u8_bytes();
@@ -3309,16 +3275,16 @@ pub fn run_55() {
                 LvalueRef::bind(d.as_pointer()),
             )
         });
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
-        ({ show_52(LvalueRef::bind(d.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(d.as_pointer())) });
         ({
             std_expected_Obj_1__true___Obj_2__true__::swap(
                 LvalueRef::bind(c.as_pointer()),
                 LvalueRef::bind(d.as_pointer()),
             )
         });
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
-        ({ show_52(LvalueRef::bind(d.as_pointer())) });
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_53(LvalueRef::bind(d.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nthrow ")).to_c_u8_bytes();
@@ -3331,7 +3297,7 @@ pub fn run_55() {
                 a.as_pointer()
             ))
         );
-        budget_51.with(|rc| *rc.borrow_mut() = 0);
+        budget_52.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
@@ -3362,8 +3328,8 @@ pub fn run_55() {
             }
             _ => unreachable!(),
         };
-        budget_51.with(|rc| *rc.borrow_mut() = 100);
-        ({ show_52(LvalueRef::bind(c.as_pointer())) });
+        budget_52.with(|rc| *rc.borrow_mut() = 100);
+        ({ show_53(LvalueRef::bind(c.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nfunc ")).to_c_u8_bytes();
@@ -3400,7 +3366,7 @@ pub fn run_55() {
                 std_expected_Obj_1__true___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r.clone() , RvalueRef ::bind ( __tmp_42.as_pointer() ) , )
             })
         });
-        ({ show_52(LvalueRef::bind(r.as_pointer())) });
+        ({ show_53(LvalueRef::bind(r.as_pointer())) });
         object!(s, (std_expected_Obj_1__true___Obj_2__true__), |s| {
             temporary!(__tmp_43: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
@@ -3423,14 +3389,14 @@ pub fn run_55() {
                 std_expected_Obj_1__true___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(b .as_pointer() ) , s.clone() , RvalueRef ::bind ( __tmp_43.as_pointer() ) , )
             })
         });
-        ({ show_52(LvalueRef::bind(s.as_pointer())) });
+        ({ show_53(LvalueRef::bind(s.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nend ")).to_c_u8_bytes();
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
     };
 }
-pub fn run_56() {
+pub fn run_57() {
     {
         {
             {
@@ -3484,8 +3450,8 @@ pub fn run_56() {
                 b.as_pointer()
             ))
         );
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
-        ({ show_53(LvalueRef::bind(d.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(d.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nassign ")).to_c_u8_bytes();
@@ -3499,9 +3465,9 @@ pub fn run_56() {
             ))
         );
         assign!(c = b);
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
         assign!(c = a);
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
         assign!(c = a);
     }
     {
@@ -3522,8 +3488,8 @@ pub fn run_56() {
             ))
         );
         assign!(c = RvalueRef(d));
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
-        ({ show_53(LvalueRef::bind(d.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(d.as_pointer())) });
         {
             temporary!(__tmp_47: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_46: Value<std_expected_Obj_1__false___Obj_2__true__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3539,7 +3505,7 @@ pub fn run_56() {
                 assign!(c = RvalueRef(__tmp_46))
             })
         };
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nswap ")).to_c_u8_bytes();
@@ -3564,16 +3530,16 @@ pub fn run_56() {
                 LvalueRef::bind(d.as_pointer()),
             )
         });
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
-        ({ show_53(LvalueRef::bind(d.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(d.as_pointer())) });
         ({
             std_expected_Obj_1__false___Obj_2__true__::swap(
                 LvalueRef::bind(c.as_pointer()),
                 LvalueRef::bind(d.as_pointer()),
             )
         });
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
-        ({ show_53(LvalueRef::bind(d.as_pointer())) });
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_54(LvalueRef::bind(d.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nthrow ")).to_c_u8_bytes();
@@ -3586,7 +3552,7 @@ pub fn run_56() {
                 a.as_pointer()
             ))
         );
-        budget_51.with(|rc| *rc.borrow_mut() = 0);
+        budget_52.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
@@ -3617,8 +3583,8 @@ pub fn run_56() {
             }
             _ => unreachable!(),
         };
-        budget_51.with(|rc| *rc.borrow_mut() = 100);
-        ({ show_53(LvalueRef::bind(c.as_pointer())) });
+        budget_52.with(|rc| *rc.borrow_mut() = 100);
+        ({ show_54(LvalueRef::bind(c.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nfunc ")).to_c_u8_bytes();
@@ -3655,7 +3621,7 @@ pub fn run_56() {
                 std_expected_Obj_1__false___Obj_2__true__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r.clone() , RvalueRef ::bind ( __tmp_50.as_pointer() ) , )
             })
         });
-        ({ show_53(LvalueRef::bind(r.as_pointer())) });
+        ({ show_54(LvalueRef::bind(r.as_pointer())) });
         object!(s, (std_expected_Obj_1__false___Obj_2__true__), |s| {
             temporary!(__tmp_51: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
@@ -3678,14 +3644,14 @@ pub fn run_56() {
                 std_expected_Obj_1__false___Obj_2__true__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(b .as_pointer() ) , s.clone() , RvalueRef ::bind ( __tmp_51.as_pointer() ) , )
             })
         });
-        ({ show_53(LvalueRef::bind(s.as_pointer())) });
+        ({ show_54(LvalueRef::bind(s.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nend ")).to_c_u8_bytes();
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
     };
 }
-pub fn run_57() {
+pub fn run_58() {
     {
         {
             {
@@ -3739,8 +3705,8 @@ pub fn run_57() {
                 b.as_pointer()
             ))
         );
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
-        ({ show_54(LvalueRef::bind(d.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(d.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nassign ")).to_c_u8_bytes();
@@ -3754,9 +3720,9 @@ pub fn run_57() {
             ))
         );
         assign!(c = b);
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
         assign!(c = a);
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
         assign!(c = a);
     }
     {
@@ -3777,8 +3743,8 @@ pub fn run_57() {
             ))
         );
         assign!(c = RvalueRef(d));
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
-        ({ show_54(LvalueRef::bind(d.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(d.as_pointer())) });
         {
             temporary!(__tmp_55: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_54: Value<std_expected_Obj_1__true___Obj_2__false__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3794,7 +3760,7 @@ pub fn run_57() {
                 assign!(c = RvalueRef(__tmp_54))
             })
         };
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nswap ")).to_c_u8_bytes();
@@ -3819,16 +3785,16 @@ pub fn run_57() {
                 LvalueRef::bind(d.as_pointer()),
             )
         });
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
-        ({ show_54(LvalueRef::bind(d.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(d.as_pointer())) });
         ({
             std_expected_Obj_1__true___Obj_2__false__::swap(
                 LvalueRef::bind(c.as_pointer()),
                 LvalueRef::bind(d.as_pointer()),
             )
         });
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
-        ({ show_54(LvalueRef::bind(d.as_pointer())) });
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
+        ({ show_55(LvalueRef::bind(d.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nthrow ")).to_c_u8_bytes();
@@ -3841,7 +3807,7 @@ pub fn run_57() {
                 a.as_pointer()
             ))
         );
-        budget_51.with(|rc| *rc.borrow_mut() = 0);
+        budget_52.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
@@ -3872,8 +3838,8 @@ pub fn run_57() {
             }
             _ => unreachable!(),
         };
-        budget_51.with(|rc| *rc.borrow_mut() = 100);
-        ({ show_54(LvalueRef::bind(c.as_pointer())) });
+        budget_52.with(|rc| *rc.borrow_mut() = 100);
+        ({ show_55(LvalueRef::bind(c.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nfunc ")).to_c_u8_bytes();
@@ -3910,7 +3876,7 @@ pub fn run_57() {
                 std_expected_Obj_1__true___Obj_2__false__::transform_56_class__lambda_at_expected_exceptions_cpp_100_29_ ( RvalueRef::bind(__object) , r.clone() , RvalueRef ::bind ( __tmp_58.as_pointer() ) , )
             })
         });
-        ({ show_54(LvalueRef::bind(r.as_pointer())) });
+        ({ show_55(LvalueRef::bind(r.as_pointer())) });
         object!(s, (std_expected_Obj_1__true___Obj_2__false__), |s| {
             temporary!(__tmp_59: Value<FnPtr<fn(Ptr< Obj_2__false_ > ,LvalueRef<Const<Obj_2__false_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ({
@@ -3933,7 +3899,7 @@ pub fn run_57() {
                 std_expected_Obj_1__true___Obj_2__false__::transform_error_49_class__lambda_at_expected_exceptions_cpp_102_32_ ( LvalueRef::bind(b .as_pointer() ) , s.clone() , RvalueRef ::bind ( __tmp_59.as_pointer() ) , )
             })
         });
-        ({ show_54(LvalueRef::bind(s.as_pointer())) });
+        ({ show_55(LvalueRef::bind(s.as_pointer())) });
     }
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\nend ")).to_c_u8_bytes();
@@ -3945,9 +3911,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ run_55() });
     ({ run_56() });
     ({ run_57() });
+    ({ run_58() });
     {
         let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
@@ -3996,5 +3962,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = copy_assigns__42.with(|_| ());
     let _ = move_assigns__45.with(|_| ());
     let _ = unexpect_20.with(|_| ());
-    let _ = budget_51.with(|_| ());
+    let _ = budget_52.with(|_| ());
 }

@@ -35,20 +35,13 @@ impl Default for p2_reference_does_not_instantiate_Member {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl p2_reference_does_not_instantiate_Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
-    }
-    pub unsafe fn constructor_3(
-        this: *mut Self,
-        _a0: RvalueRef<p2_reference_does_not_instantiate_Holder>,
-    ) {
-        let _a0 = (_a0.as_ptr() as *mut p2_reference_does_not_instantiate_Holder);
-        (&raw mut (*this).member).write((*_a0).member);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Holder {

@@ -62,17 +62,6 @@ impl A {
         __f(this)
     }
 }
-impl Polymorphic for A {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<A>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl A {
     fn delete_virtual(__p: Ptr<A>) {
         let __p = __p.clone();
@@ -196,22 +185,6 @@ impl B {
         A::f_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone())),
         ))
-    }
-}
-impl Upcast<A> for B {
-    fn upcast(__p: Ptr<B>) -> Ptr<A> {
-        (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-    }
-}
-impl Polymorphic for B {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<B>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl B {
@@ -391,22 +364,6 @@ impl C {
     pub fn h_virtual(this: LvalueRef<C>) -> i32 {
         let __f = this.as_pointer().with(|__s| __s.__vptr).get().h;
         __f(this)
-    }
-}
-impl Upcast<A> for C {
-    fn upcast(__p: Ptr<C>) -> Ptr<A> {
-        (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-    }
-}
-impl Polymorphic for C {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<C>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl C {
@@ -613,42 +570,6 @@ impl D {
         C::h_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base_1)),
         ))
-    }
-}
-impl Upcast<A> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<A> {
-        (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-    }
-}
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
-impl Upcast<C> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<C> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<D> for C {
-    fn downcast(__p: Ptr<C>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base_1)))
-    }
-}
-impl Polymorphic for D {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<D>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl D {
@@ -917,58 +838,6 @@ impl E {
         ))
     }
 }
-impl Upcast<A> for E {
-    fn upcast(__p: Ptr<E>) -> Ptr<A> {
-        (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
-    }
-}
-impl Upcast<D> for E {
-    fn upcast(__p: Ptr<E>) -> Ptr<D> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<E> for D {
-    fn downcast(__p: Ptr<D>) -> Ptr<E> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<E>(offset_of_field!(E, __base)))
-    }
-}
-impl Upcast<B> for E {
-    fn upcast(__p: Ptr<E>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<E> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<E> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<D>(offset_of_field!(D, __base))
-                .derived_ptr::<E>(offset_of_field!(E, __base))
-        })
-    }
-}
-impl Upcast<C> for E {
-    fn upcast(__p: Ptr<E>) -> Ptr<C> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base_1))
-    }
-}
-impl Downcast<E> for C {
-    fn downcast(__p: Ptr<C>) -> Ptr<E> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<D>(offset_of_field!(D, __base_1))
-                .derived_ptr::<E>(offset_of_field!(E, __base))
-        })
-    }
-}
-impl Polymorphic for E {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<E>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl E {
     fn delete_virtual(__p: Ptr<E>) {
         let __p = (__p).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
@@ -1075,7 +944,7 @@ impl E {
         field!(this, e).write(5);
     }
 }
-pub fn use_0(a: LvalueRef<A>) -> i32 {
+pub fn use_1(a: LvalueRef<A>) -> i32 {
     let a = a.as_pointer();
     return ({ ({ A::f_virtual(LvalueRef::bind((a).clone())) }) } + {
         ({ A::g_virtual(LvalueRef::bind((a).clone())) })
@@ -1091,7 +960,7 @@ fn main_0() -> i32 {
         printf!(
             b"\n%d %d\n",
             { (*{ (*b.borrow()).__vbase_ptr.clone() }.upgrade().deref()).a },
-            ({ use_0(LvalueRef::bind({ (*b.borrow()).__vbase_ptr.clone() }),) })
+            ({ use_1(LvalueRef::bind({ (*b.borrow()).__vbase_ptr.clone() }),) })
         );
     }
     {
@@ -1105,7 +974,7 @@ fn main_0() -> i32 {
             { (*field!(b, __vbase_ptr).cloned().upgrade().deref()).a },
             { (*field!(c, __vbase_ptr).cloned().upgrade().deref()).a },
             field!(a, a).read(),
-            ({ use_0(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) }),
+            ({ use_1(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) }),
             ({ C::h_virtual(LvalueRef::bind((c).clone()),) })
         );
         field!(field!(b, __vbase_ptr).cloned(), a).write(9);
@@ -1139,7 +1008,7 @@ fn main_0() -> i32 {
             __p
         })
         .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        printf!(b"\n%d\n", ({ use_0(LvalueRef::bind((p).clone()),) }));
+        printf!(b"\n%d\n", ({ use_1(LvalueRef::bind((p).clone()),) }));
         let mut c: Ptr<C> = {
             let __p = (p).clone();
             if __p.is_null() {

@@ -412,28 +412,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_
         Value<std_unique_ptr_int__std_default_delete_int__>,
     ),
 }
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____
-{
-    fn upcast(
-        __p: Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____ >,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl
-    Downcast<
-        std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____,
-    > for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<
-        std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____,
-    > {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____, __base)))
-    }
-}
 impl std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_default_delete_int____ {
     pub fn constructor_6(
         this: Ptr<Self>,
@@ -797,8 +775,6 @@ impl std_map_int__std_unique_ptr_int___value_compare {}
 #[memberwise(move_assign)]
 #[byte_size(24)]
 pub struct std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_> for std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____ {  fn upcast(__p: Ptr< std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____> for std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_ > ) -> Ptr< std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____>(offset_of_field!(std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____, __base))) } }
 impl std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____ { pub  fn constructor_1(this: Ptr<Self>, ) { std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_::constructor_1(field_ptr!(this, __base)) ;
 } pub fn operator_index_4 ( this: LvalueRef<Self> , key: RvalueRef<i32 >, ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__ > { let this = this.as_pointer(); let key = key.as_pointer(); return LvalueRef ::bind ( { temporary!(__tmp_4: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));(( * ( { std___cpp2rust_tree_iterator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(((*((*temporary!(__tmp_4, ( { std_map_int__std_unique_ptr_int__std_default_delete_int____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____::try_emplace_9 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , RvalueRef ::bind ( (key ).clone() ) , ) } ) ) .upgrade().deref()) ).0.borrow()) ).clone())))) , ) } ) .upgrade().deref() ) ).1 .as_pointer() } ) ;
 } pub fn at_5 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> LvalueRef<std_unique_ptr_int__std_default_delete_int__ > { let this = this.as_pointer(); let key = key.const_cast(); let position : Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____false_ > = Rc::new(RefCell::new(( { std___cpp2rust_tree_int__std_pair_const_int__std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_int__std_unique_ptr_int__std_default_delete_int_____std_less_int___std_allocator_std_pair_const_int__std_unique_ptr_int__std_default_delete_int______true_::find_54 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) } ) )) ;

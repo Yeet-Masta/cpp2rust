@@ -237,19 +237,6 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p =
-            (__p as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
     pub unsafe fn run(this: LvalueRef<Self>) {
         let this = (this.as_ptr()
@@ -335,42 +322,6 @@ impl p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {
         this: LvalueRef<p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual>,
     ) {
         p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual::run_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual ), __base) as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual )), )
-    }
-}
-impl Upcast<p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual>
-    for p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual
-{
-    unsafe fn upcast(
-        __p: *mut p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual,
-    ) -> *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual {
-        (base_ptr!(__p, __base)
-            as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual)
-    }
-}
-impl Downcast<p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual>
-    for p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual
-{
-    unsafe fn downcast(
-        __p: *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual,
-    ) -> *mut p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {
-        (derived_ptr!(
-            __p,
-            p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual,
-            __base
-        ) as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual)
-    }
-}
-impl Polymorphic for p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base)
-            as *mut p2_pointer_to_virtual_member_function_bytes_round_trip_DeclaresVirtual);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl p2_pointer_to_virtual_member_function_bytes_round_trip_OverridesVirtual {

@@ -43,17 +43,6 @@ impl Obs {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Obs {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Obs>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Obs {
     fn delete_virtual(__p: Ptr<Obs>) {
         let __p = __p.clone();
@@ -140,27 +129,6 @@ impl P {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<Obs> for P {
-    fn upcast(__p: Ptr<P>) -> Ptr<Obs> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<P> for Obs {
-    fn downcast(__p: Ptr<Obs>) -> Ptr<P> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<P>(offset_of_field!(P, __base)))
-    }
-}
-impl Polymorphic for P {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<P>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl P {

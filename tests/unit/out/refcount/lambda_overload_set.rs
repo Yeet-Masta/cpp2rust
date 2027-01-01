@@ -96,7 +96,7 @@ impl Plain {
         return ((c as i32) + 1);
     }
 }
-pub fn call_0(
+pub fn call_1(
     f: LvalueRef<Const<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >>,
     mut x: i32,
 ) -> i32 {
@@ -178,7 +178,7 @@ return ;
     printf!(
         b"%d %d\n",
         { (*base.borrow()) },
-        ({ call_0(LvalueRef::bind(o.as_pointer()), 1,) })
+        ({ call_1(LvalueRef::bind(o.as_pointer()), 1,) })
     );
     let copy : Value<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ > = Rc::new(RefCell::new(((*o.borrow()) ).clone() )) ;
     let _dtor_copy = DestroyGuard::new(&copy);

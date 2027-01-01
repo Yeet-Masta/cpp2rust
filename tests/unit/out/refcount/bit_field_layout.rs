@@ -237,17 +237,6 @@ impl Base {
         __f(this)
     }
 }
-impl Polymorphic for Base {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Base>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Base {
     fn delete_virtual(__p: Ptr<Base>) {
         let __p = __p.clone();
@@ -333,27 +322,6 @@ impl Der {
         Base::get_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<Base> for Der {
-    fn upcast(__p: Ptr<Der>) -> Ptr<Base> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Der> for Base {
-    fn downcast(__p: Ptr<Base>) -> Ptr<Der> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Der>(offset_of_field!(Der, __base)))
-    }
-}
-impl Polymorphic for Der {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Der>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Der {

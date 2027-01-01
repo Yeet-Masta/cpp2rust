@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -1275,26 +1265,6 @@ impl std_bad_weak_ptr {
         ))
     }
 }
-impl Upcast<std_exception> for std_bad_weak_ptr {
-    unsafe fn upcast(__p: *mut std_bad_weak_ptr) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_bad_weak_ptr> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_bad_weak_ptr {
-        (derived_ptr!(__p, std_bad_weak_ptr, __base) as *mut std_bad_weak_ptr)
-    }
-}
-impl Polymorphic for std_bad_weak_ptr {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_bad_weak_ptr) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_bad_weak_ptr {
     unsafe fn delete_virtual(__p: *mut std_bad_weak_ptr) {
         let __p = (base_ptr!(__p, __base) as *mut std_exception);
@@ -1388,16 +1358,6 @@ impl std___control_block {
             .get()
             .deleter;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for std___control_block {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___control_block) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___control_block {
@@ -1541,26 +1501,6 @@ impl std___pointer_block_Node_ {
         ))
     }
 }
-impl Upcast<std___control_block> for std___pointer_block_Node_ {
-    unsafe fn upcast(__p: *mut std___pointer_block_Node_) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___pointer_block_Node_> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___pointer_block_Node_ {
-        (derived_ptr!(__p, std___pointer_block_Node_, __base) as *mut std___pointer_block_Node_)
-    }
-}
-impl Polymorphic for std___pointer_block_Node_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___pointer_block_Node_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___pointer_block_Node_ {
     unsafe fn delete_virtual(__p: *mut std___pointer_block_Node_) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
@@ -1671,26 +1611,6 @@ impl std___pointer_block_Der_ {
             (base_ptr!((this.as_ptr() as *mut std___pointer_block_Der_), __base)
                 as *mut std___control_block),
         ))
-    }
-}
-impl Upcast<std___control_block> for std___pointer_block_Der_ {
-    unsafe fn upcast(__p: *mut std___pointer_block_Der_) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___pointer_block_Der_> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___pointer_block_Der_ {
-        (derived_ptr!(__p, std___pointer_block_Der_, __base) as *mut std___pointer_block_Der_)
-    }
-}
-impl Polymorphic for std___pointer_block_Der_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___pointer_block_Der_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___pointer_block_Der_ {
@@ -1804,26 +1724,6 @@ impl std___array_block_int_ {
             (base_ptr!((this.as_ptr() as *mut std___array_block_int_), __base)
                 as *mut std___control_block),
         ))
-    }
-}
-impl Upcast<std___control_block> for std___array_block_int_ {
-    unsafe fn upcast(__p: *mut std___array_block_int_) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___array_block_int_> for std___control_block {
-    unsafe fn downcast(__p: *mut std___control_block) -> *mut std___array_block_int_ {
-        (derived_ptr!(__p, std___array_block_int_, __base) as *mut std___array_block_int_)
-    }
-}
-impl Polymorphic for std___array_block_int_ {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___array_block_int_) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___array_block_int_ {
@@ -1954,41 +1854,6 @@ impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ 
         __a0: LvalueRef<Const<std_type_info>>,
     ) -> *mut ::libc::c_void {
         std___control_block::deleter_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ ), __base) as *mut std___control_block )), __a0,)
-    }
-}
-impl Upcast<std___control_block>
-    for std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__
-{
-    unsafe fn upcast(
-        __p: *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__,
-    ) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__>
-    for std___control_block
-{
-    unsafe fn downcast(
-        __p: *mut std___control_block,
-    ) -> *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ {
-        (derived_ptr!(
-            __p,
-            std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__,
-            __base
-        )
-            as *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__)
-    }
-}
-impl Polymorphic for std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___deleter_block_int_ptr___lambda_at_smart_pointer_deleters_cpp_38_40__ {
@@ -2187,36 +2052,6 @@ impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
         )
     }
 }
-impl Upcast<std___control_block> for std___deleter_block_int_ptr__void__ptr__int_ptr__ {
-    unsafe fn upcast(
-        __p: *mut std___deleter_block_int_ptr__void__ptr__int_ptr__,
-    ) -> *mut std___control_block {
-        (base_ptr!(__p, __base) as *mut std___control_block)
-    }
-}
-impl Downcast<std___deleter_block_int_ptr__void__ptr__int_ptr__> for std___control_block {
-    unsafe fn downcast(
-        __p: *mut std___control_block,
-    ) -> *mut std___deleter_block_int_ptr__void__ptr__int_ptr__ {
-        (derived_ptr!(
-            __p,
-            std___deleter_block_int_ptr__void__ptr__int_ptr__,
-            __base
-        ) as *mut std___deleter_block_int_ptr__void__ptr__int_ptr__)
-    }
-}
-impl Polymorphic for std___deleter_block_int_ptr__void__ptr__int_ptr__ {
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___deleter_block_int_ptr__void__ptr__int_ptr__,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___control_block);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___deleter_block_int_ptr__void__ptr__int_ptr__ {
     unsafe fn delete_virtual(__p: *mut std___deleter_block_int_ptr__void__ptr__int_ptr__) {
         let __p = (base_ptr!(__p, __base) as *mut std___control_block);
@@ -2410,16 +2245,6 @@ pub struct Node {
     pub __base: std_enable_shared_from_this_Node_,
     pub v: i32,
 }
-impl Upcast<std_enable_shared_from_this_Node_> for Node {
-    unsafe fn upcast(__p: *mut Node) -> *mut std_enable_shared_from_this_Node_ {
-        (base_ptr!(__p, __base) as *mut std_enable_shared_from_this_Node_)
-    }
-}
-impl Downcast<Node> for std_enable_shared_from_this_Node_ {
-    unsafe fn downcast(__p: *mut std_enable_shared_from_this_Node_) -> *mut Node {
-        (derived_ptr!(__p, Node, __base) as *mut Node)
-    }
-}
 impl Node {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).__base).write(<std_enable_shared_from_this_Node_>::default());
@@ -2492,16 +2317,6 @@ impl Base {
     pub unsafe fn f_virtual(this: LvalueRef<Const<Base>>) -> i32 {
         let __f = (*(this.as_ptr() as *const Base)).__vptr.get().f;
         __f(this)
-    }
-}
-impl Polymorphic for Base {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Base) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Base {
@@ -2587,26 +2402,6 @@ impl Der {
         Base::f_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Der), __base) as *const Base),
         ))
-    }
-}
-impl Upcast<Base> for Der {
-    unsafe fn upcast(__p: *mut Der) -> *mut Base {
-        (base_ptr!(__p, __base) as *mut Base)
-    }
-}
-impl Downcast<Der> for Base {
-    unsafe fn downcast(__p: *mut Base) -> *mut Der {
-        (derived_ptr!(__p, Der, __base) as *mut Der)
-    }
-}
-impl Polymorphic for Der {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Der) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Base);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Der {

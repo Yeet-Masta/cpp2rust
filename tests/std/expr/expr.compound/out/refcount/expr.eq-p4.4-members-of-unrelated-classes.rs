@@ -24,18 +24,6 @@ pub struct FirstDerived {
     #[offset(0)]
     pub value: i32,
 }
-impl Upcast<CommonBase> for FirstDerived {
-    fn upcast(__p: Ptr<FirstDerived>) -> Ptr<CommonBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<FirstDerived> for CommonBase {
-    fn downcast(__p: Ptr<CommonBase>) -> Ptr<FirstDerived> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<FirstDerived>(offset_of_field!(FirstDerived, __base))
-        })
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -47,18 +35,6 @@ pub struct SecondDerived {
     pub __base: CommonBase,
     #[offset(0)]
     pub value: i32,
-}
-impl Upcast<CommonBase> for SecondDerived {
-    fn upcast(__p: Ptr<SecondDerived>) -> Ptr<CommonBase> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<SecondDerived> for CommonBase {
-    fn downcast(__p: Ptr<CommonBase>) -> Ptr<SecondDerived> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<SecondDerived>(offset_of_field!(SecondDerived, __base))
-        })
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

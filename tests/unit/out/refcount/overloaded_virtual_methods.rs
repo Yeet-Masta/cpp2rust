@@ -45,17 +45,6 @@ impl V {
         __f(this, __a0)
     }
 }
-impl Polymorphic for V {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<V>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl V {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&V::__VTABLE_0));
@@ -188,27 +177,6 @@ impl P {
         )
     }
 }
-impl Upcast<V> for P {
-    fn upcast(__p: Ptr<P>) -> Ptr<V> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<P> for V {
-    fn downcast(__p: Ptr<V>) -> Ptr<P> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<P>(offset_of_field!(P, __base)))
-    }
-}
-impl Polymorphic for P {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<P>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl P {
     pub fn visit_1(this: LvalueRef<Self>, a: LvalueRef<Const<A>>) {
         let this = this.as_pointer();
@@ -307,27 +275,6 @@ impl Q {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<V> for Q {
-    fn upcast(__p: Ptr<Q>) -> Ptr<V> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Q> for V {
-    fn downcast(__p: Ptr<V>) -> Ptr<Q> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base)))
-    }
-}
-impl Polymorphic for Q {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Q>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Q {

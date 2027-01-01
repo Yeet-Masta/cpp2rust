@@ -36,16 +36,6 @@ pub struct D {
     #[offset(4)]
     y: i32,
 }
-impl Upcast<B> for D {
-    fn upcast(__p: Ptr<D>) -> Ptr<B> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<D> for B {
-    fn downcast(__p: Ptr<B>) -> Ptr<D> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<D>(offset_of_field!(D, __base)))
-    }
-}
 impl D {
     pub fn constructor_1(this: Ptr<Self>, mut a: i32, mut b: i32) {
         B::constructor_1(field_ptr!(this, __base), a);

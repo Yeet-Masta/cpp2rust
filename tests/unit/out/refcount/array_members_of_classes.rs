@@ -192,7 +192,7 @@ fn main_0() -> i32 {
         let __s = (Ptr::<i8>::from_string_literal(b"e")).to_c_bytes();
         ((*loc.borrow_mut())[(1) as usize]).replace_chars(0, usize::MAX, &__s);
     };
-    let _ = st_0.with(|_| ());
+    let _ = st_1.with(|_| ());
     let mut p: Ptr<B> = {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(
@@ -322,7 +322,7 @@ fn main_0() -> i32 {
                     {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| {
                             __v.put_str(&string_bytes(
-                                (&(*st_0.with(Value::clone).borrow())[(0) as usize]),
+                                (&(*st_1.with(Value::clone).borrow())[(0) as usize]),
                             ))
                         });
                     }
@@ -358,13 +358,13 @@ fn main_0() -> i32 {
     0
 }
 libcc2rs::shared_static!(
-    static st_0: Value<Box<[Vec<i8>]>> = {
+    static st_1: Value<Box<[Vec<i8>]>> = {
         let __static: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(
             (0..2).map(|_| vec![0]).collect::<Box<[Vec<i8>]>>(),
         ));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                st_0.with(Value::clone).as_pointer(),
+                st_1.with(Value::clone).as_pointer(),
             ))
         });
         __static

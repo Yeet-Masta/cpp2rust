@@ -43,16 +43,6 @@ impl S {
         __f(this)
     }
 }
-impl Polymorphic for S {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut S) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut S);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl S {
     unsafe fn delete_virtual(__p: *mut S) {
         let __p = (__p as *mut S);
@@ -138,26 +128,6 @@ impl Q {
         S::area_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Q), __base) as *const S),
         ))
-    }
-}
-impl Upcast<S> for Q {
-    unsafe fn upcast(__p: *mut Q) -> *mut S {
-        (base_ptr!(__p, __base) as *mut S)
-    }
-}
-impl Downcast<Q> for S {
-    unsafe fn downcast(__p: *mut S) -> *mut Q {
-        (derived_ptr!(__p, Q, __base) as *mut Q)
-    }
-}
-impl Polymorphic for Q {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Q) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut S);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Q {

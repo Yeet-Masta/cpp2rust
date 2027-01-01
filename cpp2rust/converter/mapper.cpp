@@ -35,7 +35,8 @@ bool IsRefExpr(clang::ASTContext &ctx, const clang::Expr *expr) {
 
 bool HasFunctionOfRuntime(const clang::FunctionDecl *decl) {
   static const llvm::StringSet<> names = {
-      "calloc", "fread", "free", "fwrite", "malloc", "realloc", "strdup"};
+      "calloc", "fcntl",  "fread", "free",   "fwrite",  "ioctl",
+      "malloc", "mremap", "open",  "openat", "realloc", "strdup"};
   return !IsUserDefinedDecl(decl) && decl->getIdentifier() &&
          names.contains(decl->getName());
 }

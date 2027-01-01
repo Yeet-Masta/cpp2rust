@@ -54,16 +54,6 @@ impl std_exception {
         __f(this)
     }
 }
-impl Polymorphic for std_exception {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_exception) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_exception {
     unsafe fn delete_virtual(__p: *mut std_exception) {
         let __p = (__p as *mut std_exception);
@@ -197,26 +187,6 @@ impl std_runtime_error {
             (base_ptr!((this.as_ptr() as *const std_runtime_error), __base)
                 as *const std_exception),
         ))
-    }
-}
-impl Upcast<std_exception> for std_runtime_error {
-    unsafe fn upcast(__p: *mut std_runtime_error) -> *mut std_exception {
-        (base_ptr!(__p, __base) as *mut std_exception)
-    }
-}
-impl Downcast<std_runtime_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_runtime_error {
-        (derived_ptr!(__p, std_runtime_error, __base) as *mut std_runtime_error)
-    }
-}
-impl Polymorphic for std_runtime_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_runtime_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std_runtime_error {
@@ -432,16 +402,6 @@ impl std_error_category {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for std_error_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_error_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std_error_category {
     unsafe fn delete_virtual(__p: *mut std_error_category) {
         let __p = (__p as *mut std_error_category);
@@ -523,7 +483,7 @@ impl std_error_condition {
         std_error_condition::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind(((generic_category_1()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((generic_category_2()).as_ptr() as *const std_error_category)),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -556,7 +516,7 @@ impl Default for std_error_condition {
         unsafe {
             std_error_condition {
                 value_: 0,
-                category_: ((generic_category_1()).as_ptr() as *const std_error_category),
+                category_: ((generic_category_2()).as_ptr() as *const std_error_category),
             }
         }
     }
@@ -598,7 +558,7 @@ impl std_error_code {
         std_error_code::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind(((system_category_2()).as_ptr() as *const std_error_category)),
+            LvalueRef::bind(((system_category_3()).as_ptr() as *const std_error_category)),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -641,12 +601,12 @@ impl Default for std_error_code {
         unsafe {
             std_error_code {
                 value_: 0,
-                category_: ((system_category_2()).as_ptr() as *const std_error_category),
+                category_: ((system_category_3()).as_ptr() as *const std_error_category),
             }
         }
     }
 }
-pub unsafe fn operator_eq_3(
+pub unsafe fn operator_eq_4(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -694,7 +654,7 @@ impl std_error_category {
                         code,
                     )
                 );
-                operator_eq_3(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(condition))
+                operator_eq_4(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(condition))
             })
         };
     }
@@ -817,27 +777,6 @@ impl std___cpp2rust_generic_category {
             __a0,
             __a1,
         )
-    }
-}
-impl Upcast<std_error_category> for std___cpp2rust_generic_category {
-    unsafe fn upcast(__p: *mut std___cpp2rust_generic_category) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<std___cpp2rust_generic_category> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut std___cpp2rust_generic_category {
-        (derived_ptr!(__p, std___cpp2rust_generic_category, __base)
-            as *mut std___cpp2rust_generic_category)
-    }
-}
-impl Polymorphic for std___cpp2rust_generic_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_generic_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl std___cpp2rust_generic_category {
@@ -1005,27 +944,6 @@ impl std___cpp2rust_system_category {
         )
     }
 }
-impl Upcast<std_error_category> for std___cpp2rust_system_category {
-    unsafe fn upcast(__p: *mut std___cpp2rust_system_category) -> *mut std_error_category {
-        (base_ptr!(__p, __base) as *mut std_error_category)
-    }
-}
-impl Downcast<std___cpp2rust_system_category> for std_error_category {
-    unsafe fn downcast(__p: *mut std_error_category) -> *mut std___cpp2rust_system_category {
-        (derived_ptr!(__p, std___cpp2rust_system_category, __base)
-            as *mut std___cpp2rust_system_category)
-    }
-}
-impl Polymorphic for std___cpp2rust_system_category {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_system_category) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std_error_category);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_system_category {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_system_category) {
         let __p = (base_ptr!(__p, __base) as *mut std_error_category);
@@ -1072,7 +990,7 @@ impl std___cpp2rust_system_category {
             std_error_condition::constructor_2(
                 &raw mut __v,
                 code,
-                LvalueRef::bind(((generic_category_1()).as_ptr() as *const std_error_category)),
+                LvalueRef::bind(((generic_category_2()).as_ptr() as *const std_error_category)),
             );
             __v
         };
@@ -1083,13 +1001,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub unsafe fn generic_category_1() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_4);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_4)).__base);
-}
-pub unsafe fn system_category_2() -> LvalueRef<Const<std_error_category>> {
+pub unsafe fn generic_category_2() -> LvalueRef<Const<std_error_category>> {
     libcc2rs::LazyStatic::get(&raw mut category_5);
     return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_5)).__base);
+}
+pub unsafe fn system_category_3() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_6);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_6)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1143,36 +1061,6 @@ impl std_system_error {
             ))
         },
     };
-}
-impl Upcast<std_runtime_error> for std_system_error {
-    unsafe fn upcast(__p: *mut std_system_error) -> *mut std_runtime_error {
-        (base_ptr!(__p, __base) as *mut std_runtime_error)
-    }
-}
-impl Downcast<std_system_error> for std_runtime_error {
-    unsafe fn downcast(__p: *mut std_runtime_error) -> *mut std_system_error {
-        (derived_ptr!(__p, std_system_error, __base) as *mut std_system_error)
-    }
-}
-impl Upcast<std_exception> for std_system_error {
-    unsafe fn upcast(__p: *mut std_system_error) -> *mut std_exception {
-        (base_ptr!(__p, __base.__base) as *mut std_exception)
-    }
-}
-impl Downcast<std_system_error> for std_exception {
-    unsafe fn downcast(__p: *mut std_exception) -> *mut std_system_error {
-        (derived_ptr!(__p, std_system_error, __base.__base) as *mut std_system_error)
-    }
-}
-impl Polymorphic for std_system_error {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std_system_error) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut std_exception);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
 }
 impl std_system_error {
     unsafe fn delete_virtual(__p: *mut std_system_error) {
@@ -1389,28 +1277,12 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_4: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
                 let mut __v: std___cpp2rust_generic_category = ZeroInitialization::zero_init();
                 std___cpp2rust_generic_category::constructor_1(&raw mut __v);
-                __v
-            };
-            libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_4,
-                )))
-            });
-            __static
-        }
-    });
-static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
-    libcc2rs::LazyStatic::new(|| unsafe {
-        {
-            let __static: std___cpp2rust_system_category = {
-                let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
-                std___cpp2rust_system_category::constructor_1(&raw mut __v);
                 __v
             };
             libcc2rs::register_static_destructor(|| {
@@ -1421,7 +1293,23 @@ static mut category_5: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
             __static
         }
     });
-pub unsafe fn __cpp2rust_check_thread_6(mut error: i32) {
+static mut category_6: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+    libcc2rs::LazyStatic::new(|| unsafe {
+        {
+            let __static: std___cpp2rust_system_category = {
+                let mut __v: std___cpp2rust_system_category = ZeroInitialization::zero_init();
+                std___cpp2rust_system_category::constructor_1(&raw mut __v);
+                __v
+            };
+            libcc2rs::register_static_destructor(|| {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
+                    &raw mut category_6,
+                )))
+            });
+            __static
+        }
+    });
+pub unsafe fn __cpp2rust_check_thread_7(mut error: i32) {
     if ((error) != (0)) {
         ::libcc2rs::throw_unsafe(
             {
@@ -1430,7 +1318,7 @@ pub unsafe fn __cpp2rust_check_thread_6(mut error: i32) {
                 std_system_error::constructor_4(
                     __p,
                     error,
-                    LvalueRef::bind(((generic_category_1()).as_ptr() as *const std_error_category)),
+                    LvalueRef::bind(((generic_category_2()).as_ptr() as *const std_error_category)),
                 );
                 __p
             },
@@ -1570,16 +1458,6 @@ impl std___cpp2rust_thread_main {
         __f(this)
     }
 }
-impl Polymorphic for std___cpp2rust_thread_main {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut std___cpp2rust_thread_main) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut std___cpp2rust_thread_main);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_thread_main {
     unsafe fn delete_virtual(__p: *mut std___cpp2rust_thread_main) {
         let __p = (__p as *mut std___cpp2rust_thread_main);
@@ -1669,43 +1547,6 @@ impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_1
         std___cpp2rust_thread_main::run_virtual(LvalueRef::bind((base_ptr!((this.as_ptr() as *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__ ), __base) as *mut std___cpp2rust_thread_main )), )
     }
 }
-impl Upcast<std___cpp2rust_thread_main>
-    for std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__,
-    ) -> *mut std___cpp2rust_thread_main {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_thread_main)
-    }
-}
-impl Downcast<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__>
-    for std___cpp2rust_thread_main
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_thread_main,
-    ) -> *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__,
-            __base
-        )
-            as *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__)
-    }
-}
-impl Polymorphic
-    for std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__
-{
-    unsafe fn dynamic_cast<__D: 'static>(
-        __p: *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__,
-    ) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut std___cpp2rust_thread_main);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__ {
     unsafe fn delete_virtual(
         __p: *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__,
@@ -1774,7 +1615,7 @@ impl std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_1
         __invoke_0(RvalueRef::bind(&mut (*this).f_));
     }
 }
-pub unsafe fn __cpp2rust_run_thread_7(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
+pub unsafe fn __cpp2rust_run_thread_8(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(( main as *mut std___cpp2rust_thread_main ) ));
     std___cpp2rust_thread_main::run_virtual ( LvalueRef::bind(&raw mut ( * std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: operator_arrow ( LvalueRef::bind(&raw const owner ) , ) ) ) , ) ;
     return std::ptr::null_mut();
@@ -1785,38 +1626,38 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1((base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_static_reference_temporaries_cpp_70_15__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main ) ));
-        __cpp2rust_check_thread_6 ( libcc2rs::c_pthread_create_unsafe((( & mut ( * this ) . id_ . thread_ as *mut u64 ) ), (std::ptr::null() ), (Some(__cpp2rust_run_thread_7 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void ) ), (( std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void ) )) , ) ;
+        __cpp2rust_check_thread_7 ( libcc2rs::c_pthread_create_unsafe((( & mut ( * this ) . id_ . thread_ as *mut u64 ) ), (std::ptr::null() ), (Some(__cpp2rust_run_thread_8 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void ) ), (( std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void ) )) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
-pub unsafe fn operator_eq_8(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_eq_9(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return ((a.thread_) == (b.thread_));
 }
-pub unsafe fn operator_ne_9(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_ne_10(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return !({
         let _a: std_thread_id = a;
-        operator_eq_8(_a, b)
+        operator_eq_9(_a, b)
     });
 }
-pub unsafe fn operator_lt_10(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_lt_11(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return ((a.thread_) < (b.thread_));
 }
-pub unsafe fn operator_gt_11(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_gt_12(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return ({
         let _a: std_thread_id = b;
-        operator_lt_10(_a, a)
+        operator_lt_11(_a, a)
     });
 }
-pub unsafe fn operator_le_12(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_le_13(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return !({
         let _a: std_thread_id = b;
-        operator_lt_10(_a, a)
+        operator_lt_11(_a, a)
     });
 }
-pub unsafe fn operator_ge_13(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_ge_14(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return !({
         let _a: std_thread_id = a;
-        operator_lt_10(_a, b)
+        operator_lt_11(_a, b)
     });
 }
 #[repr(C)]
@@ -1868,12 +1709,12 @@ impl std_thread {
         let this = (this.as_ptr() as *const std_thread);
         return !({
             let _a: std_thread_id = (*this).id_;
-            operator_eq_8(_a, <std_thread_id>::default())
+            operator_eq_9(_a, <std_thread_id>::default())
         });
     }
     pub unsafe fn join(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_thread);
-        __cpp2rust_check_thread_6(
+        __cpp2rust_check_thread_7(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_join(((*this).id_.thread_), (std::ptr::null_mut()))
             } else {
@@ -1884,7 +1725,7 @@ impl std_thread {
     }
     pub unsafe fn detach(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut std_thread);
-        __cpp2rust_check_thread_6(
+        __cpp2rust_check_thread_7(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_detach(((*this).id_.thread_))
             } else {
@@ -1981,16 +1822,6 @@ impl B {
         __f(this)
     }
 }
-impl Polymorphic for B {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut B) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl B {
     unsafe fn delete_virtual(__p: *mut B) {
         let __p = (__p as *mut B);
@@ -2075,26 +1906,6 @@ impl D {
         B::n_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const D), __base) as *const B),
         ))
-    }
-}
-impl Upcast<B> for D {
-    unsafe fn upcast(__p: *mut D) -> *mut B {
-        (base_ptr!(__p, __base) as *mut B)
-    }
-}
-impl Downcast<D> for B {
-    unsafe fn downcast(__p: *mut B) -> *mut D {
-        (derived_ptr!(__p, D, __base) as *mut D)
-    }
-}
-impl Polymorphic for D {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut D) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut B);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl D {
@@ -2204,9 +2015,9 @@ pub struct R {
     pub r: *const B,
     pub k: i32,
 }
-pub unsafe fn f_14(mut a: i32, s: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
+pub unsafe fn f_15(mut a: i32, s: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
     let s = (s.as_ptr() as *const Vec<libc::c_char>);
-    b_15_guard.init_unsafe(|| unsafe {
+    b_16_guard.init_unsafe(|| unsafe {
         let __static: *const B = {
             let __tmp_8 = libcc2rs::StaticTemporary::<D>::new();
             &(*({
@@ -2241,17 +2052,17 @@ pub unsafe fn f_14(mut a: i32, s: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
             .__base
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut b_15);
+        libcc2rs::LazyStatic::get(&raw mut b_16);
     });
     return B::n_virtual(LvalueRef::bind(
-        &raw const (*(*libcc2rs::LazyStatic::get(&raw mut b_15))),
+        &raw const (*(*libcc2rs::LazyStatic::get(&raw mut b_16))),
     ));
 }
-static mut b_15: libcc2rs::LazyStatic<*const B> =
+static mut b_16: libcc2rs::LazyStatic<*const B> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static b_15_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn g_16(mut a: i32) -> i32 {
-    r_17_guard.init_unsafe(|| unsafe {
+static b_16_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn g_17(mut a: i32) -> i32 {
+    r_18_guard.init_unsafe(|| unsafe {
         let __static: R = {
             let __tmp_10 = libcc2rs::StaticTemporary::<D>::new();
             R {
@@ -2289,17 +2100,17 @@ pub unsafe fn g_16(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut r_17);
+        libcc2rs::LazyStatic::get(&raw mut r_18);
     });
     return ((B::n_virtual(LvalueRef::bind(
-        &raw const (*(*libcc2rs::LazyStatic::get(&raw mut r_17)).r),
-    ))) + ((*libcc2rs::LazyStatic::get(&raw mut r_17)).k));
+        &raw const (*(*libcc2rs::LazyStatic::get(&raw mut r_18)).r),
+    ))) + ((*libcc2rs::LazyStatic::get(&raw mut r_18)).k));
 }
-static mut r_17: libcc2rs::LazyStatic<R> =
+static mut r_18: libcc2rs::LazyStatic<R> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static r_17_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn h_18(mut a: i32) -> i32 {
-    x_19_guard.init_unsafe(|| unsafe {
+static r_18_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn h_19(mut a: i32) -> i32 {
+    x_20_guard.init_unsafe(|| unsafe {
         let __static: *const i32 = {
             let __tmp_12 = libcc2rs::StaticTemporary::<i32>::new();
             {
@@ -2308,9 +2119,9 @@ pub unsafe fn h_18(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut x_19);
+        libcc2rs::LazyStatic::get(&raw mut x_20);
     });
-    y_20_guard.init_unsafe(|| unsafe {
+    y_21_guard.init_unsafe(|| unsafe {
         let __static: *mut i32 = {
             let __tmp_13 = libcc2rs::StaticTemporary::<i32>::new();
             {
@@ -2319,20 +2130,20 @@ pub unsafe fn h_18(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut y_20);
+        libcc2rs::LazyStatic::get(&raw mut y_21);
     });
-    (*(*libcc2rs::LazyStatic::get(&raw mut y_20))).postfix_inc();
-    return (((*(*libcc2rs::LazyStatic::get(&raw mut x_19))) * (100))
-        + (*(*libcc2rs::LazyStatic::get(&raw mut y_20))));
+    (*(*libcc2rs::LazyStatic::get(&raw mut y_21))).postfix_inc();
+    return (((*(*libcc2rs::LazyStatic::get(&raw mut x_20))) * (100))
+        + (*(*libcc2rs::LazyStatic::get(&raw mut y_21))));
 }
-static mut x_19: libcc2rs::LazyStatic<*const i32> =
+static mut x_20: libcc2rs::LazyStatic<*const i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static x_19_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut y_20: libcc2rs::LazyStatic<*mut i32> =
+static x_20_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static mut y_21: libcc2rs::LazyStatic<*mut i32> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static y_20_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn arr_21(mut a: i32) -> i32 {
-    x_22_guard.init_unsafe(|| unsafe {
+static y_21_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn arr_22(mut a: i32) -> i32 {
+    x_23_guard.init_unsafe(|| unsafe {
         let __static: *const [i32; 3] = {
             let __tmp_14 = libcc2rs::StaticTemporary::<[i32; 3]>::new();
             {
@@ -2341,17 +2152,17 @@ pub unsafe fn arr_21(mut a: i32) -> i32 {
             }
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut x_22);
+        libcc2rs::LazyStatic::get(&raw mut x_23);
     });
-    return ((((*(*libcc2rs::LazyStatic::get(&raw mut x_22)))[(0) as usize])
-        + (((*(*libcc2rs::LazyStatic::get(&raw mut x_22)))[(1) as usize]) * (10)))
-        + (((*(*libcc2rs::LazyStatic::get(&raw mut x_22)))[(2) as usize]) * (100)));
+    return ((((*(*libcc2rs::LazyStatic::get(&raw mut x_23)))[(0) as usize])
+        + (((*(*libcc2rs::LazyStatic::get(&raw mut x_23)))[(1) as usize]) * (10)))
+        + (((*(*libcc2rs::LazyStatic::get(&raw mut x_23)))[(2) as usize]) * (100)));
 }
-static mut x_22: libcc2rs::LazyStatic<*const [i32; 3]> =
+static mut x_23: libcc2rs::LazyStatic<*const [i32; 3]> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static x_22_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn t_23(mut a: i32) -> i32 {
-    b_24_guard.with(|__guard| {
+static x_23_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn t_24(mut a: i32) -> i32 {
+    b_25_guard.with(|__guard| {
         __guard.init_unsafe(|| unsafe {
             let __static: *const B = {
                 let __tmp_15 = libcc2rs::StaticTemporary::<D>::new();
@@ -2387,20 +2198,20 @@ pub unsafe fn t_23(mut a: i32) -> i32 {
                 .__base
             };
             libcc2rs::put_static_value(__static);
-            libcc2rs::LazyThreadLocal::get(&raw mut b_24);
+            libcc2rs::LazyThreadLocal::get(&raw mut b_25);
         })
     });
     return B::n_virtual(LvalueRef::bind(
-        &raw const (*(*libcc2rs::LazyThreadLocal::get(&raw mut b_24))),
+        &raw const (*(*libcc2rs::LazyThreadLocal::get(&raw mut b_25))),
     ));
 }
-static mut b_24: libcc2rs::LazyThreadLocal<*const B> =
+static mut b_25: libcc2rs::LazyThreadLocal<*const B> =
     libcc2rs::LazyThreadLocal::new(|| unsafe { libcc2rs::take_static_value() });
 thread_local!(
-    static b_24_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+    static b_25_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 );
-pub unsafe fn name_25(mut i: i32) -> LvalueRef<Const<Vec<libc::c_char>>> {
-    n_26_guard.init_unsafe(|| unsafe {
+pub unsafe fn name_26(mut i: i32) -> LvalueRef<Const<Vec<libc::c_char>>> {
+    n_27_guard.init_unsafe(|| unsafe {
         let __static: *const Vec<libc::c_char> = {
             let __tmp_17 = libcc2rs::StaticTemporary::<Vec<libc::c_char>>::new();
             {
@@ -2426,13 +2237,13 @@ pub unsafe fn name_25(mut i: i32) -> LvalueRef<Const<Vec<libc::c_char>>> {
             }
         };
         libcc2rs::put_static_value(__static);
-        libcc2rs::LazyStatic::get(&raw mut n_26);
+        libcc2rs::LazyStatic::get(&raw mut n_27);
     });
-    return LvalueRef::bind((*libcc2rs::LazyStatic::get(&raw mut n_26)));
+    return LvalueRef::bind((*libcc2rs::LazyStatic::get(&raw mut n_27)));
 }
-static mut n_26: libcc2rs::LazyStatic<*const Vec<libc::c_char>> =
+static mut n_27: libcc2rs::LazyStatic<*const Vec<libc::c_char>> =
     libcc2rs::LazyStatic::new(|| unsafe { libcc2rs::take_static_value() });
-static n_26_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static n_27_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -2451,7 +2262,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                f_14(-1_i32, LvalueRef::bind(&mut __tmp_18))
+                f_15(-1_i32, LvalueRef::bind(&mut __tmp_18))
             })
         };
         ::libcc2rs::Flow::Next
@@ -2485,7 +2296,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                f_14(5, LvalueRef::bind(&mut __tmp_19))
+                f_15(5, LvalueRef::bind(&mut __tmp_19))
             }),
         )
     };
@@ -2501,20 +2312,20 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                f_14(7, LvalueRef::bind(&mut __tmp_20))
+                f_15(7, LvalueRef::bind(&mut __tmp_20))
             }),
         )
     };
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (g_16(4)));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (g_16(9)));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h_18(2)));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h_18(3)));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (arr_21(1)));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (arr_21(5)));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (g_17(4)));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (g_17(9)));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h_19(2)));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h_19(3)));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (arr_22(1)));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (arr_22(5)));
     libc::printf(
         c"%s %s\n".as_ptr() as *const libc::c_char,
-        ((*((name_25(4)).as_ptr() as *const Vec<libc::c_char>)).as_ptr()),
-        ((*((name_25(6)).as_ptr() as *const Vec<libc::c_char>)).as_ptr()),
+        ((*((name_26(4)).as_ptr() as *const Vec<libc::c_char>)).as_ptr()),
+        ((*((name_26(6)).as_ptr() as *const Vec<libc::c_char>)).as_ptr()),
     );
     {
         temporary!(__tmp_22: FnPtr<fn()> = ZeroInitialization::zero_init());
@@ -2527,8 +2338,8 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(temporary!(
                         __tmp_22 = FnPtr::<fn()>::new(|| {
                             unsafe {
-                                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (t_23(3)));
-                                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (t_23(8)));
+                                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (t_24(3)));
+                                libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (t_24(8)));
                             }
                         })
                     ))

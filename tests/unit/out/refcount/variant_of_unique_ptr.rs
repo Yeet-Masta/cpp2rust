@@ -601,42 +601,6 @@ pub struct std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delet
     #[byte_size(8)]
     pub value: Ptr<N>,
 }
-impl Upcast<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>,
-    ) -> Ptr<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>,
-    ) -> Ptr<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>(offset_of_field!(std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___, __base)))
-    }
-}
-impl Upcast<std___cpp2rust_alternatives_2_>
-    for std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>,
-    ) -> Ptr<std___cpp2rust_alternatives_2_> {
-        (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_2_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_2_>,
-    ) -> Ptr<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>(offset_of_field!(std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___, __base)).derived_ptr::<std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___>(offset_of_field!(std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___, __base)))
-    }
-}
 impl std___cpp2rust_alternatives_0__N__std_unique_ptr_M__std_default_delete_M___ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -658,24 +622,6 @@ pub struct std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<std_unique_ptr_M__std_default_delete_M__>,
-}
-impl Upcast<std___cpp2rust_alternatives_2_>
-    for std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___
-{
-    fn upcast(
-        __p: Ptr<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>,
-    ) -> Ptr<std___cpp2rust_alternatives_2_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>
-    for std___cpp2rust_alternatives_2_
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_alternatives_2_>,
-    ) -> Ptr<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___>(offset_of_field!(std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___, __base)))
-    }
 }
 impl std___cpp2rust_alternatives_1__std_unique_ptr_M__std_default_delete_M___ {
     pub fn constructor_1(this: Ptr<Self>) {

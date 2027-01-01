@@ -106,21 +106,6 @@ pub struct std___cpp2rust_tuple_elements_0__int_refref_ {
     pub __base: std___cpp2rust_tuple_elements_1_,
     pub element: *mut i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__int_refref_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_refref_,
-    ) -> *mut std___cpp2rust_tuple_elements_1_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_refref_> for std___cpp2rust_tuple_elements_1_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_refref_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__int_refref_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__int_refref_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int_refref_ {
     pub unsafe fn constructor_7(
         this: *mut Self,
@@ -173,50 +158,6 @@ pub struct std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_
     pub __base: std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_,
     pub element: *mut i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_>
-    for std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_>
-    for std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int_refref__const_char__ref_arr2arr_ {
     pub unsafe fn constructor_7(
         this: *mut Self,
@@ -246,28 +187,6 @@ impl std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
 pub struct std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: *const [libc::c_char; 2],
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_>
-    for std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_>
-    for std___cpp2rust_tuple_elements_2_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_)
-    }
 }
 impl std___cpp2rust_tuple_elements_1__const_char__ref_arr2arr_ {}
 #[repr(C)]
@@ -307,28 +226,6 @@ pub struct std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {
     pub __base: std___cpp2rust_tuple_elements_1_,
     pub element: *const [libc::c_char; 2],
 }
-impl Upcast<std___cpp2rust_tuple_elements_1_>
-    for std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_,
-    ) -> *mut std___cpp2rust_tuple_elements_1_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_>
-    for std___cpp2rust_tuple_elements_1_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_,
-            __base
-        ) as *mut std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__const_char__ref_arr2arr_ {}
 impl std___cpp2rust_tuple_elements_0__int__char_ {
     pub unsafe fn constructor_2_1(
@@ -356,43 +253,6 @@ pub struct std___cpp2rust_tuple_elements_0__int__char_ {
     pub __base: std___cpp2rust_tuple_elements_1__char_,
     pub element: i32,
 }
-impl Upcast<std___cpp2rust_tuple_elements_1__char_>
-    for std___cpp2rust_tuple_elements_0__int__char_
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__char_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1__char_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__char_>
-    for std___cpp2rust_tuple_elements_1__char_
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__char_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__int__char_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__int__char_)
-    }
-}
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_0__int__char_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base.__base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int__char_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int__char_ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tuple_elements_0__int__char_,
-            __base.__base
-        ) as *mut std___cpp2rust_tuple_elements_0__int__char_)
-    }
-}
 impl std___cpp2rust_tuple_elements_0__int__char_ {}
 impl std___cpp2rust_tuple_elements_1__char_ {
     pub unsafe fn constructor_2_1(
@@ -414,21 +274,6 @@ pub struct std___cpp2rust_tuple_elements_1__char_ {
     pub __base: std___cpp2rust_tuple_elements_2_,
     pub element: libc::c_char,
 }
-impl Upcast<std___cpp2rust_tuple_elements_2_> for std___cpp2rust_tuple_elements_1__char_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_1__char_,
-    ) -> *mut std___cpp2rust_tuple_elements_2_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_2_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_1__char_> for std___cpp2rust_tuple_elements_2_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_2_,
-    ) -> *mut std___cpp2rust_tuple_elements_1__char_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_1__char_, __base)
-            as *mut std___cpp2rust_tuple_elements_1__char_)
-    }
-}
 impl std___cpp2rust_tuple_elements_1__char_ {}
 impl std___cpp2rust_tuple_elements_0__int_ {
     pub unsafe fn constructor_2_1(
@@ -449,21 +294,6 @@ impl std___cpp2rust_tuple_elements_0__int_ {
 pub struct std___cpp2rust_tuple_elements_0__int_ {
     pub __base: std___cpp2rust_tuple_elements_1_,
     pub element: i32,
-}
-impl Upcast<std___cpp2rust_tuple_elements_1_> for std___cpp2rust_tuple_elements_0__int_ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tuple_elements_0__int_,
-    ) -> *mut std___cpp2rust_tuple_elements_1_ {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tuple_elements_1_)
-    }
-}
-impl Downcast<std___cpp2rust_tuple_elements_0__int_> for std___cpp2rust_tuple_elements_1_ {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tuple_elements_1_,
-    ) -> *mut std___cpp2rust_tuple_elements_0__int_ {
-        (derived_ptr!(__p, std___cpp2rust_tuple_elements_0__int_, __base)
-            as *mut std___cpp2rust_tuple_elements_0__int_)
-    }
 }
 impl std___cpp2rust_tuple_elements_0__int_ {}
 #[repr(C)]
@@ -1082,29 +912,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__ {
     pub __base: std___cpp2rust_tree_link,
     pub value: (Vec<libc::c_char>, P),
 }
-impl Upcast<std___cpp2rust_tree_link>
-    for std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__
-{
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__,
-    ) -> *mut std___cpp2rust_tree_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_link)
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__>
-    for std___cpp2rust_tree_link
-{
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_tree_link,
-    ) -> *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__,
-            __base
-        ) as *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__)
-    }
-}
-pub unsafe fn __cpp2rust_tree_next_28(
+pub unsafe fn __cpp2rust_tree_next_29(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if !(((*link).right).is_null()) {
@@ -1125,7 +933,7 @@ pub unsafe fn __cpp2rust_tree_next_28(
         link
     };
 }
-pub unsafe fn __cpp2rust_tree_previous_29(
+pub unsafe fn __cpp2rust_tree_previous_30(
     mut link: *mut std___cpp2rust_tree_link,
 ) -> *mut std___cpp2rust_tree_link {
     if ((*link).red) && ((((*link).parent).is_null()) || (((*(*link).parent).parent) == (link))) {
@@ -1145,7 +953,7 @@ pub unsafe fn __cpp2rust_tree_previous_29(
     }
     return parent;
 }
-pub unsafe fn __cpp2rust_tree_replace_30(
+pub unsafe fn __cpp2rust_tree_replace_31(
     mut header: *mut std___cpp2rust_tree_link,
     mut from: *mut std___cpp2rust_tree_link,
     mut to: *mut std___cpp2rust_tree_link,
@@ -1162,7 +970,7 @@ pub unsafe fn __cpp2rust_tree_replace_30(
         (*to).parent = parent;
     }
 }
-pub unsafe fn __cpp2rust_tree_rotate_left_31(
+pub unsafe fn __cpp2rust_tree_rotate_left_32(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -1171,11 +979,11 @@ pub unsafe fn __cpp2rust_tree_rotate_left_31(
     if !(((*up).left).is_null()) {
         (*(*up).left).parent = link;
     }
-    __cpp2rust_tree_replace_30(header, link, up);
+    __cpp2rust_tree_replace_31(header, link, up);
     (*up).left = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_rotate_right_32(
+pub unsafe fn __cpp2rust_tree_rotate_right_33(
     mut header: *mut std___cpp2rust_tree_link,
     mut link: *mut std___cpp2rust_tree_link,
 ) {
@@ -1184,11 +992,11 @@ pub unsafe fn __cpp2rust_tree_rotate_right_32(
     if !(((*up).right).is_null()) {
         (*(*up).right).parent = link;
     }
-    __cpp2rust_tree_replace_30(header, link, up);
+    __cpp2rust_tree_replace_31(header, link, up);
     (*up).right = link;
     (*link).parent = up;
 }
-pub unsafe fn __cpp2rust_tree_insert_33(
+pub unsafe fn __cpp2rust_tree_insert_34(
     mut header: *mut std___cpp2rust_tree_link,
     mut parent: *mut std___cpp2rust_tree_link,
     mut left: bool,
@@ -1231,22 +1039,22 @@ pub unsafe fn __cpp2rust_tree_insert_33(
         }
         if parent_left {
             if ((link) == ((*parent).right)) {
-                __cpp2rust_tree_rotate_left_31(header, parent);
+                __cpp2rust_tree_rotate_left_32(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_right_32(header, grandparent);
+            __cpp2rust_tree_rotate_right_33(header, grandparent);
         } else {
             if ((link) == ((*parent).left)) {
-                __cpp2rust_tree_rotate_right_32(header, parent);
+                __cpp2rust_tree_rotate_right_33(header, parent);
                 link = parent;
                 parent = (*link).parent;
             }
             (*parent).red = false;
             (*grandparent).red = true;
-            __cpp2rust_tree_rotate_left_31(header, grandparent);
+            __cpp2rust_tree_rotate_left_32(header, grandparent);
         }
     }
     (*(*header).parent).red = false;
@@ -1286,7 +1094,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___fal
     {
         let this = (this.as_ptr()
             as *mut std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_);
-        (*this).__link_ = __cpp2rust_tree_next_28((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_29((*this).__link_);
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn operator_post_inc_7(
@@ -1296,7 +1104,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___fal
         let this = (this.as_ptr()
             as *mut std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_);
         let mut old : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_ = ( * this ) ;
-        (*this).__link_ = __cpp2rust_tree_next_28((*this).__link_);
+        (*this).__link_ = __cpp2rust_tree_next_29((*this).__link_);
         return old;
     }
 }
@@ -1347,7 +1155,7 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<(Vec<libc::c_char>, P)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub unsafe fn operator_ne_34(
+pub unsafe fn operator_ne_35(
     a: LvalueRef<
         Const<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_>,
     >,
@@ -1399,12 +1207,12 @@ link = if left { ( * link ) . left } else { ( * link ) . right } ;
 ;
 ;
 if left { if ( ( parent ) == ( ( * ( * this ) . header_ ) . left ) ) { return parent ;
-} previous = __cpp2rust_tree_previous_29 ( parent , ) ;
+} previous = __cpp2rust_tree_previous_30 ( parent , ) ;
 } return if std_less_std_basic_string_char__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::__key ( ( previous ) .cast_const() , ) ).as_ptr() as *const Vec<libc::c_char> ) ) , LvalueRef ::bind ( key ) , ) { parent } else { std::ptr::null_mut() } ;
 } unsafe fn __attach ( this: LvalueRef<Self> , mut parent : *mut std___cpp2rust_tree_link , mut node : *mut std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___P__ , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_ { let this = (this.as_ptr() as *mut std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_ ); let mut left : bool = ( ( ( parent ) == ( ( * this ) . header_ ) ) ) || ( std_less_std_basic_string_char__ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . compare_ ) , LvalueRef ::bind ( ((std___cpp2rust_key_of_map_std_basic_string_char___P_::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) , LvalueRef ::bind ( ((std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::__key ( ( parent ) .cast_const() , ) ).as_ptr() as *const Vec<libc::c_char> ) ) , ) ) ;
 ;
 ;
-__cpp2rust_tree_insert_33 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
+__cpp2rust_tree_insert_34 ( ( * this ) . header_ , parent , left , (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) , ) ;
 ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_::constructor_2(&raw mut __v, (base_ptr!(node , __base) as *mut std___cpp2rust_tree_link ) ) ;
 __v } ;
@@ -1465,8 +1273,6 @@ impl std_map_std_basic_string_char___P__value_compare {}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
 pub struct std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ { pub __base : std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_ , }
-impl Upcast<std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_> for std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ { unsafe fn upcast(__p: *mut std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ ) -> *mut std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_ ) } }
-impl Downcast<std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___> for std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_ ) -> *mut std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___  { (derived_ptr!(__p, std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___, __base) as *mut std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ ) } }
 impl std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::constructor_1(&raw mut (*this).__base) ;
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ >, ) { let _a0 = (_a0.as_ptr() as *mut std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 } pub unsafe fn try_emplace_9_int_const_char__ref_arr3arr ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_, bool) , key: RvalueRef<Vec<libc::c_char> >, args_1: RvalueRef<i32 >, args_2 : *const [ libc::c_char ; 3] , ) { let this = (this.as_ptr() as *mut std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___ ); let key = (key.as_ptr() as *mut Vec<libc::c_char> ); let args_1 = (args_1.as_ptr() as *mut i32 ); std_map_std_basic_string_char___P__std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P___::__try_emplace_12_class_std_basic_string_char__int_const_char__ref_arr3arr ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , RvalueRef ::bind ( args_1 ) , args_2 , ) ;
@@ -1561,34 +1367,16 @@ pub struct std___cpp2rust_hash_node_std_pair_const_int__P__ {
     pub code: usize,
     pub value: (i32, P),
 }
-impl Upcast<std___cpp2rust_hash_link> for std___cpp2rust_hash_node_std_pair_const_int__P__ {
-    unsafe fn upcast(
-        __p: *mut std___cpp2rust_hash_node_std_pair_const_int__P__,
-    ) -> *mut std___cpp2rust_hash_link {
-        (base_ptr!(__p, __base) as *mut std___cpp2rust_hash_link)
-    }
-}
-impl Downcast<std___cpp2rust_hash_node_std_pair_const_int__P__> for std___cpp2rust_hash_link {
-    unsafe fn downcast(
-        __p: *mut std___cpp2rust_hash_link,
-    ) -> *mut std___cpp2rust_hash_node_std_pair_const_int__P__ {
-        (derived_ptr!(
-            __p,
-            std___cpp2rust_hash_node_std_pair_const_int__P__,
-            __base
-        ) as *mut std___cpp2rust_hash_node_std_pair_const_int__P__)
-    }
-}
-pub unsafe fn __cpp2rust_next_bucket_count_35(mut n: usize) -> usize {
+pub unsafe fn __cpp2rust_next_bucket_count_36(mut n: usize) -> usize {
     if ((n) < (14_usize)) {
-        return ((*libcc2rs::LazyStatic::get(&raw mut small_36))[(n)] as usize);
+        return ((*libcc2rs::LazyStatic::get(&raw mut small_37))[(n)] as usize);
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
         .wrapping_div((::std::mem::size_of::<u32>() as usize));
     let mut first: usize = 0_usize;
     'loop_: while ((count) > (0_usize)) {
         let mut half: usize = (count).wrapping_div(2_usize);
-        if (((*libcc2rs::LazyStatic::get(&raw mut primes_37))[((first).wrapping_add(half))]
+        if (((*libcc2rs::LazyStatic::get(&raw mut primes_38))[((first).wrapping_add(half))]
             as usize)
             < (n))
         {
@@ -1602,7 +1390,7 @@ pub unsafe fn __cpp2rust_next_bucket_count_35(mut n: usize) -> usize {
         < ((::std::mem::size_of::<[u32; 239]>() as usize)
             .wrapping_div((::std::mem::size_of::<u32>() as usize))))
     {
-        ((*libcc2rs::LazyStatic::get(&raw mut primes_37))[(first)] as usize)
+        ((*libcc2rs::LazyStatic::get(&raw mut primes_38))[(first)] as usize)
     } else {
         ((n) | (1_usize))
     };
@@ -1685,7 +1473,7 @@ impl IteratorTraits for std___cpp2rust_hash_iterator_std_pair_const_int__P___tru
     type Reference = LvalueRef<Const<(i32, P)>>;
     type IteratorCategory = ForwardIteratorTag;
 }
-pub unsafe fn operator_ne_38(
+pub unsafe fn operator_ne_39(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_pair_const_int__P___false_>>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_pair_const_int__P___false_>>,
 ) -> bool {
@@ -1731,7 +1519,7 @@ swap((& mut ( * this ) . hash_ ).bind_lvalue(), (& mut ( * other ) . hash_ ).bin
 swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).bind_lvalue()) ;
 } unsafe fn __key ( mut link : *const std___cpp2rust_hash_link , ) -> LvalueRef<Const<i32 >> { return LvalueRef ::bind ( ((std___cpp2rust_key_of_map_int__P_::key ( LvalueRef ::bind ( & ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__P__, __base) as *const std___cpp2rust_hash_node_std_pair_const_int__P__ ) ) . value ) , ) ).as_ptr() as *const i32 ) ) ;
 } unsafe fn __bucket ( this: LvalueRef<Const<Self>> , mut link : *const std___cpp2rust_hash_link , ) -> usize { let this = (this.as_ptr() as *const std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ ); return ( ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_pair_const_int__P__, __base) as *const std___cpp2rust_hash_node_std_pair_const_int__P__ ) ) . code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
-} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ ); let mut count : usize = __cpp2rust_next_bucket_count_35 ( n , ) ;
+} unsafe fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = (this.as_ptr() as *mut std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ ); let mut count : usize = __cpp2rust_next_bucket_count_36 ( n , ) ;
 ;
 ;
 if ( ( n ) != ( 0_usize ) ) { ( * this ) . next_resize_ = ( ( ( ( ( count as f64 ) ) * ( ( ( * this ) . max_load_factor_ as f64 ) ) ) ) as usize ) ;
@@ -1851,13 +1639,13 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
-static mut small_36: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut small_37: libcc2rs::LazyStatic<[u32; 14]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ]
 });
-static mut primes_37: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut primes_38: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::new(|| unsafe {
     [
         17_u32,
         19_u32,
@@ -2103,8 +1891,6 @@ static mut primes_37: libcc2rs::LazyStatic<[u32; 239]> = libcc2rs::LazyStatic::n
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
 pub struct std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___ { pub __base : std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ , }
-impl Upcast<std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_> for std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___ { unsafe fn upcast(__p: *mut std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___ ) -> *mut std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_  { (base_ptr!(__p, __base) as *mut std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ ) } }
-impl Downcast<std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___> for std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ { unsafe fn downcast(__p: *mut std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_ ) -> *mut std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___  { (derived_ptr!(__p, std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___, __base) as *mut std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___ ) } }
 impl std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___ { pub unsafe fn constructor_1(this: *mut Self, ) { { temporary!(__tmp_6: std_hash_int_ = ZeroInitialization::zero_init());temporary!(__tmp_7: std_equal_to_int_ = ZeroInitialization::zero_init());temporary!(__tmp_8: CxxAllocator<(i32, P)> = ZeroInitialization::zero_init());std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_::constructor_1(&raw mut (*this).__base, 0_usize , LvalueRef::bind(temporary!(__tmp_6 = <std_hash_int_ >::default() ) ), LvalueRef::bind(temporary!(__tmp_7 = <std_equal_to_int_ >::default() ) ), LvalueRef::bind(temporary!(__tmp_8 = CxxAllocator::zero_init() ) )) } ;
 } pub unsafe fn at_4 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> LvalueRef<P > { let this = (this.as_ptr() as *mut std_unordered_map_int__P__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P___ ); let key = (key.as_ptr() as *const i32 ); let mut node : *mut std___cpp2rust_hash_node_std_pair_const_int__P__ = ( { let _key: *const i32  = key ; let _code: usize  = std_hash_int_ :: operator_call ( LvalueRef::bind(&raw const ( * this ) . __base . hash_ ) , ( * key ) , ) ; std___cpp2rust_hash_table_int__std_pair_const_int__P___std___cpp2rust_key_of_map_int__P___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__P____true_::__find_82_int ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( _key ) , _code , ) } ) ;
 ;
@@ -2161,7 +1947,7 @@ unsafe fn main_0() -> i32 {
     object!(p, ((i32, P)), |p| {
         temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
-        pair_construct_39(
+        pair_construct_40(
             p,
             (*libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0)),
             ({
@@ -2255,12 +2041,12 @@ unsafe fn main_0() -> i32 {
         let mut __end1 : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_ = std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___P___std___cpp2rust_key_of_map_std_basic_string_char___P___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___P____true_::end_21 ( LvalueRef::bind(&raw mut m . __base ) , ) ;
         'loop_: while ({
             let _a: *const std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_  = & __begin1 ;
-            operator_ne_34(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
+            operator_ne_35(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
         }) {
             'for_body: {
-                let __decomp_40 : *mut (Vec<libc::c_char>, P) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, P) ) ) ;
-                let k: *const Vec<libc::c_char> = &mut *(*__decomp_40).get_mut::<0>();
-                let v: *mut P = &mut *(*__decomp_40).get_mut::<1>();
+                let __decomp_41 : *mut (Vec<libc::c_char>, P) = & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___P___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut (Vec<libc::c_char>, P) ) ) ;
+                let k: *const Vec<libc::c_char> = &mut *(*__decomp_41).get_mut::<0>();
+                let v: *mut P = &mut *(*__decomp_41).get_mut::<1>();
                 libc::printf(
                     c"%s %d ".as_ptr() as *const libc::c_char,
                     ((*k).as_ptr()),
@@ -2275,7 +2061,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_19: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_20: libc::c_char = ZeroInitialization::zero_init());
         temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());
-        pair_construct_41(
+        pair_construct_42(
             q,
             (*libcc2rs::LazyStatic::get(&raw mut piecewise_construct_0)),
             ({
@@ -2335,7 +2121,7 @@ pub struct cpp2rust_library_pair_indexes_0_ {
 pub struct cpp2rust_library_pair_indexes_0__1_ {
     __empty: u8,
 }
-pub unsafe fn pair_piecewise_42(
+pub unsafe fn pair_piecewise_43(
     __return: *mut (Vec<libc::c_char>, P),
     first: LvalueRef<std_tuple_const_char__ref_arr2arr_>,
     second: LvalueRef<std_tuple_int_refref__const_char__ref_arr2arr_>,
@@ -2373,7 +2159,7 @@ pub unsafe fn pair_piecewise_42(
     };
     return;
 }
-pub unsafe fn pair_piecewise_43(
+pub unsafe fn pair_piecewise_44(
     __return: *mut (i32, P),
     first: LvalueRef<std_tuple_int_refref_>,
     second: LvalueRef<std_tuple_int_refref__const_char__ref_arr2arr_>,
@@ -2405,7 +2191,7 @@ pub unsafe fn pair_piecewise_43(
     };
     return;
 }
-pub unsafe fn pair_piecewise_44(
+pub unsafe fn pair_piecewise_45(
     __return: *mut (Vec<libc::c_char>, i32),
     first: LvalueRef<std_tuple_int__char_>,
     second: LvalueRef<std_tuple_int_>,
@@ -2437,21 +2223,6 @@ pub unsafe fn pair_construct_27(
     mut first: std_tuple_const_char__ref_arr2arr_,
     mut second: std_tuple_int_refref__const_char__ref_arr2arr_,
 ) {
-    pair_piecewise_42(
-        __return,
-        LvalueRef::bind(&mut first),
-        LvalueRef::bind(&mut second),
-        <cpp2rust_library_pair_indexes_0_>::default(),
-        <cpp2rust_library_pair_indexes_0__1_>::default(),
-    );
-    return;
-}
-pub unsafe fn pair_construct_39(
-    __return: *mut (i32, P),
-    mut _a0: std_piecewise_construct_t,
-    mut first: std_tuple_int_refref_,
-    mut second: std_tuple_int_refref__const_char__ref_arr2arr_,
-) {
     pair_piecewise_43(
         __return,
         LvalueRef::bind(&mut first),
@@ -2461,13 +2232,28 @@ pub unsafe fn pair_construct_39(
     );
     return;
 }
-pub unsafe fn pair_construct_41(
+pub unsafe fn pair_construct_40(
+    __return: *mut (i32, P),
+    mut _a0: std_piecewise_construct_t,
+    mut first: std_tuple_int_refref_,
+    mut second: std_tuple_int_refref__const_char__ref_arr2arr_,
+) {
+    pair_piecewise_44(
+        __return,
+        LvalueRef::bind(&mut first),
+        LvalueRef::bind(&mut second),
+        <cpp2rust_library_pair_indexes_0_>::default(),
+        <cpp2rust_library_pair_indexes_0__1_>::default(),
+    );
+    return;
+}
+pub unsafe fn pair_construct_42(
     __return: *mut (Vec<libc::c_char>, i32),
     mut _a0: std_piecewise_construct_t,
     mut first: std_tuple_int__char_,
     mut second: std_tuple_int_,
 ) {
-    pair_piecewise_44(
+    pair_piecewise_45(
         __return,
         LvalueRef::bind(&mut first),
         LvalueRef::bind(&mut second),

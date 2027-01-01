@@ -514,7 +514,7 @@ impl S1 {
         Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
     }
 }
-pub unsafe fn f0_3() -> i32 {
+pub unsafe fn f0_4() -> i32 {
     object!(x, (CxxVector<CxxVector<i32>>), |x| Constructor::construct(
         (x),
         ((3_usize),)
@@ -612,7 +612,7 @@ pub unsafe fn f0_3() -> i32 {
     };
     return 0;
 }
-pub static mut g0_4: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { f0_3() });
+pub static mut g0_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { f0_4() });
 impl Constructor<()> for S0 {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
@@ -669,5 +669,5 @@ impl MoveAssignable
 }
 pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut npos_1);
-    libcc2rs::LazyStatic::get(&raw mut g0_4);
+    libcc2rs::LazyStatic::get(&raw mut g0_5);
 }

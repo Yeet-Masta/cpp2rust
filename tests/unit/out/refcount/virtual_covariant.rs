@@ -327,29 +327,6 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ {
     #[byte_size(16)]
     pub value: (Value<i32>, Value<Ptr<Node>>),
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__ {
-    fn upcast(
-        __p: Ptr<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__>,
-    ) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__>
-    for std___cpp2rust_tree_link
-{
-    fn downcast(
-        __p: Ptr<std___cpp2rust_tree_link>,
-    ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__>(
-                offset_of_field!(
-                    std___cpp2rust_tree_node_std_pair_const_int__Node_ptr__,
-                    __base
-                ),
-            )
-        })
-    }
-}
 pub fn __cpp2rust_tree_next_9(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
@@ -791,8 +768,6 @@ impl std_map_int__Node_ptr__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ , }
-impl Upcast<std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_> for std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ {  fn upcast(__p: Ptr< std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ > ) -> Ptr< std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___> for std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_ > ) -> Ptr< std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___>(offset_of_field!(std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___, __base))) } }
 impl std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int__std_pair_const_int__Node_ptr___std___cpp2rust_key_of_map_int__Node_ptr___std_less_int___std_allocator_std_pair_const_int__Node_ptr____true_::constructor_1(field_ptr!(this, __base)) ;
@@ -909,17 +884,6 @@ impl Node {
     pub fn label_virtual(this: LvalueRef<Const<Node>>) -> LvalueRef<Const<Vec<i8>>> {
         let __f = this.const_cast().with(|__s| __s.__vptr).get().label;
         __f(this)
-    }
-}
-impl Polymorphic for Node {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Node>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Node {
@@ -1039,27 +1003,6 @@ impl Num {
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ));
         (__r).map_non_null(|__p| __p.derived_ptr::<Num>(offset_of_field!(Num, __base)))
-    }
-}
-impl Upcast<Node> for Num {
-    fn upcast(__p: Ptr<Num>) -> Ptr<Node> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Num> for Node {
-    fn downcast(__p: Ptr<Node>) -> Ptr<Num> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Num>(offset_of_field!(Num, __base)))
-    }
-}
-impl Polymorphic for Num {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Num>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Num {
@@ -1194,27 +1137,6 @@ impl Bin {
         Node::label_virtual(LvalueRef::bind(
             (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<Node> for Bin {
-    fn upcast(__p: Ptr<Bin>) -> Ptr<Node> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Bin> for Node {
-    fn downcast(__p: Ptr<Node>) -> Ptr<Bin> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Bin>(offset_of_field!(Bin, __base)))
-    }
-}
-impl Polymorphic for Bin {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Bin>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Bin {
@@ -1355,16 +1277,6 @@ pub struct I1 {
     #[offset(0)]
     pub x: i32,
 }
-impl Upcast<CRTP_I1_> for I1 {
-    fn upcast(__p: Ptr<I1>) -> Ptr<CRTP_I1_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<I1> for CRTP_I1_ {
-    fn downcast(__p: Ptr<CRTP_I1_>) -> Ptr<I1> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<I1>(offset_of_field!(I1, __base)))
-    }
-}
 impl I1 {
     pub fn impl_(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -1429,17 +1341,6 @@ impl Handler_int_ {
     pub fn handle_virtual(this: LvalueRef<Handler_int_>, __a0: i32) -> i32 {
         let __f = this.as_pointer().with(|__s| __s.__vptr).get().handle;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for Handler_int_ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Handler_int_>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Handler_int_ {
@@ -1539,17 +1440,6 @@ impl Handler_std_basic_string_char__ {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for Handler_std_basic_string_char__ {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Handler_std_basic_string_char__>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Handler_std_basic_string_char__ {
     fn delete_virtual(__p: Ptr<Handler_std_basic_string_char__>) {
         let __p = __p.clone();
@@ -1639,27 +1529,6 @@ impl Dbl {
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
-    }
-}
-impl Upcast<Handler_int_> for Dbl {
-    fn upcast(__p: Ptr<Dbl>) -> Ptr<Handler_int_> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Dbl> for Handler_int_ {
-    fn downcast(__p: Ptr<Handler_int_>) -> Ptr<Dbl> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Dbl>(offset_of_field!(Dbl, __base)))
-    }
-}
-impl Polymorphic for Dbl {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Dbl>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Dbl {
@@ -1764,27 +1633,6 @@ impl Cat {
         )
     }
 }
-impl Upcast<Handler_std_basic_string_char__> for Cat {
-    fn upcast(__p: Ptr<Cat>) -> Ptr<Handler_std_basic_string_char__> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Cat> for Handler_std_basic_string_char__ {
-    fn downcast(__p: Ptr<Handler_std_basic_string_char__>) -> Ptr<Cat> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Cat>(offset_of_field!(Cat, __base)))
-    }
-}
-impl Polymorphic for Cat {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Cat>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Cat {
     fn delete_virtual(__p: Ptr<Cat>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -1883,17 +1731,6 @@ impl Cmp {
         __f(this, __a0, __a1)
     }
 }
-impl Polymorphic for Cmp {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Cmp>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Cmp {
     fn delete_virtual(__p: Ptr<Cmp>) {
         let __p = __p.clone();
@@ -1988,27 +1825,6 @@ impl Rev {
         )
     }
 }
-impl Upcast<Cmp> for Rev {
-    fn upcast(__p: Ptr<Rev>) -> Ptr<Cmp> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Rev> for Cmp {
-    fn downcast(__p: Ptr<Cmp>) -> Ptr<Rev> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Rev>(offset_of_field!(Rev, __base)))
-    }
-}
-impl Polymorphic for Rev {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Rev>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Rev {
     fn delete_virtual(__p: Ptr<Rev>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -2050,7 +1866,7 @@ impl Rev {
         field!(field!(this, __base), __vptr).write(VPtr::new(&Rev::__VTABLE_0));
     }
 }
-pub fn ask_17(c: LvalueRef<Const<Cmp>>, mut a: i32, mut b: i32) -> bool {
+pub fn ask_18(c: LvalueRef<Const<Cmp>>, mut a: i32, mut b: i32) -> bool {
     let c = c.const_cast();
     return ({ Cmp::operator_call_virtual(LvalueRef::bind((c).clone()), a, b) });
 }
@@ -2107,17 +1923,6 @@ impl Acc {
     pub fn wd_3_virtual(this: LvalueRef<Acc>, __a0: i32) {
         let __f = this.as_pointer().with(|__s| __s.__vptr).get().wd_3;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for Acc {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Acc>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Acc {
@@ -2241,27 +2046,6 @@ impl Sav {
         )
     }
 }
-impl Upcast<Acc> for Sav {
-    fn upcast(__p: Ptr<Sav>) -> Ptr<Acc> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Sav> for Acc {
-    fn downcast(__p: Ptr<Acc>) -> Ptr<Sav> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Sav>(offset_of_field!(Sav, __base)))
-    }
-}
-impl Polymorphic for Sav {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Sav>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Sav {
     fn delete_virtual(__p: Ptr<Sav>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
@@ -2359,17 +2143,6 @@ impl Log {
         __f(this)
     }
 }
-impl Polymorphic for Log {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Log>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl Log {
     fn delete_virtual(__p: Ptr<Log>) {
         let __p = __p.clone();
@@ -2388,12 +2161,12 @@ impl Log {
 impl Log {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*cnt_18.with(Value::clone).borrow_mut()).postfix_inc();
+        (*cnt_19.with(Value::clone).borrow_mut()).postfix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Log>>) {
         let _a0 = _a0.const_cast();
         field!(this, __vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*cnt_18.with(Value::clone).borrow_mut()).postfix_inc();
+        (*cnt_19.with(Value::clone).borrow_mut()).postfix_inc();
     }
     pub fn id(this: LvalueRef<Self>) -> i32 {
         let this = this.as_pointer();
@@ -2404,14 +2177,14 @@ impl Destructible for Log {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         field!(this, __vptr).write(VPtr::new(&Log::__VTABLE_0));
-        (*cnt_18.with(Value::clone).borrow_mut()).postfix_dec();
+        (*cnt_19.with(Value::clone).borrow_mut()).postfix_dec();
     }
     fn delete_object(this: Ptr<Self>) {
         Self::delete_virtual(this)
     }
 }
 libcc2rs::shared_static!(
-    pub static cnt_18: Value<i32> = Rc::new(RefCell::new(0));
+    pub static cnt_19: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -2461,27 +2234,6 @@ impl Log2 {
         Log::id_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<Log> for Log2 {
-    fn upcast(__p: Ptr<Log2>) -> Ptr<Log> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Log2> for Log {
-    fn downcast(__p: Ptr<Log>) -> Ptr<Log2> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Log2>(offset_of_field!(Log2, __base)))
-    }
-}
-impl Polymorphic for Log2 {
-    fn dynamic_cast<__D: 'static>(__p: Ptr<Log2>) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl Log2 {
@@ -2655,8 +2407,8 @@ fn main_0() -> i32 {
     object!(q, Cmp::constructor_1());
     printf!(
         b"%d %d\n",
-        (({ ask_17(LvalueRef::bind(field_ptr!(r.as_pointer(), __base)), 1, 2,) }) as i32),
-        (({ ask_17(LvalueRef::bind(q.as_pointer()), 1, 2,) }) as i32)
+        (({ ask_18(LvalueRef::bind(field_ptr!(r.as_pointer(), __base)), 1, 2,) }) as i32),
+        (({ ask_18(LvalueRef::bind(q.as_pointer()), 1, 2,) }) as i32)
     );
     object!(s, Sav::constructor_4(100));
     let mut a: Ptr<Acc> = (field_ptr!(s.as_pointer(), __base));
@@ -2673,7 +2425,7 @@ fn main_0() -> i32 {
         let mut p: Ptr<Log> = (field_ptr!(l.as_pointer(), __base));
         printf!(
             b"%d %d %d\n",
-            cnt_18.with(|rc| *rc.borrow()),
+            cnt_19.with(|rc| *rc.borrow()),
             ({ Log::id_virtual(LvalueRef::bind((p).clone()),) }),
             ({ Log::id(LvalueRef::bind(m.as_pointer()),) })
         );
@@ -2687,11 +2439,11 @@ fn main_0() -> i32 {
         let z: Ptr<Log> = field_ptr!(arr.decay().offset(1), __base);
         printf!(
             b"%d %d\n",
-            cnt_18.with(|rc| *rc.borrow()),
+            cnt_19.with(|rc| *rc.borrow()),
             ({ Log::id_virtual(LvalueRef::bind((z).clone()),) })
         );
     }
-    printf!(b"%d\n", cnt_18.with(|rc| *rc.borrow()));
+    printf!(b"%d\n", cnt_19.with(|rc| *rc.borrow()));
     object!(mm, std_map_int__Node_ptr__std_less_int___std_allocator_std_pair_const_int__Node_ptr___::constructor_1());
     {
         temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2778,5 +2530,5 @@ impl Constructor<(RvalueRef<Self>,)>
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = cnt_18.with(|_| ());
+    let _ = cnt_19.with(|_| ());
 }

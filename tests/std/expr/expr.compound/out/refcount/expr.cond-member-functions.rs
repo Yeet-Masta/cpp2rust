@@ -39,56 +39,6 @@ pub struct p7_4_base_and_derived_pointer_to_member_InheritsValue {
     #[offset(8)]
     pub own: i32,
 }
-impl Upcast<p7_4_base_and_derived_pointer_to_member_Precedes>
-    for p7_4_base_and_derived_pointer_to_member_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p7_4_base_and_derived_pointer_to_member_InheritsValue>,
-    ) -> Ptr<p7_4_base_and_derived_pointer_to_member_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p7_4_base_and_derived_pointer_to_member_InheritsValue>
-    for p7_4_base_and_derived_pointer_to_member_Precedes
-{
-    fn downcast(
-        __p: Ptr<p7_4_base_and_derived_pointer_to_member_Precedes>,
-    ) -> Ptr<p7_4_base_and_derived_pointer_to_member_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p7_4_base_and_derived_pointer_to_member_InheritsValue>(
-                offset_of_field!(
-                    p7_4_base_and_derived_pointer_to_member_InheritsValue,
-                    __base
-                ),
-            )
-        })
-    }
-}
-impl Upcast<p7_4_base_and_derived_pointer_to_member_DeclaresValue>
-    for p7_4_base_and_derived_pointer_to_member_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p7_4_base_and_derived_pointer_to_member_InheritsValue>,
-    ) -> Ptr<p7_4_base_and_derived_pointer_to_member_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p7_4_base_and_derived_pointer_to_member_InheritsValue>
-    for p7_4_base_and_derived_pointer_to_member_DeclaresValue
-{
-    fn downcast(
-        __p: Ptr<p7_4_base_and_derived_pointer_to_member_DeclaresValue>,
-    ) -> Ptr<p7_4_base_and_derived_pointer_to_member_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p7_4_base_and_derived_pointer_to_member_InheritsValue>(
-                offset_of_field!(
-                    p7_4_base_and_derived_pointer_to_member_InheritsValue,
-                    __base_1
-                ),
-            )
-        })
-    }
-}
 pub fn test_0() {
     let mut base_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p7_4_base_and_derived_pointer_to_member_DeclaresValue,

@@ -57,16 +57,6 @@ impl Shape {
         __f(this, __a0)
     }
 }
-impl Polymorphic for Shape {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Shape) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Shape {
     unsafe fn delete_virtual(__p: *mut Shape) {
         let __p = (__p as *mut Shape);
@@ -183,26 +173,6 @@ impl Sq {
         Shape::area_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Sq), __base) as *const Shape),
         ))
-    }
-}
-impl Upcast<Shape> for Sq {
-    unsafe fn upcast(__p: *mut Sq) -> *mut Shape {
-        (base_ptr!(__p, __base) as *mut Shape)
-    }
-}
-impl Downcast<Sq> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Sq {
-        (derived_ptr!(__p, Sq, __base) as *mut Sq)
-    }
-}
-impl Polymorphic for Sq {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Sq) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Sq {
@@ -344,36 +314,6 @@ impl Cube {
         ))
     }
 }
-impl Upcast<Sq> for Cube {
-    unsafe fn upcast(__p: *mut Cube) -> *mut Sq {
-        (base_ptr!(__p, __base) as *mut Sq)
-    }
-}
-impl Downcast<Cube> for Sq {
-    unsafe fn downcast(__p: *mut Sq) -> *mut Cube {
-        (derived_ptr!(__p, Cube, __base) as *mut Cube)
-    }
-}
-impl Upcast<Shape> for Cube {
-    unsafe fn upcast(__p: *mut Cube) -> *mut Shape {
-        (base_ptr!(__p, __base.__base) as *mut Shape)
-    }
-}
-impl Downcast<Cube> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Cube {
-        (derived_ptr!(__p, Cube, __base.__base) as *mut Cube)
-    }
-}
-impl Polymorphic for Cube {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Cube) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base.__base) as *mut Shape);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
-    }
-}
 impl Cube {
     unsafe fn delete_virtual(__p: *mut Cube) {
         let __p = (base_ptr!(__p, __base.__base) as *mut Shape);
@@ -470,16 +410,6 @@ impl Printer {
     pub unsafe fn print_virtual(this: LvalueRef<Printer>, __a0: *const libc::c_char) {
         let __f = (*(this.as_ptr() as *mut Printer)).__vptr.get().print;
         __f(this, __a0)
-    }
-}
-impl Polymorphic for Printer {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Printer) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (__p as *mut Printer);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Printer {
@@ -621,46 +551,6 @@ impl Both {
         Shape::area_virtual(LvalueRef::bind(
             (base_ptr!((this.as_ptr() as *const Both), __base_1.__base) as *const Shape),
         ))
-    }
-}
-impl Upcast<Printer> for Both {
-    unsafe fn upcast(__p: *mut Both) -> *mut Printer {
-        (base_ptr!(__p, __base) as *mut Printer)
-    }
-}
-impl Downcast<Both> for Printer {
-    unsafe fn downcast(__p: *mut Printer) -> *mut Both {
-        (derived_ptr!(__p, Both, __base) as *mut Both)
-    }
-}
-impl Upcast<Sq> for Both {
-    unsafe fn upcast(__p: *mut Both) -> *mut Sq {
-        (base_ptr!(__p, __base_1) as *mut Sq)
-    }
-}
-impl Downcast<Both> for Sq {
-    unsafe fn downcast(__p: *mut Sq) -> *mut Both {
-        (derived_ptr!(__p, Both, __base_1) as *mut Both)
-    }
-}
-impl Upcast<Shape> for Both {
-    unsafe fn upcast(__p: *mut Both) -> *mut Shape {
-        (base_ptr!(__p, __base_1.__base) as *mut Shape)
-    }
-}
-impl Downcast<Both> for Shape {
-    unsafe fn downcast(__p: *mut Shape) -> *mut Both {
-        (derived_ptr!(__p, Both, __base_1.__base) as *mut Both)
-    }
-}
-impl Polymorphic for Both {
-    unsafe fn dynamic_cast<__D: 'static>(__p: *mut Both) -> *mut __D {
-        if __p.is_null() {
-            return ::std::ptr::null_mut();
-        }
-        let __p = (base_ptr!(__p, __base) as *mut Printer);
-        let __f = (*__p).__vptr.get().__cast;
-        __f(__p, ::std::any::TypeId::of::<__D>()) as *mut __D
     }
 }
 impl Both {

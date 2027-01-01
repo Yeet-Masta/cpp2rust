@@ -86,16 +86,6 @@ pub struct Der {
     #[offset(8)]
     pub k: i32,
 }
-impl Upcast<Base> for Der {
-    fn upcast(__p: Ptr<Der>) -> Ptr<Base> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<Der> for Base {
-    fn downcast(__p: Ptr<Base>) -> Ptr<Der> {
-        (__p).map_non_null(|__p| __p.derived_ptr::<Der>(offset_of_field!(Der, __base)))
-    }
-}
 impl Der {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());

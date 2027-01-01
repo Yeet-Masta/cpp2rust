@@ -11,31 +11,30 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"cpp2rust_fcntl.tmp")),
         ((::libc::O_RDWR | ::libc::O_CREAT) | ::libc::O_TRUNC),
-        &Box::<[VaArg]>::from([(384).into()]),
+        Box::<[VaArg]>::from([(384).into()]),
     );
     if (fd < 0) {
         return 1;
     }
-    let mut d: i32 = libcc2rs::c_fcntl((fd), (0), &Box::<[VaArg]>::from([(50).into()]));
+    let mut d: i32 = libcc2rs::c_fcntl((fd), (0), Box::<[VaArg]>::from([(50).into()]));
     printf!(
         b"%d %d\n",
         ((d >= 50) as i32),
-        libcc2rs::c_fcntl((d), (1), &Box::<[VaArg]>::from([]))
+        libcc2rs::c_fcntl((d), (1), Box::<[VaArg]>::from([]))
     );
-    let mut e: i32 = libcc2rs::c_fcntl((fd), (1030), &Box::<[VaArg]>::from([(0).into()]));
+    let mut e: i32 = libcc2rs::c_fcntl((fd), (1030), Box::<[VaArg]>::from([(0).into()]));
     printf!(
         b"%d %d\n",
         ((e > fd) as i32),
-        libcc2rs::c_fcntl((e), (1), &Box::<[VaArg]>::from([]))
+        libcc2rs::c_fcntl((e), (1), Box::<[VaArg]>::from([]))
     );
     let mut f: i32 = libcc2rs::c_dup((fd));
     printf!(
         b"%d\n",
-        libcc2rs::c_fcntl((f), (1), &Box::<[VaArg]>::from([]))
+        libcc2rs::c_fcntl((f), (1), Box::<[VaArg]>::from([]))
     );
     printf!(
         b"%zd\n",
@@ -76,12 +75,12 @@ fn main_0() -> i32 {
     (*l.borrow_mut()).l_len = (3 as ::libc::off_t);
     printf!(
         b"%d\n",
-        libcc2rs::c_fcntl((fd), (6), &Box::<[VaArg]>::from([(l.as_pointer()).into(),]))
+        libcc2rs::c_fcntl((fd), (6), Box::<[VaArg]>::from([(l.as_pointer()).into(),]))
     );
     (*l.borrow_mut()).l_type = 0_i16;
     printf!(
         b"%d %d\n",
-        libcc2rs::c_fcntl((fd), (5), &Box::<[VaArg]>::from([(l.as_pointer()).into(),])),
+        libcc2rs::c_fcntl((fd), (5), Box::<[VaArg]>::from([(l.as_pointer()).into(),])),
         ((({ (*l.borrow()).l_type } as i32) == 2) as i32)
     );
     let u: Value<Flock> = Rc::new(RefCell::new(
@@ -93,12 +92,12 @@ fn main_0() -> i32 {
     ));
     printf!(
         b"%d\n",
-        libcc2rs::c_fcntl((fd), (7), &Box::<[VaArg]>::from([(u.as_pointer()).into(),]))
+        libcc2rs::c_fcntl((fd), (7), Box::<[VaArg]>::from([(u.as_pointer()).into(),]))
     );
     printf!(
         b"%d %d\n",
         ((libcc2rs::c_dup2((fd), (fd)) == fd) as i32),
-        libcc2rs::c_fcntl((fd), (0), &Box::<[VaArg]>::from([(-1_i32).into(),]))
+        libcc2rs::c_fcntl((fd), (0), Box::<[VaArg]>::from([(-1_i32).into(),]))
     );
     FdRegistry::close((d));
     FdRegistry::close((e));

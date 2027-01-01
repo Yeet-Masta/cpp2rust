@@ -324,21 +324,6 @@ pub struct std___cpp2rust_tree_node_int_ {
     #[offset(28)]
     pub value: i32,
 }
-impl Upcast<std___cpp2rust_tree_link> for std___cpp2rust_tree_node_int_ {
-    fn upcast(__p: Ptr<std___cpp2rust_tree_node_int_>) -> Ptr<std___cpp2rust_tree_link> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<std___cpp2rust_tree_node_int_> for std___cpp2rust_tree_link {
-    fn downcast(__p: Ptr<std___cpp2rust_tree_link>) -> Ptr<std___cpp2rust_tree_node_int_> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<std___cpp2rust_tree_node_int_>(offset_of_field!(
-                std___cpp2rust_tree_node_int_,
-                __base
-            ))
-        })
-    }
-}
 pub fn __cpp2rust_tree_next_8(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
@@ -731,8 +716,6 @@ swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((f
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__ { #[offset(0)] #[byte_size(24)] pub __base : std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int____lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int___true_ , }
-impl Upcast<std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int____lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int___true_> for std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__ {  fn upcast(__p: Ptr< std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__ > ) -> Ptr< std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int____lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int___true_ >  { (__p).map_non_null(|__p| field_ptr!(__p, __base)) } }
-impl Downcast<std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__> for std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int____lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int___true_ {  fn downcast(__p: Ptr< std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int____lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int___true_ > ) -> Ptr< std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__ >  { (__p).map_non_null(|__p| __p.derived_ptr::<std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__>(offset_of_field!(std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__, __base))) } }
 impl std_set_int___lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int__ {
     pub fn constructor_1(this: Ptr<Self>) {
         std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int____lambda_at_lambda_copies_and_defaults_cpp_21_14___std_allocator_int___true_::constructor_1(field_ptr!(this, __base)) ;

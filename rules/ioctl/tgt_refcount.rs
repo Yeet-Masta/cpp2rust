@@ -4,5 +4,5 @@
 use libcc2rs::*;
 
 fn f1(a0: i32, a1: u64, va: Box<[VaArg]>) -> i32 {
-    libcc2rs::c_ioctl(a0, a1, &va)
+    libcc2rs::c_ioctl(a0, a1, va)
 }

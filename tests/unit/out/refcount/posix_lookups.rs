@@ -298,11 +298,10 @@ pub fn dirs_8() {
         'loop_: while (i < 3) {
             'for_body: {
                 FdRegistry::close(
-                    (libcc2rs::c_openat(
-                        ::libc::AT_FDCWD,
+                    (libcc2rs::c_open(
                         ((n[(i) as usize]).clone()),
                         ::libc::O_CREAT | ::libc::O_WRONLY | ::libc::O_TRUNC,
-                        &[VaArg::from((384_u32) as i32)],
+                        Box::new([VaArg::from((384_u32) as i32)]),
                     )),
                 );
             }
@@ -647,16 +646,15 @@ pub fn system__13() {
         Box::<[VaArg]>::from([(Ptr::<i8>::from_string_literal(b"x")).into(), (3).into()]).iter(),
     );
     ({ closelog_foreign() });
-    let mut fd: i32 = libcc2rs::c_openat(
-        ::libc::AT_FDCWD,
+    let mut fd: i32 = libcc2rs::c_open(
         (Ptr::<i8>::from_string_literal(b"/dev/null")),
         (::libc::O_RDWR),
-        &Box::<[VaArg]>::from([]),
+        Box::<[VaArg]>::from([]),
     );
     printf!(b"%d ", libcc2rs::c_dup3((fd), (20), (::libc::O_CLOEXEC)));
     printf!(
         b"%d\n",
-        libcc2rs::c_fcntl((20), (1), &Box::<[VaArg]>::from([]))
+        libcc2rs::c_fcntl((20), (1), Box::<[VaArg]>::from([]))
     );
     FdRegistry::close((20));
     FdRegistry::close((fd));

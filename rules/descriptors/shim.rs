@@ -15,7 +15,13 @@ pub(crate) fn with_directory<R>(fd: i32, f: impl FnOnce(i32) -> R) -> R {
     }
 }
 
-pub fn c_openat(directory: i32, path: Ptr<i8>, flags: i32, va: &[VaArg]) -> i32 {
+pub fn c_open(path: Ptr<i8>, flags: i32, va: Box<[VaArg]>) -> i32 {
+    c_openat(libc::AT_FDCWD, path, flags, va)
+}
+
+// Pointers to variadic functions take the further arguments in a box.
+#[allow(clippy::boxed_local)]
+pub fn c_openat(directory: i32, path: Ptr<i8>, flags: i32, va: Box<[VaArg]>) -> i32 {
     let mode = va.first().map_or(0, i32::get);
     let path = std::ffi::CString::new(path.to_c_u8_bytes()).expect("no zero is in a C string");
     without_foreign_turn(|| {

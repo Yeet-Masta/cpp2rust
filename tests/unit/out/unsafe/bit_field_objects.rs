@@ -283,10 +283,10 @@ impl Cmp {
             && (((*this).__bits0.bits::<i32>(2, 6)) == ((*_a0).__bits0.bits::<i32>(2, 6)));
     }
 }
-pub static mut side_1: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
-pub unsafe fn pick_2(i: LvalueRef<Item>) -> LvalueRef<Item> {
+pub static mut side_2: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0 });
+pub unsafe fn pick_3(i: LvalueRef<Item>) -> LvalueRef<Item> {
     let i = (i.as_ptr() as *mut Item);
-    (*libcc2rs::LazyStatic::get(&raw mut side_1)).prefix_inc();
+    (*libcc2rs::LazyStatic::get(&raw mut side_2)).prefix_inc();
     return LvalueRef::bind(i);
 }
 pub fn main() {
@@ -322,7 +322,7 @@ unsafe fn main_0() -> i32 {
     );
     match (
         { 400 },
-        &mut ((*((pick_2(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
+        &mut ((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
     ) {
         (__tmp_1, __tmp_2) => {
             (*__tmp_2).set_bits::<u32>(
@@ -334,20 +334,20 @@ unsafe fn main_0() -> i32 {
     };
     match (
         {
-            ((((*((pick_2(LvalueRef::bind(&mut i))).as_ptr() as *mut Item))
+            ((((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item))
                 .__bits0
                 .bits::<u32>(0, 10) as i32)
                 + (1)) as u32)
         },
-        &mut ((*((pick_2(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
+        &mut ((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
     ) {
         (__tmp_3, __tmp_4) => {
             (*__tmp_4).set_bits::<u32>(0, 10, __tmp_3);
         }
     };
     match (
-        { ((*libcc2rs::LazyStatic::get(&raw mut side_1)) > (5)) },
-        &mut ((*((pick_2(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
+        { ((*libcc2rs::LazyStatic::get(&raw mut side_2)) > (5)) },
+        &mut ((*((pick_3(LvalueRef::bind(&mut i))).as_ptr() as *mut Item)).__bits0),
     ) {
         (__tmp_5, __tmp_6) => {
             (*__tmp_6).set_bits::<bool>(10, 1, __tmp_5);
@@ -357,7 +357,7 @@ unsafe fn main_0() -> i32 {
         c"%u %d %d\n".as_ptr() as *const libc::c_char,
         (i.__bits0.bits::<u32>(0, 10) as i32),
         (i.__bits0.bits::<bool>(10, 1) as i32),
-        (*libcc2rs::LazyStatic::get(&raw mut side_1)),
+        (*libcc2rs::LazyStatic::get(&raw mut side_2)),
     );
     let mut a: Agg = Agg {
         s: std::slice::from_raw_parts(
@@ -624,13 +624,13 @@ unsafe fn main_0() -> i32 {
         (b as i32),
         ((t.__bits0.bits::<u32>(0, 5) as i32) + (t.__bits0.bits::<u32>(5, 27) as i32)),
     );
-    let __decomp_3: *mut Agg = &mut a;
-    match ({ 2_u32 }, &mut ((*__decomp_3).__bits0)) {
+    let __decomp_4: *mut Agg = &mut a;
+    match ({ 2_u32 }, &mut ((*__decomp_4).__bits0)) {
         (__tmp_32, __tmp_33) => {
             (*__tmp_33).set_bits::<u32>(0, 3, __tmp_32);
         }
     };
-    match ({ 1 }, &mut ((*__decomp_3).__bits0)) {
+    match ({ 1 }, &mut ((*__decomp_4).__bits0)) {
         (__tmp_34, __tmp_35) => {
             (*__tmp_35).set_bits::<u32>(
                 3,
@@ -644,14 +644,14 @@ unsafe fn main_0() -> i32 {
         (a.__bits0.bits::<u32>(0, 3) as i32),
         (a.__bits0.bits::<u32>(3, 13) as i32),
     );
-    libcc2rs::LazyStatic::get(&raw mut sw_4);
+    libcc2rs::LazyStatic::get(&raw mut sw_5);
     match (
         {
-            ((*libcc2rs::LazyStatic::get(&raw mut k_5))
+            ((*libcc2rs::LazyStatic::get(&raw mut k_6))
                 .__bits0
                 .bits::<i32>(2, 6) as u64)
         },
-        &mut ((*libcc2rs::LazyStatic::get(&raw mut sw_4)).__bits0),
+        &mut ((*libcc2rs::LazyStatic::get(&raw mut sw_5)).__bits0),
     ) {
         (__tmp_36, __tmp_37) => {
             (*__tmp_37).set_bits::<u64>(64, 33, __tmp_36);
@@ -659,15 +659,15 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*libcc2rs::LazyStatic::get(&raw mut sw_4))
+        ((*libcc2rs::LazyStatic::get(&raw mut sw_5))
             .__bits0
             .bits::<u64>(64, 33) as i32),
     );
     0
 }
-static mut sw_4: libcc2rs::LazyStatic<Wide> =
+static mut sw_5: libcc2rs::LazyStatic<Wide> =
     libcc2rs::LazyStatic::new(|| unsafe { <Wide>::default() });
-static mut k_5: libcc2rs::LazyStatic<Cmp> = libcc2rs::LazyStatic::new(|| unsafe {
+static mut k_6: libcc2rs::LazyStatic<Cmp> = libcc2rs::LazyStatic::new(|| unsafe {
     Cmp {
         __bits0: [0u8; 1]
             .with_bits::<u32>(0, 2, 3_u32)
@@ -733,5 +733,5 @@ impl MoveAssignable for std_unique_ptr_Agg__std_default_delete_Agg__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut side_1);
+    libcc2rs::LazyStatic::get(&raw mut side_2);
 }

@@ -39,46 +39,6 @@ pub struct p2_object_of_derived_class_InheritsValue {
     #[offset(8)]
     pub own: i32,
 }
-impl Upcast<p2_object_of_derived_class_Precedes> for p2_object_of_derived_class_InheritsValue {
-    fn upcast(
-        __p: Ptr<p2_object_of_derived_class_InheritsValue>,
-    ) -> Ptr<p2_object_of_derived_class_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p2_object_of_derived_class_InheritsValue> for p2_object_of_derived_class_Precedes {
-    fn downcast(
-        __p: Ptr<p2_object_of_derived_class_Precedes>,
-    ) -> Ptr<p2_object_of_derived_class_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_object_of_derived_class_InheritsValue>(offset_of_field!(
-                p2_object_of_derived_class_InheritsValue,
-                __base
-            ))
-        })
-    }
-}
-impl Upcast<p2_object_of_derived_class_DeclaresValue> for p2_object_of_derived_class_InheritsValue {
-    fn upcast(
-        __p: Ptr<p2_object_of_derived_class_InheritsValue>,
-    ) -> Ptr<p2_object_of_derived_class_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p2_object_of_derived_class_InheritsValue>
-    for p2_object_of_derived_class_DeclaresValue
-{
-    fn downcast(
-        __p: Ptr<p2_object_of_derived_class_DeclaresValue>,
-    ) -> Ptr<p2_object_of_derived_class_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p2_object_of_derived_class_InheritsValue>(offset_of_field!(
-                p2_object_of_derived_class_InheritsValue,
-                __base_1
-            ))
-        })
-    }
-}
 pub fn test_0() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p2_object_of_derived_class_DeclaresValue,
@@ -135,53 +95,6 @@ pub struct p3_arrow_star_pointer_to_derived_class_InheritsValue {
     pub __base_1: p3_arrow_star_pointer_to_derived_class_DeclaresValue,
     #[offset(8)]
     pub own: i32,
-}
-impl Upcast<p3_arrow_star_pointer_to_derived_class_Precedes>
-    for p3_arrow_star_pointer_to_derived_class_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p3_arrow_star_pointer_to_derived_class_InheritsValue>,
-    ) -> Ptr<p3_arrow_star_pointer_to_derived_class_Precedes> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p3_arrow_star_pointer_to_derived_class_InheritsValue>
-    for p3_arrow_star_pointer_to_derived_class_Precedes
-{
-    fn downcast(
-        __p: Ptr<p3_arrow_star_pointer_to_derived_class_Precedes>,
-    ) -> Ptr<p3_arrow_star_pointer_to_derived_class_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p3_arrow_star_pointer_to_derived_class_InheritsValue>(
-                offset_of_field!(p3_arrow_star_pointer_to_derived_class_InheritsValue, __base),
-            )
-        })
-    }
-}
-impl Upcast<p3_arrow_star_pointer_to_derived_class_DeclaresValue>
-    for p3_arrow_star_pointer_to_derived_class_InheritsValue
-{
-    fn upcast(
-        __p: Ptr<p3_arrow_star_pointer_to_derived_class_InheritsValue>,
-    ) -> Ptr<p3_arrow_star_pointer_to_derived_class_DeclaresValue> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base_1))
-    }
-}
-impl Downcast<p3_arrow_star_pointer_to_derived_class_InheritsValue>
-    for p3_arrow_star_pointer_to_derived_class_DeclaresValue
-{
-    fn downcast(
-        __p: Ptr<p3_arrow_star_pointer_to_derived_class_DeclaresValue>,
-    ) -> Ptr<p3_arrow_star_pointer_to_derived_class_InheritsValue> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p3_arrow_star_pointer_to_derived_class_InheritsValue>(
-                offset_of_field!(
-                    p3_arrow_star_pointer_to_derived_class_InheritsValue,
-                    __base_1
-                ),
-            )
-        })
-    }
 }
 pub fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
@@ -309,19 +222,6 @@ impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
         __f(this)
     }
 }
-impl Polymorphic for p6_pointer_to_virtual_member_function_DeclaresVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p6_pointer_to_virtual_member_function_DeclaresVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
-    }
-}
 impl p6_pointer_to_virtual_member_function_DeclaresVirtual {
     pub fn run(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -412,44 +312,6 @@ impl p6_pointer_to_virtual_member_function_OverridesVirtual {
         p6_pointer_to_virtual_member_function_DeclaresVirtual::run_virtual(LvalueRef::bind(
             (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
         ))
-    }
-}
-impl Upcast<p6_pointer_to_virtual_member_function_DeclaresVirtual>
-    for p6_pointer_to_virtual_member_function_OverridesVirtual
-{
-    fn upcast(
-        __p: Ptr<p6_pointer_to_virtual_member_function_OverridesVirtual>,
-    ) -> Ptr<p6_pointer_to_virtual_member_function_DeclaresVirtual> {
-        (__p).map_non_null(|__p| field_ptr!(__p, __base))
-    }
-}
-impl Downcast<p6_pointer_to_virtual_member_function_OverridesVirtual>
-    for p6_pointer_to_virtual_member_function_DeclaresVirtual
-{
-    fn downcast(
-        __p: Ptr<p6_pointer_to_virtual_member_function_DeclaresVirtual>,
-    ) -> Ptr<p6_pointer_to_virtual_member_function_OverridesVirtual> {
-        (__p).map_non_null(|__p| {
-            __p.derived_ptr::<p6_pointer_to_virtual_member_function_OverridesVirtual>(
-                offset_of_field!(
-                    p6_pointer_to_virtual_member_function_OverridesVirtual,
-                    __base
-                ),
-            )
-        })
-    }
-}
-impl Polymorphic for p6_pointer_to_virtual_member_function_OverridesVirtual {
-    fn dynamic_cast<__D: 'static>(
-        __p: Ptr<p6_pointer_to_virtual_member_function_OverridesVirtual>,
-    ) -> Ptr<__D> {
-        if __p.is_null() {
-            return Ptr::null();
-        }
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__cast;
-        __f(__p.clone(), ::std::any::TypeId::of::<__D>())
-            .map_or(Ptr::null(), |__r| *__r.downcast::<Ptr<__D>>().unwrap())
     }
 }
 impl p6_pointer_to_virtual_member_function_OverridesVirtual {
