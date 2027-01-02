@@ -56,6 +56,31 @@ bool _Bit_reference_operator_Less(const std::_Bit_reference &self,
   return !static_cast<bool>(self) && static_cast<bool>(other);
 }
 
+template <class = void>
+void _Bit_reference_std_swap(std::_Bit_reference a, std::_Bit_reference b) {
+  bool old = a;
+  a = static_cast<bool>(b);
+  b = old;
+}
+template <class = void>
+void _Bit_reference_std_swap(std::_Bit_reference a, bool &b) {
+  bool old = a;
+  a = b;
+  b = old;
+}
+template <class = void>
+void _Bit_reference_std_swap(bool &a, std::_Bit_reference b) {
+  bool old = a;
+  a = static_cast<bool>(b);
+  b = old;
+}
+template <class = void>
+void vector_swap(std::_Bit_reference a, std::_Bit_reference b) {
+  bool old = a;
+  a = static_cast<bool>(b);
+  b = old;
+}
+
 template <class T, class A>
 typename std::vector<T, A>::reference
 throwing_vector_at(std::vector<T, A> &self, size_t n) {
@@ -171,4 +196,20 @@ vector_insert_values(std::vector<T, A> &self,
   }
   std::rotate(self.begin() + index, self.begin() + size, self.end());
   return self.begin() + index;
+}
+
+// [vector.bool.hash], of FNV-1a.
+template <class A>
+size_t hash_operator_Call(const std::hash<std::vector<bool, A>> &,
+                          const std::vector<bool, A> &bits) noexcept {
+  size_t hash = 14695981039346656037u;
+  size_t byte = 0;
+  for (size_t i = 0; i < bits.size(); ++i) {
+    byte = byte * 2 + bits[i];
+    if (i % 8 == 7) {
+      hash = (hash ^ byte) * 1099511628211u;
+      byte = 0;
+    }
+  }
+  return ((hash ^ byte) * 1099511628211u ^ bits.size()) * 1099511628211u;
 }

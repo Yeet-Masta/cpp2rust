@@ -115,21 +115,13 @@ pub struct std___cpp2rust_indices__ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_tuple__ {}
 impl std_tuple__ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
     pub fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
-    }
-}
-impl Default for std_tuple__ {
-    fn default() -> Self {
-        { std_tuple__ {} }
     }
 }
 #[derive(TypeTraits)]
@@ -2092,8 +2084,7 @@ pub fn name_30(mut i: i32) -> LvalueRef<Const<Vec<i8>>> {
             let __tmp_15 = libcc2rs::StaticTemporary::<Value<Vec<i8>>>::new();
             {
                 __tmp_15.init(Rc::new(RefCell::new({
-                    let mut __tmp2 = (i)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    let mut __tmp2 = i32::format_into(i, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])

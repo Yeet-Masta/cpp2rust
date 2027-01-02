@@ -6,10 +6,16 @@
 #ifndef CPP2RUST_LIBRARY_SET
 #define CPP2RUST_LIBRARY_SET
 
+#define __glibcxx_want_allocator_traits_is_always_equal
+#define __glibcxx_want_erase_if
+#define __glibcxx_want_generic_associative_lookup
+#define __glibcxx_want_node_extract
+#define __glibcxx_want_nonmember_container_access
 #include <bits/cpp2rust_tree.h>
+#include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 13 "set"
+# 19 "set"
 namespace std {
 template <class Key, class Compare = less<Key>, class Alloc = allocator<Key>>
 class set : public __cpp2rust_tree<Key, Key, __cpp2rust_key_of_set<Key>,
@@ -24,6 +30,7 @@ public:
   set() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(set &other) noexcept { Base::swap(other); }
   Compare value_comp() const { return this->compare_; }
 };
 
@@ -71,6 +78,7 @@ public:
   multiset() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(multiset &other) noexcept { Base::swap(other); }
   Compare value_comp() const { return this->compare_; }
 };
 

@@ -1538,9 +1538,23 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
             )
         };
     }
+    pub unsafe fn max_size(this: LvalueRef<Const<Self>>) -> usize {
+        let this = this.as_ptr()
+            as *const std_deque_std_basic_string_char___std_allocator_std_basic_string_char___;
+        return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+            .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64)
+            as usize;
+    }
     pub unsafe fn resize_35(this: LvalueRef<Self>, mut count: usize) {
         let this = this.as_ptr()
             as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___;
+        if (count)
+            > (std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::max_size(
+                LvalueRef::bind((this).cast_const()),
+            ))
+        {
+            std::process::abort();
+        }
         'loop_: while ((*this).size_) > (count) {
             std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::pop_back(
                 LvalueRef::bind(this),
@@ -1558,6 +1572,13 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
         let this = this.as_ptr()
             as *mut std_deque_std_basic_string_char___std_allocator_std_basic_string_char___;
         let value = value.as_ptr() as *const Vec<libc::c_char>;
+        if (count)
+            > (std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::max_size(
+                LvalueRef::bind((this).cast_const()),
+            ))
+        {
+            std::process::abort();
+        }
         'loop_: while ((*this).size_) > (count) {
             std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::pop_back(
                 LvalueRef::bind(this),

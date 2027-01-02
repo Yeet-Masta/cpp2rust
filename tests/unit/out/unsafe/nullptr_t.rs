@@ -129,4 +129,52 @@ pub unsafe fn integral_constant_convert_11(_a0: LvalueRef<Const<TrueType>>) -> b
     let _a0 = _a0.as_ptr() as *const TrueType;
     return true;
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_integral_int_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_pointer_int_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_integral_double_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_pointer_double_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_integral_int_ptr_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_pointer_int_ptr_ {
+    __empty: EmptyObject,
+}
 pub unsafe fn __cpp2rust_init_globals() {}

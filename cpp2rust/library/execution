@@ -8,6 +8,10 @@
 #define _GLIBCXX_EXECUTION 1
 
 #include <bits/c++config.h>
+#include <functional>
+#include <stdexcept>
+#include <string>
+#include <vector>
 #define __glibcxx_want_parallel_algorithm
 #define __glibcxx_want_execution
 #include <bits/version.h>
@@ -20,7 +24,7 @@
 #include <utility>
 
 // Not a system header, even if one includes it.
-# 24 "execution"
+# 28 "execution"
 namespace std {
 namespace execution {
 class sequenced_policy {};

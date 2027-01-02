@@ -336,6 +336,7 @@ impl std_bad_array_new_length {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -354,6 +355,7 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_wchar_t_ptr_ {
@@ -372,6 +374,7 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char16_t_ptr_ {
@@ -390,6 +393,7 @@ impl IteratorTraits for std_reverse_iterator_const_char16_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char32_t_ptr_ {
@@ -408,6 +412,7 @@ impl IteratorTraits for std_reverse_iterator_const_char32_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_wchar_t_ptr_ {
@@ -426,6 +431,7 @@ impl IteratorTraits for std_reverse_iterator_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char16_t_ptr_ {
@@ -444,6 +450,7 @@ impl IteratorTraits for std_reverse_iterator_char16_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char32_t_ptr_ {
@@ -462,6 +469,7 @@ impl IteratorTraits for std_reverse_iterator_char32_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char8_t_ptr_ {
@@ -480,6 +488,7 @@ impl IteratorTraits for std_reverse_iterator_char8_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char8_t_ptr_ {
@@ -17042,7 +17051,7 @@ pub fn list_255(p: LvalueRef<Const<std_filesystem_path>>, mut o: std_filesystem_
                     temporary!(__tmp_394: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_396: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_393: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    CxxVector::push_back( &mut names  , (temporary!(__tmp_393 = Rc::new(RefCell::new({let mut __s =  {let mut __tmp2 =  {let mut __s =  (  { std_filesystem_recursive_directory_iterator::depth ( LvalueRef::bind(it .as_pointer() ) , ) }   ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>()  ; __s.append_chars(( *temporary!(__tmp_394,   { std_filesystem_path::string ( LvalueRef::bind(temporary!(__tmp_395,   { std_filesystem_path::lexically_relative ( LvalueRef::bind((  { std_filesystem_directory_entry::path ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   ).const_cast() ) , __tmp_395.as_pointer() , LvalueRef ::bind ( (p ).clone() ) , ) }   )) , __tmp_394.as_pointer() , ) }   ) .upgrade().deref()  ).chars()); __s}  ; __tmp2.pop(); (  if   { std_filesystem_directory_entry::is_directory_23 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   { Ptr::<i8 >::from_string_literal(b"/" ) } else { if   { std_filesystem_directory_entry::is_symlink_33 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   { Ptr::<i8 >::from_string_literal(b"@" ) } else { Ptr::<i8 >::from_string_literal(b"" ) } }   ).with_c_str(|__s| __tmp2.extend_from_slice(__s)); __tmp2.push(0); __tmp2}  ; __s.append_chars(( *temporary!(__tmp_396 = Rc::new(RefCell::new(  if   { std_filesystem_directory_entry::is_regular_file_29 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   { (  { std_filesystem_directory_entry::file_size_35 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() } else { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"" ) ).to_c_bytes(); __bytes.push(0); __bytes} }   ))) .upgrade().deref()  ).chars()); __s} )))).bind_rvalue())
+                    CxxVector::push_back( &mut names  , (temporary!(__tmp_393 = Rc::new(RefCell::new({let mut __s =  {let mut __tmp2 =  {let mut __s =  i32::format_into(   { std_filesystem_recursive_directory_iterator::depth ( LvalueRef::bind(it .as_pointer() ) , ) }    , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>()  ; __s.append_chars(( *temporary!(__tmp_394,   { std_filesystem_path::string ( LvalueRef::bind(temporary!(__tmp_395,   { std_filesystem_path::lexically_relative ( LvalueRef::bind((  { std_filesystem_directory_entry::path ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   ).const_cast() ) , __tmp_395.as_pointer() , LvalueRef ::bind ( (p ).clone() ) , ) }   )) , __tmp_394.as_pointer() , ) }   ) .upgrade().deref()  ).chars()); __s}  ; __tmp2.pop(); (  if   { std_filesystem_directory_entry::is_directory_23 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   { Ptr::<i8 >::from_string_literal(b"/" ) } else { if   { std_filesystem_directory_entry::is_symlink_33 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   { Ptr::<i8 >::from_string_literal(b"@" ) } else { Ptr::<i8 >::from_string_literal(b"" ) } }   ).with_c_str(|__s| __tmp2.extend_from_slice(__s)); __tmp2.push(0); __tmp2}  ; __s.append_chars(( *temporary!(__tmp_396 = Rc::new(RefCell::new(  if   { std_filesystem_directory_entry::is_regular_file_29 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }   { u64::format_into(   { std_filesystem_directory_entry::file_size_35 ( LvalueRef::bind(  { std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) }   ) , ) }    , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() } else { {let mut __bytes = (Ptr::<i8 >::from_string_literal(b"" ) ).to_c_bytes(); __bytes.push(0); __bytes} }   ))) .upgrade().deref()  ).chars()); __s} )))).bind_rvalue())
                 };
             }
             std_filesystem_recursive_directory_iterator::operator_inc_12(LvalueRef::bind(
@@ -17136,12 +17145,14 @@ fn main_0() -> i32 {
                             __s.extend_from_slice(
                                 &(*temporary!(
                                     __tmp_403 = Rc::new(RefCell::new(
-                                        (::std::process::id() as i32)
-                                            .format_into(&mut std::fmt::NumBuffer::new())
-                                            .bytes()
-                                            .map(|__b| __b as i8)
-                                            .chain([0])
-                                            .collect::<Vec<_>>()
+                                        i32::format_into(
+                                            ::std::process::id() as i32,
+                                            &mut std::fmt::NumBuffer::new()
+                                        )
+                                        .bytes()
+                                        .map(|__b| __b as i8)
+                                        .chain([0])
+                                        .collect::<Vec<_>>()
                                     ))
                                 )
                                 .upgrade()
@@ -20906,17 +20917,16 @@ pub fn check_position_259(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut 
                                         };
                                         __s.append_chars(
                                             (*temporary!(
-                                                __tmp_707 =
-                                                    Rc::new(RefCell::new(
-                                                        (pos as u64)
-                                                            .format_into(
-                                                                &mut std::fmt::NumBuffer::new()
-                                                            )
-                                                            .bytes()
-                                                            .map(|__b| __b as i8)
-                                                            .chain([0])
-                                                            .collect::<Vec<_>>()
-                                                    ))
+                                                __tmp_707 = Rc::new(RefCell::new(
+                                                    u64::format_into(
+                                                        pos as u64,
+                                                        &mut std::fmt::NumBuffer::new()
+                                                    )
+                                                    .bytes()
+                                                    .map(|__b| __b as i8)
+                                                    .chain([0])
+                                                    .collect::<Vec<_>>()
+                                                ))
                                             )
                                             .upgrade()
                                             .deref())
@@ -20935,12 +20945,14 @@ pub fn check_position_259(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut 
                                 __s.append_chars(
                                     (*temporary!(
                                         __tmp_708 = Rc::new(RefCell::new(
-                                            ({ ((*self_.upgrade().deref()).len() - 1) as u64 })
-                                                .format_into(&mut std::fmt::NumBuffer::new())
-                                                .bytes()
-                                                .map(|__b| __b as i8)
-                                                .chain([0])
-                                                .collect::<Vec<_>>()
+                                            u64::format_into(
+                                                { ((*self_.upgrade().deref()).len() - 1) as u64 },
+                                                &mut std::fmt::NumBuffer::new()
+                                            )
+                                            .bytes()
+                                            .map(|__b| __b as i8)
+                                            .chain([0])
+                                            .collect::<Vec<_>>()
                                         ))
                                     )
                                     .upgrade()
@@ -21042,6 +21054,22 @@ impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_std_filesystem___cpp2rus
         );
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_std_filesystem___cpp2rust_directory_ {}
+libcc2rs::foreign_struct!(std_is_array_std_filesystem___cpp2rust_directory_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_std_filesystem___cpp2rust_directory_stack_ {}
+libcc2rs::foreign_struct!(std_is_array_std_filesystem___cpp2rust_directory_stack_);
 #[derive(
     Clone,
     Copy,

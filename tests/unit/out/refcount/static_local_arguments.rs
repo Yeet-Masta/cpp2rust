@@ -293,21 +293,13 @@ pub struct std___cpp2rust_indices__ {}
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_tuple__ {}
 impl std_tuple__ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
     pub fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
         let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
-    }
-}
-impl Default for std_tuple__ {
-    fn default() -> Self {
-        { std_tuple__ {} }
     }
 }
 #[derive(TypeTraits)]
@@ -2359,7 +2351,7 @@ pub fn arr_35(mut i: i32) -> Ptr<i8> {
                 __bytes.push(0);
                 __bytes
             },
-            (i).format_into(&mut std::fmt::NumBuffer::new())
+            i32::format_into(i, &mut std::fmt::NumBuffer::new())
                 .bytes()
                 .map(|__b| __b as i8)
                 .chain([0])

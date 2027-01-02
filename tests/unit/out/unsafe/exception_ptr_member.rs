@@ -60,7 +60,14 @@ unsafe fn main_0() -> i32 {
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            b.e = libcc2rs::current_exception();
+            {
+                temporary!(__tmp_0: ExceptionPtr = ZeroInitialization::zero_init());
+                {
+                    b.e = ::std::mem::take(
+                        &mut (*(temporary!(__tmp_0 = libcc2rs::current_exception()))),
+                    );
+                }
+            };
         }
         _ => unreachable!(),
     };
@@ -77,11 +84,11 @@ unsafe fn main_0() -> i32 {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
                 let mut i: i32 = *__thrown;
                 {
-                    temporary!(__tmp_0: ExceptionPtr = ZeroInitialization::zero_init());
+                    temporary!(__tmp_1: ExceptionPtr = ZeroInitialization::zero_init());
                     libc::printf(
                         c"%d %d %d\n".as_ptr() as *const libc::c_char,
                         i,
-                        ((c.e) == (*temporary!(__tmp_0 = ExceptionPtr::default()))) as i32,
+                        ((c.e) == (*temporary!(__tmp_1 = ExceptionPtr::default()))) as i32,
                         ((d.e) == (b.e)) as i32,
                     )
                 };

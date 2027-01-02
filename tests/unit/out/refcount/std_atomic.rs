@@ -2356,6 +2356,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , memory_order_seq_cst_4 .with(
 thread_local!(
     static cnt_22: Value<std_atomic_int_> = Rc::new(RefCell::new(<std_atomic_int_>::default()));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_std_atomic_int__ {}
+libcc2rs::foreign_struct!(std_is_array_std_atomic_int__);
 impl CopyAssignable for std_shared_ptr_std_atomic_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_std_atomic_int__::copy_assign is never defined")

@@ -133,6 +133,7 @@ impl std_optional_int_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_int_ptr_ {

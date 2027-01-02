@@ -45,7 +45,7 @@ impl CopyAssignable for Partial {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(4)]
 pub struct NonConstAssign {
     #[offset(0)]
@@ -84,7 +84,7 @@ impl Default for NonConstAssign {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(4)]
 pub struct RefQualified {
     #[offset(0)]
@@ -312,7 +312,7 @@ impl HoldsSwapped {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct VoidAssign {
     #[offset(0)]
@@ -348,10 +348,8 @@ impl Default for VoidAssign {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
-)]
-#[memberwise(copy_assign)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(4)]
 pub struct HoldsVoidAssign {
     #[offset(0)]

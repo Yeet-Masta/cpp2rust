@@ -228,14 +228,7 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    TriviallyDestructible,
-    CopyAssignable,
-    MoveAssignable,
+    Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 #[byte_size(8)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
@@ -690,7 +683,7 @@ thread_local!(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
@@ -702,14 +695,7 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    TriviallyDestructible,
-    CopyAssignable,
-    MoveAssignable,
+    Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {

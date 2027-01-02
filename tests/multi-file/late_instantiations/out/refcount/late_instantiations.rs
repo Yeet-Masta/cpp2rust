@@ -1581,6 +1581,11 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
             }
         };
+        let rest: Value<Rest_11> = Rc::new(RefCell::new(Rest_11 {
+            self_: (this).clone(),
+            half: half.as_pointer(),
+        }));
+        let _dtor_rest = DestroyGuard::new(&rest);
         {
             std_list_long_long__std_allocator_long_long__::sort_73_struct_std_less_long_long_(
                 LvalueRef::bind(this.clone()),
@@ -1599,6 +1604,50 @@ impl std_list_long_long__std_allocator_long_long__ {
                 LvalueRef::bind(half.as_pointer()),
                 compare,
             )
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
+)]
+#[byte_size(16)]
+pub struct Rest_11 {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub self_: Ptr<std_list_long_long__std_allocator_long_long__>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub half: Ptr<std_list_long_long__std_allocator_long_long__>,
+}
+impl Destructible for Rest_11 {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            temporary!(__tmp_8: Value<std___cpp2rust_list_iterator_long_long__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                std_list_long_long__std_allocator_long_long__::splice_58(
+                    LvalueRef::bind((field!(this, self_).cloned()).clone()),
+                    {
+                        let __v: Value<std___cpp2rust_list_iterator_long_long__true_> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        std___cpp2rust_list_iterator_long_long__true_::constructor_3_1(
+                            __v.as_pointer(),
+                            LvalueRef::bind(temporary!(
+                                __tmp_8 = Rc::new(RefCell::new({
+                                    std_list_long_long__std_allocator_long_long__::end_22(
+                                        LvalueRef::bind((field!(this, self_).cloned()).clone()),
+                                    )
+                                }))
+                            )),
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    LvalueRef::bind((field!(this, half).cloned()).clone()),
+                )
+            }
         };
     }
 }
@@ -1653,16 +1702,16 @@ impl Sweep {
             )))
         };
         {
-            temporary!(__tmp_9: Value<std___cpp2rust_list_iterator_long_long__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_8: Value<std___cpp2rust_list_iterator_long_long__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_10: Value<std___cpp2rust_list_iterator_long_long__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_9: Value<std___cpp2rust_list_iterator_long_long__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             MoveAssignable::move_assign(
                 (it.as_pointer()).bind_lvalue(),
                 (temporary!(
-                    __tmp_8,
+                    __tmp_9,
                     std___cpp2rust_list_iterator_long_long__true_::constructor_3_1(
-                        __tmp_8.as_pointer(),
+                        __tmp_9.as_pointer(),
                         LvalueRef::bind(temporary!(
-                            __tmp_9 = Rc::new(RefCell::new({
+                            __tmp_10 = Rc::new(RefCell::new({
                                 std_list_long_long__std_allocator_long_long__::begin_19(
                                     LvalueRef::bind(field_ptr!(this, maxima)),
                                 )
@@ -1675,9 +1724,9 @@ impl Sweep {
             .as_pointer()
         };
         {
-            temporary!(__tmp_11: Value<std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_10: Value<std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            MoveAssignable::move_assign((r .as_pointer() ).bind_lvalue(), (temporary!(__tmp_10, std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__::constructor_3_1(__tmp_10.as_pointer(), LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(  { std_list_long_long__std_allocator_long_long__::rbegin_25 ( LvalueRef::bind(field_ptr!(this , maxima) ) , ) }   ))) )) )).bind_rvalue()).as_pointer()
+            temporary!(__tmp_12: Value<std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_11: Value<std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            MoveAssignable::move_assign((r .as_pointer() ).bind_lvalue(), (temporary!(__tmp_11, std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__::constructor_3_1(__tmp_11.as_pointer(), LvalueRef::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(  { std_list_long_long__std_allocator_long_long__::rbegin_25 ( LvalueRef::bind(field_ptr!(this , maxima) ) , ) }   ))) )) )).bind_rvalue()).as_pointer()
         };
         return (((({
             std___cpp2rust_list_iterator_long_long__true_::operator_deref(LvalueRef::bind(

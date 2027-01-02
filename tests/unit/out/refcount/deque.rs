@@ -1738,8 +1738,22 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
             )
         };
     }
+    pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
+        let this = this.const_cast();
+        return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+            .wrapping_div(32usize as u64) as usize;
+    }
     pub fn resize_35(this: LvalueRef<Self>, mut count: usize) {
         let this = this.as_pointer();
+        if count
+            > ({
+                std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::max_size(
+                    LvalueRef::bind(this.clone()),
+                )
+            })
+        {
+            std::process::abort();
+        }
         'loop_: while field!(this, size_).read() > count {
             {
                 std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::pop_back(
@@ -1756,6 +1770,15 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
     pub fn resize_36(this: LvalueRef<Self>, mut count: usize, value: LvalueRef<Const<Vec<i8>>>) {
         let this = this.as_pointer();
         let value = value.const_cast();
+        if count
+            > ({
+                std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::max_size(
+                    LvalueRef::bind(this.clone()),
+                )
+            })
+        {
+            std::process::abort();
+        }
         'loop_: while field!(this, size_).read() > count {
             {
                 std_deque_std_basic_string_char___std_allocator_std_basic_string_char___::pop_back(

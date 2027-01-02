@@ -7,11 +7,15 @@
 #ifndef CPP2RUST_LIBRARY_DEQUE
 #define CPP2RUST_LIBRARY_DEQUE
 
+#define __glibcxx_want_allocator_traits_is_always_equal
+#define __glibcxx_want_erase_if
+#define __glibcxx_want_nonmember_container_access
 #include <bits/cpp2rust_container.h>
 #include <bits/functexcept.h>
+#include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 15 "deque"
+# 19 "deque"
 namespace std {
 // A position counts the elements from an arbitrary origin, and wraps around.
 template <class T, bool Const> class __cpp2rust_deque_iterator {
@@ -272,6 +276,9 @@ public:
   }
   void shrink_to_fit() {}
   void resize(size_type count) {
+    if (count > max_size()) {
+      __throw_length_error("deque::resize");
+    }
     while (size_ > count) {
       pop_back();
     }
@@ -280,6 +287,9 @@ public:
     }
   }
   void resize(size_type count, const T &value) {
+    if (count > max_size()) {
+      __throw_length_error("deque::resize");
+    }
     while (size_ > count) {
       pop_back();
     }

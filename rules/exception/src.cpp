@@ -67,3 +67,7 @@ void f26() { return std::__throw_bad_function_call(); }
 std::exception_ptr f41(std::exception_ptr &&a0) {
   return std::exception_ptr(std::move(a0));
 }
+
+std::exception_ptr &f45(std::exception_ptr &a0, std::exception_ptr &&a1) {
+  return a0 = std::move(a1);
+}

@@ -151,7 +151,7 @@ impl std_optional_std_basic_string_char__ {
     }
     pub unsafe fn operator_arrow_23(this: LvalueRef<Self>) -> *mut Vec<libc::c_char> {
         let this = this.as_ptr() as *mut std_optional_std_basic_string_char__;
-        return &mut (*(&raw const (*this).__base.anon_8.value_)
+        return &raw mut (*(&raw const (*this).__base.anon_8.value_)
             .cast_mut()
             .cast::<Vec<libc::c_char>>());
     }
@@ -224,7 +224,7 @@ impl std_optional_T_ {
     }
     pub unsafe fn operator_arrow_23(this: LvalueRef<Self>) -> *mut T {
         let this = this.as_ptr() as *mut std_optional_T_;
-        return &mut (*(&raw const (*this).__base.anon_12.value_)
+        return &raw mut (*(&raw const (*this).__base.anon_12.value_)
             .cast_mut()
             .cast::<T>());
     }
@@ -430,7 +430,7 @@ impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char___fals
             this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char___false_;
         if (*this).has_value_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_8.value_)
+                &raw mut (*(&raw const (*this).anon_8.value_)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));

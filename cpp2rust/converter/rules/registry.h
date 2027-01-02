@@ -135,6 +135,10 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
 
 bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index);
 
+// Whether the rule takes a reference to an object of any type, like
+// std::addressof, even to one that is a pointer in Rust.
+bool ParamRefersToAnyObject(const clang::Expr *expr, unsigned index);
+
 clang::Expr *BuildParamConversion(clang::ASTContext &ctx,
                                   const clang::Expr *expr, unsigned index,
                                   clang::Expr *arg);

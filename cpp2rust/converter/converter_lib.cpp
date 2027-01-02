@@ -2037,8 +2037,14 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
     if (!IsUserDefinedDecl(record)) {
       return !record->hasTrivialMoveAssignment();
     }
-    return llvm::any_of(record->methods(), [](auto *method) {
-      return IsTranslatedMoveAssignment(method);
+    // The copy assignment also moves the objects of a class without another.
+    bool has_move = llvm::any_of(record->methods(), [](auto *method) {
+      return method->isMoveAssignmentOperator() && !method->isDeleted();
+    });
+    return llvm::any_of(record->methods(), [&](auto *method) {
+      return IsTranslatedMoveAssignment(method) ||
+             (!has_move && method->isUserProvided() &&
+              IsTranslatedCopyAssignment(method));
     });
   });
 }
@@ -2172,6 +2178,17 @@ bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl) {
   return HasCallableCopyConstructor(cxx);
 }
 
+clang::Expr *IgnoreCastsOfSameClass(clang::Expr *expr) {
+  while (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(expr)) {
+    if (cast->getCastKind() == clang::CK_DerivedToBase ||
+        cast->getCastKind() == clang::CK_UncheckedDerivedToBase) {
+      break;
+    }
+    expr = cast->getSubExpr();
+  }
+  return expr;
+}
+
 bool IsTriviallyCopyable(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   if (!cxx) {
@@ -2215,7 +2232,7 @@ bool HasCallableCopyConstructor(const clang::RecordDecl *decl) {
   if (cxx->hasUserDeclaredCopyConstructor()) {
     return std::ranges::any_of(cxx->ctors(), [](const auto *ctor) {
       return ctor->isCopyConstructor() && !ctor->isDeleted() &&
-             ctor->getDefinition();
+             (ctor->getDefinition() || ctor->isTrivial());
     });
   }
   if (cxx->defaultedCopyConstructorIsDeleted() ||
@@ -2752,7 +2769,10 @@ std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
   if (!ctor || !HasInitMethod(ctor)) {
     return std::nullopt;
   }
-  if (ctor->getPrimaryTemplate()) {
+  auto *inherited = ctor->isInheritingConstructor()
+                        ? ctor->getInheritedConstructor().getConstructor()
+                        : ctor;
+  if (inherited->getPrimaryTemplate()) {
     return std::format(
         "constructor_{}_{}", GetDeclaredCtorIndex(ctor),
         GetCtorIndex(const_cast<clang::CXXConstructorDecl *>(ctor)));
@@ -4322,8 +4342,16 @@ clang::QualType
 GetMemberFunctionAsPointer(clang::ASTContext &ctx,
                            const clang::MemberPointerType *type) {
   auto *proto = type->getPointeeType()->castAs<clang::FunctionProtoType>();
-  llvm::SmallVector<clang::QualType> params = {
-      GetMemberFunctionObjectType(ctx, type)};
+  // The methods of volatile objects take the same receiver as others.
+  auto receiver = GetMemberFunctionObjectType(ctx, type);
+  if (auto object = receiver.getNonReferenceType();
+      object.isVolatileQualified()) {
+    object.removeLocalVolatile();
+    receiver = receiver->isRValueReferenceType()
+                   ? ctx.getRValueReferenceType(object)
+                   : ctx.getLValueReferenceType(object);
+  }
+  llvm::SmallVector<clang::QualType> params = {receiver};
   llvm::append_range(params, proto->param_types());
   clang::FunctionProtoType::ExtProtoInfo info;
   info.Variadic = proto->isVariadic();

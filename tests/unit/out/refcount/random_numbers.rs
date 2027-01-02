@@ -1058,8 +1058,21 @@ pub struct std___cpp2rust_indices_0_ {}pub fn __cpp2rust_element_14 ( elements: 
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_3_1(this: Ptr<Self>, values: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) { let values = values.as_pointer(); std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((values ).clone() )) ;
 } }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____unusable
+{}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1073,7 +1086,7 @@ impl std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__
         ({ __cpp2rust_element_14(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_1_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<std_uniform_int_distribution_int_ >, bound: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) { let f = f.as_pointer(); let bound = bound.as_pointer(); field!(this, f_).write( *f.upgrade().deref()  ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_3_1(field_ptr!(this, bound_), RvalueRef::bind((bound ).clone() )) ;
+impl std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_1_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<std_uniform_int_distribution_int_ >, bound: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) { let f = f.as_pointer(); let bound = bound.as_pointer(); field!(this, __base).write(<std___cpp2rust_bind_result_std___cpp2rust_deduced_ >::default() ); field!(this, f_).write( *f.upgrade().deref()  ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_3_1(field_ptr!(this, bound_), RvalueRef::bind((bound ).clone() )) ;
 } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1082,17 +1095,41 @@ impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrappe
     Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 #[byte_size(16)]
-pub struct std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { #[offset(0)] #[byte_size(8)] f_ : std_uniform_int_distribution_int_ , #[offset(8)] #[byte_size(8)] bound_ : std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ , }
-impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 = _a0.as_pointer(); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_  } ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_5(field_ptr!(this, bound_), RvalueRef::bind(field_ptr!(_a0 , bound_) )) ;
-} pub fn operator_call_2 ( this: LvalueRef<Self> , ) -> i32 { let this = this.as_pointer(); return   { std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::__call_4_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
-} fn __call_4_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) -> i32 { let this = this.as_pointer(); return   { __invoke_13 ( LvalueRef ::bind ( field_ptr!(this , f_) ) , LvalueRef ::bind ( (  { std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_::get_1 ( LvalueRef ::bind ( (  { get_15 ( LvalueRef ::bind ( field_ptr!(this , bound_) ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , ) }   ;
-} }
+pub struct std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { #[offset(0)] #[byte_size(1)] pub __base : std___cpp2rust_bind_result_std___cpp2rust_deduced_ , #[offset(0)] #[byte_size(8)] f_ : std_uniform_int_distribution_int_ , #[offset(8)] #[byte_size(8)] bound_ : std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ , }
+impl std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_  } ); std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_5(field_ptr!(this, bound_), RvalueRef::bind(field_ptr!(_a0 , bound_) )) ;
+} pub fn operator_call_2 ( this: LvalueRef<Self> , ) -> i32 { let this = this.as_pointer(); return   { std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::__call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class_std_uniform_int_distribution____class_std_reference_wrapper_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253______0 ( LvalueRef ::bind ( (this ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
+} fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class_std_uniform_int_distribution____class_std_reference_wrapper_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253______0 ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ >, mut _a1 : std___cpp2rust_indices_0_ , ) -> i32 { let self_ = self_.as_pointer(); let bound : Ptr< std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = field_ptr!(self_ , bound_) ;
+;
+;
+{ return   { __invoke_13 ( LvalueRef ::bind ( field_ptr!(self_ , f_) ) , LvalueRef ::bind ( (  { std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_::get_1_class_std_reference_wrapper_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ ( LvalueRef ::bind ( (  { get_15 ( LvalueRef ::bind ( (bound ).clone() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , ) }   ;
+} panic!("ub: non-void function does not return a value") } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____result__
+pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____result_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____result_const_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____result_volatile_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____result_const_volatile_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___
 {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1101,14 +1138,26 @@ pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engin
 #[byte_size(1)]
 pub struct std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_
 {}
-impl std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_ { pub fn get_1 ( bound: LvalueRef<Const<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >>, ) -> LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ > { let bound = bound.const_cast(); return LvalueRef ::bind (  { (  *bound.upgrade().deref()   ).clone() }  ) ;
+impl std___cpp2rust_bound_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253____void_ { pub fn get_1_class_std_reference_wrapper_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ ( bound: LvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) -> LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ > { let bound = bound.as_pointer(); return LvalueRef ::bind (  { (  *bound.upgrade().deref()   ).clone() }  ) ;
 } }
-impl std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { }pub fn bind_16 ( f: RvalueRef<std_uniform_int_distribution_int_ >, args: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) -> std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___{
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_deduced {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced_ {}
+impl std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { }pub fn bind_16 ( f: RvalueRef<std_uniform_int_distribution_int_ >, args: RvalueRef<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___{
     let f = f.as_pointer();
     let args = args.as_pointer();
     return {
-        let __v: Value<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_1_1(__v.as_pointer(), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
+        let __v: Value<std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::constructor_1_1(__v.as_pointer(), <std___cpp2rust_elements_tag >::default() , RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -9062,14 +9111,14 @@ fn main_0() -> i32 {
         }
     }
     printf!(b"%ld\n", h);
-    let dice : Value<std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new({ temporary!(__tmp_46: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_47: Value<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_46, std_uniform_int_distribution_int_::constructor_2(__tmp_46.as_pointer(), 1 , 6 ) ); temporary!(__tmp_47 = Rc::new(RefCell::new(  { ref_171 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))); bind_16 ( RvalueRef ::bind ( __tmp_46.as_pointer() ) , RvalueRef ::bind ( __tmp_47.as_pointer() ) , ) }   } )) ;
+    let dice : Value<std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ > = Rc::new(RefCell::new({ temporary!(__tmp_46: Value<std_uniform_int_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_47: Value<Ptr<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_46, std_uniform_int_distribution_int_::constructor_2(__tmp_46.as_pointer(), 1 , 6 ) ); temporary!(__tmp_47 = Rc::new(RefCell::new(  { ref_171 ( LvalueRef ::bind ( a .as_pointer() ) , ) }   ))); bind_16 ( RvalueRef ::bind ( __tmp_46.as_pointer() ) , RvalueRef ::bind ( __tmp_47.as_pointer() ) , ) }   } )) ;
     printf!(
         b"%d %d\n",
         {
-            std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , )
+            std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , )
         },
         {
-            std___cpp2rust_bind_std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , )
+            std___cpp2rust_bind_std___cpp2rust_deduced__std_uniform_int_distribution_int___std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ :: operator_call_2 ( LvalueRef::bind(dice .as_pointer() ) , )
         }
     );
     let rd: Value<std_random_device> = Rc::new(RefCell::new(<std_random_device>::default()));

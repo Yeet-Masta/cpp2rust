@@ -6,6 +6,10 @@
 #ifndef CPP2RUST_LIBRARY_OPTIONAL
 #define CPP2RUST_LIBRARY_OPTIONAL
 
+#define __glibcxx_want_freestanding_optional
+#define __glibcxx_want_optional
+#include <bits/version.h>
+
 #if __cplusplus >= 201703L
 #if __cplusplus >= 202002L
 #include <compare>
@@ -26,7 +30,7 @@ namespace std _GLIBCXX_VISIBILITY(default) {
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 30 "optional"
+# 34 "optional"
 namespace std {
 class bad_optional_access : public exception {
 public:
@@ -75,7 +79,9 @@ struct cpp2rust_converts_optional
 // What a special member function takes for its class if the value doesn't
 // support it, which makes it another function.
 template <bool Deleted> struct cpp2rust_optional_unusable {
-  cpp2rust_optional_unusable(int, int, int);
+  // Not for an initializer list of a program.
+  cpp2rust_optional_unusable(cpp2rust_optional_unusable &,
+                             cpp2rust_optional_unusable &);
 };
 
 // Whether the implicit special member functions of optional<T> are right.

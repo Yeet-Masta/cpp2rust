@@ -6,6 +6,8 @@
 #ifndef _GLIBCXX_EXPECTED
 #define _GLIBCXX_EXPECTED
 
+#define __glibcxx_want_freestanding_expected
+
 #include <bits/c++config.h>
 #define __glibcxx_want_expected
 #include <bits/version.h>
@@ -20,7 +22,7 @@
 #include <utility>
 
 // Not a system header, even if one includes it.
-# 24 "expected"
+# 26 "expected"
 namespace std {
 template <class E> class unexpected;
 template <class T, class E> class expected;
@@ -145,7 +147,9 @@ struct cpp2rust_converts_expected
 // What a special member function takes for its class if the types don't support
 // it, which makes it another function.
 template <bool Deleted> struct cpp2rust_expected_unusable {
-  cpp2rust_expected_unusable(int, int, int);
+  // Not for an initializer list of a program.
+  cpp2rust_expected_unusable(cpp2rust_expected_unusable &,
+                             cpp2rust_expected_unusable &);
 };
 
 // Selects the constructors that take the result of a function, without a move.

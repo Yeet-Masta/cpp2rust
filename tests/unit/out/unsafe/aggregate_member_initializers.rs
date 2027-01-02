@@ -47,8 +47,7 @@ impl P {
                         .to_vec();
                 __s.extend_from_slice(
                     &(*temporary!(
-                        __tmp_0 = ((*this).area)
-                            .format_into(&mut std::fmt::NumBuffer::new())
+                        __tmp_0 = i32::format_into((*this).area, &mut std::fmt::NumBuffer::new())
                             .bytes()
                             .map(|__b| __b as libc::c_char)
                             .chain([0])
@@ -157,12 +156,12 @@ pub unsafe fn make_1(__return: *mut P, mut n: i32) {
                             .to_vec();
                     __s.extend_from_slice(
                         &(*temporary!(
-                            __tmp_1 = ((*this).area)
-                                .format_into(&mut std::fmt::NumBuffer::new())
-                                .bytes()
-                                .map(|__b| __b as libc::c_char)
-                                .chain([0])
-                                .collect::<Vec<_>>()
+                            __tmp_1 =
+                                i32::format_into((*this).area, &mut std::fmt::NumBuffer::new())
+                                    .bytes()
+                                    .map(|__b| __b as libc::c_char)
+                                    .chain([0])
+                                    .collect::<Vec<_>>()
                         )),
                     );
                     __s
@@ -212,12 +211,12 @@ impl H {
                         .to_vec();
                         __s.extend_from_slice(
                             &(*temporary!(
-                                __tmp_2 = ((*this).area)
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as libc::c_char)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
+                                __tmp_2 =
+                                    i32::format_into((*this).area, &mut std::fmt::NumBuffer::new())
+                                        .bytes()
+                                        .map(|__b| __b as libc::c_char)
+                                        .chain([0])
+                                        .collect::<Vec<_>>()
                             )),
                         );
                         __s
@@ -382,12 +381,12 @@ unsafe fn main_0() -> i32 {
                             .to_vec();
                     __s.extend_from_slice(
                         &(*temporary!(
-                            __tmp_3 = ((*this).area)
-                                .format_into(&mut std::fmt::NumBuffer::new())
-                                .bytes()
-                                .map(|__b| __b as libc::c_char)
-                                .chain([0])
-                                .collect::<Vec<_>>()
+                            __tmp_3 =
+                                i32::format_into((*this).area, &mut std::fmt::NumBuffer::new())
+                                    .bytes()
+                                    .map(|__b| __b as libc::c_char)
+                                    .chain([0])
+                                    .collect::<Vec<_>>()
                         )),
                     );
                     __s
@@ -527,14 +526,14 @@ unsafe fn main_0() -> i32 {
         Constructor::construct( v , ((& mut (CxxInitializerList::new(  temporary!(__tmp_6, { { (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).w).write(1 ) ;
 (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).h).write(2 ) ;
 { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).area, &raw mut (*&raw mut __tmp_6)[0]); (__field).write(  ( ( * this ) . w ) * ( ( * this ) . h )   ) ;
-} { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).label, &raw mut (*&raw mut __tmp_6)[0]); (__field).write({ temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());{let mut __s = ::std::slice::from_raw_parts( c"p" .as_ptr()  , libc::strlen( c"p" .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_7 = (( * this ) . area ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} } ) ;
+} { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).label, &raw mut (*&raw mut __tmp_6)[0]); (__field).write({ temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());{let mut __s = ::std::slice::from_raw_parts( c"p" .as_ptr()  , libc::strlen( c"p" .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_7 = i32::format_into( ( * this ) . area  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} } ) ;
 } { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).self_, &raw mut (*&raw mut __tmp_6)[0]); (__field).write(this ) ;
 } { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[0]).t, &raw mut (*&raw mut __tmp_6)[0]); (__field).write(P::twice ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ;
 } } ;
 { (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).w).write(3 ) ;
 (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).h).write(4 ) ;
 { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).area, &raw mut (*&raw mut __tmp_6)[1]); (__field).write(  ( ( * this ) . w ) * ( ( * this ) . h )   ) ;
-} { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).label, &raw mut (*&raw mut __tmp_6)[1]); (__field).write({ temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());{let mut __s = ::std::slice::from_raw_parts( c"p" .as_ptr()  , libc::strlen( c"p" .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_8 = (( * this ) . area ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} } ) ;
+} { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).label, &raw mut (*&raw mut __tmp_6)[1]); (__field).write({ temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());{let mut __s = ::std::slice::from_raw_parts( c"p" .as_ptr()  , libc::strlen( c"p" .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_8 = i32::format_into( ( * this ) . area  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} } ) ;
 } { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).self_, &raw mut (*&raw mut __tmp_6)[1]); (__field).write(this ) ;
 } { let (__field, this) = (&raw mut (*&raw mut (*&raw mut __tmp_6)[1]).t, &raw mut (*&raw mut __tmp_6)[1]); (__field).write(P::twice ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ;
 } } ;
@@ -563,12 +562,14 @@ unsafe fn main_0() -> i32 {
                             .to_vec();
                             __s.extend_from_slice(
                                 &(*temporary!(
-                                    __tmp_10 = ((*this).area)
-                                        .format_into(&mut std::fmt::NumBuffer::new())
-                                        .bytes()
-                                        .map(|__b| __b as libc::c_char)
-                                        .chain([0])
-                                        .collect::<Vec<_>>()
+                                    __tmp_10 = i32::format_into(
+                                        (*this).area,
+                                        &mut std::fmt::NumBuffer::new()
+                                    )
+                                    .bytes()
+                                    .map(|__b| __b as libc::c_char)
+                                    .chain([0])
+                                    .collect::<Vec<_>>()
                                 )),
                             );
                             __s
@@ -690,12 +691,12 @@ unsafe fn main_0() -> i32 {
                         .to_vec();
                         __s.extend_from_slice(
                             &(*temporary!(
-                                __tmp_13 = ((*this).area)
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as libc::c_char)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
+                                __tmp_13 =
+                                    i32::format_into((*this).area, &mut std::fmt::NumBuffer::new())
+                                        .bytes()
+                                        .map(|__b| __b as libc::c_char)
+                                        .chain([0])
+                                        .collect::<Vec<_>>()
                             )),
                         );
                         __s

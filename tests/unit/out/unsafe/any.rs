@@ -99,6 +99,26 @@ pub static mut in_place_index_2: std::cell::LazyCell<std_in_place_index_t_0_> =
 pub struct std___any_construct {
     __empty: EmptyObject,
 }
+pub static mut value_3: std::cell::LazyCell<libc::c_char> =
+    std::cell::LazyCell::new(|| unsafe { 0 as libc::c_char });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___any_tag_Point_ {
+    __empty: EmptyObject,
+}
+pub static mut value_4: std::cell::LazyCell<libc::c_char> =
+    std::cell::LazyCell::new(|| unsafe { 0 as libc::c_char });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___any_tag_int_ {
+    __empty: EmptyObject,
+}
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
@@ -111,6 +131,7 @@ pub struct std___any_value_VTable {
     pub __delete: unsafe fn(*mut std___any_value),
     pub __destroy: unsafe fn(*mut std___any_value),
     pub clone: unsafe fn(LvalueRef<Const<std___any_value>>) -> *mut std___any_value,
+    pub tag: unsafe fn(LvalueRef<Const<std___any_value>>) -> *const libc::c_char,
     pub type_: unsafe fn(LvalueRef<Const<std___any_value>>) -> LvalueRef<Const<std_type_info>>,
 }
 impl std___any_value {
@@ -126,6 +147,7 @@ impl std___any_value {
         __delete: |_| pure_virtual_call(),
         __destroy: |_| pure_virtual_call(),
         clone: |__this| pure_virtual_call(),
+        tag: |__this| pure_virtual_call(),
         type_: |__this| pure_virtual_call(),
     };
     pub unsafe fn clone_virtual(this: LvalueRef<Const<std___any_value>>) -> *mut std___any_value {
@@ -133,6 +155,13 @@ impl std___any_value {
             .__vptr
             .get()
             .clone;
+        __f(this)
+    }
+    pub unsafe fn tag_virtual(this: LvalueRef<Const<std___any_value>>) -> *const libc::c_char {
+        let __f = (*(this.as_ptr() as *const std___any_value))
+            .__vptr
+            .get()
+            .tag;
         __f(this)
     }
     pub unsafe fn type__virtual(
@@ -248,6 +277,14 @@ impl std___any_holder_Point_ {
             )
                 as *const std___any_holder_Point_))
         },
+        tag: |__this| unsafe {
+            std___any_holder_Point_::tag(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std___any_value,
+                std___any_holder_Point_,
+                __base
+            )
+                as *const std___any_holder_Point_))
+        },
         type_: |__this| unsafe {
             std___any_holder_Point_::type_(LvalueRef::bind(derived_ptr!(
                 __this.as_ptr() as *const std___any_value,
@@ -261,6 +298,14 @@ impl std___any_holder_Point_ {
         this: LvalueRef<Const<std___any_holder_Point_>>,
     ) -> *mut std___any_value {
         std___any_value::clone_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std___any_holder_Point_,
+            __base
+        ) as *const std___any_value))
+    }
+    pub unsafe fn tag_virtual(
+        this: LvalueRef<Const<std___any_holder_Point_>>,
+    ) -> *const libc::c_char {
+        std___any_value::tag_virtual(LvalueRef::bind(base_ptr!(
             this.as_ptr() as *const std___any_holder_Point_,
             __base
         ) as *const std___any_value))
@@ -306,10 +351,15 @@ impl std___any_holder_Point_ {
             __base
         ) as *mut std___any_value;
     }
+    pub unsafe fn tag(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std___any_holder_Point_;
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut value_3))
+            as *const libc::c_char;
+    }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.as_ptr() as *const std___any_holder_Point_;
         return LvalueRef::bind(
-            (type_info_of_3(c"5Point".as_ptr())).as_ptr() as *const std_type_info
+            (type_info_of_5(c"5Point".as_ptr())).as_ptr() as *const std_type_info
         );
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___any_holder_Point_>>) {
@@ -396,6 +446,14 @@ impl std___any_holder_int_ {
             )
                 as *const std___any_holder_int_))
         },
+        tag: |__this| unsafe {
+            std___any_holder_int_::tag(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std___any_value,
+                std___any_holder_int_,
+                __base
+            )
+                as *const std___any_holder_int_))
+        },
         type_: |__this| unsafe {
             std___any_holder_int_::type_(LvalueRef::bind(derived_ptr!(
                 __this.as_ptr() as *const std___any_value,
@@ -409,6 +467,14 @@ impl std___any_holder_int_ {
         this: LvalueRef<Const<std___any_holder_int_>>,
     ) -> *mut std___any_value {
         std___any_value::clone_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std___any_holder_int_,
+            __base
+        ) as *const std___any_value))
+    }
+    pub unsafe fn tag_virtual(
+        this: LvalueRef<Const<std___any_holder_int_>>,
+    ) -> *const libc::c_char {
+        std___any_value::tag_virtual(LvalueRef::bind(base_ptr!(
             this.as_ptr() as *const std___any_holder_int_,
             __base
         ) as *const std___any_value))
@@ -454,9 +520,14 @@ impl std___any_holder_int_ {
             __base
         ) as *mut std___any_value;
     }
+    pub unsafe fn tag(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std___any_holder_int_;
+        return &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut value_4))
+            as *const libc::c_char;
+    }
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.as_ptr() as *const std___any_holder_int_;
-        return LvalueRef::bind((type_info_of_3(c"i".as_ptr())).as_ptr() as *const std_type_info);
+        return LvalueRef::bind((type_info_of_5(c"i".as_ptr())).as_ptr() as *const std_type_info);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std___any_holder_int_>>) {
         let _a0 = _a0.as_ptr() as *const std___any_holder_int_;
@@ -574,7 +645,7 @@ impl std_any {
     pub unsafe fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.as_ptr() as *const std_any;
         return LvalueRef::bind(if ((*this).value_).is_null() {
-            (type_info_of_3(c"v".as_ptr())).as_ptr() as *const std_type_info
+            (type_info_of_5(c"v".as_ptr())).as_ptr() as *const std_type_info
         } else {
             (std___any_value::type__virtual(LvalueRef::bind(
                 &raw const (*((*this).value_).cast_const()),
@@ -607,41 +678,35 @@ impl std_any {
     }
     pub unsafe fn __get_17_struct_Point(this: LvalueRef<Const<Self>>) -> *mut Point {
         let this = this.as_ptr() as *const std_any;
-        let mut holder: *mut std___any_holder_Point_ = {
-            let __p = (*this).value_;
-            if __p.is_null() {
-                std::ptr::null_mut()
-            } else {
-                let __p = __p as *mut std___any_value;
-                let __f = (*__p).__vptr.get().__cast;
-                __f(__p, ::std::any::TypeId::of::<std___any_holder_Point_>())
-                    as *mut std___any_holder_Point_
+        {
+            if (!(((*this).value_).is_null()))
+                && ((std___any_value::tag_virtual(LvalueRef::bind(
+                    &raw const (*((*this).value_).cast_const()),
+                ))) == (&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut value_3))
+                    as *const libc::c_char))
+            {
+                return &mut (*(derived_ptr!((*this).value_, std___any_holder_Point_, __base)
+                    as *mut std___any_holder_Point_))
+                    .value;
             }
-        };
-        return if (holder).is_null() {
-            std::ptr::null_mut()
-        } else {
-            &mut (*holder).value as *mut Point
-        };
+        }
+        return std::ptr::null_mut();
     }
     pub unsafe fn __get_17_int(this: LvalueRef<Const<Self>>) -> *mut i32 {
         let this = this.as_ptr() as *const std_any;
-        let mut holder: *mut std___any_holder_int_ = {
-            let __p = (*this).value_;
-            if __p.is_null() {
-                std::ptr::null_mut()
-            } else {
-                let __p = __p as *mut std___any_value;
-                let __f = (*__p).__vptr.get().__cast;
-                __f(__p, ::std::any::TypeId::of::<std___any_holder_int_>())
-                    as *mut std___any_holder_int_
+        {
+            if (!(((*this).value_).is_null()))
+                && ((std___any_value::tag_virtual(LvalueRef::bind(
+                    &raw const (*((*this).value_).cast_const()),
+                ))) == (&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut value_4))
+                    as *const libc::c_char))
+            {
+                return &mut (*(derived_ptr!((*this).value_, std___any_holder_int_, __base)
+                    as *mut std___any_holder_int_))
+                    .value;
             }
-        };
-        return if (holder).is_null() {
-            std::ptr::null_mut()
-        } else {
-            &mut (*holder).value as *mut i32
-        };
+        }
+        return std::ptr::null_mut();
     }
 }
 impl Destructible for std_any {
@@ -680,7 +745,7 @@ impl Default for std_any {
         }
     }
 }
-pub unsafe fn make_any_4(__return: *mut std_any, args_0: RvalueRef<i32>, args_1: RvalueRef<i32>) {
+pub unsafe fn make_any_6(__return: *mut std_any, args_0: RvalueRef<i32>, args_1: RvalueRef<i32>) {
     let args_0 = args_0.as_ptr() as *mut i32;
     let args_1 = args_1.as_ptr() as *mut i32;
     std_any::constructor_5_1(
@@ -691,7 +756,7 @@ pub unsafe fn make_any_4(__return: *mut std_any, args_0: RvalueRef<i32>, args_1:
     );
     return;
 }
-pub unsafe fn make_any_5(__return: *mut std_any, args: RvalueRef<i32>) {
+pub unsafe fn make_any_7(__return: *mut std_any, args: RvalueRef<i32>) {
     let args = args.as_ptr() as *mut i32;
     std_any::constructor_5_2(
         __return,
@@ -700,14 +765,14 @@ pub unsafe fn make_any_5(__return: *mut std_any, args: RvalueRef<i32>) {
     );
     return;
 }
-pub unsafe fn any_cast_6(mut any: *mut std_any) -> *mut Point {
+pub unsafe fn any_cast_8(mut any: *mut std_any) -> *mut Point {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
         std_any::__get_17_struct_Point(LvalueRef::bind(&raw const (*(any).cast_const())))
     };
 }
-pub unsafe fn any_cast_7(mut any: *mut std_any) -> *mut i32 {
+pub unsafe fn any_cast_9(mut any: *mut std_any) -> *mut i32 {
     return if (any).is_null() {
         std::ptr::null_mut()
     } else {
@@ -742,7 +807,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_0 = 3);
             temporary!(__tmp_1 = 4);
-            make_any_4(
+            make_any_6(
                 a,
                 RvalueRef::bind(&mut __tmp_0),
                 RvalueRef::bind(&mut __tmp_1),
@@ -750,11 +815,11 @@ unsafe fn main_0() -> i32 {
         }
     });
     assert!(std_any::has_value(LvalueRef::bind(&raw const a),));
-    let mut p: *mut Point = any_cast_6(&mut a as *mut std_any);
+    let mut p: *mut Point = any_cast_8(&mut a as *mut std_any);
     assert!(!((p).is_null()));
     assert!(((*p).x) == (3));
     assert!(((*p).y) == (4));
-    assert!((any_cast_7(&mut a as *mut std_any,)).is_null());
+    assert!((any_cast_9(&mut a as *mut std_any,)).is_null());
     let q: *mut Point = {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
@@ -770,28 +835,28 @@ unsafe fn main_0() -> i32 {
         .as_ptr() as *mut Point
     };
     assert!(((*q).x) == (5));
-    assert!(((*any_cast_6(&mut a as *mut std_any,)).y) == (6));
+    assert!(((*any_cast_8(&mut a as *mut std_any,)).y) == (6));
     object!(b, std_any, |b| {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_4 = 7);
-            make_any_5(b, RvalueRef::bind(&mut __tmp_4))
+            make_any_7(b, RvalueRef::bind(&mut __tmp_4))
         }
     });
-    assert!((*any_cast_7(&mut b as *mut std_any,)) == (7));
+    assert!((*any_cast_9(&mut b as *mut std_any,)) == (7));
     std_any::reset(LvalueRef::bind(&raw mut b));
     assert!(!(std_any::has_value(LvalueRef::bind(&raw const b),)));
-    assert!((any_cast_7(&mut b as *mut std_any,)).is_null());
+    assert!((any_cast_9(&mut b as *mut std_any,)).is_null());
     let mut n: *mut std_any = std::ptr::null_mut();
-    assert!((any_cast_7(n,)).is_null());
+    assert!((any_cast_9(n,)).is_null());
     return 0;
 }
-pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_5(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_8 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_9);
+        let mut node: *mut Node_10 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_11);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -805,26 +870,26 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)) = {
-        let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_11)) = {
+        let __p: *mut Node_10 = Box::leak(Box::new(<Node_10>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_11));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_11))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_8 {
+pub struct Node_10 {
     pub info: std_type_info,
-    pub next: *mut Node_8,
+    pub next: *mut Node_10,
 }
-static mut first_9: std::cell::LazyCell<*mut Node_8> =
+static mut first_11: std::cell::LazyCell<*mut Node_10> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;
@@ -832,4 +897,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_type_0);
     std::cell::LazyCell::force(&*&raw const in_place_type_1);
     std::cell::LazyCell::force(&*&raw const in_place_index_2);
+    std::cell::LazyCell::force(&*&raw const value_3);
+    std::cell::LazyCell::force(&*&raw const value_4);
 }

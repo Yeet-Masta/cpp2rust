@@ -47,7 +47,7 @@ impl P {
         field!(this, w).write(0_i32);
         field!(this, h).write(0_i32);
         field!(this, area).write(field!(this, w).read() * field!(this, h).read());
-        field!(this, label).write({ temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_0 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } );
+        field!(this, label).write({ temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_0 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } );
         field!(this, self_).write((this).clone());
         field!(this, t).write({ P::twice(LvalueRef::bind(this.clone())) });
     }
@@ -155,7 +155,7 @@ pub fn make_1(__return: Ptr<P>, mut n: i32) {
         }
         {
             let (__field, this) = (field_ptr!(__return.clone(), label), __return.clone());
-            (__field.clone()).write({ temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_1 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+            (__field.clone()).write({ temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_1 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
         }
         {
             let (__field, this) = (field_ptr!(__return.clone(), self_), __return.clone());
@@ -195,7 +195,7 @@ impl H {
             }
             {
                 let (__field, this) = (field_ptr!(field_ptr!(this, p), label), field_ptr!(this, p));
-                (__field.clone()).write({ temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_2 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+                (__field.clone()).write({ temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_2 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
             }
             {
                 let (__field, this) = (field_ptr!(field_ptr!(this, p), self_), field_ptr!(this, p));
@@ -352,7 +352,7 @@ fn main_0() -> i32 {
         }
         {
             let (__field, this) = (field_ptr!(p.clone(), label), p.clone());
-            (__field.clone()).write({ temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_3 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+            (__field.clone()).write({ temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_3 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
         }
         {
             let (__field, this) = (field_ptr!(p.clone(), self_), p.clone());
@@ -499,14 +499,14 @@ fn main_0() -> i32 {
         CxxVector::construct( v , (((Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_6, { { (field_ptr!(__tmp_6.as_pointer().decay().offset(0), w)).write(1 ) ;
 (field_ptr!(__tmp_6.as_pointer().decay().offset(0), h)).write(2 ) ;
 { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(0), area), __tmp_6.as_pointer().decay().offset(0)); (__field.clone()).write(  field!(this , w).read() * field!(this , h).read()   ) ;
-} { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(0), label), __tmp_6.as_pointer().decay().offset(0)); (__field.clone()).write({ temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_7 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+} { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(0), label), __tmp_6.as_pointer().decay().offset(0)); (__field.clone()).write({ temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_7 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
 } { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(0), self_), __tmp_6.as_pointer().decay().offset(0)); (__field.clone()).write((this ).clone() ) ;
 } { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(0), t), __tmp_6.as_pointer().decay().offset(0)); (__field.clone()).write(  { P::twice ( LvalueRef::bind(this.clone()) , ) }   ) ;
 } } ;
 { (field_ptr!(__tmp_6.as_pointer().decay().offset(1), w)).write(3 ) ;
 (field_ptr!(__tmp_6.as_pointer().decay().offset(1), h)).write(4 ) ;
 { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(1), area), __tmp_6.as_pointer().decay().offset(1)); (__field.clone()).write(  field!(this , w).read() * field!(this , h).read()   ) ;
-} { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(1), label), __tmp_6.as_pointer().decay().offset(1)); (__field.clone()).write({ temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_8 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+} { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(1), label), __tmp_6.as_pointer().decay().offset(1)); (__field.clone()).write({ temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_8 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
 } { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(1), self_), __tmp_6.as_pointer().decay().offset(1)); (__field.clone()).write((this ).clone() ) ;
 } { let (__field, this) = (field_ptr!(__tmp_6.as_pointer().decay().offset(1), t), __tmp_6.as_pointer().decay().offset(1)); (__field.clone()).write(  { P::twice ( LvalueRef::bind(this.clone()) , ) }   ) ;
 } } ;
@@ -517,7 +517,7 @@ fn main_0() -> i32 {
         CxxVector::push_back( &mut v  , (temporary!(__tmp_9, { (field_ptr!(__tmp_9.as_pointer(), w)).write(5 ) ;
 (field_ptr!(__tmp_9.as_pointer(), h)).write(6 ) ;
 { let (__field, this) = (field_ptr!(__tmp_9.as_pointer(), area), __tmp_9.as_pointer()); (__field.clone()).write(  field!(this , w).read() * field!(this , h).read()   ) ;
-} { let (__field, this) = (field_ptr!(__tmp_9.as_pointer(), label), __tmp_9.as_pointer()); (__field.clone()).write({ temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_10 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+} { let (__field, this) = (field_ptr!(__tmp_9.as_pointer(), label), __tmp_9.as_pointer()); (__field.clone()).write({ temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_10 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
 } { let (__field, this) = (field_ptr!(__tmp_9.as_pointer(), self_), __tmp_9.as_pointer()); (__field.clone()).write((this ).clone() ) ;
 } { let (__field, this) = (field_ptr!(__tmp_9.as_pointer(), t), __tmp_9.as_pointer()); (__field.clone()).write(  { P::twice ( LvalueRef::bind(this.clone()) , ) }   ) ;
 } } )).bind_rvalue())
@@ -618,7 +618,7 @@ fn main_0() -> i32 {
             }
             {
                 let (__field, this) = (field_ptr!(__p.clone(), label), __p.clone());
-                (__field.clone()).write({ temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_13 = Rc::new(RefCell::new((field!(this , area).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+                (__field.clone()).write({ temporary!(__tmp_13: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_13 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
             }
             {
                 let (__field, this) = (field_ptr!(__p.clone(), self_), __p.clone());

@@ -6937,6 +6937,7 @@ pub fn back_inserter_225(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -12612,7 +12613,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 arg . _M_handle . _M_object = ( (value ).clone()  ).to_any() ;
 arg . _M_handle . _M_format =   FnPtr::<fn(LvalueRef<std_basic_format_parse_context_char_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >,AnyPtr ,)>::new(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle::_S_format_2_class_std_chrono_duration_int__struct_std_ratio_1__3___)   ;
 } } } } } } } } } } } return arg ;
-} pub fn _M_visit_4_class__lambda_at_format_1268_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
+} pub fn _M_visit_4_class__lambda_at_format_1270_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
 ;
 'switch: { match { field!(this , _M_kind).read()  } { __v if __v == std___format___kind_none  => { break 'switch ;
 }, __v if __v == std___format___kind_boolean  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call (   field!(this , _M_unsigned).read() != 0_u128   , ) }   ;
@@ -13139,7 +13140,7 @@ panic!("ub: non-void function does not return a value") } , | mut value : std_mo
 {   { __invalid_arg_id_311 ( ) }   ;
 } ( { __throw_format_error_269 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } ) )));
-            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1268_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_316.as_pointer() ) , )
+            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1270_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_316.as_pointer() ) , )
         }
     };
 }
@@ -21932,8 +21933,7 @@ impl std___format___chrono_writer {
             if century >= 100 {
                 {
                     let mut __tmp_643 = {
-                        (century / 100)
-                            .format_into(&mut std::fmt::NumBuffer::new())
+                        i32::format_into(century / 100, &mut std::fmt::NumBuffer::new())
                             .bytes()
                             .map(|__b| __b as i8)
                             .chain([0])
@@ -22532,12 +22532,14 @@ impl std___format___chrono_writer {
                     if (field!(field!(this, fields), parts).read() & (128 as i32)) != 0 {
                         {
                             let mut __tmp_687 = {
-                                (field!(field!(this, fields), days).read())
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
+                                i64::format_into(
+                                    field!(field!(this, fields), days).read(),
+                                    &mut std::fmt::NumBuffer::new(),
+                                )
+                                .bytes()
+                                .map(|__b| __b as i8)
+                                .chain([0])
+                                .collect::<Vec<_>>()
                             };
                             field!(this, out).with_mut(|__v: &mut Vec<i8>| {
                                 __v.append_chars((__tmp_687).chars())
@@ -24483,12 +24485,14 @@ pub fn __text_456(__return: Ptr<Vec<i8>>, m: LvalueRef<Const<std_chrono_month>>)
             };
         } else {
             (__return.clone()).write({
-                let mut __tmp2 = ({ std_chrono_month::to_u32(LvalueRef::bind((m).clone())) })
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>();
+                let mut __tmp2 = u32::format_into(
+                    { std_chrono_month::to_u32(LvalueRef::bind((m).clone())) },
+                    &mut std::fmt::NumBuffer::new(),
+                )
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>();
                 __tmp2.pop();
                 (Ptr::<i8>::from_string_literal(b" is not a valid month"))
                     .with_c_str(|__s| __tmp2.extend_from_slice(__s));
@@ -24561,13 +24565,14 @@ pub fn __text_290(__return: Ptr<Vec<i8>>, day: LvalueRef<Const<std_chrono_weekda
             };
         } else {
             (__return.clone()).write({
-                let mut __tmp2 =
-                    ({ std_chrono_weekday::c_encoding(LvalueRef::bind((day).clone())) })
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as i8)
-                        .chain([0])
-                        .collect::<Vec<_>>();
+                let mut __tmp2 = u32::format_into(
+                    { std_chrono_weekday::c_encoding(LvalueRef::bind((day).clone())) },
+                    &mut std::fmt::NumBuffer::new(),
+                )
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>();
                 __tmp2.pop();
                 (Ptr::<i8>::from_string_literal(b" is not a valid weekday"))
                     .with_c_str(|__s| __tmp2.extend_from_slice(__s));
@@ -24582,7 +24587,7 @@ pub fn __text_458(__return: Ptr<Vec<i8>>, day: LvalueRef<Const<std_chrono_weekda
     let day = day.const_cast();
     let mut i: u32 = { std_chrono_weekday_indexed::index(LvalueRef::bind((day).clone())) };
     __return .write ( { temporary!(__tmp_773: Value<std_chrono_weekday > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_774: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __tmp2 =  {let mut __s =  {let mut __tmp2 =  { let __v: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { temporary!(__tmp_773 = Rc::new(RefCell::new(  { std_chrono_weekday_indexed::weekday ( LvalueRef::bind((day ).clone()) , ) }   ))); __text_290 ( __v.as_pointer() , LvalueRef ::bind ( __tmp_773.as_pointer() ) , ) }   ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() }  ; __tmp2.pop(); (Ptr::<i8 >::from_string_literal(b"[" ) ).with_c_str(|__s| __tmp2.extend_from_slice(__s)); __tmp2.push(0); __tmp2}  ; __s.append_chars(( *temporary!(__tmp_774 = Rc::new(RefCell::new((i ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()  ).chars()); __s}  ; __tmp2.pop(); (  if (   i >= 1_u32   ) && (   i <= 5_u32   ) { Ptr::<i8 >::from_string_literal(b"]" ) } else { Ptr::<i8 >::from_string_literal(b" is not a valid index]" ) }   ).with_c_str(|__s| __tmp2.extend_from_slice(__s)); __tmp2.push(0); __tmp2} } ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() }  ; __tmp2.pop(); (Ptr::<i8 >::from_string_literal(b"[" ) ).with_c_str(|__s| __tmp2.extend_from_slice(__s)); __tmp2.push(0); __tmp2}  ; __s.append_chars(( *temporary!(__tmp_774 = Rc::new(RefCell::new(u32::format_into( i  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()  ).chars()); __s}  ; __tmp2.pop(); (  if (   i >= 1_u32   ) && (   i <= 5_u32   ) { Ptr::<i8 >::from_string_literal(b"]" ) } else { Ptr::<i8 >::from_string_literal(b" is not a valid index]" ) }   ).with_c_str(|__s| __tmp2.extend_from_slice(__s)); __tmp2.push(0); __tmp2} } ) ;
     return;
 }
 pub fn __text_459(__return: Ptr<Vec<i8>>, day: LvalueRef<Const<std_chrono_weekday_last>>) {
@@ -27244,17 +27249,16 @@ pub fn check_position_508(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut 
                                         };
                                         __s.append_chars(
                                             (*temporary!(
-                                                __tmp_1069 =
-                                                    Rc::new(RefCell::new(
-                                                        (pos as u64)
-                                                            .format_into(
-                                                                &mut std::fmt::NumBuffer::new()
-                                                            )
-                                                            .bytes()
-                                                            .map(|__b| __b as i8)
-                                                            .chain([0])
-                                                            .collect::<Vec<_>>()
-                                                    ))
+                                                __tmp_1069 = Rc::new(RefCell::new(
+                                                    u64::format_into(
+                                                        pos as u64,
+                                                        &mut std::fmt::NumBuffer::new()
+                                                    )
+                                                    .bytes()
+                                                    .map(|__b| __b as i8)
+                                                    .chain([0])
+                                                    .collect::<Vec<_>>()
+                                                ))
                                             )
                                             .upgrade()
                                             .deref())
@@ -27273,12 +27277,14 @@ pub fn check_position_508(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut 
                                 __s.append_chars(
                                     (*temporary!(
                                         __tmp_1070 = Rc::new(RefCell::new(
-                                            ({ ((*self_.upgrade().deref()).len() - 1) as u64 })
-                                                .format_into(&mut std::fmt::NumBuffer::new())
-                                                .bytes()
-                                                .map(|__b| __b as i8)
-                                                .chain([0])
-                                                .collect::<Vec<_>>()
+                                            u64::format_into(
+                                                { ((*self_.upgrade().deref()).len() - 1) as u64 },
+                                                &mut std::fmt::NumBuffer::new()
+                                            )
+                                            .bytes()
+                                            .map(|__b| __b as i8)
+                                            .chain([0])
+                                            .collect::<Vec<_>>()
                                         ))
                                     )
                                     .upgrade()

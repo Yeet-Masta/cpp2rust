@@ -8,24 +8,32 @@
 #ifndef _GLIBCXX_REGEX
 #define _GLIBCXX_REGEX 1
 
+#define __glibcxx_want_nonmember_container_access
+#include <bits/version.h>
+
 #if __cplusplus >= 201103L
 #include <algorithm>
+#include <bitset>
 #include <cctype>
 #include <cstddef>
 #include <cstring>
 #include <cwctype>
+#include <deque>
+#include <functional>
 #include <initializer_list>
 #include <iterator>
 #include <locale>
+#include <map>
 #include <memory>
 #include <sstream>
+#include <stack>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
 
 // Not a system header, even if one includes it.
-# 29 "regex"
+# 37 "regex"
 namespace std {
 namespace regex_constants {
 enum syntax_option_type : unsigned int {

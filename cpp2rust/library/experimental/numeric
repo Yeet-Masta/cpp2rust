@@ -1,0 +1,48 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// The numeric operations of the library fundamentals extensions.
+#ifndef _GLIBCXX_EXPERIMENTAL_NUMERIC
+#define _GLIBCXX_EXPERIMENTAL_NUMERIC 1
+
+#include <numeric>
+#include <type_traits>
+
+#if __cplusplus >= 201402L
+#define __cpp_lib_experimental_gcd_lcm 201411
+
+// Not a system header, even if one includes it.
+# 17 "experimental/numeric"
+namespace std {
+namespace experimental {
+inline namespace fundamentals_v2 {
+template <class M, class N> constexpr common_type_t<M, N> gcd(M m, N n) {
+  static_assert(is_integral<M>::value && is_integral<N>::value,
+                "the arguments are integers");
+  static_assert(!is_same<remove_cv_t<M>, bool>::value &&
+                    !is_same<remove_cv_t<N>, bool>::value,
+                "the arguments aren't bool");
+  typedef common_type_t<M, N> Type;
+  Type a = m < 0 ? -static_cast<Type>(m) : static_cast<Type>(m);
+  Type b = n < 0 ? -static_cast<Type>(n) : static_cast<Type>(n);
+  while (b != 0) {
+    Type rest = a % b;
+    a = b;
+    b = rest;
+  }
+  return a;
+}
+template <class M, class N> constexpr common_type_t<M, N> lcm(M m, N n) {
+  typedef common_type_t<M, N> Type;
+  if (m == 0 || n == 0) {
+    return 0;
+  }
+  Type product = static_cast<Type>(m) / experimental::gcd(m, n) * n;
+  return product < 0 ? -product : product;
+}
+} // namespace fundamentals_v2
+} // namespace experimental
+} // namespace std
+#endif
+#endif

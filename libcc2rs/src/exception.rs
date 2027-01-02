@@ -15,10 +15,12 @@ use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::rc::Rc;
 
 use crate::capture::{Destructible, DestructibleUnsafe};
+use crate::constructor::{MoveAssignable, MoveAssignableUnsafe, Swappable, SwappableUnsafe};
+use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::fn_ptr::FnPtr;
 use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::rc::Ptr;
-use crate::reference::{LvalueRef, LvalueRefUnsafe};
+use crate::reference::{LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
 // How the body of a try block is left.
@@ -125,6 +127,23 @@ crate::thread::runtime_static! {
 // A pointer to a function in either model.
 pub trait TerminateFunction: Clone + Default + 'static {
     fn execute(&self);
+
+    fn is_null(&self) -> bool;
+
+    // The one that is called if the program doesn't replace it.
+    fn default_handler() -> Self;
+}
+
+// Says which exception was thrown.
+fn default_terminate() {
+    // The exception of the current handler, if any.
+    match HANDLED.with_borrow(|handled| handled.last().map(|e| e.type_name)) {
+        Some(name) => {
+            eprintln!("terminate called after throwing an instance of '{name}'")
+        }
+        None => eprintln!("terminate called without an active exception"),
+    }
+    std::process::abort()
 }
 
 impl TerminateFunction for FnPtr<fn()> {
@@ -133,6 +152,17 @@ impl TerminateFunction for FnPtr<fn()> {
             self.call();
         }
     }
+
+    fn is_null(&self) -> bool {
+        self.is_null()
+    }
+
+    fn default_handler() -> Self {
+        thread_local! {
+            static DEFAULT: FnPtr<fn()> = FnPtr::new(default_terminate as fn());
+        }
+        DEFAULT.with(Clone::clone)
+    }
 }
 
 impl TerminateFunction for Option<unsafe fn()> {
@@ -140,6 +170,14 @@ impl TerminateFunction for Option<unsafe fn()> {
         if let Some(function) = self {
             unsafe { function() }
         }
+    }
+
+    fn is_null(&self) -> bool {
+        self.is_none()
+    }
+
+    fn default_handler() -> Self {
+        Some(default_terminate as unsafe fn())
     }
 }
 
@@ -168,8 +206,9 @@ impl ErrorHandler {
         current
             .as_ref()
             .and_then(|current| current.handler.downcast_ref::<F>())
+            .filter(|handler| !handler.is_null())
             .cloned()
-            .unwrap_or_default()
+            .unwrap_or_else(F::default_handler)
     }
 
     fn execute(&self) {
@@ -208,15 +247,10 @@ pub fn unexpected() -> ! {
 }
 
 pub fn terminate() -> ! {
-    // The exception of the current handler, if any.
-    let exception = HANDLED.with_borrow(|handled| handled.last().map(|e| e.type_name));
     if let Some(current) = TERMINATE.take() {
         current.execute();
-    } else if let Some(name) = exception {
-        eprintln!("terminate called after throwing an instance of '{name}'");
-    } else {
-        eprintln!("terminate called without an active exception");
     }
+    default_terminate();
     std::process::abort()
 }
 
@@ -328,7 +362,56 @@ impl ZeroInitializationUnsafe for ExceptionPtr {
     }
 }
 
-crate::constructor::impl_trivial_copy_move!(ExceptionPtr);
+crate::constructor::impl_copy_construct_by_clone!(<> ExceptionPtr);
+crate::constructor::impl_copy_by_clone!(<> ExceptionPtr);
+crate::constructor::impl_trivially_copyable_by_clone!(<> ExceptionPtr);
+
+// A pointer that is moved from is null.
+impl Constructor<(RvalueRef<Self>,)> for ExceptionPtr {
+    fn construct(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
+        this.write(src.as_pointer().with_mut(std::mem::take));
+    }
+}
+
+impl ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for ExceptionPtr {
+    unsafe fn construct(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
+        unsafe { std::ptr::write(this, std::mem::take(&mut *src.as_ptr())) }
+    }
+}
+
+impl MoveAssignable for ExceptionPtr {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        let value = src.as_pointer().with_mut(std::mem::take);
+        this.as_pointer().write(value);
+        this
+    }
+}
+
+impl MoveAssignableUnsafe for ExceptionPtr {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe {
+            let value = std::mem::take(&mut *src.as_ptr());
+            *this.as_ptr() = value;
+        }
+        this
+    }
+}
+
+impl Swappable for ExceptionPtr {
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+        this.as_pointer()
+            .swap_with(&other.as_pointer(), |p| p.with(Self::clone));
+    }
+}
+
+impl SwappableUnsafe for ExceptionPtr {
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
+    }
+}
 
 pub fn current_exception() -> ExceptionPtr {
     ExceptionPtr(HANDLED.with_borrow(|handled| handled.last().cloned()))

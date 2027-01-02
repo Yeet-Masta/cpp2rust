@@ -54,7 +54,7 @@ template <class T> [[noreturn]] void throw_with_nested(T &&object) {
 template <class E> void __rethrow_nested(const E &object, true_type) {
   const nested_exception *nested =
       dynamic_cast<const nested_exception *>(std::addressof(object));
-  if (nested != nullptr && nested->nested_ptr()) {
+  if (nested != nullptr) {
     nested->rethrow_nested();
   }
 }

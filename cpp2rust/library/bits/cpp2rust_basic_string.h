@@ -2,32 +2,24 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// The string of the characters __CPP2RUST_CHAR; see bits/basic_string.h, which
-// includes this once for each type.
+// __CPP2RUST_STRING, the string of the characters __CPP2RUST_CHAR; see
+// bits/basic_string.h, which includes this once for each type.
 
 // Not a system header, even if one includes it.
 # 10 "bits/cpp2rust_basic_string.h"
 namespace std {
-#ifdef __CPP2RUST_PMR
-namespace pmr {
-template <class> class polymorphic_allocator;
-}
-// The allocator is a dependent type as it may still be incomplete.
-template <class C, class> struct __cpp2rust_polymorphic {
-  typedef pmr::polymorphic_allocator<C> type;
-};
-template <class T>
-class basic_string<__CPP2RUST_CHAR, T,
-                   pmr::polymorphic_allocator<__CPP2RUST_CHAR>> {
-  typedef typename __cpp2rust_polymorphic<__CPP2RUST_CHAR, T>::type A;
-#else
-template <class T, class A>
-#ifdef __CPP2RUST_REQUIRES
-__CPP2RUST_REQUIRES
-#endif
-    class basic_string<__CPP2RUST_CHAR, T, A> {
-#endif
+__CPP2RUST_STRING {
   typedef __CPP2RUST_CHAR C;
+#ifdef __CPP2RUST_TRAITS
+  typedef __CPP2RUST_TRAITS T;
+#endif
+#ifdef __CPP2RUST_ALLOCATOR
+  typedef __CPP2RUST_ALLOCATOR A;
+#endif
+
+  // A position that is an iterator. An integer that is 0 isn't one.
+  template <class P>
+  using __if_iterator = typename enable_if<is_pointer<P>::value, int>::type;
 
 #if __cplusplus >= 201703L
   template <class V, class R>
@@ -64,7 +56,7 @@ public:
       : basic_string(std::__cpp2rust_copied(other.allocator_)) {
     append(other.data(), other.size_);
   }
-  _GLIBCXX20_CONSTEXPR basic_string(basic_string &&other) noexcept
+  _GLIBCXX20_CONSTEXPR basic_string(basic_string && other) noexcept
       : data_(other.data_), size_(other.size_), capacity_(other.capacity_),
         empty_(), allocator_(other.allocator_) {
     other.__release();
@@ -74,7 +66,7 @@ public:
       : basic_string(allocator) {
     append(other.data(), other.size_);
   }
-  _GLIBCXX20_CONSTEXPR basic_string(basic_string &&other, const A &allocator)
+  _GLIBCXX20_CONSTEXPR basic_string(basic_string && other, const A &allocator)
       : basic_string(allocator) {
     __take(other);
   }
@@ -316,8 +308,8 @@ public:
     return append(view.data(), view.size());
   }
   template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &>
-  append(const V &chars, size_type pos, size_type n = npos) {
+  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &> append(
+      const V &chars, size_type pos, size_type n = npos) {
     return append(basic_string_view<C, T>(chars).substr(pos, n));
   }
 #endif
@@ -339,7 +331,7 @@ public:
 #endif
 #ifdef __cpp_lib_containers_ranges
   template <ranges::input_range R>
-  constexpr basic_string &append_range(R &&range) {
+  constexpr basic_string &append_range(R && range) {
     for (auto &&c : range) {
       push_back(c);
     }
@@ -353,7 +345,7 @@ public:
   _GLIBCXX20_CONSTEXPR basic_string &assign(const basic_string &other) {
     return this == &other ? *this : assign(other.data(), other.size_);
   }
-  _GLIBCXX20_CONSTEXPR basic_string &assign(basic_string &&other) noexcept {
+  _GLIBCXX20_CONSTEXPR basic_string &assign(basic_string && other) noexcept {
     if (this != &other) {
       if (std::__cpp2rust_takes_memory(allocator_, other.allocator_)) {
         __deallocate(data_, capacity_);
@@ -396,8 +388,8 @@ public:
     return assign(view.data(), view.size());
   }
   template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &>
-  assign(const V &chars, size_type pos, size_type n = npos) {
+  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &> assign(
+      const V &chars, size_type pos, size_type n = npos) {
     return assign(basic_string_view<C, T>(chars).substr(pos, n));
   }
 #endif
@@ -415,36 +407,36 @@ public:
                                             const basic_string &other) {
     return insert(pos, other.data(), other.size_);
   }
-  _GLIBCXX20_CONSTEXPR basic_string &insert(size_type pos,
-                                            const basic_string &other,
-                                            size_type other_pos,
-                                            size_type n = npos) {
+  _GLIBCXX20_CONSTEXPR basic_string &insert(
+      size_type pos, const basic_string &other, size_type other_pos,
+      size_type n = npos) {
     other.__check(other_pos, "basic_string::insert");
     return insert(pos, other.data() + other_pos, other.__limit(other_pos, n));
   }
   _GLIBCXX20_CONSTEXPR basic_string &insert(size_type pos, size_type n, C c) {
     return insert(pos, basic_string(n, c));
   }
-  _GLIBCXX20_CONSTEXPR iterator insert(const_iterator position, C c) {
+  template <class P, __if_iterator<P> = 0>
+  _GLIBCXX20_CONSTEXPR iterator insert(P position, C c) {
     size_type pos = position - begin();
     insert(pos, 1, c);
     return begin() + pos;
   }
-  _GLIBCXX20_CONSTEXPR iterator insert(const_iterator position, size_type n,
-                                       C c) {
+  template <class P, __if_iterator<P> = 0>
+  _GLIBCXX20_CONSTEXPR iterator insert(P position, size_type n, C c) {
     size_type pos = position - begin();
     insert(pos, n, c);
     return begin() + pos;
   }
-  template <class It, class = _RequireInputIter<It>>
-  _GLIBCXX20_CONSTEXPR iterator insert(const_iterator position, It first,
-                                       It last) {
+  template <class It, class P, __if_iterator<P> = 0,
+            class = _RequireInputIter<It>>
+  _GLIBCXX20_CONSTEXPR iterator insert(P position, It first, It last) {
     size_type pos = position - begin();
     insert(pos, basic_string(first, last));
     return begin() + pos;
   }
-  _GLIBCXX20_CONSTEXPR iterator insert(const_iterator position,
-                                       initializer_list<C> list) {
+  template <class P, __if_iterator<P> = 0>
+  _GLIBCXX20_CONSTEXPR iterator insert(P position, initializer_list<C> list) {
     size_type pos = position - begin();
     insert(pos, list.begin(), list.size());
     return begin() + pos;
@@ -457,9 +449,8 @@ public:
     return insert(pos, view.data(), view.size());
   }
   template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &>
-  insert(size_type pos, const V &chars, size_type chars_pos,
-         size_type n = npos) {
+  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &> insert(
+      size_type pos, const V &chars, size_type chars_pos, size_type n = npos) {
     return insert(pos, basic_string_view<C, T>(chars).substr(chars_pos, n));
   }
 #endif
@@ -475,21 +466,22 @@ public:
     }
     return *this;
   }
-  _GLIBCXX20_CONSTEXPR iterator erase(const_iterator position) {
+  template <class P, __if_iterator<P> = 0>
+  _GLIBCXX20_CONSTEXPR iterator erase(P position) {
     size_type pos = position - begin();
     erase(pos, 1);
     return begin() + pos;
   }
-  _GLIBCXX20_CONSTEXPR iterator erase(const_iterator first,
-                                      const_iterator last) {
+  template <class P, class Q, __if_iterator<P> = 0, __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR iterator erase(P first, Q last) {
     size_type pos = first - begin();
     erase(pos, last - first);
     return begin() + pos;
   }
 
   // [string.replace]
-  _GLIBCXX20_CONSTEXPR basic_string &
-  replace(size_type pos, size_type n, const C *chars, size_type chars_n) {
+  _GLIBCXX20_CONSTEXPR basic_string &replace(
+      size_type pos, size_type n, const C *chars, size_type chars_n) {
     __check(pos, "basic_string::replace");
     n = __limit(pos, n);
     if (chars_n == 0) {
@@ -516,10 +508,9 @@ public:
                                              const basic_string &other) {
     return replace(pos, n, other.data(), other.size_);
   }
-  _GLIBCXX20_CONSTEXPR basic_string &replace(size_type pos, size_type n,
-                                             const basic_string &other,
-                                             size_type other_pos,
-                                             size_type other_n = npos) {
+  _GLIBCXX20_CONSTEXPR basic_string &replace(
+      size_type pos, size_type n, const basic_string &other,
+      size_type other_pos, size_type other_n = npos) {
     other.__check(other_pos, "basic_string::replace");
     return replace(pos, n, other.data() + other_pos,
                    other.__limit(other_pos, other_n));
@@ -528,64 +519,71 @@ public:
                                              size_type c_n, C c) {
     return replace(pos, n, basic_string(c_n, c));
   }
-  _GLIBCXX20_CONSTEXPR basic_string &replace(const_iterator first,
-                                             const_iterator last,
+  template <class P, class Q, __if_iterator<P> = 0, __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR basic_string &replace(P first, Q last,
                                              const basic_string &other) {
     return replace(first - begin(), last - first, other);
   }
-  _GLIBCXX20_CONSTEXPR basic_string &replace(const_iterator first,
-                                             const_iterator last,
-                                             const C *chars, size_type n) {
+  template <class P, class Q, __if_iterator<P> = 0, __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR basic_string &replace(P first, Q last, const C *chars,
+                                             size_type n) {
     return replace(first - begin(), last - first, chars, n);
   }
-  _GLIBCXX20_CONSTEXPR basic_string &
-  replace(const_iterator first, const_iterator last, const C *chars) {
+  template <class P, class Q, __if_iterator<P> = 0, __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR basic_string &replace(P first, Q last, const C *chars) {
     return replace(first - begin(), last - first, chars);
   }
-  _GLIBCXX20_CONSTEXPR basic_string &
-  replace(const_iterator first, const_iterator last, size_type n, C c) {
+  template <class P, class Q, __if_iterator<P> = 0, __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR basic_string &replace(P first, Q last, size_type n,
+                                             C c) {
     return replace(first - begin(), last - first, n, c);
   }
-  template <class It, class = _RequireInputIter<It>>
-  _GLIBCXX20_CONSTEXPR basic_string &replace(const_iterator first,
-                                             const_iterator last,
-                                             It other_first, It other_last) {
+  template <class It, class P, class Q, __if_iterator<P> = 0,
+            __if_iterator<Q> = 0, class = _RequireInputIter<It>>
+  _GLIBCXX20_CONSTEXPR basic_string &replace(P first, Q last, It other_first,
+                                             It other_last) {
     return replace(first - begin(), last - first,
                    basic_string(other_first, other_last));
   }
-  _GLIBCXX20_CONSTEXPR basic_string &
-  replace(const_iterator first, const_iterator last, initializer_list<C> list) {
+  template <class P, class Q, __if_iterator<P> = 0, __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR basic_string &replace(P first, Q last,
+                                             initializer_list<C> list) {
     return replace(first - begin(), last - first, list.begin(), list.size());
   }
 #if __cplusplus >= 201703L
   template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &>
-  replace(size_type pos, size_type n, const V &chars) {
+  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &> replace(
+      size_type pos, size_type n, const V &chars) {
     basic_string_view<C, T> view = chars;
     return replace(pos, n, view.data(), view.size());
   }
   template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &>
-  replace(size_type pos, size_type n, const V &chars, size_type chars_pos,
-          size_type chars_n = npos) {
+  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &> replace(
+      size_type pos, size_type n, const V &chars, size_type chars_pos,
+      size_type chars_n = npos) {
     return replace(pos, n,
                    basic_string_view<C, T>(chars).substr(chars_pos, chars_n));
   }
-  template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &>
-  replace(const_iterator first, const_iterator last, const V &chars) {
+  template <class V, class P, class Q, __if_iterator<P> = 0,
+            __if_iterator<Q> = 0>
+  _GLIBCXX20_CONSTEXPR __if_view<V, basic_string &> replace(P first, Q last,
+                                                            const V &chars) {
     return replace(first - begin(), last - first, chars);
   }
 #endif
 
-  _GLIBCXX20_CONSTEXPR size_type copy(C *to, size_type n,
-                                      size_type pos = 0) const {
+  _GLIBCXX20_CONSTEXPR size_type copy(C * to, size_type n, size_type pos = 0)
+      const {
     __check(pos, "basic_string::copy");
     n = __limit(pos, n);
-    __copy(to, data() + pos, n);
+    if constexpr (is_same<T, char_traits<C>>::value) {
+      __copy(to, data() + pos, n);
+    } else {
+      T::copy(to, data() + pos, n);
+    }
     return n;
   }
-  _GLIBCXX20_CONSTEXPR void swap(basic_string &other) noexcept {
+  _GLIBCXX20_CONSTEXPR void swap(basic_string & other) noexcept {
     basic_string old(std::move(other));
     other = std::move(*this);
     *this = std::move(old);
@@ -628,9 +626,8 @@ public:
                                                size_type n) const noexcept {
     return __find_first(chars, pos, n, true);
   }
-  _GLIBCXX20_CONSTEXPR size_type find_first_not_of(const C *chars,
-                                                   size_type pos,
-                                                   size_type n) const noexcept {
+  _GLIBCXX20_CONSTEXPR size_type find_first_not_of(
+      const C *chars, size_type pos, size_type n) const noexcept {
     return __find_first(chars, pos, n, false);
   }
   _GLIBCXX20_CONSTEXPR size_type find_last_of(const C *chars, size_type pos,
@@ -696,18 +693,17 @@ public:
     __check(pos, "basic_string::compare");
     return __compare(data() + pos, __limit(pos, n), chars, chars_n);
   }
-  _GLIBCXX20_CONSTEXPR int compare(size_type pos, size_type n,
-                                   const C *chars) const {
+  _GLIBCXX20_CONSTEXPR int compare(size_type pos, size_type n, const C *chars)
+      const {
     return compare(pos, n, chars, __length(chars));
   }
   _GLIBCXX20_CONSTEXPR int compare(size_type pos, size_type n,
                                    const basic_string &other) const {
     return compare(pos, n, other.data(), other.size_);
   }
-  _GLIBCXX20_CONSTEXPR int compare(size_type pos, size_type n,
-                                   const basic_string &other,
-                                   size_type other_pos,
-                                   size_type other_n = npos) const {
+  _GLIBCXX20_CONSTEXPR int compare(
+      size_type pos, size_type n, const basic_string &other,
+      size_type other_pos, size_type other_n = npos) const {
     other.__check(other_pos, "basic_string::compare");
     return compare(pos, n, other.data() + other_pos,
                    other.__limit(other_pos, other_n));
@@ -725,9 +721,9 @@ public:
     return compare(pos, n, view.data(), view.size());
   }
   template <class V>
-  _GLIBCXX20_CONSTEXPR __if_view<V, int>
-  compare(size_type pos, size_type n, const V &chars, size_type chars_pos,
-          size_type chars_n = npos) const {
+  _GLIBCXX20_CONSTEXPR __if_view<V, int> compare(
+      size_type pos, size_type n, const V &chars, size_type chars_pos,
+      size_type chars_n = npos) const {
     return compare(pos, n,
                    basic_string_view<C, T>(chars).substr(chars_pos, chars_n));
   }
@@ -851,7 +847,7 @@ public:
 #endif
 
   // [string.special]
-#if defined __CPP2RUST_REQUIRES || defined __CPP2RUST_PMR
+#ifdef __CPP2RUST_STREAMS
   // The streams have rules for std::string.
   friend basic_ostream<C, T> &operator<<(basic_ostream<C, T> &os,
                                          const basic_string &s) {
@@ -859,25 +855,67 @@ public:
   }
   friend basic_istream<C, T> &operator>>(basic_istream<C, T> &is,
                                          basic_string &s) {
-    basic_string<C, T> read;
-    is >> read;
-    s.assign(read.data(), read.size());
+    typedef basic_string<C, T> standard;
+    if constexpr (!is_same<standard, basic_string>::value) {
+      standard read;
+      is >> read;
+      s.assign(read.data(), read.size());
+    } else {
+      typedef ctype<typename T::char_type> kinds;
+      typename basic_istream<C, T>::sentry sentry(is, false);
+      if (sentry) {
+        s.clear();
+        const kinds &facet = use_facet<kinds>(is.getloc());
+        size_type limit =
+            is.width() > 0 ? static_cast<size_type>(is.width()) : npos;
+        typename T::int_type next = is.rdbuf()->sgetc();
+        while (s.size() < limit && !T::eq_int_type(next, T::eof()) &&
+               !facet.is(kinds::space, T::to_char_type(next))) {
+          s.push_back(T::to_char_type(next));
+          next = is.rdbuf()->snextc();
+        }
+        is.width(0);
+        bool at_end = s.size() < limit && T::eq_int_type(next, T::eof());
+        if (at_end && s.empty()) {
+          is.setstate(is.eofbit | is.failbit);
+        } else if (at_end || s.empty()) {
+          is.setstate(at_end ? is.eofbit : is.failbit);
+        }
+      }
+    }
     return is;
   }
-  friend basic_istream<C, T> &getline(basic_istream<C, T> &is, basic_string &s,
-                                      C delimiter) {
-    basic_string<C, T> read;
-    getline(is, read, delimiter);
-    s.assign(read.data(), read.size());
+  friend basic_istream<C, T> &getline(basic_istream<C, T> & is,
+                                      basic_string & s, C delimiter) {
+    typedef basic_string<C, T> standard;
+    if constexpr (!is_same<standard, basic_string>::value) {
+      standard read;
+      getline(is, read, delimiter);
+      s.assign(read.data(), read.size());
+    } else {
+      typename basic_istream<C, T>::sentry sentry(is, true);
+      if (sentry) {
+        s.clear();
+        typename T::int_type next = is.rdbuf()->sbumpc();
+        while (!T::eq_int_type(next, T::eof()) &&
+               !T::eq(T::to_char_type(next), delimiter)) {
+          s.push_back(T::to_char_type(next));
+          next = is.rdbuf()->sbumpc();
+        }
+        if (T::eq_int_type(next, T::eof())) {
+          is.setstate(s.empty() ? is.eofbit | is.failbit : is.eofbit);
+        }
+      }
+    }
     return is;
   }
-  friend basic_istream<C, T> &getline(basic_istream<C, T> &is,
-                                      basic_string &s) {
+  friend basic_istream<C, T> &getline(basic_istream<C, T> & is,
+                                      basic_string & s) {
     return getline(is, s, C('\n'));
   }
 #endif
-  friend _GLIBCXX20_CONSTEXPR void swap(basic_string &a,
-                                        basic_string &b) noexcept {
+  friend _GLIBCXX20_CONSTEXPR void swap(basic_string & a,
+                                        basic_string & b) noexcept {
     a.swap(b);
   }
 
@@ -893,7 +931,7 @@ private:
     return n;
   }
   // The destination may start before the source in the same array.
-  static _GLIBCXX20_CONSTEXPR void __copy(C *to, const C *from, size_type n) {
+  static _GLIBCXX20_CONSTEXPR void __copy(C * to, const C *from, size_type n) {
     for (size_type i = 0; i < n; ++i) {
       to[i] = from[i];
     }
@@ -951,7 +989,7 @@ private:
       return allocated;
     }
   }
-  _GLIBCXX20_CONSTEXPR void __deallocate(C *allocated, size_type n) {
+  _GLIBCXX20_CONSTEXPR void __deallocate(C * allocated, size_type n) {
     if constexpr (__cpp2rust_is_std_allocator<A>::value) {
       delete[] allocated;
     } else if (allocated != nullptr) {
@@ -960,7 +998,7 @@ private:
   }
   // Takes the characters of a string whose allocator may be another. This one
   // has allocated none.
-  _GLIBCXX20_CONSTEXPR void __take(basic_string &other) {
+  _GLIBCXX20_CONSTEXPR void __take(basic_string & other) {
     if (std::__cpp2rust_same_allocator(allocator_, other.allocator_)) {
       data_ = other.data_;
       size_ = other.size_;
@@ -994,8 +1032,8 @@ private:
     data_ = moved;
     capacity_ = n;
   }
-  _GLIBCXX20_CONSTEXPR bool __has_at(size_type pos, const C *chars,
-                                     size_type n) const {
+  _GLIBCXX20_CONSTEXPR bool __has_at(size_type pos, const C *chars, size_type n)
+      const {
     for (size_type i = 0; i < n; ++i) {
       if (!T::eq(data_[pos + i], chars[i])) {
         return false;

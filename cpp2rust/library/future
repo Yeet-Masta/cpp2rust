@@ -7,11 +7,13 @@
 #define _GLIBCXX_FUTURE 1
 
 #include <atomic>
+#include <bits/align.h>
 #include <bits/chrono.h>
 #include <bits/cpp2rust_thread_exit.h>
 #include <bits/exception_ptr.h>
 #include <bits/invoke.h>
 #include <bits/shared_ptr.h>
+#include <bits/std_function.h>
 #include <bits/unique_ptr.h>
 #include <condition_variable>
 #include <system_error>
@@ -19,7 +21,7 @@
 #include <type_traits>
 
 // Not a system header, even if one includes it.
-# 23 "future"
+# 25 "future"
 namespace std {
 enum class future_errc {
   future_already_retrieved = 1,

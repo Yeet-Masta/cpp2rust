@@ -6,13 +6,15 @@
 #ifndef CPP2RUST_LIBRARY_QUEUE
 #define CPP2RUST_LIBRARY_QUEUE
 
+#define __glibcxx_want_adaptor_iterator_pair_constructor
 #include <algorithm>
 #include <bits/cpp2rust_container.h>
+#include <bits/version.h>
 #include <deque>
 #include <vector>
 
 // Not a system header, even if one includes it.
-# 16 "queue"
+# 18 "queue"
 namespace std {
 template <class T, class Container = deque<T>> class queue {
 public:
@@ -98,12 +100,30 @@ template <class T, class C>
 bool operator<(const queue<T, C> &a, const queue<T, C> &b) {
   return a.__container() < b.__container();
 }
-#if __cplusplus < 202002L
+#if __cplusplus >= 202002L
+template <class T, three_way_comparable C>
+compare_three_way_result_t<C> operator<=>(const queue<T, C> &a,
+                                          const queue<T, C> &b) {
+  return a.__container() <=> b.__container();
+}
+#else
 template <class T, class C>
 bool operator!=(const queue<T, C> &a, const queue<T, C> &b) {
   return !(a == b);
 }
 #endif
+template <class T, class C>
+bool operator>(const queue<T, C> &a, const queue<T, C> &b) {
+  return a.__container() > b.__container();
+}
+template <class T, class C>
+bool operator<=(const queue<T, C> &a, const queue<T, C> &b) {
+  return a.__container() <= b.__container();
+}
+template <class T, class C>
+bool operator>=(const queue<T, C> &a, const queue<T, C> &b) {
+  return a.__container() >= b.__container();
+}
 template <class T, class C> void swap(queue<T, C> &a, queue<T, C> &b) {
   a.swap(b);
 }

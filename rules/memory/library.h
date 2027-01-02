@@ -12,6 +12,17 @@ template <class T> void *raw_address(T &object) {
   return const_cast<void *>(static_cast<const volatile void *>(&object));
 }
 
+template <class T, class U>
+bool allocator_operator_EqualEqual(const std::allocator<T> &,
+                                   const std::allocator<U> &) {
+  return true;
+}
+template <class T, class U>
+bool allocator_operator_ExclaimEqual(const std::allocator<T> &,
+                                     const std::allocator<U> &) {
+  return false;
+}
+
 // [specialized.destroy], but for the standards that don't have it.
 template <class T> void destroy_object(T *location) {
   if constexpr (std::is_array<T>::value) {

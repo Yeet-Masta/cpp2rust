@@ -2745,6 +2745,13 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
                              GetReferredObjectPointer(
                                  "this", ctx_.getLValueReferenceType(
                                              ctx_.getCanonicalTagType(decl))));
+    } else if (method->isConst()) {
+      receiver = std::format(
+          "{}::bind({})", GetReferenceMarker(false),
+          GetReferredObjectPointer(
+              "this", ctx_.getLValueReferenceType(
+                          clang::QualType(ctx_.getCanonicalTagType(decl))
+                              .withConst())));
     }
     StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
                        GetMethodName(method), receiver, arg),
@@ -3054,6 +3061,13 @@ bool Converter::VisitCXXMethodDecl(clang::CXXMethodDecl *decl) {
 }
 
 bool Converter::ShouldConvertMethod(const clang::CXXMethodDecl *decl) {
+  // What the headers of the system define outside a class, like the hash of a
+  // std::vector<bool>, accesses the classes of others.
+  if (auto *pattern = decl->getTemplateInstantiationPattern();
+      pattern && decl->isOutOfLine() &&
+      ctx_.getSourceManager().isInSystemHeader(pattern->getLocation())) {
+    return false;
+  }
   return IsConvertibleCXXMethodDecl(decl);
 }
 
@@ -3959,6 +3973,14 @@ std::string Converter::GetExceptionConversions(clang::QualType type) {
     } else {
       add(ctx_.getPointerType(function), "__p");
     }
+  }
+  if (auto *member = type->getAs<clang::MemberPointerType>();
+      member && type->isMemberDataPointerType() &&
+      !type->getPointeeType().isConstQualified()) {
+    add(ctx_.getMemberPointerType(type->getPointeeType().withConst(),
+                                  member->getQualifier(),
+                                  member->getMostRecentCXXRecordDecl()),
+        "__p");
   }
   if (!type->isPointerType() || type->isFunctionPointerType()) {
     return out;
@@ -8330,7 +8352,7 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
       StrCat(token::kSemiColon, IsMutatingCall(expr) ? "&mut" : "&");
 
       ScopedValue autoref(autoref_mut_, IsMutatingCall(expr));
-      Convert(base->IgnoreImpCasts());
+      Convert(IgnoreCastsOfSameClass(base));
       StrCat("[__idx]");
       SetValueFreshness(expr->getType());
       break;
@@ -8444,7 +8466,9 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
     if (is_reference_type || RuleRegistry::ReturnsPointer(ctx_, expr)) {
       MarkNotFresh();
     } else {
-      if (IsUnalignedField(expr)) {
+      // An object in a union may not be constructed yet.
+      auto *field = clang::dyn_cast<clang::FieldDecl>(member);
+      if (IsUnalignedField(expr) || (field && IsObjectInUnion(field))) {
         StrCat("&raw", expr->getType().isConstQualified() ? keyword::kConst
                                                           : keyword_mut_);
       } else {
@@ -11025,7 +11049,7 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
     StrCat(token::kRef, type.isConstQualified() ? "" : keyword_mut_);
     place.emplace(*this, ExprKind::LValue);
   }
-  Convert(base->IgnoreImpCasts());
+  Convert(IgnoreCastsOfSameClass(base));
   if (base->getType()->isVectorType()) {
     StrCat(".lanes");
   }
@@ -11440,6 +11464,12 @@ std::string Converter::ConvertThunk(const clang::CXXRecordDecl *decl,
     record = path[depth++]->getType()->getAsCXXRecordDecl();
   }
   if (overrider->isPureVirtual()) {
+    return std::format("{} pure_virtual_call()", closure);
+  }
+  // One of a template that isn't instantiated has no body, as the program makes
+  // no object of the class.
+  if (const auto *pattern = overrider->getTemplateInstantiationPattern();
+      pattern && pattern->isDefined() && !overrider->isDefined()) {
     return std::format("{} pure_virtual_call()", closure);
   }
   // The program may not define one that it doesn't call.
@@ -13212,8 +13242,10 @@ std::string Converter::ConvertIRFragment(
           .is_cpp_ptr = is_cpp_ptr,
           // Whatever its spelling, a pointer in C++ is converted as one.
           .maps_to_rust_ptr =
-              !cpp_ptr && RuleRegistry::MapsToPointer(
-                              ctx_, arg->IgnoreParenNoopCasts(ctx_)->getType()),
+              !cpp_ptr &&
+              !RuleRegistry::ParamRefersToAnyObject(expr, arg_idx) &&
+              RuleRegistry::MapsToPointer(
+                  ctx_, arg->IgnoreParenNoopCasts(ctx_)->getType()),
           .declared_in_rule_as_rust_ptr = passes_pointer,
           .is_index_base = ph->is_index_base,
           .by_ref = ph->by_ref,

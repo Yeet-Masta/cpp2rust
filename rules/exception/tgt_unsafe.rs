@@ -142,3 +142,8 @@ fn f43() -> Option<unsafe fn()> {
 fn f44() {
     libcc2rs::unexpected()
 }
+
+fn f45<'a>(a0: &'a mut ExceptionPtr, a1: &mut ExceptionPtr) -> &'a mut ExceptionPtr {
+    *a0 = ::std::mem::take(a1);
+    a0
+}

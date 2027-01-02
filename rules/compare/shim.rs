@@ -17,6 +17,17 @@ macro_rules! comparison_category {
         #[derive(Clone, Copy, Debug, Default)]
         pub struct $name(i8);
 
+        impl $name {
+            /// The order of the operands in the other order.
+            pub fn reverse(self) -> Self {
+                Self(match self.0 {
+                    -1 => 1,
+                    1 => -1,
+                    order => order,
+                })
+            }
+        }
+
         impl ByteRepr for $name {
             const IS_OBJECT: bool = true;
         }

@@ -1386,6 +1386,14 @@ fn main_0() -> i32 {
     };
     0
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_int_ {}
+libcc2rs::foreign_struct!(std_is_array_int_);
 impl CopyAssignable for std_weak_ptr_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_weak_ptr_int_::copy_assign is never defined")

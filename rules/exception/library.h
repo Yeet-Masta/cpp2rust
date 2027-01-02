@@ -23,6 +23,19 @@ template <class E> std::exception_ptr make_exception_ptr(E object) noexcept {
   }
 }
 
+template <class = void>
+void exception_ptr_std_swap(std::exception_ptr &a, std::exception_ptr &b) {
+  std::exception_ptr old = a;
+  a = b;
+  b = old;
+}
+template <class = void>
+void exception_ptr_swap(std::exception_ptr &a, std::exception_ptr &b) {
+  std::exception_ptr old = a;
+  a = b;
+  b = old;
+}
+
 // The object that a typeid is translated to, for the name of a type. It is null
 // if the object whose type is asked for is that of a null pointer.
 template <class = void> const std::type_info &type_info_of(const char *name) {

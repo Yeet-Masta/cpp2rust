@@ -37,11 +37,15 @@ public:
 
   bool VisitExpr(clang::Expr *expr) {
     AddType(expr->getType());
+    if (!clang::isa<clang::ImplicitCastExpr>(expr)) {
+      AddTag(expr->getType());
+    }
     return true;
   }
 
   bool VisitValueDecl(clang::ValueDecl *decl) {
     AddType(decl->getType());
+    AddTag(decl->getType());
     return true;
   }
 
@@ -105,6 +109,35 @@ private:
     }
   }
 
+  // Adds the class of an object, unlike that of an argument of a template.
+  void AddTag(clang::QualType type) {
+    if (type.isNull() || type->isDependentType()) {
+      return;
+    }
+    while (type->isPointerType() || type->isReferenceType()) {
+      type = type->getPointeeType();
+    }
+    auto *record = type->getAsCXXRecordDecl();
+    if (!record || !IsTag(record) ||
+        !ctx_.getSourceManager().isInSystemHeader(record->getLocation()) ||
+        used_.contains(record->getDefinition()) || IsMapped(type)) {
+      return;
+    }
+    used_.insert(record->getDefinition());
+    for (auto &base : record->getDefinition()->bases()) {
+      AddTag(base.getType());
+    }
+  }
+
+  // Whether the objects of the class have nothing but their type, like those
+  // of std::is_same<T, U>.
+  static bool IsTag(const clang::RecordDecl *record) {
+    auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(record);
+    return cxx && cxx->hasDefinition() && cxx->isInStdNamespace() &&
+           cxx->isEmpty() && cxx->isTriviallyCopyable() &&
+           !cxx->hasUserDeclaredConstructor();
+  }
+
   // Whether the type or a typedef it is an alias of has a rule.
   bool IsMapped(clang::QualType type) const {
     for (;;) {
@@ -128,7 +161,8 @@ private:
     if (!inserted) {
       return it->second;
     }
-    bool is_foreign = IsOfC(record) && !IsPartOfMapped(record) &&
+    bool is_foreign = (IsOfC(record) || IsTag(record)) &&
+                      !IsPartOfMapped(record) &&
                       !record->hasAttr<clang::TransparentUnionAttr>() &&
                       llvm::all_of(record->fields(), [&](auto *field) {
                         return IsForeignField(field->getType());

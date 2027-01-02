@@ -211,10 +211,10 @@ public:
                                llvm::ArrayRef<clang::FieldDecl *> path,
                                bool to_derived) override;
 
-  // FnPtr does not implement Copy
+  // FnPtr and AnyPtr, the type of nullptr, do not implement Copy
   bool TypeIsCopyable(clang::QualType ty) const override {
     return !IsFunctionPointer(ty) && !ty->isFunctionType() &&
-           Converter::TypeIsCopyable(ty);
+           !ty->isNullPtrType() && Converter::TypeIsCopyable(ty);
   }
 
   bool VisitStringLiteral(clang::StringLiteral *expr) override;

@@ -11,6 +11,7 @@ use std::rc::Rc;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char_ptr_ {
     base_: *const libc::c_char,
@@ -27,6 +28,7 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_wchar_t_ptr_ {
     base_: *const i32,
@@ -43,6 +45,7 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char16_t_ptr_ {
     base_: *const u16,
@@ -59,6 +62,7 @@ impl IteratorTraits for std_reverse_iterator_const_char16_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char32_t_ptr_ {
     base_: *const u32,
@@ -75,6 +79,7 @@ impl IteratorTraits for std_reverse_iterator_const_char32_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_wchar_t_ptr_ {
     base_: *mut i32,
@@ -91,6 +96,7 @@ impl IteratorTraits for std_reverse_iterator_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_char16_t_ptr_ {
     base_: *mut u16,
@@ -107,6 +113,7 @@ impl IteratorTraits for std_reverse_iterator_char16_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_char32_t_ptr_ {
     base_: *mut u32,
@@ -123,6 +130,7 @@ impl IteratorTraits for std_reverse_iterator_char32_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_char8_t_ptr_ {
     base_: *mut u8,
@@ -139,6 +147,7 @@ impl IteratorTraits for std_reverse_iterator_char8_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char8_t_ptr_ {
     base_: *const u8,
@@ -155,6 +164,7 @@ impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_char_ptr_ {
     base_: *mut libc::c_char,
@@ -1091,7 +1101,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         return LvalueRef ::bind (  (  { let _n: usize  = ( * this ) . size_ ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::replace_96 ( LvalueRef::bind(this ) , 0_usize , _n , chars , n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
     }
-    pub unsafe fn erase_93(
+    pub unsafe fn erase(
         this: LvalueRef<Self>,
         mut pos: usize,
         mut n: usize,
@@ -1126,22 +1136,6 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn erase_95(
-        this: LvalueRef<Self>,
-        mut first: *const i32,
-        mut last: *const i32,
-    ) -> *mut i32 {
-        let this = this.as_ptr()
-            as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        let mut pos : usize =   ( ( ( first as usize ) . wrapping_sub ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this ) , ) as usize ) .cast_signed() / ::std::mem::size_of::<i32>() .cast_signed() ) as i64 ) as usize   ;
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93(
-            LvalueRef::bind(this),
-            pos,
-            (((last as usize).wrapping_sub(first as usize).cast_signed()
-                / ::std::mem::size_of::<i32>().cast_signed()) as i64) as usize,
-        );
-        return std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this ) , ) . offset ( ( pos ) as isize ) ;
-    }
     pub unsafe fn replace_96(
         this: LvalueRef<Self>,
         mut pos: usize,
@@ -1163,7 +1157,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             n,
         );
         if (chars_n) == (0_usize) {
-            return LvalueRef ::bind (  (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this ) , pos , n , ) ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+            return LvalueRef ::bind (  (std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase ( LvalueRef::bind(this ) , pos , n , ) ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
         }
         let mut size: usize = (((*this).size_).wrapping_sub(n)).wrapping_add(chars_n);
         let mut capacity: usize = if (size) > ((*this).capacity_) {
@@ -1511,6 +1505,22 @@ __v } , ) ;
             chars.as_ptr() as *const std_basic_string_view_wchar_t__std_char_traits_wchar_t__;
         let mut view: std_basic_string_view_wchar_t__std_char_traits_wchar_t__ = *chars;
         return LvalueRef ::bind (  (  { let __object = this ; let _chars: *const i32  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(&raw const view ) , ) ; let _n: usize  = std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(&raw const view ) , ) ; std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(__object) , _chars , _n , ) }   ).as_ptr() as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__   ) ;
+    }
+    pub unsafe fn erase_95_wchar_t_ptr_wchar_t_ptr_0_0(
+        this: LvalueRef<Self>,
+        mut first: *mut i32,
+        mut last: *mut i32,
+    ) -> *mut i32 {
+        let this = this.as_ptr()
+            as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
+        let mut pos : usize =   ( ( ( first as usize ) . wrapping_sub ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this ) , ) as usize ) .cast_signed() / ::std::mem::size_of::<i32>() .cast_signed() ) as i64 ) as usize   ;
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase(
+            LvalueRef::bind(this),
+            pos,
+            (((last as usize).wrapping_sub(first as usize).cast_signed()
+                / ::std::mem::size_of::<i32>().cast_signed()) as i64) as usize,
+        );
+        return std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this ) , ) . offset ( ( pos ) as isize ) ;
     }
 }
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
@@ -3369,8 +3379,7 @@ pub unsafe fn to_wstring_41(
         temporary!(__tmp_35: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_35 = (value)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_35 = i32::format_into(value, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])

@@ -464,7 +464,7 @@ impl std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_del
 #[is_three_way_comparable]
 #[derive(CppRecord)]
 pub struct std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ { data_ : std___unique_ptr_data_std___cpp2rust_move_only_callable_int__int__ptr__std_default_delete_std___cpp2rust_move_only_callable_int__int____true_ , }
-impl std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ { pub unsafe fn operator_assign_12 ( this: LvalueRef<Self> , mut _a0 : *mut ::libc::c_void , ) -> LvalueRef<std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ > { let this =  this.as_ptr() as *mut std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___  ; std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(this ) , std::ptr::null_mut() , ) ;
+impl std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ { pub unsafe fn operator_assign_13 ( this: LvalueRef<Self> , mut _a0 : *mut ::libc::c_void , ) -> LvalueRef<std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ > { let this =  this.as_ptr() as *mut std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___  ; std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___::reset ( LvalueRef::bind(this ) , std::ptr::null_mut() , ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } pub unsafe fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> *mut std___cpp2rust_move_only_callable_int__int_ { let this =  this.as_ptr() as *const std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___  ; return ( * this ) . data_ . pointer_ ;
 } pub unsafe fn to_bool ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___  ; return ! ( ( ( * this ) . data_ . pointer_ ).is_null() ) ;
@@ -741,7 +741,7 @@ impl std_move_only_function_int__int__ {
         mut _a0: *mut ::libc::c_void,
     ) -> LvalueRef<std_move_only_function_int__int__> {
         let this = this.as_ptr() as *mut std_move_only_function_int__int__;
-        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ :: operator_assign_12 ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) , std::ptr::null_mut() , ) ;
+        std_unique_ptr_std___cpp2rust_move_only_callable_int__int___std_default_delete_std___cpp2rust_move_only_callable_int__int___ :: operator_assign_13 ( LvalueRef::bind(&raw mut ( * this ) . __callable_ ) , std::ptr::null_mut() , ) ;
         return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {

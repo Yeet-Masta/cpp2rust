@@ -135,8 +135,7 @@ pub fn note_3(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
             (entries_2.with(|v| v.as_pointer())).bind_lvalue(),
             (temporary!(
                 __tmp_0 = Rc::new(RefCell::new(Entry_ {
-                    text: (v.read())
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    text: i32::format_into(v.read(), &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])

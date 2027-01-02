@@ -429,6 +429,9 @@ bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl);
 // by its copy constructor.
 bool HasUserCopyConstructor(const clang::RecordDecl *decl);
 
+// The expression under the implicit casts that don't change its class.
+clang::Expr *IgnoreCastsOfSameClass(clang::Expr *expr);
+
 bool IsTriviallyCopyable(const clang::RecordDecl *decl);
 
 // Whether the class has only trivial operations to copy or move it, but its

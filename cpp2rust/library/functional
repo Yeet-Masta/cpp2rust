@@ -72,9 +72,17 @@ constexpr __cpp2rust_placeholder<9> _9;
 constexpr __cpp2rust_placeholder<10> _10;
 } // namespace placeholders
 
-template <class F, class... Bound> class __cpp2rust_bind;
-template <class F, class... Bound>
-struct is_bind_expression<__cpp2rust_bind<F, Bound...>> : true_type {};
+template <class R, class F, class... Bound> class __cpp2rust_bind;
+template <class R, class F, class... Bound>
+struct is_bind_expression<__cpp2rust_bind<R, F, Bound...>> : true_type {};
+template <class R, class F, class... Bound>
+struct is_bind_expression<const __cpp2rust_bind<R, F, Bound...>> : true_type {};
+template <class R, class F, class... Bound>
+struct is_bind_expression<volatile __cpp2rust_bind<R, F, Bound...>>
+    : true_type {};
+template <class R, class F, class... Bound>
+struct is_bind_expression<const volatile __cpp2rust_bind<R, F, Bound...>>
+    : true_type {};
 
 template <int N, class Arg, class... Args>
 constexpr typename conditional<
@@ -89,33 +97,36 @@ __cpp2rust_nth_argument(Arg &&arg, Args &&...args) {
   }
 }
 
-// The argument that is passed for a bound one.
+// The argument that is passed for a bound one, Cv of which is part of the
+// object that is called.
 template <class Bound, class = void> struct __cpp2rust_bound {
-  template <class... Args> struct result {
-    typedef Bound &type;
+  template <class Cv, class... Args> struct result {
+    typedef Cv &type;
   };
-  template <class... Args> static Bound &get(Bound &bound, Args &&...) {
+  template <class Cv, class... Args>
+  static constexpr Cv &get(Cv &bound, Args &&...) {
     return bound;
   }
 };
 template <class T> struct __cpp2rust_bound<reference_wrapper<T>, void> {
-  template <class... Args> struct result {
+  template <class Cv, class... Args> struct result {
     typedef T &type;
   };
-  template <class... Args>
-  static T &get(const reference_wrapper<T> &bound, Args &&...) {
-    return bound.get();
+  template <class Cv, class... Args>
+  static _GLIBCXX20_CONSTEXPR T &get(Cv &bound, Args &&...) {
+    return const_cast<const reference_wrapper<T> &>(bound).get();
   }
 };
 template <class Bound>
 struct __cpp2rust_bound<
     Bound, typename enable_if<(is_placeholder<Bound>::value > 0)>::type> {
-  template <class... Args> struct result {
+  template <class Cv, class... Args> struct result {
     typedef typename tuple_element<is_placeholder<Bound>::value - 1,
                                    tuple<Args...>>::type &&type;
   };
-  template <class... Args>
-  static typename result<Args...>::type get(const Bound &, Args &&...args) {
+  template <class Cv, class... Args>
+  static constexpr typename result<Cv, Args...>::type get(Cv &,
+                                                          Args &&...args) {
     return std::__cpp2rust_nth_argument<is_placeholder<Bound>::value>(
         std::forward<Args>(args)...);
   }
@@ -123,42 +134,92 @@ struct __cpp2rust_bound<
 template <class Bound>
 struct __cpp2rust_bound<
     Bound, typename enable_if<is_bind_expression<Bound>::value>::type> {
-  template <class... Args> struct result {
-    typedef typename __invoke_result<Bound &, Args &...>::type type;
+  template <class Cv, class... Args> struct result {
+    typedef typename __invoke_result<Cv &, Args...>::type type;
   };
-  template <class... Args>
-  static typename result<Args...>::type get(Bound &bound, Args &&...args) {
-    return bound(args...);
+  template <class Cv, class... Args>
+  static constexpr typename result<Cv, Args...>::type get(Cv &bound,
+                                                          Args &&...args) {
+    return bound(std::forward<Args>(args)...);
   }
 };
 
-template <class F, class... Bound> class __cpp2rust_bind {
-  template <class... Args>
-  using Result = typename __invoke_result<
-      F &, typename __cpp2rust_bound<Bound>::template result<
-               Args...>::type...>::type;
+// The result of bind() without a type for it is that of the function.
+struct __cpp2rust_deduced {};
+template <class R> struct __cpp2rust_bind_result {
+  typedef R result_type;
+};
+template <> struct __cpp2rust_bind_result<__cpp2rust_deduced> {};
+
+template <class Object, class T>
+using __cpp2rust_cv_t =
+    typename conditional<is_const<Object>::value,
+                         typename conditional<is_volatile<Object>::value,
+                                              const volatile T, const T>::type,
+                         typename conditional<is_volatile<Object>::value,
+                                              volatile T, T>::type>::type;
+
+template <class R, class F, class... Bound>
+class __cpp2rust_bind : public __cpp2rust_bind_result<R> {
+  template <class Self, class... Args>
+  using Invoked = typename __invoke_result<
+      __cpp2rust_cv_t<Self, F> &,
+      typename __cpp2rust_bound<Bound>::template result<
+          __cpp2rust_cv_t<Self, Bound>, Args...>::type...>::type;
+  template <class Self, class... Args>
+  using Result = typename conditional<is_same<R, __cpp2rust_deduced>::value,
+                                      Invoked<Self, Args...>, R>::type;
 
 public:
   template <class G, class... Us>
-  explicit __cpp2rust_bind(__cpp2rust_elements_tag, G &&f, Us &&...bound)
+  explicit _GLIBCXX20_CONSTEXPR __cpp2rust_bind(__cpp2rust_elements_tag, G &&f,
+                                                Us &&...bound)
       : f_(std::forward<G>(f)), bound_(std::forward<Us>(bound)...) {}
 
-  template <class... Args> Result<Args...> operator()(Args &&...args) {
-    return __call(__cpp2rust_make_indices<sizeof...(Bound)>(),
+  template <class... Args>
+  _GLIBCXX20_CONSTEXPR Result<__cpp2rust_bind, Args...>
+  operator()(Args &&...args) {
+    return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
                   std::forward<Args>(args)...);
   }
-  template <class... Args> Result<Args...> operator()(Args &&...args) const {
-    return const_cast<__cpp2rust_bind *>(this)->__call(
-        __cpp2rust_make_indices<sizeof...(Bound)>(),
-        std::forward<Args>(args)...);
+  template <class... Args>
+  _GLIBCXX20_CONSTEXPR Result<const __cpp2rust_bind, Args...>
+  operator()(Args &&...args) const {
+    return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
+                  std::forward<Args>(args)...);
   }
+#if __cplusplus <= 201703L
+  template <class... Args>
+  Result<volatile __cpp2rust_bind, Args...>
+  operator()(Args &&...args) volatile {
+    return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
+                  std::forward<Args>(args)...);
+  }
+  template <class... Args>
+  Result<const volatile __cpp2rust_bind, Args...>
+  operator()(Args &&...args) const volatile {
+    return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
+                  std::forward<Args>(args)...);
+  }
+#endif
 
 private:
-  template <size_t... Is, class... Args>
-  Result<Args...> __call(__cpp2rust_indices<Is...>, Args &&...args) {
-    return std::__invoke(
-        f_, __cpp2rust_bound<Bound>::get(std::get<Is>(bound_),
-                                         std::forward<Args>(args)...)...);
+  template <class Self, size_t... Is, class... Args>
+  static _GLIBCXX20_CONSTEXPR Result<Self, Args...>
+  __call(Self &self, __cpp2rust_indices<Is...>, Args &&...args) {
+    tuple<Bound...> &bound = const_cast<tuple<Bound...> &>(self.bound_);
+    if constexpr (is_void<R>::value) {
+      std::__invoke(self.f_, __cpp2rust_bound<Bound>::get(
+                                 static_cast<__cpp2rust_cv_t<Self, Bound> &>(
+                                     std::get<Is>(bound)),
+                                 std::forward<Args>(args)...)...);
+    } else {
+      return std::__invoke(
+          self.f_,
+          __cpp2rust_bound<Bound>::get(
+              static_cast<__cpp2rust_cv_t<Self, Bound> &>(std::get<Is>(bound)),
+              std::forward<Args>(args)...)...);
+    }
   }
 
   F f_;
@@ -166,12 +227,22 @@ private:
 };
 
 template <class F, class... Args>
-typename enable_if<!is_integral<typename decay<F>::type>::value &&
-                       !is_enum<typename decay<F>::type>::value,
-                   __cpp2rust_bind<typename decay<F>::type,
-                                   typename decay<Args>::type...>>::type
+_GLIBCXX20_CONSTEXPR typename enable_if<
+    !is_integral<typename decay<F>::type>::value &&
+        !is_enum<typename decay<F>::type>::value,
+    __cpp2rust_bind<__cpp2rust_deduced, typename decay<F>::type,
+                    typename decay<Args>::type...>>::type
 bind(F &&f, Args &&...args) {
-  return __cpp2rust_bind<typename decay<F>::type,
+  return __cpp2rust_bind<__cpp2rust_deduced, typename decay<F>::type,
+                         typename decay<Args>::type...>(
+      __cpp2rust_elements_tag(), std::forward<F>(f),
+      std::forward<Args>(args)...);
+}
+template <class R, class F, class... Args>
+_GLIBCXX20_CONSTEXPR
+    __cpp2rust_bind<R, typename decay<F>::type, typename decay<Args>::type...>
+    bind(F &&f, Args &&...args) {
+  return __cpp2rust_bind<R, typename decay<F>::type,
                          typename decay<Args>::type...>(
       __cpp2rust_elements_tag(), std::forward<F>(f),
       std::forward<Args>(args)...);
@@ -197,16 +268,47 @@ template <class M, class T> __cpp2rust_mem_fn<M T::*> mem_fn(M T::*member) {
 template <class F> class __cpp2rust_not_fn {
 public:
   template <class G>
-  explicit __cpp2rust_not_fn(__cpp2rust_elements_tag, G &&f)
+  explicit _GLIBCXX20_CONSTEXPR __cpp2rust_not_fn(__cpp2rust_elements_tag,
+                                                  G &&f)
       : f_(std::forward<G>(f)) {}
-  template <class... Args> bool operator()(Args &&...args) const {
-    return !std::__invoke(f_, std::forward<Args>(args)...);
+  template <class... Args>
+  _GLIBCXX20_CONSTEXPR decltype(!std::declval<invoke_result_t<F &, Args...>>())
+  operator()(Args &&...args) & noexcept(
+      is_nothrow_invocable_v<F &, Args...> &&
+      noexcept(!std::declval<invoke_result_t<F &, Args...>>())) {
+    return !std::__invoke(static_cast<F &>(f_), std::forward<Args>(args)...);
+  }
+  template <class... Args>
+  _GLIBCXX20_CONSTEXPR decltype(!std::declval<
+                                invoke_result_t<const F &, Args...>>())
+  operator()(Args &&...args) const & noexcept(
+      is_nothrow_invocable_v<const F &, Args...> &&
+      noexcept(!std::declval<invoke_result_t<const F &, Args...>>())) {
+    return !std::__invoke(static_cast<const F &>(f_),
+                          std::forward<Args>(args)...);
+  }
+  template <class... Args>
+  _GLIBCXX20_CONSTEXPR decltype(!std::declval<invoke_result_t<F &&, Args...>>())
+  operator()(Args &&...args) && noexcept(
+      is_nothrow_invocable_v<F &&, Args...> &&
+      noexcept(!std::declval<invoke_result_t<F &&, Args...>>())) {
+    return !std::__invoke(static_cast<F &&>(f_), std::forward<Args>(args)...);
+  }
+  template <class... Args>
+  _GLIBCXX20_CONSTEXPR decltype(!std::declval<
+                                invoke_result_t<const F &&, Args...>>())
+  operator()(Args &&...args) const && noexcept(
+      is_nothrow_invocable_v<const F &&, Args...> &&
+      noexcept(!std::declval<invoke_result_t<const F &&, Args...>>())) {
+    return !std::__invoke(static_cast<const F &&>(f_),
+                          std::forward<Args>(args)...);
   }
 
 private:
   F f_;
 };
-template <class F> __cpp2rust_not_fn<typename decay<F>::type> not_fn(F &&f) {
+template <class F>
+_GLIBCXX20_CONSTEXPR __cpp2rust_not_fn<typename decay<F>::type> not_fn(F &&f) {
   return __cpp2rust_not_fn<typename decay<F>::type>(__cpp2rust_elements_tag(),
                                                     std::forward<F>(f));
 }
@@ -353,18 +455,40 @@ public:
     return __call(*this, index_sequence_for<Bound...>(),
                   std::forward<Args>(args)...);
   }
+  // One that is not callable doesn't fall back to another.
+  template <class... Args>
+    requires(!__invocable<__cpp2rust_partial &, Args...>::value)
+  void operator()(Args &&...args) & = delete;
   template <class... Args>
     requires __invocable<const __cpp2rust_partial &, Args...>::value
   constexpr decltype(auto) operator()(Args &&...args) const & {
     return __call(*this, index_sequence_for<Bound...>(),
                   std::forward<Args>(args)...);
   }
+  // One that is not callable doesn't fall back to another.
+  template <class... Args>
+    requires(!__invocable<const __cpp2rust_partial &, Args...>::value)
+  void operator()(Args &&...args) const & = delete;
   template <class... Args>
     requires __invocable<__cpp2rust_partial, Args...>::value
   constexpr decltype(auto) operator()(Args &&...args) && {
     return __call(std::move(*this), index_sequence_for<Bound...>(),
                   std::forward<Args>(args)...);
   }
+  // One that is not callable doesn't fall back to another.
+  template <class... Args>
+    requires(!__invocable<__cpp2rust_partial, Args...>::value)
+  void operator()(Args &&...args) && = delete;
+  template <class... Args>
+    requires __invocable<const __cpp2rust_partial, Args...>::value
+  constexpr decltype(auto) operator()(Args &&...args) const && {
+    return __call(std::move(*this), index_sequence_for<Bound...>(),
+                  std::forward<Args>(args)...);
+  }
+  // One that is not callable doesn't fall back to another.
+  template <class... Args>
+    requires(!__invocable<const __cpp2rust_partial, Args...>::value)
+  void operator()(Args &&...args) const && = delete;
 };
 
 template <class F, class... Args>

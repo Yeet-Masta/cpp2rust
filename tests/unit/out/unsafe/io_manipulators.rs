@@ -746,8 +746,6 @@ impl std___cpp2rust_callable_Tag__int__int_ {
         (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -763,6 +761,233 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
     type Pointer = *const libc::c_char;
     type Reference = LvalueRef<Const<libc::c_char>>;
     type IteratorCategory = RandomAccessIteratorTag;
+}
+pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std___cpp2rust_time_fields {
+    pub has_half: bool,
+    pub is_afternoon: bool,
+    pub has_century: bool,
+    pub has_short_year: bool,
+    pub has_month: bool,
+    pub has_day: bool,
+    pub has_weekday: bool,
+    pub has_yearday: bool,
+    pub completes: bool,
+    pub week_kind: libc::c_char,
+    pub week: i32,
+    pub century: i32,
+    pub short_year: i32,
+}
+impl std___cpp2rust_time_fields {
+    pub unsafe fn __add(
+        this: LvalueRef<Self>,
+        mut kind: libc::c_char,
+        time: LvalueRef<::libc::tm>,
+    ) {
+        let this = this.as_ptr() as *mut std___cpp2rust_time_fields;
+        let time = time.as_ptr() as *mut ::libc::tm;
+        'switch: {
+            match { kind as i32 } {
+                __v if __v == (('p' as libc::c_char) as i32)
+                    || __v == (('r' as libc::c_char) as i32) =>
+                {
+                    (*this).has_half = true;
+                    (*this).is_afternoon = ((*time).tm_hour) >= (12);
+                    break 'switch;
+                }
+                __v if __v == (('I' as libc::c_char) as i32)
+                    || __v == (('l' as libc::c_char) as i32) =>
+                {
+                    if ((*this).has_half) && ((*this).is_afternoon) {
+                        (*time).tm_hour = (((*time).tm_hour) % (12)) + (12);
+                    }
+                    break 'switch;
+                }
+                __v if __v == (('C' as libc::c_char) as i32) => {
+                    (*this).completes = true;
+                    (*this).has_century = true;
+                    (*this).century = (((*time).tm_year) + (1900)) / (100);
+                    if (*this).has_short_year {
+                        (*time).tm_year += (*this).short_year;
+                    }
+                    break 'switch;
+                }
+                __v if __v == (('y' as libc::c_char) as i32) => {
+                    (*this).completes = true;
+                    (*this).has_short_year = true;
+                    (*this).short_year = (((*time).tm_year) + (1900)) % (100);
+                    if (*this).has_century {
+                        (*time).tm_year =
+                            ((((*this).century) * (100)) + ((*this).short_year)) - (1900);
+                    }
+                    break 'switch;
+                }
+                __v if __v == (('Y' as libc::c_char) as i32) => {
+                    (*this).completes = true;
+                    break 'switch;
+                }
+                __v if __v == (('b' as libc::c_char) as i32)
+                    || __v == (('B' as libc::c_char) as i32)
+                    || __v == (('h' as libc::c_char) as i32)
+                    || __v == (('m' as libc::c_char) as i32) =>
+                {
+                    (*this).completes = {
+                        (*this).has_month = true;
+                        (*this).has_month
+                    };
+                    break 'switch;
+                }
+                __v if __v == (('d' as libc::c_char) as i32)
+                    || __v == (('e' as libc::c_char) as i32) =>
+                {
+                    (*this).completes = {
+                        (*this).has_day = true;
+                        (*this).has_day
+                    };
+                    break 'switch;
+                }
+                __v if __v == (('a' as libc::c_char) as i32)
+                    || __v == (('A' as libc::c_char) as i32)
+                    || __v == (('u' as libc::c_char) as i32)
+                    || __v == (('w' as libc::c_char) as i32) =>
+                {
+                    (*this).has_weekday = true;
+                    break 'switch;
+                }
+                __v if __v == (('j' as libc::c_char) as i32) => {
+                    (*this).has_yearday = true;
+                    break 'switch;
+                }
+                __v if __v == (('U' as libc::c_char) as i32)
+                    || __v == (('W' as libc::c_char) as i32) =>
+                {
+                    (*this).week_kind = kind;
+                    break 'switch;
+                }
+                __v if __v == (('D' as libc::c_char) as i32)
+                    || __v == (('F' as libc::c_char) as i32)
+                    || __v == (('c' as libc::c_char) as i32)
+                    || __v == (('x' as libc::c_char) as i32) =>
+                {
+                    (*this).completes = {
+                        (*this).has_month = {
+                            (*this).has_day = true;
+                            (*this).has_day
+                        };
+                        (*this).has_month
+                    };
+                    break 'switch;
+                }
+                _ => {
+                    break 'switch;
+                }
+            }
+        };
+    }
+    pub unsafe fn __complete(this: LvalueRef<Self>, time: LvalueRef<::libc::tm>) {
+        let this = this.as_ptr() as *mut std___cpp2rust_time_fields;
+        let time = time.as_ptr() as *mut ::libc::tm;
+        let mut year: i64 = ((*time).tm_year as i64) + (1900_i64);
+        let mut is_leap: bool = (((year) % (4_i64)) == (0_i64))
+            && ((((year) % (100_i64)) != (0_i64)) || (((year) % (400_i64)) == (0_i64)));
+        let mut has_date: bool = ((*this).has_month) && ((*this).has_day);
+        if (((*this).week_kind as i32) != (0)) && ((*this).has_weekday) && (!((*this).has_yearday))
+        {
+            let mut start: i32 = if ((*this).week_kind as i32) == (('U' as libc::c_char) as i32) {
+                0
+            } else {
+                1
+            };
+            (*time).tm_yday =
+                (((((7) + (start)) - (std___cpp2rust_time_fields::__weekday(year, 0))) % (7))
+                    + ((((*this).week) - (1)) * (7)))
+                    + (((((*time).tm_wday) - (start)) + (7)) % (7));
+            (*this).has_yearday = true;
+        } else if !((*this).completes) {
+            return;
+        }
+        if (!(has_date)) && ((*this).has_yearday) {
+            let mut month: i32 = 0;
+            let mut days: i32 = (*time).tm_yday;
+            'loop_: while ((month) < (11))
+                && ((days) >= (std___cpp2rust_time_fields::__days_of(month, is_leap)))
+            {
+                days -= std___cpp2rust_time_fields::__days_of(month, is_leap);
+                month.prefix_inc();
+            }
+            if !((*this).has_month) {
+                (*time).tm_mon = month;
+            }
+            if !((*this).has_day) {
+                (*time).tm_mday = (days) + (1);
+            }
+        }
+        if (((*time).tm_mon) < (0)) || (((*time).tm_mon) > (11)) {
+            return;
+        }
+        let mut days: i32 = ((*time).tm_mday) - (1);
+        {
+            let mut month: i32 = 0;
+            'loop_: while (month) < ((*time).tm_mon) {
+                'for_body: {
+                    days += std___cpp2rust_time_fields::__days_of(month, is_leap);
+                }
+                month.prefix_inc();
+            }
+        }
+        if !((*this).has_weekday) {
+            (*time).tm_wday = std___cpp2rust_time_fields::__weekday(year, days);
+        }
+        if !((*this).has_yearday) {
+            (*time).tm_yday = days;
+        }
+    }
+    pub unsafe fn __weekday(mut year: i64, mut yearday: i32) -> i32 {
+        let mut before: i64 = (year) + (399_i64);
+        return (((((((before) + ((before) / (4_i64))) - ((before) / (100_i64)))
+            + ((before) / (400_i64)))
+            + (1_i64))
+            + (yearday as i64))
+            % (7_i64)) as i32;
+    }
+    pub unsafe fn __days_of(mut month: i32, mut is_leap: bool) -> i32 {
+        return if (month) == (1) {
+            if is_leap { 29 } else { 28 }
+        } else {
+            (31) - ((((month) == (3)) || ((month) == (5)) || ((month) == (8)) || ((month) == (10)))
+                as i32)
+        };
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_time_fields {
+    fn default() -> Self {
+        unsafe {
+            std___cpp2rust_time_fields {
+                has_half: false,
+                is_afternoon: false,
+                has_century: false,
+                has_short_year: false,
+                has_month: false,
+                has_day: false,
+                has_weekday: false,
+                has_yearday: false,
+                completes: false,
+                week_kind: (0 as libc::c_char),
+                week: 0,
+                century: 0,
+                short_year: 0,
+            }
+        }
+    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -988,10 +1213,13 @@ pub unsafe fn __cpp2rust_get_number_12(
         && ((*stream).is_good())
         && (libcc2rs::ctype::isdigit((*stream).peek()) != 0)
     {
+        if (((10) * (number)) + (((*stream).peek()) - (('0' as libc::c_char) as i32))) > (max) {
+            return false;
+        }
         number = ((10) * (number)) + (((*stream).get()) - (('0' as libc::c_char) as i32));
         read.prefix_inc();
     }
-    if ((read) == (0)) || ((number) < (min)) || ((number) > (max)) {
+    if ((read) == (0)) || ((number) < (min)) {
         return false;
     }
     (*value) = number;
@@ -1065,6 +1293,7 @@ pub struct std___cpp2rust_time_reader {
     pub time: *mut ::libc::tm,
     pub afternoon: bool,
     pub half_day: bool,
+    pub fields: std___cpp2rust_time_fields,
 }
 impl std___cpp2rust_time_reader {
     pub unsafe fn constructor_1(
@@ -1078,6 +1307,7 @@ impl std___cpp2rust_time_reader {
         (&raw mut (*this).time).write(time);
         (&raw mut (*this).afternoon).write(false);
         (&raw mut (*this).half_day).write(false);
+        (&raw mut (*this).fields).write(<std___cpp2rust_time_fields>::default());
     }
     pub unsafe fn read(this: LvalueRef<Self>, mut format: *const libc::c_char) -> bool {
         let this = this.as_ptr() as *mut std___cpp2rust_time_reader;
@@ -1144,6 +1374,19 @@ impl std___cpp2rust_time_reader {
                         );
                         break;
                     }
+                    __v if __v == (('C' as libc::c_char) as i32) => {
+                        good = __cpp2rust_get_number_12(
+                            LvalueRef::bind((*this).stream),
+                            2,
+                            0,
+                            99,
+                            LvalueRef::bind(&mut value),
+                        );
+                        if good {
+                            (*(*this).time).tm_year = ((value) * (100)) - (1900);
+                        }
+                        break;
+                    }
                     __v if __v == (('d' as libc::c_char) as i32)
                         || __v == (('e' as libc::c_char) as i32) =>
                     {
@@ -1200,7 +1443,9 @@ impl std___cpp2rust_time_reader {
                             12,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_hour = (value) % (12);
+                        if good {
+                            (*(*this).time).tm_hour = (value) % (12);
+                        }
                         (*this).half_day = true;
                         break;
                     }
@@ -1212,7 +1457,9 @@ impl std___cpp2rust_time_reader {
                             366,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_yday = (value) - (1);
+                        if good {
+                            (*(*this).time).tm_yday = (value) - (1);
+                        }
                         break;
                     }
                     __v if __v == (('m' as libc::c_char) as i32) => {
@@ -1223,7 +1470,9 @@ impl std___cpp2rust_time_reader {
                             12,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_mon = (value) - (1);
+                        if good {
+                            (*(*this).time).tm_mon = (value) - (1);
+                        }
                         break;
                     }
                     __v if __v == (('M' as libc::c_char) as i32) => {
@@ -1293,6 +1542,35 @@ impl std___cpp2rust_time_reader {
                         );
                         break;
                     }
+                    __v if __v == (('U' as libc::c_char) as i32)
+                        || __v == (('W' as libc::c_char) as i32) =>
+                    {
+                        good = {
+                            let _stream: *mut Stream = (*this).stream;
+                            let _value: *mut i32 = &mut (*this).fields.week;
+                            __cpp2rust_get_number_12(
+                                LvalueRef::bind(_stream),
+                                2,
+                                0,
+                                53,
+                                LvalueRef::bind(_value),
+                            )
+                        };
+                        break;
+                    }
+                    __v if __v == (('u' as libc::c_char) as i32) => {
+                        good = __cpp2rust_get_number_12(
+                            LvalueRef::bind((*this).stream),
+                            1,
+                            1,
+                            7,
+                            LvalueRef::bind(&mut value),
+                        );
+                        if good {
+                            (*(*this).time).tm_wday = (value) % (7);
+                        }
+                        break;
+                    }
                     __v if __v == (('w' as libc::c_char) as i32) => {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
@@ -1315,11 +1593,29 @@ impl std___cpp2rust_time_reader {
                             99,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_year = if (value) < (69) {
-                            (value) + (100)
-                        } else {
-                            value
-                        };
+                        if good {
+                            (*(*this).time).tm_year = if (value) < (69) {
+                                (value) + (100)
+                            } else {
+                                value
+                            };
+                        }
+                        {
+                            let mut i: i32 = 0;
+                            'loop_: while ((i) < (2))
+                                && (good)
+                                && ((*(*this).stream).is_good())
+                                && (libcc2rs::ctype::isdigit((*(*this).stream).peek()) != 0)
+                            {
+                                'for_body: {
+                                    value = ((10) * (value))
+                                        + (((*(*this).stream).get())
+                                            - (('0' as libc::c_char) as i32));
+                                    (*(*this).time).tm_year = (value) - (1900);
+                                }
+                                i.prefix_inc();
+                            }
+                        }
                         break;
                     }
                     __v if __v == (('Y' as libc::c_char) as i32) => {
@@ -1330,7 +1626,9 @@ impl std___cpp2rust_time_reader {
                             9999,
                             LvalueRef::bind(&mut value),
                         );
-                        (*(*this).time).tm_year = (value) - (1900);
+                        if good {
+                            (*(*this).time).tm_year = (value) - (1900);
+                        }
                         break;
                     }
                     __v if __v == (('%' as libc::c_char) as i32) => {
@@ -1344,6 +1642,19 @@ impl std___cpp2rust_time_reader {
                 });
                 if !(good) {
                     return false;
+                }
+                if (((*format) as i32) != (('I' as libc::c_char) as i32))
+                    && (((*format) as i32) != (('p' as libc::c_char) as i32))
+                    && (((*format) as i32) != (('r' as libc::c_char) as i32))
+                {
+                    {
+                        let _time: *mut ::libc::tm = (*this).time;
+                        std___cpp2rust_time_fields::__add(
+                            LvalueRef::bind(&raw mut (*this).fields),
+                            *format,
+                            LvalueRef::bind(_time),
+                        )
+                    };
                 }
             }
             format.prefix_inc();
@@ -1375,6 +1686,13 @@ pub unsafe fn operator_shr_17(
         std___cpp2rust_time_reader::read(LvalueRef::bind(&raw mut reader), (*get).format);
     if (reader.half_day) && (reader.afternoon) {
         (*(*get).time).tm_hour += 12;
+    }
+    std___cpp2rust_time_fields::__complete(
+        LvalueRef::bind(&raw mut reader.fields),
+        LvalueRef::bind(&mut (*(*get).time)),
+    );
+    if (*stream).is_good() {
+        (*stream).peek();
     }
     if !(good) {
         (*stream).set_state(Stream::FAIL);

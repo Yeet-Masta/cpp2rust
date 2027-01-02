@@ -22,6 +22,12 @@ std::reverse_iterator<const T *> rbegin(std::initializer_list<T> list) {
 template <class C> auto crbegin(const C &c) -> decltype(std::rbegin(c)) {
   return std::rbegin(c);
 }
+template <class T> constexpr const T *begin(std::initializer_list<T> list) {
+  return list.begin();
+}
+template <class T> constexpr const T *end(std::initializer_list<T> list) {
+  return list.end();
+}
 template <class C> auto rend(C &c) -> decltype(c.rend()) { return c.rend(); }
 template <class C> auto rend(const C &c) -> decltype(c.rend()) {
   return c.rend();
@@ -42,7 +48,11 @@ template <class C> auto crend(const C &c) -> decltype(std::rend(c)) {
 template <class T> constexpr T *to_address(T *p) noexcept { return p; }
 
 template <class Ptr> constexpr auto to_address(const Ptr &p) noexcept {
-  return cpp2rust_library::to_address(p.operator->());
+  if constexpr (requires { std::pointer_traits<Ptr>::to_address(p); }) {
+    return std::pointer_traits<Ptr>::to_address(p);
+  } else {
+    return cpp2rust_library::to_address(p.operator->());
+  }
 }
 
 template <class T, class C>
@@ -62,4 +72,47 @@ T *__normal_iterator_std___to_address(
     const __gnu_cxx::__normal_iterator<T *, C> &it) {
   return std::addressof(*it);
 }
+#else
+template <class T, class U, class C>
+bool __normal_iterator_operator_ExclaimEqual(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<U, C> &b) {
+  return !(a == b);
+}
+template <class T, class U, class C>
+bool __normal_iterator_operator_Less(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<U, C> &b) {
+  return (a - b) < 0;
+}
+template <class T, class U, class C>
+bool __normal_iterator_operator_Greater(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<U, C> &b) {
+  return (a - b) > 0;
+}
+template <class T, class U, class C>
+bool __normal_iterator_operator_LessEqual(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<U, C> &b) {
+  return (a - b) <= 0;
+}
+template <class T, class U, class C>
+bool __normal_iterator_operator_GreaterEqual(
+    const __gnu_cxx::__normal_iterator<T, C> &a,
+    const __gnu_cxx::__normal_iterator<U, C> &b) {
+  return (a - b) >= 0;
+}
 #endif
+// Of an iterator and a const one.
+template <class T, class U, class C>
+std::ptrdiff_t
+__normal_iterator_operator_Minus(const __gnu_cxx::__normal_iterator<T, C> &a,
+                                 const __gnu_cxx::__normal_iterator<U, C> &b) {
+  typedef __gnu_cxx::__normal_iterator<
+      typename std::add_pointer<typename std::add_const<
+          typename std::remove_pointer<T>::type>::type>::type,
+      C>
+      Iterator;
+  return Iterator(a) - Iterator(b);
+}

@@ -6,10 +6,16 @@
 #ifndef CPP2RUST_LIBRARY_UNORDERED_SET
 #define CPP2RUST_LIBRARY_UNORDERED_SET
 
+#define __glibcxx_want_allocator_traits_is_always_equal
+#define __glibcxx_want_erase_if
+#define __glibcxx_want_generic_unordered_lookup
+#define __glibcxx_want_node_extract
+#define __glibcxx_want_nonmember_container_access
 #include <bits/cpp2rust_hash_table.h>
+#include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 13 "unordered_set"
+# 19 "unordered_set"
 namespace std {
 template <class Key, class Hash = hash<Key>, class Equal = equal_to<Key>,
           class Alloc = allocator<Key>>
@@ -24,6 +30,7 @@ public:
   unordered_set() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(unordered_set &other) noexcept { Base::swap(other); }
 };
 
 template <class K, class H, class E, class A>
@@ -60,6 +67,7 @@ public:
   unordered_multiset() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(unordered_multiset &other) noexcept { Base::swap(other); }
 };
 
 template <class K, class H, class E, class A>

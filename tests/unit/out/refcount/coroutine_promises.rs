@@ -272,6 +272,12 @@ pub fn __cpp2rust_element_3(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ref!(elements, element).as_pointer());
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub fn constructor_3_1(this: Ptr<Self>, values_0: RvalueRef<i32>, values_1: Ptr<i8>) {
         let values_0 = values_0.as_pointer();
@@ -284,6 +290,12 @@ impl std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_
         });
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_int__std_basic_string_char___unusable {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1244,7 +1256,7 @@ pub fn add_11(s: LvalueRef<Shared>, mut n: i32) -> Job {
                 };
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { { { { temporary!(__tmp_3: Value<Tick > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs = { let __awaiter_1: Ptr< Tick >  = temporary!(__tmp_3 = Rc::new(RefCell::new(Tick { v : n , } ))) ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_1 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_1 = __awaiter_1.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_4: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_1 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_1 ).clone()) , ) } ) } ;
 { field!(s, x).with_mut(|__v| *__v = *__v + __rhs) } } ;
-{ temporary!(__tmp_8: Value<Tick > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));match (temporary!(__tmp_6 = Rc::new(RefCell::new({ let mut __tmp_7 = { { let __awaiter_2: Ptr< Tick >  = temporary!(__tmp_8 = Rc::new(RefCell::new(Tick { v : n , } ))) ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_2 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_2 = __awaiter_2.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_9: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_2 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_2 ).clone()) , ) } ) }  }; (__tmp_7 ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() } ))),) { (__tmp_5,) => { {field!(s, s).with_mut(|__v: &mut Vec<i8>| __v.append_chars(( *__tmp_5.upgrade().deref()  ).chars()));} } } } ;
+{ temporary!(__tmp_8: Value<Tick > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));match (temporary!(__tmp_6 = Rc::new(RefCell::new({ let mut __tmp_7 = { { let __awaiter_2: Ptr< Tick >  = temporary!(__tmp_8 = Rc::new(RefCell::new(Tick { v : n , } ))) ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_2 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_2 = __awaiter_2.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_9: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_2 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_2 ).clone()) , ) } ) }  }; i32::format_into( __tmp_7  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() } ))),) { (__tmp_5,) => { {field!(s, s).with_mut(|__v: &mut Vec<i8>| __v.append_chars(( *__tmp_5.upgrade().deref()  ).chars()));} } } } ;
 { temporary!(__tmp_10: Value<Tick > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs = { let __awaiter_3: Ptr< Tick >  = temporary!(__tmp_10 = Rc::new(RefCell::new(Tick { v : n , } ))) ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_3 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_3 = __awaiter_3.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_11: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_3 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_3 ).clone()) , ) } ) } ;
 { ({ ((*s.upgrade().deref()) . v ).element( 0_usize  ) }) .with_mut(|__v| *__v = *__v + __rhs) } } ;
 { temporary!(__tmp_12: Value<Tick > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs =  { field!(s, x).read()  } * { { let __awaiter_4: Ptr< Tick >  = temporary!(__tmp_12 = Rc::new(RefCell::new(Tick { v : 1 , } ))) ;if !(  { Tick::await_ready ( LvalueRef::bind((__awaiter_4 ).clone()) , ) }   ){ let __await_suspend = { let __awaiter_4 = __awaiter_4.clone();let __frame = __frame.clone(); move ||  { { temporary!(__tmp_13: Value<std_coroutine_handle_Job_promise_type_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { Tick::await_suspend ( LvalueRef::bind((__awaiter_4 ).clone()) ,   { std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(temporary!(__tmp_13 = Rc::new(RefCell::new(  { std_coroutine_handle_Job_promise_type_::from_address ( __frame.clone() , ) }   )))) , ) }   , ) }   } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } ( { Tick::await_resume ( LvalueRef::bind((__awaiter_4 ).clone()) , ) } ) }  }  ;
@@ -3151,17 +3163,16 @@ pub fn throwing_vector_at_12(self_: LvalueRef<CxxVector<i32>>, mut n: usize) -> 
                                         .to_c_bytes();
                                         __s.extend_from_slice(
                                             &(*temporary!(
-                                                __tmp_89 =
-                                                    Rc::new(RefCell::new(
-                                                        (n as u64)
-                                                            .format_into(
-                                                                &mut std::fmt::NumBuffer::new()
-                                                            )
-                                                            .bytes()
-                                                            .map(|__b| __b as i8)
-                                                            .chain([0])
-                                                            .collect::<Vec<_>>()
-                                                    ))
+                                                __tmp_89 = Rc::new(RefCell::new(
+                                                    u64::format_into(
+                                                        n as u64,
+                                                        &mut std::fmt::NumBuffer::new()
+                                                    )
+                                                    .bytes()
+                                                    .map(|__b| __b as i8)
+                                                    .chain([0])
+                                                    .collect::<Vec<_>>()
+                                                ))
                                             )
                                             .upgrade()
                                             .deref()),
@@ -3179,12 +3190,14 @@ pub fn throwing_vector_at_12(self_: LvalueRef<CxxVector<i32>>, mut n: usize) -> 
                                 __s.append_chars(
                                     (*temporary!(
                                         __tmp_90 = Rc::new(RefCell::new(
-                                            ({ ((*self_.upgrade().deref()).size()) as u64 })
-                                                .format_into(&mut std::fmt::NumBuffer::new())
-                                                .bytes()
-                                                .map(|__b| __b as i8)
-                                                .chain([0])
-                                                .collect::<Vec<_>>()
+                                            u64::format_into(
+                                                { ((*self_.upgrade().deref()).size()) as u64 },
+                                                &mut std::fmt::NumBuffer::new()
+                                            )
+                                            .bytes()
+                                            .map(|__b| __b as i8)
+                                            .chain([0])
+                                            .collect::<Vec<_>>()
                                         ))
                                     )
                                     .upgrade()

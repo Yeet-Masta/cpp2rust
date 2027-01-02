@@ -24,10 +24,14 @@ public:
 
 template <class Signature> class function;
 
+// How a call passes on an argument.
+template <class T>
+using __cpp2rust_passed_t = __conditional_t<is_scalar<T>::value, T, T &&>;
+
 template <class R, class... Args> class __cpp2rust_callable_base {
 public:
   virtual ~__cpp2rust_callable_base() {}
-  virtual R call(Args... args) = 0;
+  virtual R call(__cpp2rust_passed_t<Args>... args) = 0;
   virtual __cpp2rust_callable_base *clone() const = 0;
   virtual const type_info &type() const noexcept = 0;
 };
@@ -37,7 +41,7 @@ class __cpp2rust_callable : public __cpp2rust_callable_base<R, Args...> {
 public:
   explicit __cpp2rust_callable(const F &f) : f_(f) {}
   explicit __cpp2rust_callable(F &&f) : f_(std::move(f)) {}
-  R call(Args... args) override {
+  R call(__cpp2rust_passed_t<Args>... args) override {
     if constexpr (is_member_pointer<F>::value) {
       return std::__invoke(f_, std::forward<Args>(args)...);
     } else {
@@ -91,11 +95,10 @@ public:
 
   function &operator=(const function &other) {
     if (this != &other) {
+      __cpp2rust_callable_base<R, Args...> *callable =
+          other.callable_ == nullptr ? nullptr : other.callable_->clone();
       delete callable_;
-      callable_ = nullptr;
-      if (other.callable_ != nullptr) {
-        callable_ = other.callable_->clone();
-      }
+      callable_ = callable;
     }
     return *this;
   }

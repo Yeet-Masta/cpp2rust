@@ -283,9 +283,28 @@ std::pair<It1, It2> mismatch(It1 first1, It1 last1, It2 first2) {
   return std::pair<It1, It2>(first1, first2);
 }
 
+template <class It1, class It2, class Pred>
+std::pair<It1, It2> mismatch(It1 first1, It1 last1, It2 first2, Pred pred) {
+  while (first1 != last1 && pred(*first1, *first2)) {
+    ++first1;
+    ++first2;
+  }
+  return std::pair<It1, It2>(first1, first2);
+}
+
 template <class It1, class It2>
 std::pair<It1, It2> mismatch(It1 first1, It1 last1, It2 first2, It2 last2) {
   while (first1 != last1 && first2 != last2 && *first1 == *first2) {
+    ++first1;
+    ++first2;
+  }
+  return std::pair<It1, It2>(first1, first2);
+}
+
+template <class It1, class It2, class Pred>
+std::pair<It1, It2> mismatch(It1 first1, It1 last1, It2 first2, It2 last2,
+                             Pred pred) {
+  while (first1 != last1 && first2 != last2 && pred(*first1, *first2)) {
     ++first1;
     ++first2;
   }
@@ -519,6 +538,23 @@ It1 find_end(It1 first, It1 last, It2 s_first, It2 s_last) {
   It1 result = last;
   for (;;) {
     It1 found = cpp2rust_library::search(first, last, s_first, s_last);
+    if (found == last) {
+      return result;
+    }
+    result = found;
+    first = found;
+    ++first;
+  }
+}
+
+template <class It1, class It2, class Pred>
+It1 find_end(It1 first, It1 last, It2 s_first, It2 s_last, Pred pred) {
+  if (s_first == s_last) {
+    return last;
+  }
+  It1 result = last;
+  for (;;) {
+    It1 found = cpp2rust_library::search(first, last, s_first, s_last, pred);
     if (found == last) {
       return result;
     }
@@ -786,21 +822,53 @@ template <class It, class Pred> It unique(It first, It last, Pred pred) {
   return out;
 }
 
-template <class It, class Out> Out unique_copy(It first, It last, Out out) {
-  if (first == last) {
-    return out;
-  }
+// The elements of an input iterator are only there once.
+template <class It, class Out, class Pred>
+Out unique_copy_of(It first, It last, Out out, Pred pred,
+                   std::input_iterator_tag) {
   typename std::iterator_traits<It>::value_type value = *first;
   *out = value;
   ++out;
   for (++first; first != last; ++first) {
-    if (!(value == *first)) {
+    if (!pred(value, *first)) {
       value = *first;
       *out = value;
       ++out;
     }
   }
   return out;
+}
+template <class It, class Out, class Pred>
+Out unique_copy_of(It first, It last, Out out, Pred pred,
+                   std::forward_iterator_tag) {
+  It kept = first;
+  *out = *first;
+  ++out;
+  for (++first; first != last; ++first) {
+    if (!pred(*kept, *first)) {
+      kept = first;
+      *out = *first;
+      ++out;
+    }
+  }
+  return out;
+}
+struct equal_elements {
+  template <class T, class U> bool operator()(T &&a, U &&b) const {
+    return std::forward<T>(a) == std::forward<U>(b);
+  }
+};
+template <class It, class Out, class Pred>
+Out unique_copy(It first, It last, Out out, Pred pred) {
+  if (first == last) {
+    return out;
+  }
+  return cpp2rust_library::unique_copy_of(
+      first, last, out, pred,
+      typename std::iterator_traits<It>::iterator_category());
+}
+template <class It, class Out> Out unique_copy(It first, It last, Out out) {
+  return cpp2rust_library::unique_copy(first, last, out, equal_elements());
 }
 
 // [alg.reverse], [alg.rotate]
@@ -1112,13 +1180,75 @@ Out merge(It1 first1, It1 last1, It2 first2, It2 last2, Out out, Compare comp) {
   return out;
 }
 
-template <class It> void inplace_merge(It first, It middle, It last) {
-  for (; middle != last; ++middle) {
-    It position = cpp2rust_library::upper_bound(first, middle, *middle);
-    It next = middle;
-    ++next;
-    cpp2rust_library::rotate(position, middle, next);
+// Merges n1 and n2 elements without a buffer: the halves of the larger range,
+// and the elements of the other one that belong with them.
+template <class It, class Distance, class Compare>
+void merge_ranges(It first, It middle, It last, Distance n1, Distance n2,
+                  Compare &comp) {
+  if (n1 == 0 || n2 == 0) {
+    return;
   }
+  if (n1 + n2 == 2) {
+    if (comp(*middle, *first)) {
+      std::iter_swap(first, middle);
+    }
+    return;
+  }
+  It cut1 = first;
+  It cut2 = middle;
+  Distance half1 = 0;
+  Distance half2 = 0;
+  if (n1 > n2) {
+    half1 = n1 / 2;
+    std::advance(cut1, half1);
+    for (Distance n = n2; n > 0;) {
+      It it = cut2;
+      std::advance(it, n / 2);
+      if (comp(*it, *cut1)) {
+        half2 += n / 2 + 1;
+        cut2 = ++it;
+        n -= n / 2 + 1;
+      } else {
+        n /= 2;
+      }
+    }
+  } else {
+    half2 = n2 / 2;
+    std::advance(cut2, half2);
+    for (Distance n = n1; n > 0;) {
+      It it = cut1;
+      std::advance(it, n / 2);
+      if (!comp(*cut2, *it)) {
+        half1 += n / 2 + 1;
+        cut1 = ++it;
+        n -= n / 2 + 1;
+      } else {
+        n /= 2;
+      }
+    }
+  }
+  It next = cpp2rust_library::rotate(cut1, middle, cut2);
+  cpp2rust_library::merge_ranges(first, cut1, next, half1, half2, comp);
+  cpp2rust_library::merge_ranges(next, cut2, last, n1 - half1, n2 - half2,
+                                 comp);
+}
+
+struct LessElements {
+  template <class T, class U> bool operator()(T &a, U &b) { return a < b; }
+};
+
+template <class It> void inplace_merge(It first, It middle, It last) {
+  LessElements comp;
+  cpp2rust_library::merge_ranges(first, middle, last,
+                                 std::distance(first, middle),
+                                 std::distance(middle, last), comp);
+}
+
+template <class It, class Compare>
+void inplace_merge(It first, It middle, It last, Compare comp) {
+  cpp2rust_library::merge_ranges(first, middle, last,
+                                 std::distance(first, middle),
+                                 std::distance(middle, last), comp);
 }
 
 // [alg.set.operations]
@@ -1129,6 +1259,19 @@ bool includes(It1 first1, It1 last1, It2 first2, It2 last2) {
       return false;
     }
     if (!(*first1 < *first2)) {
+      ++first2;
+    }
+  }
+  return true;
+}
+
+template <class It1, class It2, class Compare>
+bool includes(It1 first1, It1 last1, It2 first2, It2 last2, Compare comp) {
+  for (; first2 != last2; ++first1) {
+    if (first1 == last1 || comp(*first2, *first1)) {
+      return false;
+    }
+    if (!(comp(*first1, *first2))) {
       ++first2;
     }
   }
@@ -1153,12 +1296,49 @@ Out set_union(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
   return out;
 }
 
+template <class It1, class It2, class Out, class Compare>
+Out set_union(It1 first1, It1 last1, It2 first2, It2 last2, Out out,
+              Compare comp) {
+  while (first1 != last1 || first2 != last2) {
+    if (first1 == last1 || (first2 != last2 && comp(*first2, *first1))) {
+      *out = *first2;
+      ++first2;
+    } else {
+      if (first2 != last2 && !(comp(*first1, *first2))) {
+        ++first2;
+      }
+      *out = *first1;
+      ++first1;
+    }
+    ++out;
+  }
+  return out;
+}
+
 template <class It1, class It2, class Out>
 Out set_intersection(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
   while (first1 != last1 && first2 != last2) {
     if (*first1 < *first2) {
       ++first1;
     } else if (*first2 < *first1) {
+      ++first2;
+    } else {
+      *out = *first1;
+      ++out;
+      ++first1;
+      ++first2;
+    }
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out, class Compare>
+Out set_intersection(It1 first1, It1 last1, It2 first2, It2 last2, Out out,
+                     Compare comp) {
+  while (first1 != last1 && first2 != last2) {
+    if (comp(*first1, *first2)) {
+      ++first1;
+    } else if (comp(*first2, *first1)) {
       ++first2;
     } else {
       *out = *first1;
@@ -1187,6 +1367,24 @@ Out set_difference(It1 first1, It1 last1, It2 first2, It2 last2, Out out) {
   return out;
 }
 
+template <class It1, class It2, class Out, class Compare>
+Out set_difference(It1 first1, It1 last1, It2 first2, It2 last2, Out out,
+                   Compare comp) {
+  while (first1 != last1) {
+    if (first2 == last2 || comp(*first1, *first2)) {
+      *out = *first1;
+      ++out;
+      ++first1;
+    } else if (comp(*first2, *first1)) {
+      ++first2;
+    } else {
+      ++first1;
+      ++first2;
+    }
+  }
+  return out;
+}
+
 template <class It1, class It2, class Out>
 Out set_symmetric_difference(It1 first1, It1 last1, It2 first2, It2 last2,
                              Out out) {
@@ -1196,6 +1394,26 @@ Out set_symmetric_difference(It1 first1, It1 last1, It2 first2, It2 last2,
       ++out;
       ++first1;
     } else if (first1 == last1 || *first2 < *first1) {
+      *out = *first2;
+      ++out;
+      ++first2;
+    } else {
+      ++first1;
+      ++first2;
+    }
+  }
+  return out;
+}
+
+template <class It1, class It2, class Out, class Compare>
+Out set_symmetric_difference(It1 first1, It1 last1, It2 first2, It2 last2,
+                             Out out, Compare comp) {
+  while (first1 != last1 || first2 != last2) {
+    if (first2 == last2 || (first1 != last1 && comp(*first1, *first2))) {
+      *out = *first1;
+      ++out;
+      ++first1;
+    } else if (first1 == last1 || comp(*first2, *first1)) {
       *out = *first2;
       ++out;
       ++first2;
@@ -1601,6 +1819,21 @@ template <class It> std::pair<It, It> minmax_element(It first, It last) {
   return std::pair<It, It>(low, high);
 }
 
+template <class It, class Compare>
+std::pair<It, It> minmax_element(It first, It last, Compare comp) {
+  It low = first;
+  It high = first;
+  for (It it = first; it != last; ++it) {
+    if (comp(*it, *low)) {
+      low = it;
+    }
+    if (!(comp(*it, *high))) {
+      high = it;
+    }
+  }
+  return std::pair<It, It>(low, high);
+}
+
 // [alg.lex.comparison]
 template <class It1, class It2>
 bool lexicographical_compare(It1 first1, It1 last1, It2 first2, It2 last2) {
@@ -1682,6 +1915,31 @@ template <class It> bool next_permutation(It first, It last) {
   return false;
 }
 
+template <class It, class Compare>
+bool next_permutation(It first, It last, Compare comp) {
+  if (first == last) {
+    return false;
+  }
+  It i = last;
+  --i;
+  while (i != first) {
+    It next = i;
+    --i;
+    if (comp(*i, *next)) {
+      It j = last;
+      --j;
+      while (!(comp(*i, *j))) {
+        --j;
+      }
+      std::iter_swap(i, j);
+      cpp2rust_library::reverse(next, last);
+      return true;
+    }
+  }
+  cpp2rust_library::reverse(first, last);
+  return false;
+}
+
 template <class It> bool prev_permutation(It first, It last) {
   if (first == last) {
     return false;
@@ -1695,6 +1953,31 @@ template <class It> bool prev_permutation(It first, It last) {
       It j = last;
       --j;
       while (!(*j < *i)) {
+        --j;
+      }
+      std::iter_swap(i, j);
+      cpp2rust_library::reverse(next, last);
+      return true;
+    }
+  }
+  cpp2rust_library::reverse(first, last);
+  return false;
+}
+
+template <class It, class Compare>
+bool prev_permutation(It first, It last, Compare comp) {
+  if (first == last) {
+    return false;
+  }
+  It i = last;
+  --i;
+  while (i != first) {
+    It next = i;
+    --i;
+    if (comp(*next, *i)) {
+      It j = last;
+      --j;
+      while (!(comp(*j, *i))) {
         --j;
       }
       std::iter_swap(i, j);

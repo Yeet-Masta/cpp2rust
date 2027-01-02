@@ -58,3 +58,43 @@ fn f13(a0: usize, a1: &u8) -> AnyPtr {
 fn f14(a0: usize, a1: &u8) -> AnyPtr {
     libcc2rs::c_malloc(a0)
 }
+
+fn f16(a0: AnyPtr, a1: AnyPtr) {
+    let _ = (a0, a1);
+}
+
+fn f17(a0: AnyPtr, a1: AnyPtr) {
+    let _ = (a0, a1);
+}
+
+fn f18(a0: AnyPtr, a1: usize, a2: usize) {
+    libcc2rs::c_free(a0)
+}
+
+fn f19(a0: AnyPtr, a1: usize, a2: usize) {
+    libcc2rs::c_free(a0)
+}
+
+fn f20(a0: usize, a1: usize, a2: &u8) -> AnyPtr {
+    libcc2rs::c_malloc(a0)
+}
+
+fn f21(a0: usize, a1: usize, a2: &u8) -> AnyPtr {
+    libcc2rs::c_malloc(a0)
+}
+
+fn f22(a0: AnyPtr, a1: &u8) {
+    libcc2rs::c_free(a0)
+}
+
+fn f23(a0: AnyPtr, a1: &u8) {
+    libcc2rs::c_free(a0)
+}
+
+fn f24(a0: AnyPtr, a1: usize, a2: &u8) {
+    libcc2rs::c_free(a0)
+}
+
+fn f25(a0: AnyPtr, a1: usize, a2: &u8) {
+    libcc2rs::c_free(a0)
+}

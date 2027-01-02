@@ -17,6 +17,7 @@
 #include <bits/iterator_concepts.h>
 #include <bits/stl_construct.h>
 #include <compare>
+#include <limits>
 #include <new>
 #endif
 
@@ -47,7 +48,7 @@
 #undef reverse_iterator
 
 // Not a system header, even if one includes it.
-# 51 "bits/stl_iterator.h"
+# 52 "bits/stl_iterator.h"
 namespace std {
 #if __cplusplus >= 202002L
 typedef ptrdiff_t __cpp2rust_insert_difference;
@@ -260,6 +261,13 @@ _GLIBCXX17_CONSTEXPR bool operator>=(const reverse_iterator<It> &a,
                                      const reverse_iterator<U> &b) {
   return !(b.base() < a.base());
 }
+#if __cplusplus >= 202002L
+template <class It, three_way_comparable_with<It> U>
+constexpr compare_three_way_result_t<It, U>
+operator<=>(const reverse_iterator<It> &a, const reverse_iterator<U> &b) {
+  return b.base() <=> a.base();
+}
+#endif
 template <class It, class U>
 _GLIBCXX17_CONSTEXPR typename reverse_iterator<It>::difference_type
 operator-(const reverse_iterator<It> &a, const reverse_iterator<U> &b) {

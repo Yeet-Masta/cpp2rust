@@ -413,11 +413,11 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
             &raw const (*other),
         ))) {
             swap(
-                (&mut (*(&raw const (*this).__base.anon_25.value_)
+                (&raw mut (*(&raw const (*this).__base.anon_25.value_)
                     .cast_mut()
                     .cast::<Obj_1__true_>()))
                     .bind_lvalue(),
-                (&mut (*(&raw const (*other).__base.anon_25.value_)
+                (&raw mut (*(&raw const (*other).__base.anon_25.value_)
                     .cast_mut()
                     .cast::<Obj_1__true_>()))
                     .bind_lvalue(),
@@ -428,11 +428,11 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
             &raw const (*other),
         )))) {
             swap(
-                (&mut (*(&raw const (*this).__base.anon_25.error_)
+                (&raw mut (*(&raw const (*this).__base.anon_25.error_)
                     .cast_mut()
                     .cast::<Obj_2__true_>()))
                     .bind_lvalue(),
-                (&mut (*(&raw const (*other).__base.anon_25.error_)
+                (&raw mut (*(&raw const (*other).__base.anon_25.error_)
                     .cast_mut()
                     .cast::<Obj_2__true_>()))
                     .bind_lvalue(),
@@ -481,7 +481,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
     }
     pub unsafe fn operator_arrow_25(this: LvalueRef<Const<Self>>) -> *const Obj_1__true_ {
         let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__true__;
-        return &(*(&raw const (*this).__base.anon_25.value_)
+        return &raw const (*(&raw const (*this).__base.anon_25.value_)
             .cast_mut()
             .cast::<Obj_1__true_>());
     }
@@ -979,11 +979,11 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             &raw const (*other),
         ))) {
             swap(
-                (&mut (*(&raw const (*this).__base.anon_43.value_)
+                (&raw mut (*(&raw const (*this).__base.anon_43.value_)
                     .cast_mut()
                     .cast::<Obj_1__false_>()))
                     .bind_lvalue(),
-                (&mut (*(&raw const (*other).__base.anon_43.value_)
+                (&raw mut (*(&raw const (*other).__base.anon_43.value_)
                     .cast_mut()
                     .cast::<Obj_1__false_>()))
                     .bind_lvalue(),
@@ -994,11 +994,11 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             LvalueRef::bind(&raw const (*other)),
         ))) {
             swap(
-                (&mut (*(&raw const (*this).__base.anon_43.error_)
+                (&raw mut (*(&raw const (*this).__base.anon_43.error_)
                     .cast_mut()
                     .cast::<Obj_2__true_>()))
                     .bind_lvalue(),
-                (&mut (*(&raw const (*other).__base.anon_43.error_)
+                (&raw mut (*(&raw const (*other).__base.anon_43.error_)
                     .cast_mut()
                     .cast::<Obj_2__true_>()))
                     .bind_lvalue(),
@@ -1047,7 +1047,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
     }
     pub unsafe fn operator_arrow_25(this: LvalueRef<Const<Self>>) -> *const Obj_1__false_ {
         let this = this.as_ptr() as *const std_expected_Obj_1__false___Obj_2__true__;
-        return &(*(&raw const (*this).__base.anon_43.value_)
+        return &raw const (*(&raw const (*this).__base.anon_43.value_)
             .cast_mut()
             .cast::<Obj_1__false_>());
     }
@@ -1567,11 +1567,11 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             &raw const (*other),
         ))) {
             swap(
-                (&mut (*(&raw const (*this).__base.anon_55.value_)
+                (&raw mut (*(&raw const (*this).__base.anon_55.value_)
                     .cast_mut()
                     .cast::<Obj_1__true_>()))
                     .bind_lvalue(),
-                (&mut (*(&raw const (*other).__base.anon_55.value_)
+                (&raw mut (*(&raw const (*other).__base.anon_55.value_)
                     .cast_mut()
                     .cast::<Obj_1__true_>()))
                     .bind_lvalue(),
@@ -1582,11 +1582,11 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             LvalueRef::bind(&raw const (*other)),
         ))) {
             swap(
-                (&mut (*(&raw const (*this).__base.anon_55.error_)
+                (&raw mut (*(&raw const (*this).__base.anon_55.error_)
                     .cast_mut()
                     .cast::<Obj_2__false_>()))
                     .bind_lvalue(),
-                (&mut (*(&raw const (*other).__base.anon_55.error_)
+                (&raw mut (*(&raw const (*other).__base.anon_55.error_)
                     .cast_mut()
                     .cast::<Obj_2__false_>()))
                     .bind_lvalue(),
@@ -1635,7 +1635,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
     }
     pub unsafe fn operator_arrow_25(this: LvalueRef<Const<Self>>) -> *const Obj_1__true_ {
         let this = this.as_ptr() as *const std_expected_Obj_1__true___Obj_2__false__;
-        return &(*(&raw const (*this).__base.anon_55.value_)
+        return &raw const (*(&raw const (*this).__base.anon_55.value_)
             .cast_mut()
             .cast::<Obj_1__true_>());
     }

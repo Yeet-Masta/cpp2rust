@@ -693,6 +693,13 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for T {
         T::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_T_ {}
+libcc2rs::foreign_struct!(std_is_array_T_);
 impl CopyAssignable for std_shared_ptr_T_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_T_::copy_assign is never defined")

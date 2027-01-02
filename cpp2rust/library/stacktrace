@@ -7,6 +7,10 @@
 #ifndef CPP2RUST_LIBRARY_STACKTRACE
 #define CPP2RUST_LIBRARY_STACKTRACE
 
+#define __glibcxx_want_formatters
+#define __glibcxx_want_stacktrace
+#include <bits/version.h>
+
 #if __cplusplus >= 202302L
 #include <bits/cpp2rust_container.h>
 #include <compare>
@@ -19,10 +23,8 @@
 #include <string>
 #include <vector>
 
-#define __cpp_lib_stacktrace 202011L
-
 // Not a system header, even if one includes it.
-# 26 "stacktrace"
+# 28 "stacktrace"
 namespace std {
 class stacktrace_entry {
 public:

@@ -6,6 +6,9 @@
 #ifndef _GLIBCXX_IOMANIP
 #define _GLIBCXX_IOMANIP 1
 
+#define __glibcxx_want_quoted_string_io
+
+#include <bits/cpp2rust_time_fields.h>
 #include <bits/version.h>
 #include <ctime>
 #include <istream>
@@ -47,7 +50,7 @@ basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &stream,
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 51 "iomanip"
+# 54 "iomanip"
 namespace std {
 struct __cpp2rust_change_flags {
   ios_base::fmtflags flags;
@@ -118,10 +121,13 @@ inline bool __cpp2rust_get_number(istream &stream, int digits, int min, int max,
   int number = 0;
   int read = 0;
   while (read < digits && stream.good() && isdigit(stream.peek())) {
+    if (10 * number + (stream.peek() - '0') > max) {
+      return false;
+    }
     number = 10 * number + (stream.get() - '0');
     ++read;
   }
-  if (read == 0 || number < min || number > max) {
+  if (read == 0 || number < min) {
     return false;
   }
   value = number;
@@ -149,6 +155,7 @@ struct __cpp2rust_time_reader {
   tm &time;
   bool afternoon = false;
   bool half_day = false;
+  __cpp2rust_time_fields fields;
 
   __cpp2rust_time_reader(istream &stream, tm &time)
       : stream(stream), time(time) {}
@@ -193,6 +200,12 @@ struct __cpp2rust_time_reader {
       case 'c':
         good = read("%a %b %e %T %Y");
         break;
+      case 'C':
+        good = __cpp2rust_get_number(stream, 2, 0, 99, value);
+        if (good) {
+          time.tm_year = value * 100 - 1900;
+        }
+        break;
       case 'd':
       case 'e':
         __cpp2rust_skip_spaces(stream);
@@ -211,16 +224,22 @@ struct __cpp2rust_time_reader {
         break;
       case 'I':
         good = __cpp2rust_get_number(stream, 2, 1, 12, value);
-        time.tm_hour = value % 12;
+        if (good) {
+          time.tm_hour = value % 12;
+        }
         half_day = true;
         break;
       case 'j':
         good = __cpp2rust_get_number(stream, 3, 1, 366, value);
-        time.tm_yday = value - 1;
+        if (good) {
+          time.tm_yday = value - 1;
+        }
         break;
       case 'm':
         good = __cpp2rust_get_number(stream, 2, 1, 12, value);
-        time.tm_mon = value - 1;
+        if (good) {
+          time.tm_mon = value - 1;
+        }
         break;
       case 'M':
         good = __cpp2rust_get_number(stream, 2, 0, 59, time.tm_min);
@@ -246,16 +265,36 @@ struct __cpp2rust_time_reader {
       case 'X':
         good = read("%H:%M:%S");
         break;
+      case 'U':
+      case 'W':
+        good = __cpp2rust_get_number(stream, 2, 0, 53, fields.week);
+        break;
+      case 'u':
+        good = __cpp2rust_get_number(stream, 1, 1, 7, value);
+        if (good) {
+          time.tm_wday = value % 7;
+        }
+        break;
       case 'w':
         good = __cpp2rust_get_number(stream, 1, 0, 6, time.tm_wday);
         break;
       case 'y':
         good = __cpp2rust_get_number(stream, 2, 0, 99, value);
-        time.tm_year = value < 69 ? value + 100 : value;
+        if (good) {
+          time.tm_year = value < 69 ? value + 100 : value;
+        }
+        // As an extension, like in libstdc++, a year of up to four digits.
+        for (int i = 0;
+             i < 2 && good && stream.good() && isdigit(stream.peek()); ++i) {
+          value = 10 * value + (stream.get() - '0');
+          time.tm_year = value - 1900;
+        }
         break;
       case 'Y':
         good = __cpp2rust_get_number(stream, 4, 0, 9999, value);
-        time.tm_year = value - 1900;
+        if (good) {
+          time.tm_year = value - 1900;
+        }
         break;
       case '%':
         good = stream.peek() == '%';
@@ -266,6 +305,10 @@ struct __cpp2rust_time_reader {
       }
       if (!good) {
         return false;
+      }
+      // The half of the day is added once the whole format is read.
+      if (*format != 'I' && *format != 'p' && *format != 'r') {
+        fields.__add(*format, time);
       }
     }
     return true;
@@ -284,6 +327,11 @@ inline istream &operator>>(istream &stream, const __cpp2rust_get_time &get) {
   bool good = reader.read(get.format);
   if (reader.half_day && reader.afternoon) {
     get.time->tm_hour += 12;
+  }
+  reader.fields.__complete(*get.time);
+  // Reaching the end sets eofbit.
+  if (stream.good()) {
+    stream.peek();
   }
   if (!good) {
     stream.setstate(ios_base::failbit);

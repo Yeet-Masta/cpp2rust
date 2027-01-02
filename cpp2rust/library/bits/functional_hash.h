@@ -115,6 +115,18 @@ template <> struct hash<unsigned long> {
     return static_cast<size_t>(value);
   }
 };
+#ifdef __SIZEOF_INT128__
+template <> struct hash<__int128> {
+  size_t operator()(__int128 value) const noexcept {
+    return static_cast<size_t>(value);
+  }
+};
+template <> struct hash<unsigned __int128> {
+  size_t operator()(unsigned __int128 value) const noexcept {
+    return static_cast<size_t>(value);
+  }
+};
+#endif
 template <> struct hash<unsigned long long> {
   size_t operator()(unsigned long long value) const noexcept {
     return static_cast<size_t>(value);
@@ -191,7 +203,7 @@ struct __is_fast_hash<hash<long double>> : public std::false_type {};
 } // namespace std
 
 // What only the library headers use is a part of them.
-# 1 "bits/functional_hash.h" 3
+# 207 "bits/functional_hash.h" 3
 namespace std {
 struct _Hash_impl {
   static size_t hash(const void *ptr, size_t size,

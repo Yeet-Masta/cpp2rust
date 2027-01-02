@@ -60,6 +60,10 @@ protected:
   static int __read_bytes(const char *from, const char *end, char32_t &c,
                           bool little) {
     if (Kind != 1) {
+      // The first byte shows that a character has more than 16 bits.
+      if (__max() <= 0xffff && static_cast<unsigned char>(*from) >= 0xf0) {
+        return -1;
+      }
       return __cpp2rust_utf::read_utf8(from, end, c);
     }
     long size = end - from;

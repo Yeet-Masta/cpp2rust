@@ -9,6 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -27,6 +28,7 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_wchar_t_ptr_ {
@@ -45,6 +47,7 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char16_t_ptr_ {
@@ -63,6 +66,7 @@ impl IteratorTraits for std_reverse_iterator_const_char16_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char32_t_ptr_ {
@@ -81,6 +85,7 @@ impl IteratorTraits for std_reverse_iterator_const_char32_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_wchar_t_ptr_ {
@@ -99,6 +104,7 @@ impl IteratorTraits for std_reverse_iterator_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char16_t_ptr_ {
@@ -117,6 +123,7 @@ impl IteratorTraits for std_reverse_iterator_char16_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char32_t_ptr_ {
@@ -135,6 +142,7 @@ impl IteratorTraits for std_reverse_iterator_char32_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char8_t_ptr_ {
@@ -153,6 +161,7 @@ impl IteratorTraits for std_reverse_iterator_char8_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char8_t_ptr_ {
@@ -171,6 +180,7 @@ impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_char_ptr_ {
@@ -1184,7 +1194,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         let this = this.as_pointer();
         return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::replace_96 ( LvalueRef::bind(this.clone()) , 0_usize , field!(this , size_).read() , chars , n , ) }   ).as_pointer() ) ;
     }
-    pub fn erase_93(
+    pub fn erase(
         this: LvalueRef<Self>,
         mut pos: usize,
         mut n: usize,
@@ -1222,26 +1232,6 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         }
         return LvalueRef::bind((this).clone());
     }
-    pub fn erase_95(this: LvalueRef<Self>, mut first: Ptr<i32>, mut last: Ptr<i32>) -> Ptr<i32> {
-        let this = this.as_pointer();
-        let mut pos: usize = (((first).clone()
-            - ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this.clone()) , )
-            })) as i64) as usize;
-        {
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93(
-                LvalueRef::bind(this.clone()),
-                pos,
-                (((last).clone() - (first).clone()) as i64) as usize,
-            )
-        };
-        return ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24(
-                LvalueRef::bind(this.clone()),
-            )
-        })
-        .offset((pos) as isize);
-    }
     pub fn replace_96(
         this: LvalueRef<Self>,
         mut pos: usize,
@@ -1266,7 +1256,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             )
         };
         if chars_n == 0_usize {
-            return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) }   ).as_pointer() ) ;
+            return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase ( LvalueRef::bind(this.clone()) , pos , n , ) }   ).as_pointer() ) ;
         }
         let mut size: usize = ((field!(this, size_).read()).wrapping_sub(n)).wrapping_add(chars_n);
         let mut capacity: usize = if size > field!(this, capacity_).read() {
@@ -1603,6 +1593,30 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , )
         let view: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__> =
             Rc::new(RefCell::new(chars.read()));
         return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::assign_74 ( LvalueRef::bind(this.clone()) ,   { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::data ( LvalueRef::bind(view .as_pointer() ) , ) }   ,   { std_basic_string_view_wchar_t__std_char_traits_wchar_t__::size ( LvalueRef::bind(view .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ;
+    }
+    pub fn erase_95_wchar_t_ptr_wchar_t_ptr_0_0(
+        this: LvalueRef<Self>,
+        mut first: Ptr<i32>,
+        mut last: Ptr<i32>,
+    ) -> Ptr<i32> {
+        let this = this.as_pointer();
+        let mut pos: usize = (((first).clone()
+            - ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this.clone()) , )
+            })) as i64) as usize;
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase(
+                LvalueRef::bind(this.clone()),
+                pos,
+                (((last).clone() - (first).clone()) as i64) as usize,
+            )
+        };
+        return ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24(
+                LvalueRef::bind(this.clone()),
+            )
+        })
+        .offset((pos) as isize);
     }
 }
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
@@ -3565,8 +3579,7 @@ pub fn to_wstring_41(
         {
             temporary!(
                 __tmp_38 = Rc::new(RefCell::new(
-                    (value)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    i32::format_into(value, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])

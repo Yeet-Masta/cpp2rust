@@ -6,13 +6,15 @@
 #ifndef _GLIBCXX_SEMAPHORE
 #define _GLIBCXX_SEMAPHORE 1
 
+#define __glibcxx_want_semaphore
+
 #include <bits/chrono.h>
 #include <bits/version.h>
 #include <condition_variable>
 #include <cstddef>
 
 // Not a system header, even if one includes it.
-# 16 "semaphore"
+# 18 "semaphore"
 namespace std {
 #if __cplusplus > 201703L
 template <ptrdiff_t Max = 0x7fffffff> class counting_semaphore {

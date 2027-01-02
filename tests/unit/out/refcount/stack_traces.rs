@@ -94,6 +94,7 @@ thread_local!(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator___gnu_cxx___normal_iterator_const_std_stacktrace_entry_ptr__std_vector_std_stacktrace_entry__std_allocator_std_stacktrace_entry____

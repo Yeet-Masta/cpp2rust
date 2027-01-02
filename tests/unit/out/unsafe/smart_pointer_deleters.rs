@@ -2675,6 +2675,33 @@ pub struct Node_13 {
 }
 static mut first_14: std::cell::LazyCell<*mut Node_13> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_Node_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_Der_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_intarrarr_ {
+    __empty: EmptyObject,
+}
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_Base_ {

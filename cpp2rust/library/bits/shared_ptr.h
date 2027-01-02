@@ -104,8 +104,55 @@ private:
   P pointer_;
   D deleter_;
 };
-// Objects of an allocator.
-template <class T, class A> class __allocated_block : public __control_block {
+// Objects of an allocator. An allocator constructs the elements of arrays, not
+// the arrays. It doesn't construct objects that are to be overwritten.
+struct __value_initialize {};
+struct __default_initialize {};
+template <class Initialize, class A, class T>
+void __destroy_shared(A &allocator, T *p) noexcept;
+template <class A, class T, class... Args>
+void __construct_shared(A &allocator, T *p, Args &&...args) {
+  if constexpr (is_array<T>::value) {
+    size_t size = 0;
+    try {
+      for (; size < extent<T>::value; ++size) {
+        std::__construct_shared(allocator, &(*p)[size], args[size]...);
+      }
+    } catch (...) {
+      while (size > 0) {
+        --size;
+        std::__destroy_shared<__value_initialize>(allocator, &(*p)[size]);
+      }
+      throw;
+    }
+  } else {
+    allocator_traits<A>::construct(allocator, p, std::forward<Args>(args)...);
+  }
+}
+template <class A, class T>
+void __construct_shared(A &allocator, T *p, const __default_initialize &tag) {
+  if constexpr (is_array<T>::value) {
+    for (size_t i = 0; i < extent<T>::value; ++i) {
+      std::__construct_shared(allocator, &(*p)[i], tag);
+    }
+  } else if constexpr (!is_trivially_default_constructible<T>::value) {
+    ::new (static_cast<void *>(p)) T;
+  }
+}
+template <class Initialize, class A, class T>
+void __destroy_shared(A &allocator, T *p) noexcept {
+  if constexpr (is_array<T>::value) {
+    for (size_t i = extent<T>::value; i > 0; --i) {
+      std::__destroy_shared<Initialize>(allocator, &(*p)[i - 1]);
+    }
+  } else if constexpr (is_same<Initialize, __default_initialize>::value) {
+    p->~T();
+  } else {
+    allocator_traits<A>::destroy(allocator, p);
+  }
+}
+template <class T, class A, class Initialize = __value_initialize>
+class __allocated_block : public __control_block {
   typedef allocator_traits<A> traits;
 
 public:
@@ -115,7 +162,7 @@ public:
         size_(0), capacity_(size) {
     try {
       for (; size_ < size; ++size_) {
-        traits::construct(allocator_, pointer_ + size_, args...);
+        std::__construct_shared(allocator_, get() + size_, args...);
       }
     } catch (...) {
       clear();
@@ -127,7 +174,7 @@ public:
       : allocator_(allocator), pointer_(traits::allocate(allocator_, 1)),
         size_(0), capacity_(1) {
     try {
-      traits::construct(allocator_, pointer_, std::forward<Args>(args)...);
+      traits::construct(allocator_, get(), std::forward<Args>(args)...);
       size_ = 1;
     } catch (...) {
       clear();
@@ -135,19 +182,24 @@ public:
     }
   }
   void dispose() noexcept override { clear(); }
-  T *get() const noexcept { return pointer_; }
+  T *get() const noexcept { return __address(pointer_); }
 
 private:
+  static T *__address(T *pointer) noexcept { return pointer; }
+  template <class Pointer>
+  static T *__address(const Pointer &pointer) noexcept {
+    return __address(pointer.operator->());
+  }
   void clear() noexcept {
     while (size_ > 0) {
       --size_;
-      traits::destroy(allocator_, pointer_ + size_);
+      std::__destroy_shared<Initialize>(allocator_, get() + size_);
     }
     traits::deallocate(allocator_, pointer_, capacity_);
   }
 
   A allocator_;
-  T *pointer_;
+  typename traits::pointer pointer_;
   size_t size_;
   size_t capacity_;
 };
@@ -169,7 +221,15 @@ template <class U, class T, size_t N>
 struct __shared_constructible<U, T[N], __void_t<U[N]>>
     : is_convertible<U (*)[N], T (*)[N]>::type {};
 
+// Whether a D can delete a P.
+template <class D, class P, class = void> struct __is_deleter : false_type {};
+template <class D, class P>
+struct __is_deleter<D, P, __void_t<decltype(declval<D &>()(declval<P &>()))>>
+    : is_move_constructible<D> {};
+
 template <class T> class shared_ptr {
+  template <class D, class P>
+  using __if_deleter = __enable_if_t<__is_deleter<D, P>::value>;
   template <class U>
   using __if_compatible = __enable_if_t<__shared_compatible<U, T>::value>;
   template <class U>
@@ -187,21 +247,23 @@ public:
       : pointer_(p), block_(__new_block(p, is_array<T>())) {
     __share_this(p);
   }
-  template <class U, class D, class = __if_constructible<U>>
+  template <class U, class D, class = __if_constructible<U>,
+            class = __if_deleter<D, U *>>
   shared_ptr(U *p, D deleter)
       : pointer_(p), block_(new __deleter_block<U *, D>(p, deleter)) {
     __share_this(p);
   }
-  template <class D>
+  template <class D, class = __if_deleter<D, nullptr_t>>
   shared_ptr(nullptr_t, D deleter)
       : pointer_(nullptr),
         block_(new __deleter_block<nullptr_t, D>(nullptr, deleter)) {}
-  template <class U, class D, class A, class = __if_constructible<U>>
+  template <class U, class D, class A, class = __if_constructible<U>,
+            class = __if_deleter<D, U *>>
   shared_ptr(U *p, D deleter, A)
       : pointer_(p), block_(new __deleter_block<U *, D>(p, deleter)) {
     __share_this(p);
   }
-  template <class D, class A>
+  template <class D, class A, class = __if_deleter<D, nullptr_t>>
   shared_ptr(nullptr_t, D deleter, A)
       : pointer_(nullptr),
         block_(new __deleter_block<nullptr_t, D>(nullptr, deleter)) {}
@@ -254,6 +316,7 @@ public:
   template <class U, class D,
             class = __enable_if_t<
                 __and_<__shared_compatible<U, T>,
+                       __or_<is_reference<D>, is_move_constructible<D>>,
                        is_convertible<typename unique_ptr<U, D>::pointer,
                                       element_type *>>::value>>
   shared_ptr(unique_ptr<U, D> &&other) : pointer_(nullptr), block_(nullptr) {
@@ -324,7 +387,7 @@ public:
     return *pointer_;
   }
   element_type *operator->() const noexcept { return pointer_; }
-  template <class E = element_type> E &operator[](ptrdiff_t i) const {
+  template <class E = element_type> E &operator[](ptrdiff_t i) const noexcept {
     return pointer_[i];
   }
   long use_count() const noexcept {
@@ -534,58 +597,93 @@ __enable_if_t<!is_array<T>::value, shared_ptr<T>> make_shared(Args &&...args) {
   return shared_ptr<T>(p);
 }
 #if __cplusplus >= 202002L
-template <class T, class... Args>
-shared_ptr<T> __make_shared_array(size_t size, const Args &...args) {
+template <class T, class Initialize = __value_initialize, class A,
+          class... Args>
+shared_ptr<T> __allocate_shared_array(const A &allocator, size_t size,
+                                      const Args &...args) {
   typedef remove_cv_t<remove_extent_t<T>> element;
-  __allocated_block<element, allocator<element>> *block =
-      new __allocated_block<element, allocator<element>>(allocator<element>(),
-                                                         size, args...);
+  typedef typename allocator_traits<A>::template rebind_alloc<element> rebound;
+  typedef __allocated_block<element, rebound, Initialize> block_type;
+  block_type *block = new block_type(rebound(allocator), size, args...);
   return shared_ptr<T>(true_type(), block->get(), block);
 }
 template <class T>
   requires is_unbounded_array_v<T>
 shared_ptr<T> make_shared(size_t size) {
-  return std::__make_shared_array<T>(size);
+  return std::__allocate_shared_array<T>(std::allocator<void>(), size);
 }
 template <class T>
   requires is_unbounded_array_v<T>
 shared_ptr<T> make_shared(size_t size, const remove_extent_t<T> &value) {
-  return std::__make_shared_array<T>(size, value);
+  return std::__allocate_shared_array<T>(std::allocator<void>(), size, value);
 }
 template <class T>
   requires is_bounded_array_v<T>
 shared_ptr<T> make_shared() {
-  return std::__make_shared_array<T>(extent_v<T>);
+  return std::__allocate_shared_array<T>(std::allocator<void>(), extent_v<T>);
 }
 template <class T>
   requires is_bounded_array_v<T>
 shared_ptr<T> make_shared(const remove_extent_t<T> &value) {
-  return std::__make_shared_array<T>(extent_v<T>, value);
+  return std::__allocate_shared_array<T>(std::allocator<void>(), extent_v<T>,
+                                         value);
+}
+template <class T, class A>
+  requires is_unbounded_array_v<T>
+shared_ptr<T> allocate_shared(const A &allocator, size_t size) {
+  return std::__allocate_shared_array<T>(allocator, size);
+}
+template <class T, class A>
+  requires is_unbounded_array_v<T>
+shared_ptr<T> allocate_shared(const A &allocator, size_t size,
+                              const remove_extent_t<T> &value) {
+  return std::__allocate_shared_array<T>(allocator, size, value);
+}
+template <class T, class A>
+  requires is_bounded_array_v<T>
+shared_ptr<T> allocate_shared(const A &allocator) {
+  return std::__allocate_shared_array<T>(allocator, extent_v<T>);
+}
+template <class T, class A>
+  requires is_bounded_array_v<T>
+shared_ptr<T> allocate_shared(const A &allocator,
+                              const remove_extent_t<T> &value) {
+  return std::__allocate_shared_array<T>(allocator, extent_v<T>, value);
+}
+template <class T, class A>
+  requires(!is_unbounded_array_v<T>)
+shared_ptr<T> allocate_shared_for_overwrite(const A &allocator) {
+  if constexpr (is_array_v<T>) {
+    return std::__allocate_shared_array<T, __default_initialize>(
+        allocator, extent_v<T>, __default_initialize());
+  } else {
+    typedef remove_cv_t<T> object;
+    typedef typename allocator_traits<A>::template rebind_alloc<object> rebound;
+    typedef __allocated_block<object, rebound, __default_initialize> block_type;
+    block_type *block =
+        new block_type(rebound(allocator), 1, __default_initialize());
+    return shared_ptr<T>(true_type(), block->get(), block);
+  }
+}
+template <class T, class A>
+  requires is_unbounded_array_v<T>
+shared_ptr<T> allocate_shared_for_overwrite(const A &allocator, size_t size) {
+  return std::__allocate_shared_array<T, __default_initialize>(
+      allocator, size, __default_initialize());
 }
 template <class T>
-  requires(!is_array_v<T>)
+  requires(!is_unbounded_array_v<T>)
 shared_ptr<T> make_shared_for_overwrite() {
-  return shared_ptr<T>(new remove_cv_t<T>);
+  if constexpr (is_array_v<T>) {
+    return std::allocate_shared_for_overwrite<T>(std::allocator<void>());
+  } else {
+    return shared_ptr<T>(new remove_cv_t<T>);
+  }
 }
 template <class T>
   requires is_unbounded_array_v<T>
 shared_ptr<T> make_shared_for_overwrite(size_t size) {
-  return shared_ptr<T>(new remove_cv_t<remove_extent_t<T>>[size]);
-}
-template <class T>
-  requires is_bounded_array_v<T>
-shared_ptr<T> make_shared_for_overwrite() {
-  return shared_ptr<T>(new remove_cv_t<remove_extent_t<T>>[extent_v<T>]);
-}
-template <class T, class A>
-  requires(!is_unbounded_array_v<T>)
-shared_ptr<T> allocate_shared_for_overwrite(const A &) {
-  return std::make_shared_for_overwrite<T>();
-}
-template <class T, class A>
-  requires is_unbounded_array_v<T>
-shared_ptr<T> allocate_shared_for_overwrite(const A &, size_t size) {
-  return std::make_shared_for_overwrite<T>(size);
+  return std::allocate_shared_for_overwrite<T>(std::allocator<void>(), size);
 }
 #endif
 

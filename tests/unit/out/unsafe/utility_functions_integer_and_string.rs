@@ -25,6 +25,7 @@ impl std___ptr_traits_ptr_to_int_ptr__int__false_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_wchar_t_ptr_ {
     base_: *const i32,
@@ -41,6 +42,7 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_wchar_t_ptr_ {
     base_: *mut i32,
@@ -730,8 +732,7 @@ pub unsafe fn strings_18() {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         libc::puts(
             (*temporary!(
-                __tmp_4 = (!0_u64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_4 = u64::format_into(!0_u64, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -1117,8 +1118,7 @@ pub unsafe fn to_wstring_21(
         temporary!(__tmp_19: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_19 = (value)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_19 = u32::format_into(value, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])

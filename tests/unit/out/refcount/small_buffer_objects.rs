@@ -855,7 +855,7 @@ fn main_0() -> i32 {
     object!(f, Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int__::constructor_1_1({ lambda! ( { let s : Value<Vec<i8> > = Rc::new(RefCell::new((  *s.borrow()    ).clone())) ;
 let n : Value<i32 > = Rc::new(RefCell::new( *n.borrow()  )) ;
 } , | __return: Ptr< Vec<i8> > , mut k : i32 , | { (*n.borrow_mut()) += k ;
-__return .write ( { temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s =  { ( *s.borrow()  ).clone() } ; __s.append_chars(( *temporary!(__tmp_18 = Rc::new(RefCell::new(({  *n.borrow()   }).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()  ).chars()); __s} } ) ;
+__return .write ( { temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s =  { ( *s.borrow()  ).clone() } ; __s.append_chars(( *temporary!(__tmp_18 = Rc::new(RefCell::new(i32::format_into( {  *n.borrow()   } , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref()  ).chars()); __s} } ) ;
 return ;
 ;
 } )  }));

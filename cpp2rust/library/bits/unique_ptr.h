@@ -131,6 +131,12 @@ template <class P, class D> struct __unique_ptr_data<P, D, true> {
   }
 };
 
+#if _GLIBCXX_USE_DEPRECATED
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+template <class T> class auto_ptr;
+#endif
+
 template <class T, class D = default_delete<T>> class unique_ptr {
 public:
   typedef typename __deleter_pointer<T, D>::type pointer;
@@ -162,6 +168,12 @@ public:
                                 is_convertible<E, D>>>::value>>
   unique_ptr(unique_ptr<U, E> &&other) noexcept
       : data_(other.release(), other.data_, true_type()) {}
+#if _GLIBCXX_USE_DEPRECATED
+  template <class U,
+            class = __enable_if_t<__and_<is_convertible<U *, T *>,
+                                         is_same<D, default_delete<T>>>::value>>
+  unique_ptr(auto_ptr<U> &&other) noexcept : data_(other.release()) {}
+#endif
   unique_ptr(const unique_ptr &) = delete;
   ~unique_ptr() {
     if (data_.pointer_ != nullptr) {
@@ -211,6 +223,10 @@ private:
 
   __unique_ptr_data<pointer, D> data_;
 };
+
+#if _GLIBCXX_USE_DEPRECATED
+#pragma GCC diagnostic pop
+#endif
 
 template <class T, class D> class unique_ptr<T[], D> {
   // Whether a U can be converted to the pointer.
@@ -362,7 +378,45 @@ template <class T, class D, class U, class E>
 bool operator>=(const unique_ptr<T, D> &a, const unique_ptr<U, E> &b) {
   return !(a < b);
 }
+template <class T, class D>
+bool operator<(const unique_ptr<T, D> &p, nullptr_t) {
+  return less<typename unique_ptr<T, D>::pointer>()(p.get(), nullptr);
+}
+template <class T, class D>
+bool operator<(nullptr_t, const unique_ptr<T, D> &p) {
+  return less<typename unique_ptr<T, D>::pointer>()(nullptr, p.get());
+}
+template <class T, class D>
+bool operator>(const unique_ptr<T, D> &p, nullptr_t) {
+  return less<typename unique_ptr<T, D>::pointer>()(nullptr, p.get());
+}
+template <class T, class D>
+bool operator>(nullptr_t, const unique_ptr<T, D> &p) {
+  return less<typename unique_ptr<T, D>::pointer>()(p.get(), nullptr);
+}
+template <class T, class D>
+bool operator<=(const unique_ptr<T, D> &p, nullptr_t) {
+  return !less<typename unique_ptr<T, D>::pointer>()(nullptr, p.get());
+}
+template <class T, class D>
+bool operator<=(nullptr_t, const unique_ptr<T, D> &p) {
+  return !less<typename unique_ptr<T, D>::pointer>()(p.get(), nullptr);
+}
+template <class T, class D>
+bool operator>=(const unique_ptr<T, D> &p, nullptr_t) {
+  return !less<typename unique_ptr<T, D>::pointer>()(p.get(), nullptr);
+}
+template <class T, class D>
+bool operator>=(nullptr_t, const unique_ptr<T, D> &p) {
+  return !less<typename unique_ptr<T, D>::pointer>()(nullptr, p.get());
+}
 #if __cplusplus >= 202002L
+template <class T, class D>
+  requires three_way_comparable<typename unique_ptr<T, D>::pointer>
+compare_three_way_result_t<typename unique_ptr<T, D>::pointer>
+operator<=>(const unique_ptr<T, D> &p, nullptr_t) {
+  return p.get() <=> static_cast<typename unique_ptr<T, D>::pointer>(nullptr);
+}
 template <class T, class D, class U, class E>
   requires three_way_comparable_with<typename unique_ptr<T, D>::pointer,
                                      typename unique_ptr<U, E>::pointer>
@@ -373,11 +427,21 @@ operator<=>(const unique_ptr<T, D> &a, const unique_ptr<U, E> &b) {
 }
 #endif
 
-template <class T, class D> struct hash<unique_ptr<T, D>> {
-  size_t operator()(const unique_ptr<T, D> &p) const {
-    return hash<typename unique_ptr<T, D>::pointer>()(p.get());
+template <class T, class D, class P = typename unique_ptr<T, D>::pointer,
+          bool = __poison_hash<P>::__enable_hash_call>
+struct __unique_ptr_hash {
+private:
+  __unique_ptr_hash(__unique_ptr_hash &&);
+  ~__unique_ptr_hash();
+};
+template <class T, class D, class P> struct __unique_ptr_hash<T, D, P, true> {
+  size_t operator()(const unique_ptr<T, D> &p) const
+      noexcept(noexcept(hash<P>()(p.get()))) {
+    return hash<P>()(p.get());
   }
 };
+template <class T, class D>
+struct hash<unique_ptr<T, D>> : __unique_ptr_hash<T, D> {};
 
 #if __cplusplus >= 201402L
 template <class T, class... Args>
@@ -407,8 +471,9 @@ __enable_if_t<extent<T>::value != 0>
 make_unique_for_overwrite(Args &&...) = delete;
 
 template <class C, class R, class T, class D>
-  requires requires(basic_ostream<C, R> &os,
-                    const typename unique_ptr<T, D>::pointer &p) { os << p; }
+  requires requires(basic_ostream<C, R> &os, const unique_ptr<T, D> &p) {
+    os << p.get();
+  }
 basic_ostream<C, R> &operator<<(basic_ostream<C, R> &os,
                                 const unique_ptr<T, D> &p) {
   os << p.get();

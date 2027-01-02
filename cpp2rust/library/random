@@ -15,12 +15,13 @@
 #include <initializer_list>
 #include <iosfwd>
 #include <limits>
+#include <numeric>
 #include <string>
 #include <type_traits>
 #include <vector>
 
 // Not a system header, even if one includes it.
-# 24 "random"
+# 25 "random"
 namespace std {
 // [rand.util.seedseq]
 class seed_seq {
@@ -1327,10 +1328,10 @@ public:
   Real n() const { return param_.n(); }
   param_type param() const { return param_; }
   void param(const param_type &param) {
- typedef typename gamma_distribution<Real>::param_type gamma_param;
- param_ = param;
- gamma_.param(gamma_param(param.n() / Real(2)));
- }
+    typedef typename gamma_distribution<Real>::param_type gamma_param;
+    param_ = param;
+    gamma_.param(gamma_param(param.n() / Real(2)));
+  }
   Real min() const { return Real(0); }
   Real max() const { return numeric_limits<Real>::max(); }
   template <class Generator> Real operator()(Generator &g) {
@@ -2086,8 +2087,8 @@ public:
   explicit negative_binomial_distribution(Int k, double p = 0.5)
       : negative_binomial_distribution(param_type(k, p)) {}
   explicit negative_binomial_distribution(const param_type &param)
-      : param_(param), gamma_(static_cast<double>(param.k()),
-                              (1.0 - param.p()) / param.p()) {}
+      : param_(param),
+        gamma_(static_cast<double>(param.k()), (1.0 - param.p()) / param.p()) {}
   void reset() { gamma_.reset(); }
   Int k() const { return param_.k(); }
   double p() const { return param_.p(); }

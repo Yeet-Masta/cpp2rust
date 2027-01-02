@@ -13,14 +13,7 @@ pub trait Animal {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    TriviallyDestructible,
-    CopyAssignable,
-    MoveAssignable,
+    Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 #[byte_size(8)]
 pub struct Dog {}
@@ -31,14 +24,7 @@ impl Dog {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    TriviallyDestructible,
-    CopyAssignable,
-    MoveAssignable,
+    Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
 #[byte_size(8)]
 pub struct Cat {}

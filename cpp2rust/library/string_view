@@ -7,6 +7,9 @@
 #ifndef _GLIBCXX_STRING_VIEW
 #define _GLIBCXX_STRING_VIEW 1
 
+#define __glibcxx_want_constexpr_char_traits
+#define __glibcxx_want_freestanding_string_view
+
 #define __glibcxx_want_constexpr_string_view
 #define __glibcxx_want_starts_ends_with
 #define __glibcxx_want_string_view
@@ -28,7 +31,7 @@
 #endif
 
 // Not a system header, even if one includes it.
-# 32 "string_view"
+# 35 "string_view"
 namespace std {
 // Those that std::basic_string calls.
 constexpr size_t __sv_check(size_t size, size_t pos, const char *) {
@@ -484,7 +487,12 @@ constexpr bool operator>=(__type_identity_t<basic_string_view<C, T>> a,
 template <class C, class T>
 basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,
                                 basic_string_view<C, T> chars) {
-  return out << basic_string<C, T>(chars.data(), chars.size());
+  if constexpr (is_same<T, char_traits<char>>::value) {
+    return out << basic_string<C, T>(chars.data(), chars.size());
+  } else {
+    return __ostream_insert(out, chars.data(),
+                            static_cast<streamsize>(chars.size()));
+  }
 }
 
 typedef basic_string_view<char> string_view;

@@ -1034,7 +1034,7 @@ pub struct std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_22).write(anon_22 { none_ : (0 as libc::c_char) } ); (&raw mut (*this).has_value_).write(false ); } }
-impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_22 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_22 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_22));
 } }
 impl std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int____false_ {

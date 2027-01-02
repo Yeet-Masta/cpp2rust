@@ -6,8 +6,12 @@
 #ifndef CPP2RUST_LIBRARY_ANY
 #define CPP2RUST_LIBRARY_ANY
 
+#define __glibcxx_want_any
+#include <bits/version.h>
+
 #if __cplusplus >= 201703L
 #include <initializer_list>
+#include <new>
 #include <type_traits>
 #include <typeinfo>
 #include <utility>
@@ -19,7 +23,7 @@ namespace std _GLIBCXX_VISIBILITY(default) {
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 23 "any"
+# 27 "any"
 namespace std {
 class bad_any_cast : public bad_cast {
 public:
@@ -27,10 +31,17 @@ public:
 };
 
 struct __any_construct {};
+// Its address stands for the type, also without the types at run time.
+template <class T> struct __any_tag {
+  static constexpr char value = 0;
+};
 struct __any_value {
   virtual ~__any_value() {}
   virtual __any_value *clone() const = 0;
+  virtual const char *tag() const noexcept = 0;
+#if __cpp_rtti
   virtual const type_info &type() const noexcept = 0;
+#endif
 };
 template <class T> struct __any_holder : __any_value {
   template <class... Args>
@@ -39,7 +50,10 @@ template <class T> struct __any_holder : __any_value {
   __any_value *clone() const override {
     return new __any_holder(__any_construct(), value);
   }
+  const char *tag() const noexcept override { return &__any_tag<T>::value; }
+#if __cpp_rtti
   const type_info &type() const noexcept override { return typeid(T); }
+#endif
   T value;
 };
 template <class T> struct __is_in_place : false_type {};
@@ -119,13 +133,19 @@ public:
     other.value_ = value;
   }
   bool has_value() const noexcept { return value_ != nullptr; }
+#if __cpp_rtti
   const type_info &type() const noexcept {
     return value_ == nullptr ? typeid(void) : value_->type();
   }
+#endif
 
   template <class T> T *__get() const noexcept {
-    __any_holder<T> *holder = dynamic_cast<__any_holder<T> *>(value_);
-    return holder == nullptr ? nullptr : &holder->value;
+    if constexpr (is_object_v<T> && is_copy_constructible_v<T>) {
+      if (value_ != nullptr && value_->tag() == &__any_tag<T>::value) {
+        return std::addressof(static_cast<__any_holder<T> *>(value_)->value);
+      }
+    }
+    return nullptr;
   }
 
 private:

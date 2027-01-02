@@ -6,11 +6,14 @@
 #ifndef CPP2RUST_LIBRARY_SCOPED_ALLOCATOR
 #define CPP2RUST_LIBRARY_SCOPED_ALLOCATOR
 
+#define __glibcxx_want_allocator_traits_is_always_equal
 #include <bits/cpp2rust_allocator.h>
+#include <bits/version.h>
+#include <limits>
 #include <utility>
 
 // Not a system header, even if one includes it.
-# 14 "scoped_allocator"
+# 17 "scoped_allocator"
 namespace std {
 template <class Outer, class... Inner> class scoped_allocator_adaptor;
 

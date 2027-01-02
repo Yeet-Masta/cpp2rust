@@ -6,11 +6,19 @@
 #ifndef CPP2RUST_LIBRARY_UNORDERED_MAP
 #define CPP2RUST_LIBRARY_UNORDERED_MAP
 
+#define __glibcxx_want_allocator_traits_is_always_equal
+#define __glibcxx_want_erase_if
+#define __glibcxx_want_generic_unordered_lookup
+#define __glibcxx_want_node_extract
+#define __glibcxx_want_nonmember_container_access
+#define __glibcxx_want_tuple_like
+#define __glibcxx_want_unordered_map_try_emplace
 #include <bits/cpp2rust_hash_table.h>
 #include <bits/functexcept.h>
+#include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 14 "unordered_map"
+# 22 "unordered_map"
 namespace std {
 template <class Key, class T, class Hash = hash<Key>,
           class Equal = equal_to<Key>,
@@ -30,6 +38,7 @@ public:
   unordered_map() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(unordered_map &other) noexcept { Base::swap(other); }
 
   T &operator[](const Key &key) {
     size_t code = this->hash_(key);
@@ -121,6 +130,27 @@ public:
                        code),
         true);
   }
+  // The hints aren't needed.
+  template <class... Args>
+  typename Base::iterator try_emplace(typename Base::const_iterator,
+                                      const Key &key, Args &&...args) {
+    return try_emplace(key, std::forward<Args>(args)...).first;
+  }
+  template <class... Args>
+  typename Base::iterator try_emplace(typename Base::const_iterator, Key &&key,
+                                      Args &&...args) {
+    return try_emplace(std::move(key), std::forward<Args>(args)...).first;
+  }
+  template <class U>
+  typename Base::iterator insert_or_assign(typename Base::const_iterator,
+                                           const Key &key, U &&value) {
+    return insert_or_assign(key, std::forward<U>(value)).first;
+  }
+  template <class U>
+  typename Base::iterator insert_or_assign(typename Base::const_iterator,
+                                           Key &&key, U &&value) {
+    return insert_or_assign(std::move(key), std::forward<U>(value)).first;
+  }
 };
 
 template <class K, class T, class H, class E, class A>
@@ -163,6 +193,7 @@ public:
   unordered_multimap() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(unordered_multimap &other) noexcept { Base::swap(other); }
 };
 
 template <class K, class T, class H, class E, class A>

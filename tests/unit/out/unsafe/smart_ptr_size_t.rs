@@ -631,6 +631,14 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_unsigned_long_ {
+    __empty: EmptyObject,
+}
 impl CopyAssignable for std_shared_ptr_unsigned_long_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_unsigned_long_::copy_assign is never defined")

@@ -224,3 +224,27 @@ fn f49(a0: i32, a1: libcc2rs::PartialOrdering) -> bool {
 fn f50(a0: i32, a1: libcc2rs::PartialOrdering) -> bool {
     libcc2rs::is_lteq(a1)
 }
+
+fn f51(a0: i32, a1: libcc2rs::StrongOrdering) -> libcc2rs::StrongOrdering {
+    a1.reverse()
+}
+
+fn f52(a0: i32, a1: libcc2rs::WeakOrdering) -> libcc2rs::WeakOrdering {
+    a1.reverse()
+}
+
+fn f53(a0: i32, a1: libcc2rs::PartialOrdering) -> libcc2rs::PartialOrdering {
+    a1.reverse()
+}
+
+fn f54(a0: libcc2rs::StrongOrdering, a1: i32) -> libcc2rs::StrongOrdering {
+    a0
+}
+
+fn f55(a0: libcc2rs::WeakOrdering, a1: i32) -> libcc2rs::WeakOrdering {
+    a0
+}
+
+fn f56(a0: libcc2rs::PartialOrdering, a1: i32) -> libcc2rs::PartialOrdering {
+    a0
+}

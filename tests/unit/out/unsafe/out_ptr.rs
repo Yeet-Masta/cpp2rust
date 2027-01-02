@@ -184,31 +184,37 @@ pub unsafe fn __cpp2rust_element_4(
         as *mut std___cpp2rust_tuple_elements_0___lambda_at_out_ptr_cpp_26_21__refref_;
     return LvalueRef::bind((*elements).element);
 }
+pub static mut __cpp2rust_tuple_dangles_5: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_tuple_6: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub static mut __cpp2rust_is_tuple_7: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_convert_tag {
+    __empty: EmptyObject,
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_tuple__ {
     __empty: EmptyObject,
 }
 impl std_tuple__ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        _ = <Self as Default>::default();
-    }
-    pub unsafe fn swap(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
+    pub unsafe fn swap_4(this: LvalueRef<Self>, _a0: LvalueRef<std_tuple__>) {
         let this = this.as_ptr() as *mut std_tuple__;
         let _a0 = _a0.as_ptr() as *mut std_tuple__;
     }
-}
-impl Default for std_tuple__ {
-    fn default() -> Self {
-        unsafe {
-            std_tuple__ {
-                __empty: EmptyObject::new(),
-            }
-        }
+    pub unsafe fn swap_5(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<std_tuple__>>) {
+        let this = this.as_ptr() as *const std_tuple__;
+        let _a0 = _a0.as_ptr() as *const std_tuple__;
     }
 }
 impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
@@ -220,6 +226,14 @@ impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
             RvalueRef::bind(values),
         );
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple__lambda_at_out_ptr_cpp_26_21__refref__unusable {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -241,7 +255,7 @@ impl std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
         );
     }
 }
-pub unsafe fn get_5(
+pub unsafe fn get_8(
     t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
 ) -> LvalueRef<FnPtr<fn(*mut i32)>> {
     let t = t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_;
@@ -250,7 +264,7 @@ pub unsafe fn get_5(
             as *mut FnPtr<fn(*mut i32)>,
     );
 }
-pub unsafe fn __cpp2rust_apply_6(
+pub unsafe fn __cpp2rust_apply_9(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple__>,
     mut _a2: std___cpp2rust_indices__,
@@ -260,7 +274,7 @@ pub unsafe fn __cpp2rust_apply_6(
     __invoke_1(RvalueRef::bind(f));
     return;
 }
-pub unsafe fn __cpp2rust_apply_7(
+pub unsafe fn __cpp2rust_apply_10(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple__>,
     mut _a2: std___cpp2rust_indices__,
@@ -270,7 +284,7 @@ pub unsafe fn __cpp2rust_apply_7(
     __invoke_2(RvalueRef::bind(f));
     return;
 }
-pub unsafe fn __cpp2rust_apply_8(
+pub unsafe fn __cpp2rust_apply_11(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
     mut _a2: std___cpp2rust_indices_0_,
@@ -279,37 +293,37 @@ pub unsafe fn __cpp2rust_apply_8(
     let t = t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_;
     __invoke_3(
         RvalueRef::bind(f),
-        LvalueRef::bind((get_5(LvalueRef::bind(t))).as_ptr() as *mut FnPtr<fn(*mut i32)>),
+        LvalueRef::bind((get_8(LvalueRef::bind(t))).as_ptr() as *mut FnPtr<fn(*mut i32)>),
     );
     return;
 }
-pub unsafe fn apply_9(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
+pub unsafe fn apply_12(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
     let f = f.as_ptr() as *mut FnPtr<Generic>;
     let t = t.as_ptr() as *mut std_tuple__;
-    __cpp2rust_apply_6(
+    __cpp2rust_apply_9(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
         <std___cpp2rust_indices__>::default(),
     );
     return;
 }
-pub unsafe fn apply_10(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
+pub unsafe fn apply_13(f: RvalueRef<FnPtr<Generic>>, t: LvalueRef<std_tuple__>) {
     let f = f.as_ptr() as *mut FnPtr<Generic>;
     let t = t.as_ptr() as *mut std_tuple__;
-    __cpp2rust_apply_7(
+    __cpp2rust_apply_10(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
         <std___cpp2rust_indices__>::default(),
     );
     return;
 }
-pub unsafe fn apply_11(
+pub unsafe fn apply_14(
     f: RvalueRef<FnPtr<Generic>>,
     t: LvalueRef<std_tuple__lambda_at_out_ptr_cpp_26_21__refref_>,
 ) {
     let f = f.as_ptr() as *mut FnPtr<Generic>;
     let t = t.as_ptr() as *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_;
-    __cpp2rust_apply_8(
+    __cpp2rust_apply_11(
         RvalueRef::bind(f),
         LvalueRef::bind(t),
         <std___cpp2rust_indices_0_>::default(),
@@ -832,7 +846,7 @@ impl std___deleter_block_int_ptr___lambda_at_out_ptr_cpp_26_21__ {
         return if std_type_info::operator_eq(
             LvalueRef::bind(&raw const (*type_)),
             LvalueRef::bind(
-                (type_info_of_12(c"Z4mainE3$_0".as_ptr())).as_ptr() as *const std_type_info
+                (type_info_of_15(c"Z4mainE3$_0".as_ptr())).as_ptr() as *const std_type_info
             ),
         ) {
             (&mut (*this).deleter_) as *mut _ as *mut ::libc::c_void
@@ -921,13 +935,13 @@ impl Destructible for std_out_ptr_t_std_unique_ptr_int__std_default_delete_int__
                                     let _smart: *mut std_unique_ptr_int__std_default_delete_int__ =
                                         (*this_).smart_;
                                     let _pointer: *mut i32 = (*this_).pointer_;
-                                    __store_pointer_13(LvalueRef::bind(_smart), _pointer)
+                                    __store_pointer_16(LvalueRef::bind(_smart), _pointer)
                                 };
                             }
                         )
                     );
                     let _t: *mut std_tuple__ = &mut (*this).args_;
-                    apply_9(RvalueRef::bind(&mut __tmp_2), LvalueRef::bind(_t))
+                    apply_12(RvalueRef::bind(&mut __tmp_2), LvalueRef::bind(_t))
                 }
             };
         }
@@ -983,7 +997,7 @@ impl Destructible
                                 {
                                     let _smart: *mut std_shared_ptr_int_ = (*this_).smart_;
                                     let _pointer: *mut i32 = (*this_).pointer_;
-                                    __store_pointer_14(
+                                    __store_pointer_17(
                                         LvalueRef::bind(_smart),
                                         _pointer,
                                         LvalueRef::bind(args),
@@ -994,13 +1008,13 @@ impl Destructible
                     );
                     let _t: *mut std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ =
                         &mut (*this).args_;
-                    apply_11(RvalueRef::bind(&mut __tmp_3), LvalueRef::bind(_t))
+                    apply_14(RvalueRef::bind(&mut __tmp_3), LvalueRef::bind(_t))
                 }
             };
         }
     }
 }
-pub unsafe fn __store_pointer_13(
+pub unsafe fn __store_pointer_16(
     smart: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     mut pointer: *mut i32,
 ) {
@@ -1012,7 +1026,7 @@ pub unsafe fn __store_pointer_13(
         );
     }
 }
-pub unsafe fn __store_pointer_14(
+pub unsafe fn __store_pointer_17(
     smart: LvalueRef<std_shared_ptr_int_>,
     mut pointer: *mut i32,
     args: LvalueRef<FnPtr<fn(*mut i32)>>,
@@ -1074,19 +1088,19 @@ impl Destructible for std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int
                                     let _smart: *mut std_unique_ptr_int__std_default_delete_int__ =
                                         (*this_).smart_;
                                     let _pointer: *mut i32 = (*this_).pointer_;
-                                    __store_pointer_13(LvalueRef::bind(_smart), _pointer)
+                                    __store_pointer_16(LvalueRef::bind(_smart), _pointer)
                                 };
                             }
                         )
                     );
                     let _t: *mut std_tuple__ = &mut (*this).args_;
-                    apply_10(RvalueRef::bind(&mut __tmp_4), LvalueRef::bind(_t))
+                    apply_13(RvalueRef::bind(&mut __tmp_4), LvalueRef::bind(_t))
                 }
             };
         }
     }
 }
-pub unsafe fn out_ptr_15(
+pub unsafe fn out_ptr_18(
     __return: *mut std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_,
     smart: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) {
@@ -1097,7 +1111,7 @@ pub unsafe fn out_ptr_15(
     );
     return;
 }
-pub unsafe fn out_ptr_16(
+pub unsafe fn out_ptr_19(
     __return: *mut std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_,
     smart: LvalueRef<std_shared_ptr_int_>,
     args: RvalueRef<FnPtr<fn(*mut i32)>>,
@@ -1107,7 +1121,7 @@ pub unsafe fn out_ptr_16(
     std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::constructor_1(__return, LvalueRef::bind(smart ), RvalueRef::bind(args )) ;
     return;
 }
-pub unsafe fn inout_ptr_17(
+pub unsafe fn inout_ptr_20(
     __return: *mut std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_,
     smart: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) {
@@ -1118,11 +1132,11 @@ pub unsafe fn inout_ptr_17(
     );
     return;
 }
-pub unsafe fn open_18(mut out: *mut *mut i32, mut v: i32) -> i32 {
+pub unsafe fn open_21(mut out: *mut *mut i32, mut v: i32) -> i32 {
     (*out) = Box::leak(Box::new(v)) as *mut i32;
     return 0;
 }
-pub unsafe fn change_19(mut p: *mut *mut i32) -> i32 {
+pub unsafe fn change_22(mut p: *mut *mut i32) -> i32 {
     {
         let __p = *p;
         if !__p.is_null() {
@@ -1145,12 +1159,12 @@ unsafe fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_5: std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ = ZeroInitialization::zero_init());
-        open_18(
+        open_21(
             std_out_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32(
                 LvalueRef::bind(
                     &(*(temporary!(
                         __tmp_5,
-                        out_ptr_15(&raw mut __tmp_5, LvalueRef::bind(&mut u),)
+                        out_ptr_18(&raw mut __tmp_5, LvalueRef::bind(&mut u),)
                     ))),
                 ),
             ),
@@ -1166,12 +1180,12 @@ unsafe fn main_0() -> i32 {
     );
     {
         temporary!(__tmp_6: std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_ = ZeroInitialization::zero_init());
-        change_19(
+        change_22(
             std_inout_ptr_t_std_unique_ptr_int__std_default_delete_int____int_ptr_::to_pmutpmuti32(
                 LvalueRef::bind(
                     &(*(temporary!(
                         __tmp_6,
-                        inout_ptr_17(&raw mut __tmp_6, LvalueRef::bind(&mut u),)
+                        inout_ptr_20(&raw mut __tmp_6, LvalueRef::bind(&mut u),)
                     ))),
                 ),
             ),
@@ -1189,10 +1203,10 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_8: FnPtr<fn(*mut i32 ,)> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_ = ZeroInitialization::zero_init());
-        open_18 ( std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(& ( * (temporary!(__tmp_7,   { temporary!(__tmp_8 = FnPtr::<fn(*mut i32 ,)>::new ( | mut p : *mut i32 , | { unsafe { libc::puts( c"del" .as_ptr()  ) ;
+        open_21 ( std_out_ptr_t_std_shared_ptr_int___int_ptr___lambda_at_out_ptr_cpp_26_21__refref_::to_pmutpmuti32 ( LvalueRef::bind(& ( * (temporary!(__tmp_7,   { temporary!(__tmp_8 = FnPtr::<fn(*mut i32 ,)>::new ( | mut p : *mut i32 , | { unsafe { libc::puts( c"del" .as_ptr()  ) ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
-} } ) ); out_ptr_16 ( &raw mut __tmp_7 , LvalueRef ::bind ( & mut s ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) }   ) ) ) ) , ) , 5 , )
+} } ) ); out_ptr_19 ( &raw mut __tmp_7 , LvalueRef ::bind ( & mut s ) , RvalueRef ::bind ( & mut __tmp_8 ) , ) }   ) ) ) ) , ) , 5 , )
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
@@ -1201,12 +1215,12 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
     );
     0
 }
-pub unsafe fn type_info_of_12(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_15(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_20 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_21);
+        let mut node: *mut Node_23 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_24);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1220,26 +1234,26 @@ pub unsafe fn type_info_of_12(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_21)) = {
-        let __p: *mut Node_20 = Box::leak(Box::new(<Node_20>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_24)) = {
+        let __p: *mut Node_23 = Box::leak(Box::new(<Node_23>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_21));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_24));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_21))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_24))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_20 {
+pub struct Node_23 {
     pub info: std_type_info,
-    pub next: *mut Node_20,
+    pub next: *mut Node_23,
 }
-static mut first_21: std::cell::LazyCell<*mut Node_20> =
+static mut first_24: std::cell::LazyCell<*mut Node_23> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;
@@ -1253,20 +1267,6 @@ impl MoveAssignable for std_shared_ptr_int_ {
         unreachable!("std_shared_ptr_int_::move_assign is never defined")
     }
 }
-impl CopyAssignable for std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
-    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_tuple__lambda_at_out_ptr_cpp_26_21__refref_::copy_assign is never defined"
-        )
-    }
-}
-impl MoveAssignable for std_tuple__lambda_at_out_ptr_cpp_26_21__refref_ {
-    unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        unreachable!(
-            "std_tuple__lambda_at_out_ptr_cpp_26_21__refref_::move_assign is never defined"
-        )
-    }
-}
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
@@ -1274,4 +1274,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_tuple_dangles_5);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_tuple_6);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_tuple_7);
 }

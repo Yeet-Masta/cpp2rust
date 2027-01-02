@@ -17,16 +17,6 @@ pub static mut __is_ratio_v_2: std::cell::LazyCell<bool> =
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std_hash_std_basic_string_char__ {
-    __empty: EmptyObject,
-}
-pub static mut in_place_index_3: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char_ptr_ {
     base_: *const libc::c_char,
@@ -135,6 +125,8 @@ impl IteratorTraits for std_reverse_iterator_char32_t_ptr_ {
     type Reference = LvalueRef<u32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+pub static mut in_place_index_3: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

@@ -531,14 +531,7 @@ pub unsafe fn __rethrow_nested_5(object: LvalueRef<Const<std_exception>>, mut _a
                 as *const std_nested_exception
         }
     };
-    if {
-        temporary!(__tmp_0: ExceptionPtr = ZeroInitialization::zero_init());
-        (!((nested).is_null()))
-            && (!(*temporary!(
-                __tmp_0 = std_nested_exception::nested_ptr(LvalueRef::bind(&raw const (*nested)),)
-            ))
-            .is_null())
-    } {
+    if !((nested).is_null()) {
         std_nested_exception::rethrow_nested(LvalueRef::bind(&raw const (*nested)));
     }
 }
@@ -1243,17 +1236,17 @@ pub unsafe fn make_unique_8(
     args: *const [libc::c_char; 6],
 ) {
     {
-        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return, {
             let __p: *mut Resource = Box::leak(Box::new(<Resource>::zero_init()));
             Resource::constructor_1(
                 __p,
                 ParameterObject::bind(temporary!(
-                    __tmp_1 = {
-                        let mut __tmp_2 = { (*args).as_ptr() };
+                    __tmp_0 = {
+                        let mut __tmp_1 = { (*args).as_ptr() };
                         std::slice::from_raw_parts(
-                            __tmp_2,
-                            (0..).take_while(|&i| *(__tmp_2).add(i) != 0).count() + 1,
+                            __tmp_1,
+                            (0..).take_while(|&i| *(__tmp_1).add(i) != 0).count() + 1,
                         )
                         .to_vec()
                     }
@@ -1300,7 +1293,7 @@ pub unsafe fn open_10(name: LvalueRef<Const<Vec<libc::c_char>>>) {
     let name = name.as_ptr() as *const Vec<libc::c_char>;
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         {
-            temporary!(__tmp_3: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_runtime_error =
@@ -1308,7 +1301,7 @@ pub unsafe fn open_10(name: LvalueRef<Const<Vec<libc::c_char>>>) {
                     std_runtime_error::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_3 = {
+                            __tmp_2 = {
                                 let mut __s = ::std::slice::from_raw_parts(
                                     c"cannot open ".as_ptr(),
                                     libc::strlen(c"cannot open ".as_ptr()),
@@ -1335,13 +1328,13 @@ pub unsafe fn open_10(name: LvalueRef<Const<Vec<libc::c_char>>>) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             {
-                temporary!(__tmp_4: std_logic_error = ZeroInitialization::zero_init());
+                temporary!(__tmp_3: std_logic_error = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_4,
-                        std_logic_error::constructor_2(&raw mut __tmp_4, c"open failed".as_ptr())
+                        __tmp_3,
+                        std_logic_error::constructor_2(&raw mut __tmp_3, c"open failed".as_ptr())
                     );
-                    throw_with_nested_3(RvalueRef::bind(&mut __tmp_4))
+                    throw_with_nested_3(RvalueRef::bind(&mut __tmp_3))
                 }
             };
         }
@@ -1428,11 +1421,11 @@ pub struct Holder {
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
         {
-            temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
             Resource::constructor_1(
                 &raw mut (*this).a,
                 ParameterObject::bind(temporary!(
-                    __tmp_5 = std::slice::from_raw_parts(
+                    __tmp_4 = std::slice::from_raw_parts(
                         c"a".as_ptr(),
                         (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1
                     )
@@ -1447,7 +1440,7 @@ impl Holder {
             }
         });
         {
-            temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
                 &raw mut (*this).b,
                 {
@@ -1455,7 +1448,7 @@ impl Holder {
                     Resource::constructor_1(
                         __p,
                         ParameterObject::bind(temporary!(
-                            __tmp_6 = std::slice::from_raw_parts(
+                            __tmp_5 = std::slice::from_raw_parts(
                                 c"b".as_ptr(),
                                 (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                             )
@@ -1566,19 +1559,18 @@ pub unsafe fn checked_div_13(mut a: f64, mut b: f64) -> f64 {
 }
 pub unsafe fn depth_14(mut n: i32) -> i32 {
     object!(r, Resource, |r| {
-        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Resource::constructor_1(
             r,
             ParameterObject::bind(temporary!(
-                __tmp_7 = {
+                __tmp_6 = {
                     let mut __s =
                         ::std::slice::from_raw_parts(c"r".as_ptr(), libc::strlen(c"r".as_ptr()))
                             .to_vec();
                     __s.extend_from_slice(
                         &(*temporary!(
-                            __tmp_8 = (n)
-                                .format_into(&mut std::fmt::NumBuffer::new())
+                            __tmp_7 = i32::format_into(n, &mut std::fmt::NumBuffer::new())
                                 .bytes()
                                 .map(|__b| __b as libc::c_char)
                                 .chain([0])
@@ -1630,10 +1622,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St9exception"], || unsafe {
         {
-            temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_9 = std::slice::from_raw_parts(
+                    __tmp_8 = std::slice::from_raw_parts(
                         c"file".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"file".as_ptr()).add(i) != 0)
@@ -1642,7 +1634,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                open_10(LvalueRef::bind(&mut __tmp_9))
+                open_10(LvalueRef::bind(&mut __tmp_8))
             }
         };
         ::libcc2rs::Flow::Next
@@ -1660,10 +1652,10 @@ unsafe fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["5Plain"], || unsafe {
         {
-            temporary!(__tmp_10: Plain = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: Plain = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_10 = Plain { code: 1 });
-                throw_with_nested_4(RvalueRef::bind(&mut __tmp_10))
+                temporary!(__tmp_9 = Plain { code: 1 });
+                throw_with_nested_4(RvalueRef::bind(&mut __tmp_9))
             }
         };
         ::libcc2rs::Flow::Next
@@ -1758,27 +1750,32 @@ unsafe fn main_0() -> i32 {
         _ => unreachable!(),
     };
     let mut a: ExceptionPtr = {
-        temporary!(__tmp_11: std_runtime_error = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: std_runtime_error = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_11,
-                std_runtime_error::constructor_2(&raw mut __tmp_11, c"x".as_ptr())
+                __tmp_10,
+                std_runtime_error::constructor_2(&raw mut __tmp_10, c"x".as_ptr())
             );
-            make_exception_ptr_16(ParameterObject::bind(&mut __tmp_11))
+            make_exception_ptr_16(ParameterObject::bind(&mut __tmp_10))
         }
     };
     let _dtor_a = DestroyGuard::new(&raw mut a);
     let mut b: ExceptionPtr = a.clone();
     let _dtor_b = DestroyGuard::new(&raw mut b);
     {
-        temporary!(__tmp_12: ExceptionPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: ExceptionPtr = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
             ((a) == (b)) as i32,
-            ((a) != (*temporary!(__tmp_12 = ExceptionPtr::default()))) as i32,
+            ((a) != (*temporary!(__tmp_11 = ExceptionPtr::default()))) as i32,
         )
     };
-    b = ExceptionPtr::default();
+    {
+        temporary!(__tmp_12: ExceptionPtr = ZeroInitialization::zero_init());
+        {
+            b = ::std::mem::take(&mut (*(temporary!(__tmp_12 = ExceptionPtr::default()))));
+        }
+    };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         !(!(b).is_null()) as i32,

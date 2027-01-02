@@ -18,16 +18,6 @@ thread_local!(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_hash_std_basic_string_char__ {}
-thread_local!(
-    pub static in_place_index_3: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -151,6 +141,10 @@ impl IteratorTraits for std_reverse_iterator_char32_t_ptr_ {
     type Reference = LvalueRef<u32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+thread_local!(
+    pub static in_place_index_3: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

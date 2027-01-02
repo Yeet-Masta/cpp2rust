@@ -6,12 +6,14 @@
 #ifndef _GLIBCXX_BARRIER
 #define _GLIBCXX_BARRIER 1
 
+#define __glibcxx_want_barrier
+
 #include <bits/version.h>
 #include <condition_variable>
 #include <cstddef>
 
 // Not a system header, even if one includes it.
-# 15 "barrier"
+# 17 "barrier"
 namespace std {
 #if __cplusplus > 201703L
 struct __cpp2rust_barrier_completion {

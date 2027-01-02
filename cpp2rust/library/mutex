@@ -6,6 +6,8 @@
 #ifndef _GLIBCXX_MUTEX
 #define _GLIBCXX_MUTEX 1
 
+#define __glibcxx_want_scoped_lock
+
 #include <atomic>
 #include <bits/chrono.h>
 #include <bits/invoke.h>
@@ -16,7 +18,7 @@
 #include <type_traits>
 
 // Not a system header, even if one includes it.
-# 20 "mutex"
+# 22 "mutex"
 namespace std {
 class recursive_mutex {
 public:

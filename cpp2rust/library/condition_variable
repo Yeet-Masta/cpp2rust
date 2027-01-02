@@ -6,6 +6,7 @@
 #ifndef _GLIBCXX_CONDITION_VARIABLE
 #define _GLIBCXX_CONDITION_VARIABLE 1
 
+#include <bits/align.h>
 #include <bits/chrono.h>
 #include <bits/cpp2rust_thread_exit.h>
 #include <bits/shared_ptr.h>
@@ -17,7 +18,7 @@
 #endif
 
 // Not a system header, even if one includes it.
-# 21 "condition_variable"
+# 22 "condition_variable"
 namespace std {
 enum class cv_status { no_timeout, timeout };
 

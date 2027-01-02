@@ -6,6 +6,10 @@
 #ifndef CPP2RUST_LIBRARY_VARIANT
 #define CPP2RUST_LIBRARY_VARIANT
 
+#define __glibcxx_want_freestanding_variant
+#define __glibcxx_want_variant
+#include <bits/version.h>
+
 #if __cplusplus >= 201703L
 #include <bits/cpp2rust_construct.h>
 #include <bits/functional_hash.h>
@@ -23,7 +27,7 @@ namespace std _GLIBCXX_VISIBILITY(default) {
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 27 "variant"
+# 31 "variant"
 namespace std {
 class bad_variant_access : public exception {
 public:
@@ -125,8 +129,15 @@ struct __cpp2rust_is_in_place<in_place_index_t<I>> : true_type {};
 // What a special member function takes for its class if the alternatives don't
 // support it, which makes it another function. The implicit one that takes its
 // place is deleted, as that of the alternatives is, or trivial.
+// Whether an object can be made before the variant changes.
+template <class T>
+inline constexpr bool __cpp2rust_is_small =
+    is_trivially_copyable_v<T> && is_move_constructible_v<T> &&
+    sizeof(T) <= 256;
+
 struct __cpp2rust_unusable {
-  __cpp2rust_unusable(int, int, int);
+  // Not for an initializer list of a program.
+  __cpp2rust_unusable(__cpp2rust_unusable &, __cpp2rust_unusable &);
 };
 
 template <class T>
@@ -370,8 +381,17 @@ public:
                         int> = 0>
   _GLIBCXX20_CONSTEXPR typename __cpp2rust_nth<I, Ts...>::type &
   emplace(Args &&...args) {
-    __reset();
-    __construct<I>(std::forward<Args>(args)...);
+    using T = typename __cpp2rust_nth<I, Ts...>::type;
+    if constexpr (!is_nothrow_constructible_v<T, Args...> &&
+                  __cpp2rust_is_small<T>) {
+      // The variant keeps its value if the constructor throws.
+      T value(std::forward<Args>(args)...);
+      __reset();
+      __construct<I>(std::move(value));
+    } else {
+      __reset();
+      __construct<I>(std::forward<Args>(args)...);
+    }
     return std::__cpp2rust_alternative<I>(__all);
   }
   template <
@@ -381,8 +401,17 @@ public:
                   int> = 0>
   _GLIBCXX20_CONSTEXPR typename __cpp2rust_nth<I, Ts...>::type &
   emplace(initializer_list<U> list, Args &&...args) {
-    __reset();
-    __construct<I>(list, std::forward<Args>(args)...);
+    using T = typename __cpp2rust_nth<I, Ts...>::type;
+    if constexpr (!is_nothrow_constructible_v<T, initializer_list<U> &,
+                                              Args...> &&
+                  __cpp2rust_is_small<T>) {
+      T value(list, std::forward<Args>(args)...);
+      __reset();
+      __construct<I>(std::move(value));
+    } else {
+      __reset();
+      __construct<I>(list, std::forward<Args>(args)...);
+    }
     return std::__cpp2rust_alternative<I>(__all);
   }
   template <class T, class... Args,

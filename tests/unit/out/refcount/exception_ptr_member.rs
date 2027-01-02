@@ -58,7 +58,13 @@ fn main_0() -> i32 {
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
-            (*b.borrow_mut()).e = libcc2rs::current_exception();
+            {
+                temporary!(__tmp_0: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(libcc2rs::current_exception()))))
+                    .with_mut(|__b0| {
+                        (*b.borrow_mut()).e = ::std::mem::take(__b0);
+                    })
+            };
         }
         _ => unreachable!(),
     };
@@ -75,14 +81,14 @@ fn main_0() -> i32 {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                 let mut i: i32 = __thrown.read();
                 {
-                    temporary!(__tmp_0: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_1: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     printf!(
                         b"%d %d %d\n",
                         i,
                         {
                             (((*c.borrow()).e)
                                 == (*temporary!(
-                                    __tmp_0 = Rc::new(RefCell::new(ExceptionPtr::default()))
+                                    __tmp_1 = Rc::new(RefCell::new(ExceptionPtr::default()))
                                 )
                                 .upgrade()
                                 .deref())) as i32

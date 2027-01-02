@@ -399,8 +399,8 @@ impl std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_alloc
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this =  this.as_ptr() as *mut std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         let other =  other.as_ptr() as *mut std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        if ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) && ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) { swap((& mut (*(&raw const ( * this ) . __base . anon_22 . value_ ).cast_mut().cast::<Noisy >()) ).bind_lvalue(), (& mut (*(&raw const ( * other ) . __base . anon_22 . value_ ).cast_mut().cast::<Noisy >()) ).bind_lvalue()) ;
-} else if ( ! ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && ( ! ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) ) { swap((& mut (*(&raw const ( * this ) . __base . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue(), (& mut (*(&raw const ( * other ) . __base . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue()) ;
+        if ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) && ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) { swap((&raw mut (*(&raw const ( * this ) . __base . anon_22 . value_ ).cast_mut().cast::<Noisy >()) ).bind_lvalue(), (&raw mut (*(&raw const ( * other ) . __base . anon_22 . value_ ).cast_mut().cast::<Noisy >()) ).bind_lvalue()) ;
+} else if ( ! ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && ( ! ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) ) { swap((&raw mut (*(&raw const ( * this ) . __base . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue(), (&raw mut (*(&raw const ( * other ) . __base . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue()) ;
 } else if ! ( std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) { std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::swap ( LvalueRef::bind(&raw mut ( * other ) ) , LvalueRef ::bind ( & mut ( * this ) ) , ) ;
 } else { let mut error : Vec<libc::c_char> = std::mem::replace( &mut (*(&raw const ( * other ) . __base . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >())  , vec![0]) ;
 ;
@@ -417,7 +417,7 @@ std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_
     }
     pub unsafe fn operator_arrow_26(this: LvalueRef<Self>) -> *mut Noisy {
         let this =  this.as_ptr() as *mut std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
-        return &mut (*(&raw const (*this).__base.anon_22.value_)
+        return &raw mut (*(&raw const (*this).__base.anon_22.value_)
             .cast_mut()
             .cast::<Noisy>());
     }
@@ -454,7 +454,7 @@ std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_
             ));
         } else {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).__base.anon_22.error_)
+                &raw mut (*(&raw const (*this).__base.anon_22.error_)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));
@@ -1214,7 +1214,7 @@ impl std_expected_void__std_basic_string_char__std_char_traits_char___std_alloca
         if (*this).__base.has_error_ {
             (*this).__base.has_error_ = false;
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).__base.anon_88.error_)
+                &raw mut (*(&raw const (*this).__base.anon_88.error_)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));
@@ -1598,7 +1598,7 @@ pub struct std_expected_std_vector_int__std_allocator_int____int_ {
 impl std_expected_std_vector_int__std_allocator_int____int_ {
     pub unsafe fn operator_arrow_26(this: LvalueRef<Self>) -> *mut CxxVector<i32> {
         let this = this.as_ptr() as *mut std_expected_std_vector_int__std_allocator_int____int_;
-        return &mut (*(&raw const (*this).__base.anon_126.value_)
+        return &raw mut (*(&raw const (*this).__base.anon_126.value_)
             .cast_mut()
             .cast::<CxxVector<i32>>());
     }
@@ -1618,7 +1618,7 @@ impl std_expected_std_vector_int__std_allocator_int____int_ {
         {
             Constructor::construct(
                 __return,
-                ((&(*(&raw const (*this).__base.anon_126.value_)
+                ((&raw const (*(&raw const (*this).__base.anon_126.value_)
                     .cast_mut()
                     .cast::<CxxVector<i32>>()))
                     .bind_lvalue_const(),),
@@ -2127,7 +2127,7 @@ pub struct std_cpp2rust_expected_storage_Noisy__std_basic_string_char__std_char_
 }
 impl std_cpp2rust_expected_storage_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { }
 impl Destructible for std_cpp2rust_expected_storage_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_storage_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_value as i32   )   { <Noisy as Destructible>::destroy ( LvalueRef::bind(&raw mut (*(&raw const ( * this ) . anon_22 . value_ ).cast_mut().cast::<Noisy >()) ) , ) ;
-} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_22 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_22));
 } }
 impl std_cpp2rust_expected_storage_double__ParseError__false_ {
@@ -2214,7 +2214,7 @@ impl Destructible for std_cpp2rust_expected_storage_double__ParseError__false_ {
             == (std_cpp2rust_expected_state_cpp2rust_expected_error as i32)
         {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_40.error_)
+                &raw mut (*(&raw const (*this).anon_40.error_)
                     .cast_mut()
                     .cast::<ParseError>()),
             ));
@@ -2248,7 +2248,7 @@ pub struct std_cpp2rust_expected_storage_double__std_basic_string_char__std_char
 }
 impl std_cpp2rust_expected_storage_double__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { }
 impl Destructible for std_cpp2rust_expected_storage_double__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_storage_double__std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_value as i32   )   { ;
-} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_58 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_58 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_58));
 } }
 impl std_cpp2rust_expected_storage_double__int__true_ {
@@ -2378,7 +2378,7 @@ pub struct std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_tr
 }
 impl std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { }
 impl Destructible for std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_value as i32   )   { ;
-} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_92 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_92 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_92));
 } }
 impl std_cpp2rust_expected_storage_int__const_char_ptr__true_ {
@@ -2442,7 +2442,7 @@ pub struct std_cpp2rust_expected_storage_long__std_basic_string_char__std_char_t
 impl std_cpp2rust_expected_storage_long__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_98).write(anon_98 { none_ : (0 as libc::c_char) } ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_98));
  } }); (&raw mut (*this).state_).write(std_cpp2rust_expected_state_cpp2rust_expected_none ); } }
 impl Destructible for std_cpp2rust_expected_storage_long__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_storage_long__std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_value as i32   )   { ;
-} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_98 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_98 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_98));
 } }
 impl std_cpp2rust_expected_storage_std_vector_int__std_allocator_int____int__false_ {
@@ -2495,7 +2495,7 @@ impl Destructible
             as *mut std_cpp2rust_expected_storage_std_vector_int__std_allocator_int____int__false_;
         if ((*this).state_ as i32) == (std_cpp2rust_expected_state_cpp2rust_expected_value as i32) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_126.value_)
+                &raw mut (*(&raw const (*this).anon_126.value_)
                     .cast_mut()
                     .cast::<CxxVector<i32>>()),
             ));
@@ -2555,7 +2555,7 @@ pub struct std_cpp2rust_expected_error_storage_std_basic_string_char__std_char_t
 }
 impl std_cpp2rust_expected_error_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_88).write(anon_88 { none_ : (0 as libc::c_char) } ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_88));
  } }); (&raw mut (*this).has_error_).write(false ); } }
-impl Destructible for std_cpp2rust_expected_error_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_error_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_error_ { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_88 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+impl Destructible for std_cpp2rust_expected_error_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_error_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_error_ { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_88 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_88));
 } }
 impl std_cpp2rust_expected_error_storage_int__true_ {
@@ -3323,7 +3323,7 @@ pub unsafe fn make_207(
     {
         temporary!(__tmp_11: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_2(__return,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_0)  , RvalueRef::bind(temporary!(__tmp_10 = {let mut __s = ::std::slice::from_raw_parts( c"n" .as_ptr()  , libc::strlen( c"n" .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_11 = (i ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} ) ))
+        std_expected_Noisy__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_10_2(__return,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_0)  , RvalueRef::bind(temporary!(__tmp_10 = {let mut __s = ::std::slice::from_raw_parts( c"n" .as_ptr()  , libc::strlen( c"n" .as_ptr()  )).to_vec(); __s.extend_from_slice( &(*temporary!(__tmp_11 = i32::format_into( i  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ) )  ); __s} ) ))
     };
     return;
 }
@@ -3684,7 +3684,7 @@ unsafe fn main_0() -> i32 {
 return ;
 ;
 } } ) ); std_expected_double__ParseError_::and_then_53_class__lambda_at_expected_values_cpp_67_28_ ( RvalueRef::bind(__object) , &raw mut __tmp_33 , RvalueRef ::bind ( & mut __tmp_36 ) , ) }   ) ) ) ; temporary!(__tmp_37 = FnPtr::<fn(f64 ,) -> f64 >::new ( | mut d : f64 , | -> f64 { unsafe { return   ( d ) + ( 1_f64 )   ;
-} } ) ); std_expected_double__ParseError_::transform_55_class__lambda_at_expected_values_cpp_68_29_ ( RvalueRef::bind(__object) , &raw mut __tmp_32 , RvalueRef ::bind ( & mut __tmp_37 ) , ) }   ) ) ) ; temporary!(__tmp_38 = FnPtr::<fn(*mut Vec<libc::c_char> ,ParameterObject<ParseError >,)>::new ( | __return: *mut Vec<libc::c_char> , e : ParameterObject<ParseError > , | { unsafe { let e =  e.as_ptr() as *mut ParseError  ; __return .write ( { temporary!(__tmp_39: Vec<libc::c_char> = ZeroInitialization::zero_init());{let mut __s =  {let mut __tmp2 =  (( * e ) . what ).clone() ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  c"@" .as_ptr()  , (0..).position(|i| *(c"@" .as_ptr() ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2}  ; __s.append_chars(( *temporary!(__tmp_39 = (( * e ) . pos ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() )   ).chars()); __s} } ) ;
+} } ) ); std_expected_double__ParseError_::transform_55_class__lambda_at_expected_values_cpp_68_29_ ( RvalueRef::bind(__object) , &raw mut __tmp_32 , RvalueRef ::bind ( & mut __tmp_37 ) , ) }   ) ) ) ; temporary!(__tmp_38 = FnPtr::<fn(*mut Vec<libc::c_char> ,ParameterObject<ParseError >,)>::new ( | __return: *mut Vec<libc::c_char> , e : ParameterObject<ParseError > , | { unsafe { let e =  e.as_ptr() as *mut ParseError  ; __return .write ( { temporary!(__tmp_39: Vec<libc::c_char> = ZeroInitialization::zero_init());{let mut __s =  {let mut __tmp2 =  (( * e ) . what ).clone() ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  c"@" .as_ptr()  , (0..).position(|i| *(c"@" .as_ptr() ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2}  ; __s.append_chars(( *temporary!(__tmp_39 = i32::format_into( ( * e ) . pos  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() )   ).chars()); __s} } ) ;
 return ;
 ;
 } } ) ); std_expected_double__ParseError_::transform_error_56_class__lambda_at_expected_values_cpp_69_35_ ( RvalueRef::bind(__object) , r , RvalueRef ::bind ( & mut __tmp_38 ) , ) }    });

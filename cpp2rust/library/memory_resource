@@ -9,12 +9,15 @@
 #if __cplusplus >= 201703L
 #define __glibcxx_want_polymorphic_allocator
 #define __glibcxx_want_memory_resource
+#include <bits/align.h>
 #include <bits/memory_resource.h>
+#include <bits/stl_uninitialized.h>
 #include <cstdint>
 #include <mutex>
+#include <vector>
 
 // Not a system header, even if one includes it.
-# 18 "memory_resource"
+# 21 "memory_resource"
 namespace std {
 namespace pmr {
 // [mem.res.monotonic.buffer]

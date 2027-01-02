@@ -129,4 +129,46 @@ pub fn integral_constant_convert_11(_a0: LvalueRef<Const<TrueType>>) -> bool {
     let _a0 = _a0.const_cast();
     return true;
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_integral_int_ {}
+libcc2rs::foreign_struct!(std_is_integral_int_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_pointer_int_ {}
+libcc2rs::foreign_struct!(std_is_pointer_int_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_integral_double_ {}
+libcc2rs::foreign_struct!(std_is_integral_double_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_pointer_double_ {}
+libcc2rs::foreign_struct!(std_is_pointer_double_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_integral_int_ptr_ {}
+libcc2rs::foreign_struct!(std_is_integral_int_ptr_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_pointer_int_ptr_ {}
+libcc2rs::foreign_struct!(std_is_pointer_int_ptr_);
 pub fn __cpp2rust_init_globals() {}

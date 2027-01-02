@@ -544,7 +544,8 @@ bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,
   }
   return RuleRegistry::ParamIsPointer(ctx, expr, i) &&
          !arg->getType()->isPointerType() &&
-         !RuleRegistry::MapsToPointer(ctx, arg->getType());
+         (RuleRegistry::ParamRefersToAnyObject(expr, i) ||
+          !RuleRegistry::MapsToPointer(ctx, arg->getType()));
 }
 
 bool ExprRule::takesTemporaryAddress(clang::ASTContext &ctx,

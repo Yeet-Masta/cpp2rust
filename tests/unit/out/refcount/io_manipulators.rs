@@ -715,10 +715,6 @@ impl std___cpp2rust_callable_Tag__int__int_ {
         field!(this, f_).write({ (*_a0.upgrade().deref()).f_ });
     }
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -736,6 +732,249 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
     type Pointer = Ptr<i8>;
     type Reference = LvalueRef<Const<i8>>;
     type IteratorCategory = RandomAccessIteratorTag;
+}
+thread_local!(
+    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std___cpp2rust_time_fields {
+    #[offset(0)]
+    pub has_half: bool,
+    #[offset(1)]
+    pub is_afternoon: bool,
+    #[offset(2)]
+    pub has_century: bool,
+    #[offset(3)]
+    pub has_short_year: bool,
+    #[offset(4)]
+    pub has_month: bool,
+    #[offset(5)]
+    pub has_day: bool,
+    #[offset(6)]
+    pub has_weekday: bool,
+    #[offset(7)]
+    pub has_yearday: bool,
+    #[offset(8)]
+    pub completes: bool,
+    #[offset(9)]
+    pub week_kind: i8,
+    #[offset(12)]
+    pub week: i32,
+    #[offset(16)]
+    pub century: i32,
+    #[offset(20)]
+    pub short_year: i32,
+}
+impl std___cpp2rust_time_fields {
+    pub fn __add(this: LvalueRef<Self>, mut kind: i8, time: LvalueRef<libcc2rs::Tm>) {
+        let this = this.as_pointer();
+        let time = time.as_pointer();
+        'switch: {
+            match { kind as i32 } {
+                __v if __v == (('p' as i8) as i32) || __v == (('r' as i8) as i32) => {
+                    field!(this, has_half).write(true);
+                    field!(this, is_afternoon).write(field!(time, tm_hour).read() >= 12);
+                    break 'switch;
+                }
+                __v if __v == (('I' as i8) as i32) || __v == (('l' as i8) as i32) => {
+                    if (field!(this, has_half).read()) && (field!(this, is_afternoon).read()) {
+                        field!(time, tm_hour).write((field!(time, tm_hour).read() % 12) + 12);
+                    }
+                    break 'switch;
+                }
+                __v if __v == (('C' as i8) as i32) => {
+                    field!(this, completes).write(true);
+                    field!(this, has_century).write(true);
+                    field!(this, century).write((field!(time, tm_year).read() + 1900) / 100);
+                    if field!(this, has_short_year).read() {
+                        {
+                            let __rhs = field!(this, short_year).read();
+                            field!(time, tm_year).with_mut(|__v| *__v = *__v + __rhs)
+                        };
+                    }
+                    break 'switch;
+                }
+                __v if __v == (('y' as i8) as i32) => {
+                    field!(this, completes).write(true);
+                    field!(this, has_short_year).write(true);
+                    field!(this, short_year).write((field!(time, tm_year).read() + 1900) % 100);
+                    if field!(this, has_century).read() {
+                        field!(time, tm_year).write(
+                            ((field!(this, century).read() * 100)
+                                + field!(this, short_year).read())
+                                - 1900,
+                        );
+                    }
+                    break 'switch;
+                }
+                __v if __v == (('Y' as i8) as i32) => {
+                    field!(this, completes).write(true);
+                    break 'switch;
+                }
+                __v if __v == (('b' as i8) as i32)
+                    || __v == (('B' as i8) as i32)
+                    || __v == (('h' as i8) as i32)
+                    || __v == (('m' as i8) as i32) =>
+                {
+                    let __rhs = {
+                        field!(this, has_month).write(true);
+                        field!(this, has_month).read()
+                    };
+                    field!(this, completes).write(__rhs);
+                    break 'switch;
+                }
+                __v if __v == (('d' as i8) as i32) || __v == (('e' as i8) as i32) => {
+                    let __rhs = {
+                        field!(this, has_day).write(true);
+                        field!(this, has_day).read()
+                    };
+                    field!(this, completes).write(__rhs);
+                    break 'switch;
+                }
+                __v if __v == (('a' as i8) as i32)
+                    || __v == (('A' as i8) as i32)
+                    || __v == (('u' as i8) as i32)
+                    || __v == (('w' as i8) as i32) =>
+                {
+                    field!(this, has_weekday).write(true);
+                    break 'switch;
+                }
+                __v if __v == (('j' as i8) as i32) => {
+                    field!(this, has_yearday).write(true);
+                    break 'switch;
+                }
+                __v if __v == (('U' as i8) as i32) || __v == (('W' as i8) as i32) => {
+                    field!(this, week_kind).write(kind);
+                    break 'switch;
+                }
+                __v if __v == (('D' as i8) as i32)
+                    || __v == (('F' as i8) as i32)
+                    || __v == (('c' as i8) as i32)
+                    || __v == (('x' as i8) as i32) =>
+                {
+                    let __rhs = {
+                        let __rhs = {
+                            field!(this, has_day).write(true);
+                            field!(this, has_day).read()
+                        };
+                        field!(this, has_month).write(__rhs);
+                        field!(this, has_month).read()
+                    };
+                    field!(this, completes).write(__rhs);
+                    break 'switch;
+                }
+                _ => {
+                    break 'switch;
+                }
+            }
+        };
+    }
+    pub fn __complete(this: LvalueRef<Self>, time: LvalueRef<libcc2rs::Tm>) {
+        let this = this.as_pointer();
+        let time = time.as_pointer();
+        let mut year: i64 = (field!(time, tm_year).read() as i64) + 1900_i64;
+        let mut is_leap: bool = ((year % 4_i64) == 0_i64)
+            && (((year % 100_i64) != 0_i64) || ((year % 400_i64) == 0_i64));
+        let mut has_date: bool = (field!(this, has_month).read()) && (field!(this, has_day).read());
+        if ((field!(this, week_kind).read() as i32) != 0)
+            && (field!(this, has_weekday).read())
+            && (!(field!(this, has_yearday).read()))
+        {
+            let mut start: i32 = if (field!(this, week_kind).read() as i32) == (('U' as i8) as i32)
+            {
+                0
+            } else {
+                1
+            };
+            let __rhs = {
+                (((7 + start) - ({ std___cpp2rust_time_fields::__weekday(year, 0) })) % 7)
+                    + ((field!(this, week).read() - 1) * 7)
+            } + { (({ field!(time, tm_wday).read() } - { start }) + 7) % 7 };
+            field!(time, tm_yday).write(__rhs);
+            field!(this, has_yearday).write(true);
+        } else if !(field!(this, completes).read()) {
+            return;
+        }
+        if (!(has_date)) && (field!(this, has_yearday).read()) {
+            let mut month: i32 = 0;
+            let mut days: i32 = field!(time, tm_yday).read();
+            'loop_: while (month < 11)
+                && (days >= ({ std___cpp2rust_time_fields::__days_of(month, is_leap) }))
+            {
+                days -= { std___cpp2rust_time_fields::__days_of(month, is_leap) };
+                month.prefix_inc();
+            }
+            if !(field!(this, has_month).read()) {
+                field!(time, tm_mon).write(month);
+            }
+            if !(field!(this, has_day).read()) {
+                field!(time, tm_mday).write(days + 1);
+            }
+        }
+        if (field!(time, tm_mon).read() < 0) || (field!(time, tm_mon).read() > 11) {
+            return;
+        }
+        let mut days: i32 = field!(time, tm_mday).read() - 1;
+        {
+            let mut month: i32 = 0;
+            'loop_: while { month } < { field!(time, tm_mon).read() } {
+                'for_body: {
+                    days += { std___cpp2rust_time_fields::__days_of(month, is_leap) };
+                }
+                month.prefix_inc();
+            }
+        }
+        if !(field!(this, has_weekday).read()) {
+            let __rhs = { std___cpp2rust_time_fields::__weekday(year, days) };
+            field!(time, tm_wday).write(__rhs);
+        }
+        if !(field!(this, has_yearday).read()) {
+            field!(time, tm_yday).write(days);
+        }
+    }
+    pub fn __weekday(mut year: i64, mut yearday: i32) -> i32 {
+        let mut before: i64 = year + 399_i64;
+        return ((((((before + (before / 4_i64)) - (before / 100_i64)) + (before / 400_i64))
+            + 1_i64)
+            + (yearday as i64))
+            % 7_i64) as i32;
+    }
+    pub fn __days_of(mut month: i32, mut is_leap: bool) -> i32 {
+        return if month == 1 {
+            if is_leap { 29 } else { 28 }
+        } else {
+            31 - (((month == 3) || (month == 5) || (month == 8) || (month == 10)) as i32)
+        };
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std___cpp2rust_time_fields {
+    fn default() -> Self {
+        {
+            std___cpp2rust_time_fields {
+                has_half: false,
+                is_afternoon: false,
+                has_century: false,
+                has_short_year: false,
+                has_month: false,
+                has_day: false,
+                has_weekday: false,
+                has_yearday: false,
+                completes: false,
+                week_kind: 0_i8,
+                week: 0,
+                century: 0,
+                short_year: 0,
+            }
+        }
+    }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1014,12 +1253,20 @@ pub fn __cpp2rust_get_number_12(
         && ((*stream.upgrade().deref()).is_good())
         && (libcc2rs::ctype::isdigit(stream.with_mut(|__v: &mut Stream| __v.peek())) != 0)
     {
+        if ({
+            ({ 10 * number } + {
+                stream.with_mut(|__v: &mut Stream| __v.peek()) - (('0' as i8) as i32)
+            })
+        } > { max })
+        {
+            return false;
+        }
         number = { 10 * number } + {
             stream.with_mut(|__v: &mut Stream| __v.get()) - (('0' as i8) as i32)
         };
         read.prefix_inc();
     }
-    if (read == 0) || (number < min) || (number > max) {
+    if (read == 0) || (number < min) {
         return false;
     }
     value.write(number);
@@ -1091,7 +1338,7 @@ pub fn __cpp2rust_get_name_13(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(24)]
+#[byte_size(48)]
 pub struct std___cpp2rust_time_reader {
     #[offset(0)]
     #[byte_size(8)]
@@ -1103,6 +1350,9 @@ pub struct std___cpp2rust_time_reader {
     pub afternoon: bool,
     #[offset(17)]
     pub half_day: bool,
+    #[offset(20)]
+    #[byte_size(24)]
+    pub fields: std___cpp2rust_time_fields,
 }
 impl std___cpp2rust_time_reader {
     pub fn constructor_1(
@@ -1116,6 +1366,7 @@ impl std___cpp2rust_time_reader {
         field!(this, time).write((time).clone());
         field!(this, afternoon).write(false);
         field!(this, half_day).write(false);
+        field!(this, fields).write(<std___cpp2rust_time_fields>::default());
     }
     pub fn read(this: LvalueRef<Self>, mut format: Ptr<i8>) -> bool {
         let this = this.as_pointer();
@@ -1188,6 +1439,22 @@ impl std___cpp2rust_time_reader {
                         };
                         break;
                     }
+                    __v if __v == (('C' as i8) as i32) => {
+                        good = {
+                            __cpp2rust_get_number_12(
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
+                                2,
+                                0,
+                                99,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        };
+                        if good {
+                            field!(field!(this, time).cloned(), tm_year)
+                                .write({ ((*value.borrow()) * 100) - 1900 });
+                        }
+                        break;
+                    }
                     __v if __v == (('d' as i8) as i32) || __v == (('e' as i8) as i32) => {
                         {
                             __cpp2rust_skip_spaces_11(LvalueRef::bind(
@@ -1246,8 +1513,10 @@ impl std___cpp2rust_time_reader {
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         };
-                        field!(field!(this, time).cloned(), tm_hour)
-                            .write({ (*value.borrow()) % 12 });
+                        if good {
+                            field!(field!(this, time).cloned(), tm_hour)
+                                .write({ (*value.borrow()) % 12 });
+                        }
                         field!(this, half_day).write(true);
                         break;
                     }
@@ -1261,8 +1530,10 @@ impl std___cpp2rust_time_reader {
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         };
-                        field!(field!(this, time).cloned(), tm_yday)
-                            .write({ (*value.borrow()) - 1 });
+                        if good {
+                            field!(field!(this, time).cloned(), tm_yday)
+                                .write({ (*value.borrow()) - 1 });
+                        }
                         break;
                     }
                     __v if __v == (('m' as i8) as i32) => {
@@ -1275,8 +1546,10 @@ impl std___cpp2rust_time_reader {
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         };
-                        field!(field!(this, time).cloned(), tm_mon)
-                            .write({ (*value.borrow()) - 1 });
+                        if good {
+                            field!(field!(this, time).cloned(), tm_mon)
+                                .write({ (*value.borrow()) - 1 });
+                        }
                         break;
                     }
                     __v if __v == (('M' as i8) as i32) => {
@@ -1350,6 +1623,34 @@ impl std___cpp2rust_time_reader {
                         };
                         break;
                     }
+                    __v if __v == (('U' as i8) as i32) || __v == (('W' as i8) as i32) => {
+                        good = {
+                            __cpp2rust_get_number_12(
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
+                                2,
+                                0,
+                                53,
+                                LvalueRef::bind(field_ptr!(field_ptr!(this, fields), week)),
+                            )
+                        };
+                        break;
+                    }
+                    __v if __v == (('u' as i8) as i32) => {
+                        good = {
+                            __cpp2rust_get_number_12(
+                                LvalueRef::bind((field!(this, stream).cloned()).clone()),
+                                1,
+                                1,
+                                7,
+                                LvalueRef::bind(value.as_pointer()),
+                            )
+                        };
+                        if good {
+                            field!(field!(this, time).cloned(), tm_wday)
+                                .write({ (*value.borrow()) % 7 });
+                        }
+                        break;
+                    }
                     __v if __v == (('w' as i8) as i32) => {
                         good = {
                             __cpp2rust_get_number_12(
@@ -1372,13 +1673,40 @@ impl std___cpp2rust_time_reader {
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         };
-                        field!(field!(this, time).cloned(), tm_year).write({
-                            if (*value.borrow()) < 69 {
-                                (*value.borrow()) + 100
-                            } else {
-                                *value.borrow()
+                        if good {
+                            field!(field!(this, time).cloned(), tm_year).write({
+                                if (*value.borrow()) < 69 {
+                                    (*value.borrow()) + 100
+                                } else {
+                                    *value.borrow()
+                                }
+                            });
+                        }
+                        {
+                            let mut i: i32 = 0;
+                            'loop_: while (i < 2)
+                                && (good)
+                                && ((*field!(this, stream).cloned().upgrade().deref()).is_good())
+                                && (libcc2rs::ctype::isdigit(
+                                    field!(this, stream)
+                                        .cloned()
+                                        .with_mut(|__v: &mut Stream| __v.peek()),
+                                ) != 0)
+                            {
+                                'for_body: {
+                                    let __rhs = { 10 * (*value.borrow()) } + {
+                                        field!(this, stream)
+                                            .cloned()
+                                            .with_mut(|__v: &mut Stream| __v.get())
+                                            - (('0' as i8) as i32)
+                                    };
+                                    (*value.borrow_mut()) = __rhs;
+                                    field!(field!(this, time).cloned(), tm_year)
+                                        .write({ (*value.borrow()) - 1900 });
+                                }
+                                i.prefix_inc();
                             }
-                        });
+                        }
                         break;
                     }
                     __v if __v == (('Y' as i8) as i32) => {
@@ -1391,8 +1719,10 @@ impl std___cpp2rust_time_reader {
                                 LvalueRef::bind(value.as_pointer()),
                             )
                         };
-                        field!(field!(this, time).cloned(), tm_year)
-                            .write({ (*value.borrow()) - 1900 });
+                        if good {
+                            field!(field!(this, time).cloned(), tm_year)
+                                .write({ (*value.borrow()) - 1900 });
+                        }
                         break;
                     }
                     __v if __v == (('%' as i8) as i32) => {
@@ -1411,6 +1741,18 @@ impl std___cpp2rust_time_reader {
                 });
                 if !(good) {
                     return false;
+                }
+                if (((format.read()) as i32) != (('I' as i8) as i32))
+                    && (((format.read()) as i32) != (('p' as i8) as i32))
+                    && (((format.read()) as i32) != (('r' as i8) as i32))
+                {
+                    {
+                        std___cpp2rust_time_fields::__add(
+                            LvalueRef::bind(field_ptr!(this, fields)),
+                            format.read(),
+                            LvalueRef::bind((field!(this, time).cloned()).clone()),
+                        )
+                    };
                 }
             }
             format.prefix_inc();
@@ -1450,6 +1792,15 @@ pub fn operator_shr_17(
         {
             field!(field!(get, time).cloned(), tm_hour).with_mut(|__v| *__v = *__v + 12)
         };
+    }
+    ({
+        std___cpp2rust_time_fields::__complete(
+            LvalueRef::bind(field_ptr!(reader.as_pointer(), fields)),
+            LvalueRef::bind(field!(get, time).cloned()),
+        )
+    });
+    if (*stream.upgrade().deref()).is_good() {
+        stream.with_mut(|__v: &mut Stream| __v.peek());
     }
     if !(good) {
         stream.with_mut(|__v: &mut Stream| __v.set_state(Stream::FAIL));

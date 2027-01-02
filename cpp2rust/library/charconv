@@ -549,7 +549,9 @@ from_chars_result __charconv_from_chars(const char *first, const char *last,
   if (*p == '-') {
     text[size++] = *p++;
   }
-  if (format == chars_format::hex) {
+  // Not before inf or nan.
+  if (format == chars_format::hex &&
+      (*p == '.' || std::__charconv_digit(*p, 16) >= 0)) {
     text[size++] = '0';
     text[size++] = 'x';
   }

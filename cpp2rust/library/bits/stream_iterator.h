@@ -26,6 +26,9 @@ public:
   typedef basic_istream<CharT, Traits> istream_type;
 
   istream_iterator() : stream_(nullptr), value_() {}
+#if __cplusplus >= 202002L
+  istream_iterator(default_sentinel_t) : stream_(nullptr), value_() {}
+#endif
   istream_iterator(istream_type &stream) : stream_(&stream), value_() {
     __read();
   }
@@ -45,6 +48,7 @@ public:
   bool __equal(const istream_iterator &other) const noexcept {
     return stream_ == other.stream_;
   }
+  bool __at_end() const noexcept { return stream_ == nullptr; }
 
 private:
   void __read() {
@@ -70,6 +74,12 @@ bool operator!=(
     const istream_iterator<T, CharT, Traits, Distance> &a,
     const istream_iterator<T, CharT, Traits, Distance> &b) noexcept {
   return !a.__equal(b);
+}
+#else
+template <class T, class CharT, class Traits, class Distance>
+bool operator==(const istream_iterator<T, CharT, Traits, Distance> &it,
+                default_sentinel_t) noexcept {
+  return it.__at_end();
 }
 #endif
 

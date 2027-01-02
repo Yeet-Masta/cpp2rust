@@ -202,6 +202,7 @@ impl std_bad_alloc {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____
 {
@@ -408,6 +409,14 @@ pub unsafe fn __cpp2rust_element_5(
         as *mut std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_;
     return LvalueRef::bind(&mut (*elements).element);
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_convert_tag {
+    __empty: EmptyObject,
+}
 impl std_tuple_int__const_char_ptr__double__char_ {
     pub unsafe fn constructor_3_1(
         this: *mut Self,
@@ -428,6 +437,14 @@ impl std_tuple_int__const_char_ptr__double__char_ {
             RvalueRef::bind(values_3),
         );
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple_int__const_char_ptr__double__char__unusable {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1503,12 +1520,12 @@ impl BigInt {
     }
     pub unsafe fn str(this: LvalueRef<Const<Self>>, __return: *mut Vec<libc::c_char>) {
         let this = this.as_ptr() as *const BigInt;
-        let mut s: Vec<libc::c_char> = (*((*this).d_).back())
-            .format_into(&mut std::fmt::NumBuffer::new())
-            .bytes()
-            .map(|__b| __b as libc::c_char)
-            .chain([0])
-            .collect::<Vec<_>>();
+        let mut s: Vec<libc::c_char> =
+            u32::format_into(*((*this).d_).back(), &mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as libc::c_char)
+                .chain([0])
+                .collect::<Vec<_>>();
         let _dtor_s = DestroyGuard::new(&raw mut s);
         {
             let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = next_21 ( vector_rbegin_22 ( LvalueRef ::bind ( & ( * this ) . d_ ) , ) , 1_isize , ) ;
@@ -1521,7 +1538,7 @@ impl BigInt {
                 })
             } {
                 'for_body: {
-                    let mut p : Vec<libc::c_char> = (  * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: operator_deref ( LvalueRef::bind(&raw const it ) , ) ).as_ptr() as *const u32 )   ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ;
+                    let mut p : Vec<libc::c_char> = u32::format_into(   * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: operator_deref ( LvalueRef::bind(&raw const it ) , ) ).as_ptr() as *const u32 )    , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() ;
                     let _dtor_p = DestroyGuard::new(&raw mut p);
                     {
                         temporary!(__tmp_11: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());

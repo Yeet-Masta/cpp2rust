@@ -277,7 +277,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
             p,
         );
     }
-    pub unsafe fn operator_assign_11_struct_C_struct_std_default_delete_struct_C_(
+    pub unsafe fn operator_assign_12_struct_C_struct_std_default_delete_struct_C_(
         this: LvalueRef<Self>,
         other: RvalueRef<std_unique_ptr_C__std_default_delete_C__>,
     ) -> LvalueRef<std_unique_ptr_A__std_default_delete_A__> {
@@ -716,8 +716,7 @@ impl C {
                         .to_vec();
                 __s.extend_from_slice(
                     &(*temporary!(
-                        __tmp_3 = ((*this).n)
-                            .format_into(&mut std::fmt::NumBuffer::new())
+                        __tmp_3 = i32::format_into((*this).n, &mut std::fmt::NumBuffer::new())
                             .bytes()
                             .map(|__b| __b as libc::c_char)
                             .chain([0])
@@ -751,8 +750,7 @@ pub unsafe fn make_6(__return: *mut std_unique_ptr_A__std_default_delete_A__, mu
                 __return,
                 RvalueRef::bind(temporary!(__tmp_4, {
                     temporary!(
-                        __tmp_5 = (i)
-                            .format_into(&mut std::fmt::NumBuffer::new())
+                        __tmp_5 = i32::format_into(i, &mut std::fmt::NumBuffer::new())
                             .bytes()
                             .map(|__b| __b as libc::c_char)
                             .chain([0])
@@ -901,7 +899,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_12 = 7);
                 make_unique_3(&raw mut __tmp_11, RvalueRef::bind(&mut __tmp_12))
             });
-            std_unique_ptr_A__std_default_delete_A__ :: operator_assign_11_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(&raw mut p ) , RvalueRef ::bind ( & mut __tmp_11 ) , )
+            std_unique_ptr_A__std_default_delete_A__ :: operator_assign_12_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(&raw mut p ) , RvalueRef ::bind ( & mut __tmp_11 ) , )
         }
     };
     use_7(LvalueRef::bind(

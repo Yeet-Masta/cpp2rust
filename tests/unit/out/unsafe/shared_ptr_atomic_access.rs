@@ -1279,6 +1279,15 @@ unsafe fn main_0() -> i32 {
     objects_12();
     0
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_int_ {
+    __empty: EmptyObject,
+}
 impl CopyAssignable for std_weak_ptr_int_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_weak_ptr_int_::copy_assign is never defined")

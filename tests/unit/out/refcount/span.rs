@@ -9,6 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -27,6 +28,7 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_int_ptr_ {
@@ -45,6 +47,7 @@ impl IteratorTraits for std_reverse_iterator_const_int_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_int_ptr_ {
@@ -84,6 +87,7 @@ impl IteratorTraits for std_reverse_iterator_int_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_std_byte_ptr_ {
@@ -1087,9 +1091,12 @@ pub fn to_address_13(mut p: Ptr<u8>) -> Ptr<u8> {
 }
 pub fn to_address_9(p: LvalueRef<Const<RandomAccessIterator<i32>>>) -> Ptr<i32> {
     let p = p.const_cast();
-    return {
-        to_address_8(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
-    };
+    {
+        return {
+            to_address_8(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
+        };
+    }
+    panic!("ub: non-void function does not return a value")
 }
 pub fn basic_ostream_operator_LessLess_24(
     self_: LvalueRef<Stream>,

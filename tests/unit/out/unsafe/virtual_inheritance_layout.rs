@@ -2169,6 +2169,22 @@ impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_Io_ {
         std_shared_ptr_Io_::constructor_11(__return, RvalueRef::bind(args));
     }
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_InOut_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_In_ {
+    __empty: EmptyObject,
+}
 impl CopyAssignable for std_shared_ptr_InOut_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_InOut_::copy_assign is never defined")

@@ -64,6 +64,14 @@ typename std::array<T, N>::const_iterator
 array_cend(const std::array<T, N> &self) {
   return self.end();
 }
+template <class T, size_t N>
+constexpr bool array_empty(const std::array<T, N> &) {
+  return N == 0;
+}
+template <class T, size_t N>
+constexpr size_t array_max_size(const std::array<T, N> &) {
+  return N;
+}
 template <class T, size_t N> T &array_at(std::array<T, N> &self, size_t n) {
   if (n >= N) {
     std::__throw_out_of_range("array::at");

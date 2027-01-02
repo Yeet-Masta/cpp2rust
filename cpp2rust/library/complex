@@ -6,12 +6,15 @@
 #ifndef CPP2RUST_LIBRARY_COMPLEX
 #define CPP2RUST_LIBRARY_COMPLEX
 
+#define __glibcxx_want_complex_udls
+#define __glibcxx_want_constexpr_complex
+#include <bits/version.h>
 #include <cmath>
 #include <ostream>
 #include <sstream>
 
 // Not a system header, even if one includes it.
-# 15 "complex"
+# 18 "complex"
 namespace std {
 template <class T> class complex {
 public:

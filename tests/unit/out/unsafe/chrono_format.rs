@@ -5951,6 +5951,7 @@ pub unsafe fn back_inserter_225(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char_ptr_ {
     base_: *const libc::c_char,
@@ -10843,7 +10844,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 arg . _M_handle . _M_object =   (value ) as *const ::libc::c_void   ;
 ( arg . _M_handle . _M_format ) =   Some(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle::_S_format_2_class_std_chrono_duration_int__struct_std_ratio_1__3___ as unsafe fn(LvalueRef<std_basic_format_parse_context_char_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >,*const ::libc::c_void ,))   ;
 } } } } } } } } } } } return arg ;
-} pub unsafe fn _M_visit_4_class__lambda_at_format_1268_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this =  this.as_ptr() as *const std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  ; let visitor =  visitor.as_ptr() as *mut FnPtr<Generic>  ; ;
+} pub unsafe fn _M_visit_4_class__lambda_at_format_1270_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this =  this.as_ptr() as *const std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  ; let visitor =  visitor.as_ptr() as *mut FnPtr<Generic>  ; ;
 ;
 'switch: { match { ( * this ) . _M_kind  } { __v if __v == std___format___kind_none  => { break 'switch ;
 }, __v if __v == std___format___kind_boolean  => { return ( * visitor ) .spec::<fn(bool ,) -> usize >(0) .call (   ( ( * this ) . _M_unsigned ) != ( 0_u128 )   , ) ;
@@ -11328,7 +11329,7 @@ panic!("ub: non-void function does not return a value") } , | mut value : std_mo
 { __invalid_arg_id_311 ( ) ;
 } __throw_format_error_269 ( c"format error: argument used for width or precision must be a non-negative integer" .as_ptr() , ) ;
 panic!("ub: non-void function does not return a value") } ) );
-            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1268_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_312 ) , )
+            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1270_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_312 ) , )
         }
     };
 }
@@ -19269,12 +19270,14 @@ impl std___format___chrono_writer {
                     {
                         ((*this).out).append_chars(
                             (*temporary!(
-                                __tmp_641 = ((century) / (100))
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as libc::c_char)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
+                                __tmp_641 = i32::format_into(
+                                    (century) / (100),
+                                    &mut std::fmt::NumBuffer::new()
+                                )
+                                .bytes()
+                                .map(|__b| __b as libc::c_char)
+                                .chain([0])
+                                .collect::<Vec<_>>()
                             ))
                             .chars(),
                         );
@@ -19799,12 +19802,14 @@ impl std___format___chrono_writer {
                             {
                                 ((*this).out).append_chars(
                                     (*temporary!(
-                                        __tmp_684 = ((*this).fields.days)
-                                            .format_into(&mut std::fmt::NumBuffer::new())
-                                            .bytes()
-                                            .map(|__b| __b as libc::c_char)
-                                            .chain([0])
-                                            .collect::<Vec<_>>()
+                                        __tmp_684 = i64::format_into(
+                                            (*this).fields.days,
+                                            &mut std::fmt::NumBuffer::new()
+                                        )
+                                        .bytes()
+                                        .map(|__b| __b as libc::c_char)
+                                        .chain([0])
+                                        .collect::<Vec<_>>()
                                     ))
                                     .chars(),
                                 );
@@ -21532,12 +21537,14 @@ pub unsafe fn __text_456(__return: *mut Vec<libc::c_char>, m: LvalueRef<Const<st
             };
         } else {
             (__return).write({
-                let mut __tmp2 = (std_chrono_month::to_u32(LvalueRef::bind(&raw const (*m))))
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as libc::c_char)
-                    .chain([0])
-                    .collect::<Vec<_>>();
+                let mut __tmp2 = u32::format_into(
+                    std_chrono_month::to_u32(LvalueRef::bind(&raw const (*m))),
+                    &mut std::fmt::NumBuffer::new(),
+                )
+                .bytes()
+                .map(|__b| __b as libc::c_char)
+                .chain([0])
+                .collect::<Vec<_>>();
                 __tmp2.pop();
                 __tmp2.extend_from_slice(::std::slice::from_raw_parts(
                     c" is not a valid month".as_ptr(),
@@ -21618,13 +21625,14 @@ pub unsafe fn __text_290(
             };
         } else {
             (__return).write({
-                let mut __tmp2 =
-                    (std_chrono_weekday::c_encoding(LvalueRef::bind(&raw const (*day))))
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as libc::c_char)
-                        .chain([0])
-                        .collect::<Vec<_>>();
+                let mut __tmp2 = u32::format_into(
+                    std_chrono_weekday::c_encoding(LvalueRef::bind(&raw const (*day))),
+                    &mut std::fmt::NumBuffer::new(),
+                )
+                .bytes()
+                .map(|__b| __b as libc::c_char)
+                .chain([0])
+                .collect::<Vec<_>>();
                 __tmp2.pop();
                 __tmp2.extend_from_slice(::std::slice::from_raw_parts(
                     c" is not a valid weekday".as_ptr(),
@@ -21675,8 +21683,7 @@ pub unsafe fn __text_458(
                     };
                     __s.append_chars(
                         (*temporary!(
-                            __tmp_768 = (i)
-                                .format_into(&mut std::fmt::NumBuffer::new())
+                            __tmp_768 = u32::format_into(i, &mut std::fmt::NumBuffer::new())
                                 .bytes()
                                 .map(|__b| __b as libc::c_char)
                                 .chain([0])
@@ -24511,12 +24518,14 @@ pub unsafe fn check_position_508(
                                     };
                                     __s.append_chars(
                                         (*temporary!(
-                                            __tmp_1049 = (pos as u64)
-                                                .format_into(&mut std::fmt::NumBuffer::new())
-                                                .bytes()
-                                                .map(|__b| __b as libc::c_char)
-                                                .chain([0])
-                                                .collect::<Vec<_>>()
+                                            __tmp_1049 = u64::format_into(
+                                                pos as u64,
+                                                &mut std::fmt::NumBuffer::new()
+                                            )
+                                            .bytes()
+                                            .map(|__b| __b as libc::c_char)
+                                            .chain([0])
+                                            .collect::<Vec<_>>()
                                         ))
                                         .chars(),
                                     );
@@ -24536,12 +24545,14 @@ pub unsafe fn check_position_508(
                             };
                             __s.append_chars(
                                 (*temporary!(
-                                    __tmp_1050 = (((*self_).len() - 1) as u64)
-                                        .format_into(&mut std::fmt::NumBuffer::new())
-                                        .bytes()
-                                        .map(|__b| __b as libc::c_char)
-                                        .chain([0])
-                                        .collect::<Vec<_>>()
+                                    __tmp_1050 = u64::format_into(
+                                        ((*self_).len() - 1) as u64,
+                                        &mut std::fmt::NumBuffer::new()
+                                    )
+                                    .bytes()
+                                    .map(|__b| __b as libc::c_char)
+                                    .chain([0])
+                                    .collect::<Vec<_>>()
                                 ))
                                 .chars(),
                             );

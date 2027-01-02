@@ -421,29 +421,20 @@ unsafe fn main_0() -> i32 {
             None => usize::MAX,
         }) == ((-1_i64 as u64) as usize)
     );
-    pos = {
-        let __hay = &(result)[..(result).len() - 1];
-        let __needle = ::std::slice::from_raw_parts(c"f".as_ptr(), libc::strlen(c"f".as_ptr()));
-        ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-            .find(|&__i| __hay[__i..].starts_with(__needle))
-            .unwrap_or(usize::MAX)
-    };
+    pos = (result).find_chars(
+        ::std::slice::from_raw_parts(c"f".as_ptr(), libc::strlen(c"f".as_ptr())),
+        0_usize,
+    );
     assert!((pos) == (5_usize));
-    pos = {
-        let __hay = &(result)[..(result).len() - 1];
-        let __needle = ::std::slice::from_raw_parts(c"oo".as_ptr(), libc::strlen(c"oo".as_ptr()));
-        ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-            .find(|&__i| __hay[__i..].starts_with(__needle))
-            .unwrap_or(usize::MAX)
-    };
+    pos = (result).find_chars(
+        ::std::slice::from_raw_parts(c"oo".as_ptr(), libc::strlen(c"oo".as_ptr())),
+        0_usize,
+    );
     assert!((pos) == (6_usize));
-    pos = {
-        let __hay = &(result)[..(result).len() - 1];
-        let __needle = ::std::slice::from_raw_parts(c"x".as_ptr(), libc::strlen(c"x".as_ptr()));
-        ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-            .find(|&__i| __hay[__i..].starts_with(__needle))
-            .unwrap_or(usize::MAX)
-    };
+    pos = (result).find_chars(
+        ::std::slice::from_raw_parts(c"x".as_ptr(), libc::strlen(c"x".as_ptr())),
+        0_usize,
+    );
     assert!((pos) == ((-1_i64 as u64) as usize));
     let mut string_to_cast: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"cast".as_ptr(),
@@ -834,8 +825,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
-                __tmp_11 = (-42_i32)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_11 = i32::format_into(-42_i32, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -856,12 +846,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
-                __tmp_12 = ((-9223372036854775807_i64) - (1_i64))
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as libc::c_char)
-                    .chain([0])
-                    .collect::<Vec<_>>()
+                __tmp_12 = i64::format_into(
+                    (-9223372036854775807_i64) - (1_i64),
+                    &mut std::fmt::NumBuffer::new()
+                )
+                .bytes()
+                .map(|__b| __b as libc::c_char)
+                .chain([0])
+                .collect::<Vec<_>>()
             )) == {
                 std::slice::from_raw_parts(
                     c"-9223372036854775808".as_ptr(),
@@ -878,8 +870,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
-                __tmp_13 = ((1_i64) << (40))
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_13 = i64::format_into((1_i64) << (40), &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -900,8 +891,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_14: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
-                __tmp_14 = (4294967295_u32)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_14 = u32::format_into(4294967295_u32, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -922,12 +912,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_15: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
-                __tmp_15 = (18446744073709551615_u64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as libc::c_char)
-                    .chain([0])
-                    .collect::<Vec<_>>()
+                __tmp_15 =
+                    u64::format_into(18446744073709551615_u64, &mut std::fmt::NumBuffer::new())
+                        .bytes()
+                        .map(|__b| __b as libc::c_char)
+                        .chain([0])
+                        .collect::<Vec<_>>()
             )) == {
                 std::slice::from_raw_parts(
                     c"18446744073709551615".as_ptr(),
@@ -944,8 +934,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(
-                __tmp_16 = (0_u64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_16 = u64::format_into(0_u64, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -1001,8 +990,7 @@ unsafe fn main_0() -> i32 {
             }
         )
     };
-    let mut label: Vec<libc::c_char> = (t0 as u64)
-        .format_into(&mut std::fmt::NumBuffer::new())
+    let mut label: Vec<libc::c_char> = u64::format_into(t0 as u64, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as libc::c_char)
         .chain([0])
@@ -1024,8 +1012,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_20: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_19 = (-five)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_19 = i32::format_into(-five, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -1037,8 +1024,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             }) && ((*temporary!(
-                __tmp_20 = (!bits)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                __tmp_20 = u32::format_into(!bits, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])

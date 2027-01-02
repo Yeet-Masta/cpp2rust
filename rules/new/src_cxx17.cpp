@@ -32,3 +32,39 @@ void *f13(std::size_t a0, const std::nothrow_t &a1) {
 void *f14(std::size_t a0, const std::nothrow_t &a1) {
   return ::operator new[](a0, a1);
 }
+
+void f16(void *a0, void *a1) { return ::operator delete(a0, a1); }
+
+void f17(void *a0, void *a1) { return ::operator delete[](a0, a1); }
+
+void f18(void *a0, std::size_t a1, std::align_val_t a2) {
+  return ::operator delete(a0, a1, a2);
+}
+
+void f19(void *a0, std::size_t a1, std::align_val_t a2) {
+  return ::operator delete[](a0, a1, a2);
+}
+
+void *f20(std::size_t a0, std::align_val_t a1, const std::nothrow_t &a2) {
+  return ::operator new(a0, a1, a2);
+}
+
+void *f21(std::size_t a0, std::align_val_t a1, const std::nothrow_t &a2) {
+  return ::operator new[](a0, a1, a2);
+}
+
+void f22(void *a0, const std::nothrow_t &a1) {
+  return ::operator delete(a0, a1);
+}
+
+void f23(void *a0, const std::nothrow_t &a1) {
+  return ::operator delete[](a0, a1);
+}
+
+void f24(void *a0, std::align_val_t a1, const std::nothrow_t &a2) {
+  return ::operator delete(a0, a1, a2);
+}
+
+void f25(void *a0, std::align_val_t a1, const std::nothrow_t &a2) {
+  return ::operator delete[](a0, a1, a2);
+}

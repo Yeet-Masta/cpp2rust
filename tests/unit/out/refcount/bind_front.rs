@@ -315,6 +315,12 @@ pub fn __cpp2rust_element_9(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_int__int_ {
     pub fn constructor_3_1(this: Ptr<Self>, values_0: RvalueRef<i32>, values_1: RvalueRef<i32>) {
         let values_0 = values_0.as_pointer();
@@ -330,8 +336,14 @@ impl std_tuple_int__int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_int__int__unusable {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std_tuple_int__int_ {
     #[offset(0)]
@@ -350,6 +362,12 @@ impl std_tuple_S_ptr__int_ {
         );
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_S_ptr__int__unusable {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -372,6 +390,12 @@ impl std_tuple_std_unique_ptr_int__std_default_delete_int___ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_std_unique_ptr_int___unusable {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[is_three_way_comparable]
 #[derive(CppRecord, Destructible)]
 #[byte_size(8)]
@@ -388,7 +412,7 @@ impl std_tuple_std_unique_ptr_int__std_default_delete_int___ {
         let _a0 = _a0.as_pointer();
         std___cpp2rust_tuple_elements_0__std_unique_ptr_int__std_default_delete_int___::constructor_7(field_ptr!(this, __elements), RvalueRef::bind(field_ptr!(_a0 , __elements) )) ;
     }
-    fn __assign_moved_29_class_std_unique_ptr_int__0(
+    fn __assign_moved_30_class_std_unique_ptr_int__0(
         this: LvalueRef<Self>,
         other: LvalueRef<std_tuple_std_unique_ptr_int__std_default_delete_int___>,
         mut _a1: std___cpp2rust_indices_0_,
@@ -414,7 +438,7 @@ impl MoveAssignable for std_tuple_std_unique_ptr_int__std_default_delete_int___ 
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            std_tuple_std_unique_ptr_int__std_default_delete_int___::__assign_moved_29_class_std_unique_ptr_int__0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , )
+            std_tuple_std_unique_ptr_int__std_default_delete_int___::__assign_moved_30_class_std_unique_ptr_int__0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , )
         };
         return LvalueRef::bind((this).clone());
     }
@@ -527,6 +551,14 @@ pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__in
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int____invocable_const_std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int___int_
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
     Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
@@ -593,7 +625,7 @@ impl std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_ {
             std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_::__call_1_class_std___cpp2rust_partial_true__class__lambda_at_bind_front_cpp_15_7___int__int__ref_0_1_int ( LvalueRef ::bind ( (this ).clone() ) , <std_integer_sequence_unsigned_long__0__1_ >::default() , RvalueRef ::bind ( (args ).clone() ) , )
         };
     }
-    pub fn operator_call_5_int(this: RvalueRef<Self>, args: RvalueRef<i32>) -> i32 {
+    pub fn operator_call_7_int(this: RvalueRef<Self>, args: RvalueRef<i32>) -> i32 {
         let this = this.as_pointer();
         let args = args.as_pointer();
         return {
@@ -1088,7 +1120,7 @@ fn main_0() -> i32 {
                 {
                     {
                         temporary!(__tmp_19 = Rc::new(RefCell::new(8)));
-                        std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_ :: operator_call_5_int ( RvalueRef::bind(copy .as_pointer() ) , RvalueRef ::bind ( __tmp_19.as_pointer() ) , )
+                        std___cpp2rust_partial_true___lambda_at_bind_front_cpp_15_7___int__int_ :: operator_call_7_int ( RvalueRef::bind(copy .as_pointer() ) , RvalueRef ::bind ( __tmp_19.as_pointer() ) , )
                     }
                 },
             ) {

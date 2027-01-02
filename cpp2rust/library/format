@@ -8,6 +8,8 @@
 #ifndef _GLIBCXX_FORMAT
 #define _GLIBCXX_FORMAT 1
 
+#define __glibcxx_want_format_ranges
+
 #include <bits/c++config.h>
 #define __glibcxx_want_format
 #define __glibcxx_want_format_uchar
@@ -31,7 +33,7 @@
 #include <variant>
 
 // Not a system header, even if one includes it.
-# 35 "format"
+# 37 "format"
 namespace std {
 class format_error : public runtime_error {
 public:

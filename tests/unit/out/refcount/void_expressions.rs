@@ -894,6 +894,11 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
             }
         };
+        let rest: Value<Rest_5> = Rc::new(RefCell::new(Rest_5 {
+            self_: (this).clone(),
+            half: half.as_pointer(),
+        }));
+        let _dtor_rest = DestroyGuard::new(&rest);
         {
             std_list_long_long__std_allocator_long_long__::sort_73_struct_std_less_long_long_(
                 LvalueRef::bind(this.clone()),
@@ -936,6 +941,50 @@ impl Destructible for std_list_long_long__std_allocator_long_long__ {
         };
         field!(this, end_).cloned().delete();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
+)]
+#[byte_size(16)]
+pub struct Rest_5 {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub self_: Ptr<std_list_long_long__std_allocator_long_long__>,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub half: Ptr<std_list_long_long__std_allocator_long_long__>,
+}
+impl Destructible for Rest_5 {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            temporary!(__tmp_8: Value<std___cpp2rust_list_iterator_long_long__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                std_list_long_long__std_allocator_long_long__::splice_58(
+                    LvalueRef::bind((field!(this, self_).cloned()).clone()),
+                    {
+                        let __v: Value<std___cpp2rust_list_iterator_long_long__true_> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        std___cpp2rust_list_iterator_long_long__true_::constructor_3_1(
+                            __v.as_pointer(),
+                            LvalueRef::bind(temporary!(
+                                __tmp_8 = Rc::new(RefCell::new({
+                                    std_list_long_long__std_allocator_long_long__::end_22(
+                                        LvalueRef::bind((field!(this, self_).cloned()).clone()),
+                                    )
+                                }))
+                            )),
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    LvalueRef::bind((field!(this, half).cloned()).clone()),
+                )
+            }
+        };
     }
 }
 #[derive(TypeTraits)]
@@ -985,7 +1034,7 @@ impl Conv {
         return r;
     }
 }
-pub fn pick_5(mut x: i32) -> i32 {
+pub fn pick_6(mut x: i32) -> i32 {
     'switch: {
         match { x } {
             __v if __v == 1 => {
@@ -1039,7 +1088,7 @@ fn main_0() -> i32 {
                 2,
             )
         }) as f64,
-        { pick_5(1,) }
+        { pick_6(1,) }
     );
     &({
         if { (*c.borrow()).base } > 3 {
@@ -1058,20 +1107,20 @@ fn main_0() -> i32 {
         }
     };
     object!(l, std_list_long_long__std_allocator_long_long__, |l| {
-        temporary!(__tmp_9: Value<Box<[ i64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_8: Value<CxxInitializerList<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_10: Value<CxxAllocator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<Box<[ i64 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_9: Value<CxxInitializerList<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_11: Value<CxxAllocator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_list_long_long__std_allocator_long_long__::constructor_6(
             l.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_9 = Rc::new(RefCell::new(Box::<[_]>::from([3_i64, 1_i64,]))))
+                __tmp_9 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_10 = Rc::new(RefCell::new(Box::<[_]>::from([3_i64, 1_i64,]))))
                         .decay(),
                     2
                 )))
             )),
             LvalueRef::bind(temporary!(
-                __tmp_10 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
+                __tmp_11 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
             )),
         )
     });

@@ -9,6 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ , }
@@ -17,6 +18,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_b
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , }
@@ -169,12 +171,24 @@ pub fn __cpp2rust_element_5(
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_ {
     pub fn constructor_3_1(this: Ptr<Self>, values_0: Ptr<i8>, values_1: RvalueRef<i32>) {
         let values_1 = values_1.as_pointer();
         std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_allocator_char____int_::constructor_2_1(field_ptr!(this, __elements), <std___cpp2rust_elements_tag >::default() , (values_0 ).clone() , RvalueRef::bind((values_1 ).clone() )) ;
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_std_basic_string_char___int__unusable {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -201,7 +215,7 @@ impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char_
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::__swap_30_0_1 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0__1_ >::default() , )
+            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::__swap_32_0_1 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0__1_ >::default() , )
         };
     }
     fn __assign_28_class_std_basic_string_char__int_0_1(
@@ -244,7 +258,7 @@ impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char_
             .write(__rhs)
         };
     }
-    fn __assign_moved_29_class_std_basic_string_char__int_0_1(
+    fn __assign_moved_30_class_std_basic_string_char__int_0_1(
         this: LvalueRef<Self>,
         other: LvalueRef<
             std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_,
@@ -282,7 +296,7 @@ impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char_
             .write(__rhs)
         };
     }
-    fn __swap_30_0_1(
+    fn __swap_32_0_1(
         this: LvalueRef<Self>,
         other: LvalueRef<
             std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_,
@@ -354,7 +368,7 @@ impl MoveAssignable
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::__assign_moved_29_class_std_basic_string_char__int_0_1 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0__1_ >::default() , )
+            std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::__assign_moved_30_class_std_basic_string_char__int_0_1 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0__1_ >::default() , )
         };
         return LvalueRef::bind((this).clone());
     }

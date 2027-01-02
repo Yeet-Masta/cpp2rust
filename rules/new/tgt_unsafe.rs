@@ -74,3 +74,43 @@ unsafe fn f14(a0: usize, a1: &u8) -> *mut ::libc::c_void {
 fn f15() -> u8 {
     0
 }
+
+fn f16(a0: *mut ::libc::c_void, a1: *mut ::libc::c_void) {
+    let _ = (a0, a1);
+}
+
+fn f17(a0: *mut ::libc::c_void, a1: *mut ::libc::c_void) {
+    let _ = (a0, a1);
+}
+
+unsafe fn f18(a0: *mut ::libc::c_void, a1: usize, a2: usize) {
+    c_free(a0)
+}
+
+unsafe fn f19(a0: *mut ::libc::c_void, a1: usize, a2: usize) {
+    c_free(a0)
+}
+
+unsafe fn f20(a0: usize, a1: usize, a2: &u8) -> *mut ::libc::c_void {
+    c_aligned_malloc(a0, a1)
+}
+
+unsafe fn f21(a0: usize, a1: usize, a2: &u8) -> *mut ::libc::c_void {
+    c_aligned_malloc(a0, a1)
+}
+
+unsafe fn f22(a0: *mut ::libc::c_void, a1: &u8) {
+    c_free(a0)
+}
+
+unsafe fn f23(a0: *mut ::libc::c_void, a1: &u8) {
+    c_free(a0)
+}
+
+unsafe fn f24(a0: *mut ::libc::c_void, a1: usize, a2: &u8) {
+    c_free(a0)
+}
+
+unsafe fn f25(a0: *mut ::libc::c_void, a1: usize, a2: &u8) {
+    c_free(a0)
+}

@@ -20,6 +20,7 @@
 #include "converter/factory.h"
 #include "converter/foreign_records.h"
 #include "converter/rules/rules_loader.h"
+#include "library_keywords.h"
 #include "translated_headers.h"
 
 namespace cpp2rust {
@@ -55,6 +56,7 @@ public:
   bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
     ForgetDeclarations();
     ForgetForeignRecords();
+    AddLibraryKeywords(CI);
     CI.getPreprocessor().addPPCallbacks(
         std::make_unique<TranslatedHeaders>(CI.getSourceManager()));
     CI.getPreprocessor().AddPragmaHandler(
@@ -83,6 +85,7 @@ public:
   bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
     ForgetDeclarations();
     ForgetForeignRecords();
+    AddLibraryKeywords(CI);
     CI.getPreprocessor().addPPCallbacks(
         std::make_unique<TranslatedHeaders>(CI.getSourceManager()));
     return true;

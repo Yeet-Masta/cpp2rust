@@ -6,6 +6,9 @@
 #ifndef _GLIBCXX_THREAD
 #define _GLIBCXX_THREAD 1
 
+#define __glibcxx_want_formatters
+#define __glibcxx_want_jthread
+
 #include <bits/std_thread.h>
 #include <bits/this_thread_sleep.h>
 #include <bits/version.h>
@@ -14,7 +17,7 @@
 #endif
 
 // Not a system header, even if one includes it.
-# 18 "thread"
+# 21 "thread"
 namespace std {
 #if __cplusplus > 201703L
 class jthread {

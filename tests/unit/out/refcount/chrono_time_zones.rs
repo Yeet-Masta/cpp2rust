@@ -5420,6 +5420,7 @@ pub fn back_inserter_175(
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -7284,32 +7285,35 @@ pub fn operator_shl_218(
     let out = out.as_pointer();
     let chars: Value<std_basic_string_view_char__std_char_traits_char__> =
         Rc::new(RefCell::new(chars));
-    return LvalueRef::bind({
-        let mut __tmp_248 = {
-            {
-                let mut __tmp_249 = {
-                    {
-                        std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
-                            chars.as_pointer(),
-                        ))
-                    }
-                };
-                let mut __tmp_250 = {
-                    {
-                        std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
-                            chars.as_pointer(),
-                        ))
-                    }
-                };
-                let mut __v = Vec::with_capacity((__tmp_250) + 1);
-                (__tmp_249).with_slice(__tmp_250, |__s| __v.extend_from_slice(__s));
-                __v.push(0);
-                __v
-            }
-        };
-        out.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_248)));
-        (out).clone()
-    });
+    {
+        return LvalueRef::bind({
+            let mut __tmp_248 = {
+                {
+                    let mut __tmp_249 = {
+                        {
+                            std_basic_string_view_char__std_char_traits_char__::data(
+                                LvalueRef::bind(chars.as_pointer()),
+                            )
+                        }
+                    };
+                    let mut __tmp_250 = {
+                        {
+                            std_basic_string_view_char__std_char_traits_char__::size(
+                                LvalueRef::bind(chars.as_pointer()),
+                            )
+                        }
+                    };
+                    let mut __v = Vec::with_capacity((__tmp_250) + 1);
+                    (__tmp_249).with_slice(__tmp_250, |__s| __v.extend_from_slice(__s));
+                    __v.push(0);
+                    __v
+                }
+            };
+            out.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_248)));
+            (out).clone()
+        });
+    }
+    panic!("ub: non-void function does not return a value")
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -9763,7 +9767,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 arg . _M_handle . _M_object = ( (value ).clone()  ).to_any() ;
 arg . _M_handle . _M_format =   FnPtr::<fn(LvalueRef<std_basic_format_parse_context_char_ >,LvalueRef<std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ >,AnyPtr ,)>::new(std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char____char___handle::_S_format_2_class_std_chrono_zoned_time_class_std_chrono_duration_long___)   ;
 } } } } } } } } } } } return arg ;
-} pub fn _M_visit_4_class__lambda_at_format_1268_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
+} pub fn _M_visit_4_class__lambda_at_format_1270_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this = this.const_cast(); let visitor = visitor.as_pointer(); ;
 ;
 'switch: { match { field!(this , _M_kind).read()  } { __v if __v == std___format___kind_none  => { break 'switch ;
 }, __v if __v == std___format___kind_boolean  => { return   { ({ ( *visitor.upgrade().deref()  ).clone() }) .spec::<fn(bool ,) -> usize >(0) .call (   field!(this , _M_unsigned).read() != 0_u128   , ) }   ;
@@ -10287,7 +10291,7 @@ panic!("ub: non-void function does not return a value") } , | mut value : std_mo
 {   { __invalid_arg_id_239 ( ) }   ;
 } ( { __throw_format_error_227 ( Ptr::<i8 >::from_string_literal(b"format error: argument used for width or precision must be a non-negative integer" ) , ) } ) ;
 panic!("ub: non-void function does not return a value") } ) )));
-            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1268_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_271.as_pointer() ) , )
+            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1270_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_271.as_pointer() ) , )
         }
     };
 }
@@ -20850,14 +20854,8 @@ impl std_chrono_tzdb {
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars());
                 }
             };
-            let mut at: usize = {
-                let __hay = &(*name.borrow())[..(*name.borrow()).len().saturating_sub(1)];
-                (Ptr::<i8>::from_string_literal(b"zoneinfo/")).with_c_str(|__needle| {
-                    ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                        .find(|&__i| __hay[__i..].starts_with(__needle))
-                        .unwrap_or(usize::MAX)
-                })
-            };
+            let mut at: usize = (Ptr::<i8>::from_string_literal(b"zoneinfo/"))
+                .with_c_str(|__needle| (*name.borrow()).find_chars(__needle, 0_usize));
             {
                 temporary!(__tmp_676: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
@@ -21583,14 +21581,8 @@ pub fn remote_version_353(__return: Ptr<Vec<i8>>) {
             __read_file_338(text.clone(), LvalueRef::bind(__tmp_705.as_pointer()))
         }
     });
-    let mut begin: usize = {
-        let __hay = &(*text.borrow())[..(*text.borrow()).len().saturating_sub(1)];
-        (Ptr::<i8>::from_string_literal(b"version ")).with_c_str(|__needle| {
-            ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
-    };
+    let mut begin: usize = (Ptr::<i8>::from_string_literal(b"version "))
+        .with_c_str(|__needle| (*text.borrow()).find_chars(__needle, 0_usize));
     if begin == usize::MAX {
         (__return.clone()).write(vec![0]);
     } else {
@@ -22731,8 +22723,7 @@ impl std___format___chrono_writer {
             if century >= 100 {
                 {
                     let mut __tmp_730 = {
-                        (century / 100)
-                            .format_into(&mut std::fmt::NumBuffer::new())
+                        i32::format_into(century / 100, &mut std::fmt::NumBuffer::new())
                             .bytes()
                             .map(|__b| __b as i8)
                             .chain([0])
@@ -23331,12 +23322,14 @@ impl std___format___chrono_writer {
                     if (field!(field!(this, fields), parts).read() & (128 as i32)) != 0 {
                         {
                             let mut __tmp_774 = {
-                                (field!(field!(this, fields), days).read())
-                                    .format_into(&mut std::fmt::NumBuffer::new())
-                                    .bytes()
-                                    .map(|__b| __b as i8)
-                                    .chain([0])
-                                    .collect::<Vec<_>>()
+                                i64::format_into(
+                                    field!(field!(this, fields), days).read(),
+                                    &mut std::fmt::NumBuffer::new(),
+                                )
+                                .bytes()
+                                .map(|__b| __b as i8)
+                                .chain([0])
+                                .collect::<Vec<_>>()
                             };
                             field!(this, out).with_mut(|__v: &mut Vec<i8>| {
                                 __v.append_chars((__tmp_774).chars())
@@ -27078,17 +27071,16 @@ pub fn check_position_437(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut 
                                         };
                                         __s.append_chars(
                                             (*temporary!(
-                                                __tmp_1061 =
-                                                    Rc::new(RefCell::new(
-                                                        (pos as u64)
-                                                            .format_into(
-                                                                &mut std::fmt::NumBuffer::new()
-                                                            )
-                                                            .bytes()
-                                                            .map(|__b| __b as i8)
-                                                            .chain([0])
-                                                            .collect::<Vec<_>>()
-                                                    ))
+                                                __tmp_1061 = Rc::new(RefCell::new(
+                                                    u64::format_into(
+                                                        pos as u64,
+                                                        &mut std::fmt::NumBuffer::new()
+                                                    )
+                                                    .bytes()
+                                                    .map(|__b| __b as i8)
+                                                    .chain([0])
+                                                    .collect::<Vec<_>>()
+                                                ))
                                             )
                                             .upgrade()
                                             .deref())
@@ -27107,12 +27099,14 @@ pub fn check_position_437(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut 
                                 __s.append_chars(
                                     (*temporary!(
                                         __tmp_1062 = Rc::new(RefCell::new(
-                                            ({ ((*self_.upgrade().deref()).len() - 1) as u64 })
-                                                .format_into(&mut std::fmt::NumBuffer::new())
-                                                .bytes()
-                                                .map(|__b| __b as i8)
-                                                .chain([0])
-                                                .collect::<Vec<_>>()
+                                            u64::format_into(
+                                                { ((*self_.upgrade().deref()).len() - 1) as u64 },
+                                                &mut std::fmt::NumBuffer::new()
+                                            )
+                                            .bytes()
+                                            .map(|__b| __b as i8)
+                                            .chain([0])
+                                            .collect::<Vec<_>>()
                                         ))
                                     )
                                     .upgrade()

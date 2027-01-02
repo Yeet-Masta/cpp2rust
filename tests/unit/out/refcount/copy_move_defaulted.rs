@@ -228,7 +228,7 @@ pub struct Implicit {
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Memberwise)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct DefaultCopyUserMove {
@@ -830,7 +830,7 @@ fn main_0() -> i32 {
             && (field!((vec_).element(1_usize), v).read() == 9)
     );
     object!(m, DefaultCopyUserMove::constructor_1(7));
-    let m1: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(*m.borrow()));
+    let m1: Value<DefaultCopyUserMove> = Rc::new(RefCell::new((*m.borrow()).clone()));
     object!(
         m2,
         DefaultCopyUserMove::constructor_3(RvalueRef::bind(m.as_pointer()))

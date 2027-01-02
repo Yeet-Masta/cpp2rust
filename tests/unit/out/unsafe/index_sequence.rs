@@ -181,6 +181,14 @@ pub unsafe fn __cpp2rust_element_2(
     let elements = elements.as_ptr() as *const std___cpp2rust_tuple_elements_0__int__int__int_;
     return LvalueRef::bind(&(*elements).element);
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_convert_tag {
+    __empty: EmptyObject,
+}
 impl std_tuple_int__int__int_ {
     pub unsafe fn constructor_3_1(
         this: *mut Self,
@@ -199,6 +207,14 @@ impl std_tuple_int__int__int_ {
             RvalueRef::bind(values_2),
         );
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple_int__int__int__unusable {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]

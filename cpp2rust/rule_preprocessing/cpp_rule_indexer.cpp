@@ -1,13 +1,15 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#include <clang/AST/ASTConsumer.h>
 #include <clang/AST/ASTContext.h>
 #include <clang/AST/Decl.h>
 #include <clang/AST/DeclTemplate.h>
 #include <clang/AST/ExprCXX.h>
 #include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Basic/TokenKinds.h>
-#include <clang/Frontend/ASTUnit.h>
+#include <clang/Frontend/CompilerInstance.h>
+#include <clang/Frontend/FrontendAction.h>
 #include <clang/Tooling/Tooling.h>
 #include <clang/Tooling/Transformer/SourceCode.h>
 #include <llvm/ADT/STLExtras.h>
@@ -22,6 +24,8 @@
 #include <cstdlib>
 #include <filesystem>
 #include <format>
+#include <functional>
+#include <memory>
 #include <set>
 #include <string>
 #include <unordered_map>
@@ -30,6 +34,7 @@
 
 #include "compat/platform_flags.h"
 #include "converter/rules/rules_loader.h"
+#include "library_keywords.h"
 
 namespace fs = std::filesystem;
 
@@ -93,6 +98,11 @@ void AddRequiredClasses(clang::QualType type,
     return;
   }
   if (auto alias = type->getAs<clang::TypedefType>()) {
+    // A member may be that of a base of the class that the rule names.
+    if (auto qualifier = alias->getQualifier();
+        qualifier.getKind() == clang::NestedNameSpecifier::Kind::Type) {
+      AddRequiredClasses(clang::QualType(qualifier.getAsType(), 0), required);
+    }
     if (auto record = llvm::dyn_cast<clang::RecordDecl>(
             alias->getDecl()->getDeclContext())) {
       if (auto key = RulesLoader::ClassKey(record); !key.empty()) {
@@ -127,6 +137,16 @@ RequiredClasses(const clang::Decl *rule, const clang::TypedefNameDecl *alias) {
     AddRequiredClasses(alias->getUnderlyingType(), required);
   } else if (auto fn = rule->getAsFunction()) {
     AddRequiredClasses(fn->getType(), required);
+    auto call = llvm::dyn_cast<clang::CallExpr>(
+        llvm::cast<clang::ReturnStmt>(
+            llvm::cast<clang::CompoundStmt>(fn->getBody())->body_front())
+            ->getRetValue()
+            ->IgnoreImplicit());
+    auto callee = call ? call->getDirectCallee() : nullptr;
+    if (callee && callee->isReservedGlobalPlacementOperator()) {
+      // It is only declared in <new>, like this class.
+      required.insert("std/nothrow_t");
+    }
   } else if (auto var = llvm::dyn_cast<clang::VarDecl>(rule)) {
     AddRequiredClasses(var->getType(), required);
   }
@@ -383,9 +403,41 @@ void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
   }
 }
 
-std::unique_ptr<clang::ASTUnit>
-BuildAST(const fs::path &src_path, bool is_c,
-         const std::vector<std::string> &cxx_flags) {
+using ASTCallback = std::function<void(clang::ASTContext &)>;
+
+class IndexAction : public clang::ASTFrontendAction {
+public:
+  explicit IndexAction(ASTCallback callback) : callback_(std::move(callback)) {}
+
+  bool BeginSourceFileAction(clang::CompilerInstance &CI) override {
+    AddLibraryKeywords(CI);
+    return true;
+  }
+
+  std::unique_ptr<clang::ASTConsumer>
+  CreateASTConsumer(clang::CompilerInstance &, llvm::StringRef) override {
+    return std::make_unique<Consumer>(callback_);
+  }
+
+private:
+  class Consumer : public clang::ASTConsumer {
+  public:
+    explicit Consumer(ASTCallback &callback) : callback_(callback) {}
+    void HandleTranslationUnit(clang::ASTContext &ctx) override {
+      if (!ctx.getDiagnostics().hasErrorOccurred()) {
+        callback_(ctx);
+      }
+    }
+
+  private:
+    ASTCallback &callback_;
+  };
+
+  ASTCallback callback_;
+};
+
+void WithAST(const fs::path &src_path, bool is_c,
+             const std::vector<std::string> &cxx_flags, ASTCallback callback) {
   auto flags = getPlatformClangBeginFlags();
   flags.push_back("-isystem" + src_path.parent_path().string());
   if (!is_c) {
@@ -399,21 +451,21 @@ BuildAST(const fs::path &src_path, bool is_c,
     llvm::errs() << "ERROR: cannot read " << src_path.string() << '\n';
     std::exit(EXIT_FAILURE);
   }
-  auto ast = clang::tooling::buildASTFromCodeWithArgs(
-      (*code)->getBuffer(), flags, src_path.string(),
-      is_c ? CLANG_C_COMPILER : CLANG_CXX_COMPILER);
-  if (!ast || ast->getDiagnostics().hasErrorOccurred()) {
+  if (!clang::tooling::runToolOnCodeWithArgs(
+          std::make_unique<IndexAction>(std::move(callback)),
+          (*code)->getBuffer(), flags, src_path.string(),
+          is_c ? CLANG_C_COMPILER : CLANG_CXX_COMPILER)) {
     llvm::errs() << "ERROR: cannot parse " << src_path.string() << '\n';
     std::exit(EXIT_FAILURE);
   }
-  return ast;
 }
 
 void Index(const fs::path &src_path, bool is_c, const std::string &dir_name,
            const std::vector<std::string> &cxx_flags, llvm::json::Object &rules,
            llvm::json::Object &signatures) {
-  auto ast = BuildAST(src_path, is_c, cxx_flags);
-  IndexRuleFile(ast->getASTContext(), dir_name, rules, signatures);
+  WithAST(src_path, is_c, cxx_flags, [&](clang::ASTContext &ctx) {
+    IndexRuleFile(ctx, dir_name, rules, signatures);
+  });
 }
 
 void WriteJson(const fs::path &path, llvm::json::Object object) {
@@ -596,10 +648,12 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
   llvm::json::Object requirements;
   for (const auto &src_path : CxxRuleFiles(rule_dir)) {
     auto range = RuleFileStandards(src_path);
-    auto ast = BuildAST(src_path, /*is_c=*/false,
-                        {std::format("-std=c++{}", range.since)});
     llvm::json::Object rules;
-    IndexRuleFile(ast->getASTContext(), dir_name, rules, signatures);
+    WithAST(src_path, /*is_c=*/false, {std::format("-std=c++{}", range.since)},
+            [&](clang::ASTContext &ctx) {
+              IndexRuleFile(ctx, dir_name, rules, signatures);
+              IndexRequirementFile(ctx, src_path, range, requirements);
+            });
     for (auto &[key, entries] : rules) {
       for (auto &entry : *entries.getAsArray()) {
         auto &rule = *entry.getAsObject();
@@ -610,7 +664,6 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
       }
     }
     MergeRules(cxx_rules, std::move(rules));
-    IndexRequirementFile(ast->getASTContext(), src_path, range, requirements);
   }
   WriteJson(out, llvm::json::Object{{"signatures", std::move(signatures)},
                                     {"c", std::move(c_rules)},
@@ -629,10 +682,12 @@ void IndexRequirements(const fs::path &dir, const fs::path &out) {
   llvm::json::Object requirements;
   for (const auto &src_path : srcs) {
     auto range = RequirementFileStandards(src_path);
-    auto ast = BuildAST(src_path, /*is_c=*/false,
-                        {std::format("-std=c++{}", range.since),
-                         "-Wno-pragma-once-outside-header"});
-    IndexRequirementFile(ast->getASTContext(), src_path, range, requirements);
+    WithAST(src_path, /*is_c=*/false,
+            {std::format("-std=c++{}", range.since),
+             "-Wno-pragma-once-outside-header"},
+            [&](clang::ASTContext &ctx) {
+              IndexRequirementFile(ctx, src_path, range, requirements);
+            });
   }
   WriteJson(out, llvm::json::Object{{"c", llvm::json::Object()},
                                     {"cpp", llvm::json::Object()},

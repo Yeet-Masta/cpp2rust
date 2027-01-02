@@ -441,6 +441,15 @@ impl CopyAssignable for std_function_void__const_std_basic_string_char__ref__ {
         let this = this.as_pointer();
         let other = other.const_cast();
         if this != (other) {
+            let mut callable: Ptr<
+                std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
+            > = if (field!(other, callable_).cloned()).is_null() {
+                Ptr::<std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_>::null()
+            } else {
+                {
+                    std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::clone_virtual ( LvalueRef::bind(field!(other, callable_).cloned() ) , )
+                }
+            };
             {
                 let __p = field!(this, callable_).cloned();
                 if !__p.is_null() {
@@ -449,15 +458,7 @@ impl CopyAssignable for std_function_void__const_std_basic_string_char__ref__ {
                     __f(__p);
                 }
             };
-            field!(this, callable_).write(Ptr::<
-                std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_,
-            >::null());
-            if !((field!(other, callable_).cloned()).is_null()) {
-                let __rhs = {
-                    std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::clone_virtual ( LvalueRef::bind(field!(other, callable_).cloned() ) , )
-                };
-                field!(this, callable_).write(__rhs);
-            }
+            field!(this, callable_).write((callable).clone());
         }
         return LvalueRef::bind((this).clone());
     }

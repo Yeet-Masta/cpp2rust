@@ -6,11 +6,13 @@
 #ifndef CPP2RUST_LIBRARY_STACK
 #define CPP2RUST_LIBRARY_STACK
 
+#define __glibcxx_want_adaptor_iterator_pair_constructor
 #include <bits/cpp2rust_container.h>
+#include <bits/version.h>
 #include <deque>
 
 // Not a system header, even if one includes it.
-# 14 "stack"
+# 16 "stack"
 namespace std {
 template <class T, class Container = deque<T>> class stack {
 public:
@@ -94,12 +96,30 @@ template <class T, class C>
 bool operator<(const stack<T, C> &a, const stack<T, C> &b) {
   return a.__container() < b.__container();
 }
-#if __cplusplus < 202002L
+#if __cplusplus >= 202002L
+template <class T, three_way_comparable C>
+compare_three_way_result_t<C> operator<=>(const stack<T, C> &a,
+                                          const stack<T, C> &b) {
+  return a.__container() <=> b.__container();
+}
+#else
 template <class T, class C>
 bool operator!=(const stack<T, C> &a, const stack<T, C> &b) {
   return !(a == b);
 }
 #endif
+template <class T, class C>
+bool operator>(const stack<T, C> &a, const stack<T, C> &b) {
+  return a.__container() > b.__container();
+}
+template <class T, class C>
+bool operator<=(const stack<T, C> &a, const stack<T, C> &b) {
+  return a.__container() <= b.__container();
+}
+template <class T, class C>
+bool operator>=(const stack<T, C> &a, const stack<T, C> &b) {
+  return a.__container() >= b.__container();
+}
 template <class T, class C> void swap(stack<T, C> &a, stack<T, C> &b) {
   a.swap(b);
 }

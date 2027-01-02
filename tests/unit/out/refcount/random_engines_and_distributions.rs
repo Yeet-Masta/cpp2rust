@@ -972,28 +972,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             (  { let __object = this.clone(); temporary!(__tmp_7, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_11(__tmp_7.as_pointer(), n , c , LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) ); std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_84 ( LvalueRef::bind(__object) , pos , LvalueRef ::bind ( __tmp_7.as_pointer() ) , ) }   ).as_pointer()
         });
     }
-    pub fn insert_87(this: LvalueRef<Self>, mut position: Ptr<i32>, mut c: i32) -> Ptr<i32> {
-        let this = this.as_pointer();
-        let mut pos: usize = (((position).clone()
-            - ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this.clone()) , )
-            })) as i64) as usize;
-        {
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_86(
-                LvalueRef::bind(this.clone()),
-                pos,
-                1_usize,
-                c,
-            )
-        };
-        return ({
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24(
-                LvalueRef::bind(this.clone()),
-            )
-        })
-        .offset((pos) as isize);
-    }
-    pub fn erase_93(
+    pub fn erase(
         this: LvalueRef<Self>,
         mut pos: usize,
         mut n: usize,
@@ -1055,7 +1034,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             )
         };
         if chars_n == 0_usize {
-            return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase_93 ( LvalueRef::bind(this.clone()) , pos , n , ) }   ).as_pointer() ) ;
+            return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::erase ( LvalueRef::bind(this.clone()) , pos , n , ) }   ).as_pointer() ) ;
         }
         let mut size: usize = ((field!(this, size_).read()).wrapping_sub(n)).wrapping_add(chars_n);
         let mut capacity: usize = if size > field!(this, capacity_).read() {
@@ -1403,6 +1382,31 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_reverse_iterator_wchar_t_ptr_::operator_inc_8(LvalueRef::bind(first.as_pointer()));
         }
         return LvalueRef ::bind ( (  { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_58 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( chars .as_pointer() ) , ) }   ).as_pointer() ) ;
+    }
+    pub fn insert_87_wchar_t_ptr_0(
+        this: LvalueRef<Self>,
+        mut position: Ptr<i32>,
+        mut c: i32,
+    ) -> Ptr<i32> {
+        let this = this.as_pointer();
+        let mut pos: usize = (((position).clone()
+            - ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(this.clone()) , )
+            })) as i64) as usize;
+        {
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_86(
+                LvalueRef::bind(this.clone()),
+                pos,
+                1_usize,
+                c,
+            )
+        };
+        return ({
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24(
+                LvalueRef::bind(this.clone()),
+            )
+        })
+        .offset((pos) as isize);
     }
 }
 impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ {
@@ -2619,14 +2623,20 @@ pub struct std___cpp2rust_standard_facet_std_ctype_char__ {}
 impl std___cpp2rust_standard_facet_std_ctype_char__ {
     pub fn make(loc: LvalueRef<Const<std_locale>>) -> Ptr<std_ctype_char_> {
         let loc = loc.const_cast();
+        let name: Ptr<Vec<i8>> =
+            ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 1 as i32) }).const_cast();
+        if { __cpp2rust_is_classic_23(LvalueRef::bind((name).clone())) } {
+            return {
+                let __p = Ptr::alloc(<std_ctype_char_ as ZeroInitialization>::zero_init());
+                std_ctype_char_::constructor_1(__p.clone(), Ptr::<u16>::null(), false, 0_usize);
+                __p
+            };
+        }
         return ({
             let __p = Ptr::alloc(<std_ctype_byname_char_ as ZeroInitialization>::zero_init());
             std_ctype_byname_char_::constructor_2(
                 __p.clone(),
-                LvalueRef::bind(
-                    ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 1 as i32) })
-                        .const_cast(),
-                ),
+                LvalueRef::bind((name).clone()),
                 0_usize,
             );
             __p
@@ -2643,14 +2653,20 @@ pub struct std___cpp2rust_standard_facet_std_ctype_wchar_t__ {}
 impl std___cpp2rust_standard_facet_std_ctype_wchar_t__ {
     pub fn make(loc: LvalueRef<Const<std_locale>>) -> Ptr<std_ctype_wchar_t_> {
         let loc = loc.const_cast();
+        let name: Ptr<Vec<i8>> =
+            ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 1 as i32) }).const_cast();
+        if { __cpp2rust_is_classic_23(LvalueRef::bind((name).clone())) } {
+            return {
+                let __p = Ptr::alloc(<std_ctype_wchar_t_ as ZeroInitialization>::zero_init());
+                std_ctype_wchar_t_::constructor_1(__p.clone(), 0_usize);
+                __p
+            };
+        }
         return ({
             let __p = Ptr::alloc(<std_ctype_byname_wchar_t_ as ZeroInitialization>::zero_init());
             std_ctype_byname_wchar_t_::constructor_2(
                 __p.clone(),
-                LvalueRef::bind(
-                    ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 1 as i32) })
-                        .const_cast(),
-                ),
+                LvalueRef::bind((name).clone()),
                 0_usize,
             );
             __p
@@ -2667,14 +2683,20 @@ pub struct std___cpp2rust_standard_facet_std_numpunct_char__ {}
 impl std___cpp2rust_standard_facet_std_numpunct_char__ {
     pub fn make(loc: LvalueRef<Const<std_locale>>) -> Ptr<std_numpunct_char_> {
         let loc = loc.const_cast();
+        let name: Ptr<Vec<i8>> =
+            ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 2 as i32) }).const_cast();
+        if { __cpp2rust_is_classic_23(LvalueRef::bind((name).clone())) } {
+            return {
+                let __p = Ptr::alloc(<std_numpunct_char_ as ZeroInitialization>::zero_init());
+                std_numpunct_char_::constructor_1(__p.clone(), 0_usize);
+                __p
+            };
+        }
         return ({
             let __p = Ptr::alloc(<std_numpunct_byname_char_ as ZeroInitialization>::zero_init());
             std_numpunct_byname_char_::constructor_2(
                 __p.clone(),
-                LvalueRef::bind(
-                    ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 2 as i32) })
-                        .const_cast(),
-                ),
+                LvalueRef::bind((name).clone()),
                 0_usize,
             );
             __p
@@ -2691,14 +2713,20 @@ pub struct std___cpp2rust_standard_facet_std_numpunct_wchar_t__ {}
 impl std___cpp2rust_standard_facet_std_numpunct_wchar_t__ {
     pub fn make(loc: LvalueRef<Const<std_locale>>) -> Ptr<std_numpunct_wchar_t_> {
         let loc = loc.const_cast();
+        let name: Ptr<Vec<i8>> =
+            ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 2 as i32) }).const_cast();
+        if { __cpp2rust_is_classic_23(LvalueRef::bind((name).clone())) } {
+            return {
+                let __p = Ptr::alloc(<std_numpunct_wchar_t_ as ZeroInitialization>::zero_init());
+                std_numpunct_wchar_t_::constructor_1(__p.clone(), 0_usize);
+                __p
+            };
+        }
         return ({
             let __p = Ptr::alloc(<std_numpunct_byname_wchar_t_ as ZeroInitialization>::zero_init());
             std_numpunct_byname_wchar_t_::constructor_2(
                 __p.clone(),
-                LvalueRef::bind(
-                    ({ std_locale::__name_of(LvalueRef::bind((loc).clone()), 2 as i32) })
-                        .const_cast(),
-                ),
+                LvalueRef::bind((name).clone()),
                 0_usize,
             );
             __p
@@ -9588,7 +9616,13 @@ impl Destructible for std_numpunct_byname_wchar_t_ {
         Self::delete_virtual(this)
     }
 }
-pub fn __cpp2rust_group_140(
+pub fn __cpp2rust_has_groups_140(grouping: LvalueRef<Const<Vec<i8>>>) -> bool {
+    let grouping = grouping.const_cast();
+    return (!((*grouping.upgrade().deref()).len() <= 1))
+        && (((index!(grouping, 0_usize).read()) as i32) > 0)
+        && (((index!(grouping, 0_usize).read()) as i32) != 127);
+}
+pub fn __cpp2rust_group_141(
     __return: Ptr<Vec<i8>>,
     digits: LvalueRef<Const<Vec<i8>>>,
     mut separator: i8,
@@ -9639,17 +9673,17 @@ pub fn __cpp2rust_group_140(
         temporary!(__tmp_62: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_62 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_141(
+            basic_string_construct_142(
                 __return.clone(),
-                { basic_string_rbegin_142(LvalueRef::bind(reversed.as_pointer())) },
-                { basic_string_rend_143(LvalueRef::bind(reversed.as_pointer())) },
+                { basic_string_rbegin_143(LvalueRef::bind(reversed.as_pointer())) },
+                { basic_string_rend_144(LvalueRef::bind(reversed.as_pointer())) },
                 LvalueRef::bind(__tmp_62.as_pointer()),
             )
         }
     };
     return;
 }
-pub fn __cpp2rust_group_144(
+pub fn __cpp2rust_group_145(
     __return: Ptr<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
     digits: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
@@ -9707,7 +9741,7 @@ pub fn __cpp2rust_group_144(
     };
     return;
 }
-pub fn __cpp2rust_check_groups_145(
+pub fn __cpp2rust_check_groups_146(
     sizes: LvalueRef<Const<CxxVector<i32>>>,
     grouping: LvalueRef<Const<Vec<i8>>>,
 ) -> bool {
@@ -9739,7 +9773,7 @@ pub fn __cpp2rust_check_groups_145(
     }
     return true;
 }
-pub fn __cpp2rust_put_146(
+pub fn __cpp2rust_put_147(
     out: std_ostreambuf_iterator_char__std_char_traits_char__,
     stream: LvalueRef<std_ios_base>,
     mut fill: i8,
@@ -9801,7 +9835,7 @@ pub fn __cpp2rust_put_146(
     }
     return (*out.borrow()).clone();
 }
-pub fn __cpp2rust_put_147(
+pub fn __cpp2rust_put_148(
     out: std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__,
     stream: LvalueRef<std_ios_base>,
     mut fill: i32,
@@ -10317,7 +10351,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                         };
                     }
                 );
-                __cpp2rust_put_146(
+                __cpp2rust_put_147(
                     out,
                     LvalueRef::bind((stream).clone()),
                     fill,
@@ -10415,7 +10449,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         let this = this.const_cast();
         let stream = stream.as_pointer();
         return {
-            std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__put_float_23_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"" ) , )
+            std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__put_float_24_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"" ) , )
         };
     }
     fn do_put_17(
@@ -10428,7 +10462,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         let this = this.const_cast();
         let stream = stream.as_pointer();
         return {
-            std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__put_float_23_long_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"L" ) , )
+            std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__put_float_24_long_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"L" ) , )
         };
     }
     fn do_put_18(
@@ -10540,6 +10574,32 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
     fn __to_unsigned(mut value: i64) -> u64 {
         return value as u64;
     }
+    fn __widen(
+        __return: Ptr<Vec<i8>>,
+        kinds: LvalueRef<Const<std_ctype_char_>>,
+        mut text: Ptr<i8>,
+    ) {
+        let kinds = kinds.const_cast();
+        let result: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+        let _dtor_result = DestroyGuard::new(&result);
+        'loop_: while ((text.read()) as i32) != (('\0' as i8) as i32) {
+            'for_body: {
+                {
+                    let mut __tmp_65 = {
+                        { std_ctype_char_::widen_10(LvalueRef::bind((kinds).clone()), text.read()) }
+                    };
+                    result.with_mut(|__b0| {
+                        (*__b0).pop();
+                        (*__b0).push(__tmp_65);
+                        (*__b0).push(0)
+                    })
+                };
+            }
+            text.prefix_inc();
+        }
+        __return.write((*result.borrow_mut()).take_chars());
+        return;
+    }
     fn __put_integer(
         this: LvalueRef<Const<Self>>,
         mut out: std_ostreambuf_iterator_char__std_char_traits_char__,
@@ -10556,6 +10616,12 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                 74 as std__Ios_Fmtflags,
             )
         };
+        let kinds: Ptr<std_ctype_char_> = ({
+            use_facet_45(LvalueRef::bind(
+                ({ std_ios_base::_M_getloc(LvalueRef::bind((stream).clone())) }).const_cast(),
+            ))
+        })
+        .const_cast();
         let mut upper: bool = {
             std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__has(
                 LvalueRef::bind((stream).clone()),
@@ -10572,7 +10638,11 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             }
         } as u32;
         object!(prefix, Vec<i8>, |prefix| ({
-            __cpp2rust_widen_133(prefix.clone(), (sign).clone())
+            std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__widen(
+                prefix.clone(),
+                LvalueRef::bind((kinds).clone()),
+                (sign).clone(),
+            )
         }));
         let mut has_base: bool = (value != 0_u64)
             && ({
@@ -10583,19 +10653,9 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             });
         if (has_base) && (radix == 16_u32) {
             {
-                temporary!(__tmp_65: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_66: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    (*prefix.borrow_mut()) = (temporary!(__tmp_65, {
-                        __cpp2rust_widen_133(
-                            __tmp_65.as_pointer(),
-                            if upper {
-                                Ptr::<i8>::from_string_literal(b"0X")
-                            } else {
-                                Ptr::<i8>::from_string_literal(b"0x")
-                            },
-                        )
-                    }))
-                    .with_mut(|__v: &mut Vec<i8>| __v.take_chars());
+                    (*prefix.borrow_mut()) = (temporary!(__tmp_66,   { std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__widen ( __tmp_66.as_pointer() , LvalueRef ::bind ( (kinds ).clone() ) , if upper { Ptr::<i8 >::from_string_literal(b"0X" ) } else { Ptr::<i8 >::from_string_literal(b"0x" ) } , ) }   ) ).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ;
                 }
             };
         }
@@ -10606,31 +10666,36 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             __do_while = false;
             let mut digit: u32 = ((value).wrapping_rem(radix as u64)) as u32;
             {
-                let mut __tmp_66 = {
-                    (if digit < 10_u32 {
-                        (('0' as i8) as u32).wrapping_add(digit)
-                    } else {
-                        ((if upper { 'A' as i8 } else { 'a' as i8 }) as u32)
-                            .wrapping_add((digit).wrapping_sub(10_u32))
-                    } as i8)
+                let mut __tmp_67 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            if digit < 10_u32 {
+                                (('0' as i8) as u32).wrapping_add(digit)
+                            } else {
+                                ((if upper { 'A' as i8 } else { 'a' as i8 }) as u32)
+                                    .wrapping_add((digit).wrapping_sub(10_u32))
+                            } as i8,
+                        )
+                    }
                 };
                 reversed.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_66);
+                    (*__b0).push(__tmp_67);
                     (*__b0).push(0)
                 })
             };
             value = { (value).wrapping_div(radix as u64) };
         }
         object!(digits, Vec<i8>, |digits| {
-            temporary!(__tmp_67: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_68: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_67 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_141(
+                temporary!(__tmp_68 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                basic_string_construct_142(
                     digits.clone(),
-                    { basic_string_rbegin_142(LvalueRef::bind(reversed.as_pointer())) },
-                    { basic_string_rend_143(LvalueRef::bind(reversed.as_pointer())) },
-                    LvalueRef::bind(__tmp_67.as_pointer()),
+                    { basic_string_rbegin_143(LvalueRef::bind(reversed.as_pointer())) },
+                    { basic_string_rend_144(LvalueRef::bind(reversed.as_pointer())) },
+                    LvalueRef::bind(__tmp_68.as_pointer()),
                 )
             }
         });
@@ -10641,21 +10706,21 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         })
         .const_cast();
         {
+            temporary!(__tmp_70: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_69: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_68: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                (*digits.borrow_mut()) = (temporary!(__tmp_68, {
-                    temporary!(__tmp_69, {
+                (*digits.borrow_mut()) = (temporary!(__tmp_69, {
+                    temporary!(__tmp_70, {
                         std_numpunct_char_::grouping(
                             LvalueRef::bind((marks).clone()),
-                            __tmp_69.as_pointer(),
+                            __tmp_70.as_pointer(),
                         )
                     });
-                    __cpp2rust_group_140(
-                        __tmp_68.as_pointer(),
+                    __cpp2rust_group_141(
+                        __tmp_69.as_pointer(),
                         LvalueRef::bind(digits.as_pointer()),
                         { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) },
-                        LvalueRef::bind(__tmp_69.as_pointer()),
+                        LvalueRef::bind(__tmp_70.as_pointer()),
                     )
                 }))
                 .with_mut(|__v: &mut Vec<i8>| __v.take_chars());
@@ -10663,15 +10728,15 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         };
         if (has_base) && (radix == 8_u32) {
             {
-                temporary!(__tmp_70: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_71: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     let __v: Value<RandomAccessIterator<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     {
                         temporary!(
-                            __tmp_70,
+                            __tmp_71,
                             Constructor::construct(
-                                __tmp_70.as_pointer(),
+                                __tmp_71.as_pointer(),
                                 (((Rc::new(RefCell::new(RandomAccessIterator::Vec(
                                     digits.decay()
                                 ))))
@@ -10679,37 +10744,42 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                                 .bind_lvalue_const(),)
                             )
                         );
-                        basic_string_insert_148(
+                        basic_string_insert_149(
                             __v.as_pointer(),
                             LvalueRef::bind(digits.as_pointer()),
-                            ParameterObject::bind(__tmp_70.as_pointer()),
-                            ('0' as i8) as i8,
+                            ParameterObject::bind(__tmp_71.as_pointer()),
+                            {
+                                std_ctype_char_::widen_10(
+                                    LvalueRef::bind((kinds).clone()),
+                                    '0' as i8,
+                                )
+                            },
                         )
                     };
                 }
             };
         }
         return {
-            temporary!(__tmp_71: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_72: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_71 = Rc::new(RefCell::new({
+                    __tmp_72 = Rc::new(RefCell::new({
                         let mut __s = { (*prefix.borrow()).clone() };
                         __s.append_chars((*digits.borrow()).chars());
                         __s
                     }))
                 );
-                __cpp2rust_put_146(
+                __cpp2rust_put_147(
                     out,
                     LvalueRef::bind((stream).clone()),
                     fill,
-                    LvalueRef::bind(__tmp_71.as_pointer()),
+                    LvalueRef::bind(__tmp_72.as_pointer()),
                     { (*prefix.borrow()).len() - 1 },
                 )
             }
         };
     }
-    fn __put_float_23_double(
+    fn __put_float_24_double(
         this: LvalueRef<Const<Self>>,
         mut out: std_ostreambuf_iterator_char__std_char_traits_char__,
         stream: LvalueRef<std_ios_base>,
@@ -10769,7 +10839,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             (*format.borrow_mut()).append_chars(&__s);
         };
         {
-            let mut __tmp_72 = {
+            let mut __tmp_73 = {
                 if is_hex {
                     if upper { 'A' as i8 } else { 'a' as i8 }
                 } else {
@@ -10784,7 +10854,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     }
                 }
             };
-            (*format.borrow_mut()).append_chars(&[__tmp_72]);
+            (*format.borrow_mut()).append_chars(&[__tmp_73]);
         };
         let mut precision: i32 =
             ({ std_ios_base::precision_9(LvalueRef::bind((stream).clone())) }) as i32;
@@ -10822,36 +10892,42 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         ));
         if is_hex {
             {
-                let mut __tmp_73 = { (text).data() };
-                let mut __tmp_74 = { (text).size() };
+                let mut __tmp_74 = { (text).data() };
+                let mut __tmp_75 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(value).into()]))
                 });
-                if (__tmp_74) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_74) - 1);
-                    (__tmp_73).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_73, __n).write(0);
+                if (__tmp_75) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_75) - 1);
+                    (__tmp_74).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_74, __n).write(0);
                 }
                 __b.len() as i32
             };
         } else {
             {
-                let mut __tmp_75 = { (text).data() };
-                let mut __tmp_76 = { (text).size() };
+                let mut __tmp_76 = { (text).data() };
+                let mut __tmp_77 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([(precision).into(), (value).into()]),
                     )
                 });
-                if (__tmp_76) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_76) - 1);
-                    (__tmp_75).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_75, __n).write(0);
+                if (__tmp_77) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_77) - 1);
+                    (__tmp_76).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_76, __n).write(0);
                 }
                 __b.len() as i32
             };
         }
+        let kinds: Ptr<std_ctype_char_> = ({
+            use_facet_45(LvalueRef::bind(
+                ({ std_ios_base::_M_getloc(LvalueRef::bind((stream).clone())) }).const_cast(),
+            ))
+        })
+        .const_cast();
         let mut next: usize = 0_usize;
         let mut end: usize = size as usize;
         let result: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
@@ -10860,10 +10936,17 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             || ((((text).element(0_usize).read()) as i32) == (('+' as i8) as i32))
         {
             {
-                let mut __tmp_77 = { ((text).element(next).read()) as i8 };
+                let mut __tmp_78 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element(next).read(),
+                        )
+                    }
+                };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_77);
+                    (*__b0).push(__tmp_78);
                     (*__b0).push(0)
                 })
             };
@@ -10878,18 +10961,32 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     == (('X' as i8) as i32)))
         {
             {
-                let mut __tmp_78 = { ((text).element(next).read()) as i8 };
+                let mut __tmp_79 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element(next).read(),
+                        )
+                    }
+                };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_78);
+                    (*__b0).push(__tmp_79);
                     (*__b0).push(0)
                 })
             };
             {
-                let mut __tmp_79 = { ((text).element((next).wrapping_add(1_usize)).read()) as i8 };
+                let mut __tmp_80 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element((next).wrapping_add(1_usize)).read(),
+                        )
+                    }
+                };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_79);
+                    (*__b0).push(__tmp_80);
                     (*__b0).push(0)
                 })
             };
@@ -10909,19 +11006,26 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && ((((text).element(next).read()) as i32) <= (('9' as i8) as i32))
         {
             {
-                let mut __tmp_80 = { ((text).element(next).read()) as i8 };
+                let mut __tmp_81 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element(next).read(),
+                        )
+                    }
+                };
                 digits.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_80);
+                    (*__b0).push(__tmp_81);
                     (*__b0).push(0)
                 })
             };
             next.prefix_inc();
         }
         {
-            temporary!(__tmp_82: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_83: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                let mut __tmp_81 = {
+                let mut __tmp_82 = {
                     if is_hex {
                         (*digits.borrow()).clone()
                     } else {
@@ -10929,13 +11033,13 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                             let __v: Value<Vec<i8>> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             {
-                                temporary!(__tmp_82, {
+                                temporary!(__tmp_83, {
                                     std_numpunct_char_::grouping(
                                         LvalueRef::bind((marks).clone()),
-                                        __tmp_82.as_pointer(),
+                                        __tmp_83.as_pointer(),
                                     )
                                 });
-                                __cpp2rust_group_140(
+                                __cpp2rust_group_141(
                                     __v.as_pointer(),
                                     LvalueRef::bind(digits.as_pointer()),
                                     {
@@ -10943,14 +11047,14 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                                             (marks).clone(),
                                         ))
                                     },
-                                    LvalueRef::bind(__tmp_82.as_pointer()),
+                                    LvalueRef::bind(__tmp_83.as_pointer()),
                                 )
                             };
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }
                     }
                 };
-                (*result.borrow_mut()).append_chars((__tmp_81).chars());
+                (*result.borrow_mut()).append_chars((__tmp_82).chars());
             }
         };
         if (next < end)
@@ -10961,11 +11065,11 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && ((((text).element(next).read()) as i32) != (('P' as i8) as i32))
         {
             {
-                let mut __tmp_83 =
+                let mut __tmp_84 =
                     { { std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone())) } };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_83);
+                    (*__b0).push(__tmp_84);
                     (*__b0).push(0)
                 })
             };
@@ -10974,10 +11078,17 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         'loop_: while next < end {
             'for_body: {
                 {
-                    let mut __tmp_84 = { ((text).element(next).read()) as i8 };
+                    let mut __tmp_85 = {
+                        {
+                            std_ctype_char_::widen_10(
+                                LvalueRef::bind((kinds).clone()),
+                                (text).element(next).read(),
+                            )
+                        }
+                    };
                     result.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push(__tmp_84);
+                        (*__b0).push(__tmp_85);
                         (*__b0).push(0)
                     })
                 };
@@ -10985,7 +11096,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             next.prefix_inc();
         }
         return {
-            __cpp2rust_put_146(
+            __cpp2rust_put_147(
                 out,
                 LvalueRef::bind((stream).clone()),
                 fill,
@@ -10994,7 +11105,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             )
         };
     }
-    fn __put_float_23_long_double(
+    fn __put_float_24_long_double(
         this: LvalueRef<Const<Self>>,
         mut out: std_ostreambuf_iterator_char__std_char_traits_char__,
         stream: LvalueRef<std_ios_base>,
@@ -11054,7 +11165,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             (*format.borrow_mut()).append_chars(&__s);
         };
         {
-            let mut __tmp_85 = {
+            let mut __tmp_86 = {
                 if is_hex {
                     if upper { 'A' as i8 } else { 'a' as i8 }
                 } else {
@@ -11069,7 +11180,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     }
                 }
             };
-            (*format.borrow_mut()).append_chars(&[__tmp_85]);
+            (*format.borrow_mut()).append_chars(&[__tmp_86]);
         };
         let mut precision: i32 =
             ({ std_ios_base::precision_9(LvalueRef::bind((stream).clone())) }) as i32;
@@ -11107,36 +11218,42 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         ));
         if is_hex {
             {
-                let mut __tmp_86 = { (text).data() };
-                let mut __tmp_87 = { (text).size() };
+                let mut __tmp_87 = { (text).data() };
+                let mut __tmp_88 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(value).into()]))
                 });
-                if (__tmp_87) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_87) - 1);
-                    (__tmp_86).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_86, __n).write(0);
+                if (__tmp_88) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_88) - 1);
+                    (__tmp_87).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_87, __n).write(0);
                 }
                 __b.len() as i32
             };
         } else {
             {
-                let mut __tmp_88 = { (text).data() };
-                let mut __tmp_89 = { (text).size() };
+                let mut __tmp_89 = { (text).data() };
+                let mut __tmp_90 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([(precision).into(), (value).into()]),
                     )
                 });
-                if (__tmp_89) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_89) - 1);
-                    (__tmp_88).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_88, __n).write(0);
+                if (__tmp_90) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_90) - 1);
+                    (__tmp_89).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_89, __n).write(0);
                 }
                 __b.len() as i32
             };
         }
+        let kinds: Ptr<std_ctype_char_> = ({
+            use_facet_45(LvalueRef::bind(
+                ({ std_ios_base::_M_getloc(LvalueRef::bind((stream).clone())) }).const_cast(),
+            ))
+        })
+        .const_cast();
         let mut next: usize = 0_usize;
         let mut end: usize = size as usize;
         let result: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
@@ -11145,10 +11262,17 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             || ((((text).element(0_usize).read()) as i32) == (('+' as i8) as i32))
         {
             {
-                let mut __tmp_90 = { ((text).element(next).read()) as i8 };
+                let mut __tmp_91 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element(next).read(),
+                        )
+                    }
+                };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_90);
+                    (*__b0).push(__tmp_91);
                     (*__b0).push(0)
                 })
             };
@@ -11163,18 +11287,32 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     == (('X' as i8) as i32)))
         {
             {
-                let mut __tmp_91 = { ((text).element(next).read()) as i8 };
+                let mut __tmp_92 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element(next).read(),
+                        )
+                    }
+                };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_91);
+                    (*__b0).push(__tmp_92);
                     (*__b0).push(0)
                 })
             };
             {
-                let mut __tmp_92 = { ((text).element((next).wrapping_add(1_usize)).read()) as i8 };
+                let mut __tmp_93 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element((next).wrapping_add(1_usize)).read(),
+                        )
+                    }
+                };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_92);
+                    (*__b0).push(__tmp_93);
                     (*__b0).push(0)
                 })
             };
@@ -11194,19 +11332,26 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && ((((text).element(next).read()) as i32) <= (('9' as i8) as i32))
         {
             {
-                let mut __tmp_93 = { ((text).element(next).read()) as i8 };
+                let mut __tmp_94 = {
+                    {
+                        std_ctype_char_::widen_10(
+                            LvalueRef::bind((kinds).clone()),
+                            (text).element(next).read(),
+                        )
+                    }
+                };
                 digits.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_93);
+                    (*__b0).push(__tmp_94);
                     (*__b0).push(0)
                 })
             };
             next.prefix_inc();
         }
         {
-            temporary!(__tmp_95: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_96: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                let mut __tmp_94 = {
+                let mut __tmp_95 = {
                     if is_hex {
                         (*digits.borrow()).clone()
                     } else {
@@ -11214,13 +11359,13 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                             let __v: Value<Vec<i8>> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             {
-                                temporary!(__tmp_95, {
+                                temporary!(__tmp_96, {
                                     std_numpunct_char_::grouping(
                                         LvalueRef::bind((marks).clone()),
-                                        __tmp_95.as_pointer(),
+                                        __tmp_96.as_pointer(),
                                     )
                                 });
-                                __cpp2rust_group_140(
+                                __cpp2rust_group_141(
                                     __v.as_pointer(),
                                     LvalueRef::bind(digits.as_pointer()),
                                     {
@@ -11228,14 +11373,14 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                                             (marks).clone(),
                                         ))
                                     },
-                                    LvalueRef::bind(__tmp_95.as_pointer()),
+                                    LvalueRef::bind(__tmp_96.as_pointer()),
                                 )
                             };
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }
                     }
                 };
-                (*result.borrow_mut()).append_chars((__tmp_94).chars());
+                (*result.borrow_mut()).append_chars((__tmp_95).chars());
             }
         };
         if (next < end)
@@ -11246,11 +11391,11 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && ((((text).element(next).read()) as i32) != (('P' as i8) as i32))
         {
             {
-                let mut __tmp_96 =
+                let mut __tmp_97 =
                     { { std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone())) } };
                 result.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_96);
+                    (*__b0).push(__tmp_97);
                     (*__b0).push(0)
                 })
             };
@@ -11259,10 +11404,17 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         'loop_: while next < end {
             'for_body: {
                 {
-                    let mut __tmp_97 = { ((text).element(next).read()) as i8 };
+                    let mut __tmp_98 = {
+                        {
+                            std_ctype_char_::widen_10(
+                                LvalueRef::bind((kinds).clone()),
+                                (text).element(next).read(),
+                            )
+                        }
+                    };
                     result.with_mut(|__b0| {
                         (*__b0).pop();
-                        (*__b0).push(__tmp_97);
+                        (*__b0).push(__tmp_98);
                         (*__b0).push(0)
                     })
                 };
@@ -11270,7 +11422,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             next.prefix_inc();
         }
         return {
-            __cpp2rust_put_146(
+            __cpp2rust_put_147(
                 out,
                 LvalueRef::bind((stream).clone()),
                 fill,
@@ -11622,31 +11774,31 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         })
         .const_cast();
         return {
-            temporary!(__tmp_98: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_99: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_98,
+                    __tmp_99,
                     if value {
                         {
                             std_numpunct_wchar_t_::truename(
                                 LvalueRef::bind((names).clone()),
-                                __tmp_98.as_pointer(),
+                                __tmp_99.as_pointer(),
                             )
                         };
                     } else {
                         {
                             std_numpunct_wchar_t_::falsename(
                                 LvalueRef::bind((names).clone()),
-                                __tmp_98.as_pointer(),
+                                __tmp_99.as_pointer(),
                             )
                         };
                     }
                 );
-                __cpp2rust_put_147(
+                __cpp2rust_put_148(
                     out,
                     LvalueRef::bind((stream).clone()),
                     fill,
-                    LvalueRef::bind(__tmp_98.as_pointer()),
+                    LvalueRef::bind(__tmp_99.as_pointer()),
                     0_usize,
                 )
             }
@@ -11714,7 +11866,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         let this = this.const_cast();
         let stream = stream.as_pointer();
         return {
-            std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_float_23_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"" ) , )
+            std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_float_24_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"" ) , )
         };
     }
     fn do_put_17(
@@ -11727,7 +11879,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         let this = this.const_cast();
         let stream = stream.as_pointer();
         return {
-            std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_float_23_long_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"L" ) , )
+            std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__put_float_24_long_double ( LvalueRef::bind(this.clone()) , out , LvalueRef ::bind ( (stream ).clone() ) , fill , value , Ptr::<i8 >::from_string_literal(b"L" ) , )
         };
     }
     fn do_put_18(
@@ -11816,6 +11968,35 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
     fn __to_unsigned(mut value: i64) -> u64 {
         return value as u64;
     }
+    fn __widen(
+        __return: Ptr<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
+        kinds: LvalueRef<Const<std_ctype_wchar_t_>>,
+        mut text: Ptr<i8>,
+    ) {
+        let kinds = kinds.const_cast();
+        let result: Ptr<
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
+        > = __return.clone();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            __return.clone(),
+        );
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
+        'loop_: while ((text.read()) as i32) != (('\0' as i8) as i32) {
+            'for_body: {
+                {
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind((result ).clone()) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,   text .read()   , ) }   , )
+                };
+            }
+            text.prefix_inc();
+        }
+        _returned_result.release();
+        return;
+    }
     fn __put_integer(
         this: LvalueRef<Const<Self>>,
         mut out: std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__,
@@ -11832,6 +12013,12 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                 74 as std__Ios_Fmtflags,
             )
         };
+        let kinds: Ptr<std_ctype_wchar_t_> = ({
+            use_facet_49(LvalueRef::bind(
+                ({ std_ios_base::_M_getloc(LvalueRef::bind((stream).clone())) }).const_cast(),
+            ))
+        })
+        .const_cast();
         let mut upper: bool = {
             std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__has(
                 LvalueRef::bind((stream).clone()),
@@ -11850,7 +12037,9 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(
             prefix,
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-            |prefix| ({ __cpp2rust_widen_134(prefix.clone(), (sign).clone(),) })
+            |prefix| ({
+                std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__widen ( prefix.clone() , LvalueRef ::bind ( (kinds ).clone() ) , (sign ).clone() , )
+            })
         );
         let mut has_base: bool = (value != 0_u64)
             && ({
@@ -11858,19 +12047,12 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             });
         if (has_base) && (radix == 16_u32) {
             {
-                temporary!(__tmp_99: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_100: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    temporary!(__tmp_99, {
-                        __cpp2rust_widen_134(
-                            __tmp_99.as_pointer(),
-                            if upper {
-                                Ptr::<i8>::from_string_literal(b"0X")
-                            } else {
-                                Ptr::<i8>::from_string_literal(b"0x")
-                            },
-                        )
+                    temporary!(__tmp_100, {
+                        std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__widen ( __tmp_100.as_pointer() , LvalueRef ::bind ( (kinds ).clone() ) , if upper { Ptr::<i8 >::from_string_literal(b"0X" ) } else { Ptr::<i8 >::from_string_literal(b"0x" ) } , )
                     });
-                    assign!(prefix = RvalueRef(__tmp_99))
+                    assign!(prefix = RvalueRef(__tmp_100))
                 }
             };
         }
@@ -11880,7 +12062,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             __do_while = false;
             let mut digit: u32 = ((value).wrapping_rem(radix as u64)) as u32;
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(reversed .as_pointer() ) ,   if   digit < 10_u32   { (   ( '0' as i8 ) as u32   ) . wrapping_add ( digit ) } else { (   ( if upper {   'A' as i8   } else {   'a' as i8   } ) as u32   ) . wrapping_add (   ( digit ) . wrapping_sub ( 10_u32 )   ) } as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(reversed .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,   if   digit < 10_u32   { (   ( '0' as i8 ) as u32   ) . wrapping_add ( digit ) } else { (   ( if upper {   'A' as i8   } else {   'a' as i8   } ) as u32   ) . wrapping_add (   ( digit ) . wrapping_sub ( 10_u32 )   ) } as i8   , ) }   , )
             };
             value = { (value).wrapping_div(radix as u64) };
         }
@@ -11888,8 +12070,8 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             digits,
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
             |digits| {
-                temporary!(__tmp_100: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_3(digits.clone(),   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::rbegin_28 ( LvalueRef::bind(reversed .as_pointer() ) , ) }   ,   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::rend_30 ( LvalueRef::bind(reversed .as_pointer() ) , ) }   , LvalueRef::bind(temporary!(__tmp_100 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+                temporary!(__tmp_101: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_3(digits.clone(),   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::rbegin_28 ( LvalueRef::bind(reversed .as_pointer() ) , ) }   ,   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::rend_30 ( LvalueRef::bind(reversed .as_pointer() ) , ) }   , LvalueRef::bind(temporary!(__tmp_101 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
             }
         );
         let marks: Ptr<std_numpunct_wchar_t_> = ({
@@ -11899,47 +12081,47 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         })
         .const_cast();
         {
-            temporary!(__tmp_102: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_101: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_103: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_102: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_101, {
-                    temporary!(__tmp_102, {
+                temporary!(__tmp_102, {
+                    temporary!(__tmp_103, {
                         std_numpunct_wchar_t_::grouping(
                             LvalueRef::bind((marks).clone()),
-                            __tmp_102.as_pointer(),
+                            __tmp_103.as_pointer(),
                         )
                     });
-                    __cpp2rust_group_144(
-                        __tmp_101.as_pointer(),
+                    __cpp2rust_group_145(
+                        __tmp_102.as_pointer(),
                         LvalueRef::bind(digits.as_pointer()),
                         { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) },
-                        LvalueRef::bind(__tmp_102.as_pointer()),
+                        LvalueRef::bind(__tmp_103.as_pointer()),
                     )
                 });
-                assign!(digits = RvalueRef(__tmp_101))
+                assign!(digits = RvalueRef(__tmp_102))
             }
         };
         if (has_base) && (radix == 8_u32) {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_87 ( LvalueRef::bind(digits .as_pointer() ) ,   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(digits .as_pointer() ) , ) }   ,   ( '0' as i8 ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::insert_87_wchar_t_ptr_0 ( LvalueRef::bind(digits .as_pointer() ) ,   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(digits .as_pointer() ) , ) }   ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,   '0' as i8   , ) }   , )
             };
         }
         return {
-            temporary!(__tmp_103: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_104: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_103,
+                    __tmp_104,
                     operator_add_9(
-                        __tmp_103.as_pointer(),
+                        __tmp_104.as_pointer(),
                         LvalueRef::bind(prefix.as_pointer()),
                         LvalueRef::bind(digits.as_pointer()),
                     )
                 );
-                __cpp2rust_put_147(
+                __cpp2rust_put_148(
                     out,
                     LvalueRef::bind((stream).clone()),
                     fill,
-                    LvalueRef::bind(__tmp_103.as_pointer()),
+                    LvalueRef::bind(__tmp_104.as_pointer()),
                     {
                         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(prefix .as_pointer() ) , )
                     },
@@ -11947,7 +12129,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             }
         };
     }
-    fn __put_float_23_double(
+    fn __put_float_24_double(
         this: LvalueRef<Const<Self>>,
         mut out: std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__,
         stream: LvalueRef<std_ios_base>,
@@ -12007,7 +12189,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             (*format.borrow_mut()).append_chars(&__s);
         };
         {
-            let mut __tmp_104 = {
+            let mut __tmp_105 = {
                 if is_hex {
                     if upper { 'A' as i8 } else { 'a' as i8 }
                 } else {
@@ -12022,7 +12204,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                     }
                 }
             };
-            (*format.borrow_mut()).append_chars(&[__tmp_104]);
+            (*format.borrow_mut()).append_chars(&[__tmp_105]);
         };
         let mut precision: i32 =
             ({ std_ios_base::precision_9(LvalueRef::bind((stream).clone())) }) as i32;
@@ -12060,36 +12242,42 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         ));
         if is_hex {
             {
-                let mut __tmp_105 = { (text).data() };
-                let mut __tmp_106 = { (text).size() };
+                let mut __tmp_106 = { (text).data() };
+                let mut __tmp_107 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(value).into()]))
                 });
-                if (__tmp_106) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_106) - 1);
-                    (__tmp_105).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_105, __n).write(0);
+                if (__tmp_107) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_107) - 1);
+                    (__tmp_106).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_106, __n).write(0);
                 }
                 __b.len() as i32
             };
         } else {
             {
-                let mut __tmp_107 = { (text).data() };
-                let mut __tmp_108 = { (text).size() };
+                let mut __tmp_108 = { (text).data() };
+                let mut __tmp_109 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([(precision).into(), (value).into()]),
                     )
                 });
-                if (__tmp_108) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_108) - 1);
-                    (__tmp_107).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_107, __n).write(0);
+                if (__tmp_109) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_109) - 1);
+                    (__tmp_108).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_108, __n).write(0);
                 }
                 __b.len() as i32
             };
         }
+        let kinds: Ptr<std_ctype_wchar_t_> = ({
+            use_facet_49(LvalueRef::bind(
+                ({ std_ios_base::_M_getloc(LvalueRef::bind((stream).clone())) }).const_cast(),
+            ))
+        })
+        .const_cast();
         let mut next: usize = 0_usize;
         let mut end: usize = size as usize;
         object!(result, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
@@ -12097,7 +12285,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             || ((((text).element(0_usize).read()) as i32) == (('+' as i8) as i32))
         {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
             };
             next.prefix_inc();
         }
@@ -12110,10 +12298,10 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                     == (('X' as i8) as i32)))
         {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
             };
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( ( next ) . wrapping_add ( 1_usize )  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( ( next ) . wrapping_add ( 1_usize )  ) .read()  , ) }   , )
             };
             next = { (next).wrapping_add(2_usize) };
         }
@@ -12134,40 +12322,40 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             && ((((text).element(next).read()) as i32) <= (('9' as i8) as i32))
         {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(digits .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(digits .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
             };
             next.prefix_inc();
         }
         {
-            temporary!(__tmp_110: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_109: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_111: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_110: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_109,
+                    __tmp_110,
                     if is_hex {
-                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(__tmp_109.as_pointer(), LvalueRef::bind(digits .as_pointer() )) ;
+                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(__tmp_110.as_pointer(), LvalueRef::bind(digits .as_pointer() )) ;
                     } else {
                         {
-                            temporary!(__tmp_110, {
+                            temporary!(__tmp_111, {
                                 std_numpunct_wchar_t_::grouping(
                                     LvalueRef::bind((marks).clone()),
-                                    __tmp_110.as_pointer(),
+                                    __tmp_111.as_pointer(),
                                 )
                             });
-                            __cpp2rust_group_144(
-                                __tmp_109.as_pointer(),
+                            __cpp2rust_group_145(
+                                __tmp_110.as_pointer(),
                                 LvalueRef::bind(digits.as_pointer()),
                                 {
                                     std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind(
                                         (marks).clone(),
                                     ))
                                 },
-                                LvalueRef::bind(__tmp_110.as_pointer()),
+                                LvalueRef::bind(__tmp_111.as_pointer()),
                             )
                         };
                     }
                 );
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_add_assign_65 ( LvalueRef::bind(result .as_pointer() ) , LvalueRef ::bind ( __tmp_109.as_pointer() ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_add_assign_65 ( LvalueRef::bind(result .as_pointer() ) , LvalueRef ::bind ( __tmp_110.as_pointer() ) , )
             }
         };
         if (next < end)
@@ -12189,13 +12377,13 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         'loop_: while next < end {
             'for_body: {
                 {
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
                 };
             }
             next.prefix_inc();
         }
         return {
-            __cpp2rust_put_147(
+            __cpp2rust_put_148(
                 out,
                 LvalueRef::bind((stream).clone()),
                 fill,
@@ -12204,7 +12392,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         };
     }
-    fn __put_float_23_long_double(
+    fn __put_float_24_long_double(
         this: LvalueRef<Const<Self>>,
         mut out: std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__,
         stream: LvalueRef<std_ios_base>,
@@ -12264,7 +12452,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             (*format.borrow_mut()).append_chars(&__s);
         };
         {
-            let mut __tmp_111 = {
+            let mut __tmp_112 = {
                 if is_hex {
                     if upper { 'A' as i8 } else { 'a' as i8 }
                 } else {
@@ -12279,7 +12467,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                     }
                 }
             };
-            (*format.borrow_mut()).append_chars(&[__tmp_111]);
+            (*format.borrow_mut()).append_chars(&[__tmp_112]);
         };
         let mut precision: i32 =
             ({ std_ios_base::precision_9(LvalueRef::bind((stream).clone())) }) as i32;
@@ -12317,36 +12505,42 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         ));
         if is_hex {
             {
-                let mut __tmp_112 = { (text).data() };
-                let mut __tmp_113 = { (text).size() };
+                let mut __tmp_113 = { (text).data() };
+                let mut __tmp_114 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(__fmt, &Box::<[VaArg]>::from([(value).into()]))
                 });
-                if (__tmp_113) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_113) - 1);
-                    (__tmp_112).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_112, __n).write(0);
+                if (__tmp_114) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_114) - 1);
+                    (__tmp_113).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_113, __n).write(0);
                 }
                 __b.len() as i32
             };
         } else {
             {
-                let mut __tmp_114 = { (text).data() };
-                let mut __tmp_115 = { (text).size() };
+                let mut __tmp_115 = { (text).data() };
+                let mut __tmp_116 = { (text).size() };
                 let __b = (format.decay()).with_c_bytes(|__fmt| {
                     libcc2rs::format_c(
                         __fmt,
                         &Box::<[VaArg]>::from([(precision).into(), (value).into()]),
                     )
                 });
-                if (__tmp_115) > 0 {
-                    let __n = ::std::cmp::min(__b.len(), (__tmp_115) - 1);
-                    (__tmp_114).write_c_bytes(&__b[..__n]);
-                    elem!(__tmp_114, __n).write(0);
+                if (__tmp_116) > 0 {
+                    let __n = ::std::cmp::min(__b.len(), (__tmp_116) - 1);
+                    (__tmp_115).write_c_bytes(&__b[..__n]);
+                    elem!(__tmp_115, __n).write(0);
                 }
                 __b.len() as i32
             };
         }
+        let kinds: Ptr<std_ctype_wchar_t_> = ({
+            use_facet_49(LvalueRef::bind(
+                ({ std_ios_base::_M_getloc(LvalueRef::bind((stream).clone())) }).const_cast(),
+            ))
+        })
+        .const_cast();
         let mut next: usize = 0_usize;
         let mut end: usize = size as usize;
         object!(result, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
@@ -12354,7 +12548,7 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             || ((((text).element(0_usize).read()) as i32) == (('+' as i8) as i32))
         {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
             };
             next.prefix_inc();
         }
@@ -12367,10 +12561,10 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
                     == (('X' as i8) as i32)))
         {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
             };
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( ( next ) . wrapping_add ( 1_usize )  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( ( next ) . wrapping_add ( 1_usize )  ) .read()  , ) }   , )
             };
             next = { (next).wrapping_add(2_usize) };
         }
@@ -12391,40 +12585,40 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
             && ((((text).element(next).read()) as i32) <= (('9' as i8) as i32))
         {
             {
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(digits .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(digits .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
             };
             next.prefix_inc();
         }
         {
-            temporary!(__tmp_117: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_116: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_118: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_117: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_116,
+                    __tmp_117,
                     if is_hex {
-                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(__tmp_116.as_pointer(), LvalueRef::bind(digits .as_pointer() )) ;
+                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_3(__tmp_117.as_pointer(), LvalueRef::bind(digits .as_pointer() )) ;
                     } else {
                         {
-                            temporary!(__tmp_117, {
+                            temporary!(__tmp_118, {
                                 std_numpunct_wchar_t_::grouping(
                                     LvalueRef::bind((marks).clone()),
-                                    __tmp_117.as_pointer(),
+                                    __tmp_118.as_pointer(),
                                 )
                             });
-                            __cpp2rust_group_144(
-                                __tmp_116.as_pointer(),
+                            __cpp2rust_group_145(
+                                __tmp_117.as_pointer(),
                                 LvalueRef::bind(digits.as_pointer()),
                                 {
                                     std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind(
                                         (marks).clone(),
                                     ))
                                 },
-                                LvalueRef::bind(__tmp_117.as_pointer()),
+                                LvalueRef::bind(__tmp_118.as_pointer()),
                             )
                         };
                     }
                 );
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_add_assign_65 ( LvalueRef::bind(result .as_pointer() ) , LvalueRef ::bind ( __tmp_116.as_pointer() ) , )
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ :: operator_add_assign_65 ( LvalueRef::bind(result .as_pointer() ) , LvalueRef ::bind ( __tmp_117.as_pointer() ) , )
             }
         };
         if (next < end)
@@ -12446,13 +12640,13 @@ impl std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar
         'loop_: while next < end {
             'for_body: {
                 {
-                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   (  (text ).element( next  ) .read()  ) as i32   , )
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind(result .as_pointer() ) ,   { std_ctype_wchar_t_::widen_10 ( LvalueRef::bind((kinds ).clone()) ,  (text ).element( next  ) .read()  , ) }   , )
                 };
             }
             next.prefix_inc();
         }
         return {
-            __cpp2rust_put_147(
+            __cpp2rust_put_148(
                 out,
                 LvalueRef::bind((stream).clone()),
                 fill,
@@ -13048,13 +13242,20 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }));
         let mut may_be_yes: bool = true;
         let mut may_be_no: bool = true;
+        let mut at_end: bool = false;
         let mut n: usize = 0_usize;
-        'loop_: while {
-            operator_ne_116(
-                LvalueRef::bind(in_.as_pointer()),
-                LvalueRef::bind(end.as_pointer()),
-            )
-        } {
+        'loop_: while ((may_be_yes) && (n < ((*yes.borrow()).len() - 1)))
+            || ((may_be_no) && (n < ((*no.borrow()).len() - 1)))
+        {
+            if {
+                operator_eq_114(
+                    LvalueRef::bind(in_.as_pointer()),
+                    LvalueRef::bind(end.as_pointer()),
+                )
+            } {
+                at_end = true;
+                break;
+            }
             let mut c: i8 = {
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                     LvalueRef::bind(in_.as_pointer()),
@@ -13075,11 +13276,6 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
-            if ((!(may_be_yes)) || (n == ((*yes.borrow()).len() - 1)))
-                && ((!(may_be_no)) || (n == ((*no.borrow()).len() - 1)))
-            {
-                break;
-            }
         }
         let mut is_yes: bool = (may_be_yes) && (n == ((*yes.borrow()).len() - 1)) && (n != 0_usize);
         let mut is_no: bool = (may_be_no) && (n == ((*no.borrow()).len() - 1)) && (n != 0_usize);
@@ -13089,12 +13285,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         } else {
             failbit_91.with(|rc| *rc.borrow())
         });
-        if {
-            operator_eq_114(
-                LvalueRef::bind(in_.as_pointer()),
-                LvalueRef::bind(end.as_pointer()),
-            )
-        } {
+        if at_end {
             operator_bitor_assign_67(LvalueRef::bind((state).clone()), 2 as std__Ios_Iostate);
         }
         return (*in_.borrow()).clone();
@@ -13333,8 +13524,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i8 =
-            { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -13354,6 +13552,17 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i8) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i8> = separator.as_pointer();
+                let point: Ptr<i8> = point.as_pointer();
+            },
+            |mut c: i8| -> bool {
+                return ((has_groups.read()) && ((c as i32) == ((separator.read()) as i32)))
+                    || ((c as i32) == ((point.read()) as i32));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_116(
@@ -13368,7 +13577,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             };
             if (((c as i32) == ((('-' as i8) as i8) as i32))
                 || ((c as i32) == ((('+' as i8) as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || ((c as i32) != (separator as i32)))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = (c as i32) == ((('-' as i8) as i8) as i32);
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
@@ -13390,9 +13599,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }) as i32)
             == ((('0' as i8) as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
@@ -13402,6 +13617,13 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && (((({
                     std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -13416,13 +13638,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         == ((('X' as i8) as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -13454,7 +13677,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && ((c as i32) == (separator as i32)) {
+                if (*has_groups.borrow()) && ((c as i32) == ((*separator.borrow()) as i32)) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -13462,6 +13685,9 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if (c as i32) == ((*point.borrow()) as i32) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__digit(
@@ -13486,7 +13712,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -13547,8 +13773,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i8 =
-            { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -13568,6 +13801,17 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i8) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i8> = separator.as_pointer();
+                let point: Ptr<i8> = point.as_pointer();
+            },
+            |mut c: i8| -> bool {
+                return ((has_groups.read()) && ((c as i32) == ((separator.read()) as i32)))
+                    || ((c as i32) == ((point.read()) as i32));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_116(
@@ -13582,7 +13826,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             };
             if (((c as i32) == ((('-' as i8) as i8) as i32))
                 || ((c as i32) == ((('+' as i8) as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || ((c as i32) != (separator as i32)))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = (c as i32) == ((('-' as i8) as i8) as i32);
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
@@ -13604,9 +13848,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }) as i32)
             == ((('0' as i8) as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
@@ -13616,6 +13866,13 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && (((({
                     std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -13630,13 +13887,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         == ((('X' as i8) as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -13668,7 +13926,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && ((c as i32) == (separator as i32)) {
+                if (*has_groups.borrow()) && ((c as i32) == ((*separator.borrow()) as i32)) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -13676,6 +13934,9 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if (c as i32) == ((*point.borrow()) as i32) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__digit(
@@ -13700,7 +13961,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -13761,8 +14022,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i8 =
-            { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -13782,6 +14050,17 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i8) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i8> = separator.as_pointer();
+                let point: Ptr<i8> = point.as_pointer();
+            },
+            |mut c: i8| -> bool {
+                return ((has_groups.read()) && ((c as i32) == ((separator.read()) as i32)))
+                    || ((c as i32) == ((point.read()) as i32));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_116(
@@ -13796,7 +14075,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             };
             if (((c as i32) == ((('-' as i8) as i8) as i32))
                 || ((c as i32) == ((('+' as i8) as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || ((c as i32) != (separator as i32)))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = (c as i32) == ((('-' as i8) as i8) as i32);
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
@@ -13818,9 +14097,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }) as i32)
             == ((('0' as i8) as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
@@ -13830,6 +14115,13 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && (((({
                     std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -13844,13 +14136,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         == ((('X' as i8) as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -13882,7 +14175,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && ((c as i32) == (separator as i32)) {
+                if (*has_groups.borrow()) && ((c as i32) == ((*separator.borrow()) as i32)) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -13890,6 +14183,9 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if (c as i32) == ((*point.borrow()) as i32) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__digit(
@@ -13914,7 +14210,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -13975,8 +14271,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i8 =
-            { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -13996,6 +14299,17 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i8) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i8> = separator.as_pointer();
+                let point: Ptr<i8> = point.as_pointer();
+            },
+            |mut c: i8| -> bool {
+                return ((has_groups.read()) && ((c as i32) == ((separator.read()) as i32)))
+                    || ((c as i32) == ((point.read()) as i32));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_116(
@@ -14010,7 +14324,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             };
             if (((c as i32) == ((('-' as i8) as i8) as i32))
                 || ((c as i32) == ((('+' as i8) as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || ((c as i32) != (separator as i32)))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = (c as i32) == ((('-' as i8) as i8) as i32);
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
@@ -14032,9 +14346,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }) as i32)
             == ((('0' as i8) as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
@@ -14044,6 +14364,13 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && (((({
                     std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -14058,13 +14385,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         == ((('X' as i8) as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -14096,7 +14424,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && ((c as i32) == (separator as i32)) {
+                if (*has_groups.borrow()) && ((c as i32) == ((*separator.borrow()) as i32)) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -14104,6 +14432,9 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if (c as i32) == ((*point.borrow()) as i32) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__digit(
@@ -14128,7 +14459,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -14189,8 +14520,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i8 =
-            { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -14210,6 +14548,17 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i8) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i8> = separator.as_pointer();
+                let point: Ptr<i8> = point.as_pointer();
+            },
+            |mut c: i8| -> bool {
+                return ((has_groups.read()) && ((c as i32) == ((separator.read()) as i32)))
+                    || ((c as i32) == ((point.read()) as i32));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_116(
@@ -14224,7 +14573,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             };
             if (((c as i32) == ((('-' as i8) as i8) as i32))
                 || ((c as i32) == ((('+' as i8) as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || ((c as i32) != (separator as i32)))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = (c as i32) == ((('-' as i8) as i8) as i32);
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
@@ -14246,9 +14595,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }) as i32)
             == ((('0' as i8) as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
@@ -14258,6 +14613,13 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && (((({
                     std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -14272,13 +14634,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         == ((('X' as i8) as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -14310,7 +14673,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && ((c as i32) == (separator as i32)) {
+                if (*has_groups.borrow()) && ((c as i32) == ((*separator.borrow()) as i32)) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -14318,6 +14681,9 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if (c as i32) == ((*point.borrow()) as i32) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__digit(
@@ -14342,7 +14708,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -14403,8 +14769,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i8 =
-            { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i8> = Rc::new(RefCell::new({
+            std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -14424,6 +14797,17 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i8) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i8> = separator.as_pointer();
+                let point: Ptr<i8> = point.as_pointer();
+            },
+            |mut c: i8| -> bool {
+                return ((has_groups.read()) && ((c as i32) == ((separator.read()) as i32)))
+                    || ((c as i32) == ((point.read()) as i32));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_116(
@@ -14438,7 +14822,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             };
             if (((c as i32) == ((('-' as i8) as i8) as i32))
                 || ((c as i32) == ((('+' as i8) as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || ((c as i32) != (separator as i32)))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = (c as i32) == ((('-' as i8) as i8) as i32);
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
@@ -14460,9 +14844,15 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         }) as i32)
             == ((('0' as i8) as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(LvalueRef::bind(
                 in_.as_pointer(),
             ));
@@ -14472,6 +14862,13 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && (((({
                     std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -14486,13 +14883,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         == ((('X' as i8) as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_char__std_char_traits_char__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -14524,7 +14922,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && ((c as i32) == (separator as i32)) {
+                if (*has_groups.borrow()) && ((c as i32) == ((*separator.borrow()) as i32)) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -14532,6 +14930,9 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if (c as i32) == ((*point.borrow()) as i32) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___::__digit(
@@ -14556,7 +14957,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -14617,6 +15018,8 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
+        let mut has_groups: bool =
+            { __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer())) };
         let mut separator: i8 =
             { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
         let mut point: i8 = { std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone())) };
@@ -14648,13 +15051,20 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         c,
                     )
                 };
-                if digit < 10 {
-                    {
-                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
-                    };
-                    has_digits = true;
-                    group.prefix_inc();
-                } else if ((c as i32) == (point as i32)) && (!(has_point)) && (!(has_exponent)) {
+                if (has_groups) && ((c as i32) == (separator as i32)) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
+                    if group == 0 {
+                        valid = false;
+                        break 'loop_;
+                    }
+                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
+                    group = 0;
+                } else if (c as i32) == (point as i32) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
                     if !((*groups.borrow()).empty()) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     }
@@ -14662,17 +15072,12 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         (*text.borrow_mut()).append_chars(&['.' as i8]);
                     };
                     has_point = true;
-                } else if (!((*grouping.borrow()).len() <= 1))
-                    && ((c as i32) == (separator as i32))
-                    && (!(has_point))
-                    && (!(has_exponent))
-                {
-                    if group == 0 {
-                        valid = false;
-                        break 'loop_;
-                    }
-                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
-                    group = 0;
+                } else if digit < 10 {
+                    {
+                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
+                    };
+                    has_digits = true;
+                    group.prefix_inc();
                 } else if (digit == 14) && (has_digits) && (!(has_exponent)) {
                     if (!((*groups.borrow()).empty())) && (!(has_point)) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
@@ -14692,14 +15097,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                             == (('e' as i8) as i32)))
                 {
                     {
-                        let mut __tmp_118 = {
+                        let mut __tmp_119 = {
                             if (c as i32) == ((('-' as i8) as i8) as i32) {
                                 '-' as i8
                             } else {
                                 '+' as i8
                             }
                         };
-                        (*text.borrow_mut()).append_chars(&[__tmp_118]);
+                        (*text.borrow_mut()).append_chars(&[__tmp_119]);
                     };
                 } else {
                     break 'loop_;
@@ -14715,12 +15120,12 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         value.write(0_f32);
         if (valid) && (has_digits) {
             object!(guard, std___cpp2rust_c_locale, |guard| {
-                temporary!(__tmp_119: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_120: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 std___cpp2rust_c_locale::constructor_1(
                     guard.clone(),
                     1,
                     LvalueRef::bind(temporary!(
-                        __tmp_119 = Rc::new(RefCell::new({
+                        __tmp_120 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -14750,7 +15155,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             }
             if (!((*groups.borrow()).empty()))
                 && (!({
-                    __cpp2rust_check_groups_145(
+                    __cpp2rust_check_groups_146(
                         LvalueRef::bind(groups.as_pointer()),
                         LvalueRef::bind(grouping.as_pointer()),
                     )
@@ -14796,6 +15201,8 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
+        let mut has_groups: bool =
+            { __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer())) };
         let mut separator: i8 =
             { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
         let mut point: i8 = { std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone())) };
@@ -14827,13 +15234,20 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         c,
                     )
                 };
-                if digit < 10 {
-                    {
-                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
-                    };
-                    has_digits = true;
-                    group.prefix_inc();
-                } else if ((c as i32) == (point as i32)) && (!(has_point)) && (!(has_exponent)) {
+                if (has_groups) && ((c as i32) == (separator as i32)) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
+                    if group == 0 {
+                        valid = false;
+                        break 'loop_;
+                    }
+                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
+                    group = 0;
+                } else if (c as i32) == (point as i32) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
                     if !((*groups.borrow()).empty()) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     }
@@ -14841,17 +15255,12 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         (*text.borrow_mut()).append_chars(&['.' as i8]);
                     };
                     has_point = true;
-                } else if (!((*grouping.borrow()).len() <= 1))
-                    && ((c as i32) == (separator as i32))
-                    && (!(has_point))
-                    && (!(has_exponent))
-                {
-                    if group == 0 {
-                        valid = false;
-                        break 'loop_;
-                    }
-                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
-                    group = 0;
+                } else if digit < 10 {
+                    {
+                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
+                    };
+                    has_digits = true;
+                    group.prefix_inc();
                 } else if (digit == 14) && (has_digits) && (!(has_exponent)) {
                     if (!((*groups.borrow()).empty())) && (!(has_point)) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
@@ -14871,14 +15280,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                             == (('e' as i8) as i32)))
                 {
                     {
-                        let mut __tmp_120 = {
+                        let mut __tmp_121 = {
                             if (c as i32) == ((('-' as i8) as i8) as i32) {
                                 '-' as i8
                             } else {
                                 '+' as i8
                             }
                         };
-                        (*text.borrow_mut()).append_chars(&[__tmp_120]);
+                        (*text.borrow_mut()).append_chars(&[__tmp_121]);
                     };
                 } else {
                     break 'loop_;
@@ -14894,12 +15303,12 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         value.write(0_f64);
         if (valid) && (has_digits) {
             object!(guard, std___cpp2rust_c_locale, |guard| {
-                temporary!(__tmp_121: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_122: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 std___cpp2rust_c_locale::constructor_1(
                     guard.clone(),
                     1,
                     LvalueRef::bind(temporary!(
-                        __tmp_121 = Rc::new(RefCell::new({
+                        __tmp_122 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -14929,7 +15338,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             }
             if (!((*groups.borrow()).empty()))
                 && (!({
-                    __cpp2rust_check_groups_145(
+                    __cpp2rust_check_groups_146(
                         LvalueRef::bind(groups.as_pointer()),
                         LvalueRef::bind(grouping.as_pointer()),
                     )
@@ -14975,6 +15384,8 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_char_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
+        let mut has_groups: bool =
+            { __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer())) };
         let mut separator: i8 =
             { std_numpunct_char_::thousands_sep(LvalueRef::bind((marks).clone())) };
         let mut point: i8 = { std_numpunct_char_::decimal_point(LvalueRef::bind((marks).clone())) };
@@ -15006,13 +15417,20 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         c,
                     )
                 };
-                if digit < 10 {
-                    {
-                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
-                    };
-                    has_digits = true;
-                    group.prefix_inc();
-                } else if ((c as i32) == (point as i32)) && (!(has_point)) && (!(has_exponent)) {
+                if (has_groups) && ((c as i32) == (separator as i32)) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
+                    if group == 0 {
+                        valid = false;
+                        break 'loop_;
+                    }
+                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
+                    group = 0;
+                } else if (c as i32) == (point as i32) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
                     if !((*groups.borrow()).empty()) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     }
@@ -15020,17 +15438,12 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                         (*text.borrow_mut()).append_chars(&['.' as i8]);
                     };
                     has_point = true;
-                } else if (!((*grouping.borrow()).len() <= 1))
-                    && ((c as i32) == (separator as i32))
-                    && (!(has_point))
-                    && (!(has_exponent))
-                {
-                    if group == 0 {
-                        valid = false;
-                        break 'loop_;
-                    }
-                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
-                    group = 0;
+                } else if digit < 10 {
+                    {
+                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
+                    };
+                    has_digits = true;
+                    group.prefix_inc();
                 } else if (digit == 14) && (has_digits) && (!(has_exponent)) {
                     if (!((*groups.borrow()).empty())) && (!(has_point)) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
@@ -15050,14 +15463,14 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
                             == (('e' as i8) as i32)))
                 {
                     {
-                        let mut __tmp_122 = {
+                        let mut __tmp_123 = {
                             if (c as i32) == ((('-' as i8) as i8) as i32) {
                                 '-' as i8
                             } else {
                                 '+' as i8
                             }
                         };
-                        (*text.borrow_mut()).append_chars(&[__tmp_122]);
+                        (*text.borrow_mut()).append_chars(&[__tmp_123]);
                     };
                 } else {
                     break 'loop_;
@@ -15073,12 +15486,12 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
         value.write(0_f64);
         if (valid) && (has_digits) {
             object!(guard, std___cpp2rust_c_locale, |guard| {
-                temporary!(__tmp_123: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_124: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 std___cpp2rust_c_locale::constructor_1(
                     guard.clone(),
                     1,
                     LvalueRef::bind(temporary!(
-                        __tmp_123 = Rc::new(RefCell::new({
+                        __tmp_124 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -15108,7 +15521,7 @@ impl std_num_get_char__std_istreambuf_iterator_char__std_char_traits_char___ {
             }
             if (!((*groups.borrow()).empty()))
                 && (!({
-                    __cpp2rust_check_groups_145(
+                    __cpp2rust_check_groups_146(
                         LvalueRef::bind(groups.as_pointer()),
                         LvalueRef::bind(grouping.as_pointer()),
                     )
@@ -15600,13 +16013,28 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         );
         let mut may_be_yes: bool = true;
         let mut may_be_no: bool = true;
+        let mut at_end: bool = false;
         let mut n: usize = 0_usize;
-        'loop_: while {
-            operator_ne_117(
-                LvalueRef::bind(in_.as_pointer()),
-                LvalueRef::bind(end.as_pointer()),
-            )
-        } {
+        'loop_: while ((may_be_yes)
+            && (n
+                < ({
+                    std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(yes .as_pointer() ) , )
+                })))
+            || ((may_be_no)
+                && (n
+                    < ({
+                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(no .as_pointer() ) , )
+                    })))
+        {
+            if {
+                operator_eq_115(
+                    LvalueRef::bind(in_.as_pointer()),
+                    LvalueRef::bind(end.as_pointer()),
+                )
+            } {
+                at_end = true;
+                break;
+            }
             let mut c: i32 = {
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                     LvalueRef::bind(in_.as_pointer()),
@@ -15623,19 +16051,6 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
-            if ((!(may_be_yes))
-                || (n
-                    == ({
-                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(yes .as_pointer() ) , )
-                    })))
-                && ((!(may_be_no))
-                    || (n
-                        == ({
-                            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(no .as_pointer() ) , )
-                        })))
-            {
-                break;
-            }
         }
         let mut is_yes: bool = (may_be_yes)
             && (n
@@ -15655,12 +16070,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         } else {
             failbit_91.with(|rc| *rc.borrow())
         });
-        if {
-            operator_eq_115(
-                LvalueRef::bind(in_.as_pointer()),
-                LvalueRef::bind(end.as_pointer()),
-            )
-        } {
+        if at_end {
             operator_bitor_assign_67(LvalueRef::bind((state).clone()), 2 as std__Ios_Iostate);
         }
         return (*in_.borrow()).clone();
@@ -15893,8 +16303,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i32 =
-            { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -15914,6 +16331,16 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i32> = separator.as_pointer();
+                let point: Ptr<i32> = point.as_pointer();
+            },
+            |mut c: i32| -> bool {
+                return ((has_groups.read()) && (c == (separator.read()))) || (c == (point.read()));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_117(
@@ -15927,7 +16354,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 )
             };
             if ((c == (('-' as i8) as i32)) || (c == (('+' as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || (c != separator))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = c == (('-' as i8) as i32);
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
@@ -15948,9 +16375,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         }) == (('0' as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
@@ -15960,6 +16393,13 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && ((({
                     std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -15972,13 +16412,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     }) == (('X' as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -16010,7 +16451,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && (c == separator) {
+                if (*has_groups.borrow()) && (c == (*separator.borrow())) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -16018,6 +16459,9 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if c == (*point.borrow()) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
@@ -16040,7 +16484,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -16101,8 +16545,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i32 =
-            { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -16122,6 +16573,16 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i32> = separator.as_pointer();
+                let point: Ptr<i32> = point.as_pointer();
+            },
+            |mut c: i32| -> bool {
+                return ((has_groups.read()) && (c == (separator.read()))) || (c == (point.read()));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_117(
@@ -16135,7 +16596,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 )
             };
             if ((c == (('-' as i8) as i32)) || (c == (('+' as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || (c != separator))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = c == (('-' as i8) as i32);
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
@@ -16156,9 +16617,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         }) == (('0' as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
@@ -16168,6 +16635,13 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && ((({
                     std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -16180,13 +16654,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     }) == (('X' as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -16218,7 +16693,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && (c == separator) {
+                if (*has_groups.borrow()) && (c == (*separator.borrow())) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -16226,6 +16701,9 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if c == (*point.borrow()) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
@@ -16248,7 +16726,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -16309,8 +16787,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i32 =
-            { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -16330,6 +16815,16 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i32> = separator.as_pointer();
+                let point: Ptr<i32> = point.as_pointer();
+            },
+            |mut c: i32| -> bool {
+                return ((has_groups.read()) && (c == (separator.read()))) || (c == (point.read()));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_117(
@@ -16343,7 +16838,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 )
             };
             if ((c == (('-' as i8) as i32)) || (c == (('+' as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || (c != separator))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = c == (('-' as i8) as i32);
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
@@ -16364,9 +16859,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         }) == (('0' as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
@@ -16376,6 +16877,13 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && ((({
                     std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -16388,13 +16896,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     }) == (('X' as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -16426,7 +16935,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && (c == separator) {
+                if (*has_groups.borrow()) && (c == (*separator.borrow())) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -16434,6 +16943,9 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if c == (*point.borrow()) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
@@ -16456,7 +16968,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -16517,8 +17029,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i32 =
-            { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -16538,6 +17057,16 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i32> = separator.as_pointer();
+                let point: Ptr<i32> = point.as_pointer();
+            },
+            |mut c: i32| -> bool {
+                return ((has_groups.read()) && (c == (separator.read()))) || (c == (point.read()));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_117(
@@ -16551,7 +17080,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 )
             };
             if ((c == (('-' as i8) as i32)) || (c == (('+' as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || (c != separator))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = c == (('-' as i8) as i32);
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
@@ -16572,9 +17101,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         }) == (('0' as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
@@ -16584,6 +17119,13 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && ((({
                     std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -16596,13 +17138,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     }) == (('X' as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -16634,7 +17177,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && (c == separator) {
+                if (*has_groups.borrow()) && (c == (*separator.borrow())) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -16642,6 +17185,9 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if c == (*point.borrow()) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
@@ -16664,7 +17210,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -16725,8 +17271,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i32 =
-            { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -16746,6 +17299,16 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i32> = separator.as_pointer();
+                let point: Ptr<i32> = point.as_pointer();
+            },
+            |mut c: i32| -> bool {
+                return ((has_groups.read()) && (c == (separator.read()))) || (c == (point.read()));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_117(
@@ -16759,7 +17322,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 )
             };
             if ((c == (('-' as i8) as i32)) || (c == (('+' as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || (c != separator))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = c == (('-' as i8) as i32);
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
@@ -16780,9 +17343,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         }) == (('0' as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
@@ -16792,6 +17361,13 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && ((({
                     std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -16804,13 +17380,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     }) == (('X' as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -16842,7 +17419,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && (c == separator) {
+                if (*has_groups.borrow()) && (c == (*separator.borrow())) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -16850,6 +17427,9 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if c == (*point.borrow()) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
@@ -16872,7 +17452,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -16933,8 +17513,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
-        let mut separator: i32 =
-            { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
+        let has_groups: Value<bool> = Rc::new(RefCell::new({
+            __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer()))
+        }));
+        let separator: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone()))
+        }));
+        let point: Value<i32> = Rc::new(RefCell::new({
+            std_numpunct_wchar_t_::decimal_point(LvalueRef::bind((marks).clone()))
+        }));
         let mut basefield: std__Ios_Fmtflags = {
             operator_bitand_58(
                 { std_ios_base::flags_4(LvalueRef::bind((stream).clone())) },
@@ -16954,6 +17541,16 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 }
             }
         };
+        let is_mark: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(lambda!(
+            {
+                let has_groups: Ptr<bool> = has_groups.as_pointer();
+                let separator: Ptr<i32> = separator.as_pointer();
+                let point: Ptr<i32> = point.as_pointer();
+            },
+            |mut c: i32| -> bool {
+                return ((has_groups.read()) && (c == (separator.read()))) || (c == (point.read()));
+            }
+        )));
         let mut negative: bool = false;
         if {
             operator_ne_117(
@@ -16967,7 +17564,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 )
             };
             if ((c == (('-' as i8) as i32)) || (c == (('+' as i8) as i32)))
-                && (((*grouping.borrow()).len() <= 1) || (c != separator))
+                && (!({ (*is_mark.borrow()).call(c) }))
             {
                 negative = c == (('-' as i8) as i32);
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
@@ -16988,9 +17585,15 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             )
         }) == (('0' as i8) as i32))
             && (base != 10)
+            && (!({
+                (*is_mark.borrow()).call({
+                    std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                        LvalueRef::bind(in_.as_pointer()),
+                    )
+                })
+            }))
         {
             any = true;
-            group = 1;
             std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                 LvalueRef::bind(in_.as_pointer()),
             );
@@ -17000,6 +17603,13 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     LvalueRef::bind(end.as_pointer()),
                 )
             }) && (base != 8)
+                && (!({
+                    (*is_mark.borrow()).call({
+                        std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
+                            LvalueRef::bind(in_.as_pointer()),
+                        )
+                    })
+                }))
                 && ((({
                     std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_deref(
                         LvalueRef::bind(in_.as_pointer()),
@@ -17012,13 +17622,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     }) == (('X' as i8) as i32)))
             {
                 any = false;
-                group = 0;
                 base = 16;
                 std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t__::operator_inc_6(
                     LvalueRef::bind(in_.as_pointer()),
                 );
             } else if base == 0 {
                 base = 8;
+            } else if base == 16 {
+                group = 1;
             }
         }
         if base == 0 {
@@ -17050,7 +17661,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         LvalueRef::bind(in_.as_pointer()),
                     )
                 };
-                if (!((*grouping.borrow()).len() <= 1)) && (c == separator) {
+                if (*has_groups.borrow()) && (c == (*separator.borrow())) {
                     if group == 0 {
                         valid = false;
                         break 'loop_;
@@ -17058,6 +17669,9 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                     CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     group = 0;
                     break 'for_body;
+                }
+                if c == (*point.borrow()) {
+                    break 'loop_;
                 }
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
@@ -17080,7 +17694,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         if !((*groups.borrow()).empty()) {
             CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
             if !({
-                __cpp2rust_check_groups_145(
+                __cpp2rust_check_groups_146(
                     LvalueRef::bind(groups.as_pointer()),
                     LvalueRef::bind(grouping.as_pointer()),
                 )
@@ -17141,6 +17755,8 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
+        let mut has_groups: bool =
+            { __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer())) };
         let mut separator: i32 =
             { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
         let mut point: i32 =
@@ -17171,13 +17787,20 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
                 };
-                if digit < 10 {
-                    {
-                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
-                    };
-                    has_digits = true;
-                    group.prefix_inc();
-                } else if (c == point) && (!(has_point)) && (!(has_exponent)) {
+                if (has_groups) && (c == separator) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
+                    if group == 0 {
+                        valid = false;
+                        break 'loop_;
+                    }
+                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
+                    group = 0;
+                } else if c == point {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
                     if !((*groups.borrow()).empty()) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     }
@@ -17185,17 +17808,12 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         (*text.borrow_mut()).append_chars(&['.' as i8]);
                     };
                     has_point = true;
-                } else if (!((*grouping.borrow()).len() <= 1))
-                    && (c == separator)
-                    && (!(has_point))
-                    && (!(has_exponent))
-                {
-                    if group == 0 {
-                        valid = false;
-                        break 'loop_;
-                    }
-                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
-                    group = 0;
+                } else if digit < 10 {
+                    {
+                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
+                    };
+                    has_digits = true;
+                    group.prefix_inc();
                 } else if (digit == 14) && (has_digits) && (!(has_exponent)) {
                     if (!((*groups.borrow()).empty())) && (!(has_point)) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
@@ -17214,14 +17832,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                             == (('e' as i8) as i32)))
                 {
                     {
-                        let mut __tmp_124 = {
+                        let mut __tmp_125 = {
                             if c == (('-' as i8) as i32) {
                                 '-' as i8
                             } else {
                                 '+' as i8
                             }
                         };
-                        (*text.borrow_mut()).append_chars(&[__tmp_124]);
+                        (*text.borrow_mut()).append_chars(&[__tmp_125]);
                     };
                 } else {
                     break 'loop_;
@@ -17237,12 +17855,12 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         value.write(0_f32);
         if (valid) && (has_digits) {
             object!(guard, std___cpp2rust_c_locale, |guard| {
-                temporary!(__tmp_125: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_126: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 std___cpp2rust_c_locale::constructor_1(
                     guard.clone(),
                     1,
                     LvalueRef::bind(temporary!(
-                        __tmp_125 = Rc::new(RefCell::new({
+                        __tmp_126 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -17268,7 +17886,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             }
             if (!((*groups.borrow()).empty()))
                 && (!({
-                    __cpp2rust_check_groups_145(
+                    __cpp2rust_check_groups_146(
                         LvalueRef::bind(groups.as_pointer()),
                         LvalueRef::bind(grouping.as_pointer()),
                     )
@@ -17314,6 +17932,8 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
+        let mut has_groups: bool =
+            { __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer())) };
         let mut separator: i32 =
             { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
         let mut point: i32 =
@@ -17344,13 +17964,20 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
                 };
-                if digit < 10 {
-                    {
-                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
-                    };
-                    has_digits = true;
-                    group.prefix_inc();
-                } else if (c == point) && (!(has_point)) && (!(has_exponent)) {
+                if (has_groups) && (c == separator) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
+                    if group == 0 {
+                        valid = false;
+                        break 'loop_;
+                    }
+                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
+                    group = 0;
+                } else if c == point {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
                     if !((*groups.borrow()).empty()) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     }
@@ -17358,17 +17985,12 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         (*text.borrow_mut()).append_chars(&['.' as i8]);
                     };
                     has_point = true;
-                } else if (!((*grouping.borrow()).len() <= 1))
-                    && (c == separator)
-                    && (!(has_point))
-                    && (!(has_exponent))
-                {
-                    if group == 0 {
-                        valid = false;
-                        break 'loop_;
-                    }
-                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
-                    group = 0;
+                } else if digit < 10 {
+                    {
+                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
+                    };
+                    has_digits = true;
+                    group.prefix_inc();
                 } else if (digit == 14) && (has_digits) && (!(has_exponent)) {
                     if (!((*groups.borrow()).empty())) && (!(has_point)) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
@@ -17387,14 +18009,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                             == (('e' as i8) as i32)))
                 {
                     {
-                        let mut __tmp_126 = {
+                        let mut __tmp_127 = {
                             if c == (('-' as i8) as i32) {
                                 '-' as i8
                             } else {
                                 '+' as i8
                             }
                         };
-                        (*text.borrow_mut()).append_chars(&[__tmp_126]);
+                        (*text.borrow_mut()).append_chars(&[__tmp_127]);
                     };
                 } else {
                     break 'loop_;
@@ -17410,12 +18032,12 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         value.write(0_f64);
         if (valid) && (has_digits) {
             object!(guard, std___cpp2rust_c_locale, |guard| {
-                temporary!(__tmp_127: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_128: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 std___cpp2rust_c_locale::constructor_1(
                     guard.clone(),
                     1,
                     LvalueRef::bind(temporary!(
-                        __tmp_127 = Rc::new(RefCell::new({
+                        __tmp_128 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -17441,7 +18063,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             }
             if (!((*groups.borrow()).empty()))
                 && (!({
-                    __cpp2rust_check_groups_145(
+                    __cpp2rust_check_groups_146(
                         LvalueRef::bind(groups.as_pointer()),
                         LvalueRef::bind(grouping.as_pointer()),
                     )
@@ -17487,6 +18109,8 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         object!(grouping, Vec<i8>, |grouping| ({
             std_numpunct_wchar_t_::grouping(LvalueRef::bind((marks).clone()), grouping.clone())
         }));
+        let mut has_groups: bool =
+            { __cpp2rust_has_groups_140(LvalueRef::bind(grouping.as_pointer())) };
         let mut separator: i32 =
             { std_numpunct_wchar_t_::thousands_sep(LvalueRef::bind((marks).clone())) };
         let mut point: i32 =
@@ -17517,13 +18141,20 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                 let mut digit: i32 = {
                     std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar_t___::__digit ( c , )
                 };
-                if digit < 10 {
-                    {
-                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
-                    };
-                    has_digits = true;
-                    group.prefix_inc();
-                } else if (c == point) && (!(has_point)) && (!(has_exponent)) {
+                if (has_groups) && (c == separator) {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
+                    if group == 0 {
+                        valid = false;
+                        break 'loop_;
+                    }
+                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
+                    group = 0;
+                } else if c == point {
+                    if (has_point) || (has_exponent) {
+                        break 'loop_;
+                    }
                     if !((*groups.borrow()).empty()) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
                     }
@@ -17531,17 +18162,12 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                         (*text.borrow_mut()).append_chars(&['.' as i8]);
                     };
                     has_point = true;
-                } else if (!((*grouping.borrow()).len() <= 1))
-                    && (c == separator)
-                    && (!(has_point))
-                    && (!(has_exponent))
-                {
-                    if group == 0 {
-                        valid = false;
-                        break 'loop_;
-                    }
-                    CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
-                    group = 0;
+                } else if digit < 10 {
+                    {
+                        (*text.borrow_mut()).append_chars(&[((('0' as i8) as i32) + digit) as i8]);
+                    };
+                    has_digits = true;
+                    group.prefix_inc();
                 } else if (digit == 14) && (has_digits) && (!(has_exponent)) {
                     if (!((*groups.borrow()).empty())) && (!(has_point)) {
                         CxxVector::push_back((groups.as_pointer()).bind_lvalue(), group);
@@ -17560,14 +18186,14 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
                             == (('e' as i8) as i32)))
                 {
                     {
-                        let mut __tmp_128 = {
+                        let mut __tmp_129 = {
                             if c == (('-' as i8) as i32) {
                                 '-' as i8
                             } else {
                                 '+' as i8
                             }
                         };
-                        (*text.borrow_mut()).append_chars(&[__tmp_128]);
+                        (*text.borrow_mut()).append_chars(&[__tmp_129]);
                     };
                 } else {
                     break 'loop_;
@@ -17583,12 +18209,12 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
         value.write(0_f64);
         if (valid) && (has_digits) {
             object!(guard, std___cpp2rust_c_locale, |guard| {
-                temporary!(__tmp_129: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_130: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 std___cpp2rust_c_locale::constructor_1(
                     guard.clone(),
                     1,
                     LvalueRef::bind(temporary!(
-                        __tmp_129 = Rc::new(RefCell::new({
+                        __tmp_130 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"C")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -17614,7 +18240,7 @@ impl std_num_get_wchar_t__std_istreambuf_iterator_wchar_t__std_char_traits_wchar
             }
             if (!((*groups.borrow()).empty()))
                 && (!({
-                    __cpp2rust_check_groups_145(
+                    __cpp2rust_check_groups_146(
                         LvalueRef::bind(groups.as_pointer()),
                         LvalueRef::bind(grouping.as_pointer()),
                     )
@@ -17763,7 +18389,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
             != ((0 as std__Ios_Iostate) as i32)
         {
             {
-                temporary!(__tmp_130: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_131: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ::libcc2rs::throw(
                     {
                         let __p =
@@ -17772,7 +18398,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
                             __p.clone(),
                             Ptr::<i8>::from_string_literal(b"basic_ios::clear"),
                             LvalueRef::bind(temporary!(
-                                __tmp_130 = Rc::new(RefCell::new({
+                                __tmp_131 = Rc::new(RefCell::new({
                                     make_error_code_70(std_io_errc_stream)
                                 }))
                             )),
@@ -18067,7 +18693,7 @@ impl std_basic_ios_wchar_t__std_char_traits_wchar_t__ {
             != ((0 as std__Ios_Iostate) as i32)
         {
             {
-                temporary!(__tmp_131: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_132: Value<std_error_code > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 ::libcc2rs::throw(
                     {
                         let __p =
@@ -18076,7 +18702,7 @@ impl std_basic_ios_wchar_t__std_char_traits_wchar_t__ {
                             __p.clone(),
                             Ptr::<i8>::from_string_literal(b"basic_ios::clear"),
                             LvalueRef::bind(temporary!(
-                                __tmp_131 = Rc::new(RefCell::new({
+                                __tmp_132 = Rc::new(RefCell::new({
                                     make_error_code_70(std_io_errc_stream)
                                 }))
                             )),
@@ -18833,11 +19459,11 @@ impl std_basic_ostream_char__std_char_traits_char__ {
         'loop_: while n > 0_isize {
             'for_body: {
                 if {
-                    temporary!(__tmp_132: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_133: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_134: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         temporary!(
-                            __tmp_132 = Rc::new(RefCell::new({
+                            __tmp_133 = Rc::new(RefCell::new({
                                 std_basic_streambuf_char__std_char_traits_char__::sputc(
                                     LvalueRef::bind({
                                         std_basic_ios_char__std_char_traits_char__::rdbuf_16(
@@ -18848,10 +19474,10 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                                 )
                             }))
                         );
-                        temporary!(__tmp_133 = Rc::new(RefCell::new({ char_traits_eof_104() })));
+                        temporary!(__tmp_134 = Rc::new(RefCell::new({ char_traits_eof_104() })));
                         char_traits_eq_int_type_105(
-                            LvalueRef::bind(__tmp_132.as_pointer()),
                             LvalueRef::bind(__tmp_133.as_pointer()),
+                            LvalueRef::bind(__tmp_134.as_pointer()),
                         )
                     }
                 } {
@@ -18881,11 +19507,11 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_134: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_135: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         std_ostreambuf_iterator_char__std_char_traits_char__::failed(
                             LvalueRef::bind(temporary!(
-                                __tmp_134 = Rc::new(RefCell::new({
+                                __tmp_135 = Rc::new(RefCell::new({
                                     std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::put_5 ( LvalueRef::bind((  { use_facet_48 ( LvalueRef ::bind ( (  { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ) }   ).const_cast() ) , ) }   ).const_cast() ) , { ( *out.borrow()  ).clone()  } , LvalueRef ::bind ( field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) ,   { std_basic_ios_char__std_char_traits_char__::fill_19 ( LvalueRef::bind(field!(this , __vbase_ptr).cloned() ) , ) }   , value , )
                                 }))
                             )),
@@ -18936,11 +19562,11 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_135: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_136: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         std_ostreambuf_iterator_char__std_char_traits_char__::failed(
                             LvalueRef::bind(temporary!(
-                                __tmp_135 = Rc::new(RefCell::new({
+                                __tmp_136 = Rc::new(RefCell::new({
                                     std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::put_3 ( LvalueRef::bind((  { use_facet_48 ( LvalueRef ::bind ( (  { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ) }   ).const_cast() ) , ) }   ).const_cast() ) , { ( *out.borrow()  ).clone()  } , LvalueRef ::bind ( field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) ,   { std_basic_ios_char__std_char_traits_char__::fill_19 ( LvalueRef::bind(field!(this , __vbase_ptr).cloned() ) , ) }   , value , )
                                 }))
                             )),
@@ -18991,11 +19617,11 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_136: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_137: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         std_ostreambuf_iterator_char__std_char_traits_char__::failed(
                             LvalueRef::bind(temporary!(
-                                __tmp_136 = Rc::new(RefCell::new({
+                                __tmp_137 = Rc::new(RefCell::new({
                                     std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::put_7 ( LvalueRef::bind((  { use_facet_48 ( LvalueRef ::bind ( (  { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ) }   ).const_cast() ) , ) }   ).const_cast() ) , { ( *out.borrow()  ).clone()  } , LvalueRef ::bind ( field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) ,   { std_basic_ios_char__std_char_traits_char__::fill_19 ( LvalueRef::bind(field!(this , __vbase_ptr).cloned() ) , ) }   , value , )
                                 }))
                             )),
@@ -19046,11 +19672,11 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_137: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_138: Value<std_ostreambuf_iterator_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         std_ostreambuf_iterator_char__std_char_traits_char__::failed(
                             LvalueRef::bind(temporary!(
-                                __tmp_137 = Rc::new(RefCell::new({
+                                __tmp_138 = Rc::new(RefCell::new({
                                     std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::put_2 ( LvalueRef::bind((  { use_facet_48 ( LvalueRef ::bind ( (  { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ) }   ).const_cast() ) , ) }   ).const_cast() ) , { ( *out.borrow()  ).clone()  } , LvalueRef ::bind ( field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) ,   { std_basic_ios_char__std_char_traits_char__::fill_19 ( LvalueRef::bind(field!(this , __vbase_ptr).cloned() ) , ) }   , value , )
                                 }))
                             )),
@@ -19479,11 +20105,11 @@ impl std_basic_ostream_wchar_t__std_char_traits_wchar_t__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_138: Value<std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_139: Value<std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t__::failed(
                             LvalueRef::bind(temporary!(
-                                __tmp_138 = Rc::new(RefCell::new({
+                                __tmp_139 = Rc::new(RefCell::new({
                                     std_num_put_wchar_t__std_ostreambuf_iterator_wchar_t__std_char_traits_wchar_t___::put_5 ( LvalueRef::bind((  { use_facet_50 ( LvalueRef ::bind ( (  { std_ios_base::_M_getloc ( LvalueRef::bind(field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) , ) }   ).const_cast() ) , ) }   ).const_cast() ) , { ( *out.borrow()  ).clone()  } , LvalueRef ::bind ( field_ptr!(field!(this , __vbase_ptr).cloned() , __base) ) ,   { std_basic_ios_wchar_t__std_char_traits_wchar_t__::fill_19 ( LvalueRef::bind(field!(this , __vbase_ptr).cloned() ) , ) }   , value , )
                                 }))
                             )),
@@ -19552,7 +20178,7 @@ impl MoveAssignable for std_basic_ostream_wchar_t__std_char_traits_wchar_t__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_shl_149(
+pub fn operator_shl_150(
     out: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     c: i8,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -19569,7 +20195,7 @@ pub fn operator_shl_149(
         .as_pointer(),
     );
 }
-pub fn operator_shl_150(
+pub fn operator_shl_151(
     out: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     mut text: Ptr<i8>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -19588,13 +20214,13 @@ pub fn operator_shl_150(
             std_basic_ostream_char__std_char_traits_char__::__put_text(
                 LvalueRef::bind((out).clone()),
                 (text).clone(),
-                ({ char_traits_length_151((text).clone()) }) as isize,
+                ({ char_traits_length_152((text).clone()) }) as isize,
             )
         })
         .as_pointer(),
     );
 }
-pub fn operator_shl_152(
+pub fn operator_shl_153(
     out: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     text: LvalueRef<Const<Vec<i8>>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -19904,12 +20530,12 @@ impl std_basic_istream_char__std_char_traits_char__ {
     pub fn __is_end(c: i32) -> bool {
         let c: Value<i32> = Rc::new(RefCell::new(c));
         return {
-            temporary!(__tmp_139: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_140: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_139 = Rc::new(RefCell::new({ char_traits_eof_104() })));
+                temporary!(__tmp_140 = Rc::new(RefCell::new({ char_traits_eof_104() })));
                 char_traits_eq_int_type_105(
                     LvalueRef::bind(c.as_pointer()),
-                    LvalueRef::bind(__tmp_139.as_pointer()),
+                    LvalueRef::bind(__tmp_140.as_pointer()),
                 )
             }
         };
@@ -20634,12 +21260,12 @@ impl std_basic_istream_wchar_t__std_char_traits_wchar_t__ {
     pub fn __is_end(c: u32) -> bool {
         let c: Value<u32> = Rc::new(RefCell::new(c));
         return {
-            temporary!(__tmp_140: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_141: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_140 = Rc::new(RefCell::new({ char_traits_eof_109() })));
+                temporary!(__tmp_141 = Rc::new(RefCell::new({ char_traits_eof_109() })));
                 char_traits_eq_int_type_110(
                     LvalueRef::bind(c.as_pointer()),
-                    LvalueRef::bind(__tmp_140.as_pointer()),
+                    LvalueRef::bind(__tmp_141.as_pointer()),
                 )
             }
         };
@@ -21539,7 +22165,7 @@ impl std___cpp2rust_stdio_buffer_char_ {
     }
 }
 thread_local!(
-    pub static __cpp2rust_cout_buffer_153: Value<std___cpp2rust_stdio_buffer_char_> = {
+    pub static __cpp2rust_cout_buffer_154: Value<std___cpp2rust_stdio_buffer_char_> = {
         let __static: Value<std___cpp2rust_stdio_buffer_char_> = {
             let __v: Value<std___cpp2rust_stdio_buffer_char_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -21551,32 +22177,32 @@ thread_local!(
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                __cpp2rust_cout_buffer_153.with(Value::clone).as_pointer(),
+                __cpp2rust_cout_buffer_154.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 thread_local!(
-    pub static cout_155: Value<std_basic_ostream_char__std_char_traits_char__> = {
+    pub static cout_156: Value<std_basic_ostream_char__std_char_traits_char__> = {
         let __static: Value<std_basic_ostream_char__std_char_traits_char__> = {
             let __v: Value<std_basic_ostream_char__std_char_traits_char__> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_basic_ostream_char__std_char_traits_char__::constructor_1(
                 __v.as_pointer(),
-                field_ptr!(__cpp2rust_cout_buffer_153.with(|v| v.as_pointer()), __base),
+                field_ptr!(__cpp2rust_cout_buffer_154.with(|v| v.as_pointer()), __base),
             );
             __v
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                cout_155.with(Value::clone).as_pointer(),
+                cout_156.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn __random_below_156(
+pub fn __random_below_157(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u64,
 ) -> u64 {
@@ -21592,7 +22218,7 @@ pub fn __random_below_156(
     }
     return (product >> (64 as i32)) as u64;
 }
-pub fn __random_below_157(
+pub fn __random_below_158(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u32,
 ) -> u32 {
@@ -21608,7 +22234,7 @@ pub fn __random_below_157(
     }
     return (product >> (32 as i32)) as u32;
 }
-pub fn __random_up_to_158(
+pub fn __random_up_to_159(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
     mut range: u64,
 ) -> u64 {
@@ -21618,7 +22244,7 @@ pub fn __random_up_to_158(
         let mut n: u64 = (range).wrapping_add(1_u64);
         {}
         {
-            return ({ __random_below_157(LvalueRef::bind((g).clone()), n as u32) }) as u64;
+            return ({ __random_below_158(LvalueRef::bind((g).clone()), n as u32) }) as u64;
         }
         let mut scale: u64 = (generated).wrapping_div(n);
         let mut end: u64 = (n).wrapping_mul(scale);
@@ -21632,7 +22258,7 @@ pub fn __random_up_to_158(
         let mut n: u64 = (generated).wrapping_add(1_u64);
         'loop_: while true {
             let mut high: u64 = (n).wrapping_mul({
-                __random_up_to_158(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
+                __random_up_to_159(LvalueRef::bind((g).clone()), (range).wrapping_div(n))
             });
             let mut result : u64 = ( high ) . wrapping_add (   (   ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) as u64 ) as u64   )   ) ;
             if (result <= range) && (result >= high) {
@@ -21642,28 +22268,28 @@ pub fn __random_up_to_158(
     }
     return (   ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind((g ).clone()) , ) } ) as u64   ) . wrapping_sub (   ( ( { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::min ( ) } ) as u64 ) as u64   ) ;
 }
-pub fn operator_eq_159(
+pub fn operator_eq_160(
     x: LvalueRef<Const<std_uniform_int_distribution_int_>>,
     y: LvalueRef<Const<std_uniform_int_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_160(
+        operator_eq_161(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_161(
+pub fn operator_ne_162(
     x: LvalueRef<Const<std_uniform_int_distribution_int_>>,
     y: LvalueRef<Const<std_uniform_int_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_159(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_160(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_eq_160(
+pub fn operator_eq_161(
     x: LvalueRef<Const<std_uniform_int_distribution___param_type>>,
     y: LvalueRef<Const<std_uniform_int_distribution___param_type>>,
 ) -> bool {
@@ -21774,7 +22400,7 @@ impl std_uniform_int_distribution_int_ {
                         ))
                     }) as u64,
                 );
-        return (({ __random_up_to_158(LvalueRef::bind((g).clone()), range) }).wrapping_add(
+        return (({ __random_up_to_159(LvalueRef::bind((g).clone()), range) }).wrapping_add(
             ({ std_uniform_int_distribution___param_type::a(LvalueRef::bind((param).clone())) })
                 as u64,
         )) as i32;
@@ -21897,8 +22523,8 @@ impl std_seed_seq {
                         match ({ r1 }, {
                             (x).element(((k).wrapping_add(p)).wrapping_rem(n))
                         }) {
-                            (__tmp_141, __tmp_142) => __tmp_142.with_mut(|__tmp_142| {
-                                (*__tmp_142) = (*__tmp_142).wrapping_add(__tmp_141);
+                            (__tmp_142, __tmp_143) => __tmp_143.with_mut(|__tmp_143| {
+                                (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
                             }),
                         }
                     };
@@ -21906,8 +22532,8 @@ impl std_seed_seq {
                         match ({ r2 }, {
                             (x).element(((k).wrapping_add(q)).wrapping_rem(n))
                         }) {
-                            (__tmp_143, __tmp_144) => __tmp_144.with_mut(|__tmp_144| {
-                                (*__tmp_144) = (*__tmp_144).wrapping_add(__tmp_143);
+                            (__tmp_144, __tmp_145) => __tmp_145.with_mut(|__tmp_145| {
+                                (*__tmp_145) = (*__tmp_145).wrapping_add(__tmp_144);
                             }),
                         }
                     };
@@ -22211,9 +22837,9 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
     }
 }
 thread_local!(
-    pub static default_seed_165: Value<u64> = Rc::new(RefCell::new(1_u64));
+    pub static default_seed_166: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
-pub fn operator_eq_166(
+pub fn operator_eq_167(
     a: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__16807__0__2147483647_>>,
     b: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__16807__0__2147483647_>>,
 ) -> bool {
@@ -22221,7 +22847,7 @@ pub fn operator_eq_166(
     let b = b.const_cast();
     return { field!(a, x_).read() } == { field!(b, x_).read() };
 }
-pub fn operator_shl_167(
+pub fn operator_shl_168(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__16807__0__2147483647_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -22240,7 +22866,7 @@ pub fn operator_shl_167(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_168(
+pub fn operator_shr_169(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_linear_congruential_engine_unsigned_long__16807__0__2147483647_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -22349,13 +22975,13 @@ impl std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ {
             ((words).wrapping_add(3_usize),)
         ));
         {
-            temporary!(__tmp_145: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_146: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_147: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (seq).clone();
-                temporary!(__tmp_145 = Rc::new(RefCell::new((values).begin())));
-                temporary!(__tmp_146 = Rc::new(RefCell::new((values).end())));
-                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_145.as_pointer()) , ParameterObject::bind(__tmp_146.as_pointer()) , )
+                temporary!(__tmp_146 = Rc::new(RefCell::new((values).begin())));
+                temporary!(__tmp_147 = Rc::new(RefCell::new((values).end())));
+                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_146.as_pointer()) , ParameterObject::bind(__tmp_147.as_pointer()) , )
             }
         };
         let mut sum: u64 = 0_u64;
@@ -22384,9 +23010,9 @@ impl std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ {
     }
 }
 thread_local!(
-    pub static default_seed_172: Value<u64> = Rc::new(RefCell::new(1_u64));
+    pub static default_seed_173: Value<u64> = Rc::new(RefCell::new(1_u64));
 );
-pub fn operator_eq_173(
+pub fn operator_eq_174(
     a: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>>,
     b: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>>,
 ) -> bool {
@@ -22394,15 +23020,15 @@ pub fn operator_eq_173(
     let b = b.const_cast();
     return { field!(a, x_).read() } == { field!(b, x_).read() };
 }
-pub fn operator_ne_174(
+pub fn operator_ne_175(
     x: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>>,
     y: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_173(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_174(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_175(
+pub fn operator_shl_176(
     os: LvalueRef<std_basic_ostream_wchar_t__std_char_traits_wchar_t__>,
     x: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>>,
 ) -> LvalueRef<std_basic_ostream_wchar_t__std_char_traits_wchar_t__> {
@@ -22421,7 +23047,7 @@ pub fn operator_shl_175(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shl_176(
+pub fn operator_shl_177(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -22440,7 +23066,7 @@ pub fn operator_shl_176(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_177(
+pub fn operator_shr_178(
     is: LvalueRef<std_basic_istream_wchar_t__std_char_traits_wchar_t__>,
     x: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
 ) -> LvalueRef<std_basic_istream_wchar_t__std_char_traits_wchar_t__> {
@@ -22458,7 +23084,7 @@ pub fn operator_shr_177(
     );
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_shr_178(
+pub fn operator_shr_179(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_linear_congruential_engine_unsigned_long__48271__0__2147483647_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -22581,13 +23207,13 @@ impl std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ {
             ((words).wrapping_add(3_usize),)
         ));
         {
-            temporary!(__tmp_147: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_148: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_149: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (seq).clone();
-                temporary!(__tmp_147 = Rc::new(RefCell::new((values).begin())));
-                temporary!(__tmp_148 = Rc::new(RefCell::new((values).end())));
-                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_147.as_pointer()) , ParameterObject::bind(__tmp_148.as_pointer()) , )
+                temporary!(__tmp_148 = Rc::new(RefCell::new((values).begin())));
+                temporary!(__tmp_149 = Rc::new(RefCell::new((values).end())));
+                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_148.as_pointer()) , ParameterObject::bind(__tmp_149.as_pointer()) , )
             }
         };
         let mut sum: u64 = 0_u64;
@@ -22674,9 +23300,9 @@ impl std_linear_congruential_engine_unsigned_int__40014__0__2147483563_ {
 impl std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..624).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize );   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) }   ;
 } }
 thread_local!(
-    pub static default_seed_196: Value<u64> = Rc::new(RefCell::new(5489_u64));
+    pub static default_seed_197: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
-pub fn operator_eq_197(
+pub fn operator_eq_198(
     a: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
     b: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
 ) -> bool {
@@ -22695,15 +23321,15 @@ pub fn operator_eq_197(
     }
     return { field!(a, next_).read() } == { field!(b, next_).read() };
 }
-pub fn operator_ne_198(
+pub fn operator_ne_199(
     x: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
     y: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_197(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_198(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_199(
+pub fn operator_shl_200(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -22720,7 +23346,7 @@ pub fn operator_shl_199(
         let mut i: usize = 0_usize;
         'loop_: while i < (624_u64 as usize) {
             'for_body: {
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
@@ -22747,7 +23373,7 @@ pub fn operator_shl_199(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_200(
+pub fn operator_shr_201(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -22835,7 +23461,7 @@ array_elem!(this , x_, i ) .write(   ( ( array_elem!(this , x_, (   (   i as u64
 ;
 object!(mut values,  CxxVector<u32>  , |values| CxxVector::construct( values , (   (   624_u64 as u64   ) . wrapping_mul (   words as u64   ) as usize    ,)) ); ;
 ;
-{ temporary!(__tmp_149: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_150: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = (seq ).clone(); temporary!(__tmp_149 = Rc::new(RefCell::new((values ).begin() ))); temporary!(__tmp_150 = Rc::new(RefCell::new((values ).end() ))); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_149.as_pointer()) , ParameterObject::bind(__tmp_150.as_pointer()) , ) }   } ;
+{ temporary!(__tmp_150: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_151: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = (seq ).clone(); temporary!(__tmp_150 = Rc::new(RefCell::new((values ).begin() ))); temporary!(__tmp_151 = Rc::new(RefCell::new((values ).end() ))); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_150.as_pointer()) , ParameterObject::bind(__tmp_151.as_pointer()) , ) }   } ;
 let mut zero : bool = true ;
 ;
 ;
@@ -22860,9 +23486,9 @@ if if   i == 0_usize   {   (   ( array_elem!(this , x_, 0 ) .read() ) >> 31_u64 
 impl std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ { pub  fn constructor_3_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); field!(this, x_).write((0..312).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, next_).write(0_usize );   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::seed_7_class_std_seed_seq_void ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (seq ).clone() ) , ) }   ;
 } }
 thread_local!(
-    pub static default_seed_214: Value<u64> = Rc::new(RefCell::new(5489_u64));
+    pub static default_seed_215: Value<u64> = Rc::new(RefCell::new(5489_u64));
 );
-pub fn operator_eq_215(
+pub fn operator_eq_216(
     a: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >>,
     b: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >>,
 ) -> bool {
@@ -22881,15 +23507,15 @@ pub fn operator_eq_215(
     }
     return { field!(a, next_).read() } == { field!(b, next_).read() };
 }
-pub fn operator_ne_216(
+pub fn operator_ne_217(
     x: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >>,
     y: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_215(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_216(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_217(
+pub fn operator_shl_218(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -22906,7 +23532,7 @@ pub fn operator_shl_217(
         let mut i: usize = 0_usize;
         'loop_: while i < (312_u64 as usize) {
             'for_body: {
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
@@ -22933,7 +23559,7 @@ pub fn operator_shl_217(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_218(
+pub fn operator_shr_219(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -23020,7 +23646,7 @@ array_elem!(this , x_, i ) .write(   ( ( array_elem!(this , x_, (   (   i as u64
 ;
 object!(mut values,  CxxVector<u32>  , |values| CxxVector::construct( values , (   (   312_u64 as u64   ) . wrapping_mul (   words as u64   ) as usize    ,)) ); ;
 ;
-{ temporary!(__tmp_151: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_152: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = (seq ).clone(); temporary!(__tmp_151 = Rc::new(RefCell::new((values ).begin() ))); temporary!(__tmp_152 = Rc::new(RefCell::new((values ).end() ))); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_151.as_pointer()) , ParameterObject::bind(__tmp_152.as_pointer()) , ) }   } ;
+{ temporary!(__tmp_152: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_153: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = (seq ).clone(); temporary!(__tmp_152 = Rc::new(RefCell::new((values ).begin() ))); temporary!(__tmp_153 = Rc::new(RefCell::new((values ).end() ))); std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_152.as_pointer()) , ParameterObject::bind(__tmp_153.as_pointer()) , ) }   } ;
 let mut zero : bool = true ;
 ;
 ;
@@ -23054,9 +23680,9 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
     }
 }
 thread_local!(
-    pub static default_seed_222: Value<u32> = Rc::new(RefCell::new(19780503_u32));
+    pub static default_seed_223: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
-pub fn operator_eq_223(
+pub fn operator_eq_224(
     x: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__24__10__24_>>,
     y: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__24__10__24_>>,
 ) -> bool {
@@ -23076,7 +23702,7 @@ pub fn operator_eq_223(
     return ({ field!(x, carry_).read() } == { field!(y, carry_).read() })
         && ({ field!(x, next_).read() } == { field!(y, next_).read() });
 }
-pub fn operator_shl_224(
+pub fn operator_shl_225(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__24__10__24_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -23093,7 +23719,7 @@ pub fn operator_shl_224(
         let mut i: usize = 0_usize;
         'loop_: while i < (24_u64 as usize) {
             'for_body: {
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
@@ -23117,7 +23743,7 @@ pub fn operator_shl_224(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
@@ -23141,7 +23767,7 @@ pub fn operator_shl_224(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_225(
+pub fn operator_shr_226(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_subtract_with_carry_engine_unsigned_long__24__10__24_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -23305,13 +23931,13 @@ impl std_subtract_with_carry_engine_unsigned_long__24__10__24_ {
             ((24_u64 as u64).wrapping_mul(words as u64) as usize,)
         ));
         {
-            temporary!(__tmp_153: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_154: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_155: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (seq).clone();
-                temporary!(__tmp_153 = Rc::new(RefCell::new((values).begin())));
-                temporary!(__tmp_154 = Rc::new(RefCell::new((values).end())));
-                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_153.as_pointer()) , ParameterObject::bind(__tmp_154.as_pointer()) , )
+                temporary!(__tmp_154 = Rc::new(RefCell::new((values).begin())));
+                temporary!(__tmp_155 = Rc::new(RefCell::new((values).end())));
+                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_154.as_pointer()) , ParameterObject::bind(__tmp_155.as_pointer()) , )
             }
         };
         {
@@ -23368,9 +23994,9 @@ impl std_subtract_with_carry_engine_unsigned_long__48__5__12_ {
     }
 }
 thread_local!(
-    pub static default_seed_229: Value<u32> = Rc::new(RefCell::new(19780503_u32));
+    pub static default_seed_230: Value<u32> = Rc::new(RefCell::new(19780503_u32));
 );
-pub fn operator_eq_230(
+pub fn operator_eq_231(
     x: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__48__5__12_>>,
     y: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__48__5__12_>>,
 ) -> bool {
@@ -23390,15 +24016,15 @@ pub fn operator_eq_230(
     return ({ field!(x, carry_).read() } == { field!(y, carry_).read() })
         && ({ field!(x, next_).read() } == { field!(y, next_).read() });
 }
-pub fn operator_ne_231(
+pub fn operator_ne_232(
     x: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__48__5__12_>>,
     y: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__48__5__12_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_230(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_231(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_232(
+pub fn operator_shl_233(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_subtract_with_carry_engine_unsigned_long__48__5__12_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -23415,7 +24041,7 @@ pub fn operator_shl_232(
         let mut i: usize = 0_usize;
         'loop_: while i < (12_u64 as usize) {
             'for_body: {
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
@@ -23439,7 +24065,7 @@ pub fn operator_shl_232(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
@@ -23463,7 +24089,7 @@ pub fn operator_shl_232(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_233(
+pub fn operator_shr_234(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_subtract_with_carry_engine_unsigned_long__48__5__12_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -23627,13 +24253,13 @@ impl std_subtract_with_carry_engine_unsigned_long__48__5__12_ {
             ((12_u64 as u64).wrapping_mul(words as u64) as usize,)
         ));
         {
-            temporary!(__tmp_155: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_156: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_157: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (seq).clone();
-                temporary!(__tmp_155 = Rc::new(RefCell::new((values).begin())));
-                temporary!(__tmp_156 = Rc::new(RefCell::new((values).end())));
-                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_155.as_pointer()) , ParameterObject::bind(__tmp_156.as_pointer()) , )
+                temporary!(__tmp_156 = Rc::new(RefCell::new((values).begin())));
+                temporary!(__tmp_157 = Rc::new(RefCell::new((values).end())));
+                std_seed_seq::generate_8_class___gnu_cxx___normal_iterator_unsigned_int_ptr__class_std_vector_unsigned_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_156.as_pointer()) , ParameterObject::bind(__tmp_157.as_pointer()) , )
             }
         };
         {
@@ -23685,28 +24311,28 @@ impl std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__
         field!(this, used_).write(0_usize);
     }
 }
-pub fn operator_eq_236(
+pub fn operator_eq_237(
     x: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ >>,
     y: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_223(
+        operator_eq_224(
             LvalueRef::bind(field_ptr!(x, engine_)),
             LvalueRef::bind(field_ptr!(y, engine_)),
         )
     }) && ({ field!(x, used_).read() } == { field!(y, used_).read() });
 }
-pub fn operator_ne_237(
+pub fn operator_ne_238(
     x: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ >>,
     y: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_236(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_237(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_238(
+pub fn operator_shl_239(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -23722,10 +24348,10 @@ pub fn operator_shl_238(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
-                            operator_shl_224(
+                            operator_shl_225(
                                 LvalueRef::bind((os).clone()),
                                 LvalueRef::bind(field_ptr!(x, engine_)),
                             )
@@ -23746,7 +24372,7 @@ pub fn operator_shl_238(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_239(
+pub fn operator_shr_240(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -23761,7 +24387,7 @@ pub fn operator_shr_239(
     std_basic_istream_char__std_char_traits_char__::operator_shr_12(
         LvalueRef::bind(
             ({
-                operator_shr_225(
+                operator_shr_226(
                     LvalueRef::bind((is).clone()),
                     LvalueRef::bind(field_ptr!(x, engine_)),
                 )
@@ -23852,28 +24478,28 @@ impl std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__
         field!(this, used_).write(0_usize);
     }
 }
-pub fn operator_eq_242(
+pub fn operator_eq_243(
     x: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ >>,
     y: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_230(
+        operator_eq_231(
             LvalueRef::bind(field_ptr!(x, engine_)),
             LvalueRef::bind(field_ptr!(y, engine_)),
         )
     }) && ({ field!(x, used_).read() } == { field!(y, used_).read() });
 }
-pub fn operator_ne_243(
+pub fn operator_ne_244(
     x: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ >>,
     y: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_242(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_243(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_244(
+pub fn operator_shl_245(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -23889,10 +24515,10 @@ pub fn operator_shl_244(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
-                            operator_shl_232(
+                            operator_shl_233(
                                 LvalueRef::bind((os).clone()),
                                 LvalueRef::bind(field_ptr!(x, engine_)),
                             )
@@ -23913,7 +24539,7 @@ pub fn operator_shl_244(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_245(
+pub fn operator_shr_246(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<
         std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_,
@@ -23930,7 +24556,7 @@ pub fn operator_shr_245(
     std_basic_istream_char__std_char_traits_char__::operator_shr_12(
         LvalueRef::bind(
             ({
-                operator_shr_233(
+                operator_shr_234(
                     LvalueRef::bind((is).clone()),
                     LvalueRef::bind(field_ptr!(x, engine_)),
                 )
@@ -24014,7 +24640,7 @@ impl std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__
 impl std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ { pub  fn constructor_5_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::constructor_3_1(field_ptr!(this, engine_), LvalueRef::bind((seq ).clone() )) ;
 field!(this, values_).write((0..256).map(|_| 0_u64).collect::<Box<[u64 ]>>() ); field!(this, y_).write(0_u64 );   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::__initialize ( LvalueRef::bind(this.clone()) , ) }   ;
 } }
-pub fn operator_eq_247(
+pub fn operator_eq_248(
     x: LvalueRef<Const<std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ >>,
     y: LvalueRef<Const<std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ >>,
 ) -> bool {
@@ -24032,21 +24658,21 @@ pub fn operator_eq_247(
         }
     }
     return ({
-        operator_eq_166(
+        operator_eq_167(
             LvalueRef::bind(field_ptr!(x, engine_)),
             LvalueRef::bind(field_ptr!(y, engine_)),
         )
     }) && ({ field!(x, y_).read() } == { field!(y, y_).read() });
 }
-pub fn operator_ne_248(
+pub fn operator_ne_249(
     x: LvalueRef<Const<std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ >>,
     y: LvalueRef<Const<std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_247(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_248(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_249(
+pub fn operator_shl_250(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -24059,7 +24685,7 @@ pub fn operator_shl_249(
             { operator_bitor_59(2 as std__Ios_Fmtflags, 4 as std__Ios_Fmtflags,) }
         )
     );
-    operator_shl_167(
+    operator_shl_168(
         LvalueRef::bind((os).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
@@ -24070,7 +24696,7 @@ pub fn operator_shl_249(
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
                     LvalueRef::bind(
                         ({
-                            operator_shl_149(LvalueRef::bind((os).clone()), {
+                            operator_shl_150(LvalueRef::bind((os).clone()), {
                                 std_basic_ios_char__std_char_traits_char__::widen(
                                     LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                     ' ' as i8,
@@ -24088,7 +24714,7 @@ pub fn operator_shl_249(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
         LvalueRef::bind(
             ({
-                operator_shl_149(LvalueRef::bind((os).clone()), {
+                operator_shl_150(LvalueRef::bind((os).clone()), {
                     std_basic_ios_char__std_char_traits_char__::widen(
                         LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                         ' ' as i8,
@@ -24101,7 +24727,7 @@ pub fn operator_shl_249(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_250(
+pub fn operator_shr_251(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -24113,7 +24739,7 @@ pub fn operator_shr_250(
             LvalueRef::bind((is).clone())
         )
     );
-    operator_shr_168(
+    operator_shr_169(
         LvalueRef::bind((is).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
@@ -24180,28 +24806,28 @@ field!(this , y_) .write( __rhs ) ;
 } }
 impl std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ { pub  fn constructor_5_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); std_linear_congruential_engine_unsigned_long__16807__0__2147483647_::constructor_3_1(field_ptr!(this, engine_), LvalueRef::bind((seq ).clone() )) ;
 } }
-pub fn operator_eq_251(
+pub fn operator_eq_252(
     x: LvalueRef<Const<std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ >>,
     y: LvalueRef<Const<std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_166(
+        operator_eq_167(
             LvalueRef::bind(field_ptr!(x, engine_)),
             LvalueRef::bind(field_ptr!(y, engine_)),
         )
     };
 }
-pub fn operator_ne_252(
+pub fn operator_ne_253(
     x: LvalueRef<Const<std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ >>,
     y: LvalueRef<Const<std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_251(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_252(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_253(
+pub fn operator_shl_254(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -24214,13 +24840,13 @@ pub fn operator_shl_253(
             { operator_bitor_59(2 as std__Ios_Fmtflags, 4 as std__Ios_Fmtflags,) }
         )
     );
-    operator_shl_167(
+    operator_shl_168(
         LvalueRef::bind((os).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_254(
+pub fn operator_shr_255(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -24232,7 +24858,7 @@ pub fn operator_shr_254(
             LvalueRef::bind((is).clone())
         )
     );
-    operator_shr_168(
+    operator_shr_169(
         LvalueRef::bind((is).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
@@ -24318,28 +24944,28 @@ u = (   { std_linear_congruential_engine_unsigned_long__16807__0__2147483647_ ::
 } }
 impl std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ { pub  fn constructor_5_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_3_1(field_ptr!(this, engine_), LvalueRef::bind((seq ).clone() )) ;
 } }
-pub fn operator_eq_255(
+pub fn operator_eq_256(
     x: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ >>,
     y: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_197(
+        operator_eq_198(
             LvalueRef::bind(field_ptr!(x, engine_)),
             LvalueRef::bind(field_ptr!(y, engine_)),
         )
     };
 }
-pub fn operator_ne_256(
+pub fn operator_ne_257(
     x: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ >>,
     y: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_255(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_256(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_257(
+pub fn operator_shl_258(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -24352,13 +24978,13 @@ pub fn operator_shl_257(
             { operator_bitor_59(2 as std__Ios_Fmtflags, 4 as std__Ios_Fmtflags,) }
         )
     );
-    operator_shl_199(
+    operator_shl_200(
         LvalueRef::bind((os).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_258(
+pub fn operator_shr_259(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -24370,7 +24996,7 @@ pub fn operator_shr_258(
             LvalueRef::bind((is).clone())
         )
     );
-    operator_shr_200(
+    operator_shr_201(
         LvalueRef::bind((is).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
@@ -24451,28 +25077,28 @@ u = (   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__256748361
 } }
 impl std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ { pub  fn constructor_5_1(this: Ptr<Self>, seq: LvalueRef<std_seed_seq >, ) { let seq = seq.as_pointer(); std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_3_1(field_ptr!(this, engine_), LvalueRef::bind((seq ).clone() )) ;
 } }
-pub fn operator_eq_259(
+pub fn operator_eq_260(
     x: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ >>,
     y: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_197(
+        operator_eq_198(
             LvalueRef::bind(field_ptr!(x, engine_)),
             LvalueRef::bind(field_ptr!(y, engine_)),
         )
     };
 }
-pub fn operator_ne_260(
+pub fn operator_ne_261(
     x: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ >>,
     y: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ >>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_259(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_260(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_261(
+pub fn operator_shl_262(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ >>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -24485,13 +25111,13 @@ pub fn operator_shl_261(
             { operator_bitor_59(2 as std__Ios_Fmtflags, 4 as std__Ios_Fmtflags,) }
         )
     );
-    operator_shl_199(
+    operator_shl_200(
         LvalueRef::bind((os).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_262(
+pub fn operator_shr_263(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ >,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -24503,7 +25129,7 @@ pub fn operator_shr_262(
             LvalueRef::bind((is).clone())
         )
     );
-    operator_shr_200(
+    operator_shr_201(
         LvalueRef::bind((is).clone()),
         LvalueRef::bind(field_ptr!(x, engine_)),
     );
@@ -24582,7 +25208,7 @@ u = (   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__256748361
 } } k . prefix_inc () ;
 } } return   sum as u64   ;
 } }
-pub fn generate_canonical_263(
+pub fn generate_canonical_264(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> f64 {
     let g = g.as_pointer();
@@ -24623,7 +25249,7 @@ pub fn generate_canonical_263(
     }
     return result;
 }
-pub fn generate_canonical_264(
+pub fn generate_canonical_265(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> f32 {
     let g = g.as_pointer();
@@ -24664,40 +25290,40 @@ pub fn generate_canonical_264(
     }
     return result;
 }
-pub fn __canonical_265(
+pub fn __canonical_266(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> f64 {
     let g = g.as_pointer();
-    return { generate_canonical_263(LvalueRef::bind((g).clone())) };
+    return { generate_canonical_264(LvalueRef::bind((g).clone())) };
 }
-pub fn __canonical_266(
+pub fn __canonical_267(
     g: LvalueRef<std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ >,
 ) -> f32 {
     let g = g.as_pointer();
-    return { generate_canonical_264(LvalueRef::bind((g).clone())) };
+    return { generate_canonical_265(LvalueRef::bind((g).clone())) };
 }
-pub fn operator_eq_267(
+pub fn operator_eq_268(
     x: LvalueRef<Const<std_uniform_real_distribution_double_>>,
     y: LvalueRef<Const<std_uniform_real_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_268(
+        operator_eq_269(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_269(
+pub fn operator_ne_270(
     x: LvalueRef<Const<std_uniform_real_distribution_double_>>,
     y: LvalueRef<Const<std_uniform_real_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_267(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_268(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_270(
+pub fn operator_shl_271(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_uniform_real_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -24714,7 +25340,7 @@ pub fn operator_shl_270(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -24742,7 +25368,7 @@ pub fn operator_shl_270(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_271(
+pub fn operator_shr_272(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_uniform_real_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -24780,27 +25406,27 @@ pub fn operator_shr_271(
         ))
     } {
         {
-            temporary!(__tmp_157: Value<std_uniform_real_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_158: Value<std_uniform_real_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_157,
+                    __tmp_158,
                     std_uniform_real_distribution___param_type::constructor_2(
-                        __tmp_157.as_pointer(),
+                        __tmp_158.as_pointer(),
                         { *a.borrow() },
                         { *b.borrow() }
                     )
                 );
                 std_uniform_real_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_157.as_pointer()),
+                    LvalueRef::bind(__tmp_158.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_268(
+pub fn operator_eq_269(
     x: LvalueRef<Const<std_uniform_real_distribution___param_type>>,
     y: LvalueRef<Const<std_uniform_real_distribution___param_type>>,
 ) -> bool {
@@ -24902,7 +25528,7 @@ impl std_uniform_real_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            ({ { __canonical_265(LvalueRef::bind((g).clone())) } } * {
+            ({ { __canonical_266(LvalueRef::bind((g).clone())) } } * {
                 ({
                     {
                         std_uniform_real_distribution___param_type::b(LvalueRef::bind(
@@ -24922,28 +25548,28 @@ impl std_uniform_real_distribution_double_ {
         };
     }
 }
-pub fn operator_eq_272(
+pub fn operator_eq_273(
     x: LvalueRef<Const<std_bernoulli_distribution>>,
     y: LvalueRef<Const<std_bernoulli_distribution>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_273(
+        operator_eq_274(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_274(
+pub fn operator_ne_275(
     x: LvalueRef<Const<std_bernoulli_distribution>>,
     y: LvalueRef<Const<std_bernoulli_distribution>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_272(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_273(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_275(
+pub fn operator_shl_276(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_bernoulli_distribution>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -24963,7 +25589,7 @@ pub fn operator_shl_275(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_276(
+pub fn operator_shr_277(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_bernoulli_distribution>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -24992,25 +25618,25 @@ pub fn operator_shr_276(
         ))
     } {
         {
-            temporary!(__tmp_158: Value<std_bernoulli_distribution_param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_159: Value<std_bernoulli_distribution_param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_158,
-                    std_bernoulli_distribution_param_type::constructor_2(__tmp_158.as_pointer(), {
+                    __tmp_159,
+                    std_bernoulli_distribution_param_type::constructor_2(__tmp_159.as_pointer(), {
                         *p.borrow()
                     })
                 );
                 std_bernoulli_distribution::param_7(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_158.as_pointer()),
+                    LvalueRef::bind(__tmp_159.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_273(
+pub fn operator_eq_274(
     x: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
     y: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
 ) -> bool {
@@ -25018,13 +25644,13 @@ pub fn operator_eq_273(
     let y = y.const_cast();
     return { field!(x, p_).read() } == { field!(y, p_).read() };
 }
-pub fn operator_ne_277(
+pub fn operator_ne_278(
     x: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
     y: LvalueRef<Const<std_bernoulli_distribution_param_type>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_273(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_274(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -25123,7 +25749,7 @@ impl std_bernoulli_distribution {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { { __canonical_265(LvalueRef::bind((g).clone())) } } < {
+        return { { __canonical_266(LvalueRef::bind((g).clone())) } } < {
             { std_bernoulli_distribution_param_type::p(LvalueRef::bind((param).clone())) }
         };
     }
@@ -25137,28 +25763,28 @@ impl Default for std_bernoulli_distribution {
         }
     }
 }
-pub fn operator_eq_278(
+pub fn operator_eq_279(
     x: LvalueRef<Const<std_exponential_distribution_double_>>,
     y: LvalueRef<Const<std_exponential_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_279(
+        operator_eq_280(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_280(
+pub fn operator_ne_281(
     x: LvalueRef<Const<std_exponential_distribution_double_>>,
     y: LvalueRef<Const<std_exponential_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_278(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_279(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_281(
+pub fn operator_shl_282(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_exponential_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -25178,7 +25804,7 @@ pub fn operator_shl_281(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_282(
+pub fn operator_shr_283(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_exponential_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -25207,26 +25833,26 @@ pub fn operator_shr_282(
         ))
     } {
         {
-            temporary!(__tmp_159: Value<std_exponential_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_160: Value<std_exponential_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_159,
+                    __tmp_160,
                     std_exponential_distribution___param_type::constructor_2(
-                        __tmp_159.as_pointer(),
+                        __tmp_160.as_pointer(),
                         { *lambda.borrow() }
                     )
                 );
                 std_exponential_distribution_double_::param_7(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_159.as_pointer()),
+                    LvalueRef::bind(__tmp_160.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_279(
+pub fn operator_eq_280(
     x: LvalueRef<Const<std_exponential_distribution___param_type>>,
     y: LvalueRef<Const<std_exponential_distribution___param_type>>,
 ) -> bool {
@@ -25315,19 +25941,19 @@ impl std_exponential_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        return { -(1_f64 - ({ __canonical_265(LvalueRef::bind((g).clone())) })).ln() } / {
+        return { -(1_f64 - ({ __canonical_266(LvalueRef::bind((g).clone())) })).ln() } / {
             { std_exponential_distribution___param_type::lambda(LvalueRef::bind((param).clone())) }
         };
     }
 }
-pub fn operator_eq_283(
+pub fn operator_eq_284(
     x: LvalueRef<Const<std_normal_distribution_double_>>,
     y: LvalueRef<Const<std_normal_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_284(
+        operator_eq_285(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
@@ -25336,15 +25962,15 @@ pub fn operator_eq_283(
     }) && ((!(field!(x, has_saved_).read()))
         || ({ field!(x, saved_).read() } == { field!(y, saved_).read() }));
 }
-pub fn operator_ne_285(
+pub fn operator_ne_286(
     x: LvalueRef<Const<std_normal_distribution_double_>>,
     y: LvalueRef<Const<std_normal_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_283(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_284(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_286(
+pub fn operator_shl_287(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_normal_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -25363,7 +25989,7 @@ pub fn operator_shl_286(
             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -25394,7 +26020,7 @@ pub fn operator_shl_286(
         std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -25410,7 +26036,7 @@ pub fn operator_shl_286(
         std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((os).clone()), {
+                    operator_shl_150(LvalueRef::bind((os).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -25424,7 +26050,7 @@ pub fn operator_shl_286(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_287(
+pub fn operator_shr_288(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_normal_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -25460,27 +26086,27 @@ pub fn operator_shr_287(
     {
         field!(x, has_saved_).write({ *has_saved.borrow() });
         {
-            temporary!(__tmp_160: Value<std_normal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_161: Value<std_normal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_160,
+                    __tmp_161,
                     std_normal_distribution___param_type::constructor_2(
-                        __tmp_160.as_pointer(),
+                        __tmp_161.as_pointer(),
                         { *mean.borrow() },
                         { *stddev.borrow() }
                     )
                 );
                 std_normal_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_160.as_pointer()),
+                    LvalueRef::bind(__tmp_161.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_284(
+pub fn operator_eq_285(
     x: LvalueRef<Const<std_normal_distribution___param_type>>,
     y: LvalueRef<Const<std_normal_distribution___param_type>>,
 ) -> bool {
@@ -25597,8 +26223,8 @@ impl std_normal_distribution_double_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f64) || (r2 == 0_f64)) {
                 __do_while = false;
-                x = (2_f64 * ({ __canonical_265(LvalueRef::bind((g).clone())) })) - 1_f64;
-                y = (2_f64 * ({ __canonical_265(LvalueRef::bind((g).clone())) })) - 1_f64;
+                x = (2_f64 * ({ __canonical_266(LvalueRef::bind((g).clone())) })) - 1_f64;
+                y = (2_f64 * ({ __canonical_266(LvalueRef::bind((g).clone())) })) - 1_f64;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f64 = (((-2_i32 as f64) * (r2).ln()) / r2).sqrt();
@@ -25615,14 +26241,14 @@ impl std_normal_distribution_double_ {
         };
     }
 }
-pub fn operator_eq_288(
+pub fn operator_eq_289(
     x: LvalueRef<Const<std_normal_distribution_float_>>,
     y: LvalueRef<Const<std_normal_distribution_float_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_289(
+        operator_eq_290(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
@@ -25631,15 +26257,15 @@ pub fn operator_eq_288(
     }) && ((!(field!(x, has_saved_).read()))
         || ({ field!(x, saved_).read() } == { field!(y, saved_).read() }));
 }
-pub fn operator_ne_290(
+pub fn operator_ne_291(
     x: LvalueRef<Const<std_normal_distribution_float_>>,
     y: LvalueRef<Const<std_normal_distribution_float_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_288(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_289(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_291(
+pub fn operator_shl_292(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_normal_distribution_float_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -25658,7 +26284,7 @@ pub fn operator_shl_291(
             std_basic_ostream_char__std_char_traits_char__::operator_shl_15(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_15(
@@ -25689,7 +26315,7 @@ pub fn operator_shl_291(
         std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -25705,7 +26331,7 @@ pub fn operator_shl_291(
         std_basic_ostream_char__std_char_traits_char__::operator_shl_15(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((os).clone()), {
+                    operator_shl_150(LvalueRef::bind((os).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -25719,7 +26345,7 @@ pub fn operator_shl_291(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_292(
+pub fn operator_shr_293(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_normal_distribution_float_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -25755,27 +26381,27 @@ pub fn operator_shr_292(
     {
         field!(x, has_saved_).write({ *has_saved.borrow() });
         {
-            temporary!(__tmp_161: Value<std_normal_distribution_float__param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_162: Value<std_normal_distribution_float__param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_161,
+                    __tmp_162,
                     std_normal_distribution_float__param_type::constructor_2(
-                        __tmp_161.as_pointer(),
+                        __tmp_162.as_pointer(),
                         { *mean.borrow() },
                         { *stddev.borrow() }
                     )
                 );
                 std_normal_distribution_float_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_161.as_pointer()),
+                    LvalueRef::bind(__tmp_162.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_289(
+pub fn operator_eq_290(
     x: LvalueRef<Const<std_normal_distribution_float__param_type>>,
     y: LvalueRef<Const<std_normal_distribution_float__param_type>>,
 ) -> bool {
@@ -25900,8 +26526,8 @@ impl std_normal_distribution_float_ {
             let mut __do_while = true;
             'loop_: while __do_while || ((r2 > 1_f32) || (r2 == 0_f32)) {
                 __do_while = false;
-                x = (2_f32 * ({ __canonical_266(LvalueRef::bind((g).clone())) })) - 1_f32;
-                y = (2_f32 * ({ __canonical_266(LvalueRef::bind((g).clone())) })) - 1_f32;
+                x = (2_f32 * ({ __canonical_267(LvalueRef::bind((g).clone())) })) - 1_f32;
+                y = (2_f32 * ({ __canonical_267(LvalueRef::bind((g).clone())) })) - 1_f32;
                 r2 = (x * x) + (y * y);
             }
             let mut scale: f32 = (((-2_i32 as f32) * (r2).ln()) / r2).sqrt();
@@ -25922,33 +26548,33 @@ impl std_normal_distribution_float_ {
         };
     }
 }
-pub fn operator_eq_293(
+pub fn operator_eq_294(
     x: LvalueRef<Const<std_lognormal_distribution_double_>>,
     y: LvalueRef<Const<std_lognormal_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_294(
+        operator_eq_295(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_283(
+        operator_eq_284(
             LvalueRef::bind(field_ptr!(x, normal_)),
             LvalueRef::bind(field_ptr!(y, normal_)),
         )
     });
 }
-pub fn operator_ne_295(
+pub fn operator_ne_296(
     x: LvalueRef<Const<std_lognormal_distribution_double_>>,
     y: LvalueRef<Const<std_lognormal_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_293(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_294(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_296(
+pub fn operator_shl_297(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_lognormal_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -25967,7 +26593,7 @@ pub fn operator_shl_296(
             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -25995,10 +26621,10 @@ pub fn operator_shl_296(
             )
         })
         .as_pointer();
-        operator_shl_286(
+        operator_shl_287(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -26012,7 +26638,7 @@ pub fn operator_shl_296(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_297(
+pub fn operator_shr_298(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_lognormal_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -26027,30 +26653,30 @@ pub fn operator_shr_297(
     let m: Value<f64> = Rc::new(RefCell::new(0_f64));
     let s: Value<f64> = Rc::new(RefCell::new(0_f64));
     if {
-        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_287 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( m .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , normal_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
+        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_288 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( m .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( s .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , normal_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
     } {
         {
-            temporary!(__tmp_162: Value<std_lognormal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_163: Value<std_lognormal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_162,
+                    __tmp_163,
                     std_lognormal_distribution___param_type::constructor_2(
-                        __tmp_162.as_pointer(),
+                        __tmp_163.as_pointer(),
                         { *m.borrow() },
                         { *s.borrow() }
                     )
                 );
                 std_lognormal_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_162.as_pointer()),
+                    LvalueRef::bind(__tmp_163.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_294(
+pub fn operator_eq_295(
     x: LvalueRef<Const<std_lognormal_distribution___param_type>>,
     y: LvalueRef<Const<std_lognormal_distribution___param_type>>,
 ) -> bool {
@@ -26158,33 +26784,33 @@ impl std_lognormal_distribution_double_ {
         return ( { ({   { std_lognormal_distribution___param_type::s ( LvalueRef::bind((param ).clone()) , ) }    } * {   { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , ) }    })  } + {   { std_lognormal_distribution___param_type::m ( LvalueRef::bind((param ).clone()) , ) }    }  ).exp() ;
     }
 }
-pub fn operator_eq_298(
+pub fn operator_eq_299(
     x: LvalueRef<Const<std_gamma_distribution_double_>>,
     y: LvalueRef<Const<std_gamma_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_299(
+        operator_eq_300(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_283(
+        operator_eq_284(
             LvalueRef::bind(field_ptr!(x, normal_)),
             LvalueRef::bind(field_ptr!(y, normal_)),
         )
     });
 }
-pub fn operator_ne_300(
+pub fn operator_ne_301(
     x: LvalueRef<Const<std_gamma_distribution_double_>>,
     y: LvalueRef<Const<std_gamma_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_298(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_299(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_301(
+pub fn operator_shl_302(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_gamma_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -26203,7 +26829,7 @@ pub fn operator_shl_301(
             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -26231,10 +26857,10 @@ pub fn operator_shl_301(
             )
         })
         .as_pointer();
-        operator_shl_286(
+        operator_shl_287(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -26248,7 +26874,7 @@ pub fn operator_shl_301(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_302(
+pub fn operator_shr_303(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_gamma_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -26263,30 +26889,30 @@ pub fn operator_shr_302(
     let alpha: Value<f64> = Rc::new(RefCell::new(0_f64));
     let beta: Value<f64> = Rc::new(RefCell::new(0_f64));
     if {
-        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_287 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( alpha .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( beta .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , normal_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
+        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_288 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( alpha .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( beta .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , normal_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
     } {
         {
-            temporary!(__tmp_163: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_164: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_163,
+                    __tmp_164,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_163.as_pointer(),
+                        __tmp_164.as_pointer(),
                         { *alpha.borrow() },
                         { *beta.borrow() }
                     )
                 );
                 std_gamma_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_163.as_pointer()),
+                    LvalueRef::bind(__tmp_164.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_299(
+pub fn operator_eq_300(
     x: LvalueRef<Const<std_gamma_distribution___param_type>>,
     y: LvalueRef<Const<std_gamma_distribution___param_type>>,
 ) -> bool {
@@ -26420,7 +27046,7 @@ impl std_gamma_distribution_double_ {
                 v = 1_f64 + (a2 * n);
             }
             v = (v * v) * v;
-            u = { __canonical_265(LvalueRef::bind((g).clone())) };
+            u = { __canonical_266(LvalueRef::bind((g).clone())) };
         }
         if { alpha } == {
             { std_gamma_distribution___param_type::alpha(LvalueRef::bind((param).clone())) }
@@ -26432,7 +27058,7 @@ impl std_gamma_distribution_double_ {
         let mut __do_while = true;
         'loop_: while __do_while || (u == 0_f64) {
             __do_while = false;
-            u = { __canonical_265(LvalueRef::bind((g).clone())) };
+            u = { __canonical_266(LvalueRef::bind((g).clone())) };
         }
         return {
             ({
@@ -26452,33 +27078,33 @@ impl std_gamma_distribution_double_ {
         };
     }
 }
-pub fn operator_eq_303(
+pub fn operator_eq_304(
     x: LvalueRef<Const<std_chi_squared_distribution_double_>>,
     y: LvalueRef<Const<std_chi_squared_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_304(
+        operator_eq_305(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_298(
+        operator_eq_299(
             LvalueRef::bind(field_ptr!(x, gamma_)),
             LvalueRef::bind(field_ptr!(y, gamma_)),
         )
     });
 }
-pub fn operator_ne_305(
+pub fn operator_ne_306(
     x: LvalueRef<Const<std_chi_squared_distribution_double_>>,
     y: LvalueRef<Const<std_chi_squared_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_303(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_304(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_306(
+pub fn operator_shl_307(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_chi_squared_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -26492,10 +27118,10 @@ pub fn operator_shl_306(
             17 as i32
         )
     );
-    operator_shl_301(
+    operator_shl_302(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -26523,7 +27149,7 @@ pub fn operator_shl_306(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_307(
+pub fn operator_shr_308(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_chi_squared_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -26540,7 +27166,7 @@ pub fn operator_shr_307(
         std_basic_ios_char__std_char_traits_char__::to_bool(LvalueRef::bind(
             field!(
                 ({
-                    operator_shr_302(
+                    operator_shr_303(
                         LvalueRef::bind(
                             ({
                                 std_basic_istream_char__std_char_traits_char__::operator_shr_16(
@@ -26560,26 +27186,26 @@ pub fn operator_shr_307(
         ))
     } {
         {
-            temporary!(__tmp_164: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_165: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_164,
+                    __tmp_165,
                     std_chi_squared_distribution___param_type::constructor_2(
-                        __tmp_164.as_pointer(),
+                        __tmp_165.as_pointer(),
                         { *n.borrow() }
                     )
                 );
                 std_chi_squared_distribution_double_::param_7(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_164.as_pointer()),
+                    LvalueRef::bind(__tmp_165.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_304(
+pub fn operator_eq_305(
     x: LvalueRef<Const<std_chi_squared_distribution___param_type>>,
     y: LvalueRef<Const<std_chi_squared_distribution___param_type>>,
 ) -> bool {
@@ -26624,13 +27250,13 @@ impl std_chi_squared_distribution_double_ {
     }
     pub fn constructor_2(this: Ptr<Self>, mut n: f64) {
         {
-            temporary!(__tmp_165: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_166: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_chi_squared_distribution_double_::constructor_3(
                 this.clone(),
                 LvalueRef::bind(temporary!(
-                    __tmp_165,
+                    __tmp_166,
                     std_chi_squared_distribution___param_type::constructor_2(
-                        __tmp_165.as_pointer(),
+                        __tmp_166.as_pointer(),
                         n
                     )
                 )),
@@ -26668,13 +27294,13 @@ impl std_chi_squared_distribution_double_ {
         let param = param.const_cast();
         field!(this, param_).write(param.read());
         {
-            temporary!(__tmp_166: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_167: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_166,
+                    __tmp_167,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_166.as_pointer(),
+                        __tmp_167.as_pointer(),
                         ({
                             std_chi_squared_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -26685,7 +27311,7 @@ impl std_chi_squared_distribution_double_ {
                 );
                 std_gamma_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_166.as_pointer()),
+                    LvalueRef::bind(__tmp_167.as_pointer()),
                 )
             }
         };
@@ -26717,14 +27343,14 @@ impl std_chi_squared_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         return {
-            temporary!(__tmp_167: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_168: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             2_f64
                 * ({
                     let __object = field_ptr!(this, gamma_);
                     temporary!(
-                        __tmp_167,
+                        __tmp_168,
                         std_gamma_distribution___param_type::constructor_2(
-                            __tmp_167.as_pointer(),
+                            __tmp_168.as_pointer(),
                             ({
                                 std_chi_squared_distribution___param_type::n(LvalueRef::bind(
                                     (param).clone(),
@@ -26733,33 +27359,33 @@ impl std_chi_squared_distribution_double_ {
                             1_f64
                         )
                     );
-                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_167.as_pointer() ) , )
+                    std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_168.as_pointer() ) , )
                 })
         };
     }
 }
-pub fn operator_eq_308(
+pub fn operator_eq_309(
     x: LvalueRef<Const<std_cauchy_distribution_double_>>,
     y: LvalueRef<Const<std_cauchy_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_309(
+        operator_eq_310(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_310(
+pub fn operator_ne_311(
     x: LvalueRef<Const<std_cauchy_distribution_double_>>,
     y: LvalueRef<Const<std_cauchy_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_308(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_309(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_311(
+pub fn operator_shl_312(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_cauchy_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -26776,7 +27402,7 @@ pub fn operator_shl_311(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -26802,7 +27428,7 @@ pub fn operator_shl_311(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_312(
+pub fn operator_shr_313(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_cauchy_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -26840,27 +27466,27 @@ pub fn operator_shr_312(
         ))
     } {
         {
-            temporary!(__tmp_168: Value<std_cauchy_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_169: Value<std_cauchy_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_168,
+                    __tmp_169,
                     std_cauchy_distribution___param_type::constructor_2(
-                        __tmp_168.as_pointer(),
+                        __tmp_169.as_pointer(),
                         { *a.borrow() },
                         { *b.borrow() }
                     )
                 );
                 std_cauchy_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_168.as_pointer()),
+                    LvalueRef::bind(__tmp_169.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_309(
+pub fn operator_eq_310(
     x: LvalueRef<Const<std_cauchy_distribution___param_type>>,
     y: LvalueRef<Const<std_cauchy_distribution___param_type>>,
 ) -> bool {
@@ -26961,9 +27587,9 @@ impl std_cauchy_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut u: f64 = { __canonical_265(LvalueRef::bind((g).clone())) };
+        let mut u: f64 = { __canonical_266(LvalueRef::bind((g).clone())) };
         'loop_: while u == 0.5_f64 {
-            u = { __canonical_265(LvalueRef::bind((g).clone())) };
+            u = { __canonical_266(LvalueRef::bind((g).clone())) };
         }
         return { { std_cauchy_distribution___param_type::a(LvalueRef::bind((param).clone())) } }
             + {
@@ -26972,38 +27598,38 @@ impl std_cauchy_distribution_double_ {
             };
     }
 }
-pub fn operator_eq_313(
+pub fn operator_eq_314(
     x: LvalueRef<Const<std_fisher_f_distribution_double_>>,
     y: LvalueRef<Const<std_fisher_f_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_314(
+        operator_eq_315(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_298(
+        operator_eq_299(
             LvalueRef::bind(field_ptr!(x, x_)),
             LvalueRef::bind(field_ptr!(y, x_)),
         )
     }) && ({
-        operator_eq_298(
+        operator_eq_299(
             LvalueRef::bind(field_ptr!(x, y_)),
             LvalueRef::bind(field_ptr!(y, y_)),
         )
     });
 }
-pub fn operator_ne_315(
+pub fn operator_ne_316(
     x: LvalueRef<Const<std_fisher_f_distribution_double_>>,
     y: LvalueRef<Const<std_fisher_f_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_313(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_314(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_316(
+pub fn operator_shl_317(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_fisher_f_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -27022,7 +27648,7 @@ pub fn operator_shl_316(
             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -27051,13 +27677,13 @@ pub fn operator_shl_316(
         })
         .as_pointer();
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = ({
-            operator_shl_149(
+            operator_shl_150(
                 LvalueRef::bind(
                     ({
-                        operator_shl_301(
+                        operator_shl_302(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                                         std_basic_ios_char__std_char_traits_char__::widen(
                                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                             ' ' as i8,
@@ -27080,14 +27706,14 @@ pub fn operator_shl_316(
             )
         })
         .as_pointer();
-        operator_shl_301(
+        operator_shl_302(
             LvalueRef::bind((__chain1).clone()),
             LvalueRef::bind(field_ptr!(x, y_)),
         );
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_317(
+pub fn operator_shr_318(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_fisher_f_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -27102,30 +27728,30 @@ pub fn operator_shr_317(
     let m: Value<f64> = Rc::new(RefCell::new(0_f64));
     let n: Value<f64> = Rc::new(RefCell::new(0_f64));
     if {
-        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_302 ( LvalueRef ::bind ( (  { operator_shr_302 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( m .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( n .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , x_) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , y_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
+        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_303 ( LvalueRef ::bind ( (  { operator_shr_303 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( m .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( n .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , x_) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , y_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
     } {
         {
-            temporary!(__tmp_169: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_170: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_169,
+                    __tmp_170,
                     std_fisher_f_distribution___param_type::constructor_2(
-                        __tmp_169.as_pointer(),
+                        __tmp_170.as_pointer(),
                         { *m.borrow() },
                         { *n.borrow() }
                     )
                 );
                 std_fisher_f_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_169.as_pointer()),
+                    LvalueRef::bind(__tmp_170.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_314(
+pub fn operator_eq_315(
     x: LvalueRef<Const<std_fisher_f_distribution___param_type>>,
     y: LvalueRef<Const<std_fisher_f_distribution___param_type>>,
 ) -> bool {
@@ -27181,13 +27807,13 @@ impl std_fisher_f_distribution_double_ {
     }
     pub fn constructor_2(this: Ptr<Self>, mut m: f64, mut n: f64) {
         {
-            temporary!(__tmp_170: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_171: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_fisher_f_distribution_double_::constructor_3(
                 this.clone(),
                 LvalueRef::bind(temporary!(
-                    __tmp_170,
+                    __tmp_171,
                     std_fisher_f_distribution___param_type::constructor_2(
-                        __tmp_170.as_pointer(),
+                        __tmp_171.as_pointer(),
                         m,
                         n
                     )
@@ -27265,13 +27891,13 @@ impl std_fisher_f_distribution_double_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut x: f64 = {
-            temporary!(__tmp_171: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_172: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, x_);
                 temporary!(
-                    __tmp_171,
+                    __tmp_172,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_171.as_pointer(),
+                        __tmp_172.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::m(LvalueRef::bind(
                                 (param).clone(),
@@ -27280,17 +27906,17 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_171.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_172.as_pointer() ) , )
             }
         };
         let mut y: f64 = {
-            temporary!(__tmp_172: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_173: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, y_);
                 temporary!(
-                    __tmp_172,
+                    __tmp_173,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_172.as_pointer(),
+                        __tmp_173.as_pointer(),
                         ({
                             std_fisher_f_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -27299,7 +27925,7 @@ impl std_fisher_f_distribution_double_ {
                         1_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_172.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_173.as_pointer() ) , )
             }
         };
         return {
@@ -27313,38 +27939,38 @@ impl std_fisher_f_distribution_double_ {
         };
     }
 }
-pub fn operator_eq_318(
+pub fn operator_eq_319(
     x: LvalueRef<Const<std_student_t_distribution_double_>>,
     y: LvalueRef<Const<std_student_t_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_319(
+        operator_eq_320(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_283(
+        operator_eq_284(
             LvalueRef::bind(field_ptr!(x, normal_)),
             LvalueRef::bind(field_ptr!(y, normal_)),
         )
     }) && ({
-        operator_eq_298(
+        operator_eq_299(
             LvalueRef::bind(field_ptr!(x, gamma_)),
             LvalueRef::bind(field_ptr!(y, gamma_)),
         )
     });
 }
-pub fn operator_ne_320(
+pub fn operator_ne_321(
     x: LvalueRef<Const<std_student_t_distribution_double_>>,
     y: LvalueRef<Const<std_student_t_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_318(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_319(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_321(
+pub fn operator_shl_322(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_student_t_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -27360,10 +27986,10 @@ pub fn operator_shl_321(
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = ({
-            operator_shl_286(
+            operator_shl_287(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -27391,10 +28017,10 @@ pub fn operator_shl_321(
             )
         })
         .as_pointer();
-        operator_shl_301(
+        operator_shl_302(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -27408,7 +28034,7 @@ pub fn operator_shl_321(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_322(
+pub fn operator_shr_323(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_student_t_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -27422,29 +28048,29 @@ pub fn operator_shr_322(
     );
     let n: Value<f64> = Rc::new(RefCell::new(0_f64));
     if {
-        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_302 ( LvalueRef ::bind ( (  { operator_shr_287 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( n .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , normal_) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , gamma_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
+        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_303 ( LvalueRef ::bind ( (  { operator_shr_288 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( n .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , normal_) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , gamma_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
     } {
         {
-            temporary!(__tmp_173: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_174: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_173,
+                    __tmp_174,
                     std_student_t_distribution___param_type::constructor_2(
-                        __tmp_173.as_pointer(),
+                        __tmp_174.as_pointer(),
                         { *n.borrow() }
                     )
                 );
                 std_student_t_distribution_double_::param_7(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_173.as_pointer()),
+                    LvalueRef::bind(__tmp_174.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_319(
+pub fn operator_eq_320(
     x: LvalueRef<Const<std_student_t_distribution___param_type>>,
     y: LvalueRef<Const<std_student_t_distribution___param_type>>,
 ) -> bool {
@@ -27492,13 +28118,13 @@ impl std_student_t_distribution_double_ {
     }
     pub fn constructor_2(this: Ptr<Self>, mut n: f64) {
         {
-            temporary!(__tmp_174: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_175: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_student_t_distribution_double_::constructor_3(
                 this.clone(),
                 LvalueRef::bind(temporary!(
-                    __tmp_174,
+                    __tmp_175,
                     std_student_t_distribution___param_type::constructor_2(
-                        __tmp_174.as_pointer(),
+                        __tmp_175.as_pointer(),
                         n
                     )
                 )),
@@ -27567,13 +28193,13 @@ impl std_student_t_distribution_double_ {
             std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(field_ptr!(this , normal_) ) , LvalueRef ::bind ( (g ).clone() ) , )
         };
         let mut y: f64 = {
-            temporary!(__tmp_175: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_176: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_175,
+                    __tmp_176,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_175.as_pointer(),
+                        __tmp_176.as_pointer(),
                         ({
                             std_student_t_distribution___param_type::n(LvalueRef::bind(
                                 (param).clone(),
@@ -27582,7 +28208,7 @@ impl std_student_t_distribution_double_ {
                         2_f64
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_175.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_176.as_pointer() ) , )
             }
         };
         return { x } * {
@@ -27592,28 +28218,28 @@ impl std_student_t_distribution_double_ {
         };
     }
 }
-pub fn operator_eq_323(
+pub fn operator_eq_324(
     x: LvalueRef<Const<std_weibull_distribution_double_>>,
     y: LvalueRef<Const<std_weibull_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_324(
+        operator_eq_325(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_325(
+pub fn operator_ne_326(
     x: LvalueRef<Const<std_weibull_distribution_double_>>,
     y: LvalueRef<Const<std_weibull_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_323(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_324(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_326(
+pub fn operator_shl_327(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_weibull_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -27630,7 +28256,7 @@ pub fn operator_shl_326(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -27658,7 +28284,7 @@ pub fn operator_shl_326(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_327(
+pub fn operator_shr_328(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_weibull_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -27696,27 +28322,27 @@ pub fn operator_shr_327(
         ))
     } {
         {
-            temporary!(__tmp_176: Value<std_weibull_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_177: Value<std_weibull_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_176,
+                    __tmp_177,
                     std_weibull_distribution___param_type::constructor_2(
-                        __tmp_176.as_pointer(),
+                        __tmp_177.as_pointer(),
                         { *a.borrow() },
                         { *b.borrow() }
                     )
                 );
                 std_weibull_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_176.as_pointer()),
+                    LvalueRef::bind(__tmp_177.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_324(
+pub fn operator_eq_325(
     x: LvalueRef<Const<std_weibull_distribution___param_type>>,
     y: LvalueRef<Const<std_weibull_distribution___param_type>>,
 ) -> bool {
@@ -27819,7 +28445,7 @@ impl std_weibull_distribution_double_ {
         let param = param.const_cast();
         return { { std_weibull_distribution___param_type::b(LvalueRef::bind((param).clone())) } }
             * {
-                (-(1_f64 - ({ __canonical_265(LvalueRef::bind((g).clone())) })).ln()).powf(
+                (-(1_f64 - ({ __canonical_266(LvalueRef::bind((g).clone())) })).ln()).powf(
                     1_f64
                         / ({
                             std_weibull_distribution___param_type::a(LvalueRef::bind(
@@ -27830,28 +28456,28 @@ impl std_weibull_distribution_double_ {
             };
     }
 }
-pub fn operator_eq_328(
+pub fn operator_eq_329(
     x: LvalueRef<Const<std_extreme_value_distribution_double_>>,
     y: LvalueRef<Const<std_extreme_value_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_329(
+        operator_eq_330(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_330(
+pub fn operator_ne_331(
     x: LvalueRef<Const<std_extreme_value_distribution_double_>>,
     y: LvalueRef<Const<std_extreme_value_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_328(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_329(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_331(
+pub fn operator_shl_332(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_extreme_value_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -27868,7 +28494,7 @@ pub fn operator_shl_331(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -27896,7 +28522,7 @@ pub fn operator_shl_331(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_332(
+pub fn operator_shr_333(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_extreme_value_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -27934,27 +28560,27 @@ pub fn operator_shr_332(
         ))
     } {
         {
-            temporary!(__tmp_177: Value<std_extreme_value_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_178: Value<std_extreme_value_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_177,
+                    __tmp_178,
                     std_extreme_value_distribution___param_type::constructor_2(
-                        __tmp_177.as_pointer(),
+                        __tmp_178.as_pointer(),
                         { *a.borrow() },
                         { *b.borrow() }
                     )
                 );
                 std_extreme_value_distribution_double_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_177.as_pointer()),
+                    LvalueRef::bind(__tmp_178.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_329(
+pub fn operator_eq_330(
     x: LvalueRef<Const<std_extreme_value_distribution___param_type>>,
     y: LvalueRef<Const<std_extreme_value_distribution___param_type>>,
 ) -> bool {
@@ -28064,32 +28690,32 @@ impl std_extreme_value_distribution_double_ {
         } - {
             ({
                 { std_extreme_value_distribution___param_type::b(LvalueRef::bind((param).clone())) }
-            } * { (-(1_f64 - ({ __canonical_265(LvalueRef::bind((g).clone())) })).ln()).ln() })
+            } * { (-(1_f64 - ({ __canonical_266(LvalueRef::bind((g).clone())) })).ln()).ln() })
         };
     }
 }
-pub fn operator_eq_333(
+pub fn operator_eq_334(
     x: LvalueRef<Const<std_geometric_distribution_int_>>,
     y: LvalueRef<Const<std_geometric_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_334(
+        operator_eq_335(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_335(
+pub fn operator_ne_336(
     x: LvalueRef<Const<std_geometric_distribution_int_>>,
     y: LvalueRef<Const<std_geometric_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_333(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_334(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_336(
+pub fn operator_shl_337(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_geometric_distribution_int_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -28109,7 +28735,7 @@ pub fn operator_shl_336(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_337(
+pub fn operator_shr_338(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_geometric_distribution_int_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -28138,26 +28764,26 @@ pub fn operator_shr_337(
         ))
     } {
         {
-            temporary!(__tmp_178: Value<std_geometric_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_179: Value<std_geometric_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_178,
+                    __tmp_179,
                     std_geometric_distribution___param_type::constructor_2(
-                        __tmp_178.as_pointer(),
+                        __tmp_179.as_pointer(),
                         { *p.borrow() }
                     )
                 );
                 std_geometric_distribution_int_::param_7(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_178.as_pointer()),
+                    LvalueRef::bind(__tmp_179.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_334(
+pub fn operator_eq_335(
     x: LvalueRef<Const<std_geometric_distribution___param_type>>,
     y: LvalueRef<Const<std_geometric_distribution___param_type>>,
 ) -> bool {
@@ -28250,7 +28876,7 @@ impl std_geometric_distribution_int_ {
         let mut __do_while = true;
         'loop_: while __do_while || (result >= end) {
             __do_while = false;
-            result = ({ (1_f64 - ({ __canonical_265(LvalueRef::bind((g).clone())) })).ln() } / {
+            result = ({ (1_f64 - ({ __canonical_266(LvalueRef::bind((g).clone())) })).ln() } / {
                 (1_f64
                     - ({
                         std_geometric_distribution___param_type::p(LvalueRef::bind((param).clone()))
@@ -28262,33 +28888,33 @@ impl std_geometric_distribution_int_ {
         return (result + naf) as i32;
     }
 }
-pub fn operator_eq_338(
+pub fn operator_eq_339(
     x: LvalueRef<Const<std_poisson_distribution_int_>>,
     y: LvalueRef<Const<std_poisson_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_339(
+        operator_eq_340(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_283(
+        operator_eq_284(
             LvalueRef::bind(field_ptr!(x, normal_)),
             LvalueRef::bind(field_ptr!(y, normal_)),
         )
     });
 }
-pub fn operator_ne_340(
+pub fn operator_ne_341(
     x: LvalueRef<Const<std_poisson_distribution_int_>>,
     y: LvalueRef<Const<std_poisson_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_338(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_339(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_341(
+pub fn operator_shl_342(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_poisson_distribution_int_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -28302,10 +28928,10 @@ pub fn operator_shl_341(
             17 as i32
         )
     );
-    operator_shl_286(
+    operator_shl_287(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
@@ -28333,7 +28959,7 @@ pub fn operator_shl_341(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_342(
+pub fn operator_shr_343(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_poisson_distribution_int_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -28350,7 +28976,7 @@ pub fn operator_shr_342(
         std_basic_ios_char__std_char_traits_char__::to_bool(LvalueRef::bind(
             field!(
                 ({
-                    operator_shr_287(
+                    operator_shr_288(
                         LvalueRef::bind(
                             ({
                                 std_basic_istream_char__std_char_traits_char__::operator_shr_16(
@@ -28370,25 +28996,25 @@ pub fn operator_shr_342(
         ))
     } {
         {
-            temporary!(__tmp_179: Value<std_poisson_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_180: Value<std_poisson_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_179,
-                    std_poisson_distribution___param_type::constructor_2(__tmp_179.as_pointer(), {
+                    __tmp_180,
+                    std_poisson_distribution___param_type::constructor_2(__tmp_180.as_pointer(), {
                         *mean.borrow()
                     })
                 );
                 std_poisson_distribution_int_::param_7(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_179.as_pointer()),
+                    LvalueRef::bind(__tmp_180.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_339(
+pub fn operator_eq_340(
     x: LvalueRef<Const<std_poisson_distribution___param_type>>,
     y: LvalueRef<Const<std_poisson_distribution___param_type>>,
 ) -> bool {
@@ -28484,9 +29110,9 @@ impl std_poisson_distribution_int_ {
         if mean < 12_f64 {
             let mut end: f64 = (-mean).exp();
             let mut count: i32 = 0;
-            let mut product: f64 = { __canonical_265(LvalueRef::bind((g).clone())) };
+            let mut product: f64 = { __canonical_266(LvalueRef::bind((g).clone())) };
             'loop_: while product > end {
-                product *= { __canonical_265(LvalueRef::bind((g).clone())) };
+                product *= { __canonical_266(LvalueRef::bind((g).clone())) };
                 count.prefix_inc();
             }
             return count;
@@ -28510,8 +29136,8 @@ impl std_poisson_distribution_int_ {
         let mut naf: f64 = (1_f64 - (2.220446049250313e-16_f64 as f64)) / 2_f64;
         let mut end: f64 = ((<i32>::MAX) as f64) + naf;
         'loop_: while true {
-            let mut u: f64 = { c } * { { __canonical_265(LvalueRef::bind((g).clone())) } };
-            let mut e: f64 = -(1_f64 - ({ __canonical_265(LvalueRef::bind((g).clone())) })).ln();
+            let mut u: f64 = { c } * { { __canonical_266(LvalueRef::bind((g).clone())) } };
+            let mut e: f64 = -(1_f64 - ({ __canonical_266(LvalueRef::bind((g).clone())) })).ln();
             let mut w: f64 = 0_f64;
             let mut x: f64 = 0_f64;
             if u <= c1 {
@@ -28542,7 +29168,7 @@ impl std_poisson_distribution_int_ {
                 w = inverse_78;
             } else {
                 let mut v: f64 =
-                    -(1_f64 - ({ __canonical_265(LvalueRef::bind((g).clone())) })).ln();
+                    -(1_f64 - ({ __canonical_266(LvalueRef::bind((g).clone())) })).ln();
                 let mut y: f64 = d + (((v * 2_f64) * cx) / d);
                 x = (y).ceil();
                 w = (-d * inverse_cx) * (1_f64 + (y / 2_f64));
@@ -28557,33 +29183,33 @@ impl std_poisson_distribution_int_ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub fn operator_eq_343(
+pub fn operator_eq_344(
     x: LvalueRef<Const<std_negative_binomial_distribution_int_>>,
     y: LvalueRef<Const<std_negative_binomial_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return ({
-        operator_eq_344(
+        operator_eq_345(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     }) && ({
-        operator_eq_298(
+        operator_eq_299(
             LvalueRef::bind(field_ptr!(x, gamma_)),
             LvalueRef::bind(field_ptr!(y, gamma_)),
         )
     });
 }
-pub fn operator_ne_345(
+pub fn operator_ne_346(
     x: LvalueRef<Const<std_negative_binomial_distribution_int_>>,
     y: LvalueRef<Const<std_negative_binomial_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_343(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_344(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_346(
+pub fn operator_shl_347(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_negative_binomial_distribution_int_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -28602,7 +29228,7 @@ pub fn operator_shl_346(
             std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_9(
@@ -28630,10 +29256,10 @@ pub fn operator_shl_346(
             )
         })
         .as_pointer();
-        operator_shl_301(
+        operator_shl_302(
             LvalueRef::bind(
                 ({
-                    operator_shl_149(LvalueRef::bind((__chain0).clone()), {
+                    operator_shl_150(LvalueRef::bind((__chain0).clone()), {
                         std_basic_ios_char__std_char_traits_char__::widen(
                             LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                             ' ' as i8,
@@ -28647,7 +29273,7 @@ pub fn operator_shl_346(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_347(
+pub fn operator_shr_348(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_negative_binomial_distribution_int_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -28662,30 +29288,30 @@ pub fn operator_shr_347(
     let k: Value<i32> = Rc::new(RefCell::new(0));
     let p: Value<f64> = Rc::new(RefCell::new(0_f64));
     if {
-        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_302 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_9 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( k .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( p .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , gamma_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
+        std_basic_ios_char__std_char_traits_char__::to_bool ( LvalueRef::bind(field!((  { operator_shr_303 ( LvalueRef ::bind ( (  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_16 ( LvalueRef::bind((  { std_basic_istream_char__std_char_traits_char__ :: operator_shr_9 ( LvalueRef::bind((is ).clone()) , LvalueRef ::bind ( k .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( p .as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( field_ptr!(x , gamma_) ) , ) }   ).as_pointer(), __vbase_ptr).cloned() ) , )
     } {
         {
-            temporary!(__tmp_180: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_181: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_180,
+                    __tmp_181,
                     std_negative_binomial_distribution___param_type::constructor_2(
-                        __tmp_180.as_pointer(),
+                        __tmp_181.as_pointer(),
                         { *k.borrow() },
                         { *p.borrow() }
                     )
                 );
                 std_negative_binomial_distribution_int_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_180.as_pointer()),
+                    LvalueRef::bind(__tmp_181.as_pointer()),
                 )
             }
         };
     }
     return LvalueRef::bind((is).clone());
 }
-pub fn operator_eq_344(
+pub fn operator_eq_345(
     x: LvalueRef<Const<std_negative_binomial_distribution___param_type>>,
     y: LvalueRef<Const<std_negative_binomial_distribution___param_type>>,
 ) -> bool {
@@ -28738,13 +29364,13 @@ impl std_negative_binomial_distribution_int_ {
     }
     pub fn constructor_2(this: Ptr<Self>, mut k: i32, mut p: f64) {
         {
-            temporary!(__tmp_181: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_182: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_negative_binomial_distribution_int_::constructor_3(
                 this.clone(),
                 LvalueRef::bind(temporary!(
-                    __tmp_181,
+                    __tmp_182,
                     std_negative_binomial_distribution___param_type::constructor_2(
-                        __tmp_181.as_pointer(),
+                        __tmp_182.as_pointer(),
                         k,
                         p
                     )
@@ -28833,13 +29459,13 @@ impl std_negative_binomial_distribution_int_ {
         let g = g.as_pointer();
         let param = param.const_cast();
         let mut mean: f64 = {
-            temporary!(__tmp_182: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_183: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(this, gamma_);
                 temporary!(
-                    __tmp_182,
+                    __tmp_183,
                     std_gamma_distribution___param_type::constructor_2(
-                        __tmp_182.as_pointer(),
+                        __tmp_183.as_pointer(),
                         ({
                             std_negative_binomial_distribution___param_type::k(LvalueRef::bind(
                                 (param).clone(),
@@ -28858,7 +29484,7 @@ impl std_negative_binomial_distribution_int_ {
                             })
                     )
                 );
-                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_182.as_pointer() ) , )
+                std_gamma_distribution_double_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(__object) , LvalueRef ::bind ( (g ).clone() ) , LvalueRef ::bind ( __tmp_183.as_pointer() ) , )
             }
         };
         object!(poisson, std_poisson_distribution_int_::constructor_2(mean));
@@ -28867,28 +29493,28 @@ impl std_negative_binomial_distribution_int_ {
         };
     }
 }
-pub fn operator_eq_348(
+pub fn operator_eq_349(
     x: LvalueRef<Const<std_discrete_distribution_int_>>,
     y: LvalueRef<Const<std_discrete_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_349(
+        operator_eq_350(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_350(
+pub fn operator_ne_351(
     x: LvalueRef<Const<std_discrete_distribution_int_>>,
     y: LvalueRef<Const<std_discrete_distribution_int_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_348(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_349(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_351(
+pub fn operator_shl_352(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_discrete_distribution_int_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -28919,7 +29545,7 @@ pub fn operator_shl_351(
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                     LvalueRef::bind(
                         ({
-                            operator_shl_149(LvalueRef::bind((os).clone()), {
+                            operator_shl_150(LvalueRef::bind((os).clone()), {
                                 std_basic_ios_char__std_char_traits_char__::widen(
                                     LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                     ' ' as i8,
@@ -28936,7 +29562,7 @@ pub fn operator_shl_351(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_352(
+pub fn operator_shr_353(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_discrete_distribution_int_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -28988,26 +29614,26 @@ pub fn operator_shr_352(
         (*n.borrow_mut()).prefix_dec();
     }
     {
-        temporary!(__tmp_184: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_185: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_183: Value<std_discrete_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_186: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_184: Value<std_discrete_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = (x).clone();
             temporary!(
-                __tmp_183,
+                __tmp_184,
                 std_discrete_distribution___param_type::constructor_2_1(
-                    __tmp_183.as_pointer(),
+                    __tmp_184.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_184 = Rc::new(RefCell::new((probabilities).begin()))
+                        __tmp_185 = Rc::new(RefCell::new((probabilities).begin()))
                     )),
                     ParameterObject::bind(temporary!(
-                        __tmp_185 = Rc::new(RefCell::new((probabilities).end()))
+                        __tmp_186 = Rc::new(RefCell::new((probabilities).end()))
                     ))
                 )
             );
             std_discrete_distribution_int_::param_9(
                 LvalueRef::bind(__object),
-                LvalueRef::bind(__tmp_183.as_pointer()),
+                LvalueRef::bind(__tmp_184.as_pointer()),
             )
         }
     };
@@ -29053,7 +29679,7 @@ impl std_discrete_distribution___param_type {
         ({ std_discrete_distribution___param_type::__initialize(LvalueRef::bind(this.clone())) });
     }
 }
-pub fn operator_eq_349(
+pub fn operator_eq_350(
     x: LvalueRef<Const<std_discrete_distribution___param_type>>,
     y: LvalueRef<Const<std_discrete_distribution___param_type>>,
 ) -> bool {
@@ -29174,11 +29800,11 @@ impl std_discrete_distribution_int_ {
     pub fn constructor_3(this: Ptr<Self>, weights: ParameterObject<CxxInitializerList<f64>>) {
         let weights = weights.as_pointer();
         {
-            temporary!(__tmp_186: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_187: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_discrete_distribution___param_type::constructor_3(
                 field_ptr!(this, param_),
                 ParameterObject::bind(temporary!(
-                    __tmp_186 = Rc::new(RefCell::new((*weights.upgrade().deref()).clone()))
+                    __tmp_187 = Rc::new(RefCell::new((*weights.upgrade().deref()).clone()))
                 )),
             )
         };
@@ -29261,7 +29887,7 @@ impl std_discrete_distribution_int_ {
         if (*sums.upgrade().deref()).empty() {
             return 0;
         }
-        let mut p: f64 = { __canonical_265(LvalueRef::bind((g).clone())) };
+        let mut p: f64 = { __canonical_266(LvalueRef::bind((g).clone())) };
         let mut i: usize = 0_usize;
         'loop_: while { ({ (*sums.upgrade().deref()).element(i) }).read() } < { p } {
             i.prefix_inc();
@@ -29293,11 +29919,11 @@ impl std_piecewise_constant_distribution_double_ {
         let bounds = bounds.as_pointer();
         let f: Value<FnPtr<fn(f64) -> f64>> = Rc::new(RefCell::new(f));
         {
-            temporary!(__tmp_187: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_188: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_piecewise_constant_distribution___param_type::constructor_3_2(
                 field_ptr!(this, param_),
                 ParameterObject::bind(temporary!(
-                    __tmp_187 = Rc::new(RefCell::new((*bounds.upgrade().deref()).clone()))
+                    __tmp_188 = Rc::new(RefCell::new((*bounds.upgrade().deref()).clone()))
                 )),
                 { (*f.borrow()).copy_from() },
             )
@@ -29322,28 +29948,28 @@ impl std_piecewise_constant_distribution_double_ {
         );
     }
 }
-pub fn operator_eq_353(
+pub fn operator_eq_354(
     x: LvalueRef<Const<std_piecewise_constant_distribution_double_>>,
     y: LvalueRef<Const<std_piecewise_constant_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_354(
+        operator_eq_355(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_355(
+pub fn operator_ne_356(
     x: LvalueRef<Const<std_piecewise_constant_distribution_double_>>,
     y: LvalueRef<Const<std_piecewise_constant_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_353(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_354(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_356(
+pub fn operator_shl_357(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_piecewise_constant_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -29380,7 +30006,7 @@ pub fn operator_shl_356(
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                     LvalueRef::bind(
                         ({
-                            operator_shl_149(LvalueRef::bind((os).clone()), {
+                            operator_shl_150(LvalueRef::bind((os).clone()), {
                                 std_basic_ios_char__std_char_traits_char__::widen(
                                     LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                     ' ' as i8,
@@ -29402,7 +30028,7 @@ pub fn operator_shl_356(
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                     LvalueRef::bind(
                         ({
-                            operator_shl_149(LvalueRef::bind((os).clone()), {
+                            operator_shl_150(LvalueRef::bind((os).clone()), {
                                 std_basic_ios_char__std_char_traits_char__::widen(
                                     LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                     ' ' as i8,
@@ -29419,7 +30045,7 @@ pub fn operator_shl_356(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_357(
+pub fn operator_shr_358(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_piecewise_constant_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -29502,30 +30128,30 @@ pub fn operator_shr_357(
         }
     }
     {
-        temporary!(__tmp_189: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_190: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_191: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_188: Value<std_piecewise_constant_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_192: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_189: Value<std_piecewise_constant_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = (x).clone();
             temporary!(
-                __tmp_188,
+                __tmp_189,
                 std_piecewise_constant_distribution___param_type::constructor_2_4(
-                    __tmp_188.as_pointer(),
+                    __tmp_189.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_189 = Rc::new(RefCell::new((bounds).begin()))
+                        __tmp_190 = Rc::new(RefCell::new((bounds).begin()))
                     )),
                     ParameterObject::bind(temporary!(
-                        __tmp_190 = Rc::new(RefCell::new((bounds).end()))
+                        __tmp_191 = Rc::new(RefCell::new((bounds).end()))
                     )),
                     ParameterObject::bind(temporary!(
-                        __tmp_191 = Rc::new(RefCell::new((densities).begin()))
+                        __tmp_192 = Rc::new(RefCell::new((densities).begin()))
                     ))
                 )
             );
             std_piecewise_constant_distribution_double_::param_10(
                 LvalueRef::bind(__object),
-                LvalueRef::bind(__tmp_188.as_pointer()),
+                LvalueRef::bind(__tmp_189.as_pointer()),
             )
         }
     };
@@ -29685,7 +30311,7 @@ impl std_piecewise_constant_distribution___param_type {
         });
     }
 }
-pub fn operator_eq_354(
+pub fn operator_eq_355(
     x: LvalueRef<Const<std_piecewise_constant_distribution___param_type>>,
     y: LvalueRef<Const<std_piecewise_constant_distribution___param_type>>,
 ) -> bool {
@@ -29922,7 +30548,7 @@ impl std_piecewise_constant_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut p: f64 = { __canonical_265(LvalueRef::bind((g).clone())) };
+        let mut p: f64 = { __canonical_266(LvalueRef::bind((g).clone())) };
         if ((*param.upgrade().deref()).sums_).empty() {
             return p;
         }
@@ -29964,11 +30590,11 @@ impl std_piecewise_linear_distribution_double_ {
         let bounds = bounds.as_pointer();
         let f: Value<FnPtr<fn(f64) -> f64>> = Rc::new(RefCell::new(f));
         {
-            temporary!(__tmp_192: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_193: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_piecewise_linear_distribution___param_type::constructor_3_2(
                 field_ptr!(this, param_),
                 ParameterObject::bind(temporary!(
-                    __tmp_192 = Rc::new(RefCell::new((*bounds.upgrade().deref()).clone()))
+                    __tmp_193 = Rc::new(RefCell::new((*bounds.upgrade().deref()).clone()))
                 )),
                 { (*f.borrow()).copy_from() },
             )
@@ -29993,28 +30619,28 @@ impl std_piecewise_linear_distribution_double_ {
         );
     }
 }
-pub fn operator_eq_358(
+pub fn operator_eq_359(
     x: LvalueRef<Const<std_piecewise_linear_distribution_double_>>,
     y: LvalueRef<Const<std_piecewise_linear_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
     return {
-        operator_eq_359(
+        operator_eq_360(
             LvalueRef::bind(field_ptr!(x, param_)),
             LvalueRef::bind(field_ptr!(y, param_)),
         )
     };
 }
-pub fn operator_ne_360(
+pub fn operator_ne_361(
     x: LvalueRef<Const<std_piecewise_linear_distribution_double_>>,
     y: LvalueRef<Const<std_piecewise_linear_distribution_double_>>,
 ) -> bool {
     let x = x.const_cast();
     let y = y.const_cast();
-    return !({ operator_eq_358(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
+    return !({ operator_eq_359(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
-pub fn operator_shl_361(
+pub fn operator_shl_362(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_piecewise_linear_distribution_double_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -30051,7 +30677,7 @@ pub fn operator_shl_361(
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                     LvalueRef::bind(
                         ({
-                            operator_shl_149(LvalueRef::bind((os).clone()), {
+                            operator_shl_150(LvalueRef::bind((os).clone()), {
                                 std_basic_ios_char__std_char_traits_char__::widen(
                                     LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                     ' ' as i8,
@@ -30073,7 +30699,7 @@ pub fn operator_shl_361(
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_16(
                     LvalueRef::bind(
                         ({
-                            operator_shl_149(LvalueRef::bind((os).clone()), {
+                            operator_shl_150(LvalueRef::bind((os).clone()), {
                                 std_basic_ios_char__std_char_traits_char__::widen(
                                     LvalueRef::bind(field!(os, __vbase_ptr).cloned()),
                                     ' ' as i8,
@@ -30090,7 +30716,7 @@ pub fn operator_shl_361(
     }
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_362(
+pub fn operator_shr_363(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_piecewise_linear_distribution_double_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -30173,30 +30799,30 @@ pub fn operator_shr_362(
         }
     }
     {
-        temporary!(__tmp_194: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_195: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_196: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_193: Value<std_piecewise_linear_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_197: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_194: Value<std_piecewise_linear_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = (x).clone();
             temporary!(
-                __tmp_193,
+                __tmp_194,
                 std_piecewise_linear_distribution___param_type::constructor_2_4(
-                    __tmp_193.as_pointer(),
+                    __tmp_194.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_194 = Rc::new(RefCell::new((bounds).begin()))
+                        __tmp_195 = Rc::new(RefCell::new((bounds).begin()))
                     )),
                     ParameterObject::bind(temporary!(
-                        __tmp_195 = Rc::new(RefCell::new((bounds).end()))
+                        __tmp_196 = Rc::new(RefCell::new((bounds).end()))
                     )),
                     ParameterObject::bind(temporary!(
-                        __tmp_196 = Rc::new(RefCell::new((densities).begin()))
+                        __tmp_197 = Rc::new(RefCell::new((densities).begin()))
                     ))
                 )
             );
             std_piecewise_linear_distribution_double_::param_10(
                 LvalueRef::bind(__object),
-                LvalueRef::bind(__tmp_193.as_pointer()),
+                LvalueRef::bind(__tmp_194.as_pointer()),
             )
         }
     };
@@ -30347,7 +30973,7 @@ impl std_piecewise_linear_distribution___param_type {
         });
     }
 }
-pub fn operator_eq_359(
+pub fn operator_eq_360(
     x: LvalueRef<Const<std_piecewise_linear_distribution___param_type>>,
     y: LvalueRef<Const<std_piecewise_linear_distribution___param_type>>,
 ) -> bool {
@@ -30619,7 +31245,7 @@ impl std_piecewise_linear_distribution_double_ {
         let this = this.as_pointer();
         let g = g.as_pointer();
         let param = param.const_cast();
-        let mut p: f64 = { __canonical_265(LvalueRef::bind((g).clone())) };
+        let mut p: f64 = { __canonical_266(LvalueRef::bind((g).clone())) };
         if ((*param.upgrade().deref()).sums_).empty() {
             return p;
         }
@@ -30644,7 +31270,7 @@ impl std_piecewise_linear_distribution_double_ {
         return x;
     }
 }
-pub fn operator_shl_363(
+pub fn operator_shl_364(
     os: LvalueRef<std_basic_ostream_char__std_char_traits_char__>,
     x: LvalueRef<Const<std_uniform_int_distribution_int_>>,
 ) -> LvalueRef<std_basic_ostream_char__std_char_traits_char__> {
@@ -30660,7 +31286,7 @@ pub fn operator_shl_363(
     std_basic_ostream_char__std_char_traits_char__::operator_shl_9(
         LvalueRef::bind(
             ({
-                operator_shl_149(
+                operator_shl_150(
                     LvalueRef::bind(
                         ({
                             std_basic_ostream_char__std_char_traits_char__::operator_shl_9(
@@ -30688,7 +31314,7 @@ pub fn operator_shl_363(
     );
     return LvalueRef::bind((os).clone());
 }
-pub fn operator_shr_364(
+pub fn operator_shr_365(
     is: LvalueRef<std_basic_istream_char__std_char_traits_char__>,
     x: LvalueRef<std_uniform_int_distribution_int_>,
 ) -> LvalueRef<std_basic_istream_char__std_char_traits_char__> {
@@ -30726,20 +31352,20 @@ pub fn operator_shr_364(
         ))
     } {
         {
-            temporary!(__tmp_197: Value<std_uniform_int_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_198: Value<std_uniform_int_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (x).clone();
                 temporary!(
-                    __tmp_197,
+                    __tmp_198,
                     std_uniform_int_distribution___param_type::constructor_2(
-                        __tmp_197.as_pointer(),
+                        __tmp_198.as_pointer(),
                         { *a.borrow() },
                         { *b.borrow() }
                     )
                 );
                 std_uniform_int_distribution_int_::param_8(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_197.as_pointer()),
+                    LvalueRef::bind(__tmp_198.as_pointer()),
                 )
             }
         };
@@ -30946,16 +31572,16 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
     pub fn str_8(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         __return.write({
-            let mut __tmp_198 = { { ((*this.upgrade().deref()).data_).data() } };
-            let mut __tmp_199 = {
+            let mut __tmp_199 = { { ((*this.upgrade().deref()).data_).data() } };
+            let mut __tmp_200 = {
                 {
                     std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__::__end(
                         LvalueRef::bind(this.clone()),
                     )
                 }
             };
-            let mut __v = Vec::with_capacity((__tmp_199) + 1);
-            (__tmp_198).with_slice(__tmp_199, |__s| __v.extend_from_slice(__s));
+            let mut __v = Vec::with_capacity((__tmp_200) + 1);
+            (__tmp_199).with_slice(__tmp_200, |__s| __v.extend_from_slice(__s));
             __v.push(0);
             __v
         });
@@ -31035,12 +31661,12 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             return { char_traits_eof_104() };
         }
         if {
-            temporary!(__tmp_200: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_201: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_200 = Rc::new(RefCell::new({ char_traits_eof_104() })));
+                temporary!(__tmp_201 = Rc::new(RefCell::new({ char_traits_eof_104() })));
                 char_traits_eq_int_type_105(
                     LvalueRef::bind(c.as_pointer()),
-                    LvalueRef::bind(__tmp_200.as_pointer()),
+                    LvalueRef::bind(__tmp_201.as_pointer()),
                 )
             }
         } {
@@ -31050,18 +31676,18 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
                     -1_i32,
                 )
             };
-            return { char_traits_not_eof_365(LvalueRef::bind(c.as_pointer())) };
+            return { char_traits_not_eof_366(LvalueRef::bind(c.as_pointer())) };
         }
         let mut same: bool = {
-            temporary!(__tmp_201: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_202: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_201 = Rc::new(RefCell::new({
+                    __tmp_202 = Rc::new(RefCell::new({
                         char_traits_to_char_type_108(LvalueRef::bind(c.as_pointer()))
                     }))
                 );
-                char_traits_eq_366(
-                    LvalueRef::bind(__tmp_201.as_pointer()),
+                char_traits_eq_367(
+                    LvalueRef::bind(__tmp_202.as_pointer()),
                     LvalueRef::bind(
                         ({
                             std_basic_streambuf_char__std_char_traits_char__::gptr(LvalueRef::bind(
@@ -31112,16 +31738,16 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             return { char_traits_eof_104() };
         }
         if {
-            temporary!(__tmp_202: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_203: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_202 = Rc::new(RefCell::new({ char_traits_eof_104() })));
+                temporary!(__tmp_203 = Rc::new(RefCell::new({ char_traits_eof_104() })));
                 char_traits_eq_int_type_105(
                     LvalueRef::bind(c.as_pointer()),
-                    LvalueRef::bind(__tmp_202.as_pointer()),
+                    LvalueRef::bind(__tmp_203.as_pointer()),
                 )
             }
         } {
-            return { char_traits_not_eof_365(LvalueRef::bind(c.as_pointer())) };
+            return { char_traits_not_eof_366(LvalueRef::bind(c.as_pointer())) };
         }
         if ({
             std_basic_streambuf_char__std_char_traits_char__::pptr(LvalueRef::bind(field_ptr!(
@@ -31807,12 +32433,12 @@ impl std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_
             return { char_traits_eof_109() };
         }
         if {
-            temporary!(__tmp_203: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_204: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_203 = Rc::new(RefCell::new({ char_traits_eof_109() })));
+                temporary!(__tmp_204 = Rc::new(RefCell::new({ char_traits_eof_109() })));
                 char_traits_eq_int_type_110(
                     LvalueRef::bind(c.as_pointer()),
-                    LvalueRef::bind(__tmp_203.as_pointer()),
+                    LvalueRef::bind(__tmp_204.as_pointer()),
                 )
             }
         } {
@@ -31822,18 +32448,18 @@ impl std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_
                     -1_i32,
                 )
             };
-            return { char_traits_not_eof_367(LvalueRef::bind(c.as_pointer())) };
+            return { char_traits_not_eof_368(LvalueRef::bind(c.as_pointer())) };
         }
         let mut same: bool = {
-            temporary!(__tmp_204: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_205: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_204 = Rc::new(RefCell::new({
+                    __tmp_205 = Rc::new(RefCell::new({
                         char_traits_to_char_type_113(LvalueRef::bind(c.as_pointer()))
                     }))
                 );
                 char_traits_eq_11(
-                    LvalueRef::bind(__tmp_204.as_pointer()),
+                    LvalueRef::bind(__tmp_205.as_pointer()),
                     LvalueRef::bind(
                         ({
                             std_basic_streambuf_wchar_t__std_char_traits_wchar_t__::gptr(
@@ -31881,16 +32507,16 @@ impl std_basic_stringbuf_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_
             return { char_traits_eof_109() };
         }
         if {
-            temporary!(__tmp_205: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_206: Value<u32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_205 = Rc::new(RefCell::new({ char_traits_eof_109() })));
+                temporary!(__tmp_206 = Rc::new(RefCell::new({ char_traits_eof_109() })));
                 char_traits_eq_int_type_110(
                     LvalueRef::bind(c.as_pointer()),
-                    LvalueRef::bind(__tmp_205.as_pointer()),
+                    LvalueRef::bind(__tmp_206.as_pointer()),
                 )
             }
         } {
-            return { char_traits_not_eof_367(LvalueRef::bind(c.as_pointer())) };
+            return { char_traits_not_eof_368(LvalueRef::bind(c.as_pointer())) };
         }
         if ({
             std_basic_streambuf_wchar_t__std_char_traits_wchar_t__::pptr(LvalueRef::bind(
@@ -32695,15 +33321,15 @@ impl Destructible
         Self::delete_virtual(this)
     }
 }
-pub fn engine_368(mut name: Ptr<i8>) {
+pub fn engine_369(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_207: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_206: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_208: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_207: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_206 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_207 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_207 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_208 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -32730,11 +33356,11 @@ pub fn engine_368(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_176(
+    operator_shl_177(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_178(
+    operator_shr_179(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -32743,11 +33369,11 @@ pub fn engine_368(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -32759,7 +33385,7 @@ pub fn engine_368(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_173(
+                    operator_eq_174(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -32767,11 +33393,11 @@ pub fn engine_368(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_174 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_175 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_208: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_208,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_208.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_209: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_209,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_209.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -32787,14 +33413,14 @@ pub fn engine_368(mut name: Ptr<i8>) {
         )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_linear_congruential_engine_unsigned_long__48271__0__2147483647_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_173(
+                            operator_eq_174(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -32807,15 +33433,15 @@ pub fn engine_368(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_369(mut name: Ptr<i8>) {
+pub fn engine_370(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_210: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_209: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_211: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_210: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_209 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_210 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_210 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_211 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -32831,11 +33457,11 @@ pub fn engine_369(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_199(
+    operator_shl_200(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_200(
+    operator_shr_201(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -32844,11 +33470,11 @@ pub fn engine_369(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -32860,7 +33486,7 @@ pub fn engine_369(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_197(
+                    operator_eq_198(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -32868,11 +33494,11 @@ pub fn engine_369(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_198 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_199 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_211: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_211,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_211.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_212: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_212,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_212.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -32882,14 +33508,14 @@ pub fn engine_369(mut name: Ptr<i8>) {
         std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::seed ( LvalueRef::bind(b .as_pointer() ) ,  5489 as u64   , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_197(
+                            operator_eq_198(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -32902,15 +33528,15 @@ pub fn engine_369(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_370(mut name: Ptr<i8>) {
+pub fn engine_371(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_213: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_212: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_214: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_213: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_212 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_213 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_213 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_214 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -32926,11 +33552,11 @@ pub fn engine_370(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_217(
+    operator_shl_218(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_218(
+    operator_shr_219(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -32939,11 +33565,11 @@ pub fn engine_370(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -32955,7 +33581,7 @@ pub fn engine_370(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_215(
+                    operator_eq_216(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -32963,11 +33589,11 @@ pub fn engine_370(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_216 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_217 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_214: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_214,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_214.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_215: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_215,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_215.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -32977,14 +33603,14 @@ pub fn engine_370(mut name: Ptr<i8>) {
         std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_::seed ( LvalueRef::bind(b .as_pointer() ) ,  5489 as u64   , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_mersenne_twister_engine_unsigned_long__64__312__156__31__13043109905998158313__29__6148914691236517205__17__8202884508482404352__37__18444473444759240704__43__6364136223846793005_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_215(
+                            operator_eq_216(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -32997,15 +33623,15 @@ pub fn engine_370(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_371(mut name: Ptr<i8>) {
+pub fn engine_372(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_216: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_215: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_217: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_216: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_215 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_216 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_216 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_217 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33021,11 +33647,11 @@ pub fn engine_371(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_238(
+    operator_shl_239(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_239(
+    operator_shr_240(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33034,11 +33660,11 @@ pub fn engine_371(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33050,7 +33676,7 @@ pub fn engine_371(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_236(
+                    operator_eq_237(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33058,11 +33684,11 @@ pub fn engine_371(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_237 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_238 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_217: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_217,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_217.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_218: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_218,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_218.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33072,14 +33698,14 @@ pub fn engine_371(mut name: Ptr<i8>) {
         std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_::seed_9 ( LvalueRef::bind(b .as_pointer() ) , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__24__10__24___223__23_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_236(
+                            operator_eq_237(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33092,15 +33718,15 @@ pub fn engine_371(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_372(mut name: Ptr<i8>) {
+pub fn engine_373(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_219: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_218: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_220: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_219: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_218 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_219 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_219 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_220 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33116,11 +33742,11 @@ pub fn engine_372(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_244(
+    operator_shl_245(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_245(
+    operator_shr_246(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33129,11 +33755,11 @@ pub fn engine_372(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33145,7 +33771,7 @@ pub fn engine_372(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_242(
+                    operator_eq_243(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33153,11 +33779,11 @@ pub fn engine_372(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_243 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_244 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_220: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_220,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_220.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_221: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_221,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_221.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33167,14 +33793,14 @@ pub fn engine_372(mut name: Ptr<i8>) {
         std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_::seed_9 ( LvalueRef::bind(b .as_pointer() ) , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discard_block_engine_std_subtract_with_carry_engine_unsigned_long__48__5__12___389__11_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_242(
+                            operator_eq_243(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33187,15 +33813,15 @@ pub fn engine_372(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_373(mut name: Ptr<i8>) {
+pub fn engine_374(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_222: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_221: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_223: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_222: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_221 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_222 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_222 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_223 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33211,11 +33837,11 @@ pub fn engine_373(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_249(
+    operator_shl_250(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_250(
+    operator_shr_251(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33224,11 +33850,11 @@ pub fn engine_373(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33240,7 +33866,7 @@ pub fn engine_373(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_247(
+                    operator_eq_248(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33248,11 +33874,11 @@ pub fn engine_373(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_248 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_249 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_223: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_223,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_223.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_224: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_224,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_224.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33262,14 +33888,14 @@ pub fn engine_373(mut name: Ptr<i8>) {
         std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_::seed_9 ( LvalueRef::bind(b .as_pointer() ) , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_shuffle_order_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___256_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_247(
+                            operator_eq_248(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33282,15 +33908,15 @@ pub fn engine_373(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_374(mut name: Ptr<i8>) {
+pub fn engine_375(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_225: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_224: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_226: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_225: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_224 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_225 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_225 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_226 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33317,11 +33943,11 @@ pub fn engine_374(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_232(
+    operator_shl_233(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_233(
+    operator_shr_234(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33330,11 +33956,11 @@ pub fn engine_374(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33346,7 +33972,7 @@ pub fn engine_374(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_230(
+                    operator_eq_231(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33358,13 +33984,13 @@ pub fn engine_374(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_12(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
                                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                                         LvalueRef::bind((__chain0).clone()),
                                         {
-                                            operator_ne_231(
+                                            operator_ne_232(
                                                 LvalueRef::bind(a.as_pointer()),
                                                 LvalueRef::bind(b.as_pointer()),
                                             )
@@ -33386,10 +34012,10 @@ pub fn engine_374(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_subtract_with_carry_engine_unsigned_long__48__5__12_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_subtract_with_carry_engine_unsigned_long__48__5__12_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_226: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_226,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_226.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_227: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_227,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_227.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33405,14 +34031,14 @@ pub fn engine_374(mut name: Ptr<i8>) {
         )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_subtract_with_carry_engine_unsigned_long__48__5__12_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_subtract_with_carry_engine_unsigned_long__48__5__12_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_subtract_with_carry_engine_unsigned_long__48__5__12_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_subtract_with_carry_engine_unsigned_long__48__5__12_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_230(
+                            operator_eq_231(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33425,15 +34051,15 @@ pub fn engine_374(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_375(mut name: Ptr<i8>) {
+pub fn engine_376(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_228: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_227: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_229: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_228: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_227 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_228 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_228 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_229 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33449,11 +34075,11 @@ pub fn engine_375(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_253(
+    operator_shl_254(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_254(
+    operator_shr_255(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33462,11 +34088,11 @@ pub fn engine_375(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33478,7 +34104,7 @@ pub fn engine_375(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_251(
+                    operator_eq_252(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33486,11 +34112,11 @@ pub fn engine_375(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_252 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_253 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_229: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_229,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_229.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_230: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_230,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_230.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33500,14 +34126,14 @@ pub fn engine_375(mut name: Ptr<i8>) {
         std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_::seed_8 ( LvalueRef::bind(b .as_pointer() ) , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_linear_congruential_engine_unsigned_long__16807__0__2147483647___31__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_251(
+                            operator_eq_252(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33520,15 +34146,15 @@ pub fn engine_375(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_376(mut name: Ptr<i8>) {
+pub fn engine_377(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_231: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_230: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_232: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_231: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_230 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_231 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_231 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_232 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33544,11 +34170,11 @@ pub fn engine_376(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_257(
+    operator_shl_258(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_258(
+    operator_shr_259(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33557,11 +34183,11 @@ pub fn engine_376(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33573,7 +34199,7 @@ pub fn engine_376(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_255(
+                    operator_eq_256(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33581,11 +34207,11 @@ pub fn engine_376(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_256 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_257 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_232: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_232,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_232.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_233: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_233,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_233.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33595,14 +34221,14 @@ pub fn engine_376(mut name: Ptr<i8>) {
         std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_::seed_8 ( LvalueRef::bind(b .as_pointer() ) , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_10 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___12__unsigned_int_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_255(
+                            operator_eq_256(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33615,15 +34241,15 @@ pub fn engine_376(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn engine_377(mut name: Ptr<i8>) {
+pub fn engine_378(mut name: Ptr<i8>) {
     object!(seq, std_seed_seq, |seq| {
-        temporary!(__tmp_234: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_233: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_235: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_234: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_seed_seq::constructor_2_1(
             seq.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_233 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_234 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
+                __tmp_234 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_235 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,]))))
                         .decay(),
                     3
                 )))
@@ -33639,11 +34265,11 @@ pub fn engine_377(mut name: Ptr<i8>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_261(
+    operator_shl_262(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(a.as_pointer()),
     );
-    operator_shr_262(
+    operator_shr_263(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -33652,11 +34278,11 @@ pub fn engine_377(mut name: Ptr<i8>) {
             std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                 LvalueRef::bind(
                     ({
-                        operator_shl_149(
+                        operator_shl_150(
                             LvalueRef::bind(
                                 ({
-                                    operator_shl_150(
-                                        LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                                    operator_shl_151(
+                                        LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                                         (name).clone(),
                                     )
                                 })
@@ -33668,7 +34294,7 @@ pub fn engine_377(mut name: Ptr<i8>) {
                     .as_pointer(),
                 ),
                 {
-                    operator_eq_259(
+                    operator_eq_260(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
@@ -33676,11 +34302,11 @@ pub fn engine_377(mut name: Ptr<i8>) {
             )
         })
         .as_pointer();
-        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_260 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
+        let __chain1 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_261 ( LvalueRef ::bind ( a .as_pointer() ) , LvalueRef ::bind ( b .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        let __chain2 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (__chain1 ).clone() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ;
         {
-            temporary!(__tmp_235: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_235,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_235.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
+            temporary!(__tmp_236: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((__chain2 ).clone()) , {   (  ( *temporary!(__tmp_236,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_236.as_pointer() , ) }   ) .upgrade().deref()  ).len() - 1  ) as u64    } , ) }   ).as_pointer() ) ,   '\n' as i8   , )
         };
     }
     ({
@@ -33690,14 +34316,14 @@ pub fn engine_377(mut name: Ptr<i8>) {
         std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_::seed_8 ( LvalueRef::bind(b .as_pointer() ) , )
     };
     {
-        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
-        operator_shl_149(
+        let __chain0 : Ptr< std_basic_ostream_char__std_char_traits_char__ > = (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(a .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_independent_bits_engine_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___64__unsigned_long_ :: operator_call ( LvalueRef::bind(b .as_pointer() ) , ) }   , ) }   ).as_pointer() ;
+        operator_shl_150(
             LvalueRef::bind(
                 ({
                     std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                         LvalueRef::bind((__chain0).clone()),
                         {
-                            operator_eq_259(
+                            operator_eq_260(
                                 LvalueRef::bind(a.as_pointer()),
                                 LvalueRef::bind(b.as_pointer()),
                             )
@@ -33710,7 +34336,7 @@ pub fn engine_377(mut name: Ptr<i8>) {
         );
     }
 }
-pub fn dist_378(d: std_uniform_int_distribution_int_) {
+pub fn dist_379(d: std_uniform_int_distribution_int_) {
     let d: Value<std_uniform_int_distribution_int_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_uniform_int_distribution_int_::constructor_1());
@@ -33719,38 +34345,38 @@ pub fn dist_378(d: std_uniform_int_distribution_int_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_363(
+    operator_shl_364(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_364(
+    operator_shr_365(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_236: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_236,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_236.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_236.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_159 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_237: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_237,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_237.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_237.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_160 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_237: Value<std_uniform_int_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_238: Value<std_uniform_int_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_161 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_237 = Rc::new(RefCell::new(  { std_uniform_int_distribution_int_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_238 = Rc::new(RefCell::new(  { std_uniform_int_distribution_int_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_160 ( LvalueRef ::bind ( __tmp_237.as_pointer() ) , LvalueRef ::bind ( __tmp_238.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_239: Value<std_uniform_int_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_162 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_238 = Rc::new(RefCell::new(  { std_uniform_int_distribution_int_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_239 = Rc::new(RefCell::new(  { std_uniform_int_distribution_int_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_161 ( LvalueRef ::bind ( __tmp_238.as_pointer() ) , LvalueRef ::bind ( __tmp_239.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_uniform_int_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_uniform_int_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_uniform_int_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_uniform_int_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_uniform_int_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_379(d: std_uniform_real_distribution_double_) {
+pub fn dist_380(d: std_uniform_real_distribution_double_) {
     let d: Value<std_uniform_real_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_uniform_real_distribution_double_::constructor_1());
@@ -33759,38 +34385,38 @@ pub fn dist_379(d: std_uniform_real_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_270(
+    operator_shl_271(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_271(
+    operator_shr_272(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_239: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_239,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_239.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_239.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_267 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_240: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_240,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_240.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_240.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_268 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_240: Value<std_uniform_real_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_241: Value<std_uniform_real_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_269 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_240 = Rc::new(RefCell::new(  { std_uniform_real_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_241 = Rc::new(RefCell::new(  { std_uniform_real_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_268 ( LvalueRef ::bind ( __tmp_240.as_pointer() ) , LvalueRef ::bind ( __tmp_241.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_242: Value<std_uniform_real_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_270 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_241 = Rc::new(RefCell::new(  { std_uniform_real_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_242 = Rc::new(RefCell::new(  { std_uniform_real_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_269 ( LvalueRef ::bind ( __tmp_241.as_pointer() ) , LvalueRef ::bind ( __tmp_242.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_uniform_real_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_uniform_real_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_uniform_real_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_uniform_real_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_uniform_real_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_uniform_real_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_380(d: std_bernoulli_distribution) {
+pub fn dist_381(d: std_bernoulli_distribution) {
     let d: Value<std_bernoulli_distribution> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     let e: Value<std_bernoulli_distribution> =
@@ -33800,38 +34426,38 @@ pub fn dist_380(d: std_bernoulli_distribution) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_275(
+    operator_shl_276(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_276(
+    operator_shr_277(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_242: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_242,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_242.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_242.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_272 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_243: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_243,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_243.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_243.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_273 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_243: Value<std_bernoulli_distribution_param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_244: Value<std_bernoulli_distribution_param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_274 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_243 = Rc::new(RefCell::new(  { std_bernoulli_distribution::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_244 = Rc::new(RefCell::new(  { std_bernoulli_distribution::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_273 ( LvalueRef ::bind ( __tmp_243.as_pointer() ) , LvalueRef ::bind ( __tmp_244.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_245: Value<std_bernoulli_distribution_param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_275 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_244 = Rc::new(RefCell::new(  { std_bernoulli_distribution::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_245 = Rc::new(RefCell::new(  { std_bernoulli_distribution::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_274 ( LvalueRef ::bind ( __tmp_244.as_pointer() ) , LvalueRef ::bind ( __tmp_245.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_bernoulli_distribution :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_bernoulli_distribution :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_bernoulli_distribution::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_bernoulli_distribution::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_bernoulli_distribution::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_bernoulli_distribution::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_381(d: std_exponential_distribution_double_) {
+pub fn dist_382(d: std_exponential_distribution_double_) {
     let d: Value<std_exponential_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_exponential_distribution_double_::constructor_1());
@@ -33840,38 +34466,38 @@ pub fn dist_381(d: std_exponential_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_281(
+    operator_shl_282(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_282(
+    operator_shr_283(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_245: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_245,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_245.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_245.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_278 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_246: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_246,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_246.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_246.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_279 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_246: Value<std_exponential_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_247: Value<std_exponential_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_280 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_246 = Rc::new(RefCell::new(  { std_exponential_distribution_double_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_247 = Rc::new(RefCell::new(  { std_exponential_distribution_double_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_279 ( LvalueRef ::bind ( __tmp_246.as_pointer() ) , LvalueRef ::bind ( __tmp_247.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_248: Value<std_exponential_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_281 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_247 = Rc::new(RefCell::new(  { std_exponential_distribution_double_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_248 = Rc::new(RefCell::new(  { std_exponential_distribution_double_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_280 ( LvalueRef ::bind ( __tmp_247.as_pointer() ) , LvalueRef ::bind ( __tmp_248.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_exponential_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_exponential_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_exponential_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_exponential_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_exponential_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_exponential_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_382(d: std_normal_distribution_double_) {
+pub fn dist_383(d: std_normal_distribution_double_) {
     let d: Value<std_normal_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_normal_distribution_double_::constructor_1());
@@ -33880,38 +34506,38 @@ pub fn dist_382(d: std_normal_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_286(
+    operator_shl_287(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_287(
+    operator_shr_288(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_248: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_248,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_248.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_248.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_283 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_249: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_249,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_249.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_249.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_284 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_249: Value<std_normal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_250: Value<std_normal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_285 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_249 = Rc::new(RefCell::new(  { std_normal_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_250 = Rc::new(RefCell::new(  { std_normal_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_284 ( LvalueRef ::bind ( __tmp_249.as_pointer() ) , LvalueRef ::bind ( __tmp_250.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_251: Value<std_normal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_286 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_250 = Rc::new(RefCell::new(  { std_normal_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_251 = Rc::new(RefCell::new(  { std_normal_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_285 ( LvalueRef ::bind ( __tmp_250.as_pointer() ) , LvalueRef ::bind ( __tmp_251.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_normal_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_normal_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_383(d: std_normal_distribution_float_) {
+pub fn dist_384(d: std_normal_distribution_float_) {
     let d: Value<std_normal_distribution_float_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_normal_distribution_float_::constructor_1());
@@ -33920,38 +34546,38 @@ pub fn dist_383(d: std_normal_distribution_float_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_291(
+    operator_shl_292(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_292(
+    operator_shr_293(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_251: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_251,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_251.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_251.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_288 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_252: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_252,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_252.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_252.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_289 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_252: Value<std_normal_distribution_float__param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_253: Value<std_normal_distribution_float__param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_290 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_252 = Rc::new(RefCell::new(  { std_normal_distribution_float_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_253 = Rc::new(RefCell::new(  { std_normal_distribution_float_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_289 ( LvalueRef ::bind ( __tmp_252.as_pointer() ) , LvalueRef ::bind ( __tmp_253.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_254: Value<std_normal_distribution_float__param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_291 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_253 = Rc::new(RefCell::new(  { std_normal_distribution_float_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_254 = Rc::new(RefCell::new(  { std_normal_distribution_float_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_290 ( LvalueRef ::bind ( __tmp_253.as_pointer() ) , LvalueRef ::bind ( __tmp_254.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_15 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_15 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_float_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_15 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_15 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_float_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_normal_distribution_float_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_15 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_15 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_normal_distribution_float_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_normal_distribution_float_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_384(d: std_lognormal_distribution_double_) {
+pub fn dist_385(d: std_lognormal_distribution_double_) {
     let d: Value<std_lognormal_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_lognormal_distribution_double_::constructor_1());
@@ -33960,38 +34586,38 @@ pub fn dist_384(d: std_lognormal_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_296(
+    operator_shl_297(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_297(
+    operator_shr_298(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_254: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_254,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_254.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_254.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_293 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_255: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_255,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_255.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_255.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_294 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_255: Value<std_lognormal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_256: Value<std_lognormal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_295 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_255 = Rc::new(RefCell::new(  { std_lognormal_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_256 = Rc::new(RefCell::new(  { std_lognormal_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_294 ( LvalueRef ::bind ( __tmp_255.as_pointer() ) , LvalueRef ::bind ( __tmp_256.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_257: Value<std_lognormal_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_296 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_256 = Rc::new(RefCell::new(  { std_lognormal_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_257 = Rc::new(RefCell::new(  { std_lognormal_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_295 ( LvalueRef ::bind ( __tmp_256.as_pointer() ) , LvalueRef ::bind ( __tmp_257.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_lognormal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_lognormal_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_lognormal_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_lognormal_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_lognormal_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_lognormal_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_385(d: std_gamma_distribution_double_) {
+pub fn dist_386(d: std_gamma_distribution_double_) {
     let d: Value<std_gamma_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_gamma_distribution_double_::constructor_1());
@@ -34000,38 +34626,38 @@ pub fn dist_385(d: std_gamma_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_301(
+    operator_shl_302(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_302(
+    operator_shr_303(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_257: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_257,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_257.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_257.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_298 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_258: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_258,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_258.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_258.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_299 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_258: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_259: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_300 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_258 = Rc::new(RefCell::new(  { std_gamma_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_259 = Rc::new(RefCell::new(  { std_gamma_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_299 ( LvalueRef ::bind ( __tmp_258.as_pointer() ) , LvalueRef ::bind ( __tmp_259.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_260: Value<std_gamma_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_301 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_259 = Rc::new(RefCell::new(  { std_gamma_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_260 = Rc::new(RefCell::new(  { std_gamma_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_300 ( LvalueRef ::bind ( __tmp_259.as_pointer() ) , LvalueRef ::bind ( __tmp_260.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_gamma_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_gamma_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_gamma_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_gamma_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_gamma_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_gamma_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_386(d: std_chi_squared_distribution_double_) {
+pub fn dist_387(d: std_chi_squared_distribution_double_) {
     let d: Value<std_chi_squared_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_chi_squared_distribution_double_::constructor_1());
@@ -34040,38 +34666,38 @@ pub fn dist_386(d: std_chi_squared_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_306(
+    operator_shl_307(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_307(
+    operator_shr_308(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_260: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_260,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_260.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_260.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_303 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_261: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_261,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_261.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_261.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_304 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_261: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_262: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_305 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_261 = Rc::new(RefCell::new(  { std_chi_squared_distribution_double_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_262 = Rc::new(RefCell::new(  { std_chi_squared_distribution_double_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_304 ( LvalueRef ::bind ( __tmp_261.as_pointer() ) , LvalueRef ::bind ( __tmp_262.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_263: Value<std_chi_squared_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_306 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_262 = Rc::new(RefCell::new(  { std_chi_squared_distribution_double_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_263 = Rc::new(RefCell::new(  { std_chi_squared_distribution_double_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_305 ( LvalueRef ::bind ( __tmp_262.as_pointer() ) , LvalueRef ::bind ( __tmp_263.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_chi_squared_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_chi_squared_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_chi_squared_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_chi_squared_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_chi_squared_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_chi_squared_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_387(d: std_cauchy_distribution_double_) {
+pub fn dist_388(d: std_cauchy_distribution_double_) {
     let d: Value<std_cauchy_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_cauchy_distribution_double_::constructor_1());
@@ -34080,38 +34706,38 @@ pub fn dist_387(d: std_cauchy_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_311(
+    operator_shl_312(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_312(
+    operator_shr_313(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_263: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_263,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_263.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_263.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_308 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_264: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_264,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_264.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_264.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_309 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_264: Value<std_cauchy_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_265: Value<std_cauchy_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_310 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_264 = Rc::new(RefCell::new(  { std_cauchy_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_265 = Rc::new(RefCell::new(  { std_cauchy_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_309 ( LvalueRef ::bind ( __tmp_264.as_pointer() ) , LvalueRef ::bind ( __tmp_265.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_266: Value<std_cauchy_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_311 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_265 = Rc::new(RefCell::new(  { std_cauchy_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_266 = Rc::new(RefCell::new(  { std_cauchy_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_310 ( LvalueRef ::bind ( __tmp_265.as_pointer() ) , LvalueRef ::bind ( __tmp_266.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_cauchy_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_cauchy_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_cauchy_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_cauchy_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_cauchy_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_cauchy_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_388(d: std_fisher_f_distribution_double_) {
+pub fn dist_389(d: std_fisher_f_distribution_double_) {
     let d: Value<std_fisher_f_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_fisher_f_distribution_double_::constructor_1());
@@ -34120,38 +34746,38 @@ pub fn dist_388(d: std_fisher_f_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_316(
+    operator_shl_317(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_317(
+    operator_shr_318(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_266: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_266,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_266.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_266.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_313 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_267: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_267,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_267.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_267.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_314 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_267: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_268: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_315 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_267 = Rc::new(RefCell::new(  { std_fisher_f_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_268 = Rc::new(RefCell::new(  { std_fisher_f_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_314 ( LvalueRef ::bind ( __tmp_267.as_pointer() ) , LvalueRef ::bind ( __tmp_268.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_269: Value<std_fisher_f_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_316 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_268 = Rc::new(RefCell::new(  { std_fisher_f_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_269 = Rc::new(RefCell::new(  { std_fisher_f_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_315 ( LvalueRef ::bind ( __tmp_268.as_pointer() ) , LvalueRef ::bind ( __tmp_269.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_fisher_f_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_fisher_f_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_fisher_f_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_fisher_f_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_fisher_f_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_fisher_f_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_389(d: std_student_t_distribution_double_) {
+pub fn dist_390(d: std_student_t_distribution_double_) {
     let d: Value<std_student_t_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_student_t_distribution_double_::constructor_1());
@@ -34160,38 +34786,38 @@ pub fn dist_389(d: std_student_t_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_321(
+    operator_shl_322(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_322(
+    operator_shr_323(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_269: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_269,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_269.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_269.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_318 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_270: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_270,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_270.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_270.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_319 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_270: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_271: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_320 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_270 = Rc::new(RefCell::new(  { std_student_t_distribution_double_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_271 = Rc::new(RefCell::new(  { std_student_t_distribution_double_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_319 ( LvalueRef ::bind ( __tmp_270.as_pointer() ) , LvalueRef ::bind ( __tmp_271.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_272: Value<std_student_t_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_321 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_271 = Rc::new(RefCell::new(  { std_student_t_distribution_double_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_272 = Rc::new(RefCell::new(  { std_student_t_distribution_double_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_320 ( LvalueRef ::bind ( __tmp_271.as_pointer() ) , LvalueRef ::bind ( __tmp_272.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_student_t_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_student_t_distribution_double_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_student_t_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_student_t_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_student_t_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_student_t_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_390(d: std_weibull_distribution_double_) {
+pub fn dist_391(d: std_weibull_distribution_double_) {
     let d: Value<std_weibull_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_weibull_distribution_double_::constructor_1());
@@ -34200,38 +34826,38 @@ pub fn dist_390(d: std_weibull_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_326(
+    operator_shl_327(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_327(
+    operator_shr_328(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_272: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_272,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_272.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_272.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_323 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_273: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_273,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_273.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_273.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_324 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_273: Value<std_weibull_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_274: Value<std_weibull_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_325 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_273 = Rc::new(RefCell::new(  { std_weibull_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_274 = Rc::new(RefCell::new(  { std_weibull_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_324 ( LvalueRef ::bind ( __tmp_273.as_pointer() ) , LvalueRef ::bind ( __tmp_274.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_275: Value<std_weibull_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_326 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_274 = Rc::new(RefCell::new(  { std_weibull_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_275 = Rc::new(RefCell::new(  { std_weibull_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_325 ( LvalueRef ::bind ( __tmp_274.as_pointer() ) , LvalueRef ::bind ( __tmp_275.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_weibull_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_weibull_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_weibull_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_weibull_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_weibull_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_weibull_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_391(d: std_extreme_value_distribution_double_) {
+pub fn dist_392(d: std_extreme_value_distribution_double_) {
     let d: Value<std_extreme_value_distribution_double_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_extreme_value_distribution_double_::constructor_1());
@@ -34240,38 +34866,38 @@ pub fn dist_391(d: std_extreme_value_distribution_double_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_331(
+    operator_shl_332(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_332(
+    operator_shr_333(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_275: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_275,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_275.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_275.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_328 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_276: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_276,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_276.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_276.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_329 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_276: Value<std_extreme_value_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_277: Value<std_extreme_value_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_330 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_276 = Rc::new(RefCell::new(  { std_extreme_value_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_277 = Rc::new(RefCell::new(  { std_extreme_value_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_329 ( LvalueRef ::bind ( __tmp_276.as_pointer() ) , LvalueRef ::bind ( __tmp_277.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_278: Value<std_extreme_value_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_331 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_277 = Rc::new(RefCell::new(  { std_extreme_value_distribution_double_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_278 = Rc::new(RefCell::new(  { std_extreme_value_distribution_double_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_330 ( LvalueRef ::bind ( __tmp_277.as_pointer() ) , LvalueRef ::bind ( __tmp_278.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_extreme_value_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_extreme_value_distribution_double_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_extreme_value_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_extreme_value_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_extreme_value_distribution_double_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_extreme_value_distribution_double_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_392(d: std_geometric_distribution_int_) {
+pub fn dist_393(d: std_geometric_distribution_int_) {
     let d: Value<std_geometric_distribution_int_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_geometric_distribution_int_::constructor_1());
@@ -34280,38 +34906,38 @@ pub fn dist_392(d: std_geometric_distribution_int_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_336(
+    operator_shl_337(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_337(
+    operator_shr_338(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_278: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_278,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_278.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_278.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_333 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_279: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_279,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_279.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_279.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_334 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_279: Value<std_geometric_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_280: Value<std_geometric_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_335 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_279 = Rc::new(RefCell::new(  { std_geometric_distribution_int_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_280 = Rc::new(RefCell::new(  { std_geometric_distribution_int_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_334 ( LvalueRef ::bind ( __tmp_279.as_pointer() ) , LvalueRef ::bind ( __tmp_280.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_281: Value<std_geometric_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_336 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_280 = Rc::new(RefCell::new(  { std_geometric_distribution_int_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_281 = Rc::new(RefCell::new(  { std_geometric_distribution_int_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_335 ( LvalueRef ::bind ( __tmp_280.as_pointer() ) , LvalueRef ::bind ( __tmp_281.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_geometric_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_geometric_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_geometric_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_geometric_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_geometric_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_geometric_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_393(d: std_poisson_distribution_int_) {
+pub fn dist_394(d: std_poisson_distribution_int_) {
     let d: Value<std_poisson_distribution_int_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_poisson_distribution_int_::constructor_1());
@@ -34320,38 +34946,38 @@ pub fn dist_393(d: std_poisson_distribution_int_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_341(
+    operator_shl_342(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_342(
+    operator_shr_343(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_281: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_281,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_281.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_281.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_338 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_282: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_282,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_282.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_282.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_339 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_282: Value<std_poisson_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_283: Value<std_poisson_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_340 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_282 = Rc::new(RefCell::new(  { std_poisson_distribution_int_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_283 = Rc::new(RefCell::new(  { std_poisson_distribution_int_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_339 ( LvalueRef ::bind ( __tmp_282.as_pointer() ) , LvalueRef ::bind ( __tmp_283.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_284: Value<std_poisson_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_341 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_283 = Rc::new(RefCell::new(  { std_poisson_distribution_int_::param_6 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_284 = Rc::new(RefCell::new(  { std_poisson_distribution_int_::param_6 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_340 ( LvalueRef ::bind ( __tmp_283.as_pointer() ) , LvalueRef ::bind ( __tmp_284.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_poisson_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_poisson_distribution_int_ :: operator_call_10_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_poisson_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_poisson_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_poisson_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_poisson_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_394(d: std_negative_binomial_distribution_int_) {
+pub fn dist_395(d: std_negative_binomial_distribution_int_) {
     let d: Value<std_negative_binomial_distribution_int_> = Rc::new(RefCell::new(d));
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_negative_binomial_distribution_int_::constructor_1());
@@ -34360,38 +34986,38 @@ pub fn dist_394(d: std_negative_binomial_distribution_int_) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_346(
+    operator_shl_347(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind(d.as_pointer()),
     );
-    operator_shr_347(
+    operator_shr_348(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
         let __chain0: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_284: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_284,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_284.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_284.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_343 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_285: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_285,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_285.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_285.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_344 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
         let __chain1: Ptr<std_basic_ostream_char__std_char_traits_char__> = {
-            temporary!(__tmp_285: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_286: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_345 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_285 = Rc::new(RefCell::new(  { std_negative_binomial_distribution_int_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_286 = Rc::new(RefCell::new(  { std_negative_binomial_distribution_int_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_344 ( LvalueRef ::bind ( __tmp_285.as_pointer() ) , LvalueRef ::bind ( __tmp_286.as_pointer() ) , ) }     , ) }   ).as_pointer()
+            temporary!(__tmp_287: Value<std_negative_binomial_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((__chain0 ).clone()) ,     { operator_ne_346 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_286 = Rc::new(RefCell::new(  { std_negative_binomial_distribution_int_::param_7 ( LvalueRef::bind(d .as_pointer() ) , ) }   ))); temporary!(__tmp_287 = Rc::new(RefCell::new(  { std_negative_binomial_distribution_int_::param_7 ( LvalueRef::bind(e .as_pointer() ) , ) }   ))); operator_eq_345 ( LvalueRef ::bind ( __tmp_286.as_pointer() ) , LvalueRef ::bind ( __tmp_287.as_pointer() ) , ) }     , ) }   ).as_pointer()
         };
-        operator_shl_149(LvalueRef::bind((__chain1).clone()), ' ' as i8);
+        operator_shl_150(LvalueRef::bind((__chain1).clone()), ' ' as i8);
     }
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_negative_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_negative_binomial_distribution_int_ :: operator_call_11_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind(d .as_pointer() ) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_negative_binomial_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_negative_binomial_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_negative_binomial_distribution_int_::min ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_negative_binomial_distribution_int_::max ( LvalueRef::bind(d .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_395(d: ParameterObject<std_discrete_distribution_int_>) {
+pub fn dist_396(d: ParameterObject<std_discrete_distribution_int_>) {
     let d = d.as_pointer();
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(e, std_discrete_distribution_int_::constructor_1());
@@ -34400,32 +35026,32 @@ pub fn dist_395(d: ParameterObject<std_discrete_distribution_int_>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_351(
+    operator_shl_352(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind((d).clone()),
     );
-    operator_shr_352(
+    operator_shr_353(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
-        temporary!(__tmp_287: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_288: Value<std_discrete_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_288: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_289: Value<std_discrete_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_287,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_287.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_287.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_348 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,     { operator_ne_350 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_288,   { std_discrete_distribution_int_::param_8 ( LvalueRef::bind((d ).clone()) , __tmp_288.as_pointer() , ) }   ); temporary!(__tmp_289,   { std_discrete_distribution_int_::param_8 ( LvalueRef::bind(e .as_pointer() ) , __tmp_289.as_pointer() , ) }   ); operator_eq_349 ( LvalueRef ::bind ( __tmp_288.as_pointer() ) , LvalueRef ::bind ( __tmp_289.as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , )
+        temporary!(__tmp_290: Value<std_discrete_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_288,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_288.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_288.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_349 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,     { operator_ne_351 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_289,   { std_discrete_distribution_int_::param_8 ( LvalueRef::bind((d ).clone()) , __tmp_289.as_pointer() , ) }   ); temporary!(__tmp_290,   { std_discrete_distribution_int_::param_8 ( LvalueRef::bind(e .as_pointer() ) , __tmp_290.as_pointer() , ) }   ); operator_eq_350 ( LvalueRef ::bind ( __tmp_289.as_pointer() ) , LvalueRef ::bind ( __tmp_290.as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , )
     };
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_discrete_distribution_int_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_discrete_distribution_int_ :: operator_call_12_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_discrete_distribution_int_::min ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discrete_distribution_int_::max ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_discrete_distribution_int_::min ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_discrete_distribution_int_::max ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_396(d: ParameterObject<std_piecewise_constant_distribution_double_>) {
+pub fn dist_397(d: ParameterObject<std_piecewise_constant_distribution_double_>) {
     let d = d.as_pointer();
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(
@@ -34437,32 +35063,32 @@ pub fn dist_396(d: ParameterObject<std_piecewise_constant_distribution_double_>)
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_356(
+    operator_shl_357(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind((d).clone()),
     );
-    operator_shr_357(
+    operator_shr_358(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
-        temporary!(__tmp_290: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_291: Value<std_piecewise_constant_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_291: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_292: Value<std_piecewise_constant_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_290,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_290.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_290.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_353 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,     { operator_ne_355 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_291,   { std_piecewise_constant_distribution_double_::param_9 ( LvalueRef::bind((d ).clone()) , __tmp_291.as_pointer() , ) }   ); temporary!(__tmp_292,   { std_piecewise_constant_distribution_double_::param_9 ( LvalueRef::bind(e .as_pointer() ) , __tmp_292.as_pointer() , ) }   ); operator_eq_354 ( LvalueRef ::bind ( __tmp_291.as_pointer() ) , LvalueRef ::bind ( __tmp_292.as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , )
+        temporary!(__tmp_293: Value<std_piecewise_constant_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_291,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_291.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_291.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_354 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,     { operator_ne_356 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_292,   { std_piecewise_constant_distribution_double_::param_9 ( LvalueRef::bind((d ).clone()) , __tmp_292.as_pointer() , ) }   ); temporary!(__tmp_293,   { std_piecewise_constant_distribution_double_::param_9 ( LvalueRef::bind(e .as_pointer() ) , __tmp_293.as_pointer() , ) }   ); operator_eq_355 ( LvalueRef ::bind ( __tmp_292.as_pointer() ) , LvalueRef ::bind ( __tmp_293.as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , )
     };
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_piecewise_constant_distribution_double_ :: operator_call_13_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_piecewise_constant_distribution_double_ :: operator_call_13_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_piecewise_constant_distribution_double_::min ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_piecewise_constant_distribution_double_::max ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_piecewise_constant_distribution_double_::min ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_piecewise_constant_distribution_double_::max ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
-pub fn dist_397(d: ParameterObject<std_piecewise_linear_distribution_double_>) {
+pub fn dist_398(d: ParameterObject<std_piecewise_linear_distribution_double_>) {
     let d = d.as_pointer();
     object!(g, std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_::constructor_1());
     object!(
@@ -34474,30 +35100,30 @@ pub fn dist_397(d: ParameterObject<std_piecewise_linear_distribution_double_>) {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_1()
     );
-    operator_shl_361(
+    operator_shl_362(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base_1)),
         LvalueRef::bind((d).clone()),
     );
-    operator_shr_362(
+    operator_shr_363(
         LvalueRef::bind(field_ptr!(field_ptr!(s.as_pointer(), __base), __base)),
         LvalueRef::bind(e.as_pointer()),
     );
     {
-        temporary!(__tmp_293: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_294: Value<std_piecewise_linear_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_294: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_295: Value<std_piecewise_linear_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { temporary!(__tmp_293,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_293.as_pointer() , ) }   ); operator_shl_152 ( LvalueRef ::bind ( cout_155.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_293.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_358 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,     { operator_ne_360 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_294,   { std_piecewise_linear_distribution_double_::param_9 ( LvalueRef::bind((d ).clone()) , __tmp_294.as_pointer() , ) }   ); temporary!(__tmp_295,   { std_piecewise_linear_distribution_double_::param_9 ( LvalueRef::bind(e .as_pointer() ) , __tmp_295.as_pointer() , ) }   ); operator_eq_359 ( LvalueRef ::bind ( __tmp_294.as_pointer() ) , LvalueRef ::bind ( __tmp_295.as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , )
+        temporary!(__tmp_296: Value<std_piecewise_linear_distribution___param_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { temporary!(__tmp_294,   { std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::str_12 ( LvalueRef::bind(s .as_pointer() ) , __tmp_294.as_pointer() , ) }   ); operator_shl_153 ( LvalueRef ::bind ( cout_156.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( __tmp_294.as_pointer() ) , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { operator_eq_359 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,     { operator_ne_361 ( LvalueRef ::bind ( (d ).clone() ) , LvalueRef ::bind ( e .as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,     { temporary!(__tmp_295,   { std_piecewise_linear_distribution_double_::param_9 ( LvalueRef::bind((d ).clone()) , __tmp_295.as_pointer() , ) }   ); temporary!(__tmp_296,   { std_piecewise_linear_distribution_double_::param_9 ( LvalueRef::bind(e .as_pointer() ) , __tmp_296.as_pointer() , ) }   ); operator_eq_360 ( LvalueRef ::bind ( __tmp_295.as_pointer() ) , LvalueRef ::bind ( __tmp_296.as_pointer() ) , ) }     , ) }   ).as_pointer() ) ,   ' ' as i8   , )
     };
     {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
-                operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_piecewise_linear_distribution_double_ :: operator_call_13_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
+                operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_piecewise_linear_distribution_double_ :: operator_call_13_class_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253_ ( LvalueRef::bind((d ).clone()) , LvalueRef ::bind ( g .as_pointer() ) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) ;
             }
             i.prefix_inc();
         }
     }
-    operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_149 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_155.with(|v| v.as_pointer()) ) ,   { std_piecewise_linear_distribution_double_::min ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_piecewise_linear_distribution_double_::max ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
+    operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind((  { operator_shl_150 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_16 ( LvalueRef::bind(cout_156.with(|v| v.as_pointer()) ) ,   { std_piecewise_linear_distribution_double_::min ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   ' ' as i8   , ) }   ).as_pointer() ) ,   { std_piecewise_linear_distribution_double_::max ( LvalueRef::bind((d ).clone()) , ) }   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -34505,37 +35131,37 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        engine_368(Ptr::<i8>::from_string_literal(b"minstd"))
+        engine_369(Ptr::<i8>::from_string_literal(b"minstd"))
     };
     {
-        engine_369(Ptr::<i8>::from_string_literal(b"mt"))
+        engine_370(Ptr::<i8>::from_string_literal(b"mt"))
     };
     {
-        engine_370(Ptr::<i8>::from_string_literal(b"mt64"))
+        engine_371(Ptr::<i8>::from_string_literal(b"mt64"))
     };
     {
-        engine_371(Ptr::<i8>::from_string_literal(b"r24"))
+        engine_372(Ptr::<i8>::from_string_literal(b"r24"))
     };
     {
-        engine_372(Ptr::<i8>::from_string_literal(b"r48"))
+        engine_373(Ptr::<i8>::from_string_literal(b"r48"))
     };
     {
-        engine_373(Ptr::<i8>::from_string_literal(b"knuth"))
+        engine_374(Ptr::<i8>::from_string_literal(b"knuth"))
     };
     {
-        engine_374(Ptr::<i8>::from_string_literal(b"r48b"))
+        engine_375(Ptr::<i8>::from_string_literal(b"r48b"))
     };
     {
-        engine_375(Ptr::<i8>::from_string_literal(b"bits31"))
+        engine_376(Ptr::<i8>::from_string_literal(b"bits31"))
     };
     {
-        engine_376(Ptr::<i8>::from_string_literal(b"bits12"))
+        engine_377(Ptr::<i8>::from_string_literal(b"bits12"))
     };
     {
-        engine_377(Ptr::<i8>::from_string_literal(b"bits64"))
+        engine_378(Ptr::<i8>::from_string_literal(b"bits64"))
     };
     {
-        dist_378({
+        dist_379({
             let __v: Value<std_uniform_int_distribution_int_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_uniform_int_distribution_int_::constructor_2(__v.as_pointer(), 3, 9);
@@ -34543,7 +35169,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_379({
+        dist_380({
             let __v: Value<std_uniform_real_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_uniform_real_distribution_double_::constructor_2(__v.as_pointer(), 1_f64, 2_f64);
@@ -34551,7 +35177,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_380({
+        dist_381({
             let __v: Value<std_bernoulli_distribution> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_bernoulli_distribution::constructor_2(__v.as_pointer(), 0.3_f64);
@@ -34559,7 +35185,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_381({
+        dist_382({
             let __v: Value<std_exponential_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_exponential_distribution_double_::constructor_2(__v.as_pointer(), 2_f64);
@@ -34567,7 +35193,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_382({
+        dist_383({
             let __v: Value<std_normal_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_normal_distribution_double_::constructor_2(__v.as_pointer(), 1_f64, 3_f64);
@@ -34575,7 +35201,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_383({
+        dist_384({
             let __v: Value<std_normal_distribution_float_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_normal_distribution_float_::constructor_2(__v.as_pointer(), 1_f32, 3_f32);
@@ -34583,7 +35209,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_384({
+        dist_385({
             let __v: Value<std_lognormal_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_lognormal_distribution_double_::constructor_2(__v.as_pointer(), 0.5_f64, 0.25_f64);
@@ -34591,7 +35217,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_385({
+        dist_386({
             let __v: Value<std_gamma_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_gamma_distribution_double_::constructor_2(__v.as_pointer(), 2_f64, 3_f64);
@@ -34599,7 +35225,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_386({
+        dist_387({
             let __v: Value<std_chi_squared_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_chi_squared_distribution_double_::constructor_2(__v.as_pointer(), 4_f64);
@@ -34607,7 +35233,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_387({
+        dist_388({
             let __v: Value<std_cauchy_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_cauchy_distribution_double_::constructor_2(__v.as_pointer(), 1_f64, 2_f64);
@@ -34615,7 +35241,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_388({
+        dist_389({
             let __v: Value<std_fisher_f_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_fisher_f_distribution_double_::constructor_2(__v.as_pointer(), 3_f64, 4_f64);
@@ -34623,7 +35249,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_389({
+        dist_390({
             let __v: Value<std_student_t_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_student_t_distribution_double_::constructor_2(__v.as_pointer(), 5_f64);
@@ -34631,7 +35257,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_390({
+        dist_391({
             let __v: Value<std_weibull_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_weibull_distribution_double_::constructor_2(__v.as_pointer(), 1_f64, 2_f64);
@@ -34639,7 +35265,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_391({
+        dist_392({
             let __v: Value<std_extreme_value_distribution_double_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_extreme_value_distribution_double_::constructor_2(__v.as_pointer(), 1_f64, 2_f64);
@@ -34647,7 +35273,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_392({
+        dist_393({
             let __v: Value<std_geometric_distribution_int_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_geometric_distribution_int_::constructor_2(__v.as_pointer(), 0.25_f64);
@@ -34655,7 +35281,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_393({
+        dist_394({
             let __v: Value<std_poisson_distribution_int_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_poisson_distribution_int_::constructor_2(__v.as_pointer(), 20_f64);
@@ -34663,7 +35289,7 @@ fn main_0() -> i32 {
         })
     };
     {
-        dist_394({
+        dist_395({
             let __v: Value<std_negative_binomial_distribution_int_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_negative_binomial_distribution_int_::constructor_2(__v.as_pointer(), 3, 0.5_f64);
@@ -34671,18 +35297,18 @@ fn main_0() -> i32 {
         })
     };
     {
-        temporary!(__tmp_298: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_297: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_296: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_299: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_298: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_297: Value<std_discrete_distribution_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_296,
+                __tmp_297,
                 std_discrete_distribution_int_::constructor_3(
-                    __tmp_296.as_pointer(),
+                    __tmp_297.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_297 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        __tmp_298 = Rc::new(RefCell::new(CxxInitializerList::new(
                             temporary!(
-                                __tmp_298 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                __tmp_299 = Rc::new(RefCell::new(Box::<[_]>::from([
                                     1_f64, 2_f64, 3_f64, 4_f64,
                                 ])))
                             )
@@ -34692,7 +35318,7 @@ fn main_0() -> i32 {
                     ))
                 )
             );
-            dist_395(ParameterObject::bind(__tmp_296.as_pointer()))
+            dist_396(ParameterObject::bind(__tmp_297.as_pointer()))
         }
     };
     let b: Value<Box<[f64]>> =
@@ -34700,33 +35326,33 @@ fn main_0() -> i32 {
     let w: Value<Box<[f64]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([1_f64, 2_f64, 3_f64, 2_f64])));
     {
-        temporary!(__tmp_299: Value<std_piecewise_constant_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_300: Value<std_piecewise_constant_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_299,
+                __tmp_300,
                 std_piecewise_constant_distribution_double_::constructor_2_1(
-                    __tmp_299.as_pointer(),
+                    __tmp_300.as_pointer(),
                     b.decay(),
                     b.decay().offset((4) as isize),
                     w.decay()
                 )
             );
-            dist_396(ParameterObject::bind(__tmp_299.as_pointer()))
+            dist_397(ParameterObject::bind(__tmp_300.as_pointer()))
         }
     };
     {
-        temporary!(__tmp_302: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_301: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_300: Value<std_piecewise_constant_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_303: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_302: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_301: Value<std_piecewise_constant_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_300,
+                __tmp_301,
                 std_piecewise_constant_distribution_double_::constructor_3_2(
-                    __tmp_300.as_pointer(),
+                    __tmp_301.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_301 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        __tmp_302 = Rc::new(RefCell::new(CxxInitializerList::new(
                             temporary!(
-                                __tmp_302 =
+                                __tmp_303 =
                                     Rc::new(RefCell::new(Box::<[_]>::from([1_f64, 2_f64, 5_f64,])))
                             )
                             .decay(),
@@ -34740,16 +35366,16 @@ fn main_0() -> i32 {
                     })
                 )
             );
-            dist_396(ParameterObject::bind(__tmp_300.as_pointer()))
+            dist_397(ParameterObject::bind(__tmp_301.as_pointer()))
         }
     };
     {
-        temporary!(__tmp_303: Value<std_piecewise_constant_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_304: Value<std_piecewise_constant_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_303,
+                __tmp_304,
                 std_piecewise_constant_distribution_double_::constructor_4_3(
-                    __tmp_303.as_pointer(),
+                    __tmp_304.as_pointer(),
                     4_usize,
                     0_f64,
                     8_f64,
@@ -34760,37 +35386,37 @@ fn main_0() -> i32 {
                     })
                 )
             );
-            dist_396(ParameterObject::bind(__tmp_303.as_pointer()))
+            dist_397(ParameterObject::bind(__tmp_304.as_pointer()))
         }
     };
     {
-        temporary!(__tmp_304: Value<std_piecewise_linear_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_305: Value<std_piecewise_linear_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_304,
+                __tmp_305,
                 std_piecewise_linear_distribution_double_::constructor_2_1(
-                    __tmp_304.as_pointer(),
+                    __tmp_305.as_pointer(),
                     b.decay(),
                     b.decay().offset((4) as isize),
                     w.decay()
                 )
             );
-            dist_397(ParameterObject::bind(__tmp_304.as_pointer()))
+            dist_398(ParameterObject::bind(__tmp_305.as_pointer()))
         }
     };
     {
-        temporary!(__tmp_307: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_306: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_305: Value<std_piecewise_linear_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_308: Value<Box<[ f64 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_307: Value<CxxInitializerList<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_306: Value<std_piecewise_linear_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_305,
+                __tmp_306,
                 std_piecewise_linear_distribution_double_::constructor_3_2(
-                    __tmp_305.as_pointer(),
+                    __tmp_306.as_pointer(),
                     ParameterObject::bind(temporary!(
-                        __tmp_306 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        __tmp_307 = Rc::new(RefCell::new(CxxInitializerList::new(
                             temporary!(
-                                __tmp_307 =
+                                __tmp_308 =
                                     Rc::new(RefCell::new(Box::<[_]>::from([1_f64, 2_f64, 5_f64,])))
                             )
                             .decay(),
@@ -34804,17 +35430,7 @@ fn main_0() -> i32 {
                     })
                 )
             );
-            dist_397(ParameterObject::bind(__tmp_305.as_pointer()))
-        }
-    };
-    {
-        temporary!(__tmp_308: Value<std_piecewise_linear_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_308,
-                std_piecewise_linear_distribution_double_::constructor_1(__tmp_308.as_pointer())
-            );
-            dist_397(ParameterObject::bind(__tmp_308.as_pointer()))
+            dist_398(ParameterObject::bind(__tmp_306.as_pointer()))
         }
     };
     {
@@ -34822,8 +35438,18 @@ fn main_0() -> i32 {
         {
             temporary!(
                 __tmp_309,
+                std_piecewise_linear_distribution_double_::constructor_1(__tmp_309.as_pointer())
+            );
+            dist_398(ParameterObject::bind(__tmp_309.as_pointer()))
+        }
+    };
+    {
+        temporary!(__tmp_310: Value<std_piecewise_linear_distribution_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(
+                __tmp_310,
                 std_piecewise_linear_distribution_double_::constructor_4_3(
-                    __tmp_309.as_pointer(),
+                    __tmp_310.as_pointer(),
                     4_usize,
                     0_f64,
                     8_f64,
@@ -34834,7 +35460,7 @@ fn main_0() -> i32 {
                     })
                 )
             );
-            dist_397(ParameterObject::bind(__tmp_309.as_pointer()))
+            dist_398(ParameterObject::bind(__tmp_310.as_pointer()))
         }
     };
     object!(ws, std_basic_stringstream_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1());
@@ -34846,21 +35472,21 @@ fn main_0() -> i32 {
         wq,
         std_linear_congruential_engine_unsigned_long__48271__0__2147483647_::constructor_1()
     );
-    operator_shl_175(
+    operator_shl_176(
         LvalueRef::bind(field_ptr!(field_ptr!(ws.as_pointer(), __base), __base_1)),
         LvalueRef::bind(wr.as_pointer()),
     );
-    operator_shr_177(
+    operator_shr_178(
         LvalueRef::bind(field_ptr!(field_ptr!(ws.as_pointer(), __base), __base)),
         LvalueRef::bind(wq.as_pointer()),
     );
-    operator_shl_149(
+    operator_shl_150(
         LvalueRef::bind(
             ({
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
-                    LvalueRef::bind(cout_155.with(|v| v.as_pointer())),
+                    LvalueRef::bind(cout_156.with(|v| v.as_pointer())),
                     {
-                        operator_eq_173(
+                        operator_eq_174(
                             LvalueRef::bind(wr.as_pointer()),
                             LvalueRef::bind(wq.as_pointer()),
                         )
@@ -34873,7 +35499,7 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn basic_string_construct_141(
+pub fn basic_string_construct_142(
     __return: Ptr<Vec<i8>>,
     first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
     last: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
@@ -34896,12 +35522,12 @@ pub fn basic_string_construct_141(
     } {
         'for_body: {
             {
-                let mut __tmp_310 = {
+                let mut __tmp_311 = {
                     (  { std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).as_pointer().read()
                 };
                 string.with_mut(|__b0| {
                     (*__b0).pop();
-                    (*__b0).push(__tmp_310);
+                    (*__b0).push(__tmp_311);
                     (*__b0).push(0)
                 })
             };
@@ -34911,22 +35537,7 @@ pub fn basic_string_construct_141(
     __return.write((*string.borrow_mut()).take_chars());
     return;
 }
-pub fn basic_string_rbegin_142(
-    self_: LvalueRef<Vec<i8>>,
-) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ {
-    let self_ = self_.as_pointer();
-    {
-        temporary!(__tmp_311: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        return {
-            let __v: Value<
-                std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
-            > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_311 = Rc::new(RefCell::new(RandomAccessIterator::Vec((self_ .decay()).to_last()) )))) ) ;
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-    };
-}
-pub fn basic_string_rend_143(
+pub fn basic_string_rbegin_143(
     self_: LvalueRef<Vec<i8>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ {
     let self_ = self_.as_pointer();
@@ -34936,12 +35547,27 @@ pub fn basic_string_rend_143(
             let __v: Value<
                 std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
             > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_312 = Rc::new(RefCell::new(RandomAccessIterator::Vec( self_ .decay() ) )))) ) ;
+            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_312 = Rc::new(RefCell::new(RandomAccessIterator::Vec((self_ .decay()).to_last()) )))) ) ;
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     };
 }
-pub fn basic_string_insert_148(
+pub fn basic_string_rend_144(
+    self_: LvalueRef<Vec<i8>>,
+) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ {
+    let self_ = self_.as_pointer();
+    {
+        temporary!(__tmp_313: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        return {
+            let __v: Value<
+                std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
+            > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_313 = Rc::new(RefCell::new(RandomAccessIterator::Vec( self_ .decay() ) )))) ) ;
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+    };
+}
+pub fn basic_string_insert_149(
     __return: Ptr<RandomAccessIterator<i8>>,
     self_: LvalueRef<Vec<i8>>,
     position: ParameterObject<RandomAccessIterator<i8>>,
@@ -34950,40 +35576,40 @@ pub fn basic_string_insert_148(
     let position = position.as_pointer();
     let self_ = self_.as_pointer();
     let mut pos: usize = {
-        temporary!(__tmp_314: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_315: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(
-            __tmp_314 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
+            __tmp_315 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
         ),)
         {
-            (__tmp_313,) => {
+            (__tmp_314,) => {
                 let __r: Value<isize> = Rc::new(RefCell::new(0));
                 Subtraction::subtraction(
                     __r.as_pointer(),
                     ((position).clone()).bind_lvalue_const(),
-                    ((__tmp_313).clone()).bind_lvalue_const(),
+                    ((__tmp_314).clone()).bind_lvalue_const(),
                 );
                 __r.as_pointer().read()
             }
         }) as usize
     };
     {
-        let mut __tmp_315 = {
+        let mut __tmp_316 = {
             vec![c; (1_usize) as usize]
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
                 .collect::<Vec<_>>()
         };
-        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_315).chars()));
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_316).chars()));
     };
     {
-        temporary!(__tmp_316: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_317: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __n: Value<isize> = Rc::new(RefCell::new(pos as isize));
             Addition::addition(
                 __return.clone(),
                 (temporary!(
-                    __tmp_316 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
+                    __tmp_317 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
                 ))
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),
@@ -34997,12 +35623,12 @@ pub fn char_traits_eq_11(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> 
     let b = b.const_cast();
     return { a.read() } == { b.read() };
 }
-pub fn char_traits_eq_366(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
+pub fn char_traits_eq_367(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { (a.read()) as i32 } == { (b.read()) as i32 };
 }
-pub fn char_traits_length_151(mut chars: Ptr<i8>) -> usize {
+pub fn char_traits_length_152(mut chars: Ptr<i8>) -> usize {
     let mut n: usize = 0_usize;
     'loop_: while ((elem!(chars, n).read()) as i32) != (0_i8 as i32) {
         n.prefix_inc();
@@ -35073,7 +35699,7 @@ pub fn char_traits_eq_int_type_110(a: LvalueRef<Const<u32>>, b: LvalueRef<Const<
     let b = b.const_cast();
     return { a.read() } == { b.read() };
 }
-pub fn char_traits_not_eof_365(c: LvalueRef<Const<i32>>) -> i32 {
+pub fn char_traits_not_eof_366(c: LvalueRef<Const<i32>>) -> i32 {
     let c = c.const_cast();
     return if (c.read()) == (-1_i32 as i32) {
         0
@@ -35081,7 +35707,7 @@ pub fn char_traits_not_eof_365(c: LvalueRef<Const<i32>>) -> i32 {
         c.read()
     };
 }
-pub fn char_traits_not_eof_367(c: LvalueRef<Const<u32>>) -> u32 {
+pub fn char_traits_not_eof_368(c: LvalueRef<Const<u32>>) -> u32 {
     let c = c.const_cast();
     return if (c.read()) == (-1_i32 as u32) {
         0_u32
@@ -35332,12 +35958,12 @@ pub fn __cpp2rust_init_globals() {
     let _ = id_40.with(|_| ());
     let _ = id_32.with(|_| ());
     let _ = id_44.with(|_| ());
-    let _ = __cpp2rust_cout_buffer_153.with(|_| ());
-    let _ = cout_155.with(|_| ());
-    let _ = default_seed_165.with(|_| ());
-    let _ = default_seed_172.with(|_| ());
-    let _ = default_seed_196.with(|_| ());
-    let _ = default_seed_214.with(|_| ());
-    let _ = default_seed_222.with(|_| ());
-    let _ = default_seed_229.with(|_| ());
+    let _ = __cpp2rust_cout_buffer_154.with(|_| ());
+    let _ = cout_156.with(|_| ());
+    let _ = default_seed_166.with(|_| ());
+    let _ = default_seed_173.with(|_| ());
+    let _ = default_seed_197.with(|_| ());
+    let _ = default_seed_215.with(|_| ());
+    let _ = default_seed_223.with(|_| ());
+    let _ = default_seed_230.with(|_| ());
 }

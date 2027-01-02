@@ -646,6 +646,13 @@ fn main_0() -> i32 {
     r.delete();
     0
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_unsigned_long_ {}
+libcc2rs::foreign_struct!(std_is_array_unsigned_long_);
 impl CopyAssignable for std_shared_ptr_unsigned_long_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_unsigned_long_::copy_assign is never defined")

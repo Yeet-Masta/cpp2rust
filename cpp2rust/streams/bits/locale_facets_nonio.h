@@ -6,12 +6,13 @@
 #ifndef _LOCALE_FACETS_NONIO_H
 #define _LOCALE_FACETS_NONIO_H 1
 
+#include <bits/cpp2rust_time_fields.h>
 #include <bits/locale_facets.h>
 #include <ctime>
 #include <cwchar>
 
 // Not a system header, even if one includes it.
-# 15 "bits/locale_facets_nonio.h"
+# 16 "bits/locale_facets_nonio.h"
 namespace std {
 class time_base {
 public:
@@ -86,6 +87,7 @@ public:
   In get(In in, In end, ios_base &stream, ios_base::iostate &state, tm *time,
          const C *format, const C *format_end) const {
     const ctype<C> &kinds = use_facet<ctype<C>>(stream._M_getloc());
+    __cpp2rust_time_fields fields;
     state = ios_base::goodbit;
     while (format != format_end && state == ios_base::goodbit) {
       if (in == end) {
@@ -113,7 +115,19 @@ public:
           kind = kinds.narrow(*format, 0);
           ++format;
         }
-        in = get(in, end, stream, state, time, kind, modifier);
+        if (kind == 'U' || kind == 'W') {
+          int digits = 0;
+          in = __get_number(in, end, stream, state, 0, 53, 2, fields.week,
+                            digits);
+          if (in == end) {
+            state |= ios_base::eofbit;
+          }
+        } else {
+          in = get(in, end, stream, state, time, kind, modifier);
+        }
+        if ((state & ios_base::failbit) == ios_base::goodbit) {
+          fields.__add(kind, *time);
+        }
       } else if (kinds.is(ctype_base::space, *format)) {
         ++format;
         while (in != end && kinds.is(ctype_base::space, *in)) {
@@ -125,6 +139,9 @@ public:
       } else {
         state = ios_base::failbit;
       }
+    }
+    if ((state & ios_base::failbit) == ios_base::goodbit) {
+      fields.__complete(*time);
     }
     return in;
   }
@@ -172,6 +189,7 @@ protected:
                     tm *time, char format, char) const {
     int value = 0;
     int digits = 0;
+    state = ios_base::goodbit;
     ios_base::iostate read = ios_base::goodbit;
     switch (format) {
     case 'a':
@@ -276,7 +294,17 @@ protected:
       break;
     case 'y':
       in = __get_number(in, end, stream, read, 0, 99, 2, value, digits);
-      __store(read, time->tm_year, value < 69 ? value + 100 : value);
+      value = value < 69 ? value + 2000 : value + 1900;
+      // As an extension, like in libstdc++, a year of up to four digits.
+      for (int size = digits; size >= 2 && size < 4 && in != end; ++size) {
+        char c = use_facet<ctype<C>>(stream._M_getloc()).narrow(*in, '*');
+        if (c < '0' || c > '9') {
+          break;
+        }
+        value = (size == 2 ? value % 100 : value) * 10 + (c - '0');
+        ++in;
+      }
+      __store(read, time->tm_year, value - 1900);
       break;
     case 'Y':
       in = __get_number(in, end, stream, read, 0, 9999, 4, value, digits);
@@ -340,8 +368,12 @@ private:
     digits = 0;
     while (in != end && digits < size) {
       char c = kinds.narrow(*in, '*');
-      if (c < '0' || c > '9' || number * 10 + (c - '0') > max) {
+      if (c < '0' || c > '9') {
         break;
+      }
+      if (number * 10 + (c - '0') > max) {
+        state |= ios_base::failbit;
+        return in;
       }
       number = number * 10 + (c - '0');
       ++digits;
@@ -829,6 +861,7 @@ private:
     string_type negative = marks.negative_sign();
     string_type symbol = marks.curr_symbol();
     string grouping = marks.grouping();
+    bool has_groups = __cpp2rust_has_groups(grouping);
     size_t fraction =
         marks.frac_digits() > 0 ? static_cast<size_t>(marks.frac_digits()) : 0;
     bool needs_symbol =
@@ -889,8 +922,7 @@ private:
           } else if (*in == marks.decimal_point() && !has_point &&
                      fraction > 0) {
             has_point = true;
-          } else if (!grouping.empty() && *in == marks.thousands_sep() &&
-                     !has_point) {
+          } else if (has_groups && *in == marks.thousands_sep() && !has_point) {
             if (group == 0) {
               good = false;
               break;

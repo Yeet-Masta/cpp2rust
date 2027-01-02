@@ -777,13 +777,14 @@ bool ConverterRefCount::RecordImplementsClone(const clang::RecordDecl *decl) {
          HasCallableCopyConstructor(decl);
 }
 
-// Bases are translated to traits, so they hold no state of the struct; they
-// only need to be copied without side effects.
+// Whether the bases are copied without side effects. Those of the library
+// implement Clone.
 static bool HasDefaultedBaseCopies(const clang::CXXRecordDecl *decl) {
   return std::ranges::all_of(decl->bases(), [](auto &base) {
     auto *record = base.getType()->getAsCXXRecordDecl();
-    return record && HasDefaultedCopyConstructor(record) &&
-           HasDefaultedBaseCopies(record);
+    return record && (!IsUserDefinedDecl(record) ||
+                      (HasDefaultedCopyConstructor(record) &&
+                       HasDefaultedBaseCopies(record)));
   });
 }
 
@@ -806,8 +807,9 @@ bool ConverterRefCount::RecordDerivesClone(
 // Copy in Rust. Pointers (Ptr) and arrays (Box<[T]>) are not.
 bool ConverterRefCount::RecordDerivesCopyTrait(
     const clang::RecordDecl *decl) const {
+  // A pointer reads those that are Copy as trivially copyable objects.
   if (decl->isUnion() || !RecordDerivesClone(decl) ||
-      !HasDefaultedCopyConstructor(decl)) {
+      !HasDefaultedCopyConstructor(decl) || !IsTriviallyCopyable(decl)) {
     return false;
   }
   if (TypeNeedsDestruction(ctx_.getCanonicalTagType(decl))) {

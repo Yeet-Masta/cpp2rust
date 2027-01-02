@@ -325,10 +325,8 @@ impl Default for VoidAssign {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
-)]
-#[memberwise(copy_assign)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct HoldsVoidAssign {
     pub v: VoidAssign,
 }

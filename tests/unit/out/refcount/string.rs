@@ -369,32 +369,14 @@ fn main_0() -> i32 {
                 .unwrap_or(usize::MAX)
         }) == ((-1_i64 as u64) as usize)
     });
-    pos = {
-        let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
-        (Ptr::<i8>::from_string_literal(b"f")).with_c_str(|__needle| {
-            ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
-    };
+    pos = (Ptr::<i8>::from_string_literal(b"f"))
+        .with_c_str(|__needle| (*result.borrow()).find_chars(__needle, 0_usize));
     assert!(pos == 5_usize);
-    pos = {
-        let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
-        (Ptr::<i8>::from_string_literal(b"oo")).with_c_str(|__needle| {
-            ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
-    };
+    pos = (Ptr::<i8>::from_string_literal(b"oo"))
+        .with_c_str(|__needle| (*result.borrow()).find_chars(__needle, 0_usize));
     assert!(pos == 6_usize);
-    pos = {
-        let __hay = &(*result.borrow())[..(*result.borrow()).len().saturating_sub(1)];
-        (Ptr::<i8>::from_string_literal(b"x")).with_c_str(|__needle| {
-            ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        })
-    };
+    pos = (Ptr::<i8>::from_string_literal(b"x"))
+        .with_c_str(|__needle| (*result.borrow()).find_chars(__needle, 0_usize));
     assert!(pos == ((-1_i64 as u64) as usize));
     let string_to_cast: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"cast")).to_c_bytes();
@@ -735,8 +717,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_15: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_15 = Rc::new(RefCell::new(
-                (-42_i32)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                i32::format_into(-42_i32, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as i8)
                     .chain([0])
@@ -757,12 +738,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_17: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_17 = Rc::new(RefCell::new(
-                (-9223372036854775807_i64 - 1_i64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
+                i64::format_into(
+                    -9223372036854775807_i64 - 1_i64,
+                    &mut std::fmt::NumBuffer::new()
+                )
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
             ))
         ),)
         {
@@ -779,8 +762,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_19: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_19 = Rc::new(RefCell::new(
-                (1_i64 << 40)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                i64::format_into(1_i64 << 40, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as i8)
                     .chain([0])
@@ -801,8 +783,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_21: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_21 = Rc::new(RefCell::new(
-                (4294967295_u32)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                u32::format_into(4294967295_u32, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as i8)
                     .chain([0])
@@ -823,8 +804,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_23 = Rc::new(RefCell::new(
-                (18446744073709551615_u64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                u64::format_into(18446744073709551615_u64, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as i8)
                     .chain([0])
@@ -845,8 +825,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
             __tmp_25 = Rc::new(RefCell::new(
-                (0_u64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
+                u64::format_into(0_u64, &mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as i8)
                     .chain([0])
@@ -906,8 +885,7 @@ fn main_0() -> i32 {
         })
     };
     let label: Value<Vec<i8>> = Rc::new(RefCell::new(
-        (t0 as u64)
-            .format_into(&mut std::fmt::NumBuffer::new())
+        u64::format_into(t0 as u64, &mut std::fmt::NumBuffer::new())
             .bytes()
             .map(|__b| __b as i8)
             .chain([0])
@@ -927,8 +905,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_31 = Rc::new(RefCell::new(
-                    (-five)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    i32::format_into(-five, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])
@@ -945,8 +922,7 @@ fn main_0() -> i32 {
                 }
             }) && (match (temporary!(
                 __tmp_33 = Rc::new(RefCell::new(
-                    (!bits)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    u32::format_into(!bits, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])

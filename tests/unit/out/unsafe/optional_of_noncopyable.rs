@@ -1686,7 +1686,7 @@ impl std_optional_std_mutex_ {
     }
     pub unsafe fn operator_arrow_23(this: LvalueRef<Self>) -> *mut std_mutex {
         let this = this.as_ptr() as *mut std_optional_std_mutex_;
-        return &mut (*(&raw const (*this).__base.anon_23.value_)
+        return &raw mut (*(&raw const (*this).__base.anon_23.value_)
             .cast_mut()
             .cast::<std_mutex>());
     }
@@ -1922,7 +1922,7 @@ impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char___fals
             this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char___false_;
         if (*this).has_value_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_20.value_)
+                &raw mut (*(&raw const (*this).anon_20.value_)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));

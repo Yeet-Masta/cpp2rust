@@ -1808,7 +1808,10 @@ pub fn __charconv_from_chars_36(
     if ((p.read()) as i32) == (('-' as i8) as i32) {
         elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
     }
-    if format == std_chars_format_hex {
+    if (format == std_chars_format_hex)
+        && ((((p.read()) as i32) == (('.' as i8) as i32))
+            || (({ __charconv_digit_7(p.read(), 16) }) >= 0))
+    {
         elem!(text, size.postfix_inc()).write('0' as i8);
         elem!(text, size.postfix_inc()).write('x' as i8);
     }

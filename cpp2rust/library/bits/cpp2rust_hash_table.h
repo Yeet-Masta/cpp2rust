@@ -292,7 +292,7 @@ public:
         bucket_count_(other.bucket_count_), size_(other.size_),
         max_load_factor_(other.max_load_factor_),
         next_resize_(other.next_resize_), hash_(other.hash_),
-        equal_(other.equal_), allocator_(other.allocator_) {
+        equal_(other.equal_), allocator_(std::move(other.allocator_)) {
     other.head_ = new Link();
     other.buckets_ = nullptr;
     other.size_ = 0;
@@ -414,11 +414,26 @@ public:
   __insert_result insert(P &&value) {
     return __insert_node(__new(std::forward<P>(value)));
   }
-  iterator insert(const_iterator, const Value &value) {
-    return __position(insert(value));
+  iterator insert(const_iterator hint, const Value &value) {
+    if constexpr (Unique) {
+      return insert(value).first;
+    } else {
+      return __insert_hint(hint, __new(value));
+    }
   }
-  iterator insert(const_iterator, Value &&value) {
-    return __position(insert(std::move(value)));
+  iterator insert(const_iterator hint, Value &&value) {
+    if constexpr (Unique) {
+      return insert(std::move(value)).first;
+    } else {
+      return __insert_hint(hint, __new(std::move(value)));
+    }
+  }
+  template <class P,
+            typename enable_if<!is_same<Key, Value>::value &&
+                                   is_constructible<Value, P &&>::value,
+                               int>::type = 0>
+  iterator insert(const_iterator hint, P &&value) {
+    return __insert_hint(hint, __new(std::forward<P>(value)));
   }
   template <class It, __cpp2rust_enable_iterator<It> = 0>
   void insert(It first, It last) {
@@ -437,8 +452,8 @@ public:
     return __insert_node(__new(std::forward<Args>(args)...));
   }
   template <class... Args>
-  iterator emplace_hint(const_iterator, Args &&...args) {
-    return __position(__insert_node(__new(std::forward<Args>(args)...)));
+  iterator emplace_hint(const_iterator hint, Args &&...args) {
+    return __insert_hint(hint, __new(std::forward<Args>(args)...));
   }
 
   iterator erase(const_iterator position) {
@@ -486,6 +501,13 @@ public:
         return end();
       }
       return __insert_node(node.__release());
+    }
+  }
+  iterator insert(const_iterator hint, node_type &&node) {
+    if constexpr (Unique) {
+      return insert(std::move(node)).position;
+    } else {
+      return node.empty() ? end() : __insert_hint(hint, node.__release());
     }
   }
   template <class H, class E, bool U>
@@ -572,6 +594,40 @@ public:
   size_type bucket_count() const noexcept { return bucket_count_; }
   size_type max_bucket_count() const noexcept { return max_size(); }
   size_type bucket(const Key &key) const { return hash_(key) % bucket_count_; }
+#if __cplusplus > 202302L
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent>
+  size_type bucket(const K &key) const {
+    return hash_(key) % bucket_count_;
+  }
+#endif
+#if __cplusplus >= 202302L
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent,
+            enable_if_t<!is_convertible_v<K, iterator> &&
+                            !is_convertible_v<K, const_iterator>,
+                        int> = 0>
+  size_type erase(K &&key) {
+    pair<iterator, iterator> range = equal_range(key);
+    size_type old_size = size_;
+    erase(range.first, range.second);
+    return old_size - size_;
+  }
+  template <class K, class H = Hash, class E = Equal,
+            class = typename H::is_transparent,
+            class = typename E::is_transparent,
+            enable_if_t<!is_convertible_v<K, iterator> &&
+                            !is_convertible_v<K, const_iterator>,
+                        int> = 0>
+  node_type extract(K &&key) {
+    iterator position = find(key);
+    return position == end()
+               ? node_type()
+               : node_type(__detach(position.__link_), allocator_);
+  }
+#endif
   size_type bucket_size(size_type bucket) const {
     if (buckets_[bucket] == nullptr) {
       return 0;
@@ -766,7 +822,7 @@ protected:
     }
   }
 
-  iterator __attach(Node *node, size_t code) {
+  iterator __attach(Node *node, size_t code, Link *hint = nullptr) {
     if constexpr (Unique) {
       __grow(1);
       node->code = code;
@@ -775,14 +831,18 @@ protected:
       // Next to the nodes with an equal key, if any: after the first in a small
       // table with a slow hash, and before it in any other.
       bool after = !__is_fast_hash<Hash>::value && size_ <= 20;
+      const Key &key = KeyOf::key(node->value);
+      while (hint != nullptr && !equal_(key, __key(hint))) {
+        hint = after ? hint->next : nullptr;
+      }
       __grow(1);
       node->code = code;
       size_type bucket = code % bucket_count_;
-      Link *previous = __before(KeyOf::key(node->value), code);
+      Link *previous = hint != nullptr ? hint : __before(key, code);
       if (previous == nullptr) {
         __link_first(node, bucket);
       } else {
-        if (after) {
+        if (after && hint == nullptr) {
           previous = previous->next;
         }
         node->next = previous->next;
@@ -838,6 +898,15 @@ protected:
       return pair<iterator, bool>(__attach(node, code), true);
     } else {
       return __attach(node, code);
+    }
+  }
+
+  iterator __insert_hint(const_iterator hint, Node *node) {
+    if constexpr (Unique) {
+      return __insert_node(node).first;
+    } else {
+      size_t code = hash_(KeyOf::key(node->value));
+      return __attach(node, code, hint.__link_);
     }
   }
 

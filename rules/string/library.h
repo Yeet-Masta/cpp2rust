@@ -51,7 +51,29 @@ std::basic_string<C, T, A> basic_string_construct(std::initializer_list<C> list,
   return std::basic_string<C, T, A>(list.begin(), list.size());
 }
 
+template <class C, class T, class A>
+std::basic_string<C, T, A>
+basic_string_construct(const std::basic_string<C, T, A> &other, size_t pos,
+                       size_t n, const A &) {
+  return std::basic_string<C, T, A>(other, pos, n);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> basic_string_construct(const C *chars, const A &) {
+  return std::basic_string<C, T, A>(chars);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> basic_string_construct(const C *chars, size_t n,
+                                                  const A &) {
+  return std::basic_string<C, T, A>(chars, n);
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> basic_string_construct(size_t n, C c, const A &) {
+  return std::basic_string<C, T, A>(n, c);
+}
+
 // [string.capacity]
+template <class C, class T, class A>
+void basic_string_reserve(std::basic_string<C, T, A> &) {}
 template <class C, class T, class A>
 size_t basic_string_max_size(const std::basic_string<C, T, A> &) {
   return static_cast<size_t>(-1) / 2 / sizeof(C) - 1;
@@ -388,6 +410,16 @@ basic_string_replace(std::basic_string<C, T, A> &self,
   std::basic_string<C, T, A> copy(from, to);
   return self.replace(first - self.cbegin(), last - first, copy.data(),
                       copy.size());
+}
+
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+basic_string_replace(std::basic_string<C, T, A> &self,
+                     typename std::basic_string<C, T, A>::const_iterator first,
+                     typename std::basic_string<C, T, A>::const_iterator last,
+                     std::initializer_list<C> list) {
+  return self.replace(first - self.cbegin(), last - first, list.begin(),
+                      list.size());
 }
 
 // [string.copy], [string.swap]
@@ -1006,9 +1038,33 @@ basic_string_insert(std::basic_string<C, T, A> &self, size_t pos,
 }
 template <class C, class T, class A>
 std::basic_string<C, T, A> &
+basic_string_insert(std::basic_string<C, T, A> &self, size_t pos,
+                    const std::basic_string_view<C, T> &view, size_t from,
+                    size_t n = std::basic_string<C, T, A>::npos) {
+  return self.insert(pos, std::basic_string<C, T, A>(view.substr(from, n)));
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
 basic_string_replace(std::basic_string<C, T, A> &self, size_t pos, size_t n,
                      const std::basic_string_view<C, T> &view) {
   return self.replace(pos, n, std::basic_string<C, T, A>(view));
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+basic_string_replace(std::basic_string<C, T, A> &self, size_t pos, size_t count,
+                     const std::basic_string_view<C, T> &view, size_t from,
+                     size_t n = std::basic_string<C, T, A>::npos) {
+  return self.replace(pos, count,
+                      std::basic_string<C, T, A>(view.substr(from, n)));
+}
+template <class C, class T, class A>
+std::basic_string<C, T, A> &
+basic_string_replace(std::basic_string<C, T, A> &self,
+                     typename std::basic_string<C, T, A>::const_iterator first,
+                     typename std::basic_string<C, T, A>::const_iterator last,
+                     const std::basic_string_view<C, T> &view) {
+  return self.replace(first - self.cbegin(), last - first,
+                      std::basic_string<C, T, A>(view));
 }
 template <class C, class T, class A>
 size_t basic_string_find(const std::basic_string<C, T, A> &self,

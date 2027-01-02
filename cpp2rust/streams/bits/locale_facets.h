@@ -594,6 +594,10 @@ template <class C> struct __cpp2rust_facet_by_name<numpunct<C>> {
 __CPP2RUST_FACET(numeric, numpunct<char>)
 __CPP2RUST_FACET(numeric, numpunct<wchar_t>)
 
+// Whether numbers have separators at all.
+inline bool __cpp2rust_has_groups(const string &grouping) {
+  return !grouping.empty() && grouping[0] > 0 && grouping[0] != CHAR_MAX;
+}
 // Puts separators into the digits, from the last group to the first.
 template <class C>
 basic_string<C> __cpp2rust_group(const basic_string<C> &digits, C separator,
@@ -764,23 +768,32 @@ private:
     return static_cast<unsigned long long>(value);
   }
 
+  static basic_string<C> __widen(const ctype<C> &kinds, const char *text) {
+    basic_string<C> result;
+    for (; *text != '\0'; ++text) {
+      result.push_back(kinds.widen(*text));
+    }
+    return result;
+  }
+
   Out __put_integer(Out out, ios_base &stream, C fill, unsigned long long value,
                     const char *sign) const {
     ios_base::fmtflags base = stream.flags() & ios_base::basefield;
+    const ctype<C> &kinds = use_facet<ctype<C>>(stream._M_getloc());
     bool upper = __has(stream, ios_base::uppercase);
     unsigned radix = base == ios_base::oct   ? 8
                      : base == ios_base::hex ? 16
                                              : 10;
-    basic_string<C> prefix = __cpp2rust_widen<C>(sign);
+    basic_string<C> prefix = __widen(kinds, sign);
     bool has_base = value != 0 && __has(stream, ios_base::showbase);
     if (has_base && radix == 16) {
-      prefix = __cpp2rust_widen<C>(upper ? "0X" : "0x");
+      prefix = __widen(kinds, upper ? "0X" : "0x");
     }
     basic_string<C> reversed;
     do {
       unsigned digit = static_cast<unsigned>(value % radix);
-      reversed.push_back(static_cast<C>(
-          digit < 10 ? '0' + digit : (upper ? 'A' : 'a') + (digit - 10)));
+      reversed.push_back(kinds.widen(static_cast<char>(
+          digit < 10 ? '0' + digit : (upper ? 'A' : 'a') + (digit - 10))));
       value /= radix;
     } while (value != 0);
     basic_string<C> digits(reversed.rbegin(), reversed.rend());
@@ -788,7 +801,7 @@ private:
     digits =
         __cpp2rust_group<C>(digits, marks.thousands_sep(), marks.grouping());
     if (has_base && radix == 8) {
-      digits.insert(digits.begin(), static_cast<C>('0'));
+      digits.insert(digits.begin(), kinds.widen('0'));
     }
     return __cpp2rust_put<C>(out, stream, fill, prefix + digits, prefix.size());
   }
@@ -823,24 +836,25 @@ private:
     } else {
       snprintf(text.data(), text.size(), format.c_str(), precision, value);
     }
+    const ctype<C> &kinds = use_facet<ctype<C>>(stream._M_getloc());
     size_t next = 0;
     size_t end = static_cast<size_t>(size);
     basic_string<C> result;
     if (text[0] == '-' || text[0] == '+') {
-      result.push_back(static_cast<C>(text[next]));
+      result.push_back(kinds.widen(text[next]));
       ++next;
     }
     if (is_hex && end - next > 2 && text[next] == '0' &&
         (text[next + 1] == 'x' || text[next + 1] == 'X')) {
-      result.push_back(static_cast<C>(text[next]));
-      result.push_back(static_cast<C>(text[next + 1]));
+      result.push_back(kinds.widen(text[next]));
+      result.push_back(kinds.widen(text[next + 1]));
       next += 2;
     }
     size_t prefix = result.size();
     const numpunct<C> &marks = use_facet<numpunct<C>>(stream._M_getloc());
     basic_string<C> digits;
     while (next < end && text[next] >= '0' && text[next] <= '9') {
-      digits.push_back(static_cast<C>(text[next]));
+      digits.push_back(kinds.widen(text[next]));
       ++next;
     }
     result += is_hex ? digits
@@ -853,7 +867,7 @@ private:
       ++next;
     }
     for (; next < end; ++next) {
-      result.push_back(static_cast<C>(text[next]));
+      result.push_back(kinds.widen(text[next]));
     }
     return __cpp2rust_put<C>(out, stream, fill, result, prefix);
   }
@@ -910,10 +924,16 @@ protected:
     const numpunct<C> &marks = use_facet<numpunct<C>>(stream._M_getloc());
     basic_string<C> yes = marks.truename();
     basic_string<C> no = marks.falsename();
+    // The names that start with the characters that were read.
     bool may_be_yes = true;
     bool may_be_no = true;
+    bool at_end = false;
     size_t n = 0;
-    while (in != end) {
+    while ((may_be_yes && n < yes.size()) || (may_be_no && n < no.size())) {
+      if (in == end) {
+        at_end = true;
+        break;
+      }
       C c = *in;
       bool next_yes = may_be_yes && n < yes.size() && yes[n] == c;
       bool next_no = may_be_no && n < no.size() && no[n] == c;
@@ -924,15 +944,12 @@ protected:
       may_be_no = next_no;
       ++n;
       ++in;
-      if ((!may_be_yes || n == yes.size()) && (!may_be_no || n == no.size())) {
-        break;
-      }
     }
     bool is_yes = may_be_yes && n == yes.size() && n != 0;
     bool is_no = may_be_no && n == no.size() && n != 0;
     value = is_yes && !is_no;
     state = is_yes != is_no ? ios_base::goodbit : ios_base::failbit;
-    if (in == end) {
+    if (at_end) {
       state |= ios_base::eofbit;
     }
     return in;
@@ -982,36 +999,43 @@ private:
                    Integer &value) const {
     const numpunct<C> &marks = use_facet<numpunct<C>>(stream._M_getloc());
     string grouping = marks.grouping();
+    bool has_groups = __cpp2rust_has_groups(grouping);
     C separator = marks.thousands_sep();
+    C point = marks.decimal_point();
     ios_base::fmtflags basefield = stream.flags() & ios_base::basefield;
     int base = basefield == ios_base::oct           ? 8
                : basefield == ios_base::hex         ? 16
                : basefield == ios_base::fmtflags(0) ? 0
                                                     : 10;
+    // A separator or a decimal point is nothing else.
+    auto is_mark = [&](C c) {
+      return (has_groups && c == separator) || c == point;
+    };
     bool negative = false;
     if (in != end) {
       C c = *in;
       if ((c == static_cast<C>('-') || c == static_cast<C>('+')) &&
-          (grouping.empty() || c != separator)) {
+          !is_mark(c)) {
         negative = c == static_cast<C>('-');
         ++in;
       }
     }
-    // The prefix.
+    // The prefix, which isn't a part of the first group.
     bool any = false;
     int group = 0;
-    if (in != end && *in == static_cast<C>('0') && base != 10) {
+    if (in != end && *in == static_cast<C>('0') && base != 10 &&
+        !is_mark(*in)) {
       any = true;
-      group = 1;
       ++in;
-      if (in != end && base != 8 &&
+      if (in != end && base != 8 && !is_mark(*in) &&
           (*in == static_cast<C>('x') || *in == static_cast<C>('X'))) {
         any = false;
-        group = 0;
         base = 16;
         ++in;
       } else if (base == 0) {
         base = 8;
+      } else if (base == 16) {
+        group = 1;
       }
     }
     if (base == 0) {
@@ -1027,7 +1051,7 @@ private:
     vector<int> groups;
     for (; in != end; ++in) {
       C c = *in;
-      if (!grouping.empty() && c == separator) {
+      if (has_groups && c == separator) {
         if (group == 0) {
           valid = false;
           break;
@@ -1035,6 +1059,9 @@ private:
         groups.push_back(group);
         group = 0;
         continue;
+      }
+      if (c == point) {
+        break;
       }
       int digit = __digit(c);
       if (digit >= base) {
@@ -1087,6 +1114,7 @@ private:
                  Float &value) const {
     const numpunct<C> &marks = use_facet<numpunct<C>>(stream._M_getloc());
     string grouping = marks.grouping();
+    bool has_groups = __cpp2rust_has_groups(grouping);
     C separator = marks.thousands_sep();
     C point = marks.decimal_point();
     string text;
@@ -1099,24 +1127,30 @@ private:
     for (; in != end; ++in) {
       C c = *in;
       int digit = __digit(c);
-      if (digit < 10) {
-        text += static_cast<char>('0' + digit);
-        has_digits = true;
-        ++group;
-      } else if (c == point && !has_point && !has_exponent) {
-        if (!groups.empty()) {
-          groups.push_back(group);
+      // A separator or a decimal point is nothing else.
+      if (has_groups && c == separator) {
+        if (has_point || has_exponent) {
+          break;
         }
-        text += '.';
-        has_point = true;
-      } else if (!grouping.empty() && c == separator && !has_point &&
-                 !has_exponent) {
         if (group == 0) {
           valid = false;
           break;
         }
         groups.push_back(group);
         group = 0;
+      } else if (c == point) {
+        if (has_point || has_exponent) {
+          break;
+        }
+        if (!groups.empty()) {
+          groups.push_back(group);
+        }
+        text += '.';
+        has_point = true;
+      } else if (digit < 10) {
+        text += static_cast<char>('0' + digit);
+        has_digits = true;
+        ++group;
       } else if (digit == 14 && has_digits && !has_exponent) {
         if (!groups.empty() && !has_point) {
           groups.push_back(group);

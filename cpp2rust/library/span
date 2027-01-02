@@ -6,9 +6,12 @@
 #ifndef _GLIBCXX_SPAN
 #define _GLIBCXX_SPAN 1
 
+#define __glibcxx_want_span
+#include <bits/version.h>
+
 #if __cplusplus >= 202002L
-#define __cpp_lib_span 202002L
 #include <array>
+#include <bits/functexcept.h>
 #include <bits/range_access.h>
 #include <bits/ranges_base.h>
 #include <cstddef>
@@ -16,7 +19,7 @@
 #include <type_traits>
 
 // Not a system header, even if one includes it.
-# 20 "span"
+# 23 "span"
 namespace std {
 inline constexpr size_t dynamic_extent = static_cast<size_t>(-1);
 
@@ -130,6 +133,14 @@ public:
     }
     return data_[i];
   }
+#if __cplusplus > 202302L
+  constexpr reference at(size_type i) const {
+    if (i >= size_) {
+      __throw_out_of_range("span::at");
+    }
+    return data_[i];
+  }
+#endif
   constexpr pointer data() const noexcept { return data_; }
 
   constexpr iterator begin() const noexcept { return data_; }

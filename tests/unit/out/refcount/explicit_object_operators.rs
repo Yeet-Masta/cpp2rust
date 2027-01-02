@@ -436,7 +436,6 @@ impl S {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(
-    Copy,
     Clone,
     CppRecord,
     VaArg,

@@ -23,6 +23,12 @@ constexpr llvm::StringLiteral kHeaders[] = {
     "bits/ranges_uninitialized.h",
     "bits/ranges_util.h",
     "bits/uses_allocator_args.h",
+    "experimental/any",
+    "experimental/array",
+    "experimental/functional",
+    "experimental/optional",
+    "experimental/propagate_const",
+    "experimental/scope",
 };
 // The part of a header from lines to another one, which is translated. Both
 // lines are in namespace std.

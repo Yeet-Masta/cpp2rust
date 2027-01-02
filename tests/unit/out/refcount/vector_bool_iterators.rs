@@ -9,6 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
@@ -27,6 +28,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {

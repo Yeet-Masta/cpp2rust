@@ -158,7 +158,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
         let this = this.const_cast();
         return field!(field!(this, data_), pointer_).cloned();
     }
-    pub fn get_deleter_17(this: LvalueRef<Self>) -> LvalueRef<std_default_delete_A_> {
+    pub fn get_deleter_18(this: LvalueRef<Self>) -> LvalueRef<std_default_delete_A_> {
         let this = this.as_pointer();
         return LvalueRef::bind(
             ({
@@ -535,7 +535,7 @@ impl std_shared_ptr_A_ {
         {
             let copy: Value<std_default_delete_A_> = Rc::new(RefCell::new(
                 *({
-                    std_unique_ptr_A__std_default_delete_A__::get_deleter_17(LvalueRef::bind(
+                    std_unique_ptr_A__std_default_delete_A__::get_deleter_18(LvalueRef::bind(
                         (other).clone(),
                     ))
                 })
@@ -2763,6 +2763,34 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for std_shared_ptr_A_ {
         std_shared_ptr_A_::constructor_9(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_Node_ {}
+libcc2rs::foreign_struct!(std_is_array_Node_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_A_ {}
+libcc2rs::foreign_struct!(std_is_array_A_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_Base_ {}
+libcc2rs::foreign_struct!(std_is_array_Base_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_Der_ {}
+libcc2rs::foreign_struct!(std_is_array_Der_);
 #[derive(
     Clone,
     Copy,

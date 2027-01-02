@@ -334,6 +334,54 @@ impl std_bad_array_new_length {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
+pub struct std_default_sentinel_t {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__ {
+    #[offset(0)]
+    #[byte_size(24)]
+    base_: std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_,
+}
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__
+{
+    type DifferenceType = isize;
+    type ValueType = std_coroutine_handle_void_;
+    type Pointer = Ptr<std_coroutine_handle_void_>;
+    type Reference = LvalueRef<std_coroutine_handle_void_>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(24)]
+pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__ {
+    #[offset(0)]
+    #[byte_size(24)]
+    base_: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_,
+}
+impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__ {}
+impl IteratorTraits
+    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__
+{
+    type DifferenceType = isize;
+    type ValueType = std_coroutine_handle_void_;
+    type Pointer = Ptr<std_coroutine_handle_void_>;
+    type Reference = LvalueRef<Const<std_coroutine_handle_void_>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
 pub struct std_in_place_t {}
 thread_local!(
     pub static in_place_0: Value<std_in_place_t> =
@@ -473,6 +521,12 @@ pub fn __cpp2rust_element_4(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_double__int_ {
     pub fn constructor_3_1(this: Ptr<Self>, values_0: LvalueRef<f64>, values_1: RvalueRef<i32>) {
         let values_0 = values_0.as_pointer();
@@ -488,8 +542,14 @@ impl std_tuple_double__int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_double__int__unusable {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(16)]
 pub struct std_tuple_double__int_ {
     #[offset(0)]
@@ -511,8 +571,14 @@ impl std_tuple_char__int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_char__int__unusable {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std_tuple_char__int_ {
     #[offset(0)]
@@ -554,52 +620,6 @@ pub fn get_8(t: RvalueRef<std_tuple_char__int_>) -> RvalueRef<i32> {
         })
         .as_pointer(),
     );
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_default_sentinel_t {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(24)]
-pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__ {
-    #[offset(0)]
-    #[byte_size(24)]
-    base_: std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_,
-}
-impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__ {}
-impl IteratorTraits
-    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__
-{
-    type DifferenceType = isize;
-    type ValueType = std_coroutine_handle_void_;
-    type Pointer = Ptr<std_coroutine_handle_void_>;
-    type Reference = LvalueRef<std_coroutine_handle_void_>;
-    type IteratorCategory = RandomAccessIteratorTag;
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(24)]
-pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__ {
-    #[offset(0)]
-    #[byte_size(24)]
-    base_: std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_,
-}
-impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__ {}
-impl IteratorTraits
-    for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__
-{
-    type DifferenceType = isize;
-    type ValueType = std_coroutine_handle_void_;
-    type Pointer = Ptr<std_coroutine_handle_void_>;
-    type Reference = LvalueRef<Const<std_coroutine_handle_void_>>;
-    type IteratorCategory = RandomAccessIteratorTag;
 }
 pub fn __cpp2rust_new_node_9(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
@@ -3210,7 +3230,7 @@ break ;
 return ::libcc2rs::Flow::Return ( () ) ;
 ;
 }, } ) ;
-{ temporary!(__tmp_49: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_48: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); std_runtime_error::constructor_1(__p.clone(), LvalueRef::bind(temporary!(__tmp_48 = Rc::new(RefCell::new({let mut __s = (Ptr::<i8 >::from_string_literal(b"end " ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_49 = Rc::new(RefCell::new((id ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} ))) )) ;
+{ temporary!(__tmp_49: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_48: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));::libcc2rs::throw({ let __p = Ptr::alloc(<std_runtime_error  as ZeroInitialization>::zero_init()); std_runtime_error::constructor_1(__p.clone(), LvalueRef::bind(temporary!(__tmp_48 = Rc::new(RefCell::new({let mut __s = (Ptr::<i8 >::from_string_literal(b"end " ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_49 = Rc::new(RefCell::new(i32::format_into( id  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} ))) )) ;
 __p } , "std::runtime_error", [("St13runtime_error", |__p| Box::new(__p)), ("St9exception", |__p| Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))), ]) } ;
 } } ) ;
 } ( { Detached_promise_type::return_void ( LvalueRef::bind((__promise ).clone()) , ) } ) ;

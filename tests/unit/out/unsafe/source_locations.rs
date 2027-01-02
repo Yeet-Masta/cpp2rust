@@ -116,8 +116,7 @@ pub unsafe fn note_3(v: LvalueRef<Const<i32>>, mut l: std_source_location) {
             (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut entries_2))).bind_lvalue(),
             (temporary!(
                 __tmp_0 = Entry_ {
-                    text: (*v)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    text: i32::format_into(*v, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as libc::c_char)
                         .chain([0])

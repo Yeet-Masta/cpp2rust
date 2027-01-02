@@ -452,6 +452,7 @@ impl CopyAssignable for std_function_void__const_std_basic_string_char__ref__ {
         let this = this.as_ptr() as *mut std_function_void__const_std_basic_string_char__ref__;
         let other = other.as_ptr() as *const std_function_void__const_std_basic_string_char__ref__;
         if ((this).cast_const()) != (other) {
+            let mut callable : *mut std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_ = if ( ( * other ) . callable_ ).is_null() { std::ptr::null_mut() } else { std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::clone_virtual ( LvalueRef::bind(&raw const ( * ( ( * other ) . callable_ ) .cast_const() ) ) , ) } ;
             {
                 let __p = (*this).callable_;
                 if !__p.is_null() {
@@ -460,10 +461,7 @@ impl CopyAssignable for std_function_void__const_std_basic_string_char__ref__ {
                     __f(__p);
                 }
             };
-            (*this).callable_ = std::ptr::null_mut();
-            if !(((*other).callable_).is_null()) {
-                ( * this ) . callable_ = std___cpp2rust_callable_base_void__const_std_basic_string_char__ref_::clone_virtual ( LvalueRef::bind(&raw const ( * ( ( * other ) . callable_ ) .cast_const() ) ) , ) ;
-            }
+            (*this).callable_ = callable;
         }
         return LvalueRef::bind(&mut (*this));
     }

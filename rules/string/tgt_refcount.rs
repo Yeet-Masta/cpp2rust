@@ -190,17 +190,12 @@ fn f31(a0: &Vec<i8>, a1: Ptr<i8>) -> bool {
 }
 
 fn f32(a0: &Vec<i8>, a1: Ptr<i8>, a2: usize) -> usize {
-    let __hay = &a0[..a0.len().saturating_sub(1)];
-    a1.with_c_str(|__needle| {
-        (a2..=__hay.len().saturating_sub(__needle.len()))
-            .find(|&__i| __hay[__i..].starts_with(__needle))
-            .unwrap_or(usize::MAX)
-    })
+    a1.with_c_str(|__needle| a0.find_chars(__needle, a2))
 }
 
 // The digits, and the terminator.
 fn f33(a0: i32) -> Vec<i8> {
-    a0.format_into(&mut std::fmt::NumBuffer::new())
+    i32::format_into(a0, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as i8)
         .chain([0])
@@ -208,7 +203,7 @@ fn f33(a0: i32) -> Vec<i8> {
 }
 
 fn f34(a0: i64) -> Vec<i8> {
-    a0.format_into(&mut std::fmt::NumBuffer::new())
+    i64::format_into(a0, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as i8)
         .chain([0])
@@ -216,7 +211,7 @@ fn f34(a0: i64) -> Vec<i8> {
 }
 
 fn f35(a0: i64) -> Vec<i8> {
-    a0.format_into(&mut std::fmt::NumBuffer::new())
+    i64::format_into(a0, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as i8)
         .chain([0])
@@ -224,7 +219,7 @@ fn f35(a0: i64) -> Vec<i8> {
 }
 
 fn f36(a0: u32) -> Vec<i8> {
-    a0.format_into(&mut std::fmt::NumBuffer::new())
+    u32::format_into(a0, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as i8)
         .chain([0])
@@ -232,7 +227,7 @@ fn f36(a0: u32) -> Vec<i8> {
 }
 
 fn f37(a0: u64) -> Vec<i8> {
-    a0.format_into(&mut std::fmt::NumBuffer::new())
+    u64::format_into(a0, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as i8)
         .chain([0])
@@ -240,7 +235,7 @@ fn f37(a0: u64) -> Vec<i8> {
 }
 
 fn f38(a0: u64) -> Vec<i8> {
-    a0.format_into(&mut std::fmt::NumBuffer::new())
+    u64::format_into(a0, &mut std::fmt::NumBuffer::new())
         .bytes()
         .map(|__b| __b as i8)
         .chain([0])

@@ -1822,8 +1822,8 @@ let mut allocator : *mut CxxAllocator<std_variant_int__std_basic_string_char__> 
 } }
 impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ >, ) -> LvalueRef<std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ > { let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____  ; let other =  other.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____  ; object!(taken, std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____::constructor_3(RvalueRef::bind(other ))); ;
 ;
-std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____::swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( & mut taken ) , ) ;
-return LvalueRef ::bind ( & mut ( * this ) ) ;
+if   ( this ) != (   other   )   { std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____::swap ( LvalueRef::bind(this ) , LvalueRef ::bind ( & mut taken ) , ) ;
+} return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_variant_int__std_basic_string_char_____std_variant_int__std_basic_string_char____std_allocator_std_variant_int__std_basic_string_char____  ; if ! ( ( ( * this ) . __node_ ).is_null() ) {   { let _allocator: *const CxxAllocator<std_variant_int__std_basic_string_char__>  = & ( * ( * this ) . __allocator_ ) ; let _object: *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  = ( * this ) . __node_ ; __cpp2rust_delete_8 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
 } { let __p = ( * this ) . __allocator_ ;
@@ -2123,7 +2123,7 @@ pub struct std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____s
 }
 impl std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ { pub unsafe fn constructor_9(this: *mut Self, values: ParameterObject<CxxInitializerList<std_variant_int__std_basic_string_char__> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_variant_int__std_basic_string_char___ >>, equal: LvalueRef<Const<std_equal_to_std_variant_int__std_basic_string_char___ >>, allocator: LvalueRef<Const<CxxAllocator<std_variant_int__std_basic_string_char__> >>, ) { let values =  values.as_ptr() as *mut CxxInitializerList<std_variant_int__std_basic_string_char__>  ; let hash =  hash.as_ptr() as *const std_hash_std_variant_int__std_basic_string_char___  ; let equal =  equal.as_ptr() as *const std_equal_to_std_variant_int__std_basic_string_char___  ; let allocator =  allocator.as_ptr() as *const CxxAllocator<std_variant_int__std_basic_string_char__>  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(  * hash   ); (&raw mut (*this).equal_).write(  * equal   ); (&raw mut (*this).allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } }); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(this ) , 1_usize , ) ;
-  { let _first: *const std_variant_int__std_basic_string_char__  = (  * values   ).begin() ; let _last: *const std_variant_int__std_basic_string_char__  = (  * values   ).end() ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__insert_all_78_const_class_std_variant_int__class_std_basic_string_char____ptr ( LvalueRef::bind(this ) , _first , _last , buckets , ) }   ;
+  { let _first: *const std_variant_int__std_basic_string_char__  = (  * values   ).begin() ; let _last: *const std_variant_int__std_basic_string_char__  = (  * values   ).end() ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__insert_all_80_const_class_std_variant_int__class_std_basic_string_char____ptr ( LvalueRef::bind(this ) , _first , _last , buckets , ) }   ;
 } pub unsafe fn constructor_13(this: *mut Self, other: LvalueRef<Const<std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_ >>, ) { let other =  other.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; (&raw mut (*this).head_).write( Box::leak(Box::<std___cpp2rust_hash_link >::new(<std___cpp2rust_hash_link >::default() )) as *mut std___cpp2rust_hash_link   ); (&raw mut (*this).buckets_).write(std::ptr::null_mut() ); (&raw mut (*this).bucket_count_).write(0_usize ); (&raw mut (*this).size_).write(0_usize ); (&raw mut (*this).max_load_factor_).write(1_f32 ); (&raw mut (*this).next_resize_).write(0_usize ); (&raw mut (*this).hash_).write(( * other ) . hash_ ); (&raw mut (*this).equal_).write(( * other ) . equal_ ); __cpp2rust_copied_9 ( &raw mut (*this).allocator_ , LvalueRef ::bind ( & ( * other ) . allocator_ ) , ) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
  } }); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__copy_from ( LvalueRef::bind(this ) , LvalueRef ::bind ( other ) , ) ;
@@ -2143,14 +2143,14 @@ __v } ;
 } pub unsafe fn insert_41 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_, bool) , value: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let value =  value.as_ptr() as *const std_variant_int__std_basic_string_char__  ; { let mut code : usize = std___cpp2rust_variant_hash_true__int__std_basic_string_char__ :: operator_call ( LvalueRef::bind(&raw const (*(&raw const ( * this ) . hash_ . __base ).cast_mut().cast::<std___cpp2rust_variant_hash_true__int__std_basic_string_char__ >()) ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__   ) , ) ;
 ;
 ;
-{ let mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__find_89_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__   ) , code , ) ;
+{ let mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__find_91_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__   ) , code , ) ;
 ;
 ;
 if ! ( node ).is_null() { __return .write ( ( { let mut __v: std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_  = ZeroInitialization::zero_init(); std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_::constructor_2(&raw mut __v,  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   ) ;
 __v }  ,  false  ) ) ;
 return ;
 ;
-} } __return .write ( (   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_75_const_class_std_variant_int__class_std_basic_string_char____ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( value ) , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(__object) , _node , code , ) }    ,  true  ) ) ;
+} } __return .write ( (   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_77_const_class_std_variant_int__class_std_basic_string_char____ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( value ) , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(__object) , _node , code , std::ptr::null_mut() , ) }    ,  true  ) ) ;
 return ;
 ;
 } panic!("ub: non-void function does not return a value") } unsafe fn __delete ( this: LvalueRef<Const<Self>> , mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ , ) { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; __cpp2rust_delete_8 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
@@ -2166,7 +2166,7 @@ swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).b
 } else { { let mut position : std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::begin_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_8: std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_  = & position ; temporary!(__tmp_8 = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_27 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_8 ) , ) }   } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_, bool)  = ZeroInitialization::zero_init();   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_75_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__ ) )  as *mut std_variant_int__std_basic_string_char__) ) ) , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__insert_node ( LvalueRef::bind(__object) , &raw mut __v , _node , ) }   ;
+'loop_: while { temporary!(__tmp_8: std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_  = & position ; temporary!(__tmp_8 = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_ne_27 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_8 ) , ) }   } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_, bool)  = ZeroInitialization::zero_init();   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_77_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__ ) )  as *mut std_variant_int__std_basic_string_char__) ) ) , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__insert_node ( LvalueRef::bind(__object) , &raw mut __v , _node , ) }   ;
 } ;
 } std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
@@ -2193,7 +2193,7 @@ if   ( needed ) >= (   ( * this ) . bucket_count_ as f64   )   { let mut count :
 if   ( count ) < ( ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) )   { count = ( ( * this ) . bucket_count_ ) . wrapping_mul ( 2_usize ) ;
 } ( { let __object = this ; let _count: usize  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this ) , count , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__rehash ( LvalueRef::bind(__object) , _count , ) } ) ;
 } else { ( * this ) . next_resize_ =   (   (   ( * this ) . bucket_count_ as f64   ) * (   ( * this ) . max_load_factor_ as f64   )   ) as usize   ;
-} } unsafe fn __attach ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ , mut code : usize , ) -> std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__grow ( LvalueRef::bind(this ) , 1_usize , ) ;
+} } unsafe fn __attach ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ , mut code : usize , mut hint : *mut std___cpp2rust_hash_link , ) -> std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_ { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__grow ( LvalueRef::bind(this ) , 1_usize , ) ;
 ( * node ) . code = code ;
   { let _bucket: usize  = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__link_first ( LvalueRef::bind(this ) ,  base_ptr!(node , __base) as *mut std___cpp2rust_hash_link   , _bucket , ) }   ;
 } ( * this ) . size_ .prefix_inc() ;
@@ -2211,7 +2211,7 @@ if ! ( ( ( * link ) . next ).is_null() ) { ( * ( * this ) . buckets_ . offset ( 
 } unsafe fn __insert_node ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_, bool) , mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let mut code : usize = std___cpp2rust_variant_hash_true__int__std_basic_string_char__ :: operator_call ( LvalueRef::bind(&raw const (*(&raw const ( * this ) . hash_ . __base ).cast_mut().cast::<std___cpp2rust_variant_hash_true__int__std_basic_string_char__ >()) ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__   ) , ) ;
 ;
 ;
-{ { let mut found : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__find_89_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__   ) , code , ) ;
+{ { let mut found : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__find_91_class_std_variant_int__class_std_basic_string_char___ ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char___::key ( LvalueRef ::bind ( & ( * node ) . value ) , ) ).as_ptr() as *const std_variant_int__std_basic_string_char__   ) , code , ) ;
 ;
 ;
 if ! ( found ).is_null() { std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__delete ( LvalueRef::bind(( this ) .cast_const() ) , node , ) ;
@@ -2219,7 +2219,7 @@ __return .write ( ( { let mut __v: std___cpp2rust_hash_iterator_std_variant_int_
 __v }  ,  false  ) ) ;
 return ;
 ;
-} } __return .write ( ( std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(this ) , node , code , )  ,  true  ) ) ;
+} } __return .write ( ( std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__attach ( LvalueRef::bind(this ) , node , code , std::ptr::null_mut() , )  ,  true  ) ) ;
 return ;
 ;
 } panic!("ub: non-void function does not return a value") } unsafe fn __rehash ( this: LvalueRef<Self> , mut count : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let mut link : *mut std___cpp2rust_hash_link = ( * ( * this ) . head_ ) . next ;
@@ -2274,7 +2274,7 @@ let mut last : *mut std___cpp2rust_hash_link = ( * this ) . head_ ;
 { let mut link : *mut std___cpp2rust_hash_link = ( * ( * other ) . head_ ) . next ;
 ;
 ;
-'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_75_class_std_variant_int__class_std_basic_string_char____ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( & mut ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base) as *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ ) ) . value ) , ) ;
+'loop_: while ! ( ( link ).is_null() ) { 'for_body: { let mut node : *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__new_77_class_std_variant_int__class_std_basic_string_char____ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( & mut ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base) as *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ ) ) . value ) , ) ;
 ;
 ;
 ( * node ) . code = ( * (derived_ptr!(link , std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___, __base) as *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ ) ) . code ;
@@ -2288,14 +2288,14 @@ if (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() { 
 } } ( * this ) . size_ = ( * other ) . size_ ;
 ( * this ) . max_load_factor_ = ( * other ) . max_load_factor_ ;
 ( * this ) . next_resize_ = ( * other ) . next_resize_ ;
-} unsafe fn __new_75_const_class_std_variant_int__class_std_basic_string_char____ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let args =  args.as_ptr() as *const std_variant_int__std_basic_string_char__  ; return __cpp2rust_new_node_5 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
-} unsafe fn __new_75_class_std_variant_int__class_std_basic_string_char____ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_variant_int__std_basic_string_char__ >, ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let args =  args.as_ptr() as *mut std_variant_int__std_basic_string_char__  ; return __cpp2rust_new_node_6 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
-} unsafe fn __new_75_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_variant_int__std_basic_string_char__ >, ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let args =  args.as_ptr() as *mut std_variant_int__std_basic_string_char__  ; return __cpp2rust_new_node_7 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
-} unsafe fn __insert_all_78_const_class_std_variant_int__class_std_basic_string_char____ptr ( this: LvalueRef<Self> , mut first : *const std_variant_int__std_basic_string_char__ , mut last : *const std_variant_int__std_basic_string_char__ , mut buckets : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; { } ( { let __object = this ; let _count: usize  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(__object) , _count , ) } ) ;
+} unsafe fn __new_77_const_class_std_variant_int__class_std_basic_string_char____ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let args =  args.as_ptr() as *const std_variant_int__std_basic_string_char__  ; return __cpp2rust_new_node_5 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_77_class_std_variant_int__class_std_basic_string_char____ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_variant_int__std_basic_string_char__ >, ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let args =  args.as_ptr() as *mut std_variant_int__std_basic_string_char__  ; return __cpp2rust_new_node_6 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_77_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_variant_int__std_basic_string_char__ >, ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let args =  args.as_ptr() as *mut std_variant_int__std_basic_string_char__  ; return __cpp2rust_new_node_7 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
+} unsafe fn __insert_all_80_const_class_std_variant_int__class_std_basic_string_char____ptr ( this: LvalueRef<Self> , mut first : *const std_variant_int__std_basic_string_char__ , mut last : *const std_variant_int__std_basic_string_char__ , mut buckets : usize , ) { let this =  this.as_ptr() as *mut std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; { } ( { let __object = this ; let _count: usize  = std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__next_bucket_count ( LvalueRef::bind(this ) , buckets , ) ; std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::__reset ( LvalueRef::bind(__object) , _count , ) } ) ;
 'loop_: while   ( first ) != ( last )   { { let mut __v: (std___cpp2rust_hash_iterator_std_variant_int__std_basic_string_char____true_, bool)  = ZeroInitialization::zero_init(); std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_::insert_41 ( LvalueRef::bind(this ) , &raw mut __v , LvalueRef ::bind ( & ( * first ) ) , ) ;
 } ;
 first .prefix_inc() ;
-} } unsafe fn __find_89_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, mut code : usize , ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let key =  key.as_ptr() as *const std_variant_int__std_basic_string_char__  ; let mut bucket : usize = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
+} } unsafe fn __find_91_class_std_variant_int__class_std_basic_string_char___ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<std_variant_int__std_basic_string_char__ >>, mut code : usize , ) -> *mut std___cpp2rust_hash_node_std_variant_int__std_basic_string_char___ { let this =  this.as_ptr() as *const std___cpp2rust_hash_table_std_variant_int__std_basic_string_char____std_variant_int__std_basic_string_char____std___cpp2rust_key_of_set_std_variant_int__std_basic_string_char_____std_hash_std_variant_int__std_basic_string_char_____std_equal_to_std_variant_int__std_basic_string_char_____std_allocator_std_variant_int__std_basic_string_char_____true_  ; let key =  key.as_ptr() as *const std_variant_int__std_basic_string_char__  ; let mut bucket : usize = ( code ) . wrapping_rem ( ( * this ) . bucket_count_ ) ;
 ;
 ;
 if (   * ( * this ) . buckets_ . offset ( ( bucket ) as isize )   ).is_null() { return std::ptr::null_mut() ;
@@ -2975,10 +2975,15 @@ impl std_variant_int__T_ {
         args: *const [libc::c_char; 2],
     ) -> LvalueRef<T> {
         let this = this.as_ptr() as *mut std_variant_int__T_;
-        std___cpp2rust_variant_storage_false__int__T_::__reset(LvalueRef::bind(
-            &raw mut (*this).__base,
-        ));
-        std_variant_int__T_::__construct_19_1_const_char__ref_arr2arr(LvalueRef::bind(this), args);
+        {
+            std___cpp2rust_variant_storage_false__int__T_::__reset(LvalueRef::bind(
+                &raw mut (*this).__base,
+            ));
+            std_variant_int__T_::__construct_19_1_const_char__ref_arr2arr(
+                LvalueRef::bind(this),
+                args,
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_56(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut T,
@@ -2990,13 +2995,15 @@ impl std_variant_int__T_ {
     ) -> LvalueRef<i32> {
         let this = this.as_ptr() as *mut std_variant_int__T_;
         let args = args.as_ptr() as *const i32;
-        std___cpp2rust_variant_storage_false__int__T_::__reset(LvalueRef::bind(
-            &raw mut (*this).__base,
-        ));
-        std_variant_int__T_::__construct_19_0_const_int_ref(
-            LvalueRef::bind(this),
-            LvalueRef::bind(args),
-        );
+        {
+            std___cpp2rust_variant_storage_false__int__T_::__reset(LvalueRef::bind(
+                &raw mut (*this).__base,
+            ));
+            std_variant_int__T_::__construct_19_0_const_int_ref(
+                LvalueRef::bind(this),
+                LvalueRef::bind(args),
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_57(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut i32,
@@ -3008,13 +3015,15 @@ impl std_variant_int__T_ {
     ) -> LvalueRef<T> {
         let this = this.as_ptr() as *mut std_variant_int__T_;
         let args = args.as_ptr() as *mut T;
-        std___cpp2rust_variant_storage_false__int__T_::__reset(LvalueRef::bind(
-            &raw mut (*this).__base,
-        ));
-        std_variant_int__T_::__construct_19_1_struct_T(
-            LvalueRef::bind(this),
-            RvalueRef::bind(args),
-        );
+        {
+            std___cpp2rust_variant_storage_false__int__T_::__reset(LvalueRef::bind(
+                &raw mut (*this).__base,
+            ));
+            std_variant_int__T_::__construct_19_1_struct_T(
+                LvalueRef::bind(this),
+                RvalueRef::bind(args),
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_56(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut T,
@@ -3407,10 +3416,15 @@ impl std_variant_int__Bad_ {
     ) -> LvalueRef<Bad> {
         let this = this.as_ptr() as *mut std_variant_int__Bad_;
         let args = args.as_ptr() as *mut i32;
-        std___cpp2rust_variant_storage_true__int__Bad_::__reset(LvalueRef::bind(
-            &raw mut (*this).__base,
-        ));
-        std_variant_int__Bad_::__construct_19_1_int(LvalueRef::bind(this), RvalueRef::bind(args));
+        {
+            std___cpp2rust_variant_storage_true__int__Bad_::__reset(LvalueRef::bind(
+                &raw mut (*this).__base,
+            ));
+            std_variant_int__Bad_::__construct_19_1_int(
+                LvalueRef::bind(this),
+                RvalueRef::bind(args),
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_71(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut Bad,
@@ -3422,10 +3436,15 @@ impl std_variant_int__Bad_ {
     ) -> LvalueRef<i32> {
         let this = this.as_ptr() as *mut std_variant_int__Bad_;
         let args = args.as_ptr() as *mut i32;
-        std___cpp2rust_variant_storage_true__int__Bad_::__reset(LvalueRef::bind(
-            &raw mut (*this).__base,
-        ));
-        std_variant_int__Bad_::__construct_19_0_int(LvalueRef::bind(this), RvalueRef::bind(args));
+        {
+            std___cpp2rust_variant_storage_true__int__Bad_::__reset(LvalueRef::bind(
+                &raw mut (*this).__base,
+            ));
+            std_variant_int__Bad_::__construct_19_0_int(
+                LvalueRef::bind(this),
+                RvalueRef::bind(args),
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_70(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut i32,
@@ -3660,13 +3679,15 @@ impl std_variant_int__std_basic_string_char__ {
     ) -> LvalueRef<i32> {
         let this = this.as_ptr() as *mut std_variant_int__std_basic_string_char__;
         let args = args.as_ptr() as *const i32;
-        std___cpp2rust_variant_storage_false__int__std_basic_string_char__::__reset(
-            LvalueRef::bind(&raw mut (*this).__base),
-        );
-        std_variant_int__std_basic_string_char__::__construct_19_0_const_int_ref(
-            LvalueRef::bind(this),
-            LvalueRef::bind(args),
-        );
+        {
+            std___cpp2rust_variant_storage_false__int__std_basic_string_char__::__reset(
+                LvalueRef::bind(&raw mut (*this).__base),
+            );
+            std_variant_int__std_basic_string_char__::__construct_19_0_const_int_ref(
+                LvalueRef::bind(this),
+                LvalueRef::bind(args),
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_84(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut i32,
@@ -3678,13 +3699,15 @@ impl std_variant_int__std_basic_string_char__ {
     ) -> LvalueRef<Vec<libc::c_char>> {
         let this = this.as_ptr() as *mut std_variant_int__std_basic_string_char__;
         let args = args.as_ptr() as *mut Vec<libc::c_char>;
-        std___cpp2rust_variant_storage_false__int__std_basic_string_char__::__reset(
-            LvalueRef::bind(&raw mut (*this).__base),
-        );
-        std_variant_int__std_basic_string_char__::__construct_19_1_class_std_basic_string_char_(
-            LvalueRef::bind(this),
-            RvalueRef::bind(args),
-        );
+        {
+            std___cpp2rust_variant_storage_false__int__std_basic_string_char__::__reset(
+                LvalueRef::bind(&raw mut (*this).__base),
+            );
+            std_variant_int__std_basic_string_char__::__construct_19_1_class_std_basic_string_char_(
+                LvalueRef::bind(this),
+                RvalueRef::bind(args),
+            );
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_85(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut Vec<libc::c_char>,
@@ -4141,10 +4164,10 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
         let list = list.as_ptr() as *mut CxxInitializerList<i32>;
         let this = this.as_ptr() as *mut std_variant_std_vector_int__std_allocator_int____int_;
         let args = args.as_ptr() as *mut CxxAllocator<i32>;
-        std___cpp2rust_variant_storage_false__std_vector_int__std_allocator_int____int_::__reset(
-            LvalueRef::bind(&raw mut (*this).__base),
-        );
-        std_variant_std_vector_int__std_allocator_int____int_::__construct_19_0_class_std_initializer_list_int__ref_class_std_allocator_int_ ( LvalueRef::bind(this ) , LvalueRef ::bind ( list ) , RvalueRef ::bind ( args ) , ) ;
+        {
+            std___cpp2rust_variant_storage_false__std_vector_int__std_allocator_int____int_::__reset ( LvalueRef::bind(&raw mut ( * this ) . __base ) , ) ;
+            std_variant_std_vector_int__std_allocator_int____int_::__construct_19_0_class_std_initializer_list_int__ref_class_std_allocator_int_ ( LvalueRef::bind(this ) , LvalueRef ::bind ( list ) , RvalueRef ::bind ( args ) , ) ;
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_108(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut CxxVector<i32>,
@@ -4228,10 +4251,12 @@ impl std_variant_std_monostate__std_mutex_ {
     }
     pub unsafe fn emplace_12_1_0(this: LvalueRef<Self>) -> LvalueRef<std_mutex> {
         let this = this.as_ptr() as *mut std_variant_std_monostate__std_mutex_;
-        std___cpp2rust_variant_storage_false__std_monostate__std_mutex_::__reset(LvalueRef::bind(
-            &raw mut (*this).__base,
-        ));
-        std_variant_std_monostate__std_mutex_::__construct_19_1(LvalueRef::bind(this));
+        {
+            std___cpp2rust_variant_storage_false__std_monostate__std_mutex_::__reset(
+                LvalueRef::bind(&raw mut (*this).__base),
+            );
+            std_variant_std_monostate__std_mutex_::__construct_19_1(LvalueRef::bind(this));
+        }
         return LvalueRef::bind(
             (__cpp2rust_alternative_124(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                 as *mut std_mutex,
@@ -4297,6 +4322,30 @@ pub unsafe fn __cpp2rust_index_among_138() -> usize {
     }
     panic!("ub: non-void function does not return a value")
 }
+pub static mut __cpp2rust_is_small_139: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe {
+        (false) && (true) && ((::std::mem::size_of::<T>()) <= (256_usize))
+    });
+pub static mut __cpp2rust_is_small_141: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe {
+        (true) && (true) && ((::std::mem::size_of::<i32>()) <= (256_usize))
+    });
+pub static mut __cpp2rust_is_small_143: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe {
+        (false) && (true) && ((::std::mem::size_of::<Bad>()) <= (256_usize))
+    });
+pub static mut __cpp2rust_is_small_145: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe {
+        (false) && (true) && ((::std::mem::size_of::<CxxVector<i32>>()) <= (256_usize))
+    });
+pub static mut __cpp2rust_is_small_147: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe {
+        (false) && (false) && ((::std::mem::size_of::<std_mutex>()) <= (256_usize))
+    });
+pub static mut __cpp2rust_is_small_149: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe {
+        (false) && (true) && ((::std::mem::size_of::<Vec<libc::c_char>>()) <= (256_usize))
+    });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4312,7 +4361,7 @@ pub static mut __cpp2rust_is_trivial_alternative_42: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
 pub static mut __cpp2rust_is_trivial_alternative_61: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && (false) && (true) && (true) && (true) });
-pub static mut __cpp2rust_is_trivial_alternative_154: std::cell::LazyCell<bool> =
+pub static mut __cpp2rust_is_trivial_alternative_166: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && (false) && (false) && (false) && (false) });
 pub static mut __cpp2rust_is_trivial_alternative_111: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && (false) && (false) && (false) && (false) });
@@ -4641,7 +4690,7 @@ pub unsafe fn __cpp2rust_alternative_56(
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__int__T_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_185(LvalueRef::bind(
+            (__cpp2rust_alternative_197(LvalueRef::bind(
                 &mut (*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__T_>()),
@@ -4651,7 +4700,7 @@ pub unsafe fn __cpp2rust_alternative_56(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_185(
+pub unsafe fn __cpp2rust_alternative_197(
     all: LvalueRef<std___cpp2rust_union_false__T_>,
 ) -> LvalueRef<T> {
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__T_;
@@ -4666,7 +4715,7 @@ pub unsafe fn __cpp2rust_alternative_71(
     let all = all.as_ptr() as *mut std___cpp2rust_union_true__int__Bad_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_186(LvalueRef::bind(
+            (__cpp2rust_alternative_198(LvalueRef::bind(
                 &mut (*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_true__Bad_>()),
@@ -4676,7 +4725,7 @@ pub unsafe fn __cpp2rust_alternative_71(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_186(
+pub unsafe fn __cpp2rust_alternative_198(
     all: LvalueRef<std___cpp2rust_union_true__Bad_>,
 ) -> LvalueRef<Bad> {
     let all = all.as_ptr() as *mut std___cpp2rust_union_true__Bad_;
@@ -4700,7 +4749,7 @@ pub unsafe fn __cpp2rust_alternative_87(
     let all = all.as_ptr() as *const std___cpp2rust_union_false__int__std_basic_string_char__;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_187(LvalueRef::bind(
+            (__cpp2rust_alternative_199(LvalueRef::bind(
                 &(*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__std_basic_string_char__>()),
@@ -4710,7 +4759,7 @@ pub unsafe fn __cpp2rust_alternative_87(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_187(
+pub unsafe fn __cpp2rust_alternative_199(
     all: LvalueRef<Const<std___cpp2rust_union_false__std_basic_string_char__>>,
 ) -> LvalueRef<Const<Vec<libc::c_char>>> {
     let all = all.as_ptr() as *const std___cpp2rust_union_false__std_basic_string_char__;
@@ -4770,7 +4819,7 @@ pub unsafe fn __cpp2rust_alternative_59(
     let all = all.as_ptr() as *const std___cpp2rust_union_false__int__T_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_188(LvalueRef::bind(
+            (__cpp2rust_alternative_200(LvalueRef::bind(
                 &(*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__T_>()),
@@ -4780,7 +4829,7 @@ pub unsafe fn __cpp2rust_alternative_59(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_188(
+pub unsafe fn __cpp2rust_alternative_200(
     all: LvalueRef<Const<std___cpp2rust_union_false__T_>>,
 ) -> LvalueRef<Const<T>> {
     let all = all.as_ptr() as *const std___cpp2rust_union_false__T_;
@@ -4804,7 +4853,7 @@ pub unsafe fn __cpp2rust_alternative_73(
     let all = all.as_ptr() as *const std___cpp2rust_union_true__int__Bad_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_189(LvalueRef::bind(
+            (__cpp2rust_alternative_201(LvalueRef::bind(
                 &(*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_true__Bad_>()),
@@ -4814,7 +4863,7 @@ pub unsafe fn __cpp2rust_alternative_73(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_189(
+pub unsafe fn __cpp2rust_alternative_201(
     all: LvalueRef<Const<std___cpp2rust_union_true__Bad_>>,
 ) -> LvalueRef<Const<Bad>> {
     let all = all.as_ptr() as *const std___cpp2rust_union_true__Bad_;
@@ -4838,7 +4887,7 @@ pub unsafe fn __cpp2rust_alternative_85(
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__int__std_basic_string_char__;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_190(LvalueRef::bind(
+            (__cpp2rust_alternative_202(LvalueRef::bind(
                 &mut (*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__std_basic_string_char__>()),
@@ -4848,7 +4897,7 @@ pub unsafe fn __cpp2rust_alternative_85(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_190(
+pub unsafe fn __cpp2rust_alternative_202(
     all: LvalueRef<std___cpp2rust_union_false__std_basic_string_char__>,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__std_basic_string_char__;
@@ -4861,14 +4910,14 @@ pub unsafe fn __cpp2rust_alternative_190(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_191(
+pub unsafe fn __cpp2rust_alternative_203(
     all: LvalueRef<std___cpp2rust_union_false__std_vector_int__std_allocator_int____int_>,
 ) -> LvalueRef<i32> {
     let all =
         all.as_ptr() as *mut std___cpp2rust_union_false__std_vector_int__std_allocator_int____int_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_192(LvalueRef::bind(
+            (__cpp2rust_alternative_204(LvalueRef::bind(
                 &mut (*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__int_>()),
@@ -4878,7 +4927,7 @@ pub unsafe fn __cpp2rust_alternative_191(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_192(
+pub unsafe fn __cpp2rust_alternative_204(
     all: LvalueRef<std___cpp2rust_union_false__int_>,
 ) -> LvalueRef<i32> {
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__int_;
@@ -4887,7 +4936,7 @@ pub unsafe fn __cpp2rust_alternative_192(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_193(
+pub unsafe fn __cpp2rust_alternative_205(
     all: LvalueRef<std___cpp2rust_union_false__std_monostate__std_mutex_>,
 ) -> LvalueRef<std_monostate> {
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__std_monostate__std_mutex_;
@@ -4902,7 +4951,7 @@ pub unsafe fn __cpp2rust_alternative_124(
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__std_monostate__std_mutex_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_194(LvalueRef::bind(
+            (__cpp2rust_alternative_206(LvalueRef::bind(
                 &mut (*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__std_mutex_>()),
@@ -4912,7 +4961,7 @@ pub unsafe fn __cpp2rust_alternative_124(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_194(
+pub unsafe fn __cpp2rust_alternative_206(
     all: LvalueRef<std___cpp2rust_union_false__std_mutex_>,
 ) -> LvalueRef<std_mutex> {
     let all = all.as_ptr() as *mut std___cpp2rust_union_false__std_mutex_;
@@ -5258,7 +5307,7 @@ impl std___cpp2rust_variant_storage_false__std_vector_int__std_allocator_int____
         {
             if ((*this).__index as u64) == (1_u64) {
                 (*this).__index = (18446744073709551615 as usize) as u8;
-                _ = (__cpp2rust_alternative_191(LvalueRef::bind(&mut (*this).__all))).as_ptr()
+                _ = (__cpp2rust_alternative_203(LvalueRef::bind(&mut (*this).__all))).as_ptr()
                     as *mut i32;
             } else {
                 std___cpp2rust_variant_storage_false__std_vector_int__std_allocator_int____int_::__destroy_7_2 ( LvalueRef::bind(this ) , ) ;
@@ -5319,7 +5368,7 @@ impl std___cpp2rust_variant_storage_false__std_monostate__std_mutex_ {
         {
             if ((*this).__index as u64) == (0_u64) {
                 (*this).__index = (18446744073709551615 as usize) as u8;
-                _ = (__cpp2rust_alternative_193(LvalueRef::bind(&mut (*this).__all))).as_ptr()
+                _ = (__cpp2rust_alternative_205(LvalueRef::bind(&mut (*this).__all))).as_ptr()
                     as *mut std_monostate;
             } else {
                 std___cpp2rust_variant_storage_false__std_monostate__std_mutex_::__destroy_7_1(
@@ -5371,34 +5420,34 @@ impl std_variant_int__std_basic_string_char__ {}
 impl std_variant_int__std_basic_string_char__ {}
 impl std_variant_std_vector_int__std_allocator_int____int_ {}
 impl std_variant_std_monostate__std_mutex_ {}
-pub unsafe fn get_195(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
+pub unsafe fn get_207(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
     let v = v.as_ptr() as *mut std_variant_int__T_;
     if (std_variant_int__T_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize) {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     return LvalueRef::bind(
         (__cpp2rust_alternative_56(LvalueRef::bind(&mut (*v).__base.__all))).as_ptr() as *mut T,
     );
 }
-pub unsafe fn get_197(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<i32> {
+pub unsafe fn get_209(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<i32> {
     let v = v.as_ptr() as *mut std_variant_int__Bad_;
     if (std_variant_int__Bad_::index(LvalueRef::bind(&raw const (*v)))) != (0_u64 as usize) {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     return LvalueRef::bind(
         (__cpp2rust_alternative_70(LvalueRef::bind(&mut (*v).__base.__all))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn get_198(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<Bad> {
+pub unsafe fn get_210(v: LvalueRef<std_variant_int__Bad_>) -> LvalueRef<Bad> {
     let v = v.as_ptr() as *mut std_variant_int__Bad_;
     if (std_variant_int__Bad_::index(LvalueRef::bind(&raw const (*v)))) != (1_u64 as usize) {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     return LvalueRef::bind(
         (__cpp2rust_alternative_71(LvalueRef::bind(&mut (*v).__base.__all))).as_ptr() as *mut Bad,
     );
 }
-pub unsafe fn get_199(
+pub unsafe fn get_211(
     v: LvalueRef<std_variant_std_vector_int__std_allocator_int____int_>,
 ) -> LvalueRef<CxxVector<i32>> {
     let v = v.as_ptr() as *mut std_variant_std_vector_int__std_allocator_int____int_;
@@ -5406,43 +5455,43 @@ pub unsafe fn get_199(
         &raw const (*v),
     ))) != (0_u64 as usize)
     {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     return LvalueRef::bind(
         (__cpp2rust_alternative_108(LvalueRef::bind(&mut (*v).__base.__all))).as_ptr()
             as *mut CxxVector<i32>,
     );
 }
-pub unsafe fn get_200(
+pub unsafe fn get_212(
     v: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> LvalueRef<Const<Vec<libc::c_char>>> {
     let v = v.as_ptr() as *const std_variant_int__std_basic_string_char__;
     if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*v))))
         != (1_u64 as usize)
     {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     return LvalueRef::bind(
         (__cpp2rust_alternative_87(LvalueRef::bind(&(*v).__base.__all))).as_ptr()
             as *const Vec<libc::c_char>,
     );
 }
-pub unsafe fn get_201(
+pub unsafe fn get_213(
     v: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> LvalueRef<Const<i32>> {
     let v = v.as_ptr() as *const std_variant_int__std_basic_string_char__;
     if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*v))))
         != (0_u64 as usize)
     {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     return LvalueRef::bind(
         (__cpp2rust_alternative_86(LvalueRef::bind(&(*v).__base.__all))).as_ptr() as *const i32,
     );
 }
-pub unsafe fn get_202(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
+pub unsafe fn get_214(v: LvalueRef<std_variant_int__T_>) -> LvalueRef<T> {
     let v = v.as_ptr() as *mut std_variant_int__T_;
-    return LvalueRef::bind((get_195(LvalueRef::bind(v))).as_ptr() as *mut T);
+    return LvalueRef::bind((get_207(LvalueRef::bind(v))).as_ptr() as *mut T);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5475,7 +5524,7 @@ impl std___cpp2rust_visitor_void__1_ {
                 return;
             }
         }
-        std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__int_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind (  (get_197 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut i32   ) , ) ;
+        std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__int_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind (  (get_209 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut i32   ) , ) ;
         return;
     }
     pub unsafe fn visit_from_2_1_class__lambda_at_variant_semantics_cpp_73_16__class_std_variant_int__struct_Bad__ref(
@@ -5485,7 +5534,7 @@ impl std___cpp2rust_visitor_void__1_ {
         let f = f.as_ptr() as *mut FnPtr<Generic>;
         let v = v.as_ptr() as *mut std_variant_int__Bad_;
         {}
-        std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__struct_Bad_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind (  (get_198 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut Bad   ) , ) ;
+        std___cpp2rust_visitor_void__0_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__struct_Bad_ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind (  (get_210 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *mut Bad   ) , ) ;
         return;
     }
 }
@@ -5519,18 +5568,18 @@ impl std___cpp2rust_visitor_void__0_ {
         }
     }
 }
-pub unsafe fn visit_203(f: RvalueRef<FnPtr<Generic>>, variants: LvalueRef<std_variant_int__Bad_>) {
+pub unsafe fn visit_215(f: RvalueRef<FnPtr<Generic>>, variants: LvalueRef<std_variant_int__Bad_>) {
     let f = f.as_ptr() as *mut FnPtr<Generic>;
     let variants = variants.as_ptr() as *mut std_variant_int__Bad_;
     if (std_variant_int__Bad_::valueless_by_exception(LvalueRef::bind(&raw const (*variants))))
         || (false)
     {
-        throwing___throw_bad_variant_access_196();
+        throwing___throw_bad_variant_access_208();
     }
     std___cpp2rust_visitor_void__1_::visit_1_class__lambda_at_variant_semantics_cpp_73_16__class_std_variant_int__struct_Bad__ref ( RvalueRef ::bind ( f ) , LvalueRef ::bind ( variants ) , ) ;
     return;
 }
-pub unsafe fn __cpp2rust_variant_equal_204(
+pub unsafe fn __cpp2rust_variant_equal_216(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5540,23 +5589,23 @@ pub unsafe fn __cpp2rust_variant_equal_204(
         if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*a))))
             != (0_u64 as usize)
         {
-            return __cpp2rust_variant_equal_205(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_equal_217(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return (*((get_201(LvalueRef::bind(a))).as_ptr() as *const i32))
-        == (*((get_201(LvalueRef::bind(b))).as_ptr() as *const i32));
+    return (*((get_213(LvalueRef::bind(a))).as_ptr() as *const i32))
+        == (*((get_213(LvalueRef::bind(b))).as_ptr() as *const i32));
 }
-pub unsafe fn __cpp2rust_variant_equal_205(
+pub unsafe fn __cpp2rust_variant_equal_217(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_variant_int__std_basic_string_char__;
     let b = b.as_ptr() as *const std_variant_int__std_basic_string_char__;
     {}
-    return (&(*((get_200(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>)))
-        == (&(*((get_200(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)));
+    return (&(*((get_212(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>)))
+        == (&(*((get_212(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)));
 }
-pub unsafe fn __cpp2rust_variant_not_equal_206(
+pub unsafe fn __cpp2rust_variant_not_equal_218(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5566,23 +5615,23 @@ pub unsafe fn __cpp2rust_variant_not_equal_206(
         if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*a))))
             != (0_u64 as usize)
         {
-            return __cpp2rust_variant_not_equal_207(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_not_equal_219(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return (*((get_201(LvalueRef::bind(a))).as_ptr() as *const i32))
-        != (*((get_201(LvalueRef::bind(b))).as_ptr() as *const i32));
+    return (*((get_213(LvalueRef::bind(a))).as_ptr() as *const i32))
+        != (*((get_213(LvalueRef::bind(b))).as_ptr() as *const i32));
 }
-pub unsafe fn __cpp2rust_variant_not_equal_207(
+pub unsafe fn __cpp2rust_variant_not_equal_219(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_variant_int__std_basic_string_char__;
     let b = b.as_ptr() as *const std_variant_int__std_basic_string_char__;
     {}
-    return (&(*((get_200(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>)))
-        != (&(*((get_200(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)));
+    return (&(*((get_212(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>)))
+        != (&(*((get_212(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)));
 }
-pub unsafe fn __cpp2rust_variant_less_208(
+pub unsafe fn __cpp2rust_variant_less_220(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5592,26 +5641,26 @@ pub unsafe fn __cpp2rust_variant_less_208(
         if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*a))))
             != (0_u64 as usize)
         {
-            return __cpp2rust_variant_less_209(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_less_221(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return (*((get_201(LvalueRef::bind(a))).as_ptr() as *const i32))
-        < (*((get_201(LvalueRef::bind(b))).as_ptr() as *const i32));
+    return (*((get_213(LvalueRef::bind(a))).as_ptr() as *const i32))
+        < (*((get_213(LvalueRef::bind(b))).as_ptr() as *const i32));
 }
-pub unsafe fn __cpp2rust_variant_less_209(
+pub unsafe fn __cpp2rust_variant_less_221(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_variant_int__std_basic_string_char__;
     let b = b.as_ptr() as *const std_variant_int__std_basic_string_char__;
     {}
-    return (*((get_200(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
+    return (*((get_212(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
         .compare_chars(
-            (*((get_200(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
+            (*((get_212(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
         )
         .is_lt();
 }
-pub unsafe fn __cpp2rust_variant_greater_210(
+pub unsafe fn __cpp2rust_variant_greater_222(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5621,26 +5670,26 @@ pub unsafe fn __cpp2rust_variant_greater_210(
         if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*a))))
             != (0_u64 as usize)
         {
-            return __cpp2rust_variant_greater_211(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_greater_223(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return (*((get_201(LvalueRef::bind(a))).as_ptr() as *const i32))
-        > (*((get_201(LvalueRef::bind(b))).as_ptr() as *const i32));
+    return (*((get_213(LvalueRef::bind(a))).as_ptr() as *const i32))
+        > (*((get_213(LvalueRef::bind(b))).as_ptr() as *const i32));
 }
-pub unsafe fn __cpp2rust_variant_greater_211(
+pub unsafe fn __cpp2rust_variant_greater_223(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_variant_int__std_basic_string_char__;
     let b = b.as_ptr() as *const std_variant_int__std_basic_string_char__;
     {}
-    return (*((get_200(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
+    return (*((get_212(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
         .compare_chars(
-            (*((get_200(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
+            (*((get_212(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
         )
         .is_gt();
 }
-pub unsafe fn __cpp2rust_variant_less_equal_212(
+pub unsafe fn __cpp2rust_variant_less_equal_224(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5650,26 +5699,26 @@ pub unsafe fn __cpp2rust_variant_less_equal_212(
         if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*a))))
             != (0_u64 as usize)
         {
-            return __cpp2rust_variant_less_equal_213(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_less_equal_225(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return (*((get_201(LvalueRef::bind(a))).as_ptr() as *const i32))
-        <= (*((get_201(LvalueRef::bind(b))).as_ptr() as *const i32));
+    return (*((get_213(LvalueRef::bind(a))).as_ptr() as *const i32))
+        <= (*((get_213(LvalueRef::bind(b))).as_ptr() as *const i32));
 }
-pub unsafe fn __cpp2rust_variant_less_equal_213(
+pub unsafe fn __cpp2rust_variant_less_equal_225(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_variant_int__std_basic_string_char__;
     let b = b.as_ptr() as *const std_variant_int__std_basic_string_char__;
     {}
-    return (*((get_200(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
+    return (*((get_212(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
         .compare_chars(
-            (*((get_200(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
+            (*((get_212(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
         )
         .is_le();
 }
-pub unsafe fn __cpp2rust_variant_greater_equal_214(
+pub unsafe fn __cpp2rust_variant_greater_equal_226(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5679,22 +5728,22 @@ pub unsafe fn __cpp2rust_variant_greater_equal_214(
         if (std_variant_int__std_basic_string_char__::index(LvalueRef::bind(&raw const (*a))))
             != (0_u64 as usize)
         {
-            return __cpp2rust_variant_greater_equal_215(LvalueRef::bind(a), LvalueRef::bind(b));
+            return __cpp2rust_variant_greater_equal_227(LvalueRef::bind(a), LvalueRef::bind(b));
         }
     }
-    return (*((get_201(LvalueRef::bind(a))).as_ptr() as *const i32))
-        >= (*((get_201(LvalueRef::bind(b))).as_ptr() as *const i32));
+    return (*((get_213(LvalueRef::bind(a))).as_ptr() as *const i32))
+        >= (*((get_213(LvalueRef::bind(b))).as_ptr() as *const i32));
 }
-pub unsafe fn __cpp2rust_variant_greater_equal_215(
+pub unsafe fn __cpp2rust_variant_greater_equal_227(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_variant_int__std_basic_string_char__;
     let b = b.as_ptr() as *const std_variant_int__std_basic_string_char__;
     {}
-    return (*((get_200(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
+    return (*((get_212(LvalueRef::bind(a))).as_ptr() as *const Vec<libc::c_char>))
         .compare_chars(
-            (*((get_200(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
+            (*((get_212(LvalueRef::bind(b))).as_ptr() as *const Vec<libc::c_char>)).chars(),
         )
         .is_ge();
 }
@@ -5711,9 +5760,9 @@ pub unsafe fn operator_eq_0(
     }
     return (std_variant_int__std_basic_string_char__::valueless_by_exception(LvalueRef::bind(
         &raw const (*a),
-    ))) || (__cpp2rust_variant_equal_204(LvalueRef::bind(a), LvalueRef::bind(b)));
+    ))) || (__cpp2rust_variant_equal_216(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn operator_ne_216(
+pub unsafe fn operator_ne_228(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5726,9 +5775,9 @@ pub unsafe fn operator_ne_216(
     }
     return (!(std_variant_int__std_basic_string_char__::valueless_by_exception(LvalueRef::bind(
         &raw const (*a),
-    )))) && (__cpp2rust_variant_not_equal_206(LvalueRef::bind(a), LvalueRef::bind(b)));
+    )))) && (__cpp2rust_variant_not_equal_218(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn operator_lt_217(
+pub unsafe fn operator_lt_229(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5748,9 +5797,9 @@ pub unsafe fn operator_lt_217(
     }
     return (!(std_variant_int__std_basic_string_char__::valueless_by_exception(LvalueRef::bind(
         &raw const (*a),
-    )))) && (__cpp2rust_variant_less_208(LvalueRef::bind(a), LvalueRef::bind(b)));
+    )))) && (__cpp2rust_variant_less_220(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn operator_gt_218(
+pub unsafe fn operator_gt_230(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5770,9 +5819,9 @@ pub unsafe fn operator_gt_218(
     }
     return (!(std_variant_int__std_basic_string_char__::valueless_by_exception(LvalueRef::bind(
         &raw const (*a),
-    )))) && (__cpp2rust_variant_greater_210(LvalueRef::bind(a), LvalueRef::bind(b)));
+    )))) && (__cpp2rust_variant_greater_222(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn operator_le_219(
+pub unsafe fn operator_le_231(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5792,9 +5841,9 @@ pub unsafe fn operator_le_219(
     }
     return (std_variant_int__std_basic_string_char__::valueless_by_exception(LvalueRef::bind(
         &raw const (*a),
-    ))) || (__cpp2rust_variant_less_equal_212(LvalueRef::bind(a), LvalueRef::bind(b)));
+    ))) || (__cpp2rust_variant_less_equal_224(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn operator_ge_220(
+pub unsafe fn operator_ge_232(
     a: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
     b: LvalueRef<Const<std_variant_int__std_basic_string_char__>>,
 ) -> bool {
@@ -5814,9 +5863,9 @@ pub unsafe fn operator_ge_220(
     }
     return (std_variant_int__std_basic_string_char__::valueless_by_exception(LvalueRef::bind(
         &raw const (*a),
-    ))) || (__cpp2rust_variant_greater_equal_214(LvalueRef::bind(a), LvalueRef::bind(b)));
+    ))) || (__cpp2rust_variant_greater_equal_226(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn swap_221(a: LvalueRef<std_variant_int__T_>, b: LvalueRef<std_variant_int__T_>) {
+pub unsafe fn swap_233(a: LvalueRef<std_variant_int__T_>, b: LvalueRef<std_variant_int__T_>) {
     let a = a.as_ptr() as *mut std_variant_int__T_;
     let b = b.as_ptr() as *mut std_variant_int__T_;
     std_variant_int__T_::swap(LvalueRef::bind(&raw mut (*a)), LvalueRef::bind(b));
@@ -5862,7 +5911,7 @@ impl std___cpp2rust_variant_hash_true__int__std_basic_string_char__ {
             temporary!(__tmp_20: std_hash_int_ = ZeroInitialization::zero_init());
             (0_u64 as u64).wrapping_add(std_hash_int_::operator_call(
                 LvalueRef::bind(&(*(temporary!(__tmp_20 = <std_hash_int_>::default())))),
-                *((get_201(LvalueRef::bind(v))).as_ptr() as *const i32),
+                *((get_213(LvalueRef::bind(v))).as_ptr() as *const i32),
             ) as u64)
         } as usize;
     }
@@ -5870,7 +5919,7 @@ impl std___cpp2rust_variant_hash_true__int__std_basic_string_char__ {
         let v = v.as_ptr() as *const std_variant_int__std_basic_string_char__;
         {}
         return (1_u64 as u64).wrapping_add(StringHash::hash(
-            &(*((get_200(LvalueRef::bind(v))).as_ptr() as *const Vec<libc::c_char>)),
+            &(*((get_212(LvalueRef::bind(v))).as_ptr() as *const Vec<libc::c_char>)),
         ) as u64) as usize;
     }
 }
@@ -5897,7 +5946,7 @@ impl T {
         {
             let __s =
                 ::std::slice::from_raw_parts(c"c".as_ptr(), libc::strlen(c"c".as_ptr())).to_vec();
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).append_chars(&__s);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).append_chars(&__s);
         };
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<T>>) {
@@ -5912,7 +5961,7 @@ impl T {
         {
             let __s =
                 ::std::slice::from_raw_parts(c"C".as_ptr(), libc::strlen(c"C".as_ptr())).to_vec();
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).append_chars(&__s);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).append_chars(&__s);
         };
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<T>) {
@@ -5928,7 +5977,7 @@ impl T {
         {
             let __s =
                 ::std::slice::from_raw_parts(c"M".as_ptr(), libc::strlen(c"M".as_ptr())).to_vec();
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).append_chars(&__s);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).append_chars(&__s);
         };
     }
 }
@@ -5942,7 +5991,7 @@ impl CopyAssignable for T {
         {
             let __s =
                 ::std::slice::from_raw_parts(c"=".as_ptr(), libc::strlen(c"=".as_ptr())).to_vec();
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).append_chars(&__s);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).append_chars(&__s);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -5958,7 +6007,7 @@ impl MoveAssignable for T {
         {
             let __s =
                 ::std::slice::from_raw_parts(c"~".as_ptr(), libc::strlen(c"~".as_ptr())).to_vec();
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).append_chars(&__s);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).append_chars(&__s);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -5970,18 +6019,18 @@ impl Destructible for T {
         {
             let __s =
                 ::std::slice::from_raw_parts(c"d".as_ptr(), libc::strlen(c"d".as_ptr())).to_vec();
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).append_chars(&__s);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).append_chars(&__s);
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).n));
     }
 }
-pub static mut log_222: std::cell::LazyCell<Vec<libc::c_char>> =
+pub static mut log_234: std::cell::LazyCell<Vec<libc::c_char>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: Vec<libc::c_char> = vec![0];
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut log_222),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut log_234),
                 ))
             });
             __static
@@ -6022,7 +6071,7 @@ impl Bad {
         let _a0 = _a0.as_ptr() as *mut Bad;
     }
 }
-pub unsafe fn show_223(mut w: *const libc::c_char) {
+pub unsafe fn show_235(mut w: *const libc::c_char) {
     {
         {
             {
@@ -6036,7 +6085,7 @@ pub unsafe fn show_223(mut w: *const libc::c_char) {
             };
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    &(*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)),
+                    &(*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)),
                 ));
             }
         };
@@ -6045,8 +6094,8 @@ pub unsafe fn show_223(mut w: *const libc::c_char) {
         }
     };
     {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).clear();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut log_222)).push(0)
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).clear();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut log_234)).push(0)
     };
 }
 pub fn main() {
@@ -6071,11 +6120,11 @@ unsafe fn main_0() -> i32 {
                 )),
             )
         });
-        show_223(c"init".as_ptr());
+        show_235(c"init".as_ptr());
         assign!(a = b);
-        show_223(c"copy".as_ptr());
+        show_235(c"copy".as_ptr());
         assign!(b = RvalueRef(a));
-        show_223(c"move".as_ptr());
+        show_235(c"move".as_ptr());
         {
             temporary!(__tmp_23: T = ZeroInitialization::zero_init());
             {
@@ -6086,18 +6135,18 @@ unsafe fn main_0() -> i32 {
                 )
             }
         };
-        show_223(c"conv".as_ptr());
+        show_235(c"conv".as_ptr());
         std_variant_int__T_::operator_assign_11_const_char__ref_arr2arr_0_1_0(
             LvalueRef::bind(&raw mut a),
             &std::mem::transmute(*b"z\0"),
         );
-        show_223(c"lit".as_ptr());
+        show_235(c"lit".as_ptr());
         object!(c, std_variant_int__T_, |c| {
             temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
             std_variant_int__T_::constructor_4_1(c, RvalueRef::bind(temporary!(__tmp_24 = 3)))
         });
-        swap_221(LvalueRef::bind(&mut a), LvalueRef::bind(&mut c));
-        show_223(c"swap".as_ptr());
+        swap_233(LvalueRef::bind(&mut a), LvalueRef::bind(&mut c));
+        show_235(c"swap".as_ptr());
         {
             match ({
                 let mut __tmp_26 =
@@ -6110,7 +6159,7 @@ unsafe fn main_0() -> i32 {
             {
                 (__tmp_25,) => {
                     (*__tmp_25).put_str(&string_bytes(
-                        &(*((get_202(LvalueRef::bind(&mut c))).as_ptr() as *mut T)).n,
+                        &(*((get_214(LvalueRef::bind(&mut c))).as_ptr() as *mut T)).n,
                     ));
                 }
             };
@@ -6118,15 +6167,15 @@ unsafe fn main_0() -> i32 {
                 (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
             }
         };
-        swap_221(LvalueRef::bind(&mut b), LvalueRef::bind(&mut c));
-        show_223(c"swap2".as_ptr());
+        swap_233(LvalueRef::bind(&mut b), LvalueRef::bind(&mut c));
+        show_235(c"swap2".as_ptr());
         std_variant_int__T_::emplace_12_1_const_char__ref_arr2arr_0(
             LvalueRef::bind(&raw mut c),
             &std::mem::transmute(*b"e\0"),
         );
-        show_223(c"emplace".as_ptr());
+        show_235(c"emplace".as_ptr());
     }
-    show_223(c"end".as_ptr());
+    show_235(c"end".as_ptr());
     object!(v, std_variant_int__Bad_::constructor_1_1());
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         {
@@ -6192,7 +6241,7 @@ unsafe fn main_0() -> i32 {
                         }
                     )
                 );
-                visit_203(RvalueRef::bind(&mut __tmp_30), LvalueRef::bind(&mut v))
+                visit_215(RvalueRef::bind(&mut __tmp_30), LvalueRef::bind(&mut v))
             }
         };
         ::libcc2rs::Flow::Next
@@ -6237,7 +6286,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_33 = { *((get_197(LvalueRef::bind(&mut v))).as_ptr() as *mut i32) };
+            let mut __tmp_33 = { *((get_209(LvalueRef::bind(&mut v))).as_ptr() as *mut i32) };
             (*libcc2rs::cout_unsafe()).put(__tmp_33);
         };
         {
@@ -6293,7 +6342,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_41 = {
                 {
                     let _a: *const std_variant_int__std_basic_string_char__ = &p;
-                    operator_lt_217(LvalueRef::bind(_a), LvalueRef::bind(&q))
+                    operator_lt_229(LvalueRef::bind(_a), LvalueRef::bind(&q))
                 }
             };
             {
@@ -6314,7 +6363,7 @@ unsafe fn main_0() -> i32 {
             (__tmp_39,) => {
                 (*__tmp_39).put({
                     let _a: *const std_variant_int__std_basic_string_char__ = &p;
-                    operator_ne_216(LvalueRef::bind(_a), LvalueRef::bind(&q))
+                    operator_ne_228(LvalueRef::bind(_a), LvalueRef::bind(&q))
                 });
                 &raw mut (*__tmp_39)
             }
@@ -6323,7 +6372,7 @@ unsafe fn main_0() -> i32 {
             (__tmp_38,) => {
                 (*__tmp_38).put({
                     let _a: *const std_variant_int__std_basic_string_char__ = &q;
-                    operator_gt_218(LvalueRef::bind(_a), LvalueRef::bind(&p))
+                    operator_gt_230(LvalueRef::bind(_a), LvalueRef::bind(&p))
                 });
                 &raw mut (*__tmp_38)
             }
@@ -6333,7 +6382,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_37).put({
                     let _a: *const std_variant_int__std_basic_string_char__ = &q;
                     let _b: *const std_variant_int__std_basic_string_char__ = &q;
-                    operator_le_219(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                    operator_le_231(LvalueRef::bind(_a), LvalueRef::bind(_b))
                 });
                 &raw mut (*__tmp_37)
             }
@@ -6342,7 +6391,7 @@ unsafe fn main_0() -> i32 {
             (__tmp_36,) => {
                 (*__tmp_36).put({
                     let _a: *const std_variant_int__std_basic_string_char__ = &p;
-                    operator_ge_220(LvalueRef::bind(_a), LvalueRef::bind(&q))
+                    operator_ge_232(LvalueRef::bind(_a), LvalueRef::bind(&q))
                 });
                 &raw mut (*__tmp_36)
             }
@@ -6412,7 +6461,7 @@ unsafe fn main_0() -> i32 {
     {
         {
             let mut __tmp_49 = {
-                ((*((get_199(LvalueRef::bind(&mut l))).as_ptr() as *mut CxxVector<i32>)).size())
+                ((*((get_211(LvalueRef::bind(&mut l))).as_ptr() as *mut CxxVector<i32>)).size())
                     as u64
             };
             (*libcc2rs::cout_unsafe()).put(__tmp_49);
@@ -6466,7 +6515,7 @@ _elements.constructed(); } )  as *const std_variant_int__std_basic_string_char__
     };
     0
 }
-pub unsafe fn throwing___throw_bad_alloc_224() {
+pub unsafe fn throwing___throw_bad_alloc_236() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -6482,7 +6531,7 @@ pub unsafe fn throwing___throw_bad_alloc_224() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_225() {
+pub unsafe fn throwing___throw_bad_array_new_length_237() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -6508,17 +6557,17 @@ pub unsafe fn checked_array_size_28(mut n: usize) -> usize {
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {
-        throwing___throw_bad_array_new_length_225();
+        throwing___throw_bad_array_new_length_237();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64))
         >> (47))
         != (0_u64)
     {
-        throwing___throw_bad_alloc_224();
+        throwing___throw_bad_alloc_236();
     }
     return n;
 }
-pub unsafe fn throwing___throw_bad_variant_access_196() {
+pub unsafe fn throwing___throw_bad_variant_access_208() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_variant_access =
@@ -6714,14 +6763,20 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const variant_size_v_127);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_count_128);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_count_131);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_139);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_141);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_143);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_145);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_147);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_149);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_43);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_42);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_61);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_154);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_166);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_111);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_75);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_89);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_99);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_110);
-    std::cell::LazyCell::force(&*&raw const log_222);
+    std::cell::LazyCell::force(&*&raw const log_234);
 }

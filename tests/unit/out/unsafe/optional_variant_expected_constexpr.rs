@@ -375,7 +375,7 @@ impl std_expected_int__std_basic_string_char__std_char_traits_char___std_allocat
         let this =  this.as_ptr() as *mut std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         let other =  other.as_ptr() as *mut std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         if ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) && ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) { swap((& mut ( * this ) . __base . anon_23 . value_ ).bind_lvalue(), (& mut ( * other ) . __base . anon_23 . value_ ).bind_lvalue()) ;
-} else if ( ! ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && ( ! ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) ) { swap((& mut (*(&raw const ( * this ) . __base . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue(), (& mut (*(&raw const ( * other ) . __base . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue()) ;
+} else if ( ! ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) ) && ( ! ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(&raw const ( * other ) ) , ) ) ) { swap((&raw mut (*(&raw const ( * this ) . __base . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue(), (&raw mut (*(&raw const ( * other ) . __base . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) ).bind_lvalue()) ;
 } else if ! ( std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::has_value ( LvalueRef::bind(( this ) .cast_const() ) , ) ) { std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::swap ( LvalueRef::bind(&raw mut ( * other ) ) , LvalueRef ::bind ( & mut ( * this ) ) , ) ;
 } else { let mut error : Vec<libc::c_char> = std::mem::replace( &mut (*(&raw const ( * other ) . __base . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >())  , vec![0]) ;
 ;
@@ -414,7 +414,7 @@ std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_ch
         if (state as i32) == (std_cpp2rust_expected_state_cpp2rust_expected_value as i32) {
         } else {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).__base.anon_23.error_)
+                &raw mut (*(&raw const (*this).__base.anon_23.error_)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));
@@ -869,7 +869,7 @@ pub struct std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_tr
 }
 impl std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { }
 impl Destructible for std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_expected_storage_int__std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_value as i32   )   { ;
-} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} else if   (   ( * this ) . state_ as i32   ) == (   std_cpp2rust_expected_state_cpp2rust_expected_error as i32   )   { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_23 . error_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_23));
 } }
 impl std_cpp2rust_expected_storage_int__unsigned_long__true_ {
@@ -1210,7 +1210,7 @@ pub struct std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { }
-impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_67 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_67 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_67));
 } }
 impl std_cpp2rust_optional_storage_unsigned_long__true_ {

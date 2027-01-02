@@ -7,10 +7,12 @@
 #ifndef CPP2RUST_LIBRARY_TYPEINFO
 #define CPP2RUST_LIBRARY_TYPEINFO
 
+#define __glibcxx_want_constexpr_typeinfo
 #include <bits/exception.h>
+#include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 14 "typeinfo"
+# 16 "typeinfo"
 namespace std {
 class type_info {
 public:

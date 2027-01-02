@@ -1480,6 +1480,11 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
             }
         };
+        let mut rest: Rest_11 = Rest_11 {
+            self_: &mut (*this),
+            half: &mut half,
+        };
+        let _dtor_rest = DestroyGuard::new(&raw mut rest);
         std_list_long_long__std_allocator_long_long__::sort_73_struct_std_less_long_long_(
             LvalueRef::bind(this),
             compare,
@@ -1493,6 +1498,47 @@ impl std_list_long_long__std_allocator_long_long__ {
             LvalueRef::bind(&mut half),
             compare,
         );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(
+    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
+)]
+pub struct Rest_11 {
+    pub self_: *mut std_list_long_long__std_allocator_long_long__,
+    pub half: *mut std_list_long_long__std_allocator_long_long__,
+}
+impl Destructible for Rest_11 {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut Rest_11;
+        {
+            temporary!(__tmp_8: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
+            {
+                let __object = &raw mut (*(*this).self_);
+                let _position: std___cpp2rust_list_iterator_long_long__true_ = {
+                    let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
+                        ZeroInitialization::zero_init();
+                    std___cpp2rust_list_iterator_long_long__true_::constructor_3_1(
+                        &raw mut __v,
+                        LvalueRef::bind(temporary!(
+                            __tmp_8 = std_list_long_long__std_allocator_long_long__::end_22(
+                                LvalueRef::bind(&raw mut (*(*this).self_)),
+                            )
+                        )),
+                    );
+                    __v
+                };
+                let _other: *mut std_list_long_long__std_allocator_long_long__ = (*this).half;
+                std_list_long_long__std_allocator_long_long__::splice_58(
+                    LvalueRef::bind(__object),
+                    _position,
+                    LvalueRef::bind(_other),
+                )
+            }
+        };
     }
 }
 impl Conv {
@@ -1538,16 +1584,16 @@ impl Sweep {
             &raw mut (*this).maxima,
         ));
         {
-            temporary!(__tmp_9: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
-            temporary!(__tmp_8: std___cpp2rust_list_iterator_long_long__true_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_10: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: std___cpp2rust_list_iterator_long_long__true_ = ZeroInitialization::zero_init());
             MoveAssignable::move_assign(
                 (&mut it).bind_lvalue(),
                 (temporary!(
-                    __tmp_8,
+                    __tmp_9,
                     std___cpp2rust_list_iterator_long_long__true_::constructor_3_1(
-                        &raw mut __tmp_8,
+                        &raw mut __tmp_9,
                         LvalueRef::bind(temporary!(
-                            __tmp_9 = std_list_long_long__std_allocator_long_long__::begin_19(
+                            __tmp_10 = std_list_long_long__std_allocator_long_long__::begin_19(
                                 LvalueRef::bind(&raw mut (*this).maxima),
                             )
                         ))
@@ -1558,9 +1604,9 @@ impl Sweep {
             .as_ptr()
         };
         {
-            temporary!(__tmp_11: std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_10: std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ = ZeroInitialization::zero_init());
-            MoveAssignable::move_assign((& mut r ).bind_lvalue(), (temporary!(__tmp_10, std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__::constructor_3_1(&raw mut __tmp_10, LvalueRef::bind(temporary!(__tmp_11 = std_list_long_long__std_allocator_long_long__::rbegin_25 ( LvalueRef::bind(&raw mut ( * this ) . maxima ) , ) ) )) )).bind_rvalue()).as_ptr()
+            temporary!(__tmp_12: std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_11: std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ = ZeroInitialization::zero_init());
+            MoveAssignable::move_assign((& mut r ).bind_lvalue(), (temporary!(__tmp_11, std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__::constructor_3_1(&raw mut __tmp_11, LvalueRef::bind(temporary!(__tmp_12 = std_list_long_long__std_allocator_long_long__::rbegin_25 ( LvalueRef::bind(&raw mut ( * this ) . maxima ) , ) ) )) )).bind_rvalue()).as_ptr()
         };
         return   (   (   (   * ((std___cpp2rust_list_iterator_long_long__true_ :: operator_deref ( LvalueRef::bind(&raw const it ) , ) ).as_ptr() as *const i64 )   ) * ( 10_i64 )   ) + (   * ((std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ :: operator_deref ( LvalueRef::bind(&raw const r ) , ) ).as_ptr() as *const i64 )   )   ) as i32   ;
     }

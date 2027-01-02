@@ -8,18 +8,22 @@
 
 #include <bits/cpp2rust_allocator.h>
 #include <bits/range_access.h>
+#include <bits/refwrap.h>
+#include <bits/stl_algobase.h>
 #include <bits/stl_function.h>
 #include <bits/stl_iterator.h>
 #include <bits/stl_pair.h>
+#include <bits/stl_uninitialized.h>
 #include <cstddef>
 #include <initializer_list>
+#include <limits>
 #include <type_traits>
 #if __cplusplus >= 202002L
 #include <compare>
 #endif
 
 // Not a system header, even if one includes it.
-# 23 "bits/cpp2rust_container.h"
+# 27 "bits/cpp2rust_container.h"
 namespace std {
 template <class T> struct __cpp2rust_key_of_set {
   static const T &key(const T &value) { return value; }
@@ -51,8 +55,11 @@ public:
     other.__allocator_ = nullptr;
   }
   __cpp2rust_node_handle &operator=(__cpp2rust_node_handle &&other) noexcept {
+    // One that is moved to itself becomes empty.
     __cpp2rust_node_handle taken(std::move(other));
-    swap(taken);
+    if (this != &other) {
+      swap(taken);
+    }
     return *this;
   }
   ~__cpp2rust_node_handle() {

@@ -2140,6 +2140,15 @@ unsafe fn main_0() -> i32 {
 }
 static mut cnt_22: std::cell::LazyCell<std_atomic_int_> =
     std::cell::LazyCell::new(|| unsafe { <std_atomic_int_>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_std_atomic_int__ {
+    __empty: EmptyObject,
+}
 impl CopyAssignable for std_shared_ptr_std_atomic_int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_std_atomic_int__::copy_assign is never defined")

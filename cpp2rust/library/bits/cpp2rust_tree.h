@@ -436,7 +436,7 @@ public:
   }
   __cpp2rust_tree(__cpp2rust_tree &&other)
       : header_(other.header_), size_(other.size_), compare_(other.compare_),
-        allocator_(other.allocator_) {
+        allocator_(std::move(other.allocator_)) {
     other.header_ = new Link();
     other.__reset();
   }
@@ -561,6 +561,13 @@ public:
   iterator insert(const_iterator hint, Value &&value) {
     return __insert_hint(hint, __new(std::move(value)));
   }
+  template <class P,
+            typename enable_if<!is_same<Key, Value>::value &&
+                                   is_constructible<Value, P &&>::value,
+                               int>::type = 0>
+  iterator insert(const_iterator hint, P &&value) {
+    return __insert_hint(hint, __new(std::forward<P>(value)));
+  }
   template <class It, __cpp2rust_enable_iterator<It> = 0>
   void insert(It first, It last) {
     while (first != last) {
@@ -629,6 +636,20 @@ public:
         return end();
       }
       return __insert_node(node.__release());
+    }
+  }
+  iterator insert(const_iterator hint, node_type &&node) {
+    if (node.empty()) {
+      return end();
+    }
+    if constexpr (Unique) {
+      Link *parent = __unique_parent(KeyOf::key(node.value()));
+      if (parent == nullptr) {
+        return lower_bound(KeyOf::key(node.value()));
+      }
+      return __attach(parent, node.__release());
+    } else {
+      return __insert_hint(hint, node.__release());
     }
   }
   template <class C, bool U>
@@ -719,6 +740,29 @@ public:
     return pair<const_iterator, const_iterator>(
         const_iterator(__lower_bound(key)), const_iterator(__upper_bound(key)));
   }
+
+#if __cplusplus >= 202302L
+  template <class K, class C = Compare, class = typename C::is_transparent,
+            enable_if_t<!is_convertible_v<K, iterator> &&
+                            !is_convertible_v<K, const_iterator>,
+                        int> = 0>
+  size_type erase(K &&key) {
+    pair<iterator, iterator> range = equal_range(key);
+    size_type old_size = size_;
+    erase(range.first, range.second);
+    return old_size - size_;
+  }
+  template <class K, class C = Compare, class = typename C::is_transparent,
+            enable_if_t<!is_convertible_v<K, iterator> &&
+                            !is_convertible_v<K, const_iterator>,
+                        int> = 0>
+  node_type extract(K &&key) {
+    iterator position = find(key);
+    return position == end()
+               ? node_type()
+               : node_type(__detach(position.__link_), allocator_);
+  }
+#endif
 
   Node *__detach(Link *link) {
     std::__cpp2rust_tree_erase(header_, link);

@@ -6,13 +6,16 @@
 #ifndef _GLIBCXX_SHARED_MUTEX
 #define _GLIBCXX_SHARED_MUTEX 1
 
+#define __glibcxx_want_shared_mutex
+#define __glibcxx_want_shared_timed_mutex
+
 #include <bits/chrono.h>
 #include <bits/std_mutex.h>
 #include <bits/unique_lock.h>
 #include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 16 "shared_mutex"
+# 19 "shared_mutex"
 namespace std {
 class shared_mutex {
 public:

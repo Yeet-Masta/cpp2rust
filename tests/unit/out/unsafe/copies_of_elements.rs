@@ -52,6 +52,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_ba
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { base_ : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ , }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { }
@@ -60,6 +61,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_b
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { base_ : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { }
@@ -167,6 +169,7 @@ impl IteratorTraits
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_array_int__2___false__ {
     base_: std___cpp2rust_deque_iterator_std_array_int__2___false_,
@@ -185,6 +188,7 @@ impl IteratorTraits
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_array_int__2___true__ {
     base_: std___cpp2rust_deque_iterator_std_array_int__2___true_,
@@ -288,6 +292,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_P__tru
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_P__false__ {
     base_: std___cpp2rust_deque_iterator_P__false_,
@@ -304,6 +309,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_P__fa
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_P__true__ {
     base_: std___cpp2rust_deque_iterator_P__true_,
@@ -540,6 +546,14 @@ pub unsafe fn __cpp2rust_element_10(
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__P__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_convert_tag {
+    __empty: EmptyObject,
+}
 impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_ {
     pub unsafe fn constructor_3_1(
         this: *mut Self,
@@ -550,6 +564,14 @@ impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char_
         let values_1 = values_1.as_ptr() as *mut i32;
         std___cpp2rust_tuple_elements_0__std_basic_string_char__std_char_traits_char___std_allocator_char____int_::constructor_2_1(&raw mut (*this).__elements, <std___cpp2rust_elements_tag >::default() , LvalueRef::bind(values_0 ), RvalueRef::bind(values_1 )) ;
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple_std_basic_string_char___int__unusable {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -589,6 +611,14 @@ impl std_tuple_std_array_int__2___int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple_std_array_int__2___int__unusable {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Clone, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_tuple_std_array_int__2___int_ {
@@ -609,6 +639,14 @@ impl std_tuple_P__int_ {
             RvalueRef::bind(values_1),
         );
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple_P__int__unusable {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -3310,7 +3348,7 @@ pub struct std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { }
-impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(& mut (*(&raw const ( * this ) . anon_38 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_38 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_38));
 } }
 impl std_cpp2rust_optional_storage_std_array_int__2___true_ {
@@ -3379,7 +3417,7 @@ impl Destructible for std_cpp2rust_optional_storage_P__false_ {
         let this = this.as_ptr() as *mut std_cpp2rust_optional_storage_P__false_;
         if (*this).has_value_ {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_44.value_).cast_mut().cast::<P>()),
+                &raw mut (*(&raw const (*this).anon_44.value_).cast_mut().cast::<P>()),
             ));
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_44));
@@ -4695,6 +4733,33 @@ impl Constructor<(RvalueRef<Self>,)>
         let args = args.as_ptr() as *mut Self;
         __return.write(*args);
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_std_array_int__2__ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_P_ {
+    __empty: EmptyObject,
 }
 impl CopyAssignable for std_deque_P__std_allocator_P__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {

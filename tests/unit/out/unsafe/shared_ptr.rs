@@ -155,7 +155,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
         let this = this.as_ptr() as *const std_unique_ptr_A__std_default_delete_A__;
         return (*this).data_.pointer_;
     }
-    pub unsafe fn get_deleter_17(this: LvalueRef<Self>) -> LvalueRef<std_default_delete_A_> {
+    pub unsafe fn get_deleter_18(this: LvalueRef<Self>) -> LvalueRef<std_default_delete_A_> {
         let this = this.as_ptr() as *mut std_unique_ptr_A__std_default_delete_A__;
         return LvalueRef::bind(
             (std___unique_ptr_data_A_ptr__std_default_delete_A___true_::__get(LvalueRef::bind(
@@ -501,7 +501,7 @@ impl std_shared_ptr_A_ {
             .is_null())
         {
             let mut copy: std_default_delete_A_ =
-                *((std_unique_ptr_A__std_default_delete_A__::get_deleter_17(LvalueRef::bind(
+                *((std_unique_ptr_A__std_default_delete_A__::get_deleter_18(LvalueRef::bind(
                     &raw mut (*other),
                 )))
                 .as_ptr() as *mut std_default_delete_A_);
@@ -2546,6 +2546,38 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for std_shared_ptr_A_ {
         let args = args.as_ptr() as *const Self;
         std_shared_ptr_A_::constructor_9(__return, LvalueRef::bind(args));
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_Node_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_A_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_Base_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_is_array_Der_ {
+    __empty: EmptyObject,
 }
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;

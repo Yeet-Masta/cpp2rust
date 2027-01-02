@@ -925,6 +925,17 @@ std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
                                        clang::Expr *expr, clang::Expr **args,
                                        unsigned num_args) {
   auto all_args = BuildUnifiedArgs(expr, args, num_args);
+  // An object that is a pointer itself is passed, not a pointer to it.
+  auto *callee = clang::isa<clang::CXXMemberCallExpr>(expr)
+                     ? clang::cast<clang::CallExpr>(expr)->getCallee()
+                     : expr;
+  if (auto *member = clang::dyn_cast<clang::MemberExpr>(callee->IgnoreParens());
+      member && member->isArrow() &&
+      clang::isa<clang::CXXMethodDecl>(member->getMemberDecl()) &&
+      !all_args.empty() && ParamTakesPointerValue(expr, 0) &&
+      MapsToPointer(ctx, all_args[0]->getType()->getPointeeType())) {
+    all_args[0] = MakeDeref(ctx, all_args[0]);
+  }
   for (unsigned i = 0; i < all_args.size(); ++i) {
     auto *copy =
         clang::dyn_cast<clang::CXXConstructExpr>(all_args[i]->IgnoreImplicit());
@@ -1099,6 +1110,18 @@ bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {
                   "pointer");
   return index >= proto->getNumParams() ||
          !proto->getParamType(index)->isReferenceType();
+}
+
+bool ParamRefersToAnyObject(const clang::Expr *expr, unsigned index) {
+  auto match = findExpr(expr);
+  auto *function =
+      match.rule_decl ? match.rule_decl->decl->getAsFunction() : nullptr;
+  return function && index < function->getNumParams() &&
+         function->getParamDecl(index)->getType()->isReferenceType() &&
+         function->getParamDecl(index)
+             ->getType()
+             .getNonReferenceType()
+             ->isTemplateTypeParmType();
 }
 
 clang::Expr *BuildParamConversion(clang::ASTContext &ctx,

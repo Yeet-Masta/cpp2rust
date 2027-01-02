@@ -21,6 +21,7 @@ impl std___ptr_traits_ptr_to_int_ptr__int__false_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_wchar_t_ptr_ {
@@ -39,6 +40,7 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_wchar_t_ptr_ {
@@ -776,8 +778,7 @@ pub fn strings_18() {
         {
             let mut __bytes = (temporary!(
                 __tmp_4 = Rc::new(RefCell::new(
-                    (!0_u64)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    u64::format_into(!0_u64, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])
@@ -1153,8 +1154,7 @@ pub fn to_wstring_21(
         {
             temporary!(
                 __tmp_20 = Rc::new(RefCell::new(
-                    (value)
-                        .format_into(&mut std::fmt::NumBuffer::new())
+                    u32::format_into(value, &mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])

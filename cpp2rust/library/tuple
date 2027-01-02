@@ -6,9 +6,18 @@
 #ifndef _GLIBCXX_TUPLE
 #define _GLIBCXX_TUPLE 1
 
+#define __glibcxx_want_apply
+#define __glibcxx_want_constexpr_tuple
+#define __glibcxx_want_make_from_tuple
+#define __glibcxx_want_ranges_zip
+#define __glibcxx_want_tuple_element_t
+#define __glibcxx_want_tuple_like
+#define __glibcxx_want_tuples_by_type
 #include <bits/invoke.h>
+#include <bits/stl_iterator.h>
 #include <bits/stl_pair.h>
 #include <bits/uses_allocator.h>
+#include <bits/version.h>
 #include <type_traits>
 #include <utility>
 #if __cplusplus >= 202002L
@@ -16,7 +25,7 @@
 #endif
 
 // Not a system header, even if one includes it.
-# 20 "tuple"
+# 29 "tuple"
 namespace std {
 // The I-th element of a tuple, and those after it.
 template <size_t I, class... Ts> struct __cpp2rust_tuple_elements;
@@ -148,6 +157,18 @@ template <class B, class... Bs>
 struct __cpp2rust_all<B, Bs...>
     : conditional<B::value, __cpp2rust_all<Bs...>, false_type>::type {};
 
+// [tuple.elem], for the constructors.
+template <size_t I, class... Ts>
+constexpr __tuple_element_t<I, tuple<Ts...>> &get(tuple<Ts...> &t) noexcept;
+template <size_t I, class... Ts>
+constexpr const __tuple_element_t<I, tuple<Ts...>> &
+get(const tuple<Ts...> &t) noexcept;
+template <size_t I, class... Ts>
+constexpr __tuple_element_t<I, tuple<Ts...>> &&get(tuple<Ts...> &&t) noexcept;
+template <size_t I, class... Ts>
+constexpr const __tuple_element_t<I, tuple<Ts...>> &&
+get(const tuple<Ts...> &&t) noexcept;
+
 template <class Tuple, class From, class = void>
 struct __cpp2rust_tuple_from : false_type {};
 template <class... Ts, class... Us>
@@ -156,24 +177,124 @@ struct __cpp2rust_tuple_from<
     typename enable_if<sizeof...(Ts) == sizeof...(Us)>::type>
     : __cpp2rust_all<is_constructible<Ts, Us>...> {};
 
-template <class Tuple, class From> struct __cpp2rust_is_self : false_type {};
-template <class... Ts, class U>
-struct __cpp2rust_is_self<tuple<Ts...>, void(U)>
-    : is_same<tuple<Ts...>,
-              typename remove_cv<typename remove_reference<U>::type>::type> {};
+// Whether a constructor from these is implicit.
+template <class Tuple, class From> struct __cpp2rust_tuple_converts;
+template <class... Ts, class... Us>
+struct __cpp2rust_tuple_converts<tuple<Ts...>, void(Us...)>
+    : __cpp2rust_all<is_convertible<Us, Ts>...> {};
+
+template <class Tuple, class From, class = void>
+struct __cpp2rust_tuple_assigns : false_type {};
+template <class... Ts, class... Us>
+struct __cpp2rust_tuple_assigns<
+    tuple<Ts...>, void(Us...),
+    typename enable_if<sizeof...(Ts) == sizeof...(Us)>::type>
+    : __cpp2rust_all<is_assignable<Ts &, Us>...> {};
+
+template <class T> struct __cpp2rust_strip {
+  typedef typename remove_cv<typename remove_reference<T>::type>::type type;
+};
+
+// Whether the constructor from values has the argument of another one.
+template <class Tuple, class From>
+struct __cpp2rust_takes_values : true_type {};
+template <class T, class U>
+struct __cpp2rust_takes_values<tuple<T>, void(U)>
+    : integral_constant<
+          bool, !is_same<tuple<T>, typename __cpp2rust_strip<U>::type>::value> {
+};
+template <class T, class T2, class U, class U2>
+struct __cpp2rust_takes_values<tuple<T, T2>, void(U, U2)>
+    : integral_constant<
+          bool, !is_same<allocator_arg_t,
+                         typename __cpp2rust_strip<U>::type>::value ||
+                    is_same<allocator_arg_t,
+                            typename __cpp2rust_strip<T>::type>::value> {};
+template <class T, class T2, class T3, class U, class U2, class U3>
+struct __cpp2rust_takes_values<tuple<T, T2, T3>, void(U, U2, U3)>
+    : __cpp2rust_takes_values<tuple<T, T2>, void(U, U2)> {};
+
+// Whether a tuple of one element is from that of another tuple, not from the
+// tuple itself.
+template <class Tuple, class Source, class... Us>
+struct __cpp2rust_unwraps : true_type {};
+template <class T, class Source, class U>
+struct __cpp2rust_unwraps<tuple<T>, Source, U>
+    : integral_constant<bool, !is_convertible<Source, T>::value &&
+                                  !is_constructible<T, Source>::value &&
+                                  !is_same<T, U>::value> {};
+
+#if __cplusplus >= 202302L
+// Whether a reference is bound to a temporary that is gone afterwards.
+template <class Tuple, class From>
+constexpr bool __cpp2rust_tuple_dangles = false;
+template <class... Ts, class... Us>
+  requires(sizeof...(Ts) == sizeof...(Us))
+constexpr bool __cpp2rust_tuple_dangles<tuple<Ts...>, void(Us...)> =
+    (__reference_constructs_from_temporary(Ts, Us) || ...);
+
+// Another type with the elements of a tuple.
+template <class T> constexpr bool __cpp2rust_is_tuple = false;
+template <class... Ts> constexpr bool __cpp2rust_is_tuple<tuple<Ts...>> = true;
+template <class T>
+concept __cpp2rust_tuple_like =
+    __tuple_like<T> && !__cpp2rust_is_tuple<remove_cvref_t<T>> &&
+    !__is_pair<remove_cvref_t<T>>;
+template <class T>
+concept __cpp2rust_tuple_source =
+    __cpp2rust_tuple_like<T> &&
+    !ranges::__detail::__is_subrange<remove_cvref_t<T>>;
+template <size_t I, class T>
+constexpr decltype(auto) __cpp2rust_get(T &&t) noexcept {
+  return get<I>(std::forward<T>(t));
+}
+template <class T, class = make_index_sequence<tuple_size_v<remove_cvref_t<T>>>>
+struct __cpp2rust_elements_of;
+template <class T, size_t... Is>
+struct __cpp2rust_elements_of<T, index_sequence<Is...>> {
+  typedef void type(decltype(std::__cpp2rust_get<Is>(declval<T>()))...);
+};
+template <class T>
+using __cpp2rust_elements_of_t = typename __cpp2rust_elements_of<T>::type;
+template <class Tuple, class Source, class From>
+constexpr bool __cpp2rust_unwraps_like = true;
+template <class Tuple, class Source, class U>
+constexpr bool __cpp2rust_unwraps_like<Tuple, Source, void(U)> =
+    __cpp2rust_unwraps<Tuple, Source, void>::value;
+#endif
+
+struct __cpp2rust_convert_tag {};
 
 template <class... Ts> class tuple {
   template <class... Us>
+  using enable_values = typename enable_if<
+      __cpp2rust_all<__cpp2rust_takes_values<tuple, void(Us...)>,
+                     __cpp2rust_tuple_from<tuple, void(Us...)>>::value,
+      int>::type;
+  template <class... Us>
   using enable_from =
-      typename enable_if<__cpp2rust_tuple_from<tuple, void(Us...)>::value &&
-                             !__cpp2rust_is_self<tuple, void(Us...)>::value,
+      typename enable_if<__cpp2rust_tuple_from<tuple, void(Us...)>::value,
+                         int>::type;
+  // For the elements Args of a Source, which is a tuple<Us...>.
+  template <class Source, class Args, class... Us>
+  using enable_from_tuple = typename enable_if<
+      __cpp2rust_all<
+          integral_constant<bool, sizeof...(Us) == sizeof...(Ts) &&
+                                      !is_same<tuple<Us...>, tuple>::value>,
+          __cpp2rust_tuple_from<tuple, Args>,
+          __cpp2rust_unwraps<tuple, Source, Us...>>::value,
+      int>::type;
+  template <class... Us>
+  using converts = __cpp2rust_tuple_converts<tuple, void(Us...)>;
+  template <class... Us>
+  using enable_assign =
+      typename enable_if<__cpp2rust_tuple_assigns<tuple, void(Us...)>::value,
                          int>::type;
   template <class... Us>
-  using enable_from_tuple = typename enable_if<
-      !is_same<tuple, tuple<typename remove_cv<typename remove_reference<
-                          Us>::type>::type...>>::value &&
-          __cpp2rust_tuple_from<tuple, void(Us...)>::value,
-      int>::type;
+  using assigned_by =
+      __cpp2rust_all<integral_constant<bool, sizeof...(Us) == sizeof...(Ts)>,
+                     is_assignable<Ts &, Us>...>;
+  struct unusable {};
 
 public:
   template <
@@ -181,128 +302,298 @@ public:
       typename enable_if<
           __cpp2rust_all<is_void<D>, is_default_constructible<Ts>...>::value,
           int>::type = 0>
-  constexpr tuple() : __elements() {}
+  constexpr explicit(
+      !__cpp2rust_all<__is_implicitly_default_constructible<Ts>...>::value)
+      tuple() noexcept(
+          __cpp2rust_all<is_nothrow_default_constructible<Ts>...>::value)
+      : __elements() {}
   template <class D = void,
             typename enable_if<
                 __cpp2rust_all<is_void<D>, is_copy_constructible<Ts>...>::value,
                 int>::type = 0>
-  constexpr tuple(const Ts &...values)
+  constexpr explicit(!converts<const Ts &...>::value)
+      tuple(const Ts &...values) noexcept(
+          __cpp2rust_all<is_nothrow_copy_constructible<Ts>...>::value)
       : __elements(__cpp2rust_elements_tag(), values...) {}
-  template <class... Us, enable_from<Us &&...> = 0>
-  constexpr tuple(Us &&...values)
+  template <class... Us, enable_values<Us &&...> = 0>
+  constexpr explicit(!converts<Us &&...>::value) tuple(Us &&...values) noexcept(
+      __cpp2rust_all<is_nothrow_constructible<Ts, Us>...>::value)
       : __elements(__cpp2rust_elements_tag(), std::forward<Us>(values)...) {}
   constexpr tuple(const tuple &) = default;
   constexpr tuple(tuple &&) = default;
-  template <class... Us, enable_from_tuple<const Us &...> = 0>
-  constexpr tuple(const tuple<Us...> &other)
-      : tuple(other, __cpp2rust_make_indices<sizeof...(Us)>()) {}
-  template <class... Us, enable_from_tuple<Us &&...> = 0>
-  constexpr tuple(tuple<Us...> &&other)
-      : tuple(std::move(other), __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class... Us, enable_from_tuple<const tuple<Us...> &,
+                                           void(const Us &...), Us...> = 0>
+  constexpr explicit(!converts<const Us &...>::value)
+      tuple(const tuple<Us...> &other)
+      : tuple(__cpp2rust_convert_tag(), other,
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class... Us,
+            enable_from_tuple<tuple<Us...> &&, void(Us &&...), Us...> = 0>
+  constexpr explicit(!converts<Us &&...>::value) tuple(tuple<Us...> &&other)
+      : tuple(__cpp2rust_convert_tag(), std::move(other),
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
   template <class U1, class U2, enable_from<const U1 &, const U2 &> = 0>
-  constexpr tuple(const pair<U1, U2> &other)
+  constexpr explicit(!converts<const U1 &, const U2 &>::value)
+      tuple(const pair<U1, U2> &other)
       : __elements(__cpp2rust_elements_tag(), other.first, other.second) {}
   template <class U1, class U2, enable_from<U1 &&, U2 &&> = 0>
-  constexpr tuple(pair<U1, U2> &&other)
+  constexpr explicit(!converts<U1 &&, U2 &&>::value) tuple(pair<U1, U2> &&other)
       : __elements(__cpp2rust_elements_tag(), std::forward<U1>(other.first),
                    std::forward<U2>(other.second)) {}
+#if __cplusplus >= 202302L
+  template <class... Us, enable_values<Us &&...> = 0>
+    requires __cpp2rust_tuple_dangles<tuple, void(Us &&...)>
+  constexpr explicit(!converts<Us &&...>::value) tuple(Us &&...) = delete;
+  template <class... Us,
+            enable_from_tuple<tuple<Us...> &, void(Us &...), Us...> = 0>
+  constexpr explicit(!converts<Us &...>::value) tuple(tuple<Us...> &other)
+      : tuple(__cpp2rust_convert_tag(), other,
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class... Us, enable_from_tuple<const tuple<Us...> &&,
+                                           void(const Us &&...), Us...> = 0>
+  constexpr explicit(!converts<const Us &&...>::value)
+      tuple(const tuple<Us...> &&other)
+      : tuple(__cpp2rust_convert_tag(), std::move(other),
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class U1, class U2, enable_from<U1 &, U2 &> = 0>
+  constexpr explicit(!converts<U1 &, U2 &>::value) tuple(pair<U1, U2> &other)
+      : __elements(__cpp2rust_elements_tag(), other.first, other.second) {}
+  template <class U1, class U2, enable_from<const U1 &&, const U2 &&> = 0>
+  constexpr explicit(!converts<const U1 &&, const U2 &&>::value)
+      tuple(const pair<U1, U2> &&other)
+      : __elements(__cpp2rust_elements_tag(),
+                   std::forward<const U1>(other.first),
+                   std::forward<const U2>(other.second)) {}
+  template <__cpp2rust_tuple_source Other>
+    requires(
+        __cpp2rust_tuple_from<tuple, __cpp2rust_elements_of_t<Other>>::value &&
+        __cpp2rust_unwraps_like<tuple, Other,
+                                __cpp2rust_elements_of_t<Other>> &&
+        !__cpp2rust_tuple_dangles<tuple, __cpp2rust_elements_of_t<Other>>)
+  constexpr explicit(
+      !__cpp2rust_tuple_converts<tuple, __cpp2rust_elements_of_t<Other>>::value)
+      tuple(Other &&other)
+      : tuple(__cpp2rust_convert_tag(), std::forward<Other>(other),
+              __cpp2rust_make_indices<sizeof...(Ts)>()) {}
+#endif
 
-  template <class Alloc>
-  constexpr tuple(allocator_arg_t tag, const Alloc &allocator)
+  template <
+      class Alloc, class D = void,
+      typename enable_if<
+          __cpp2rust_all<is_void<D>, is_default_constructible<Ts>...>::value,
+          int>::type = 0>
+  constexpr explicit(
+      !__cpp2rust_all<__is_implicitly_default_constructible<Ts>...>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator)
       : __elements(tag, allocator) {}
   template <class Alloc, class D = void,
             typename enable_if<
                 __cpp2rust_all<is_void<D>, is_copy_constructible<Ts>...>::value,
                 int>::type = 0>
-  constexpr tuple(allocator_arg_t tag, const Alloc &allocator,
-                  const Ts &...values)
+  constexpr explicit(!converts<const Ts &...>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator, const Ts &...values)
       : __elements(tag, allocator, values...) {}
-  template <class Alloc, class... Us, enable_from<Us &&...> = 0>
-  constexpr tuple(allocator_arg_t tag, const Alloc &allocator, Us &&...values)
+  template <class Alloc, class... Us, enable_values<Us &&...> = 0>
+  constexpr explicit(!converts<Us &&...>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator, Us &&...values)
       : __elements(tag, allocator, std::forward<Us>(values)...) {}
-  template <class Alloc, class... Us,
-            typename enable_if<
-                __cpp2rust_tuple_from<tuple, void(const Us &...)>::value,
-                int>::type = 0>
-  constexpr tuple(allocator_arg_t, const Alloc &allocator,
-                  const tuple<Us...> &other)
-      : tuple(allocator, other, __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class Alloc>
+  constexpr tuple(allocator_arg_t, const Alloc &allocator, const tuple &other)
+      : tuple(__cpp2rust_convert_tag(), allocator, other,
+              __cpp2rust_make_indices<sizeof...(Ts)>()) {}
+  template <class Alloc>
+  constexpr tuple(allocator_arg_t, const Alloc &allocator, tuple &&other)
+      : tuple(__cpp2rust_convert_tag(), allocator, std::move(other),
+              __cpp2rust_make_indices<sizeof...(Ts)>()) {}
   template <
       class Alloc, class... Us,
-      typename enable_if<__cpp2rust_tuple_from<tuple, void(Us &&...)>::value,
-                         int>::type = 0>
-  constexpr tuple(allocator_arg_t, const Alloc &allocator, tuple<Us...> &&other)
-      : tuple(allocator, std::move(other),
+      enable_from_tuple<const tuple<Us...> &, void(const Us &...), Us...> = 0>
+  constexpr explicit(!converts<const Us &...>::value)
+      tuple(allocator_arg_t, const Alloc &allocator, const tuple<Us...> &other)
+      : tuple(__cpp2rust_convert_tag(), allocator, other,
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class Alloc, class... Us,
+            enable_from_tuple<tuple<Us...> &&, void(Us &&...), Us...> = 0>
+  constexpr explicit(!converts<Us &&...>::value)
+      tuple(allocator_arg_t, const Alloc &allocator, tuple<Us...> &&other)
+      : tuple(__cpp2rust_convert_tag(), allocator, std::move(other),
               __cpp2rust_make_indices<sizeof...(Us)>()) {}
   template <class Alloc, class U1, class U2,
             enable_from<const U1 &, const U2 &> = 0>
-  constexpr tuple(allocator_arg_t tag, const Alloc &allocator,
-                  const pair<U1, U2> &other)
+  constexpr explicit(!converts<const U1 &, const U2 &>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator,
+            const pair<U1, U2> &other)
       : __elements(tag, allocator, other.first, other.second) {}
   template <class Alloc, class U1, class U2, enable_from<U1 &&, U2 &&> = 0>
-  constexpr tuple(allocator_arg_t tag, const Alloc &allocator,
-                  pair<U1, U2> &&other)
+  constexpr explicit(!converts<U1 &&, U2 &&>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator, pair<U1, U2> &&other)
       : __elements(tag, allocator, std::forward<U1>(other.first),
                    std::forward<U2>(other.second)) {}
+#if __cplusplus >= 202302L
+  template <class Alloc, class... Us,
+            enable_from_tuple<tuple<Us...> &, void(Us &...), Us...> = 0>
+  constexpr explicit(!converts<Us &...>::value)
+      tuple(allocator_arg_t, const Alloc &allocator, tuple<Us...> &other)
+      : tuple(__cpp2rust_convert_tag(), allocator, other,
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <
+      class Alloc, class... Us,
+      enable_from_tuple<const tuple<Us...> &&, void(const Us &&...), Us...> = 0>
+  constexpr explicit(!converts<const Us &&...>::value)
+      tuple(allocator_arg_t, const Alloc &allocator, const tuple<Us...> &&other)
+      : tuple(__cpp2rust_convert_tag(), allocator, std::move(other),
+              __cpp2rust_make_indices<sizeof...(Us)>()) {}
+  template <class Alloc, class U1, class U2, enable_from<U1 &, U2 &> = 0>
+  constexpr explicit(!converts<U1 &, U2 &>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator, pair<U1, U2> &other)
+      : __elements(tag, allocator, other.first, other.second) {}
+  template <class Alloc, class U1, class U2,
+            enable_from<const U1 &&, const U2 &&> = 0>
+  constexpr explicit(!converts<const U1 &&, const U2 &&>::value)
+      tuple(allocator_arg_t tag, const Alloc &allocator,
+            const pair<U1, U2> &&other)
+      : __elements(tag, allocator, std::forward<const U1>(other.first),
+                   std::forward<const U2>(other.second)) {}
+  template <class Alloc, __cpp2rust_tuple_source Other>
+    requires(
+        __cpp2rust_tuple_from<tuple, __cpp2rust_elements_of_t<Other>>::value &&
+        __cpp2rust_unwraps_like<tuple, Other,
+                                __cpp2rust_elements_of_t<Other>> &&
+        !__cpp2rust_tuple_dangles<tuple, __cpp2rust_elements_of_t<Other>>)
+  constexpr explicit(
+      !__cpp2rust_tuple_converts<tuple, __cpp2rust_elements_of_t<Other>>::value)
+      tuple(allocator_arg_t, const Alloc &allocator, Other &&other)
+      : tuple(__cpp2rust_convert_tag(), allocator, std::forward<Other>(other),
+              __cpp2rust_make_indices<sizeof...(Ts)>()) {}
+#endif
 
-  _GLIBCXX14_CONSTEXPR tuple &operator=(const tuple &other) {
+  // Without an element that can be assigned, the parameter has another type,
+  // and the implicit assignment is deleted.
+  _GLIBCXX20_CONSTEXPR tuple &
+  operator=(typename conditional<assigned_by<const Ts &...>::value,
+                                 const tuple &, const unusable &>::type other) {
     __assign(other, __cpp2rust_make_indices<sizeof...(Ts)>());
     return *this;
   }
-  _GLIBCXX14_CONSTEXPR tuple &operator=(tuple &&other) {
+  _GLIBCXX20_CONSTEXPR tuple &operator=(
+      typename conditional<assigned_by<Ts &&...>::value, tuple &&,
+                           unusable &&>::type
+          other) noexcept(__cpp2rust_all<is_nothrow_move_assignable<Ts>...>::
+                              value) {
     __assign_moved(other, __cpp2rust_make_indices<sizeof...(Ts)>());
     return *this;
   }
-  template <class... Us>
-  _GLIBCXX14_CONSTEXPR tuple &operator=(const tuple<Us...> &other) {
+  template <class... Us, enable_assign<const Us &...> = 0>
+  _GLIBCXX20_CONSTEXPR tuple &operator=(const tuple<Us...> &other) {
     __assign(other, __cpp2rust_make_indices<sizeof...(Ts)>());
     return *this;
   }
-  template <class... Us>
-  _GLIBCXX14_CONSTEXPR tuple &operator=(tuple<Us...> &&other) {
+  template <class... Us, enable_assign<Us &&...> = 0>
+  _GLIBCXX20_CONSTEXPR tuple &operator=(tuple<Us...> &&other) {
     __assign_moved(other, __cpp2rust_make_indices<sizeof...(Ts)>());
+    return *this;
+  }
+  template <class U1, class U2, enable_assign<const U1 &, const U2 &> = 0>
+  _GLIBCXX20_CONSTEXPR tuple &operator=(const pair<U1, U2> &other) {
+    std::__cpp2rust_element<0>(__elements) = other.first;
+    std::__cpp2rust_element<1>(__elements) = other.second;
+    return *this;
+  }
+  template <class U1, class U2, enable_assign<U1 &&, U2 &&> = 0>
+  _GLIBCXX20_CONSTEXPR tuple &operator=(pair<U1, U2> &&other) {
+    std::__cpp2rust_element<0>(__elements) = std::forward<U1>(other.first);
+    std::__cpp2rust_element<1>(__elements) = std::forward<U2>(other.second);
+    return *this;
+  }
+#if __cplusplus >= 202302L
+  // The assignments to the objects that the elements refer to.
+  constexpr const tuple &operator=(const tuple &other) const
+    requires(is_copy_assignable_v<const Ts> && ...)
+  {
+    __assign_to(*this, other, index_sequence_for<Ts...>());
+    return *this;
+  }
+  constexpr const tuple &operator=(tuple &&other) const
+    requires(is_assignable_v<const Ts &, Ts> && ...)
+  {
+    __assign_to(*this, std::move(other), index_sequence_for<Ts...>());
+    return *this;
+  }
+  template <class... Us>
+    requires(sizeof...(Us) == sizeof...(Ts) &&
+             __cpp2rust_tuple_assigns<tuple<const Ts...>,
+                                      void(const Us &...)>::value)
+  constexpr const tuple &operator=(const tuple<Us...> &other) const {
+    __assign_to(*this, other, index_sequence_for<Ts...>());
+    return *this;
+  }
+  template <class... Us>
+    requires(
+        sizeof...(Us) == sizeof...(Ts) &&
+        __cpp2rust_tuple_assigns<tuple<const Ts...>, void(Us && ...)>::value)
+  constexpr const tuple &operator=(tuple<Us...> &&other) const {
+    __assign_to(*this, std::move(other), index_sequence_for<Ts...>());
     return *this;
   }
   template <class U1, class U2>
-  _GLIBCXX14_CONSTEXPR tuple &operator=(const pair<U1, U2> &other) {
+    requires(__cpp2rust_tuple_assigns<tuple<const Ts...>,
+                                      void(const U1 &, const U2 &)>::value)
+  constexpr const tuple &operator=(const pair<U1, U2> &other) const {
     std::__cpp2rust_element<0>(__elements) = other.first;
     std::__cpp2rust_element<1>(__elements) = other.second;
     return *this;
   }
   template <class U1, class U2>
-  _GLIBCXX14_CONSTEXPR tuple &operator=(pair<U1, U2> &&other) {
+    requires(
+        __cpp2rust_tuple_assigns<tuple<const Ts...>, void(U1 &&, U2 &&)>::value)
+  constexpr const tuple &operator=(pair<U1, U2> &&other) const {
     std::__cpp2rust_element<0>(__elements) = std::forward<U1>(other.first);
     std::__cpp2rust_element<1>(__elements) = std::forward<U2>(other.second);
     return *this;
   }
+  template <__cpp2rust_tuple_source Other>
+    requires(
+        __cpp2rust_tuple_assigns<tuple, __cpp2rust_elements_of_t<Other>>::value)
+  constexpr tuple &operator=(Other &&other) {
+    __assign_to(*this, std::forward<Other>(other), index_sequence_for<Ts...>());
+    return *this;
+  }
+  template <__cpp2rust_tuple_source Other>
+    requires(__cpp2rust_tuple_assigns<tuple<const Ts...>,
+                                      __cpp2rust_elements_of_t<Other>>::value)
+  constexpr const tuple &operator=(Other &&other) const {
+    __assign_to(*this, std::forward<Other>(other), index_sequence_for<Ts...>());
+    return *this;
+  }
+  constexpr void swap(const tuple &other) const
+      noexcept((is_nothrow_swappable_v<const Ts> && ...))
+    requires(is_swappable_v<const Ts> && ...)
+  {
+    [&]<size_t... Is>(index_sequence<Is...>) {
+      using std::swap;
+      (swap(std::get<Is>(*this), std::get<Is>(other)), ...);
+    }(index_sequence_for<Ts...>());
+  }
+#endif
 
-  _GLIBCXX20_CONSTEXPR void swap(tuple &other) {
+  _GLIBCXX20_CONSTEXPR void swap(tuple &other) noexcept(
+      __cpp2rust_all<__is_nothrow_swappable<Ts>...>::value) {
     __swap(other, __cpp2rust_make_indices<sizeof...(Ts)>());
   }
 
   __cpp2rust_tuple_elements<0, Ts...> __elements;
 
 private:
-  template <class Alloc, class... Us, size_t... Is>
-  constexpr tuple(const Alloc &allocator, const tuple<Us...> &other,
+  template <class Alloc, class Other, size_t... Is>
+  constexpr tuple(__cpp2rust_convert_tag, const Alloc &allocator, Other &&other,
                   __cpp2rust_indices<Is...>)
       : __elements(allocator_arg_t(), allocator,
-                   std::__cpp2rust_element<Is>(other.__elements)...) {}
-  template <class Alloc, class... Us, size_t... Is>
-  constexpr tuple(const Alloc &allocator, tuple<Us...> &&other,
+                   get<Is>(std::forward<Other>(other))...) {}
+  template <class Other, size_t... Is>
+  constexpr tuple(__cpp2rust_convert_tag, Other &&other,
                   __cpp2rust_indices<Is...>)
-      : __elements(allocator_arg_t(), allocator,
-                   std::forward<Us>(
-                       std::__cpp2rust_element<Is>(other.__elements))...) {}
-  template <class... Us, size_t... Is>
-  constexpr tuple(const tuple<Us...> &other, __cpp2rust_indices<Is...>)
       : __elements(__cpp2rust_elements_tag(),
-                   std::__cpp2rust_element<Is>(other.__elements)...) {}
-  template <class... Us, size_t... Is>
-  constexpr tuple(tuple<Us...> &&other, __cpp2rust_indices<Is...>)
-      : __elements(__cpp2rust_elements_tag(),
-                   std::forward<Us>(
-                       std::__cpp2rust_element<Is>(other.__elements))...) {}
+                   get<Is>(std::forward<Other>(other))...) {}
 
   template <class... Us, size_t... Is>
   _GLIBCXX14_CONSTEXPR void __assign(const tuple<Us...> &other,
@@ -311,6 +602,9 @@ private:
           std::__cpp2rust_element<Is>(other.__elements)),
      ...);
   }
+  template <size_t... Is>
+  _GLIBCXX14_CONSTEXPR void __assign(const unusable &,
+                                     __cpp2rust_indices<Is...>) {}
   template <class... Us, size_t... Is>
   _GLIBCXX14_CONSTEXPR void __assign_moved(tuple<Us...> &other,
                                            __cpp2rust_indices<Is...>) {
@@ -318,6 +612,16 @@ private:
           std::forward<Us>(std::__cpp2rust_element<Is>(other.__elements))),
      ...);
   }
+  template <size_t... Is>
+  _GLIBCXX14_CONSTEXPR void __assign_moved(unusable &,
+                                           __cpp2rust_indices<Is...>) {}
+#if __cplusplus >= 202302L
+  template <class Self, class Other, size_t... Is>
+  static constexpr void __assign_to(Self &self, Other &&other,
+                                    index_sequence<Is...>) {
+    ((get<Is>(self) = get<Is>(std::forward<Other>(other))), ...);
+  }
+#endif
   template <size_t... Is>
   _GLIBCXX20_CONSTEXPR void __swap(tuple &other, __cpp2rust_indices<Is...>) {
     using std::swap;
@@ -329,16 +633,26 @@ private:
 
 template <> class tuple<> {
 public:
-  constexpr tuple() {}
-  template <class Alloc> constexpr tuple(allocator_arg_t, const Alloc &) {}
+  tuple() = default;
   template <class Alloc>
-  constexpr tuple(allocator_arg_t, const Alloc &, const tuple &) {}
-  void swap(tuple &) noexcept {}
+  constexpr tuple(allocator_arg_t, const Alloc &) noexcept {}
+  template <class Alloc>
+  constexpr tuple(allocator_arg_t, const Alloc &, const tuple &) noexcept {}
+  _GLIBCXX20_CONSTEXPR void swap(tuple &) noexcept {}
+#if __cplusplus >= 202302L
+  constexpr void swap(const tuple &) const noexcept {}
+#endif
 };
 
 #if __cpp_deduction_guides >= 201606
 template <class... Ts> tuple(Ts...) -> tuple<Ts...>;
 template <class T1, class T2> tuple(pair<T1, T2>) -> tuple<T1, T2>;
+template <class Alloc, class... Ts>
+tuple(allocator_arg_t, Alloc, Ts...) -> tuple<Ts...>;
+template <class Alloc, class T1, class T2>
+tuple(allocator_arg_t, Alloc, pair<T1, T2>) -> tuple<T1, T2>;
+template <class Alloc, class... Ts>
+tuple(allocator_arg_t, Alloc, tuple<Ts...>) -> tuple<Ts...>;
 #endif
 
 // [tuple.elem].
@@ -571,6 +885,44 @@ operator<=>(const tuple<Ts...> &a, const tuple<Us...> &b) {
   typedef __cpp2rust_tuple_ordering<tuple<Ts...>, tuple<Us...>> Result;
   return std::__cpp2rust_tuple_order<Result, 0>(a, b);
 }
+#if __cpp_lib_tuple_like
+template <class U, class... Ts>
+concept __cpp2rust_compares_as_tuple =
+    __tuple_like<U> && !__cpp2rust_is_tuple<U> &&
+    sizeof...(Ts) == tuple_size_v<U>;
+template <size_t... Is, class T, class U>
+constexpr bool __cpp2rust_elements_equal(index_sequence<Is...>, const T &a,
+                                         const U &b) {
+  return (static_cast<bool>(std::get<Is>(a) == std::__cpp2rust_get<Is>(b)) &&
+          ...);
+}
+template <class... Ts, class U>
+  requires __cpp2rust_compares_as_tuple<U, Ts...>
+constexpr bool operator==(const tuple<Ts...> &a, const U &b) {
+  return std::__cpp2rust_elements_equal(index_sequence_for<Ts...>(), a, b);
+}
+template <class T, class U, size_t... Is>
+auto __cpp2rust_elements_ordering(index_sequence<Is...>)
+    -> common_comparison_category_t<decltype(std::__cpp2rust_element_order(
+        std::get<Is>(declval<const T &>()),
+        std::__cpp2rust_get<Is>(declval<const U &>())))...>;
+template <class... Ts, class U>
+  requires __cpp2rust_compares_as_tuple<U, Ts...>
+constexpr auto operator<=>(const tuple<Ts...> &a, const U &b)
+    -> decltype(std::__cpp2rust_elements_ordering<tuple<Ts...>, U>(
+        index_sequence_for<Ts...>())) {
+  typedef decltype(std::__cpp2rust_elements_ordering<tuple<Ts...>, U>(
+      index_sequence_for<Ts...>())) Result;
+  Result order = strong_ordering::equal;
+  [&]<size_t... Is>(index_sequence<Is...>) {
+    (void)((order = std::__cpp2rust_element_order(std::get<Is>(a),
+                                                  std::__cpp2rust_get<Is>(b)),
+            order == 0) &&
+           ...);
+  }(index_sequence_for<Ts...>());
+  return order;
+}
+#endif
 #else
 template <class... Ts, class... Us>
 constexpr bool operator!=(const tuple<Ts...> &a, const tuple<Us...> &b) {
@@ -595,15 +947,30 @@ constexpr bool operator>=(const tuple<Ts...> &a, const tuple<Us...> &b) {
 #endif
 
 template <class... Ts>
-_GLIBCXX20_CONSTEXPR void swap(tuple<Ts...> &a, tuple<Ts...> &b) {
+_GLIBCXX20_CONSTEXPR
+    typename enable_if<__cpp2rust_all<__is_swappable<Ts>...>::value>::type
+    swap(tuple<Ts...> &a, tuple<Ts...> &b) noexcept(noexcept(a.swap(b))) {
   a.swap(b);
 }
+#if __cplusplus >= 202302L
+template <class... Ts>
+  requires(is_swappable_v<const Ts> && ...)
+constexpr void swap(const tuple<Ts...> &a,
+                    const tuple<Ts...> &b) noexcept(noexcept(a.swap(b))) {
+  a.swap(b);
+}
+#endif
+#if __cplusplus >= 201703L
+template <class... Ts>
+typename enable_if<!__cpp2rust_all<__is_swappable<Ts>...>::value>::type
+swap(tuple<Ts...> &, tuple<Ts...> &) = delete;
+#endif
 
 template <class... Ts, class Alloc>
 struct uses_allocator<tuple<Ts...>, Alloc> : true_type {};
 
 // The rest is a part of the library: [pairs.pair].
-# 1 "tuple" 3
+# 974 "tuple" 3
 template <class T1, class T2>
 template <class... Args1, class... Args2>
 _GLIBCXX20_CONSTEXPR pair<T1, T2>::pair(piecewise_construct_t,

@@ -6,6 +6,8 @@
 #ifndef _GLIBCXX_STOP_TOKEN
 #define _GLIBCXX_STOP_TOKEN 1
 
+#define __glibcxx_want_jthread
+
 #include <bits/shared_ptr.h>
 #include <bits/std_mutex.h>
 #include <bits/std_thread.h>
@@ -13,7 +15,7 @@
 #include <type_traits>
 
 // Not a system header, even if one includes it.
-# 17 "stop_token"
+# 19 "stop_token"
 namespace std {
 #if __cplusplus > 201703L
 struct nostopstate_t {

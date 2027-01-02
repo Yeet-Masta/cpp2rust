@@ -251,6 +251,12 @@ pub fn __cpp2rust_element_4(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_int__E__G_ {
     pub fn constructor_3_1(
         this: Ptr<Self>,
@@ -273,7 +279,13 @@ impl std_tuple_int__E__G_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_int__E__G__unusable {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct std_tuple_int__E__G_ {
     #[offset(0)]
@@ -295,7 +307,13 @@ impl std_tuple_E__int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_E__int__unusable {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct std_tuple_E__int_ {
     #[offset(0)]
@@ -396,7 +414,7 @@ fn main_0() -> i32 {
             RvalueRef::bind(temporary!(__tmp_2 = Rc::new(RefCell::new(<G>::default())))),
         )
     });
-    let __decomp_11: Value<std_tuple_int__E__G_> = Rc::new(RefCell::new(*t.borrow()));
+    let __decomp_11: Value<std_tuple_int__E__G_> = Rc::new(RefCell::new((*t.borrow()).clone()));
     let a: Ptr<i32> = ({ get_7(RvalueRef::bind(__decomp_11.as_pointer())) }).as_pointer();
     let b: Ptr<E> = ({ get_8(RvalueRef::bind(__decomp_11.as_pointer())) }).as_pointer();
     let c: Ptr<G> = ({ get_9(RvalueRef::bind(__decomp_11.as_pointer())) }).as_pointer();

@@ -6,15 +6,20 @@
 #ifndef CPP2RUST_LIBRARY_CHRONO
 #define CPP2RUST_LIBRARY_CHRONO
 
+#define __glibcxx_want_chrono
+#define __glibcxx_want_chrono_udls
 #include <bits/chrono.h>
+#include <bits/version.h>
 #if __cplusplus >= 202002L
 #include <format>
+#include <memory>
+#include <optional>
 #include <sstream>
 #include <string>
 #endif
 
 // Not a system header, even if one includes it.
-# 18 "chrono"
+# 23 "chrono"
 namespace std {
 #if __cplusplus >= 202002L
 namespace chrono {

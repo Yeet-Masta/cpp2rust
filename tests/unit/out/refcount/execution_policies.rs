@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -63,25 +67,25 @@ pub struct std_execution_parallel_policy {}
 #[byte_size(1)]
 pub struct std_execution_parallel_unsequenced_policy {}
 thread_local!(
-    pub static seq_0: Value<std_execution_sequenced_policy> =
+    pub static seq_1: Value<std_execution_sequenced_policy> =
         Rc::new(RefCell::new(<std_execution_sequenced_policy>::default()));
 );
 thread_local!(
-    pub static par_1: Value<std_execution_parallel_policy> =
+    pub static par_2: Value<std_execution_parallel_policy> =
         Rc::new(RefCell::new(<std_execution_parallel_policy>::default()));
 );
 thread_local!(
-    pub static par_unseq_2: Value<std_execution_parallel_unsequenced_policy> = Rc::new(
+    pub static par_unseq_3: Value<std_execution_parallel_unsequenced_policy> = Rc::new(
         RefCell::new(<std_execution_parallel_unsequenced_policy>::default()),
     );
 );
 thread_local!(
-    pub static is_execution_policy_v_3: Value<bool> = Rc::new(RefCell::new(true));
+    pub static is_execution_policy_v_4: Value<bool> = Rc::new(RefCell::new(true));
 );
 thread_local!(
-    pub static is_execution_policy_v_5: Value<bool> = Rc::new(RefCell::new(false));
+    pub static is_execution_policy_v_6: Value<bool> = Rc::new(RefCell::new(false));
 );
-pub fn any_of_7(
+pub fn any_of_8(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -103,7 +107,7 @@ pub fn any_of_7(
                 __tmp_1,
                 Constructor::construct(__tmp_1.as_pointer(), (((args_2).clone()).bind_rvalue(),))
             );
-            any_of_8(
+            any_of_9(
                 ParameterObject::bind(__tmp_0.as_pointer()),
                 ParameterObject::bind(__tmp_1.as_pointer()),
                 { (*args_3.upgrade().deref()).move_from() },
@@ -111,7 +115,7 @@ pub fn any_of_7(
         };
     };
 }
-pub fn copy_9(
+pub fn copy_10(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<i8>>>,
@@ -158,7 +162,7 @@ pub fn copy_9(
     };
     return;
 }
-pub fn count_if_10(
+pub fn count_if_11(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -180,7 +184,7 @@ pub fn count_if_10(
                 __tmp_6,
                 Constructor::construct(__tmp_6.as_pointer(), (((args_2).clone()).bind_rvalue(),))
             );
-            count_if_11(
+            count_if_12(
                 ParameterObject::bind(__tmp_5.as_pointer()),
                 ParameterObject::bind(__tmp_6.as_pointer()),
                 { (*args_3.upgrade().deref()).move_from() },
@@ -188,7 +192,7 @@ pub fn count_if_10(
         };
     };
 }
-pub fn equal_12(
+pub fn equal_13(
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<i8>>>,
     args_2: RvalueRef<RandomAccessIterator<Vec<i8>>>,
@@ -215,7 +219,7 @@ pub fn equal_12(
                 __tmp_9,
                 Constructor::construct(__tmp_9.as_pointer(), (((args_3).clone()).bind_rvalue(),))
             );
-            equal_13(
+            equal_14(
                 ParameterObject::bind(__tmp_7.as_pointer()),
                 ParameterObject::bind(__tmp_8.as_pointer()),
                 ParameterObject::bind(__tmp_9.as_pointer()),
@@ -223,7 +227,7 @@ pub fn equal_12(
         };
     };
 }
-pub fn fill_14(
+pub fn fill_15(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -262,7 +266,7 @@ pub fn fill_14(
         return;
     };
 }
-pub fn find_15(
+pub fn find_16(
     __return: Ptr<RandomAccessIterator<i32>>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -302,7 +306,7 @@ pub fn find_15(
     };
     return;
 }
-pub fn max_element_16(
+pub fn max_element_17(
     __return: Ptr<RandomAccessIterator<i32>>,
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -354,7 +358,7 @@ pub fn max_element_16(
     };
     return;
 }
-pub fn sort_17(
+pub fn sort_18(
     _a0: LvalueRef<Const<std_execution_parallel_unsequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -376,7 +380,7 @@ pub fn sort_17(
                 __tmp_17,
                 Constructor::construct(__tmp_17.as_pointer(), (((args_2).clone()).bind_rvalue(),))
             );
-            sort_18(
+            sort_19(
                 ParameterObject::bind(__tmp_16.as_pointer()),
                 ParameterObject::bind(__tmp_17.as_pointer()),
                 { *args_3.upgrade().deref() },
@@ -385,7 +389,7 @@ pub fn sort_17(
         return;
     };
 }
-pub fn stable_sort_19(
+pub fn stable_sort_20(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<i8>>>,
     args_2: RvalueRef<RandomAccessIterator<Vec<i8>>>,
@@ -405,7 +409,7 @@ pub fn stable_sort_19(
                 __tmp_19,
                 Constructor::construct(__tmp_19.as_pointer(), (((args_2).clone()).bind_rvalue(),))
             );
-            stable_sort_20(
+            stable_sort_21(
                 ParameterObject::bind(__tmp_18.as_pointer()),
                 ParameterObject::bind(__tmp_19.as_pointer()),
             )
@@ -413,7 +417,7 @@ pub fn stable_sort_19(
         return;
     };
 }
-pub fn transform_21(
+pub fn transform_22(
     __return: Ptr<RandomAccessIterator<i32>>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -443,7 +447,7 @@ pub fn transform_21(
                 __tmp_22,
                 Constructor::construct(__tmp_22.as_pointer(), (((args_3).clone()).bind_rvalue(),))
             );
-            transform_22(
+            transform_23(
                 __return.clone(),
                 ParameterObject::bind(__tmp_20.as_pointer()),
                 ParameterObject::bind(__tmp_21.as_pointer()),
@@ -454,7 +458,7 @@ pub fn transform_21(
     };
     return;
 }
-pub fn unique_23(
+pub fn unique_24(
     __return: Ptr<RandomAccessIterator<Vec<i8>>>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<Vec<i8>>>,
@@ -510,7 +514,7 @@ pub fn unique_23(
     };
     return;
 }
-pub fn inclusive_scan_24(
+pub fn inclusive_scan_25(
     __return: Ptr<RandomAccessIterator<i32>>,
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -538,7 +542,7 @@ pub fn inclusive_scan_24(
                 __tmp_27,
                 Constructor::construct(__tmp_27.as_pointer(), (((args_3).clone()).bind_rvalue(),))
             );
-            inclusive_scan_25(
+            inclusive_scan_26(
                 __return.clone(),
                 ParameterObject::bind(__tmp_25.as_pointer()),
                 ParameterObject::bind(__tmp_26.as_pointer()),
@@ -548,7 +552,7 @@ pub fn inclusive_scan_24(
     };
     return;
 }
-pub fn reduce_26(
+pub fn reduce_27(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -568,14 +572,14 @@ pub fn reduce_26(
                 __tmp_29,
                 Constructor::construct(__tmp_29.as_pointer(), (((args_2).clone()).bind_rvalue(),))
             );
-            reduce_27(
+            reduce_28(
                 ParameterObject::bind(__tmp_28.as_pointer()),
                 ParameterObject::bind(__tmp_29.as_pointer()),
             )
         };
     };
 }
-pub fn transform_reduce_28(
+pub fn transform_reduce_29(
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
     args_2: RvalueRef<RandomAccessIterator<i32>>,
@@ -604,7 +608,7 @@ pub fn transform_reduce_28(
                 __tmp_32,
                 Constructor::construct(__tmp_32.as_pointer(), (((args_3).clone()).bind_rvalue(),))
             );
-            transform_reduce_29(
+            transform_reduce_30(
                 ParameterObject::bind(__tmp_30.as_pointer()),
                 ParameterObject::bind(__tmp_31.as_pointer()),
                 ParameterObject::bind(__tmp_32.as_pointer()),
@@ -613,7 +617,7 @@ pub fn transform_reduce_28(
         };
     };
 }
-pub fn for_each_30(
+pub fn for_each_31(
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -652,7 +656,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_33 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_34 = Rc::new(RefCell::new((v).end())));
-            iota_31(
+            iota_32(
                 ParameterObject::bind(__tmp_33.as_pointer()),
                 ParameterObject::bind(__tmp_34.as_pointer()),
                 -4_i32,
@@ -665,8 +669,8 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_35 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_36 = Rc::new(RefCell::new((v).end())));
-            for_each_30(
-                LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+            for_each_31(
+                LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                 ParameterObject::bind(__tmp_35.as_pointer()),
                 ParameterObject::bind(__tmp_36.as_pointer()),
                 FnPtr::<fn(LvalueRef<i32>)>::new(|x: LvalueRef<i32>| {
@@ -684,8 +688,8 @@ fn main_0() -> i32 {
             temporary!(__tmp_37 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_38 = Rc::new(RefCell::new((v).end())));
             temporary!(__tmp_39 = Rc::new(RefCell::new(<std_greater_void_>::default())));
-            sort_17(
-                LvalueRef::bind(par_unseq_2.with(|v| v.as_pointer())),
+            sort_18(
+                LvalueRef::bind(par_unseq_3.with(|v| v.as_pointer())),
                 RvalueRef::bind(__tmp_37.as_pointer()),
                 RvalueRef::bind(__tmp_38.as_pointer()),
                 RvalueRef::bind(__tmp_39.as_pointer()),
@@ -735,9 +739,9 @@ fn main_0() -> i32 {
                     }
                 )))
             );
-            transform_21(
+            transform_22(
                 end.clone(),
-                LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                 RvalueRef::bind(__tmp_40.as_pointer()),
                 RvalueRef::bind(__tmp_41.as_pointer()),
                 RvalueRef::bind(__tmp_42.as_pointer()),
@@ -776,8 +780,8 @@ fn main_0() -> i32 {
                                     {
                                         temporary!(__tmp_49 = Rc::new(RefCell::new((w).begin())));
                                         temporary!(__tmp_50 = Rc::new(RefCell::new((w).end())));
-                                        reduce_26(
-                                            LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                                        reduce_27(
+                                            LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                                             RvalueRef::bind(__tmp_49.as_pointer()),
                                             RvalueRef::bind(__tmp_50.as_pointer()),
                                         )
@@ -799,8 +803,8 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_53 = Rc::new(RefCell::new((v).end())));
                                 temporary!(__tmp_54 = Rc::new(RefCell::new((w).begin())));
                                 temporary!(__tmp_55 = Rc::new(RefCell::new(0)));
-                                transform_reduce_28(
-                                    LvalueRef::bind(seq_0.with(|v| v.as_pointer())),
+                                transform_reduce_29(
+                                    LvalueRef::bind(seq_1.with(|v| v.as_pointer())),
                                     RvalueRef::bind(__tmp_52.as_pointer()),
                                     RvalueRef::bind(__tmp_53.as_pointer()),
                                     RvalueRef::bind(__tmp_54.as_pointer()),
@@ -831,8 +835,8 @@ fn main_0() -> i32 {
                                 }
                             )))
                         );
-                        count_if_10(
-                            LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                        count_if_11(
+                            LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                             RvalueRef::bind(__tmp_57.as_pointer()),
                             RvalueRef::bind(__tmp_58.as_pointer()),
                             RvalueRef::bind(__tmp_59.as_pointer()),
@@ -860,9 +864,9 @@ fn main_0() -> i32 {
                 temporary!(__tmp_60 = Rc::new(RefCell::new((v).begin())));
                 temporary!(__tmp_61 = Rc::new(RefCell::new((v).end())));
                 temporary!(__tmp_62 = Rc::new(RefCell::new((w).begin())));
-                inclusive_scan_24(
+                inclusive_scan_25(
                     __v.as_pointer(),
-                    LvalueRef::bind(seq_0.with(|v| v.as_pointer())),
+                    LvalueRef::bind(seq_1.with(|v| v.as_pointer())),
                     RvalueRef::bind(__tmp_60.as_pointer()),
                     RvalueRef::bind(__tmp_61.as_pointer()),
                     RvalueRef::bind(__tmp_62.as_pointer()),
@@ -910,9 +914,9 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_67, {
                                     temporary!(__tmp_68 = Rc::new(RefCell::new((w).begin())));
                                     temporary!(__tmp_69 = Rc::new(RefCell::new((w).end())));
-                                    find_15(
+                                    find_16(
                                         __tmp_67.as_pointer(),
-                                        LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                                        LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                                         RvalueRef::bind(__tmp_68.as_pointer()),
                                         RvalueRef::bind(__tmp_69.as_pointer()),
                                         LvalueRef::bind((w).element(3_usize)),
@@ -939,9 +943,9 @@ fn main_0() -> i32 {
                             (temporary!(__tmp_72, {
                                 temporary!(__tmp_73 = Rc::new(RefCell::new((w).begin())));
                                 temporary!(__tmp_74 = Rc::new(RefCell::new((w).end())));
-                                max_element_16(
+                                max_element_17(
                                     __tmp_72.as_pointer(),
-                                    LvalueRef::bind(seq_0.with(|v| v.as_pointer())),
+                                    LvalueRef::bind(seq_1.with(|v| v.as_pointer())),
                                     RvalueRef::bind(__tmp_73.as_pointer()),
                                     RvalueRef::bind(__tmp_74.as_pointer()),
                                 )
@@ -970,8 +974,8 @@ fn main_0() -> i32 {
                                 }
                             )))
                         );
-                        any_of_7(
-                            LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                        any_of_8(
+                            LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                             RvalueRef::bind(__tmp_76.as_pointer()),
                             RvalueRef::bind(__tmp_77.as_pointer()),
                             RvalueRef::bind(__tmp_78.as_pointer()),
@@ -1035,8 +1039,8 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_80 = Rc::new(RefCell::new((*s.borrow()).begin())));
             temporary!(__tmp_81 = Rc::new(RefCell::new((*s.borrow()).end())));
-            stable_sort_19(
-                LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+            stable_sort_20(
+                LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                 RvalueRef::bind(__tmp_80.as_pointer()),
                 RvalueRef::bind(__tmp_81.as_pointer()),
             )
@@ -1057,9 +1061,9 @@ fn main_0() -> i32 {
                     ((temporary!(__tmp_83, {
                         temporary!(__tmp_84 = Rc::new(RefCell::new((*s.borrow()).begin())));
                         temporary!(__tmp_85 = Rc::new(RefCell::new((*s.borrow()).end())));
-                        unique_23(
+                        unique_24(
                             __tmp_83.as_pointer(),
-                            LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                            LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                             RvalueRef::bind(__tmp_84.as_pointer()),
                             RvalueRef::bind(__tmp_85.as_pointer()),
                         )
@@ -1096,9 +1100,9 @@ fn main_0() -> i32 {
                 temporary!(__tmp_87 = Rc::new(RefCell::new((*s.borrow()).begin())));
                 temporary!(__tmp_88 = Rc::new(RefCell::new((*s.borrow()).end())));
                 temporary!(__tmp_89 = Rc::new(RefCell::new((t).begin())));
-                copy_9(
+                copy_10(
                     __v.as_pointer(),
-                    LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+                    LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                     RvalueRef::bind(__tmp_87.as_pointer()),
                     RvalueRef::bind(__tmp_88.as_pointer()),
                     RvalueRef::bind(__tmp_89.as_pointer()),
@@ -1144,8 +1148,8 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_97 = Rc::new(RefCell::new((*s.borrow()).begin())));
                                 temporary!(__tmp_98 = Rc::new(RefCell::new((*s.borrow()).end())));
                                 temporary!(__tmp_99 = Rc::new(RefCell::new((t).begin())));
-                                equal_12(
-                                    LvalueRef::bind(seq_0.with(|v| v.as_pointer())),
+                                equal_13(
+                                    LvalueRef::bind(seq_1.with(|v| v.as_pointer())),
                                     RvalueRef::bind(__tmp_97.as_pointer()),
                                     RvalueRef::bind(__tmp_98.as_pointer()),
                                     RvalueRef::bind(__tmp_99.as_pointer()),
@@ -1178,8 +1182,8 @@ fn main_0() -> i32 {
             temporary!(__tmp_100 = Rc::new(RefCell::new((w).begin())));
             temporary!(__tmp_101 = Rc::new(RefCell::new((w).end())));
             temporary!(__tmp_102 = Rc::new(RefCell::new(3)));
-            fill_14(
-                LvalueRef::bind(par_1.with(|v| v.as_pointer())),
+            fill_15(
+                LvalueRef::bind(par_2.with(|v| v.as_pointer())),
                 RvalueRef::bind(__tmp_100.as_pointer()),
                 RvalueRef::bind(__tmp_101.as_pointer()),
                 RvalueRef::bind(__tmp_102.as_pointer()),
@@ -1195,7 +1199,7 @@ fn main_0() -> i32 {
                     {
                         temporary!(__tmp_104 = Rc::new(RefCell::new((w).begin())));
                         temporary!(__tmp_105 = Rc::new(RefCell::new((w).end())));
-                        accumulate_32(
+                        accumulate_33(
                             ParameterObject::bind(__tmp_104.as_pointer()),
                             ParameterObject::bind(__tmp_105.as_pointer()),
                             0,
@@ -1211,7 +1215,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn any_of_8(
+pub fn any_of_9(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     pred: FnPtr<fn(i32) -> bool>,
@@ -1238,7 +1242,7 @@ pub fn any_of_8(
     }
     return false;
 }
-pub fn count_if_11(
+pub fn count_if_12(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     pred: FnPtr<fn(i32) -> bool>,
@@ -1266,7 +1270,7 @@ pub fn count_if_11(
     }
     return n;
 }
-pub fn equal_13(
+pub fn equal_14(
     first1: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last1: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     first2: ParameterObject<RandomAccessIterator<Vec<i8>>>,
@@ -1296,7 +1300,7 @@ pub fn equal_13(
     }
     return true;
 }
-pub fn transform_22(
+pub fn transform_23(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -1329,7 +1333,7 @@ pub fn transform_22(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn sort_18(
+pub fn sort_19(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: std_greater_void_,
@@ -1360,7 +1364,7 @@ pub fn sort_18(
         )
     };
 }
-pub fn stable_sort_20(
+pub fn stable_sort_21(
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
 ) {
@@ -1407,7 +1411,7 @@ pub fn stable_sort_20(
         }
     };
 }
-pub fn accumulate_32(
+pub fn accumulate_33(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut init: i32,
@@ -1428,7 +1432,7 @@ pub fn accumulate_32(
     }
     return init;
 }
-pub fn reduce_27(
+pub fn reduce_28(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> i32 {
@@ -1449,7 +1453,7 @@ pub fn reduce_27(
     }
     return sum;
 }
-pub fn transform_reduce_29(
+pub fn transform_reduce_30(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i32>>,
@@ -1476,7 +1480,7 @@ pub fn transform_reduce_29(
     }
     return init;
 }
-pub fn inclusive_scan_25(
+pub fn inclusive_scan_26(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -1519,7 +1523,7 @@ pub fn inclusive_scan_25(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn iota_31(
+pub fn iota_32(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut value: i32,
@@ -1555,10 +1559,24 @@ impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for std_greater_void_ {
         }
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = seq_0.with(|_| ());
-    let _ = par_1.with(|_| ());
-    let _ = par_unseq_2.with(|_| ());
-    let _ = is_execution_policy_v_3.with(|_| ());
-    let _ = is_execution_policy_v_5.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = seq_1.with(|_| ());
+    let _ = par_2.with(|_| ());
+    let _ = par_unseq_3.with(|_| ());
+    let _ = is_execution_policy_v_4.with(|_| ());
+    let _ = is_execution_policy_v_6.with(|_| ());
 }

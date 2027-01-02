@@ -49,13 +49,7 @@ pub fn test_0() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Destructible,
-    TriviallyDestructible,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Destructible, TriviallyDestructible,
 )]
 #[byte_size(4)]
 pub struct p18_copy_insertable_only_Fixed {
@@ -167,14 +161,14 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
-        __return.write(*args.upgrade().deref());
+        __return.write((*args.upgrade().deref()).clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(*args.upgrade().deref());
+        __return.write((*args.upgrade().deref()).clone());
     }
 }
 pub fn __cpp2rust_init_globals() {}

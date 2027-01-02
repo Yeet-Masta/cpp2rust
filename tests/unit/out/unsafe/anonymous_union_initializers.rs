@@ -231,7 +231,7 @@ impl Destructible for S {
         let this = this.as_ptr() as *mut S;
         if ((*this).k as i32) == (anon_8_T as i32) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut (*(&raw const (*this).anon_6.t)
+                &raw mut (*(&raw const (*this).anon_6.t)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));

@@ -39,6 +39,7 @@ public:
   map() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(map &other) noexcept { Base::swap(other); }
   value_compare value_comp() const { return value_compare(this->compare_); }
 
   T &operator[](const Key &key) { return try_emplace(key).first->second; }
@@ -98,6 +99,27 @@ public:
     }
     return this->emplace(std::move(key), std::forward<U>(value));
   }
+  // The hints aren't needed.
+  template <class... Args>
+  typename Base::iterator try_emplace(typename Base::const_iterator,
+                                      const Key &key, Args &&...args) {
+    return __try_emplace(key, std::forward<Args>(args)...).first;
+  }
+  template <class... Args>
+  typename Base::iterator try_emplace(typename Base::const_iterator, Key &&key,
+                                      Args &&...args) {
+    return __try_emplace(std::move(key), std::forward<Args>(args)...).first;
+  }
+  template <class U>
+  typename Base::iterator insert_or_assign(typename Base::const_iterator,
+                                           const Key &key, U &&value) {
+    return insert_or_assign(key, std::forward<U>(value)).first;
+  }
+  template <class U>
+  typename Base::iterator insert_or_assign(typename Base::const_iterator,
+                                           Key &&key, U &&value) {
+    return insert_or_assign(std::move(key), std::forward<U>(value)).first;
+  }
 
 private:
   template <class K, class... Args>
@@ -149,19 +171,6 @@ template <class K, class T, class C, class A>
 __cpp2rust_order<pair<const K, T>> operator<=>(const map<K, T, C, A> &a,
                                                const map<K, T, C, A> &b) {
   return std::__cpp2rust_compare(a, b);
-}
-template <class K, class T, class C, class A, class Predicate>
-size_t erase_if(map<K, T, C, A> &self, Predicate predicate) {
-  size_t size = self.size();
-  typename map<K, T, C, A>::iterator position = self.begin();
-  while (position != self.end()) {
-    if (predicate(*position)) {
-      position = self.erase(position);
-    } else {
-      ++position;
-    }
-  }
-  return size - self.size();
 }
 #else
 template <class K, class T, class C, class A>

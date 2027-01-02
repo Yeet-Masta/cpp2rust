@@ -398,14 +398,9 @@ pub fn search_18() {
             }) == 4_usize)
     );
     assert!({
-        ({
-            let __hay = &(*s.borrow())[..(*s.borrow()).len().saturating_sub(1)];
-            (Ptr::<i8>::from_string_literal(b"abcabcabc")).with_c_str(|__needle| {
-                ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                    .find(|&__i| __hay[__i..].starts_with(__needle))
-                    .unwrap_or(usize::MAX)
-            })
-        } == usize::MAX)
+        (Ptr::<i8>::from_string_literal(b"abcabcabc"))
+            .with_c_str(|__needle| (*s.borrow()).find_chars(__needle, 0_usize))
+            == usize::MAX
     });
     assert!({
         (((*s.borrow()).compare_chars(&(Ptr::<i8>::from_string_literal(b"abd")).to_c_bytes())

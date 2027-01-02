@@ -286,7 +286,7 @@ impl std_unique_ptr_A__std_default_delete_A__ {
             )
         };
     }
-    pub fn operator_assign_11_struct_C_struct_std_default_delete_struct_C_(
+    pub fn operator_assign_12_struct_C_struct_std_default_delete_struct_C_(
         this: LvalueRef<Self>,
         other: RvalueRef<std_unique_ptr_C__std_default_delete_C__>,
     ) -> LvalueRef<std_unique_ptr_A__std_default_delete_A__> {
@@ -718,7 +718,7 @@ impl C {
     }
     pub fn who(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
-        __return .write ( { temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"C" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_2 = Rc::new(RefCell::new((field!(this , n).read() ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
+        __return .write ( { temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"C" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_2 = Rc::new(RefCell::new(i32::format_into( field!(this , n).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } ) ;
         return;
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<C>>) {
@@ -751,8 +751,7 @@ pub fn make_6(__return: Ptr<std_unique_ptr_A__std_default_delete_A__>, i: i32) {
                 RvalueRef::bind(temporary!(__tmp_3, {
                     temporary!(
                         __tmp_4 = Rc::new(RefCell::new(
-                            ({ *i.borrow() })
-                                .format_into(&mut std::fmt::NumBuffer::new())
+                            i32::format_into({ *i.borrow() }, &mut std::fmt::NumBuffer::new())
                                 .bytes()
                                 .map(|__b| __b as i8)
                                 .chain([0])
@@ -911,7 +910,7 @@ fn main_0() -> i32 {
                     RvalueRef::bind(__tmp_11.as_pointer()),
                 )
             });
-            std_unique_ptr_A__std_default_delete_A__ :: operator_assign_11_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(p .as_pointer() ) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , )
+            std_unique_ptr_A__std_default_delete_A__ :: operator_assign_12_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(p .as_pointer() ) , RvalueRef ::bind ( __tmp_10.as_pointer() ) , )
         }
     };
     {

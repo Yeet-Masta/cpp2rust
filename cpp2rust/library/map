@@ -1,0 +1,47 @@
+// -*- C++ -*-
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+// [associative.map.syn].
+#ifndef _GLIBCXX_MAP
+#define _GLIBCXX_MAP 1
+
+#define __glibcxx_want_allocator_traits_is_always_equal
+#define __glibcxx_want_erase_if
+#define __glibcxx_want_generic_associative_lookup
+#define __glibcxx_want_map_try_emplace
+#define __glibcxx_want_node_extract
+#define __glibcxx_want_nonmember_container_access
+#define __glibcxx_want_tuple_like
+#include <bits/range_access.h>
+#include <bits/stl_map.h>
+#include <bits/stl_multimap.h>
+#include <bits/version.h>
+
+// Not a system header, even if one includes it.
+# 23 "map"
+namespace std {
+#if __cplusplus >= 201703L
+namespace pmr {
+template <class> class polymorphic_allocator;
+template <class Key, class T, class Compare = less<Key>>
+using map =
+    std::map<Key, T, Compare, polymorphic_allocator<pair<const Key, T>>>;
+template <class Key, class T, class Compare = less<Key>>
+using multimap =
+    std::multimap<Key, T, Compare, polymorphic_allocator<pair<const Key, T>>>;
+} // namespace pmr
+#endif
+#if __cplusplus >= 202002L
+template <class K, class T, class C, class A, class Predicate>
+size_t erase_if(map<K, T, C, A> &container, Predicate predicate) {
+  return std::__cpp2rust_erase_nodes_if(container, predicate);
+}
+template <class K, class T, class C, class A, class Predicate>
+size_t erase_if(multimap<K, T, C, A> &container, Predicate predicate) {
+  return std::__cpp2rust_erase_nodes_if(container, predicate);
+}
+#endif
+} // namespace std
+
+#endif

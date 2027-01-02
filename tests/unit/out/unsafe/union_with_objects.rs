@@ -369,7 +369,7 @@ unsafe fn main_0() -> i32 {
             __p
         };
         CxxVector::push_back(
-            (&mut (*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>())).bind_lvalue(),
+            (&raw mut (*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>())).bind_lvalue(),
             4,
         );
         match ({
@@ -383,7 +383,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(
-            &mut (*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()),
+            &raw mut (*(&raw const x.v).cast_mut().cast::<CxxVector<i32>>()),
         ));
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);

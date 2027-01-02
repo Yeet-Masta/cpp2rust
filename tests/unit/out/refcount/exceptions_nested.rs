@@ -593,18 +593,7 @@ pub fn __rethrow_nested_5(object: LvalueRef<Const<std_exception>>, _a1: TrueType
             })
         }
     };
-    if {
-        temporary!(__tmp_0: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (!((nested).is_null()))
-            && (!(*temporary!(
-                __tmp_0 = Rc::new(RefCell::new({
-                    std_nested_exception::nested_ptr(LvalueRef::bind((nested).clone()))
-                }))
-            )
-            .upgrade()
-            .deref())
-            .is_null())
-    } {
+    if !((nested).is_null()) {
         {
             std_nested_exception::rethrow_nested(LvalueRef::bind((nested).clone()))
         };
@@ -1360,13 +1349,13 @@ pub fn make_unique_8(
     args: Ptr<i8>,
 ) {
     {
-        temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(__return.clone(), {
             let __p = Ptr::alloc(<Resource as ZeroInitialization>::zero_init());
             Resource::constructor_1(
                 __p.clone(),
                 ParameterObject::bind(temporary!(
-                    __tmp_1 = Rc::new(RefCell::new({
+                    __tmp_0 = Rc::new(RefCell::new({
                         let mut __bytes = (args).to_c_bytes();
                         __bytes.push(0);
                         __bytes
@@ -1416,14 +1405,14 @@ pub fn open_10(name: LvalueRef<Const<Vec<i8>>>) {
     let name = name.const_cast();
     match ::libcc2rs::catch::<()>(&["..."], || {
         {
-            temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
                     std_runtime_error::constructor_1(
                         __p.clone(),
                         LvalueRef::bind(temporary!(
-                            __tmp_2 = Rc::new(RefCell::new({
+                            __tmp_1 = Rc::new(RefCell::new({
                                 let mut __s =
                                     (Ptr::<i8>::from_string_literal(b"cannot open ")).to_c_bytes();
                                 __s.extend_from_slice(&(*name.upgrade().deref()));
@@ -1447,16 +1436,16 @@ pub fn open_10(name: LvalueRef<Const<Vec<i8>>>) {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             {
-                temporary!(__tmp_3: Value<std_logic_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_2: Value<std_logic_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(
-                        __tmp_3,
+                        __tmp_2,
                         std_logic_error::constructor_2(
-                            __tmp_3.as_pointer(),
+                            __tmp_2.as_pointer(),
                             Ptr::<i8>::from_string_literal(b"open failed")
                         )
                     );
-                    throw_with_nested_3(RvalueRef::bind(__tmp_3.as_pointer()))
+                    throw_with_nested_3(RvalueRef::bind(__tmp_2.as_pointer()))
                 }
             };
         }
@@ -1550,11 +1539,11 @@ pub struct Holder {
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             Resource::constructor_1(
                 field_ptr!(this, a),
                 ParameterObject::bind(temporary!(
-                    __tmp_4 = Rc::new(RefCell::new({
+                    __tmp_3 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
@@ -1569,7 +1558,7 @@ impl Holder {
             }
         });
         {
-            temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_unique_ptr_Resource__std_default_delete_Resource__::constructor_3_1(
                 field_ptr!(this, b),
                 {
@@ -1577,7 +1566,7 @@ impl Holder {
                     Resource::constructor_1(
                         __p.clone(),
                         ParameterObject::bind(temporary!(
-                            __tmp_5 = Rc::new(RefCell::new({
+                            __tmp_4 = Rc::new(RefCell::new({
                                 let mut __bytes =
                                     (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
                                 __bytes.push(0);
@@ -1695,17 +1684,17 @@ pub fn checked_div_13(mut a: f64, mut b: f64) -> f64 {
 }
 pub fn depth_14(mut n: i32) -> i32 {
     object!(r, Resource, |r| {
-        temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Resource::constructor_1(
             r.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_6 = Rc::new(RefCell::new({
+                __tmp_5 = Rc::new(RefCell::new({
                     let mut __s = (Ptr::<i8>::from_string_literal(b"r")).to_c_bytes();
                     __s.extend_from_slice(
                         &(*temporary!(
-                            __tmp_7 = Rc::new(RefCell::new(
-                                (n).format_into(&mut std::fmt::NumBuffer::new())
+                            __tmp_6 = Rc::new(RefCell::new(
+                                i32::format_into(n, &mut std::fmt::NumBuffer::new())
                                     .bytes()
                                     .map(|__b| __b as i8)
                                     .chain([0])
@@ -1756,16 +1745,16 @@ pub fn main() {
 fn main_0() -> i32 {
     match ::libcc2rs::catch::<()>(&["St9exception"], || {
         {
-            temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_8 = Rc::new(RefCell::new({
+                    __tmp_7 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"file")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 );
-                open_10(LvalueRef::bind(__tmp_8.as_pointer()))
+                open_10(LvalueRef::bind(__tmp_7.as_pointer()))
             }
         };
         ::libcc2rs::Flow::Next
@@ -1785,10 +1774,10 @@ fn main_0() -> i32 {
     };
     match ::libcc2rs::catch::<()>(&["5Plain"], || {
         {
-            temporary!(__tmp_9: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_8: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_9 = Rc::new(RefCell::new(Plain { code: 1 })));
-                throw_with_nested_4(RvalueRef::bind(__tmp_9.as_pointer()))
+                temporary!(__tmp_8 = Rc::new(RefCell::new(Plain { code: 1 })));
+                throw_with_nested_4(RvalueRef::bind(__tmp_8.as_pointer()))
             }
         };
         ::libcc2rs::Flow::Next
@@ -1874,33 +1863,38 @@ fn main_0() -> i32 {
         _ => unreachable!(),
     };
     let a: Value<ExceptionPtr> = Rc::new(RefCell::new({
-        temporary!(__tmp_10: Value<std_runtime_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<std_runtime_error > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_10,
+                __tmp_9,
                 std_runtime_error::constructor_2(
-                    __tmp_10.as_pointer(),
+                    __tmp_9.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"x")
                 )
             );
-            make_exception_ptr_16(ParameterObject::bind(__tmp_10.as_pointer()))
+            make_exception_ptr_16(ParameterObject::bind(__tmp_9.as_pointer()))
         }
     }));
     let _dtor_a = DestroyGuard::new(&a);
     let b: Value<ExceptionPtr> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_b = DestroyGuard::new(&b);
     {
-        temporary!(__tmp_11: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
             { ((*a.borrow()) == (*b.borrow())) as i32 },
             ((*a.borrow())
-                != (*temporary!(__tmp_11 = Rc::new(RefCell::new(ExceptionPtr::default())))
+                != (*temporary!(__tmp_10 = Rc::new(RefCell::new(ExceptionPtr::default())))
                     .upgrade()
                     .deref())) as i32
         )
     };
-    (*b.borrow_mut()) = ExceptionPtr::default();
+    {
+        temporary!(__tmp_11: Value<ExceptionPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (temporary!(__tmp_11 = Rc::new(RefCell::new(ExceptionPtr::default())))).with_mut(|__b0| {
+            (*b.borrow_mut()) = ::std::mem::take(__b0);
+        })
+    };
     printf!(b"%d\n", !(!(*b.borrow()).is_null()) as i32);
     match ::libcc2rs::catch::<()>(
         &["NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"],

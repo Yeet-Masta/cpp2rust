@@ -209,6 +209,7 @@ impl std_bad_alloc {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____
@@ -419,6 +420,12 @@ pub fn __cpp2rust_element_5(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std___cpp2rust_convert_tag {}
 impl std_tuple_int__const_char_ptr__double__char_ {
     pub fn constructor_3_1(
         this: Ptr<Self>,
@@ -440,6 +447,12 @@ impl std_tuple_int__const_char_ptr__double__char_ {
         );
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_tuple_int__const_char_ptr__double__char__unusable {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1602,12 +1615,14 @@ impl BigInt {
     pub fn str(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
         let s: Value<Vec<i8>> = Rc::new(RefCell::new(
-            (({ ((*this.upgrade().deref()).d_).back() }).read())
-                .format_into(&mut std::fmt::NumBuffer::new())
-                .bytes()
-                .map(|__b| __b as i8)
-                .chain([0])
-                .collect::<Vec<_>>(),
+            u32::format_into(
+                ({ ((*this.upgrade().deref()).d_).back() }).read(),
+                &mut std::fmt::NumBuffer::new(),
+            )
+            .bytes()
+            .map(|__b| __b as i8)
+            .chain([0])
+            .collect::<Vec<_>>(),
         ));
         let _dtor_s = DestroyGuard::new(&s);
         {
@@ -1627,7 +1642,7 @@ impl BigInt {
                 })
             } {
                 'for_body: {
-                    let p : Value<Vec<i8> > = Rc::new(RefCell::new(( (  { std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: operator_deref ( LvalueRef::bind(it .as_pointer() ) , ) }   ).const_cast().read()  ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() )) ;
+                    let p : Value<Vec<i8> > = Rc::new(RefCell::new(u32::format_into(  (  { std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: operator_deref ( LvalueRef::bind(it .as_pointer() ) , ) }   ).const_cast().read()   , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() )) ;
                     let _dtor_p = DestroyGuard::new(&p);
                     {
                         temporary!(__tmp_7: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

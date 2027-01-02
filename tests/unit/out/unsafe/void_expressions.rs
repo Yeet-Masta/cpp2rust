@@ -824,6 +824,11 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
             }
         };
+        let mut rest: Rest_5 = Rest_5 {
+            self_: &mut (*this),
+            half: &mut half,
+        };
+        let _dtor_rest = DestroyGuard::new(&raw mut rest);
         std_list_long_long__std_allocator_long_long__::sort_73_struct_std_less_long_long_(
             LvalueRef::bind(this),
             compare,
@@ -858,6 +863,47 @@ impl Destructible for std_list_long_long__std_allocator_long_long__ {
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(
+    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
+)]
+pub struct Rest_5 {
+    pub self_: *mut std_list_long_long__std_allocator_long_long__,
+    pub half: *mut std_list_long_long__std_allocator_long_long__,
+}
+impl Destructible for Rest_5 {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut Rest_5;
+        {
+            temporary!(__tmp_8: std___cpp2rust_list_iterator_long_long__false_ = ZeroInitialization::zero_init());
+            {
+                let __object = &raw mut (*(*this).self_);
+                let _position: std___cpp2rust_list_iterator_long_long__true_ = {
+                    let mut __v: std___cpp2rust_list_iterator_long_long__true_ =
+                        ZeroInitialization::zero_init();
+                    std___cpp2rust_list_iterator_long_long__true_::constructor_3_1(
+                        &raw mut __v,
+                        LvalueRef::bind(temporary!(
+                            __tmp_8 = std_list_long_long__std_allocator_long_long__::end_22(
+                                LvalueRef::bind(&raw mut (*(*this).self_)),
+                            )
+                        )),
+                    );
+                    __v
+                };
+                let _other: *mut std_list_long_long__std_allocator_long_long__ = (*this).half;
+                std_list_long_long__std_allocator_long_long__::splice_58(
+                    LvalueRef::bind(__object),
+                    _position,
+                    LvalueRef::bind(_other),
+                )
+            }
+        };
     }
 }
 #[repr(C)]
@@ -914,7 +960,7 @@ impl Conv {
         return r;
     }
 }
-pub unsafe fn pick_5(mut x: i32) -> i32 {
+pub unsafe fn pick_6(mut x: i32) -> i32 {
     'switch: {
         match { x } {
             __v if __v == 1 => {
@@ -951,7 +997,7 @@ unsafe fn main_0() -> i32 {
         c"%g %g %d\n".as_ptr() as *const libc::c_char,
         Conv::a(LvalueRef::bind(&raw const c), c"125".as_ptr(), 3),
         Conv::to_1_float(LvalueRef::bind(&raw const c), c"40".as_ptr(), 2) as f64,
-        pick_5(1),
+        pick_6(1),
     );
     &({
         if (c.base) > (3) {
@@ -963,16 +1009,18 @@ unsafe fn main_0() -> i32 {
     });
     libc::puts(c"x".as_ptr());
     object!(l, std_list_long_long__std_allocator_long_long__, |l| {
-        temporary!(__tmp_9: [ i64 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: CxxInitializerList<i64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: CxxAllocator<i64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: [ i64 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: CxxInitializerList<i64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: CxxAllocator<i64> = ZeroInitialization::zero_init());
         std_list_long_long__std_allocator_long_long__::constructor_6(
             l,
             ParameterObject::bind(temporary!(
-                __tmp_8 =
-                    CxxInitializerList::new(temporary!(__tmp_9 = [3_i64, 1_i64,]) as *const i64, 2)
+                __tmp_9 = CxxInitializerList::new(
+                    temporary!(__tmp_10 = [3_i64, 1_i64,]) as *const i64,
+                    2
+                )
             )),
-            LvalueRef::bind(temporary!(__tmp_10 = CxxAllocator::zero_init())),
+            LvalueRef::bind(temporary!(__tmp_11 = CxxAllocator::zero_init())),
         )
     });
     std_list_long_long__std_allocator_long_long__::sort(LvalueRef::bind(&raw mut l));

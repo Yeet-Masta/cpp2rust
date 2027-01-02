@@ -38,6 +38,7 @@ public:
   multimap() : Base() {}
   using Base::Base;
   using Base::operator=;
+  void swap(multimap &other) noexcept { Base::swap(other); }
   value_compare value_comp() const { return value_compare(this->compare_); }
 };
 

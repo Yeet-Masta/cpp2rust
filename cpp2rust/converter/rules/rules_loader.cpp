@@ -645,7 +645,9 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
     }
     for (const auto &entry : *entries) {
       auto rule = entry.getAsObject();
-      if (!IsInStandard(*rule, standard)) {
+      // -fchar8_t adds the type to older standards.
+      bool is_char8 = opts.Char8 && key.find("char8_t") != std::string::npos;
+      if (!IsInStandard(*rule, is_char8 ? std::max(standard, 20u) : standard)) {
         continue;
       }
       if (auto required = rule->getArray("requires");
@@ -1509,7 +1511,9 @@ private:
   static bool IsInLibraryNamespace(const clang::Decl *decl) {
     auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(
         decl->getDeclContext()->getEnclosingNamespaceContext());
-    return decl->isInStdNamespace() || (ns && ns->getName() == "__gnu_cxx");
+    return decl->isInStdNamespace() ||
+           (ns && (ns->getName() == "__gnu_cxx" ||
+                   ns->getName() == "__exception_ptr"));
   }
 
   static std::string GetLibraryName(const clang::CXXRecordDecl *record,
@@ -2209,6 +2213,8 @@ private:
     // template arguments.
     if (auto *tmpl = definition->getPrimaryTemplate();
         !callee->getPrimaryTemplate() && !method_of_class &&
+        // Nor is a friend of a class template.
+        !callee->getInstantiatedFromMemberFunction() &&
         (!tmpl || tmpl->getTemplatedDecl()->getType()->isDependentType())) {
       return nullptr;
     }

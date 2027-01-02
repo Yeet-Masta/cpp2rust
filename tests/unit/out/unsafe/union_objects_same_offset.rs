@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
         (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()).as_ptr(),
     );
     Destructible::destroy(ReferenceBinding::bind_lvalue(
-        &mut (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()),
+        &raw mut (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()),
     ));
     libc::puts(c"1".as_ptr());
     {
@@ -144,7 +144,7 @@ unsafe fn main_0() -> i32 {
         (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()).as_ptr(),
     );
     Destructible::destroy(ReferenceBinding::bind_lvalue(
-        &mut (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()),
+        &raw mut (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()),
     ));
     {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());

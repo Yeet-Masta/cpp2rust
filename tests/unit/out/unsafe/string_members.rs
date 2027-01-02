@@ -413,16 +413,13 @@ pub unsafe fn search_18() {
                 == (4_usize))
     );
     assert!(
-        ({
-            let __hay = &(s)[..(s).len() - 1];
-            let __needle = ::std::slice::from_raw_parts(
+        ((s).find_chars(
+            ::std::slice::from_raw_parts(
                 c"abcabcabc".as_ptr(),
-                libc::strlen(c"abcabcabc".as_ptr()),
-            );
-            ((0_usize)..=__hay.len().saturating_sub(__needle.len()))
-                .find(|&__i| __hay[__i..].starts_with(__needle))
-                .unwrap_or(usize::MAX)
-        }) == (usize::MAX)
+                libc::strlen(c"abcabcabc".as_ptr())
+            ),
+            0_usize
+        )) == (usize::MAX)
     );
     assert!(
         (((s).compare_chars(

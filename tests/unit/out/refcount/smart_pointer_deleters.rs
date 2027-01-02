@@ -2852,6 +2852,30 @@ pub struct Node_13 {
 thread_local!(
     static first_14: Value<Ptr<Node_13>> = Rc::new(RefCell::new(Ptr::<Node_13>::null()));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_Node_ {}
+libcc2rs::foreign_struct!(std_is_array_Node_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_Der_ {}
+libcc2rs::foreign_struct!(std_is_array_Der_);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_intarrarr_ {}
+libcc2rs::foreign_struct!(std_is_array_intarrarr_);
 #[derive(
     Clone,
     Copy,

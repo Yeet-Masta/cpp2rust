@@ -23,6 +23,33 @@ namespace {
 // The headers of the streams are found before all others.
 constexpr const char *kStreamsFlag = "-I" STREAMS_INCLUDE_DIR;
 
+// The library throws exceptions and uses the types at run time, also if the
+// program is compiled without these, which it sees from the macros.
+std::vector<std::string>
+GetLanguageFlags(const std::vector<std::string> &args) {
+  bool exceptions = true;
+  bool rtti = true;
+  for (const auto &arg : args) {
+    if (arg == "-fexceptions" || arg == "-fno-exceptions") {
+      exceptions = arg == "-fexceptions";
+    } else if (arg == "-frtti" || arg == "-fno-rtti") {
+      rtti = arg == "-frtti";
+    }
+  }
+  std::vector<std::string> flags;
+  if (!exceptions || !rtti) {
+    flags.push_back("-Wno-builtin-macro-redefined");
+  }
+  if (!exceptions) {
+    flags.insert(flags.end(),
+                 {"-fexceptions", "-U__cpp_exceptions", "-U__EXCEPTIONS"});
+  }
+  if (!rtti) {
+    flags.insert(flags.end(), {"-frtti", "-U__cpp_rtti", "-U__GXX_RTTI"});
+  }
+  return flags;
+}
+
 // Adds what depends on all files.
 std::string FinishProgram(Model model, std::string rs_code, bool omit_unused) {
   Converter::EmitUndefined(rs_code);
@@ -45,6 +72,9 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
   tool_args.insert(tool_args.end(), cxx_flags.begin(), cxx_flags.end());
   auto end_flags = getPlatformClangEndFlags();
   tool_args.insert(tool_args.end(), end_flags.begin(), end_flags.end());
+  auto language_flags = GetLanguageFlags(tool_args);
+  tool_args.insert(tool_args.end(), language_flags.begin(),
+                   language_flags.end());
 
   std::string rs_code;
   if (UsesStreamLibrary()) {
@@ -92,6 +122,9 @@ std::string TranspileDir(std::string_view build_dir, Model model,
       [](const clang::tooling::CommandLineArguments &args,
          llvm::StringRef filename) {
         auto result = args;
+        auto language_flags = GetLanguageFlags(args);
+        result.insert(result.end(), language_flags.begin(),
+                      language_flags.end());
         auto basename =
             std::filesystem::path(filename.str()).filename().string();
         result.push_back("-Wno-builtin-macro-redefined");

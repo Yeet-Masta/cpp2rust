@@ -1656,7 +1656,10 @@ pub unsafe fn __charconv_from_chars_36(
     if ((*p) as i32) == (('-' as libc::c_char) as i32) {
         (*text.offset((size.postfix_inc()) as isize)) = *p.postfix_inc();
     }
-    if (format) == (std_chars_format_hex) {
+    if ((format) == (std_chars_format_hex))
+        && ((((*p) as i32) == (('.' as libc::c_char) as i32))
+            || ((__charconv_digit_7(*p, 16)) >= (0)))
+    {
         (*text.offset((size.postfix_inc()) as isize)) = '0' as libc::c_char;
         (*text.offset((size.postfix_inc()) as isize)) = 'x' as libc::c_char;
     }

@@ -60,7 +60,18 @@ public:
       const char *from = next;
       codecvt_base::result status = codecvt_->in(
           state_, from, end, next, &units[0], &units[0] + 64, units_end);
+      if (status == codecvt_base::noconv) {
+        for (next = from; next != end; ++next) {
+          result.push_back(static_cast<Elem>(*next));
+        }
+        break;
+      }
       result.append(&units[0], static_cast<size_t>(units_end - &units[0]));
+      // An incomplete character is left out.
+      if (status == codecvt_base::partial && next == from &&
+          units_end == &units[0]) {
+        break;
+      }
       if (status == codecvt_base::error ||
           (next == from && units_end == &units[0])) {
         converted_ = static_cast<size_t>(next - begin);
@@ -94,7 +105,17 @@ public:
       const Elem *from = next;
       codecvt_base::result status = codecvt_->out(
           state_, from, end, next, &bytes[0], &bytes[0] + 64, bytes_end);
+      if (status == codecvt_base::noconv) {
+        for (next = from; next != end; ++next) {
+          result.push_back(static_cast<char>(*next));
+        }
+        break;
+      }
       result.append(&bytes[0], static_cast<size_t>(bytes_end - &bytes[0]));
+      if (status == codecvt_base::partial && next == from &&
+          bytes_end == &bytes[0]) {
+        break;
+      }
       if (status == codecvt_base::error ||
           (next == from && bytes_end == &bytes[0])) {
         converted_ = static_cast<size_t>(next - begin);
@@ -181,6 +202,11 @@ protected:
       codecvt_base::result result =
           codecvt_->in(state_, &bytes_[0], &bytes_[0] + size_, next, &in_[0],
                        &in_[0] + 2, end);
+      if (result == codecvt_base::noconv) {
+        in_[0] = static_cast<Elem>(bytes_[0]);
+        next = &bytes_[0] + 1;
+        end = &in_[0] + 1;
+      }
       size_t used = static_cast<size_t>(next - &bytes_[0]);
       for (size_t i = used; i < size_; ++i) {
         bytes_[i - used] = bytes_[i];
@@ -208,6 +234,11 @@ private:
       const Elem *from = next;
       codecvt_base::result result = codecvt_->out(
           state_, from, end, next, &bytes[0], &bytes[0] + 64, bytes_end);
+      if (result == codecvt_base::noconv) {
+        bytes[0] = static_cast<char>(*from);
+        bytes_end = &bytes[0] + 1;
+        next = from + 1;
+      }
       streamsize n = bytes_end - &bytes[0];
       if (buffer_->sputn(&bytes[0], n) != n || result == codecvt_base::error ||
           (next == from && n == 0)) {

@@ -516,7 +516,11 @@ _GLIBCXX_END_NAMESPACE_CXX11
   template <> struct __cpp2rust_standard_facet<__VA_ARGS__> {                  \
     static const __VA_ARGS__ *make(const locale &loc) {                        \
       typedef __cpp2rust_facet_by_name<__VA_ARGS__>::type Named;               \
-      return new Named(loc.__name_of(locale::Category));                       \
+      const string &name = loc.__name_of(locale::Category);                    \
+      if (__cpp2rust_is_classic(name)) {                                       \
+        return new __VA_ARGS__();                                              \
+      }                                                                        \
+      return new Named(name);                                                  \
     }                                                                          \
   };
 template <class Facet> struct __cpp2rust_facet_by_name;

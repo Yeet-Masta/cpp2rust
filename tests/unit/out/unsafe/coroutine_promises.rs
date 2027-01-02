@@ -268,6 +268,14 @@ pub unsafe fn __cpp2rust_element_3(
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_convert_tag {
+    __empty: EmptyObject,
+}
 impl std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub unsafe fn constructor_3_1(
         this: *mut Self,
@@ -283,6 +291,14 @@ impl std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_
             }
         });
     }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_tuple_int__std_basic_string_char___unusable {
+    __empty: EmptyObject,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1196,7 +1212,7 @@ pub unsafe fn add_11(s: LvalueRef<Shared>, mut n: i32) -> Job {
                     }
                 };
                 let __result = ::libcc2rs::coroutine::catch::<()>(&["..."], async { unsafe { { { temporary!(__tmp_4: Tick = ZeroInitialization::zero_init());( * s ) . x += { let __awaiter_1: *mut Tick  = temporary!(__tmp_4 = Tick { v : n , } ) ;if !(Tick::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_1 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_5: std_coroutine_handle_Job_promise_type_ = ZeroInitialization::zero_init());Tick::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_1 ) ) , std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = std_coroutine_handle_Job_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Tick::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_1 ) ) , ) } } ;
-{ temporary!(__tmp_9: Tick = ZeroInitialization::zero_init());temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());match ( temporary!(__tmp_7 = { let mut __tmp_8 = { { let __awaiter_2: *mut Tick  = temporary!(__tmp_9 = Tick { v : n , } ) ;if !(Tick::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_10: std_coroutine_handle_Job_promise_type_ = ZeroInitialization::zero_init());Tick::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_10 = std_coroutine_handle_Job_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Tick::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , ) }  }; (__tmp_8 ).format_into(&mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() } ) as *const Vec<libc::c_char>  ,) { (__tmp_6,) => { {(( * s ) . s ).append_chars((  * __tmp_6   ).chars());} } } } ;
+{ temporary!(__tmp_9: Tick = ZeroInitialization::zero_init());temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());match ( temporary!(__tmp_7 = { let mut __tmp_8 = { { let __awaiter_2: *mut Tick  = temporary!(__tmp_9 = Tick { v : n , } ) ;if !(Tick::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_10: std_coroutine_handle_Job_promise_type_ = ZeroInitialization::zero_init());Tick::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_10 = std_coroutine_handle_Job_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Tick::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_2 ) ) , ) }  }; i32::format_into( __tmp_8  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() } ) as *const Vec<libc::c_char>  ,) { (__tmp_6,) => { {(( * s ) . s ).append_chars((  * __tmp_6   ).chars());} } } } ;
 { temporary!(__tmp_11: Tick = ZeroInitialization::zero_init());(*(( * s ) . v ).element( 0_usize  )) += { let __awaiter_3: *mut Tick  = temporary!(__tmp_11 = Tick { v : n , } ) ;if !(Tick::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_3 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_12: std_coroutine_handle_Job_promise_type_ = ZeroInitialization::zero_init());Tick::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_3 ) ) , std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_12 = std_coroutine_handle_Job_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Tick::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_3 ) ) , ) } } ;
 { temporary!(__tmp_13: Tick = ZeroInitialization::zero_init());( * ((throwing_vector_at_12 ( LvalueRef ::bind ( & mut ( * s ) . v ) , 1_usize , ) ).as_ptr() as *mut i32 ) ) =   ( ( * s ) . x ) * ( { let __awaiter_4: *mut Tick  = temporary!(__tmp_13 = Tick { v : 1 , } ) ;if !(Tick::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_14: std_coroutine_handle_Job_promise_type_ = ZeroInitialization::zero_init());Tick::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_14 = std_coroutine_handle_Job_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Tick::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_4 ) ) , ) } )   } ;
 { temporary!(__tmp_16: Tick = ZeroInitialization::zero_init());{ let mut __tmp_15 = { { let __awaiter_5: *mut Tick  = temporary!(__tmp_16 = Tick { v : n , } ) ;if !(Tick::await_ready ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , ) ){ let __await_suspend = {  move || unsafe { { temporary!(__tmp_17: std_coroutine_handle_Job_promise_type_ = ZeroInitialization::zero_init());Tick::await_suspend ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , std_coroutine_handle_Job_promise_type_::to_std_coroutine_handle_void_ ( LvalueRef::bind(& ( * (temporary!(__tmp_17 = std_coroutine_handle_Job_promise_type_::from_address ( __frame , ) ) ) ) ) , ) , ) } ; ::libcc2rs::coroutine::Resumption::Suspend } }; ::libcc2rs::coroutine::suspend(&__frame, __await_suspend).await; } Tick::await_resume ( LvalueRef::bind(&raw const ( * __awaiter_5 ) ) , ) }  }; CxxVector::push_back((& mut ( * s ) . v ).bind_lvalue(),  __tmp_15  ) } } ;
@@ -2716,12 +2732,14 @@ pub unsafe fn throwing_vector_at_12(
                                     .to_vec();
                                     __s.extend_from_slice(
                                         &(*temporary!(
-                                            __tmp_90 = (n as u64)
-                                                .format_into(&mut std::fmt::NumBuffer::new())
-                                                .bytes()
-                                                .map(|__b| __b as libc::c_char)
-                                                .chain([0])
-                                                .collect::<Vec<_>>()
+                                            __tmp_90 = u64::format_into(
+                                                n as u64,
+                                                &mut std::fmt::NumBuffer::new()
+                                            )
+                                            .bytes()
+                                            .map(|__b| __b as libc::c_char)
+                                            .chain([0])
+                                            .collect::<Vec<_>>()
                                         )),
                                     );
                                     __s
@@ -2740,12 +2758,14 @@ pub unsafe fn throwing_vector_at_12(
                             };
                             __s.append_chars(
                                 (*temporary!(
-                                    __tmp_91 = (((*self_).size()) as u64)
-                                        .format_into(&mut std::fmt::NumBuffer::new())
-                                        .bytes()
-                                        .map(|__b| __b as libc::c_char)
-                                        .chain([0])
-                                        .collect::<Vec<_>>()
+                                    __tmp_91 = u64::format_into(
+                                        ((*self_).size()) as u64,
+                                        &mut std::fmt::NumBuffer::new()
+                                    )
+                                    .bytes()
+                                    .map(|__b| __b as libc::c_char)
+                                    .chain([0])
+                                    .collect::<Vec<_>>()
                                 ))
                                 .chars(),
                             );

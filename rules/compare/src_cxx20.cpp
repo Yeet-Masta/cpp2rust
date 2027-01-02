@@ -162,3 +162,32 @@ template <typename T1> bool f49(T1 a0, std::partial_ordering a1) {
 template <typename T1> bool f50(T1 a0, std::partial_ordering a1) {
   return 0 >= a1;
 }
+
+// A rewritten comparison with reversed operands.
+template <typename T1>
+std::strong_ordering f51(T1 a0, std::strong_ordering a1) {
+  return 0 <=> a1;
+}
+
+template <typename T1> std::weak_ordering f52(T1 a0, std::weak_ordering a1) {
+  return 0 <=> a1;
+}
+
+template <typename T1>
+std::partial_ordering f53(T1 a0, std::partial_ordering a1) {
+  return 0 <=> a1;
+}
+
+template <typename T1>
+std::strong_ordering f54(std::strong_ordering a0, T1 a1) {
+  return a0 <=> 0;
+}
+
+template <typename T1> std::weak_ordering f55(std::weak_ordering a0, T1 a1) {
+  return a0 <=> 0;
+}
+
+template <typename T1>
+std::partial_ordering f56(std::partial_ordering a0, T1 a1) {
+  return a0 <=> 0;
+}

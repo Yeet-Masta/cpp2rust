@@ -6,10 +6,16 @@
 #ifndef CPP2RUST_LIBRARY_FORWARD_LIST
 #define CPP2RUST_LIBRARY_FORWARD_LIST
 
+#define __glibcxx_want_allocator_traits_is_always_equal
+#define __glibcxx_want_erase_if
+#define __glibcxx_want_incomplete_container_elements
+#define __glibcxx_want_list_remove_return_type
+#define __glibcxx_want_nonmember_container_access
 #include <bits/cpp2rust_container.h>
+#include <bits/version.h>
 
 // Not a system header, even if one includes it.
-# 13 "forward_list"
+# 19 "forward_list"
 namespace std {
 struct __cpp2rust_forward_link {
   __cpp2rust_forward_link *next;

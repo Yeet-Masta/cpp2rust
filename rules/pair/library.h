@@ -47,47 +47,94 @@ std::pair<T1, T2> pair_construct(std::piecewise_construct_t,
       typename pair_make_indexes<sizeof...(Args2)>::type());
 }
 
+// Like a pair or a tuple of other types.
+#if __cplusplus >= 202302L
+template <class T1, class T2, std::__eligible_pair_like<std::pair<T1, T2>> P>
+std::pair<T1, T2> pair_construct(P &&other) {
+  using std::get;
+  return pair_in_place<T1, T2>(T1(get<0>(std::forward<P>(other))),
+                               T2(get<1>(std::forward<P>(other))));
+}
+template <class T1, class T2, class U1, class U2>
+std::pair<T1, T2> pair_construct(std::pair<U1, U2> &other) {
+  return pair_in_place<T1, T2>(T1(other.first), T2(other.second));
+}
+template <class T1, class T2, class U1, class U2>
+std::pair<T1, T2> pair_construct(const std::pair<U1, U2> &&other) {
+  return pair_in_place<T1, T2>(T1(std::forward<const U1>(other.first)),
+                               T2(std::forward<const U2>(other.second)));
+}
+
+template <class T1, class T2, std::__eligible_pair_like<std::pair<T1, T2>> P>
+std::pair<T1, T2> &pair_operator_Equal(std::pair<T1, T2> &self, P &&other) {
+  using std::get;
+  self.first = get<0>(std::forward<P>(other));
+  self.second = get<1>(std::forward<P>(other));
+  return self;
+}
+// The assignments to the objects that the members refer to.
+template <class T1, class T2, std::__eligible_pair_like<std::pair<T1, T2>> P>
+const std::pair<T1, T2> &pair_operator_Equal(const std::pair<T1, T2> &self,
+                                             P &&other) {
+  using std::get;
+  self.first = get<0>(std::forward<P>(other));
+  self.second = get<1>(std::forward<P>(other));
+  return self;
+}
+template <class T1, class T2, class U1, class U2>
+const std::pair<T1, T2> &pair_operator_Equal(const std::pair<T1, T2> &self,
+                                             const std::pair<U1, U2> &other) {
+  self.first = other.first;
+  self.second = other.second;
+  return self;
+}
+template <class T1, class T2, class U1, class U2>
+const std::pair<T1, T2> &pair_operator_Equal(const std::pair<T1, T2> &self,
+                                             std::pair<U1, U2> &&other) {
+  self.first = std::forward<U1>(other.first);
+  self.second = std::forward<U2>(other.second);
+  return self;
+}
+template <class T1, class T2>
+void pair_swap(const std::pair<T1, T2> &self, const std::pair<T1, T2> &other) {
+  using std::swap;
+  swap(self.first, other.first);
+  swap(self.second, other.second);
+}
+#endif
+
 template <class T1, class T2>
 void pair_swap(std::pair<T1, T2> &self, std::pair<T1, T2> &other) {
-  std::swap(self.first, other.first);
-  std::swap(self.second, other.second);
+  using std::swap;
+  swap(self.first, other.first);
+  swap(self.second, other.second);
+}
+template <class T1, class T2, class U1, class U2>
+bool pair_operator_EqualEqual(const std::pair<T1, T2> &a,
+                              const std::pair<U1, U2> &b) {
+  return a.first == b.first && a.second == b.second;
 }
 #if __cplusplus >= 202002L
-template <class T1, class T2>
-std::common_comparison_category_t<std::__detail::__synth3way_t<T1>,
-                                  std::__detail::__synth3way_t<T2>>
+template <class Result, class T, class U>
+Result pair_compare(const T &a, const U &b) {
+  if constexpr (std::three_way_comparable_with<T, U>) {
+    return a <=> b;
+  } else {
+    return a < b   ? std::weak_ordering::less
+           : b < a ? std::weak_ordering::greater
+                   : std::weak_ordering::equivalent;
+  }
+}
+template <class T1, class T2, class U1, class U2>
+std::common_comparison_category_t<std::__detail::__synth3way_t<T1, U1>,
+                                  std::__detail::__synth3way_t<T2, U2>>
 pair_operator_Spaceship(const std::pair<T1, T2> &a,
-                        const std::pair<T1, T2> &b) {
-  if constexpr (std::three_way_comparable<T1>) {
-    std::common_comparison_category_t<std::__detail::__synth3way_t<T1>,
-                                      std::__detail::__synth3way_t<T2>>
-        order = a.first <=> b.first;
-    if (order != 0) {
-      return order;
-    }
-  } else {
-    if (a.first < b.first) {
-      return std::weak_ordering::less;
-    }
-    if (b.first < a.first) {
-      return std::weak_ordering::greater;
-    }
-  }
-  if constexpr (std::three_way_comparable<T2>) {
-    std::common_comparison_category_t<std::__detail::__synth3way_t<T1>,
-                                      std::__detail::__synth3way_t<T2>>
-        order = a.second <=> b.second;
-    if (order != 0) {
-      return order;
-    }
-  } else {
-    if (a.second < b.second) {
-      return std::weak_ordering::less;
-    }
-    if (b.second < a.second) {
-      return std::weak_ordering::greater;
-    }
-  }
-  return std::strong_ordering::equal;
+                        const std::pair<U1, U2> &b) {
+  typedef std::common_comparison_category_t<
+      std::__detail::__synth3way_t<T1, U1>,
+      std::__detail::__synth3way_t<T2, U2>>
+      Result;
+  Result order = pair_compare<Result>(a.first, b.first);
+  return order != 0 ? order : pair_compare<Result>(a.second, b.second);
 }
 #endif
