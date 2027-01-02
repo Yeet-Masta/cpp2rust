@@ -305,6 +305,12 @@ private:
 };
 } // namespace
 
+clang::Expr *MakeConstantExpr(clang::ASTContext &ctx, clang::SourceLocation loc,
+                              const clang::APValue &value,
+                              clang::QualType type) {
+  return ConstantBuilder(ctx, loc).Make(value, type);
+}
+
 void NameTemplateObjects(clang::ASTContext &ctx) {
   if (ctx.getLangOpts().CPlusPlus20) {
     ObjectVisitor(ctx).Run();

@@ -199,11 +199,13 @@ pub unsafe fn local_vectors_6(mut first: bool) {
                                 Indirection::indirection(__it.bind_lvalue_const()),
                             ) {
                                 PrefixIncrement::prefix_increment((&raw mut __tmp_3).bind_lvalue());
-                                <i32 as AssignableFrom<_>>::assign_from(
+                                MoveAssignable::move_assign(
                                     Indirection::indirection(
                                         (&raw mut __tmp_3).bind_lvalue_const(),
                                     ),
-                                    Indirection::indirection(__it.bind_lvalue_const()),
+                                    Indirection::indirection(__it.bind_lvalue_const())
+                                        .as_ptr()
+                                        .bind_rvalue(),
                                 );
                             }
                             PrefixIncrement::prefix_increment(__it.bind_lvalue());

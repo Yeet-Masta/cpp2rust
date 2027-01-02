@@ -892,9 +892,11 @@ pub unsafe fn test_16() {
                             Indirection::indirection(__it.bind_lvalue_const()),
                         ) {
                             PrefixIncrement::prefix_increment((last).bind_lvalue());
-                            <table28_equal_operator_Ticket as AssignableFrom<_>>::assign_from(
+                            MoveAssignable::move_assign(
                                 Indirection::indirection((last).bind_lvalue_const()),
-                                Indirection::indirection(__it.bind_lvalue_const()),
+                                Indirection::indirection(__it.bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_rvalue(),
                             );
                         }
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -1808,16 +1810,6 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Self>>
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
-    }
-}
-impl AssignableFrom<LvalueRef<Self>> for table28_equal_operator_Ticket {
-    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Self>) -> LvalueRef<Self> {
-        let lhs = lhs.as_ptr() as *mut Self;
-        let rhs = rhs.as_ptr() as *mut Self;
-        LvalueRef::bind({
-            (*lhs) = *rhs;
-            lhs
-        })
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>

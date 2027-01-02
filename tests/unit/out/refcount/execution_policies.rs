@@ -496,9 +496,11 @@ pub fn unique_23(
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     ) {
                         PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
-                        <Vec<i8> as AssignableFrom<_>>::assign_from(
+                        MoveAssignable::move_assign(
                             Indirection::indirection(__write.as_pointer().bind_lvalue_const()),
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                .as_pointer()
+                                .bind_rvalue(),
                         );
                     }
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());

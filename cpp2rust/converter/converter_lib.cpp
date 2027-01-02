@@ -650,8 +650,11 @@ public:
   }
 
   bool VisitCXXTypeidExpr(const clang::CXXTypeidExpr *expr) {
-    if (!expr->isTypeOperand()) {
-      RequireVTable(expr->getExprOperand()->getType());
+    if (!expr->isTypeOperand() && expr->isPotentiallyEvaluated()) {
+      hierarchies
+          .classes[GetHierarchyKey(
+              expr->getExprOperand()->getType()->getAsCXXRecordDecl())]
+          .needs_vtable = true;
     }
     return true;
   }
@@ -5462,6 +5465,44 @@ bool IsBuiltinVaCopy(const clang::CallExpr *expr) {
   return IsBuiltinCall(expr, clang::Builtin::BI__builtin_va_copy);
 }
 
+void ForEachAddressedVar(
+    const clang::APValue &value,
+    const std::function<void(const clang::VarDecl *)> &visit) {
+  switch (value.getKind()) {
+  case clang::APValue::LValue:
+    if (auto *decl =
+            value.getLValueBase().dyn_cast<const clang::ValueDecl *>()) {
+      if (auto *var = clang::dyn_cast<clang::VarDecl>(decl)) {
+        visit(var);
+      }
+    }
+    break;
+  case clang::APValue::Array:
+    for (unsigned i = 0; i < value.getArrayInitializedElts(); ++i) {
+      ForEachAddressedVar(value.getArrayInitializedElt(i), visit);
+    }
+    if (value.hasArrayFiller()) {
+      ForEachAddressedVar(value.getArrayFiller(), visit);
+    }
+    break;
+  case clang::APValue::Struct:
+    for (unsigned i = 0; i < value.getStructNumBases(); ++i) {
+      ForEachAddressedVar(value.getStructBase(i), visit);
+    }
+    for (unsigned i = 0; i < value.getStructNumFields(); ++i) {
+      ForEachAddressedVar(value.getStructField(i), visit);
+    }
+    break;
+  case clang::APValue::Union:
+    if (value.getUnionField()) {
+      ForEachAddressedVar(value.getUnionValue(), visit);
+    }
+    break;
+  default:
+    break;
+  }
+}
+
 bool IsConstantEvaluatedQuery(const clang::CallExpr *expr) {
   return expr->getBuiltinCallee() ==
              clang::Builtin::BI__builtin_is_constant_evaluated ||
@@ -5473,13 +5514,13 @@ namespace {
 // compile time.
 class ConstantQueryFinder : public ProgramVisitor<ConstantQueryFinder> {
 public:
+  bool shouldVisitImplicitCode() const { return true; }
+
   bool Find(const clang::FunctionDecl *function) {
-    function = function->getDefinition();
-    if (function && function->isConstexpr() &&
-        visited_.insert(function).second) {
-      TraverseStmt(function->getBody());
-    }
-    return found_;
+    return Finish([&] { VisitFunction(function); });
+  }
+  bool Find(const clang::Expr *expr) {
+    return Finish([&] { TraverseStmt(const_cast<clang::Expr *>(expr)); });
   }
 
   bool VisitIfStmt(clang::IfStmt *stmt) {
@@ -5489,17 +5530,55 @@ public:
 
   bool VisitCallExpr(clang::CallExpr *call) {
     found_ |= IsConstantEvaluatedQuery(call);
-    if (auto *callee = call->getDirectCallee(); callee && !found_) {
-      Find(callee);
-    }
+    VisitFunction(call->getDirectCallee());
     return !found_;
   }
 
+  bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
+    VisitFunction(expr->getConstructor());
+    return !found_;
+  }
+
+  bool VisitCXXDefaultInitExpr(clang::CXXDefaultInitExpr *expr) {
+    return TraverseStmt(expr->getExpr());
+  }
+
 private:
+  template <class F> bool Finish(F &&find) {
+    found_ = false;
+    find();
+    if (!found_) {
+      without_query_.insert(visited_.begin(), visited_.end());
+    }
+    visited_.clear();
+    return found_;
+  }
+
+  void VisitFunction(const clang::FunctionDecl *function) {
+    function = function ? function->getDefinition() : nullptr;
+    if (found_ || !function || !function->isConstexpr() ||
+        without_query_.contains(function) ||
+        !visited_.insert(function).second) {
+      return;
+    }
+    if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(function)) {
+      for (auto *init : ctor->inits()) {
+        TraverseStmt(init->getInit());
+      }
+    }
+    TraverseStmt(function->getBody());
+  }
+
   llvm::DenseSet<const clang::FunctionDecl *> visited_;
+  // Those of earlier searches, which found nothing.
+  llvm::DenseSet<const clang::FunctionDecl *> without_query_;
   bool found_ = false;
 };
 } // namespace
+
+bool QueriesConstantEvaluation(const clang::Expr *expr) {
+  return ConstantQueryFinder().Find(expr);
+}
 
 std::optional<clang::APValue>
 GetCompileTimeResult(const clang::ASTContext &ctx,

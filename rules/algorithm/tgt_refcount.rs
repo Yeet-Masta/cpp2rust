@@ -151,9 +151,7 @@ fn f9<
 
 fn f10<
     T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>> + ZeroInitialization,
-    T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>>
-        + AssignableFrom<LvalueRef<T2>>
-        + ByteRepr,
+    T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>> + MoveAssignable + ByteRepr,
 >(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
@@ -181,9 +179,11 @@ fn f10<
                 Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
             ) {
                 PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
-                T2::assign_from(
+                MoveAssignable::move_assign(
                     Indirection::indirection(__write.as_pointer().bind_lvalue_const()),
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_rvalue(),
                 );
             }
             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());

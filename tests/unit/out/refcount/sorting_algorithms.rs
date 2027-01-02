@@ -2352,13 +2352,15 @@ pub fn run_38(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Cons
                                         PrefixIncrement::prefix_increment(
                                             __write.as_pointer().bind_lvalue(),
                                         );
-                                        <Vec<i8> as AssignableFrom<_>>::assign_from(
+                                        MoveAssignable::move_assign(
                                             Indirection::indirection(
                                                 __write.as_pointer().bind_lvalue_const(),
                                             ),
                                             Indirection::indirection(
                                                 __it.as_pointer().bind_lvalue_const(),
-                                            ),
+                                            )
+                                            .as_pointer()
+                                            .bind_rvalue(),
                                         );
                                     }
                                     PrefixIncrement::prefix_increment(
@@ -3581,13 +3583,15 @@ pub fn run_64(values: LvalueRef<Const<CxxVector<i32>>>, last: LvalueRef<Const<i3
                                         PrefixIncrement::prefix_increment(
                                             __write.as_pointer().bind_lvalue(),
                                         );
-                                        <i32 as AssignableFrom<_>>::assign_from(
+                                        MoveAssignable::move_assign(
                                             Indirection::indirection(
                                                 __write.as_pointer().bind_lvalue_const(),
                                             ),
                                             Indirection::indirection(
                                                 __it.as_pointer().bind_lvalue_const(),
-                                            ),
+                                            )
+                                            .as_pointer()
+                                            .bind_rvalue(),
                                         );
                                     }
                                     PrefixIncrement::prefix_increment(

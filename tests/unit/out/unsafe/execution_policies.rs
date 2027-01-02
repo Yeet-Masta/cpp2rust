@@ -500,9 +500,11 @@ pub unsafe fn unique_23(
                         Indirection::indirection(__it.bind_lvalue_const()),
                     ) {
                         PrefixIncrement::prefix_increment((__return).bind_lvalue());
-                        <Vec<libc::c_char> as AssignableFrom<_>>::assign_from(
+                        MoveAssignable::move_assign(
                             Indirection::indirection((__return).bind_lvalue_const()),
-                            Indirection::indirection(__it.bind_lvalue_const()),
+                            Indirection::indirection(__it.bind_lvalue_const())
+                                .as_ptr()
+                                .bind_rvalue(),
                         );
                     }
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());

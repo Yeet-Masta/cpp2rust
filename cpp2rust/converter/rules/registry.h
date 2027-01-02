@@ -113,6 +113,10 @@ bool PassesObject(clang::ASTContext &ctx, const clang::Expr *expr,
 // Whether the rule of expr returns the object that C++ returns a reference to.
 bool ReturnsObject(clang::ASTContext &ctx, const clang::Expr *expr);
 
+// Whether the rule returns a pointer to an object of the type of expr, and not
+// the pointer that such an object, e.g., a std::reference_wrapper, is itself.
+bool ReturnsPointerToValue(clang::ASTContext &ctx, const clang::Expr *expr);
+
 // Tells that the object that call returns a reference to is only read, before
 // the rule of call is first used.
 void SetOnlyRead(const clang::Expr *call);

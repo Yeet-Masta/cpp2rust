@@ -22,12 +22,17 @@ template <class Self, class... Args> void construct(Args &&...args) {
   Self t(static_cast<Args &&>(args)...);
 }
 
+// std::reference_wrapper, which is a pointer like a scalar.
+template <class T> struct is_wrapper : std::false_type {};
+template <class T>
+struct is_wrapper<std::reference_wrapper<T>> : std::true_type {};
+
 namespace optional_clauses {
 // impl<M: Cv> Constructor<(LvalueRef<M>,)> for i64
 //     where M::Object: ConversionFunction<i64>
 template <class Self, class Arg>
 auto from_class(Arg &&arg) -> typename std::enable_if<
-    std::is_scalar<Self>::value &&
+    (std::is_scalar<Self>::value || is_wrapper<Self>::value) &&
     std::is_class<typename std::remove_reference<Arg>::type>::value>::type {
   ConversionFunction::convert<Arg, Self>(static_cast<Arg &&>(arg));
 }

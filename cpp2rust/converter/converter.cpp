@@ -198,6 +198,14 @@ bool Converter::InitRefersToItself(const clang::VarDecl *decl) {
                                [&](const clang::VarDecl *var) {
                                  pending.push_back(GetNamedDeclAsString(var));
                                });
+  // The functions that compute a constant may take the addresses of variables.
+  if (ctx_.getLangOpts().CPlusPlus && HasConstantEvaluatedInit(ctx_, decl)) {
+    if (const auto *value = decl->evaluateValue()) {
+      ForEachAddressedVar(*value, [&](const clang::VarDecl *var) {
+        pending.push_back(GetNamedDeclAsString(var));
+      });
+    }
+  }
   global_references_[name] = pending;
   std::unordered_set<std::string> seen;
   while (!pending.empty()) {
@@ -4540,10 +4548,13 @@ bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
   ConvertFullExpression([&] {
     auto start = rs_code_->size();
     Convert(expr->getSubExpr());
-    // The object that is copied may be of a temporary, which ends with the
-    // block.
-    if (isRValue() && !isFresh() && !full_expression_temporaries_->empty() &&
-        expr->getType()->isRecordType() && !TypeIsCopyable(expr->getType())) {
+    // The object that is copied, or the pointer that a reference is bound to,
+    // may be of a temporary, which ends with the block.
+    bool copies_object = isRValue() && expr->getType()->isRecordType() &&
+                         !TypeIsCopyable(expr->getType());
+    bool copies_pointer = isAddrOf() && !*keyword_unsafe_;
+    if ((copies_object || copies_pointer) && !isFresh() &&
+        !full_expression_temporaries_->empty()) {
       rs_code_->insert(start, "(");
       EmitFresh(").clone()");
     }
@@ -5285,8 +5296,21 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
     auto receiver = in_place_.receiver;
     PushBrace brace(*this);
     for (unsigned i = 0; i < expr->getNumArgs(); ++i) {
-      BuildOrWriteIntoStorage(callee->getParamDecl(i)->getType(),
-                              expr->getArg(i),
+      auto type = callee->getParamDecl(i)->getType();
+      if (type->isReferenceType()) {
+        // The members are those of the rule, which aren't pointers.
+        std::string value;
+        {
+          Buffer buf(*this);
+          ConvertVarInit(type, expr->getArg(i));
+          value = std::move(buf).str();
+        }
+        StrCat(std::format(
+            "({}).write({}::bind({}));", GetPairMemberReceiver(receiver, i),
+            type->isLValueReferenceType() ? "LvalueRef" : "RvalueRef", value));
+        continue;
+      }
+      BuildOrWriteIntoStorage(type, expr->getArg(i),
                               GetPairMemberReceiver(receiver, i));
       StrCat(token::kSemiColon);
     }
@@ -5379,7 +5403,8 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
 
 bool Converter::ExprMapsValueToPointer(const clang::CallExpr *expr) const {
   return Mapper::Contains(ctx_, expr) && !expr->getType()->isPointerType() &&
-         RuleRegistry::MapsToPointer(ctx_, expr->getType());
+         RuleRegistry::MapsToPointer(ctx_, expr->getType()) &&
+         !RuleRegistry::ReturnsPointerToValue(ctx_, expr);
 }
 
 // Whether the object that the reference refers to would be moved
@@ -5387,7 +5412,9 @@ bool Converter::ExprMapsValueToPointer(const clang::CallExpr *expr) const {
 bool Converter::IsCopiedInBlock(const clang::CallExpr *expr,
                                 const TempMaterializationCtx *temps) {
   return temps && !temps->temporary_bindings.empty() &&
-         expr->getType()->isRecordType() && !TypeIsCopyable(expr->getType());
+         expr->getType()->isRecordType() &&
+         (!TypeIsCopyable(expr->getType()) ||
+          RuleRegistry::MapsToRefcountPointer(ctx_, expr->getType()));
 }
 
 void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
@@ -10705,6 +10732,10 @@ void Converter::ConvertLambdaCapture(const clang::FieldDecl *field,
   if (auto *record = type->getAsCXXRecordDecl();
       record && IsUserDefinedDecl(record) && !record->isLambda()) {
     for (bool is_move : {false, true}) {
+      // A constant is copied when the closure is moved.
+      if (is_move && type.isConstQualified()) {
+        continue;
+      }
       if (auto *ctor = GetConvertedCopyOrMoveConstructor(record, is_move);
           ctor && ctor->isMoveConstructor() == is_move) {
         StrCat(std::format("#[{}({}::{}{})]",

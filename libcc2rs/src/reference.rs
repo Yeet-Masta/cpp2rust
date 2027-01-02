@@ -195,6 +195,14 @@ macro_rules! reference {
             }
         }
 
+        impl<T: Cv> crate::IsNothrowMoveConstructible for $name<T> {
+            type Type = crate::TrueType;
+        }
+
+        impl<T: Cv> crate::IsCopyConstructible for $name<T> {
+            type Type = crate::TrueType;
+        }
+
         impl<T: Cv + 'static> Constructor<(LvalueRef<Const<Self>>,)> for $name<T>
         where
             T::Object: ByteRepr,
@@ -435,6 +443,14 @@ binds_pointer_unsafe!(
 macro_rules! reference_unsafe {
     ($name:ident) => {
         pub struct $name<T>(*mut std::ffi::c_void, PhantomData<T>);
+
+        impl<T> crate::IsNothrowMoveConstructible for $name<T> {
+            type Type = crate::TrueType;
+        }
+
+        impl<T> crate::IsCopyConstructible for $name<T> {
+            type Type = crate::TrueType;
+        }
 
         impl<T> $name<T> {
             /// # Safety

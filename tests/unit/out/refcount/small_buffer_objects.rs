@@ -603,7 +603,7 @@ impl Destructible for Fn_int__int__ {
 thread_local!(
     static o_4: Value<Fn_std_basic_string_char___int___Ops> =
         Rc::new(RefCell::new(Fn_std_basic_string_char___int___Ops {
-            call: FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
+            call: (FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
                 |__return: Ptr<Vec<i8>>, mut p: AnyPtr, mut a: i32| {
                     {
                         ({
@@ -616,13 +616,13 @@ thread_local!(
                     };
                     return;
                 },
-            ),
-            destroy: FnPtr::<fn(AnyPtr)>::new(|mut p: AnyPtr| {
+            )),
+            destroy: (FnPtr::<fn(AnyPtr)>::new(|mut p: AnyPtr| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
                     p.reinterpret_cast::<FnPtr<fn(Ptr<Vec<i8>>, i32)>>(),
                 ));
-            }),
-            copy: FnPtr::<fn(AnyPtr, AnyPtr)>::new(|mut s: AnyPtr, mut d: AnyPtr| {
+            })),
+            copy: (FnPtr::<fn(AnyPtr, AnyPtr)>::new(|mut s: AnyPtr, mut d: AnyPtr| {
                 {
                     let __p = (d).reinterpret_cast::<FnPtr<fn(Ptr<Vec<i8>>, i32)>>();
                     (__p.clone()).write({
@@ -633,12 +633,12 @@ thread_local!(
                     });
                     __p
                 };
-            }),
+            })),
         }));
 );
 thread_local!(
     static o_5: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
-        call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
+        call: (FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return {
                     ({
@@ -650,13 +650,13 @@ thread_local!(
                     .call(a)
                 };
             }
-        }),
-        destroy: FnPtr::<fn(AnyPtr)>::new(|mut p: AnyPtr| {
+        })),
+        destroy: (FnPtr::<fn(AnyPtr)>::new(|mut p: AnyPtr| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 p.reinterpret_cast::<FnPtr<fn(i32) -> i32>>(),
             ));
-        }),
-        copy: FnPtr::<fn(AnyPtr, AnyPtr)>::new(|mut s: AnyPtr, mut d: AnyPtr| {
+        })),
+        copy: (FnPtr::<fn(AnyPtr, AnyPtr)>::new(|mut s: AnyPtr, mut d: AnyPtr| {
             {
                 let __p = (d).reinterpret_cast::<FnPtr<fn(i32) -> i32>>();
                 (__p.clone()).write({
@@ -667,7 +667,7 @@ thread_local!(
                 });
                 __p
             };
-        }),
+        })),
     }));
 );
 thread_local!(

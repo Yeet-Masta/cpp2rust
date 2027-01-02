@@ -897,6 +897,12 @@ bool IsBuiltinVaEnd(const clang::CallExpr *expr);
 bool IsBuiltinVaCopy(const clang::CallExpr *expr);
 
 bool IsConstantEvaluatedQuery(const clang::CallExpr *expr);
+// Calls visit with the variables that a constant has the addresses of.
+void ForEachAddressedVar(
+    const clang::APValue &value,
+    const std::function<void(const clang::VarDecl *)> &visit);
+// Whether the evaluation of an expression may test if it is at compile time.
+bool QueriesConstantEvaluation(const clang::Expr *expr);
 
 // The value of a call that is evaluated at compile time, if it may differ from
 // that of the function at run time, whose translation is of the latter.

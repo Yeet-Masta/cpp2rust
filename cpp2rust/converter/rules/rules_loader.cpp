@@ -2309,10 +2309,14 @@ private:
       return false;
     }
     const auto &element = specialization->getTemplateArgs()[0];
-    return element.getKind() == clang::TemplateArgument::Type &&
-           !element.getAsType()->isDependentType() &&
-           element.getAsType()->getAsCXXRecordDecl() != object &&
-           !object->getVisibleConversionFunctions().empty();
+    if (element.getKind() != clang::TemplateArgument::Type ||
+        element.getAsType()->isDependentType()) {
+      return false;
+    }
+    auto *element_class = element.getAsType()->getAsCXXRecordDecl();
+    return element_class != object &&
+           (!object->getVisibleConversionFunctions().empty() ||
+            IsStdDecl(element_class, "reference_wrapper"));
   }
 
   // The call of a function of the library in place of the call of callee, if it

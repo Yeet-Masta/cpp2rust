@@ -605,18 +605,18 @@ impl Destructible for Fn_int__int__ {
 static mut o_4: std::cell::LazyCell<Fn_std_basic_string_char___int___Ops> =
     std::cell::LazyCell::new(|| unsafe {
         Fn_std_basic_string_char___int___Ops {
-            call: Some(
+            call: (Some(
                 |__return: *mut Vec<libc::c_char>, mut p: *mut ::libc::c_void, mut a: i32| unsafe {
                     (*(p as *mut FnPtr<fn(*mut Vec<libc::c_char>, i32)>)).call(__return, a);
                     return;
                 },
-            ),
-            destroy: Some(|mut p: *mut ::libc::c_void| unsafe {
+            )),
+            destroy: (Some(|mut p: *mut ::libc::c_void| unsafe {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
                     p as *mut FnPtr<fn(*mut Vec<libc::c_char>, i32)>,
                 ));
-            }),
-            copy: Some(
+            })),
+            copy: (Some(
                 |mut s: *const ::libc::c_void, mut d: *mut ::libc::c_void| unsafe {
                     {
                         let __p: *mut FnPtr<fn(*mut Vec<libc::c_char>, i32)> = (d).cast();
@@ -626,22 +626,22 @@ static mut o_4: std::cell::LazyCell<Fn_std_basic_string_char___int___Ops> =
                         __p
                     };
                 },
-            ),
+            )),
         }
     });
 static mut o_5: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {
     Fn_int__int___Ops {
-        call: Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
+        call: (Some(|mut p: *mut ::libc::c_void, mut a: i32| -> i32 {
             unsafe {
                 return (*(p as *mut FnPtr<fn(i32) -> i32>)).call(a);
             }
-        }),
-        destroy: Some(|mut p: *mut ::libc::c_void| unsafe {
+        })),
+        destroy: (Some(|mut p: *mut ::libc::c_void| unsafe {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
                 p as *mut FnPtr<fn(i32) -> i32>,
             ));
-        }),
-        copy: Some(
+        })),
+        copy: (Some(
             |mut s: *const ::libc::c_void, mut d: *mut ::libc::c_void| unsafe {
                 {
                     let __p: *mut FnPtr<fn(i32) -> i32> = (d).cast();
@@ -649,7 +649,7 @@ static mut o_5: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::ne
                     __p
                 };
             },
-        ),
+        )),
     }
 });
 static mut o_6: std::cell::LazyCell<Fn_int__int___Ops> = std::cell::LazyCell::new(|| unsafe {

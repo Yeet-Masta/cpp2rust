@@ -12,6 +12,7 @@
 #include "converter/complex_numbers.h"
 #include "converter/compound_literals.h"
 #include "converter/computed_gotos.h"
+#include "converter/constant_objects.h"
 #include "converter/converter.h"
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
@@ -62,6 +63,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   }
   UnrollExpansionStatements(ctx);
   NameTemplateObjects(ctx);
+  EvaluateConstantObjects(ctx);
   RewriteMemberPointerCalls(ctx);
   ConvertUnprototypedArguments(ctx);
   NameCompoundLiterals(ctx);

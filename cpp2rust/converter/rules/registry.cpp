@@ -880,6 +880,27 @@ bool ReturnsObject(clang::ASTContext &ctx, const clang::Expr *expr) {
          });
 }
 
+bool ReturnsPointerToValue(clang::ASTContext &ctx, const clang::Expr *expr) {
+  auto *rule = GetExprRule(ctx, expr);
+  if (!rule) {
+    return false;
+  }
+  if (rule->returnsMarker(ctx, expr)) {
+    return true;
+  }
+  llvm::StringRef type = rule->return_type.type;
+  if (!(type.consume_front("Ptr<") && type.consume_back(">")) &&
+      !type.consume_front("*mut ") && !type.consume_front("*const ")) {
+    return false;
+  }
+  unsigned generic = 0;
+  if (!type.consume_front("T") || type.getAsInteger(10, generic)) {
+    return false;
+  }
+  auto bound = getBoundType(Search(ctx, expr).second, generic);
+  return !bound.isNull() && ctx.hasSameUnqualifiedType(bound, expr->getType());
+}
+
 void SetOnlyRead(const clang::Expr *call) { read_calls_.insert(call); }
 
 bool ConstructsWithAccess(clang::ASTContext &ctx, const clang::Expr *init) {

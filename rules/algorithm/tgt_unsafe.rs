@@ -139,7 +139,7 @@ unsafe fn f9<T1: MoveConstructible + MoveAssignable + Destructible>(
 
 unsafe fn f10<
     T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
-    T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>> + AssignableFrom<LvalueRef<T2>>,
+    T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>> + MoveAssignable,
 >(
     ret: *mut T1,
     a0: ParameterObject<T1>,
@@ -159,9 +159,11 @@ unsafe fn f10<
                 Indirection::indirection(__it.bind_lvalue_const()),
             ) {
                 PrefixIncrement::prefix_increment(ret.bind_lvalue());
-                T2::assign_from(
+                MoveAssignable::move_assign(
                     Indirection::indirection(ret.bind_lvalue_const()),
-                    Indirection::indirection(__it.bind_lvalue_const()),
+                    Indirection::indirection(__it.bind_lvalue_const())
+                        .as_ptr()
+                        .bind_rvalue(),
                 );
             }
             PrefixIncrement::prefix_increment(__it.bind_lvalue());
