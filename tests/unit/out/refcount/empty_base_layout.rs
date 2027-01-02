@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -785,7 +789,7 @@ impl Vir2 {
         field!(field!(this, __base_1), __vptr).write(VPtr::new(&Vir2::__VTABLE_0));
     }
 }
-pub fn as_e1_0(d: LvalueRef<Const<D>>) -> LvalueRef<Const<E1>> {
+pub fn as_e1_1(d: LvalueRef<Const<D>>) -> LvalueRef<Const<E1>> {
     let d = d.const_cast();
     return LvalueRef::bind(field_ptr!(d, __base_1));
 }
@@ -835,7 +839,7 @@ fn main_0() -> i32 {
     (*d2.borrow_mut()).__base.a = 4;
     (*d2.borrow_mut()).d = 3;
     E1::operator_eq(
-        LvalueRef::bind(({ as_e1_0(LvalueRef::bind(d2.as_pointer())) }).const_cast()),
+        LvalueRef::bind(({ as_e1_1(LvalueRef::bind(d2.as_pointer())) }).const_cast()),
         LvalueRef::bind(field_ptr!(d.as_pointer(), __base_1)),
     );
     (*d.borrow_mut()).__base_1 = { (*d2.borrow()).__base_1 };
@@ -955,4 +959,19 @@ impl Constructor<(RvalueRef<Self>,)> for D {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -778,43 +778,45 @@ pub fn hashes_16() {
     let h: Value<std_hash_std_vector_bool__std_allocator_bool___> = Rc::new(RefCell::new(
         <std_hash_std_vector_bool__std_allocator_bool___>::default(),
     ));
-    {
+    ({
         hash_operator_Call_17(
             LvalueRef::bind(h.as_pointer()),
             LvalueRef::bind(b0.as_pointer()),
         )
-    };
+    }) as usize;
     {
         match (
             {
                 let mut __tmp_4 = {
-                    ({
+                    (({
                         hash_operator_Call_17(
                             LvalueRef::bind(h.as_pointer()),
                             LvalueRef::bind(b0.as_pointer()),
                         )
-                    }) == ({
-                        hash_operator_Call_17(
-                            LvalueRef::bind(h.as_pointer()),
-                            LvalueRef::bind(b0.as_pointer()),
-                        )
-                    })
+                    }) as usize)
+                        == (({
+                            hash_operator_Call_17(
+                                LvalueRef::bind(h.as_pointer()),
+                                LvalueRef::bind(b0.as_pointer()),
+                            )
+                        }) as usize)
                 };
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_4));
                 libcc2rs::cout()
             },
             {
-                ({
+                (({
                     hash_operator_Call_17(
                         LvalueRef::bind(h.as_pointer()),
                         LvalueRef::bind(b1.as_pointer()),
                     )
-                }) == ({
-                    hash_operator_Call_17(
-                        LvalueRef::bind(h.as_pointer()),
-                        LvalueRef::bind(b0.as_pointer()),
-                    )
-                })
+                }) as usize)
+                    == (({
+                        hash_operator_Call_17(
+                            LvalueRef::bind(h.as_pointer()),
+                            LvalueRef::bind(b0.as_pointer()),
+                        )
+                    }) as usize)
             },
         ) {
             (__tmp_3, mut __tmp_5) => {

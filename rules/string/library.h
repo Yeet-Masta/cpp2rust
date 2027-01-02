@@ -12,6 +12,9 @@
 #include <cstdlib>
 #include <initializer_list>
 #include <string>
+#if __cplusplus >= 201703L
+#include <string_view>
+#endif
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -36,6 +39,22 @@ basic_string_construct(const std::basic_string<C, T, A> &other, size_t pos,
   return std::basic_string<C, T, A>(other.data() + pos,
                                     std::min(n, other.size() - pos));
 }
+#if __cplusplus >= 201703L
+// Of what converts to a string_view.
+template <class C, class T, class A, class View>
+std::enable_if_t<
+    std::is_convertible_v<const View &, std::basic_string_view<C, T>>,
+    std::basic_string<C, T, A>>
+basic_string_construct(const View &view, size_t pos, size_t n,
+                       const A & = A()) {
+  const std::basic_string_view<C, T> chars = view;
+  if (pos > chars.size()) {
+    std::__throw_out_of_range("basic_string::basic_string");
+  }
+  return std::basic_string<C, T, A>(chars.data() + pos,
+                                    std::min(n, chars.size() - pos));
+}
+#endif
 template <class C, class T, class A, class It>
 std::basic_string<C, T, A> basic_string_construct(It first, It last,
                                                   const A & = A()) {
@@ -73,20 +92,20 @@ std::basic_string<C, T, A> basic_string_construct(size_t n, C c, const A &) {
 
 // [string.capacity]
 template <class C, class T, class A>
-void basic_string_reserve(std::basic_string<C, T, A> &) {}
-template <class C, class T, class A>
 size_t basic_string_max_size(const std::basic_string<C, T, A> &) {
   return static_cast<size_t>(-1) / 2 / sizeof(C) - 1;
-}
-template <class C, class T, class A>
-size_t basic_string_capacity(const std::basic_string<C, T, A> &self) {
-  return std::max<size_t>(self.size(), 15);
 }
 template <class C, class T, class A, class Operation>
 void basic_string_resize_and_overwrite(std::basic_string<C, T, A> &self,
                                        size_t n, Operation operation) {
   self.resize(n);
-  self.resize(static_cast<size_t>(std::move(operation)(self.data(), +n)));
+  try {
+    n = static_cast<size_t>(std::move(operation)(self.data(), +n));
+  } catch (...) {
+    self.clear();
+    throw;
+  }
+  self.resize(n);
 }
 template <class C, class T, class A>
 void basic_string_resize(std::basic_string<C, T, A> &self, size_t n, C c) {
@@ -1352,12 +1371,20 @@ int throwing_basic_string_compare(const std::basic_string<C, T, A> &self,
   cpp2rust_library::check_position(self, pos, "compare");
   return self.compare(pos, n, other, count);
 }
+// More than the address space holds can't be allocated.
+template <class C> void check_memory_of_string(size_t n) {
+  if (n > (size_t(1) << 47) / sizeof(C)) {
+    std::__throw_bad_alloc();
+  }
+}
+
 template <class C, class T, class A>
 std::basic_string<C, T, A>
 throwing_basic_string_construct(size_t n, C c, const A &allocator = A()) {
   if (n >= static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(C)) {
     std::__throw_length_error("basic_string::_M_create");
   }
+  check_memory_of_string<C>(n);
   return std::basic_string<C, T, A>(n, c, allocator);
 }
 template <class C, class T, class A>
@@ -1365,6 +1392,7 @@ void throwing_basic_string_resize(std::basic_string<C, T, A> &self, size_t n) {
   if (n > self.max_size()) {
     std::__throw_length_error("basic_string::_M_replace_aux");
   }
+  check_memory_of_string<C>(n);
   self.resize(n);
 }
 template <class C, class T, class A>
@@ -1373,6 +1401,7 @@ void throwing_basic_string_resize(std::basic_string<C, T, A> &self, size_t n,
   if (n > self.max_size()) {
     std::__throw_length_error("basic_string::_M_replace_aux");
   }
+  check_memory_of_string<C>(n);
   self.resize(n, c);
 }
 template <class C, class T, class A>
@@ -1380,5 +1409,6 @@ void throwing_basic_string_reserve(std::basic_string<C, T, A> &self, size_t n) {
   if (n > self.max_size()) {
     std::__throw_length_error("basic_string::_M_create");
   }
+  check_memory_of_string<C>(n);
   self.reserve(n);
 }

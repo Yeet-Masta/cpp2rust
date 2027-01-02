@@ -55,6 +55,13 @@ template <class Ptr> constexpr auto to_address(const Ptr &p) noexcept {
   }
 }
 
+// The name that libstdc++ uses for it.
+template <class T> constexpr T *__to_address(T *p) noexcept { return p; }
+
+template <class Ptr> constexpr auto __to_address(const Ptr &p) noexcept {
+  return cpp2rust_library::to_address(p);
+}
+
 template <class T, class C>
 std::strong_ordering __normal_iterator_operator_Spaceship(
     const __gnu_cxx::__normal_iterator<T, C> &a,

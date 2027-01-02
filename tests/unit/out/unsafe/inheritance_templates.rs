@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -161,10 +163,10 @@ pub struct F {
     pub __base: EmptyBase<Empty>,
     pub v: i32,
 }
-pub unsafe fn up_1(mut c: *mut C) -> *mut A {
+pub unsafe fn up_2(mut c: *mut C) -> *mut A {
     return base_ptr!(c, __base.__base) as *mut A;
 }
-pub unsafe fn sum_2(mut p: *const P) -> i32 {
+pub unsafe fn sum_3(mut p: *const P) -> i32 {
     return if !(p).is_null() {
         ((*p).x) + ((*p).y)
     } else {
@@ -253,7 +255,7 @@ unsafe fn main_0() -> i32 {
         A::id(LvalueRef::bind(&raw const c.__base.__base)),
         (c.__base.__base.name).as_ptr(),
     );
-    let mut a: *mut A = up_1(&mut c as *mut C);
+    let mut a: *mut A = up_2(&mut c as *mut C);
     (*a).a = 9;
     {
         let __s = ::std::slice::from_raw_parts(c"!".as_ptr(), libc::strlen(c"!".as_ptr())).to_vec();
@@ -266,7 +268,7 @@ unsafe fn main_0() -> i32 {
         (c.__base.__base.name).as_ptr(),
         (*(derived_ptr!(a, C, __base.__base) as *mut C)).a,
     );
-    let mut n: *mut A = up_1(std::ptr::null_mut());
+    let mut n: *mut A = up_2(std::ptr::null_mut());
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         ((n).is_null()) as i32,
@@ -288,7 +290,7 @@ unsafe fn main_0() -> i32 {
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
         (q.__base.x) + (q.z),
         (r.__base.y) + (r.z),
-        sum_2(&q.__base as *const P),
+        sum_3(&q.__base as *const P),
         ((t.__base.x) + (t.z)) + (t.w),
     );
     let mut arr: [Q; 3] = [
@@ -331,7 +333,7 @@ unsafe fn main_0() -> i32 {
     (*pp).y = 3;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        sum_2((pp).cast_const()),
+        sum_3((pp).cast_const()),
         (*(derived_ptr!(pp, Q, __base) as *mut Q)).z,
     );
     let mut sl: P = (*(v).element(1_usize)).__base;
@@ -404,4 +406,8 @@ impl Constructor<()> for Q {
         __return.write(<Self>::default());
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

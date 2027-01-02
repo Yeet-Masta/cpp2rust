@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15,7 +17,7 @@ use std::rc::Rc;
 pub struct S {
     pub x: i32,
 }
-pub unsafe fn copy_0(copy_vector: ParameterObject<CxxVector<i32>>) {
+pub unsafe fn copy_1(copy_vector: ParameterObject<CxxVector<i32>>) {
     let copy_vector = copy_vector.as_ptr() as *mut CxxVector<i32>;
 }
 #[repr(C)]
@@ -52,12 +54,12 @@ impl Wrapped {
         (&raw mut (*this).v).write(v);
     }
 }
-pub unsafe fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
+pub unsafe fn exchange_2(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
     let x = x.as_ptr() as *mut CxxVector<i32>;
     let y = y.as_ptr() as *mut CxxVector<i32>;
     Swappable::swap((x).bind_lvalue(), (y).bind_lvalue());
 }
-pub unsafe fn assign_lists_2() {
+pub unsafe fn assign_lists_3() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -113,7 +115,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assign_lists_2();
+    assign_lists_3();
     object!(v1, CxxVector<i32>, |v1| Constructor::construct(v1, ()));
     assert!(((v1).size()) == (0_usize));
     assert!((v1).empty());
@@ -174,7 +176,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_6,
                 Constructor::construct(&raw mut __tmp_6, ((&mut v2).bind_lvalue_const(),))
             );
-            copy_0(ParameterObject::bind(&mut __tmp_6))
+            copy_1(ParameterObject::bind(&mut __tmp_6))
         }
     };
     assert!(((v2).size()) == (3_usize));
@@ -525,7 +527,7 @@ unsafe fn main_0() -> i32 {
             && ((*(foo.a).element(1_usize)) == (7))
             && ((*(foo.b).element(0_usize)) == (5))
     );
-    exchange_1(LvalueRef::bind(&mut foo.a), LvalueRef::bind(&mut v10));
+    exchange_2(LvalueRef::bind(&mut foo.a), LvalueRef::bind(&mut v10));
     assert!(
         (((foo.a).size()) == (1_usize))
             && ((*(foo.a).element(0_usize)) == (4))
@@ -785,4 +787,8 @@ impl Constructor<(RvalueRef<Self>,)> for Wrapped {
         __return.write(*args);
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

@@ -72,6 +72,12 @@ void Converter::NoteReferences(clang::Stmt *stmt) {
   ReferenceCollector(references_).TraverseStmt(stmt);
 }
 
+void Converter::NoteReference(const clang::FunctionDecl *function) {
+  if (!function->isDefined()) {
+    references_.insert(function->getCanonicalDecl());
+  }
+}
+
 void Converter::NoteDefinition(std::string name) {
   if (!is_undefined_) {
     defined_names_.insert(std::move(name));
@@ -79,7 +85,9 @@ void Converter::NoteDefinition(std::string name) {
 }
 
 void Converter::DeclareUndefined() {
-  for (auto *decl : references_) {
+  // Converting a declaration may note others.
+  for (size_t i = 0; i < references_.size(); ++i) {
+    auto *decl = references_[i];
     if (!IsUserDefinedDecl(decl)) {
       continue;
     }

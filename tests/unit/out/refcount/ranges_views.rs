@@ -2076,12 +2076,12 @@ pub fn __invoke_45(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: RvalueRef<i3
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return {
+        return ({
             reference_wrapper_operator_Call_46(
                 LvalueRef::bind((f).clone()),
                 RvalueRef::bind((args).clone()),
             )
-        };
+        }) as bool;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -2121,12 +2121,12 @@ pub fn __invoke_50(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i3
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return {
+        return ({
             reference_wrapper_operator_Call_51(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args).clone()),
             )
-        };
+        }) as bool;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -2142,12 +2142,12 @@ pub fn __invoke_53(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i3
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return {
+        return ({
             reference_wrapper_operator_Call_54(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args).clone()),
             )
-        };
+        }) as bool;
     }
     panic!("ub: non-void function does not return a value")
 }

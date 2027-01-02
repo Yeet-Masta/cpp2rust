@@ -634,13 +634,37 @@ impl std___control_block {
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) + (1_i64);
+            {
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub unsafe fn acquire_used(mut block: *mut std___control_block) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let mut uses: i64 = ::libcc2rs::atomic_load_unsafe(&mut (*block).uses as *mut i64);
+        'loop_: while (uses) != (0_i64) {
+            if ::libcc2rs::atomic_compare_exchange_unsafe(
+                &mut (*block).uses as *mut i64,
+                &mut uses as *mut i64,
+                (uses) + (1_i64),
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) - (1_i64);
-            if ((*block).uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -648,13 +672,21 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
+            {
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
-            if ((*block).weak_uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 {
                     let __p = block;
                     if !__p.is_null() {
@@ -2281,77 +2313,77 @@ impl std___cpp2rust_thread_exit_action {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible)]
 #[virtual_delete]
-pub struct std___cpp2rust_thread_exit_call__lambda_at_future_391_31__ {
+pub struct std___cpp2rust_thread_exit_call__lambda_at_future_400_31__ {
     pub __base: std___cpp2rust_thread_exit_action,
     f_: FnPtr<fn()>,
 }
-impl std___cpp2rust_thread_exit_call__lambda_at_future_391_31__ {
-    const __VTABLE_0: std___cpp2rust_thread_exit_action_VTable = std___cpp2rust_thread_exit_action_VTable {__type: TypeInfo::of::<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>(c"St27__cpp2rust_thread_exit_callIZNSt18__cpp2rust_promiseIvE21finish_at_thread_exitEvEUlvE_E"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_thread_exit_call__lambda_at_future_391_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_thread_exit_call__lambda_at_future_391_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_thread_exit_call__lambda_at_future_391_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },run: |__this, | unsafe { std___cpp2rust_thread_exit_call__lambda_at_future_391_31__::run(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_thread_exit_action  , std___cpp2rust_thread_exit_call__lambda_at_future_391_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__  ), ) },};
+impl std___cpp2rust_thread_exit_call__lambda_at_future_400_31__ {
+    const __VTABLE_0: std___cpp2rust_thread_exit_action_VTable = std___cpp2rust_thread_exit_action_VTable {__type: TypeInfo::of::<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>(c"St27__cpp2rust_thread_exit_callIZNSt18__cpp2rust_promiseIvE21finish_at_thread_exitEvEUlvE_E"),__cast: |__this, __type| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_thread_exit_call__lambda_at_future_400_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__  ; if __type == ::std::any::TypeId::of::<()>() { return __p.cast(); }if __type == ::std::any::TypeId::of::<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>() { return __p.cast(); } ::core::ptr::null_mut() },__delete: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_thread_exit_call__lambda_at_future_400_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)); ::std::mem::drop(Box::from_raw(__p)); },__destroy: |__this| unsafe { let __p =  derived_ptr!(__this, std___cpp2rust_thread_exit_call__lambda_at_future_400_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__  ; Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) },run: |__this, | unsafe { std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::run(LvalueRef::bind( derived_ptr!( __this.as_ptr() as *mut std___cpp2rust_thread_exit_action  , std___cpp2rust_thread_exit_call__lambda_at_future_400_31__, __base) as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__  ), ) },};
     pub unsafe fn run_virtual(
-        this: LvalueRef<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>,
+        this: LvalueRef<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>,
     ) {
         std___cpp2rust_thread_exit_action::run_virtual(LvalueRef::bind(base_ptr!(
-            this.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__,
+            this.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__,
             __base
         )
             as *mut std___cpp2rust_thread_exit_action))
     }
 }
-impl std___cpp2rust_thread_exit_call__lambda_at_future_391_31__ {
-    unsafe fn delete_virtual(__p: *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__) {
+impl std___cpp2rust_thread_exit_call__lambda_at_future_400_31__ {
+    unsafe fn delete_virtual(__p: *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__) {
         let __p = base_ptr!(__p, __base) as *mut std___cpp2rust_thread_exit_action;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
-impl std___cpp2rust_thread_exit_call__lambda_at_future_391_31__ {
+impl std___cpp2rust_thread_exit_call__lambda_at_future_400_31__ {
     unsafe fn destroy_virtual(
-        this: LvalueRef<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>,
+        this: LvalueRef<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>,
     ) {
-        let __p = this.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__;
+        let __p = this.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__;
         let __p = base_ptr!(__p, __base) as *mut std___cpp2rust_thread_exit_action;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
-impl std___cpp2rust_thread_exit_call__lambda_at_future_391_31__ {
+impl std___cpp2rust_thread_exit_call__lambda_at_future_400_31__ {
     pub unsafe fn constructor_1(this: *mut Self, f: RvalueRef<FnPtr<fn()>>) {
         let f = f.as_ptr() as *mut FnPtr<fn()>;
         std___cpp2rust_thread_exit_action::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
-            &std___cpp2rust_thread_exit_call__lambda_at_future_391_31__::__VTABLE_0,
+            &std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::__VTABLE_0,
         ));
         (&raw mut (*this).f_).write((*f).move_from());
     }
     pub unsafe fn run(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__;
+        let this = this.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__;
         (*this).f_.call();
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
-        _a0: LvalueRef<Const<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>>,
+        _a0: LvalueRef<Const<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>>,
     ) {
-        let _a0 = _a0.as_ptr() as *const std___cpp2rust_thread_exit_call__lambda_at_future_391_31__;
+        let _a0 = _a0.as_ptr() as *const std___cpp2rust_thread_exit_call__lambda_at_future_400_31__;
         std___cpp2rust_thread_exit_action::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
         );
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
-            &std___cpp2rust_thread_exit_call__lambda_at_future_391_31__::__VTABLE_0,
+            &std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::__VTABLE_0,
         ));
         (&raw mut (*this).f_).write((*_a0).f_.copy_from());
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
-        _a0: RvalueRef<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>,
+        _a0: RvalueRef<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>,
     ) {
-        let _a0 = _a0.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__;
+        let _a0 = _a0.as_ptr() as *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__;
         std___cpp2rust_thread_exit_action::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&mut (*_a0).__base),
         );
         (&raw mut (*this).__base.__vptr).write(VPtr::new(
-            &std___cpp2rust_thread_exit_call__lambda_at_future_391_31__::__VTABLE_0,
+            &std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::__VTABLE_0,
         ));
         (&raw mut (*this).f_).write((*_a0).f_.move_from());
     }
@@ -2401,10 +2433,10 @@ pub unsafe fn __cpp2rust_at_thread_exit_17(mut f: FnPtr<fn()>) {
     std::cell::LazyCell::force(&*&raw const actions_18);
     let mut action: *mut std___cpp2rust_thread_exit_action = base_ptr!(
         {
-            let __p: *mut std___cpp2rust_thread_exit_call__lambda_at_future_391_31__ = Box::leak(
-                Box::new(<std___cpp2rust_thread_exit_call__lambda_at_future_391_31__>::zero_init()),
+            let __p: *mut std___cpp2rust_thread_exit_call__lambda_at_future_400_31__ = Box::leak(
+                Box::new(<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__>::zero_init()),
             );
-            std___cpp2rust_thread_exit_call__lambda_at_future_391_31__::constructor_1(
+            std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::constructor_1(
                 __p,
                 RvalueRef::bind(&mut f),
             );

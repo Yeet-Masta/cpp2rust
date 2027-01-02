@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn test_0() {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn test_1() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -46,7 +50,7 @@ impl p1_erase_records_Item {
         return { field!(this, key).read() } == { field!(other, key).read() };
     }
 }
-pub fn test_1() {
+pub fn test_2() {
     object!(mut v, CxxVector<p1_erase_records_Item>, |v| {
         CxxVector::construct(
             v,
@@ -93,14 +97,14 @@ pub fn test_1() {
             && (field!((v).element(1_usize), payload).read() == 40)
     );
 }
-pub fn is_odd_2(value: LvalueRef<Const<i32>>) -> bool {
+pub fn is_odd_3(value: LvalueRef<Const<i32>>) -> bool {
     let value = value.const_cast();
     return ((value.read()) % 2) != 0;
 }
-pub fn is_negative_3(mut value: i32) -> bool {
+pub fn is_negative_4(mut value: i32) -> bool {
     return value < 0;
 }
-pub fn test_4() {
+pub fn test_5() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -114,7 +118,7 @@ pub fn test_4() {
         CxxVector::erase_if(
             &mut v,
             ((Rc::new(RefCell::new(
-                FnPtr::<fn(LvalueRef<Const<i32>>) -> bool>::new(is_odd_2)
+                FnPtr::<fn(LvalueRef<Const<i32>>) -> bool>::new(is_odd_3)
             )))
             .as_pointer())
             .bind_parameter_object()
@@ -128,7 +132,7 @@ pub fn test_4() {
     assert!(
         CxxVector::erase_if(
             &mut v,
-            ((Rc::new(RefCell::new(FnPtr::<fn(i32) -> bool>::new(is_negative_3)))).as_pointer())
+            ((Rc::new(RefCell::new(FnPtr::<fn(i32) -> bool>::new(is_negative_4)))).as_pointer())
                 .bind_parameter_object()
         ) == 0_usize
     );
@@ -164,7 +168,7 @@ impl p2_erase_if_function_object_KeyIs {
         return { field!(item, key).read() } == { field!(this, key).read() };
     }
 }
-pub fn test_5() {
+pub fn test_6() {
     object!(mut v, CxxVector<p2_erase_if_function_object_Item>, |v| {
         CxxVector::construct(
             v,
@@ -227,7 +231,7 @@ impl p2_erase_if_int_result_Remainder {
         return { value.read() } % { field!(this, divisor).read() };
     }
 }
-pub fn test_6() {
+pub fn test_7() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -260,19 +264,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_0()
-    };
-    {
         test_1()
     };
     {
-        test_4()
+        test_2()
     };
     {
         test_5()
     };
     {
         test_6()
+    };
+    {
+        test_7()
     };
     return 0;
 }
@@ -346,4 +350,19 @@ impl Constructor<(RvalueRef<Self>,)> for p2_erase_if_function_object_Item {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

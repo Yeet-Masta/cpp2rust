@@ -15,6 +15,7 @@ namespace {
 constexpr llvm::StringLiteral kHeaders[] = {
     "ranges",
     "ratio",
+    "text_encoding",
     "bits/max_size_type.h",
     "bits/range_access.h",
     "bits/ranges_algo.h",
@@ -85,6 +86,16 @@ constexpr Replacement kReplacements[] = {
     // The algorithms don't use the pointer of an iterator of a vector, which
     // may point past its elements.
     {"bits/ranges_algobase.h", "_Container>> = true;", "_Container>> = false;"},
+    {"text_encoding", "#include <bits/unicode.h> ",
+     "#include <bits/cpp2rust_encodings.h> "},
+    {"text_encoding", "__unicode::__charset_alias_match",
+     "std::__cpp2rust_same_encoding"},
+    // The library has these.
+    {"text_encoding", "    environment();",
+     "    environment() { return "
+     "text_encoding(std::__cpp2rust_environment_encoding()); }"},
+    {"text_encoding", "    _M_is_environment() const;",
+     "    _M_is_environment() const { return *this == environment(); }"},
 };
 constexpr llvm::StringLiteral kDirectory = "/include/c++/";
 constexpr llvm::StringLiteral kSystemHeader = "#pragma GCC system_header";

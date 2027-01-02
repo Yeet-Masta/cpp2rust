@@ -7,10 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
-pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
-    (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
+thread_local!(
+    pub static made_1: Value<i32> = Rc::new(RefCell::new(0));
+);
+pub fn make_2(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
+    (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     __return.write({
         let mut __bytes = (s).to_c_bytes();
         __bytes.push(0);
@@ -278,7 +282,7 @@ fn main_0() -> i32 {
                     let __v: Value<Vec<i8>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     {
-                        make_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"once"))
+                        make_2(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"once"))
                     };
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
@@ -294,7 +298,7 @@ fn main_0() -> i32 {
             {
                 let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
-                    make_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"alone"))
+                    make_2(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"alone"))
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
@@ -304,7 +308,7 @@ fn main_0() -> i32 {
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());
     };
-    assert!(made_0.with(|rc| *rc.borrow()) == 2);
+    assert!(made_1.with(|rc| *rc.borrow()) == 2);
     let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9");
     let mut ubytes: Ptr<u8> = bytes.reinterpret_cast::<u8>();
     {
@@ -340,6 +344,20 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = made_0.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = made_1.with(|_| ());
 }

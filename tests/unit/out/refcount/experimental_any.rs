@@ -1280,10 +1280,6 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     first_13.with(|rc| *rc.borrow_mut() = __rhs);
     return LvalueRef::bind(field_ptr!(*first_13.with(Value::clone).borrow(), info));
 }
-pub fn integral_constant_convert_14(_a0: LvalueRef<Const<TrueType>>) -> bool {
-    let _a0 = _a0.const_cast();
-    return true;
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

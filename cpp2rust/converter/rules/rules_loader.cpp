@@ -43,6 +43,7 @@
 #include "converter/program_visitor.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
+#include "converter/rules/rule_keys.h"
 #include "converter/stream_library.h"
 #include "logging.h"
 
@@ -84,7 +85,8 @@ public:
   bool shouldVisitImplicitCode() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
-    if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+    if (decl &&
+        !llvm::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl) &&
         !decl->getParentFunctionOrMethod() &&
         ctx_.getSourceManager().isInSystemHeader(DefinitionLocation(decl))) {
       return true;
@@ -317,25 +319,12 @@ private:
   // The class of the object may inherit the member from an internal one.
   void AddObjectMemberKey(const clang::Expr *object,
                           const clang::ValueDecl *member) {
-    for (auto *expr : {object, object->IgnoreParenImpCasts()}) {
-      auto type = expr->getType();
-      if (type->isPointerType()) {
-        type = type->getPointeeType();
+    for (auto *record : RuleKeys::GetClassesOfObject(object)) {
+      if (!record->isDependentType() &&
+          ctx_.getSourceManager().isInSystemHeader(record->getLocation())) {
+        AddKey(MemberKey(ClassKey(record), MemberName(member->getDeclName())));
       }
-      AddMemberKey(type, MemberName(member->getDeclName()));
     }
-  }
-
-  void AddMemberKey(clang::QualType object, const std::string &name) {
-    if (object.isNull() || object->isDependentType()) {
-      return;
-    }
-    auto record = object.getNonReferenceType()->getAsCXXRecordDecl();
-    if (!record ||
-        !ctx_.getSourceManager().isInSystemHeader(record->getLocation())) {
-      return;
-    }
-    AddKey(MemberKey(ClassKey(record), name));
   }
 
   void AddReferencedDecl(const clang::ValueDecl *decl) {
@@ -530,6 +519,29 @@ const llvm::json::Object &CxxIndex() {
   return index;
 }
 
+// Declares the operators in a namespace of rules or library functions, whose
+// code would otherwise use the global ones of the program. Those aren't visible
+// to the code of the standard library.
+std::string HideGlobalOperators(const clang::LangOptions &opts) {
+  std::string out = "struct cpp2rust_hidden;\n";
+  auto declare = [&](std::string_view op, std::string_view params) {
+    out += std::format("void operator{}({});\n", op, params);
+  };
+  for (auto *op : {"+",  "-",  "*",  "/",   "%",   "^",  "&",  "|",
+                   "==", "!=", "<",  ">",   "<=",  ">=", "<<", ">>",
+                   "+=", "-=", "*=", "/=",  "%=",  "^=", "&=", "|=",
+                   "&&", "||", ",",  "<<=", ">>=", "->*"}) {
+    declare(op, "const cpp2rust_hidden &, const cpp2rust_hidden &");
+  }
+  if (opts.CPlusPlus20) {
+    declare("<=>", "const cpp2rust_hidden &, const cpp2rust_hidden &");
+  }
+  for (auto *op : {"~", "!", "++", "--"}) {
+    declare(op, "const cpp2rust_hidden &");
+  }
+  return out;
+}
+
 std::string WrapRule(const llvm::json::Object &rule, bool is_cxx) {
   auto dir = rule.getString("dir")->str();
   auto text = rule.getString("text")->str();
@@ -628,6 +640,9 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
       if (standard >= 20) {
         includes += "#include <compare>\n";
       }
+    }
+    if (is_cxx) {
+      out += "namespace cpp2rust_rules {\n" + HideGlobalOperators(opts) + "}\n";
     }
     if (!common->empty()) {
       out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
@@ -1312,8 +1327,8 @@ std::optional<size_t> FindInLibrary(llvm::StringRef name) {
 // an operator, has the name of the class as a prefix, and takes the object.
 class LibraryRedirector : public ProgramVisitor<LibraryRedirector> {
 public:
-  explicit LibraryRedirector(clang::Sema &sema)
-      : sema_(sema), ctx_(sema.Context) {
+  LibraryRedirector(clang::Sema &sema, const std::set<size_t> &loaded_files)
+      : sema_(sema), ctx_(sema.Context), loaded_files_(loaded_files) {
     if (!ctx_.getLangOpts().CPlusPlus) {
       return;
     }
@@ -1358,7 +1373,8 @@ public:
                                  function->getName().starts_with(kThrowing)
                              ? function->getName()
                              : throwing_);
-    if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+    if (decl &&
+        !llvm::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl) &&
         !decl->getParentFunctionOrMethod() &&
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
       return true;
@@ -1471,13 +1487,18 @@ public:
                                                    ctor->init_end());
     bool changed = false;
     for (auto *&init : inits) {
-      if (!init->isMemberInitializer()) {
+      if (!init->isMemberInitializer() && !init->isBaseInitializer()) {
         continue;
       }
       if (auto *call = Redirect(init->getInit())) {
-        init = new (ctx_) clang::CXXCtorInitializer(
-            ctx_, init->getMember(), init->getMemberLocation(),
-            init->getLParenLoc(), call, init->getRParenLoc());
+        init = init->isBaseInitializer()
+                   ? new (ctx_) clang::CXXCtorInitializer(
+                         ctx_, init->getTypeSourceInfo(), init->isBaseVirtual(),
+                         init->getLParenLoc(), call, init->getRParenLoc(),
+                         clang::SourceLocation())
+                   : new (ctx_) clang::CXXCtorInitializer(
+                         ctx_, init->getMember(), init->getMemberLocation(),
+                         init->getLParenLoc(), call, init->getRParenLoc());
         changed = true;
       }
     }
@@ -1500,7 +1521,10 @@ private:
     if (library_ && !library_->lookup(&ctx_.Idents.get(name)).empty()) {
       return true;
     }
-    needed_files_.insert(*file);
+    // One that is loaded lacks it in this version of C++.
+    if (!loaded_files_.contains(*file)) {
+      needed_files_.insert(*file);
+    }
     return false;
   }
 
@@ -1840,6 +1864,46 @@ private:
     }
   }
 
+  // An array whose allocation doesn't throw. It fails if the array is too
+  // large.
+  clang::Expr *RedirectNothrowNew(clang::CXXNewExpr *expr) {
+    auto size = expr->getArraySize();
+    auto *allocate = expr->getOperatorNew();
+    if (!size || !*size || !allocate || IsUserDefinedDecl(allocate) ||
+        !allocate->isReplaceableGlobalAllocationFunction() ||
+        !expr->shouldNullCheckAllocation() ||
+        (*size)->isIntegerConstantExpr(ctx_) || (*size)->HasSideEffects(ctx_)) {
+      return nullptr;
+    }
+    // One that was checked already has a cast that changes nothing.
+    if (auto *cast = llvm::dyn_cast<clang::ImplicitCastExpr>(*size);
+        cast && cast->getCastKind() == clang::CK_NoOp) {
+      return nullptr;
+    }
+    auto loc = expr->getExprLoc();
+    auto type = (*size)->getType();
+    *expr->raw_arg_begin() = clang::ImplicitCastExpr::Create(
+        ctx_, type, clang::CK_NoOp, *size, /*BasePath=*/nullptr,
+        clang::VK_PRValue, clang::FPOptionsOverride());
+    llvm::APInt limit(ctx_.getIntWidth(type), 1);
+    limit = limit.shl(47).udiv(
+        ctx_.getTypeSizeInChars(expr->getAllocatedType()).getQuantity());
+    auto *is_small = clang::BinaryOperator::Create(
+        ctx_, *size, clang::IntegerLiteral::Create(ctx_, limit, type, loc),
+        clang::BO_LT, ctx_.BoolTy, clang::VK_PRValue, clang::OK_Ordinary, loc,
+        clang::FPOptionsOverride());
+    auto *null = clang::ImplicitCastExpr::Create(
+        ctx_, expr->getType(), clang::CK_NullToPointer,
+        new (ctx_) clang::CXXNullPtrLiteralExpr(ctx_.NullPtrTy, loc),
+        /*BasePath=*/nullptr, clang::VK_PRValue, clang::FPOptionsOverride());
+    redirected_ = true;
+    return new (ctx_)
+        clang::ParenExpr(loc, loc,
+                         new (ctx_) clang::ConditionalOperator(
+                             is_small, loc, expr, loc, null, expr->getType(),
+                             clang::VK_PRValue, clang::OK_Ordinary));
+  }
+
   // A dynamic_cast to a reference, which throws if it fails.
   clang::Expr *RedirectDynamicCast(clang::CXXDynamicCastExpr *cast) {
     constexpr const char *kName = "dynamic_cast_or_throw";
@@ -1909,6 +1973,9 @@ private:
     if (auto *type_id = llvm::dyn_cast<clang::CXXTypeidExpr>(expr)) {
       return RedirectTypeid(type_id);
     }
+    if (auto *allocation = llvm::dyn_cast<clang::CXXNewExpr>(expr)) {
+      return RedirectNothrowNew(allocation);
+    }
     const clang::FunctionDecl *callee = nullptr;
     const clang::CXXRecordDecl *record = nullptr;
     llvm::SmallVector<clang::Expr *> args;
@@ -1921,7 +1988,17 @@ private:
           return nullptr;
         }
         args.push_back(object);
-        record = member->getRecordDecl();
+        auto classes = RuleKeys::GetClassesOfObject(object);
+        for (auto *type : classes) {
+          record = type;
+          if (IsInLibraryNamespace(type)) {
+            break;
+          }
+        }
+        // The function takes an object of the class, not of its internal base.
+        if (record != classes.back()) {
+          args.back() = object->IgnoreParenImpCasts();
+        }
       }
       llvm::append_range(args, call->arguments());
       if (auto *method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
@@ -1950,8 +2027,8 @@ private:
       }
       if (auto *construct = llvm::dyn_cast<clang::CXXConstructExpr>(inner);
           construct &&
-          construct->getConstructionKind() ==
-              clang::CXXConstructionKind::Complete &&
+          construct->getConstructionKind() !=
+              clang::CXXConstructionKind::Delegating &&
           construct->getType()->isRecordType()) {
         callee = construct->getConstructor();
         record = construct->getConstructor()->getParent();
@@ -2231,9 +2308,11 @@ private:
     // operands are.
     if (call.get()->getType() != expr->getType() && expr->isPRValue() &&
         expr->getType()->isIntegerType()) {
-      return clang::ImplicitCastExpr::Create(
-          ctx_, expr->getType(), clang::CK_IntegralCast, call.get(),
-          /*BasePath=*/nullptr, clang::VK_PRValue, clang::FPOptionsOverride());
+      // Not an implicit cast, which the conversions to other names ignore.
+      return clang::CStyleCastExpr::Create(
+          ctx_, expr->getType(), clang::VK_PRValue, clang::CK_IntegralCast,
+          call.get(), /*BasePath=*/nullptr, clang::FPOptionsOverride(),
+          ctx_.getTrivialTypeSourceInfo(expr->getType(), loc), loc, loc);
     }
     return call.get();
   }
@@ -2329,6 +2408,7 @@ private:
   clang::Sema &sema_;
   clang::ASTContext &ctx_;
   clang::NamespaceDecl *library_ = nullptr;
+  const std::set<size_t> &loaded_files_;
   std::set<size_t> needed_files_;
   bool redirected_ = false;
   // The name of the function of kThrowing that is traversed, if any.
@@ -2359,8 +2439,9 @@ bool PragmaHandler::EnterLibraryFiles(clang::Preprocessor &PP,
   if (definitions.empty()) {
     return false;
   }
-  auto text = std::format("{}namespace {} {{\n{}}}\n#pragma {}\n", includes,
-                          kLibraryNamespace, definitions, kPragmaName);
+  auto text = std::format(
+      "{}namespace {} {{\n{}{}}}\n#pragma {}\n", includes, kLibraryNamespace,
+      HideGlobalOperators(PP.getLangOpts()), definitions, kPragmaName);
   auto file = PP.getSourceManager().createFileID(
       llvm::MemoryBuffer::getMemBufferCopy(text, kRuleLibraryBuffer),
       clang::SrcMgr::C_User);
@@ -2537,7 +2618,8 @@ public:
   }
 
   bool TraverseDecl(clang::Decl *decl) {
-    if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+    if (decl &&
+        !llvm::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl) &&
         sema_.SourceMgr.isInSystemHeader(decl->getLocation())) {
       return true;
     }
@@ -2792,6 +2874,10 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   while (tok.isNot(clang::tok::eod)) {
     PP.Lex(tok);
   }
+  // The program isn't translated.
+  if (CI_.getDiagnostics().hasUncompilableErrorOccurred()) {
+    return;
+  }
   // The pragma is at the end of the file, which may include itself.
   if (file != src_mgr.getMainFileID() &&
       src_mgr.getFileEntryForID(file) ==
@@ -2851,7 +2937,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   ResolveFunctionAliases(ctx);
 
   if (ctx.getLangOpts().CPlusPlus) {
-    LibraryRedirector redirector(sema);
+    LibraryRedirector redirector(sema, library_files_);
     redirector.Run(/*rules_loaded=*/false);
     if (EnterLibraryFiles(PP, tok.getLocation(), redirector.NeededFiles())) {
       return;
@@ -2894,7 +2980,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
     if (!is_cxx) {
       RuleRegistry::Load(sema, model_);
     }
-    LibraryRedirector redirector(sema);
+    LibraryRedirector redirector(sema, library_files_);
     bool redirected = redirector.Run(/*rules_loaded=*/true);
     if (EnterLibraryFiles(PP, tok.getLocation(), redirector.NeededFiles())) {
       return;

@@ -1152,10 +1152,6 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
     };
     return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13))).info);
 }
-pub unsafe fn integral_constant_convert_14(_a0: LvalueRef<Const<TrueType>>) -> bool {
-    let _a0 = _a0.as_ptr() as *const TrueType;
-    return true;
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

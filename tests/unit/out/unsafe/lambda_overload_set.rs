@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -81,7 +83,7 @@ impl Plain {
         return (c as i32) + (1);
     }
 }
-pub unsafe fn call_1(
+pub unsafe fn call_2(
     f: LvalueRef<Const<Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ >>,
     mut x: i32,
 ) -> i32 {
@@ -157,7 +159,7 @@ return ;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         base,
-        call_1(LvalueRef::bind(&o), 1),
+        call_2(LvalueRef::bind(&o), 1),
     );
     let mut copy : Over__lambda_at_lambda_overload_set_cpp_23_10____lambda_at_lambda_overload_set_cpp_27_10___Plain_ = o .clone() ;
     let _dtor_copy = DestroyGuard::new(&raw mut copy);
@@ -215,4 +217,8 @@ return ;
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*as_base).call(3));
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

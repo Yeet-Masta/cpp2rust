@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -795,7 +797,7 @@ impl E {
         (&raw mut (*this).e).write(5);
     }
 }
-pub unsafe fn use_1(a: LvalueRef<A>) -> i32 {
+pub unsafe fn use_2(a: LvalueRef<A>) -> i32 {
     let a = a.as_ptr() as *mut A;
     return (A::f_virtual(LvalueRef::bind(&raw const (*a))))
         + (A::g_virtual(LvalueRef::bind(&raw mut (*a))));
@@ -812,7 +814,7 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"\n%d %d\n".as_ptr() as *const libc::c_char,
             (*b.__vbase_ptr).a,
-            use_1(LvalueRef::bind(&mut (*b.__vbase_ptr))),
+            use_2(LvalueRef::bind(&mut (*b.__vbase_ptr))),
         );
     }
     {
@@ -826,7 +828,7 @@ unsafe fn main_0() -> i32 {
             (*(*b).__vbase_ptr).a,
             (*(*c).__vbase_ptr).a,
             (*a).a,
-            use_1(LvalueRef::bind(&mut (*d.__vbase_ptr))),
+            use_2(LvalueRef::bind(&mut (*d.__vbase_ptr))),
             C::h_virtual(LvalueRef::bind(&raw mut (*c))),
         );
         (*(*b).__vbase_ptr).a = 9;
@@ -861,7 +863,7 @@ unsafe fn main_0() -> i32 {
         ) as *mut A;
         libc::printf(
             c"\n%d\n".as_ptr() as *const libc::c_char,
-            use_1(LvalueRef::bind(&mut (*p))),
+            use_2(LvalueRef::bind(&mut (*p))),
         );
         let mut c: *mut C = {
             let __p = p;
@@ -911,4 +913,8 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

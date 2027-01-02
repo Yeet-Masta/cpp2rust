@@ -7,12 +7,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union anon_0 {
+pub union anon_1 {
     pub i: i32,
     pub d: f64,
     pub s: *const libc::c_char,
@@ -24,20 +26,20 @@ pub union anon_0 {
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct A {
     pub k: i32,
-    pub anon_0: anon_0,
+    pub anon_1: anon_1,
 }
 impl A {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).k).write(0);
-        (&raw mut (*this).anon_0).write(anon_0 { i: v });
+        (&raw mut (*this).anon_1).write(anon_1 { i: v });
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: f64) {
         (&raw mut (*this).k).write(1);
-        (&raw mut (*this).anon_0).write(anon_0 { d: v });
+        (&raw mut (*this).anon_1).write(anon_1 { d: v });
     }
     pub unsafe fn constructor_3(this: *mut Self, mut v: *const libc::c_char) {
         (&raw mut (*this).k).write(2);
-        (&raw mut (*this).anon_0).write(anon_0 { s: v });
+        (&raw mut (*this).anon_1).write(anon_1 { s: v });
     }
 }
 #[repr(C)]
@@ -45,7 +47,7 @@ impl A {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_2 {
+pub struct anon_3 {
     pub x: i32,
     pub y: i32,
 }
@@ -54,8 +56,8 @@ pub struct anon_2 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union anon_1 {
-    pub anon_2: anon_2,
+pub union anon_2 {
+    pub anon_3: anon_3,
     pub both: i64,
 }
 #[repr(C)]
@@ -63,18 +65,18 @@ pub union anon_1 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct anon_3 {
+pub struct anon_4 {
     pub p: i32,
     pub q: i32,
 }
-impl anon_3 {
+impl anon_4 {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
 }
-impl Default for anon_3 {
+impl Default for anon_4 {
     fn default() -> Self {
-        unsafe { anon_3 { p: 0_i32, q: 9 } }
+        unsafe { anon_4 { p: 0_i32, q: 9 } }
     }
 }
 #[repr(C)]
@@ -83,53 +85,19 @@ impl Default for anon_3 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct B {
-    pub anon_1: anon_1,
-    pub anon_3: anon_3,
+    pub anon_2: anon_2,
+    pub anon_4: anon_4,
 }
 impl B {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).anon_1).write(anon_1 {
-            anon_2: anon_2 { x: 1, y: 2 },
+        (&raw mut (*this).anon_2).write(anon_2 {
+            anon_3: anon_3 { x: 1, y: 2 },
         });
-        (&raw mut (*this).anon_3).write(anon_3 { p: 3, q: 9 });
+        (&raw mut (*this).anon_4).write(anon_4 { p: 3, q: 9 });
     }
     pub unsafe fn constructor_2(this: *mut Self, mut b: i64) {
-        (&raw mut (*this).anon_1).write(anon_1 { both: b });
-        (&raw mut (*this).anon_3).write(anon_3 { p: 1, q: 4 });
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub union anon_4 {
-    pub a: i32,
-    pub f: f32,
-}
-impl Default for anon_4 {
-    fn default() -> Self {
-        unsafe { anon_4 { a: 5 } }
-    }
-}
-impl anon_4 {
-    pub unsafe fn construct_1(this: *mut Self) {
-        this.write(anon_4 { a: 5 });
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct C {
-    pub anon_4: anon_4,
-    pub z: i32,
-}
-impl C {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).anon_4).write(anon_4 { a: 5 });
-        (&raw mut (*this).z).write(0_i32);
+        (&raw mut (*this).anon_2).write(anon_2 { both: b });
+        (&raw mut (*this).anon_4).write(anon_4 { p: 1, q: 4 });
     }
 }
 #[repr(C)]
@@ -143,12 +111,46 @@ pub union anon_5 {
 }
 impl Default for anon_5 {
     fn default() -> Self {
-        unsafe { anon_5 { a: 6 } }
+        unsafe { anon_5 { a: 5 } }
     }
 }
 impl anon_5 {
     pub unsafe fn construct_1(this: *mut Self) {
-        this.write(anon_5 { a: 6 });
+        this.write(anon_5 { a: 5 });
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct C {
+    pub anon_5: anon_5,
+    pub z: i32,
+}
+impl C {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).anon_5).write(anon_5 { a: 5 });
+        (&raw mut (*this).z).write(0_i32);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub union anon_6 {
+    pub a: i32,
+    pub f: f32,
+}
+impl Default for anon_6 {
+    fn default() -> Self {
+        unsafe { anon_6 { a: 6 } }
+    }
+}
+impl anon_6 {
+    pub unsafe fn construct_1(this: *mut Self) {
+        this.write(anon_6 { a: 6 });
     }
 }
 #[repr(C)]
@@ -157,26 +159,26 @@ impl anon_5 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct D {
-    pub anon_5: anon_5,
+    pub anon_6: anon_6,
 }
 impl D {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).anon_5).write(anon_5 { a: 6 });
+        (&raw mut (*this).anon_6).write(anon_6 { a: 6 });
     }
     pub unsafe fn constructor_2(this: *mut Self, mut f: f32) {
-        (&raw mut (*this).anon_5).write(anon_5 { f: f });
+        (&raw mut (*this).anon_6).write(anon_6 { f: f });
     }
 }
-pub type anon_8 = u32;
-pub const anon_8_I: anon_8 = 0;
-pub const anon_8_T: anon_8 = 1;
+pub type anon_9 = u32;
+pub const anon_9_I: anon_9 = 0;
+pub const anon_9_T: anon_9 = 1;
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
-pub union anon_6 {
+pub union anon_7 {
     pub i: i32,
     pub t: ::std::mem::ManuallyDrop<Vec<libc::c_char>>,
 }
-impl Default for anon_6 {
+impl Default for anon_7 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -186,35 +188,35 @@ impl Default for anon_6 {
 #[is_copy_constructible]
 #[derive(CppRecord)]
 pub struct S {
-    pub k: anon_8,
-    pub anon_6: anon_6,
+    pub k: anon_9,
+    pub anon_7: anon_7,
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).k).write(anon_8_I);
-        (&raw mut (*this).anon_6).write(anon_6 { i: v });
+        (&raw mut (*this).k).write(anon_9_I);
+        (&raw mut (*this).anon_7).write(anon_7 { i: v });
     }
     pub unsafe fn constructor_2(this: *mut Self, v: ParameterObject<Vec<libc::c_char>>) {
         let v = v.as_ptr() as *mut Vec<libc::c_char>;
-        (&raw mut (*this).k).write(anon_8_T);
-        (&raw mut (*this).anon_6).write(anon_6 {
+        (&raw mut (*this).k).write(anon_9_T);
+        (&raw mut (*this).anon_7).write(anon_7 {
             t: ::std::mem::ManuallyDrop::new(std::mem::replace(&mut (*v), vec![0])),
         });
     }
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<S>>) {
         let o = o.as_ptr() as *const S;
         (&raw mut (*this).k).write((*o).k);
-        (&raw mut (*this).anon_6).write(<anon_6>::default());
-        if ((*this).k as i32) == (anon_8_T as i32) {
+        (&raw mut (*this).anon_7).write(<anon_7>::default());
+        if ((*this).k as i32) == (anon_9_T as i32) {
             {
-                let __p: *mut Vec<libc::c_char> = ((&mut (*(&raw const (*this).anon_6.t)
+                let __p: *mut Vec<libc::c_char> = ((&mut (*(&raw const (*this).anon_7.t)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>())
                     as *mut Vec<libc::c_char>)
                     as *mut ::libc::c_void)
                     .cast();
                 (__p).write(
-                    (*(&raw const (*o).anon_6.t)
+                    (*(&raw const (*o).anon_7.t)
                         .cast_mut()
                         .cast::<Vec<libc::c_char>>())
                     .clone(),
@@ -222,21 +224,21 @@ impl S {
                 __p
             };
         } else {
-            (*this).anon_6.i = (*o).anon_6.i;
+            (*this).anon_7.i = (*o).anon_7.i;
         }
     }
 }
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut S;
-        if ((*this).k as i32) == (anon_8_T as i32) {
+        if ((*this).k as i32) == (anon_9_T as i32) {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &raw mut (*(&raw const (*this).anon_6.t)
+                &raw mut (*(&raw const (*this).anon_7.t)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ));
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_6));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_7));
     }
 }
 pub fn main() {
@@ -253,14 +255,14 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put(a.anon_0.i);
+                    (*libcc2rs::cout_unsafe()).put(a.anon_1.i);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(b.anon_0.d);
+                    (*libcc2rs::cout_unsafe()).put(b.anon_1.d);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_c_str((c.anon_0.s) as *const libc::c_char);
+                (*libcc2rs::cout_unsafe()).put_c_str((c.anon_1.s) as *const libc::c_char);
             }
         };
         {
@@ -273,18 +275,18 @@ unsafe fn main_0() -> i32 {
             {
                 {
                     {
-                        (*libcc2rs::cout_unsafe()).put(d.anon_1.anon_2.x);
+                        (*libcc2rs::cout_unsafe()).put(d.anon_2.anon_3.x);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put(d.anon_1.anon_2.y);
+                        (*libcc2rs::cout_unsafe()).put(d.anon_2.anon_3.y);
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(d.anon_3.p);
+                    (*libcc2rs::cout_unsafe()).put(d.anon_4.p);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(d.anon_3.q);
+                (*libcc2rs::cout_unsafe()).put(d.anon_4.q);
             }
         };
         {
@@ -296,14 +298,14 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put(e.anon_1.both);
+                    (*libcc2rs::cout_unsafe()).put(e.anon_2.both);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(e.anon_3.p);
+                    (*libcc2rs::cout_unsafe()).put(e.anon_4.p);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(e.anon_3.q);
+                (*libcc2rs::cout_unsafe()).put(e.anon_4.q);
             }
         };
         {
@@ -311,7 +313,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut f: C = C {
-        anon_4: <anon_4>::default(),
+        anon_5: <anon_5>::default(),
         z: 0_i32,
     };
     object!(g, D::constructor_1());
@@ -320,14 +322,14 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put(f.anon_4.a);
+                    (*libcc2rs::cout_unsafe()).put(f.anon_5.a);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(g.anon_5.a);
+                    (*libcc2rs::cout_unsafe()).put(g.anon_6.a);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put(h.anon_5.f);
+                (*libcc2rs::cout_unsafe()).put(h.anon_6.f);
             }
         };
         {
@@ -356,11 +358,11 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put(s.anon_6.i);
+                    (*libcc2rs::cout_unsafe()).put(s.anon_7.i);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                        &(*(&raw const t.anon_6.t)
+                        &(*(&raw const t.anon_7.t)
                             .cast_mut()
                             .cast::<Vec<libc::c_char>>()),
                     ));
@@ -368,7 +370,7 @@ unsafe fn main_0() -> i32 {
             };
             {
                 (*libcc2rs::cout_unsafe()).put_str(&string_bytes(
-                    &(*(&raw const u.anon_6.t)
+                    &(*(&raw const u.anon_7.t)
                         .cast_mut()
                         .cast::<Vec<libc::c_char>>()),
                 ));
@@ -380,4 +382,8 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

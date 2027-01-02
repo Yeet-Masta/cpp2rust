@@ -1162,9 +1162,7 @@ pub fn throwing___throw_bad_array_new_length_27() {
     );
 }
 pub fn checked_array_size_14(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i8>() as u64)
-        as usize)
-    {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_27()
         };
@@ -1177,7 +1175,7 @@ pub fn checked_array_size_14(mut n: usize) -> usize {
     return n;
 }
 pub fn checked_array_size_15(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(4usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(4usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_27()
         };
@@ -1234,6 +1232,13 @@ pub fn basic_string_resize_29(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8
         };
     }
 }
+pub fn check_memory_of_string_31(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_26()
+        };
+    }
+}
 pub fn throwing_basic_string_construct_20(
     __return: Ptr<Vec<i8>>,
     mut n: usize,
@@ -1250,6 +1255,7 @@ pub fn throwing_basic_string_construct_20(
             ))
         };
     }
+    ({ check_memory_of_string_31(n) });
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -1261,13 +1267,14 @@ pub fn throwing_basic_string_construct_20(
 }
 pub fn throwing_basic_string_resize_30(self_: LvalueRef<Vec<i8>>, mut n: usize) {
     let self_ = self_.as_pointer();
-    if ({ n } > { { basic_string_max_size_28(LvalueRef::bind((self_).clone())) } }) {
+    if ({ n } > { ({ basic_string_max_size_28(LvalueRef::bind((self_).clone())) }) as usize }) {
         {
             throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_replace_aux",
             ))
         };
     }
+    ({ check_memory_of_string_31(n) });
     {
         let mut __tmp_9 = { n };
         self_.with_mut(|__b0| {
@@ -1279,14 +1286,24 @@ pub fn throwing_basic_string_resize_30(self_: LvalueRef<Vec<i8>>, mut n: usize) 
 }
 pub fn throwing_basic_string_resize_21(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8) {
     let self_ = self_.as_pointer();
-    if ({ n } > { { basic_string_max_size_28(LvalueRef::bind((self_).clone())) } }) {
+    if ({ n } > { ({ basic_string_max_size_28(LvalueRef::bind((self_).clone())) }) as usize }) {
         {
             throwing___throw_length_error_25(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_replace_aux",
             ))
         };
     }
-    ({ basic_string_resize_29(LvalueRef::bind((self_).clone()), n, c) });
+    ({ check_memory_of_string_31(n) });
+    {
+        basic_string_resize_29(LvalueRef::bind((self_).clone()), n, c)
+    };
+}
+pub fn check_memory_of_vector_32(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i64>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_26()
+        };
+    }
 }
 pub fn throwing_vector_construct_17(
     __return: Ptr<CxxVector<i64>>,
@@ -1303,6 +1320,7 @@ pub fn throwing_vector_construct_17(
             ))
         };
     }
+    ({ check_memory_of_vector_32(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -1315,6 +1333,7 @@ pub fn throwing_vector_resize_19(self_: LvalueRef<CxxVector<i64>>, mut n: usize)
             ))
         };
     }
+    ({ check_memory_of_vector_32(n) });
     CxxVector::resize(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_insert_18(
@@ -1336,6 +1355,11 @@ pub fn throwing_vector_insert_18(
             ))
         };
     }
+    ({
+        check_memory_of_vector_32({
+            ((*self_.upgrade().deref()).size() as u64).wrapping_add(n as u64) as usize
+        })
+    });
     {
         temporary!(__tmp_10: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         __return.write(CxxVector::insert_fill(

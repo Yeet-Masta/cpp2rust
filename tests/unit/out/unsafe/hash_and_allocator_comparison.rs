@@ -745,12 +745,12 @@ pub unsafe fn hashes_16() {
     ));
     let mut h: std_hash_std_vector_bool__std_allocator_bool___ =
         <std_hash_std_vector_bool__std_allocator_bool___>::default();
-    hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0));
+    hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0)) as usize;
     {
         match ({
             let mut __tmp_4 = {
-                (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0)))
-                    == (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0)))
+                (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0)) as usize)
+                    == (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0)) as usize)
             };
             {
                 (*libcc2rs::cout_unsafe()).put(__tmp_4);
@@ -760,8 +760,9 @@ pub unsafe fn hashes_16() {
         {
             (__tmp_3,) => {
                 (*__tmp_3).put(
-                    (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b1)))
-                        == (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0))),
+                    (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b1)) as usize)
+                        == (hash_operator_Call_17(LvalueRef::bind(&h), LvalueRef::bind(&b0))
+                            as usize),
                 );
             }
         };

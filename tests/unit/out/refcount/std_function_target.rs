@@ -1311,12 +1311,12 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
         let this = this.as_pointer();
         let args: Value<i32> = Rc::new(RefCell::new(args));
         {
-            return {
+            return ({
                 reference_wrapper_operator_Call_4(
                     LvalueRef::bind(field_ptr!(this, f_)),
                     RvalueRef::bind(args.as_pointer()),
                 )
-            };
+            }) as i32;
         }
         panic!("ub: non-void function does not return a value")
     }

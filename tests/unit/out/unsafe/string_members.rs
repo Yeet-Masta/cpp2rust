@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn construct_0() {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn construct_1() {
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"hello".as_ptr(),
         (0..)
@@ -24,7 +26,7 @@ pub unsafe fn construct_0() {
         assert!(
             ((*temporary!(__tmp_0, {
                 temporary!(__tmp_1 = CxxAllocator::zero_init());
-                basic_string_construct_1(
+                basic_string_construct_2(
                     &raw mut __tmp_0,
                     LvalueRef::bind(&text),
                     2_usize,
@@ -41,7 +43,7 @@ pub unsafe fn construct_0() {
                 .to_vec()
             }) && ((*temporary!(
                 __tmp_2,
-                basic_string_construct_2(
+                basic_string_construct_3(
                     &raw mut __tmp_2,
                     LvalueRef::bind(&text),
                     1_usize,
@@ -74,7 +76,7 @@ pub unsafe fn construct_0() {
                     )
                 );
                 temporary!(__tmp_6 = CxxAllocator::zero_init());
-                basic_string_construct_3(
+                basic_string_construct_4(
                     &raw mut __tmp_3,
                     ParameterObject::bind(&mut __tmp_4),
                     LvalueRef::bind(&mut __tmp_6),
@@ -89,7 +91,7 @@ pub unsafe fn construct_0() {
         )
     };
 }
-pub unsafe fn modify_4() {
+pub unsafe fn modify_5() {
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"abc".as_ptr(),
         (0..)
@@ -110,7 +112,7 @@ pub unsafe fn modify_4() {
                     2
                 )
             );
-            basic_string_append_5(
+            basic_string_append_6(
                 LvalueRef::bind({
                     {
                         (s).splice((s).len().saturating_sub(1)..(s).len(), {
@@ -144,9 +146,9 @@ pub unsafe fn modify_4() {
             .to_vec()
         }
     );
-    basic_string_insert_6(
+    basic_string_insert_7(
         LvalueRef::bind(
-            (basic_string_insert_7(
+            (basic_string_insert_8(
                 LvalueRef::bind(&mut s),
                 1_usize,
                 2_usize,
@@ -204,7 +206,7 @@ pub unsafe fn modify_4() {
                         .bind_lvalue_const(),)
                     )
                 );
-                basic_string_erase_8(
+                basic_string_erase_9(
                     &raw mut __v,
                     LvalueRef::bind(_self_),
                     ParameterObject::bind(&mut __tmp_9),
@@ -240,7 +242,7 @@ pub unsafe fn modify_4() {
                                 .bind_lvalue_const(),)
                         )
                     );
-                    basic_string_erase_9(
+                    basic_string_erase_10(
                         &raw mut __tmp_12,
                         LvalueRef::bind(_self_),
                         ParameterObject::bind(&mut __tmp_13),
@@ -254,10 +256,10 @@ pub unsafe fn modify_4() {
     };
     {
         let _self_: *mut Vec<libc::c_char> =
-            (basic_string_replace_10(LvalueRef::bind(&mut s), 0_usize, 2_usize, c"BC".as_ptr()))
+            (basic_string_replace_11(LvalueRef::bind(&mut s), 0_usize, 2_usize, c"BC".as_ptr()))
                 .as_ptr() as *mut Vec<libc::c_char>;
         let _pos: usize = ((s).len() - 1).wrapping_sub(1_usize);
-        basic_string_replace_11(
+        basic_string_replace_12(
             LvalueRef::bind(_self_),
             _pos,
             1_usize,
@@ -277,8 +279,8 @@ pub unsafe fn modify_4() {
             .to_vec()
         }
     );
-    basic_string_assign_12(LvalueRef::bind(&mut s), c"hello".as_ptr(), 4_usize);
-    basic_string_resize_13(LvalueRef::bind(&mut s), 6_usize, '!' as libc::c_char);
+    basic_string_assign_13(LvalueRef::bind(&mut s), c"hello".as_ptr(), 4_usize);
+    basic_string_resize_14(LvalueRef::bind(&mut s), 6_usize, '!' as libc::c_char);
     assert!(
         ((s) == {
             std::slice::from_raw_parts(
@@ -289,7 +291,7 @@ pub unsafe fn modify_4() {
                     + 1,
             )
             .to_vec()
-        }) && ((*((basic_string_assign_14(LvalueRef::bind(&mut s), 3_usize, 'k' as libc::c_char,))
+        }) && ((*((basic_string_assign_15(LvalueRef::bind(&mut s), 3_usize, 'k' as libc::c_char,))
             .as_ptr() as *mut Vec<libc::c_char>))
             == {
                 std::slice::from_raw_parts(
@@ -313,7 +315,7 @@ pub unsafe fn modify_4() {
                     2
                 )
             );
-            basic_string_operator_PlusEqual_15(
+            basic_string_operator_PlusEqual_16(
                 LvalueRef::bind(&mut s),
                 ParameterObject::bind(&mut __tmp_14),
             )
@@ -328,7 +330,7 @@ pub unsafe fn modify_4() {
     )
     .to_vec();
     let _dtor_other = DestroyGuard::new(&raw mut other);
-    basic_string_swap_16(LvalueRef::bind(&mut s), LvalueRef::bind(&mut other));
+    basic_string_swap_17(LvalueRef::bind(&mut s), LvalueRef::bind(&mut other));
     assert!(
         ((s) == {
             std::slice::from_raw_parts(
@@ -354,7 +356,8 @@ pub unsafe fn modify_4() {
     {
         temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
-            ((basic_string_copy_17(LvalueRef::bind(&s), buffer.as_mut_ptr(), 3_usize, 1_usize,))
+            ((basic_string_copy_18(LvalueRef::bind(&s), buffer.as_mut_ptr(), 3_usize, 1_usize,)
+                as usize)
                 == (3_usize))
                 && ((*temporary!(
                     __tmp_16 = {
@@ -378,7 +381,7 @@ pub unsafe fn modify_4() {
         )
     };
 }
-pub unsafe fn search_18() {
+pub unsafe fn search_19() {
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"abcabc".as_ptr(),
         (0..)
@@ -389,7 +392,7 @@ pub unsafe fn search_18() {
     .to_vec();
     let _dtor_s = DestroyGuard::new(&raw mut s);
     assert!(
-        ((basic_string_find_19(LvalueRef::bind(&s), c"bcx".as_ptr(), 0_usize, 2_usize,))
+        ((basic_string_find_20(LvalueRef::bind(&s), c"bcx".as_ptr(), 0_usize, 2_usize,) as usize)
             == (1_usize))
             && (((s).rfind_chars(
                 &::std::slice::from_raw_parts(c"ab".as_ptr(), libc::strlen(c"ab".as_ptr()))
@@ -398,18 +401,18 @@ pub unsafe fn search_18() {
             )) == (3_usize))
     );
     assert!(
-        ((basic_string_find_first_of_20(LvalueRef::bind(&s), c"cb".as_ptr(), 0_usize,))
+        ((basic_string_find_first_of_21(LvalueRef::bind(&s), c"cb".as_ptr(), 0_usize,) as usize)
             == (1_usize))
-            && ((basic_string_find_last_of_21(
-                LvalueRef::bind(&s),
-                'a' as libc::c_char,
-                usize::MAX,
-            )) == (3_usize))
+            && ((basic_string_find_last_of_22(LvalueRef::bind(&s), 'a' as libc::c_char, usize::MAX,)
+                as usize)
+                == (3_usize))
     );
     assert!(
-        ((basic_string_find_first_not_of_22(LvalueRef::bind(&s), c"ab".as_ptr(), 0_usize,))
+        ((basic_string_find_first_not_of_23(LvalueRef::bind(&s), c"ab".as_ptr(), 0_usize,)
+            as usize)
             == (2_usize))
-            && ((basic_string_find_last_not_of_23(LvalueRef::bind(&s), c"c".as_ptr(), usize::MAX,))
+            && ((basic_string_find_last_not_of_24(LvalueRef::bind(&s), c"c".as_ptr(), usize::MAX,)
+                as usize)
                 == (4_usize))
     );
     assert!(
@@ -426,14 +429,14 @@ pub unsafe fn search_18() {
             &::std::slice::from_raw_parts(c"abd".as_ptr(), libc::strlen(c"abd".as_ptr())).to_vec()
         ) as i32)
             < (0))
-            && ((basic_string_compare_24(LvalueRef::bind(&s), 3_usize, 3_usize, c"abc".as_ptr(),))
+            && ((basic_string_compare_25(LvalueRef::bind(&s), 3_usize, 3_usize, c"abc".as_ptr(),))
                 == (0))
     );
     assert!(
-        (((*((basic_string_at_25(LvalueRef::bind(&s), 2_usize,)).as_ptr() as *const libc::c_char))
+        (((*((basic_string_at_26(LvalueRef::bind(&s), 2_usize,)).as_ptr() as *const libc::c_char))
             as i32)
             == (('c' as libc::c_char) as i32))
-            && ((basic_string_capacity_26(LvalueRef::bind(&s),)) >= ((s).len() - 1))
+            && (((s).capacity().max(16) - 1) >= ((s).len() - 1))
     );
 }
 pub unsafe fn numbers_27() {
@@ -528,13 +531,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    construct_0();
-    modify_4();
-    search_18();
+    construct_1();
+    modify_5();
+    search_19();
     numbers_27();
     return 0;
 }
-pub unsafe fn basic_string_construct_1(
+pub unsafe fn basic_string_construct_2(
     __return: *mut Vec<libc::c_char>,
     other: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
@@ -558,7 +561,7 @@ pub unsafe fn basic_string_construct_1(
     );
     return;
 }
-pub unsafe fn basic_string_construct_2(
+pub unsafe fn basic_string_construct_3(
     __return: *mut Vec<libc::c_char>,
     other: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
@@ -571,7 +574,7 @@ pub unsafe fn basic_string_construct_2(
     __return .write ( { temporary!(__tmp_24: u64 = ZeroInitialization::zero_init());std::slice::from_raw_parts( (  * other   ).as_ptr() . offset ( ( pos ) as isize )  ,    ( { temporary!(__tmp_24 =   n as u64   );   * match ( & mut ((   ((  * other   ).len() - 1) as u64   ) . wrapping_sub (   pos as u64   ) ) as *const u64  ,) { (__tmp_23,) => { {let __a: *const _ =  & mut __tmp_24 ; let __b: *const _ =  __tmp_23  ; if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { __b } else { __a }} } }    } ) as usize    ).to_vec().iter().copied().chain(std::iter::once(0)).collect::<Vec<_>>() } ) ;
     return;
 }
-pub unsafe fn basic_string_construct_3(
+pub unsafe fn basic_string_construct_4(
     __return: *mut Vec<libc::c_char>,
     list: ParameterObject<CxxInitializerList<libc::c_char>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -588,29 +591,7 @@ pub unsafe fn basic_string_construct_3(
     );
     return;
 }
-pub unsafe fn basic_string_capacity_26(self_: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
-    let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    return ({
-        temporary!(__tmp_26: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_27: u64 = ZeroInitialization::zero_init());
-        {
-            temporary!(__tmp_27 = 15_u64);
-            *match (temporary!(__tmp_26 = ((*self_).len() - 1) as u64) as *const u64,) {
-                (__tmp_25,) => {
-                    let __a: *const _ = __tmp_25;
-                    let __b: *const _ = &mut __tmp_27;
-                    if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
-                    {
-                        __b
-                    } else {
-                        __a
-                    }
-                }
-            }
-        }
-    }) as usize;
-}
-pub unsafe fn basic_string_resize_13(
+pub unsafe fn basic_string_resize_14(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut n: usize,
     mut c: libc::c_char,
@@ -628,14 +609,14 @@ pub unsafe fn basic_string_resize_13(
         };
     } else {
         {
-            let mut __tmp_28 = { n };
+            let mut __tmp_25 = { n };
             (*self_).pop();
-            (*self_).resize((__tmp_28) as usize, 0);
+            (*self_).resize((__tmp_25) as usize, 0);
             (*self_).push(0)
         };
     }
 }
-pub unsafe fn basic_string_at_25(
+pub unsafe fn basic_string_at_26(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
 ) -> LvalueRef<Const<libc::c_char>> {
@@ -645,7 +626,7 @@ pub unsafe fn basic_string_at_25(
     }
     return LvalueRef::bind(&(&(*self_))[pos]);
 }
-pub unsafe fn basic_string_append_5(
+pub unsafe fn basic_string_append_6(
     self_: LvalueRef<Vec<libc::c_char>>,
     list: ParameterObject<CxxInitializerList<libc::c_char>>,
 ) -> LvalueRef<Vec<libc::c_char>> {
@@ -660,7 +641,7 @@ pub unsafe fn basic_string_append_5(
         &raw mut (*self_)
     });
 }
-pub unsafe fn basic_string_operator_PlusEqual_15(
+pub unsafe fn basic_string_operator_PlusEqual_16(
     self_: LvalueRef<Vec<libc::c_char>>,
     list: ParameterObject<CxxInitializerList<libc::c_char>>,
 ) -> LvalueRef<Vec<libc::c_char>> {
@@ -675,18 +656,18 @@ pub unsafe fn basic_string_operator_PlusEqual_15(
         &raw mut (*self_)
     });
 }
-pub unsafe fn basic_string_assign_12(
+pub unsafe fn basic_string_assign_13(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut chars: *const libc::c_char,
     mut n: usize,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     return LvalueRef::bind({
-        temporary!(__tmp_29: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*self_) = std::mem::replace(
                 &mut (*(temporary!(
-                    __tmp_29 = std::slice::from_raw_parts(chars, n)
+                    __tmp_26 = std::slice::from_raw_parts(chars, n)
                         .to_vec()
                         .iter()
                         .copied()
@@ -699,7 +680,7 @@ pub unsafe fn basic_string_assign_12(
         }
     });
 }
-pub unsafe fn basic_string_assign_14(
+pub unsafe fn basic_string_assign_15(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut n: usize,
     mut c: libc::c_char,
@@ -717,7 +698,7 @@ pub unsafe fn basic_string_assign_14(
         &raw mut (*self_)
     });
 }
-pub unsafe fn basic_string_insert_6(
+pub unsafe fn basic_string_insert_7(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut pos: usize,
     mut chars: *const libc::c_char,
@@ -725,12 +706,12 @@ pub unsafe fn basic_string_insert_6(
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     return LvalueRef::bind({
-        temporary!(__tmp_30: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*self_).insert_chars(
                 pos,
                 (*temporary!(
-                    __tmp_30 = std::slice::from_raw_parts(chars, n)
+                    __tmp_27 = std::slice::from_raw_parts(chars, n)
                         .to_vec()
                         .iter()
                         .copied()
@@ -743,7 +724,7 @@ pub unsafe fn basic_string_insert_6(
         }
     });
 }
-pub unsafe fn basic_string_insert_7(
+pub unsafe fn basic_string_insert_8(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut pos: usize,
     mut n: usize,
@@ -751,12 +732,12 @@ pub unsafe fn basic_string_insert_7(
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     return LvalueRef::bind({
-        temporary!(__tmp_31: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*self_).insert_chars(
                 pos,
                 (*temporary!(
-                    __tmp_31 = vec![c; (n) as usize]
+                    __tmp_28 = vec![c; (n) as usize]
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
@@ -768,7 +749,7 @@ pub unsafe fn basic_string_insert_7(
         }
     });
 }
-pub unsafe fn basic_string_erase_9(
+pub unsafe fn basic_string_erase_10(
     __return: *mut RandomAccessIterator<libc::c_char>,
     self_: LvalueRef<Vec<libc::c_char>>,
     position: ParameterObject<RandomAccessIterator<libc::c_char>>,
@@ -776,17 +757,17 @@ pub unsafe fn basic_string_erase_9(
     let position = position.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let mut pos: usize = {
-        temporary!(__tmp_33: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_30: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         (match (
-            temporary!(__tmp_33 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
+            temporary!(__tmp_30 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
                 as *const RandomAccessIterator<libc::c_char>,
         ) {
-            (__tmp_32,) => {
+            (__tmp_29,) => {
                 let mut __r: isize = 0;
                 Subtraction::subtraction(
                     &raw mut __r,
                     (position).bind_lvalue_const(),
-                    (__tmp_32).bind_lvalue_const(),
+                    (__tmp_29).bind_lvalue_const(),
                 );
                 __r
             }
@@ -802,7 +783,7 @@ pub unsafe fn basic_string_erase_9(
     );
     return;
 }
-pub unsafe fn basic_string_erase_8(
+pub unsafe fn basic_string_erase_9(
     __return: *mut RandomAccessIterator<libc::c_char>,
     self_: LvalueRef<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
@@ -812,24 +793,24 @@ pub unsafe fn basic_string_erase_8(
     let last = last.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let mut pos: usize = {
-        temporary!(__tmp_35: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         (match (
-            temporary!(__tmp_35 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
+            temporary!(__tmp_32 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
                 as *const RandomAccessIterator<libc::c_char>,
         ) {
-            (__tmp_34,) => {
+            (__tmp_31,) => {
                 let mut __r: isize = 0;
                 Subtraction::subtraction(
                     &raw mut __r,
                     (first).bind_lvalue_const(),
-                    (__tmp_34).bind_lvalue_const(),
+                    (__tmp_31).bind_lvalue_const(),
                 );
                 __r
             }
         }) as usize
     };
     {
-        let mut __tmp_36 = {
+        let mut __tmp_33 = {
             ({
                 let mut __r: isize = 0;
                 Subtraction::subtraction(
@@ -840,7 +821,7 @@ pub unsafe fn basic_string_erase_8(
                 __r
             }) as usize
         };
-        (*self_).replace_chars(pos, __tmp_36, &[]);
+        (*self_).replace_chars(pos, __tmp_33, &[]);
     };
     Addition::addition(
         __return,
@@ -849,7 +830,7 @@ pub unsafe fn basic_string_erase_8(
     );
     return;
 }
-pub unsafe fn basic_string_replace_10(
+pub unsafe fn basic_string_replace_11(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut pos: usize,
     mut count: usize,
@@ -863,15 +844,15 @@ pub unsafe fn basic_string_replace_10(
     .to_vec();
     let _dtor_copy = DestroyGuard::new(&raw mut copy);
     return LvalueRef::bind({
-        let mut __tmp_37 = { ((copy).as_mut_ptr()).cast_const() };
+        let mut __tmp_34 = { ((copy).as_mut_ptr()).cast_const() };
         {
-            let __s = ::std::slice::from_raw_parts(__tmp_37, (copy).len() - 1).to_vec();
+            let __s = ::std::slice::from_raw_parts(__tmp_34, (copy).len() - 1).to_vec();
             (*self_).replace_chars(pos, count, &__s);
             &raw mut (*self_)
         }
     });
 }
-pub unsafe fn basic_string_replace_11(
+pub unsafe fn basic_string_replace_12(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut pos: usize,
     mut count: usize,
@@ -886,15 +867,15 @@ pub unsafe fn basic_string_replace_11(
         .collect::<Vec<_>>();
     let _dtor_chars = DestroyGuard::new(&raw mut chars);
     return LvalueRef::bind({
-        let mut __tmp_38 = { ((chars).as_mut_ptr()).cast_const() };
+        let mut __tmp_35 = { ((chars).as_mut_ptr()).cast_const() };
         {
-            let __s = ::std::slice::from_raw_parts(__tmp_38, (chars).len() - 1).to_vec();
+            let __s = ::std::slice::from_raw_parts(__tmp_35, (chars).len() - 1).to_vec();
             (*self_).replace_chars(pos, count, &__s);
             &raw mut (*self_)
         }
     });
 }
-pub unsafe fn basic_string_copy_17(
+pub unsafe fn basic_string_copy_18(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut to: *mut libc::c_char,
     mut n: usize,
@@ -905,17 +886,17 @@ pub unsafe fn basic_string_copy_17(
         std::process::abort();
     }
     {
-        temporary!(__tmp_40: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_41: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_38: u64 = ZeroInitialization::zero_init());
         n = ({
-            temporary!(__tmp_41 = n as u64);
+            temporary!(__tmp_38 = n as u64);
             *match (
-                temporary!(__tmp_40 = (((*self_).len() - 1) as u64).wrapping_sub(pos as u64))
+                temporary!(__tmp_37 = (((*self_).len() - 1) as u64).wrapping_sub(pos as u64))
                     as *const u64,
             ) {
-                (__tmp_39,) => {
-                    let __a: *const _ = &mut __tmp_41;
-                    let __b: *const _ = __tmp_39;
+                (__tmp_36,) => {
+                    let __a: *const _ = &mut __tmp_38;
+                    let __b: *const _ = __tmp_36;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -937,7 +918,7 @@ pub unsafe fn basic_string_copy_17(
     }
     return n;
 }
-pub unsafe fn basic_string_swap_16(
+pub unsafe fn basic_string_swap_17(
     self_: LvalueRef<Vec<libc::c_char>>,
     other: LvalueRef<Vec<libc::c_char>>,
 ) {
@@ -945,7 +926,7 @@ pub unsafe fn basic_string_swap_16(
     let other = other.as_ptr() as *mut Vec<libc::c_char>;
     swap((self_).bind_lvalue(), (other).bind_lvalue());
 }
-pub unsafe fn basic_string_compare_24(
+pub unsafe fn basic_string_compare_25(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
     mut count: usize,
@@ -953,9 +934,9 @@ pub unsafe fn basic_string_compare_24(
 ) -> i32 {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
     return {
-        temporary!(__tmp_42: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_39: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*temporary!(
-            __tmp_42 = {
+            __tmp_39 = {
                 let __range =
                     (pos)..::std::cmp::min((pos).saturating_add(count), (*self_).len() - 1);
                 let mut __tmp1 = (&(*self_))[__range].to_vec();
@@ -992,7 +973,7 @@ pub unsafe fn count_chars_34(mut chars: *const libc::c_char) -> usize {
     }
     return n;
 }
-pub unsafe fn basic_string_find_19(
+pub unsafe fn basic_string_find_20(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut chars: *const libc::c_char,
     mut pos: usize,
@@ -1000,10 +981,10 @@ pub unsafe fn basic_string_find_19(
 ) -> usize {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
     return {
-        temporary!(__tmp_43: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_40: Vec<libc::c_char> = ZeroInitialization::zero_init());
         (*self_).find_chars(
             (*temporary!(
-                __tmp_43 = std::slice::from_raw_parts(chars, n)
+                __tmp_40 = std::slice::from_raw_parts(chars, n)
                     .to_vec()
                     .iter()
                     .copied()
@@ -1035,17 +1016,17 @@ pub unsafe fn basic_string_find_first_of_35(
     }
     return usize::MAX;
 }
-pub unsafe fn basic_string_find_first_of_20(
+pub unsafe fn basic_string_find_first_of_21(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut chars: *const libc::c_char,
     mut pos: usize,
 ) -> usize {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    return {
+    return ({
         let _chars: *const libc::c_char = chars;
         let _n: usize = count_chars_34(chars);
         basic_string_find_first_of_35(LvalueRef::bind(self_), _chars, pos, _n)
-    };
+    }) as usize;
 }
 pub unsafe fn basic_string_find_first_not_of_36(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
@@ -1067,19 +1048,79 @@ pub unsafe fn basic_string_find_first_not_of_36(
     }
     return usize::MAX;
 }
-pub unsafe fn basic_string_find_first_not_of_22(
+pub unsafe fn basic_string_find_first_not_of_23(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut chars: *const libc::c_char,
     mut pos: usize,
 ) -> usize {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    return {
+    return ({
         let _chars: *const libc::c_char = chars;
         let _n: usize = count_chars_34(chars);
         basic_string_find_first_not_of_36(LvalueRef::bind(self_), _chars, pos, _n)
-    };
+    }) as usize;
 }
 pub unsafe fn basic_string_find_last_of_37(
+    self_: LvalueRef<Const<Vec<libc::c_char>>>,
+    mut chars: *const libc::c_char,
+    mut pos: usize,
+    mut n: usize,
+) -> usize {
+    let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
+    if (*self_).len() <= 1 {
+        return usize::MAX;
+    }
+    {
+        let mut i: usize = {
+            temporary!(__tmp_42: u64 = ZeroInitialization::zero_init());
+            temporary!(__tmp_43: u64 = ZeroInitialization::zero_init());
+            ({
+                temporary!(__tmp_43 = pos as u64);
+                *match (
+                    temporary!(__tmp_42 = ((*self_).len() - 1).wrapping_sub(1_usize) as u64)
+                        as *const u64,
+                ) {
+                    (__tmp_41,) => {
+                        let __a: *const _ = &mut __tmp_43;
+                        let __b: *const _ = __tmp_41;
+                        if LessThanComparable::is_less(
+                            __b.bind_lvalue_const(),
+                            __a.bind_lvalue_const(),
+                        ) {
+                            __b
+                        } else {
+                            __a
+                        }
+                    }
+                }
+            })
+            .wrapping_add(1_u64)
+        } as usize;
+        'loop_: while (i) > (0_usize) {
+            'for_body: {
+                if has_char_33(chars, n, (&(*self_))[(i).wrapping_sub(1_usize)]) {
+                    return (i).wrapping_sub(1_usize);
+                }
+            }
+            i.prefix_dec();
+        }
+    }
+    return usize::MAX;
+}
+pub unsafe fn basic_string_find_last_of_22(
+    self_: LvalueRef<Const<Vec<libc::c_char>>>,
+    mut c: libc::c_char,
+    mut pos: usize,
+) -> usize {
+    let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
+    return basic_string_find_last_of_37(
+        LvalueRef::bind(self_),
+        (&raw mut c as *mut libc::c_char).cast_const(),
+        pos,
+        1_usize,
+    ) as usize;
+}
+pub unsafe fn basic_string_find_last_not_of_38(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut chars: *const libc::c_char,
     mut pos: usize,
@@ -1117,66 +1158,6 @@ pub unsafe fn basic_string_find_last_of_37(
         } as usize;
         'loop_: while (i) > (0_usize) {
             'for_body: {
-                if has_char_33(chars, n, (&(*self_))[(i).wrapping_sub(1_usize)]) {
-                    return (i).wrapping_sub(1_usize);
-                }
-            }
-            i.prefix_dec();
-        }
-    }
-    return usize::MAX;
-}
-pub unsafe fn basic_string_find_last_of_21(
-    self_: LvalueRef<Const<Vec<libc::c_char>>>,
-    mut c: libc::c_char,
-    mut pos: usize,
-) -> usize {
-    let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    return basic_string_find_last_of_37(
-        LvalueRef::bind(self_),
-        (&raw mut c as *mut libc::c_char).cast_const(),
-        pos,
-        1_usize,
-    );
-}
-pub unsafe fn basic_string_find_last_not_of_38(
-    self_: LvalueRef<Const<Vec<libc::c_char>>>,
-    mut chars: *const libc::c_char,
-    mut pos: usize,
-    mut n: usize,
-) -> usize {
-    let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    if (*self_).len() <= 1 {
-        return usize::MAX;
-    }
-    {
-        let mut i: usize = {
-            temporary!(__tmp_48: u64 = ZeroInitialization::zero_init());
-            temporary!(__tmp_49: u64 = ZeroInitialization::zero_init());
-            ({
-                temporary!(__tmp_49 = pos as u64);
-                *match (
-                    temporary!(__tmp_48 = ((*self_).len() - 1).wrapping_sub(1_usize) as u64)
-                        as *const u64,
-                ) {
-                    (__tmp_47,) => {
-                        let __a: *const _ = &mut __tmp_49;
-                        let __b: *const _ = __tmp_47;
-                        if LessThanComparable::is_less(
-                            __b.bind_lvalue_const(),
-                            __a.bind_lvalue_const(),
-                        ) {
-                            __b
-                        } else {
-                            __a
-                        }
-                    }
-                }
-            })
-            .wrapping_add(1_u64)
-        } as usize;
-        'loop_: while (i) > (0_usize) {
-            'for_body: {
                 if !(has_char_33(chars, n, (&(*self_))[(i).wrapping_sub(1_usize)])) {
                     return (i).wrapping_sub(1_usize);
                 }
@@ -1186,17 +1167,17 @@ pub unsafe fn basic_string_find_last_not_of_38(
     }
     return usize::MAX;
 }
-pub unsafe fn basic_string_find_last_not_of_23(
+pub unsafe fn basic_string_find_last_not_of_24(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut chars: *const libc::c_char,
     mut pos: usize,
 ) -> usize {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    return {
+    return ({
         let _chars: *const libc::c_char = chars;
         let _n: usize = count_chars_34(chars);
         basic_string_find_last_not_of_38(LvalueRef::bind(self_), _chars, pos, _n)
-    };
+    }) as usize;
 }
 pub unsafe fn stod_31(string: LvalueRef<Const<Vec<libc::c_char>>>, mut end: *mut usize) -> f64 {
     let string = string.as_ptr() as *const Vec<libc::c_char>;
@@ -1317,4 +1298,8 @@ pub unsafe fn stoi_28(
     }
     return value as i32;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

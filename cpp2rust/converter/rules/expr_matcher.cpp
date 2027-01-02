@@ -551,7 +551,7 @@ MatchResult matchTemplate(clang::Sema &sema, const clang::Expr *use,
   auto specialization =
       deduce(sema, rule, explicit_args,
              getOperands(ctx, use, rule->getTemplatedDecl()->getNumParams()));
-  if (!specialization) {
+  if (!specialization || specialization->isDependentContext()) {
     return std::nullopt;
   }
   if (std::holds_alternative<AggregateUsage>(usage_decl)) {

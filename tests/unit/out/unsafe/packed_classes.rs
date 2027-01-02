@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C, packed(2))]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -86,7 +88,7 @@ pub struct Same {
     pub a: i32,
     pub b: libc::c_char,
 }
-pub unsafe fn get_0(mut p: *const u8) -> u32 {
+pub unsafe fn get_1(mut p: *const u8) -> u32 {
     let mut t: u32 = 0_u32;
     {
         let mut __tmp_2 = { (&mut t as *mut u32) as *mut ::libc::c_void };
@@ -98,7 +100,7 @@ pub unsafe fn get_0(mut p: *const u8) -> u32 {
     };
     return t;
 }
-pub unsafe fn get_1(mut p: *const u8) -> u64 {
+pub unsafe fn get_2(mut p: *const u8) -> u64 {
     let mut t: u64 = 0_u64;
     {
         let mut __tmp_4 = { (&mut t as *mut u64) as *mut ::libc::c_void };
@@ -223,8 +225,8 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%u %llu\n".as_ptr() as *const libc::c_char,
-        get_0((b.as_mut_ptr().offset((5) as isize)).cast_const()),
-        get_1((b.as_mut_ptr().offset((9) as isize)).cast_const()),
+        get_1((b.as_mut_ptr().offset((5) as isize)).cast_const()),
+        get_2((b.as_mut_ptr().offset((9) as isize)).cast_const()),
     );
     let mut s: Rec = r;
     let mut in_: Inner = s.in_;
@@ -283,4 +285,8 @@ impl Constructor<(RvalueRef<Self>,)> for Rec {
         __return.write(*args);
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

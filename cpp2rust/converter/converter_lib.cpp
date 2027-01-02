@@ -586,7 +586,8 @@ public:
   bool shouldVisitImplicitCode() const { return true; }
 
   bool TraverseDecl(clang::Decl *decl) {
-    if (decl && !clang::isa<clang::TranslationUnitDecl>(decl) &&
+    if (decl &&
+        !clang::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl) &&
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
       return true;
     }

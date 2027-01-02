@@ -1392,12 +1392,12 @@ pub fn __invoke_31(f: LvalueRef<Ptr<FnPtr<Generic>>>, args: LvalueRef<Vec<i8>>) 
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return {
+        return ({
             reference_wrapper_operator_Call_32(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args).clone()),
             )
-        };
+        }) as bool;
     }
     panic!("ub: non-void function does not return a value")
 }

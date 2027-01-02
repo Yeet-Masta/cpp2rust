@@ -51,7 +51,8 @@ pub struct H_std_reference_wrapper_C__ {
 impl H_std_reference_wrapper_C__ {
     pub unsafe fn go(this: LvalueRef<Self>, mut x: i32) {
         let this = this.as_ptr() as *mut H_std_reference_wrapper_C__;
-        reference_wrapper_operator_Call_2(LvalueRef::bind(&(*this).f), LvalueRef::bind(&mut x));
+        reference_wrapper_operator_Call_2(LvalueRef::bind(&(*this).f), LvalueRef::bind(&mut x))
+            as i32;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<H_std_reference_wrapper_C__>) {
         let _a0 = _a0.as_ptr() as *mut H_std_reference_wrapper_C__;

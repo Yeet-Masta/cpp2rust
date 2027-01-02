@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1161,7 +1165,7 @@ impl Destructible for std_unique_ptr_DestroyCounter__std_default_delete_DestroyC
         field!(field!(this, data_), pointer_).write(Ptr::<DestroyCounter>::null());
     }
 }
-pub fn operator_eq_0(
+pub fn operator_eq_1(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -1170,7 +1174,7 @@ pub fn operator_eq_0(
         std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn make_unique_1(
+pub fn make_unique_2(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -1181,7 +1185,7 @@ pub fn make_unique_1(
     );
     return;
 }
-pub fn make_unique_2(
+pub fn make_unique_3(
     __return: Ptr<std_unique_ptr_Pair__std_default_delete_Pair__>,
     args: RvalueRef<Pair>,
 ) {
@@ -1191,7 +1195,7 @@ pub fn make_unique_2(
     });
     return;
 }
-pub fn make_unique_3(
+pub fn make_unique_4(
     __return: Ptr<std_unique_ptr_Point__std_default_delete_Point__>,
     args_0: RvalueRef<i32>,
     args_1: RvalueRef<i32>,
@@ -1205,7 +1209,7 @@ pub fn make_unique_3(
     });
     return;
 }
-pub fn make_unique_4(
+pub fn make_unique_5(
     __return: Ptr<std_unique_ptr_Point__std_default_delete_Point__>,
     args_0: LvalueRef<i32>,
     args_1: LvalueRef<i32>,
@@ -1219,7 +1223,7 @@ pub fn make_unique_4(
     });
     return;
 }
-pub fn make_unique_5(
+pub fn make_unique_6(
     __return: Ptr<std_unique_ptr_Point__std_default_delete_Point__>,
     args: LvalueRef<Point>,
 ) {
@@ -1229,7 +1233,7 @@ pub fn make_unique_5(
     });
     return;
 }
-pub fn make_unique_6(
+pub fn make_unique_7(
     __return: Ptr<std_unique_ptr_Point__std_default_delete_Point__>,
     args_0: LvalueRef<i32>,
     args_1: RvalueRef<i32>,
@@ -1243,7 +1247,7 @@ pub fn make_unique_6(
     });
     return;
 }
-pub fn make_unique_7(
+pub fn make_unique_8(
     __return: Ptr<std_unique_ptr_SelfPointer__std_default_delete_SelfPointer__>,
     args: RvalueRef<i32>,
 ) {
@@ -1258,7 +1262,7 @@ pub fn make_unique_7(
     );
     return;
 }
-pub fn make_unique_8(
+pub fn make_unique_9(
     __return: Ptr<std_unique_ptr_Incremented__std_default_delete_Incremented__>,
     args: RvalueRef<i32>,
 ) {
@@ -1273,7 +1277,7 @@ pub fn make_unique_8(
     );
     return;
 }
-pub fn make_unique_9(
+pub fn make_unique_10(
     __return: Ptr<std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__>,
     args: RvalueRef<i32>,
 ) {
@@ -1288,7 +1292,7 @@ pub fn make_unique_9(
     );
     return;
 }
-pub fn make_unique_10(
+pub fn make_unique_11(
     __return: Ptr<std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__>,
     args: RvalueRef<MoveCounter>,
 ) {
@@ -1303,7 +1307,7 @@ pub fn make_unique_10(
     );
     return;
 }
-pub fn make_unique_11(
+pub fn make_unique_12(
     __return: Ptr<std_unique_ptr_Text__std_default_delete_Text__>,
     args: LvalueRef<Ptr<i8>>,
 ) {
@@ -1315,7 +1319,7 @@ pub fn make_unique_11(
     });
     return;
 }
-pub fn make_unique_12(
+pub fn make_unique_13(
     __return: Ptr<std_unique_ptr_Text__std_default_delete_Text__>,
     args: LvalueRef<Ptr<i8>>,
 ) {
@@ -1327,7 +1331,7 @@ pub fn make_unique_12(
     });
     return;
 }
-pub fn make_unique_13(
+pub fn make_unique_14(
     __return: Ptr<std_unique_ptr_Point__std_default_delete_Point__>,
     args_0: LvalueRef<u64>,
     args_1: LvalueRef<u64>,
@@ -1341,7 +1345,7 @@ pub fn make_unique_13(
     });
     return;
 }
-pub fn make_unique_14(
+pub fn make_unique_15(
     __return: Ptr<std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__>,
     args: LvalueRef<u64>,
 ) {
@@ -1356,7 +1360,7 @@ pub fn make_unique_14(
     );
     return;
 }
-pub fn make_unique_15(
+pub fn make_unique_16(
     __return: Ptr<std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__>,
     args: LvalueRef<u64>,
 ) {
@@ -1367,7 +1371,7 @@ pub fn make_unique_15(
     );
     return;
 }
-pub fn make_unique_16(
+pub fn make_unique_17(
     __return: Ptr<std_unique_ptr_DestroyCounter__std_default_delete_DestroyCounter__>,
     args: RvalueRef<Ptr<i32>>,
 ) {
@@ -1382,7 +1386,7 @@ pub fn make_unique_16(
     );
     return;
 }
-pub fn make_unique_17(
+pub fn make_unique_18(
     __return: Ptr<std_unique_ptr_SafePointer__std_default_delete_SafePointer__>,
     args: RvalueRef<SafePointer>,
 ) {
@@ -1397,7 +1401,7 @@ pub fn make_unique_17(
     );
     return;
 }
-pub fn make_unique_18(
+pub fn make_unique_19(
     __return: Ptr<std_unique_ptr_Pairarrarr__std_default_delete_Pairarrarr__>,
     mut size: usize,
 ) {
@@ -1411,14 +1415,14 @@ pub fn make_unique_18(
     );
     return;
 }
-pub fn make_unique_19(
+pub fn make_unique_20(
     __return: Ptr< std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__ >,
     mut size: usize,
 ) {
     std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__::constructor_3_1(__return.clone(), Ptr::alloc_array((0..size ).map(|_| vec![0]).collect::<Box<[Vec<i8> ]>>()) ) ;
     return;
 }
-pub fn make_unique_20(
+pub fn make_unique_21(
     __return: Ptr<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     mut size: usize,
 ) {
@@ -1484,7 +1488,7 @@ impl Pair {
         };
     }
 }
-pub fn DoStuffWithSafePointer_21(
+pub fn DoStuffWithSafePointer_22(
     safe_ptr: LvalueRef<std_unique_ptr_SafePointer__std_default_delete_SafePointer__>,
 ) {
     let safe_ptr = safe_ptr.as_pointer();
@@ -1492,14 +1496,14 @@ pub fn DoStuffWithSafePointer_21(
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
-            make_unique_1(x1.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
+            make_unique_2(x1.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
         }
     });
     object!(x2, std_unique_ptr_int__std_default_delete_int__, |x2| {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_1 = Rc::new(RefCell::new(0)));
-            make_unique_1(x2.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
+            make_unique_2(x2.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
         }
     });
     ({
@@ -1554,14 +1558,14 @@ pub fn DoStuffWithSafePointer_21(
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_2 = Rc::new(RefCell::new(10)));
-            make_unique_1(x3.clone(), RvalueRef::bind(__tmp_2.as_pointer()))
+            make_unique_2(x3.clone(), RvalueRef::bind(__tmp_2.as_pointer()))
         }
     });
     object!(x4, std_unique_ptr_int__std_default_delete_int__, |x4| {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_3 = Rc::new(RefCell::new(20)));
-            make_unique_1(x4.clone(), RvalueRef::bind(__tmp_3.as_pointer()))
+            make_unique_2(x4.clone(), RvalueRef::bind(__tmp_3.as_pointer()))
         }
     });
     let __rhs = (({
@@ -1607,7 +1611,7 @@ pub fn DoStuffWithSafePointer_21(
                         y: 5,
                     }))
                 );
-                make_unique_2(pair.clone(), RvalueRef::bind(__tmp_4.as_pointer()))
+                make_unique_3(pair.clone(), RvalueRef::bind(__tmp_4.as_pointer()))
             }
         }
     );
@@ -1659,7 +1663,7 @@ pub fn DoStuffWithSafePointer_21(
     .as_pointer()
     .write(__rhs);
 }
-pub fn Consume_22(
+pub fn Consume_23(
     safe_ptr: ParameterObject<std_unique_ptr_SafePointer__std_default_delete_SafePointer__>,
 ) -> i32 {
     let safe_ptr = safe_ptr.as_pointer();
@@ -1698,7 +1702,7 @@ pub fn Consume_22(
         )
         .read();
 }
-pub fn RndStuff_23() {
+pub fn RndStuff_24() {
     object!(
         x1,
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1()
@@ -1764,7 +1768,7 @@ pub fn RndStuff_23() {
     object!(
         x3,
         std_unique_ptr_Pairarrarr__std_default_delete_Pairarrarr__,
-        |x3| ({ make_unique_18(x3.clone(), 10_usize,) })
+        |x3| ({ make_unique_19(x3.clone(), 10_usize,) })
     );
     {
         let mut i: i32 = 0;
@@ -1853,8 +1857,8 @@ pub fn RndStuff_23() {
         }
     }
 }
-pub fn unique_ptr_that_wraps_container_24() {
-    object!(v,  std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__  , |v| ( { make_unique_19 ( v.clone() , 2_usize , ) } ) );
+pub fn unique_ptr_that_wraps_container_25() {
+    object!(v,  std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__  , |v| ( { make_unique_20 ( v.clone() , 2_usize , ) } ) );
     assert!({
         (( *(  { std_unique_ptr_std_basic_string_char_arrarr__std_default_delete_std_basic_string_char_arrarr__ :: operator_index ( LvalueRef::bind(v .as_pointer() ) , 0_usize , ) }   ).as_pointer().upgrade().deref()  ).len() - 1) == 0_usize
     });
@@ -1969,7 +1973,7 @@ impl Text {
         field!(this, constant).write(!((s).is_null()));
     }
 }
-pub fn make_unique_constructors_25() {
+pub fn make_unique_constructors_26() {
     let k: Value<i32> = Rc::new(RefCell::new(5));
     object!(
         simple,
@@ -1980,7 +1984,7 @@ pub fn make_unique_constructors_25() {
             {
                 temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
                 temporary!(__tmp_6 = Rc::new(RefCell::new(4)));
-                make_unique_3(
+                make_unique_4(
                     simple.clone(),
                     RvalueRef::bind(__tmp_5.as_pointer()),
                     RvalueRef::bind(__tmp_6.as_pointer()),
@@ -1992,7 +1996,7 @@ pub fn make_unique_constructors_25() {
         lvalues,
         std_unique_ptr_Point__std_default_delete_Point__,
         |lvalues| ({
-            make_unique_4(
+            make_unique_5(
                 lvalues.clone(),
                 LvalueRef::bind(k.as_pointer()),
                 LvalueRef::bind(k.as_pointer()),
@@ -2003,7 +2007,7 @@ pub fn make_unique_constructors_25() {
         copy,
         std_unique_ptr_Point__std_default_delete_Point__,
         |copy| ({
-            make_unique_5(
+            make_unique_6(
                 copy.clone(),
                 LvalueRef::bind(
                     ({
@@ -2089,7 +2093,7 @@ pub fn make_unique_constructors_25() {
             temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_7 = Rc::new(RefCell::new((*k.borrow_mut()).postfix_inc())));
-                make_unique_6(
+                make_unique_7(
                     reads_last.clone(),
                     LvalueRef::bind(k.as_pointer()),
                     RvalueRef::bind(__tmp_7.as_pointer()),
@@ -2126,7 +2130,7 @@ pub fn make_unique_constructors_25() {
             temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_8 = Rc::new(RefCell::new(1)));
-                make_unique_7(self_.clone(), RvalueRef::bind(__tmp_8.as_pointer()))
+                make_unique_8(self_.clone(), RvalueRef::bind(__tmp_8.as_pointer()))
             }
         }
     );
@@ -2156,7 +2160,7 @@ pub fn make_unique_constructors_25() {
             temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_9 = Rc::new(RefCell::new(1)));
-                make_unique_8(body.clone(), RvalueRef::bind(__tmp_9.as_pointer()))
+                make_unique_9(body.clone(), RvalueRef::bind(__tmp_9.as_pointer()))
             }
         }
     );
@@ -2179,7 +2183,7 @@ pub fn make_unique_constructors_25() {
             temporary!(__tmp_10: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_10 = Rc::new(RefCell::new(0)));
-                make_unique_9(in_place.clone(), RvalueRef::bind(__tmp_10.as_pointer()))
+                make_unique_10(in_place.clone(), RvalueRef::bind(__tmp_10.as_pointer()))
             }
         }
     );
@@ -2193,7 +2197,7 @@ pub fn make_unique_constructors_25() {
                     __tmp_11,
                     MoveCounter::constructor_1(__tmp_11.as_pointer(), 0)
                 );
-                make_unique_10(moved.clone(), RvalueRef::bind(__tmp_11.as_pointer()))
+                make_unique_11(moved.clone(), RvalueRef::bind(__tmp_11.as_pointer()))
             }
         }
     );
@@ -2229,7 +2233,7 @@ pub fn make_unique_constructors_25() {
                 {
                     std_unique_ptr_Text__std_default_delete_Text__::operator_arrow(LvalueRef::bind(
                         temporary!(__tmp_12, {
-                            make_unique_11(
+                            make_unique_12(
                                 __tmp_12.as_pointer(),
                                 LvalueRef::bind(text.as_pointer()),
                             )
@@ -2248,7 +2252,7 @@ pub fn make_unique_constructors_25() {
                 {
                     std_unique_ptr_Text__std_default_delete_Text__::operator_arrow(LvalueRef::bind(
                         temporary!(__tmp_13, {
-                            make_unique_12(
+                            make_unique_13(
                                 __tmp_13.as_pointer(),
                                 LvalueRef::bind(constant_text.as_pointer()),
                             )
@@ -2265,7 +2269,7 @@ pub fn make_unique_constructors_25() {
         from_size,
         std_unique_ptr_Point__std_default_delete_Point__,
         |from_size| ({
-            make_unique_13(
+            make_unique_14(
                 from_size.clone(),
                 LvalueRef::bind((size.as_pointer()).reinterpret_cast::<u64>()),
                 LvalueRef::bind((size.as_pointer()).reinterpret_cast::<u64>()),
@@ -2276,7 +2280,7 @@ pub fn make_unique_constructors_25() {
         moves,
         std_unique_ptr_MoveCounter__std_default_delete_MoveCounter__,
         |moves| ({
-            make_unique_14(
+            make_unique_15(
                 moves.clone(),
                 LvalueRef::bind((size.as_pointer()).reinterpret_cast::<u64>()),
             )
@@ -2286,7 +2290,7 @@ pub fn make_unique_constructors_25() {
         scalar,
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__,
         |scalar| ({
-            make_unique_15(
+            make_unique_16(
                 scalar.clone(),
                 LvalueRef::bind((size.as_pointer()).reinterpret_cast::<u64>()),
             )
@@ -2295,7 +2299,7 @@ pub fn make_unique_constructors_25() {
     object!(
         array,
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
-        |array| ({ make_unique_20(array.clone(), { *size.borrow() },) })
+        |array| ({ make_unique_21(array.clone(), { *size.borrow() },) })
     );
     assert!(
         (field!(
@@ -2346,7 +2350,7 @@ pub fn make_unique_constructors_25() {
             temporary!(__tmp_14: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_14 = Rc::new(RefCell::new(destroyed.as_pointer())));
-                make_unique_16(counter.clone(), RvalueRef::bind(__tmp_14.as_pointer()))
+                make_unique_17(counter.clone(), RvalueRef::bind(__tmp_14.as_pointer()))
             }
         }
     );
@@ -2366,7 +2370,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_15: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_15 = Rc::new(RefCell::new(0)));
-            make_unique_1(x.clone(), RvalueRef::bind(__tmp_15.as_pointer()))
+            make_unique_2(x.clone(), RvalueRef::bind(__tmp_15.as_pointer()))
         }
     });
     object!(
@@ -2381,12 +2385,12 @@ fn main_0() -> i32 {
                         RvalueRef::bind(x.as_pointer()),
                     );
                 });
-                make_unique_17(safe_ptr.clone(), RvalueRef::bind(__tmp_16.as_pointer()))
+                make_unique_18(safe_ptr.clone(), RvalueRef::bind(__tmp_16.as_pointer()))
             }
         }
     );
     {
-        DoStuffWithSafePointer_21(LvalueRef::bind(safe_ptr.as_pointer()))
+        DoStuffWithSafePointer_22(LvalueRef::bind(safe_ptr.as_pointer()))
     };
     {
         temporary!(__tmp_17: Value<std_unique_ptr_SafePointer__std_default_delete_SafePointer__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2399,7 +2403,7 @@ fn main_0() -> i32 {
                         RvalueRef::bind(safe_ptr.as_pointer())
                     )
                 );
-                Consume_22(ParameterObject::bind(__tmp_17.as_pointer()))
+                Consume_23(ParameterObject::bind(__tmp_17.as_pointer()))
             }) == 60
         )
     };
@@ -2429,15 +2433,28 @@ fn main_0() -> i32 {
             Ptr::<i32>::null(),
         )
     };
-    assert!({ operator_eq_0(LvalueRef::bind(p.as_pointer()), Ptr::<()>::null().to_any(),) });
+    assert!({ operator_eq_1(LvalueRef::bind(p.as_pointer()), Ptr::<()>::null().to_any(),) });
     {
-        unique_ptr_that_wraps_container_24()
+        unique_ptr_that_wraps_container_25()
     };
     {
-        make_unique_constructors_25()
+        make_unique_constructors_26()
     };
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_DestroyCounter__std_default_delete_DestroyCounter__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!(
@@ -2512,4 +2529,6 @@ impl MoveAssignable for std_unique_ptr_unsigned_long__std_default_delete_unsigne
         )
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

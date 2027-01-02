@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn test_0() {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn test_1() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -19,7 +23,7 @@ pub fn test_0() {
     let mut x: i32 = (v).element(1_usize).read();
     assert!(x == 2);
 }
-pub fn test_1() {
+pub fn test_2() {
     object!(v, CxxVector<i32>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -39,7 +43,7 @@ pub fn test_1() {
     ));
     assert!(((w).size() == 2_usize) && (((w).element(1_usize).read()) == 5));
 }
-pub fn test_2() {
+pub fn test_3() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -55,7 +59,7 @@ pub fn test_2() {
     p.prefix_inc();
     assert!((p.read()) == 2);
 }
-pub fn test_3() {
+pub fn test_4() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -68,7 +72,7 @@ pub fn test_3() {
     let mut p: Ptr<i32> = (v).data();
     assert!(((elem!(p, 0).read()) == 1) && ((elem!(p, 2).read()) == 3));
 }
-pub fn test_4() {
+pub fn test_5() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -84,7 +88,7 @@ pub fn test_4() {
     (v).element(1_usize).write(9);
     assert!((r.read()) == 9);
 }
-pub fn test_5() {
+pub fn test_6() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -99,7 +103,7 @@ pub fn test_5() {
     (v).element(2_usize).write(6);
     assert!((r.read()) == 6);
 }
-pub fn test_6() {
+pub fn test_7() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -115,14 +119,14 @@ pub fn test_6() {
     n.prefix_dec();
     assert!(n > (v).size());
 }
-pub fn test_7() {
+pub fn test_8() {
     let mut d: isize = 0_isize;
     d.prefix_dec();
     assert!(d < 0_isize);
     d = 3_isize;
     assert!(d == 3_isize);
 }
-pub fn test_8() {
+pub fn test_9() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -157,7 +161,7 @@ pub fn test_8() {
         ((Rc::new(RefCell::new((v).end()))).as_pointer()).bind_lvalue_const()
     ));
 }
-pub fn test_9() {
+pub fn test_10() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -200,9 +204,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_0()
-    };
-    {
         test_1()
     };
     {
@@ -229,6 +230,24 @@ fn main_0() -> i32 {
     {
         test_9()
     };
+    {
+        test_10()
+    };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

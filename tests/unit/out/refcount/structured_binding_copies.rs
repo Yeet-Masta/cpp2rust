@@ -1664,6 +1664,15 @@ pub fn __charconv_to_chars_22(
             'g' as i8
         }
     };
+    let mut zeros: i32 = 0;
+    if precision > 1100 {
+        zeros = if (letter as i32) == (('g' as i8) as i32) {
+            0
+        } else {
+            precision - 1100
+        };
+        precision = 1100;
+    }
     let mut size: i32 = {
         __charconv_print_13(Ptr::<i8>::null(), 0_usize, letter, precision, {
             (*value.borrow()) as f64
@@ -1679,9 +1688,26 @@ pub fn __charconv_to_chars_22(
             (*value.borrow()) as f64
         })
     };
+    let mut p: Ptr<i8> = (text).clone();
+    'loop_: while (((p.read()) as i32) != (('\0' as i8) as i32))
+        && ((zeros == 0) || (((p.read()) as i32) != (('e' as i8) as i32)))
     {
-        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
-    };
+        'for_body: {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), p.read())
+            };
+        }
+        p.prefix_inc();
+    }
+    'loop_: while (zeros > 0) && (!({ (*out.borrow()).failed })) {
+        'for_body: {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+            };
+        }
+        zeros.prefix_dec();
+    }
+    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (p).clone()) });
     text.delete();
     return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }
@@ -1728,6 +1754,15 @@ pub fn __charconv_to_chars_23(
             'g' as i8
         }
     };
+    let mut zeros: i32 = 0;
+    if precision > 1100 {
+        zeros = if (letter as i32) == (('g' as i8) as i32) {
+            0
+        } else {
+            precision - 1100
+        };
+        precision = 1100;
+    }
     let mut size: i32 = {
         __charconv_print_13(Ptr::<i8>::null(), 0_usize, letter, precision, {
             (*value.borrow()) as f64
@@ -1743,9 +1778,26 @@ pub fn __charconv_to_chars_23(
             (*value.borrow()) as f64
         })
     };
+    let mut p: Ptr<i8> = (text).clone();
+    'loop_: while (((p.read()) as i32) != (('\0' as i8) as i32))
+        && ((zeros == 0) || (((p.read()) as i32) != (('e' as i8) as i32)))
     {
-        std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (text).clone())
-    };
+        'for_body: {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), p.read())
+            };
+        }
+        p.prefix_inc();
+    }
+    'loop_: while (zeros > 0) && (!({ (*out.borrow()).failed })) {
+        'for_body: {
+            {
+                std___charconv_output::put_1(LvalueRef::bind(out.as_pointer()), '0' as i8)
+            };
+        }
+        zeros.prefix_dec();
+    }
+    ({ std___charconv_output::put_2(LvalueRef::bind(out.as_pointer()), (p).clone()) });
     text.delete();
     return { std___charconv_output::result(LvalueRef::bind(out.as_pointer())) };
 }

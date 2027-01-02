@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -78,12 +80,12 @@ impl S {
         return LvalueRef::bind(&mut (*this).p[(0) as usize]);
     }
 }
-pub unsafe fn f_0(__return: *mut O, mut x: i32) {
+pub unsafe fn f_1(__return: *mut O, mut x: i32) {
     object!(r, R::constructor_1(LvalueRef::bind(&mut x)));
     R::to_O(LvalueRef::bind(&raw mut r), __return);
     return;
 }
-pub unsafe fn g_1(mut x: i32) -> i32 {
+pub unsafe fn g_2(mut x: i32) -> i32 {
     object!(r, S::constructor_1(x));
     return S::to_i32(LvalueRef::bind(&raw const r));
 }
@@ -98,8 +100,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: O = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (*temporary!(__tmp_0, f_0(&raw mut __tmp_0, 4,))).v,
-            g_1(5),
+            (*temporary!(__tmp_0, f_1(&raw mut __tmp_0, 4,))).v,
+            g_2(5),
         )
     };
     object!(s, S::constructor_1(7));
@@ -113,4 +115,8 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

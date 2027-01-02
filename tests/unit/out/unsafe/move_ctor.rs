@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct MoveOnly {
@@ -104,11 +106,11 @@ impl NoexceptMove {
         (*o).v = 0;
     }
 }
-pub unsafe fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
+pub unsafe fn by_value_1(m: ParameterObject<MoveOnly>) -> i32 {
     let m = m.as_ptr() as *mut MoveOnly;
     return (*m).v;
 }
-pub unsafe fn make_1(__return: *mut MoveOnly, mut v: i32) {
+pub unsafe fn make_2(__return: *mut MoveOnly, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));
     MoveOnly::constructor_3(__return, RvalueRef::bind(&mut m));
     return;
@@ -130,14 +132,14 @@ unsafe fn main_0() -> i32 {
     object!(d, MoveOnly::constructor_3(RvalueRef::bind(&mut c)));
     assert!((d.v) == (1));
     assert!((c.v) == (0));
-    object!(e, MoveOnly, |e| make_1(e, 5,));
+    object!(e, MoveOnly, |e| make_2(e, 5,));
     assert!((e.v) == (5));
     {
         temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         assert!(
             ({
                 temporary!(__tmp_0, MoveOnly::constructor_1(&raw mut __tmp_0, 6));
-                by_value_0(ParameterObject::bind(&mut __tmp_0))
+                by_value_1(ParameterObject::bind(&mut __tmp_0))
             }) == (6)
         )
     };
@@ -149,7 +151,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_1,
                     MoveOnly::constructor_3(&raw mut __tmp_1, RvalueRef::bind(&mut e))
                 );
-                by_value_0(ParameterObject::bind(&mut __tmp_1))
+                by_value_1(ParameterObject::bind(&mut __tmp_1))
             }) == (5)
         )
     };
@@ -223,4 +225,8 @@ impl Constructor<(RvalueRef<Self>,)> for NoexceptMove {
         NoexceptMove::constructor_3(__return, RvalueRef::bind(args));
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

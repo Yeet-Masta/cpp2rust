@@ -31,8 +31,7 @@ public:
   const char *what() const noexcept override { return "bad_weak_ptr"; }
 };
 
-// What the pointers to an object share. The counts are not atomic, as the
-// translated programs have a single thread.
+// What the pointers to an object share, which may be in several threads.
 class __control_block {
 public:
   __control_block() noexcept : uses(1), weak_uses(1) {}
@@ -43,13 +42,26 @@ public:
 
   static void acquire(__control_block *block) noexcept {
     if (block != nullptr) {
-      block->uses = block->uses + 1;
+      __atomic_add_fetch(&block->uses, 1, __ATOMIC_RELAXED);
     }
+  }
+  // Unless there is no use left.
+  static bool acquire_used(__control_block *block) noexcept {
+    if (block == nullptr) {
+      return false;
+    }
+    long uses = __atomic_load_n(&block->uses, __ATOMIC_RELAXED);
+    while (uses != 0) {
+      if (__atomic_compare_exchange_n(&block->uses, &uses, uses + 1, true,
+                                      __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) {
+        return true;
+      }
+    }
+    return false;
   }
   static void release(__control_block *block) noexcept {
     if (block != nullptr) {
-      block->uses = block->uses - 1;
-      if (block->uses == 0) {
+      if (__atomic_sub_fetch(&block->uses, 1, __ATOMIC_ACQ_REL) == 0) {
         block->dispose();
         release_weak(block);
       }
@@ -57,13 +69,12 @@ public:
   }
   static void acquire_weak(__control_block *block) noexcept {
     if (block != nullptr) {
-      block->weak_uses = block->weak_uses + 1;
+      __atomic_add_fetch(&block->weak_uses, 1, __ATOMIC_RELAXED);
     }
   }
   static void release_weak(__control_block *block) noexcept {
     if (block != nullptr) {
-      block->weak_uses = block->weak_uses - 1;
-      if (block->weak_uses == 0) {
+      if (__atomic_sub_fetch(&block->weak_uses, 1, __ATOMIC_ACQ_REL) == 0) {
         delete block;
       }
     }
@@ -303,10 +314,9 @@ public:
   template <class U, class = __if_compatible<U>>
   explicit shared_ptr(const weak_ptr<U> &other)
       : pointer_(other.pointer_), block_(other.block_) {
-    if (other.expired()) {
+    if (!__control_block::acquire_used(block_)) {
       throw bad_weak_ptr();
     }
-    __control_block::acquire(block_);
   }
   template <class U, class = __if_constructible<U>>
   shared_ptr(auto_ptr<U> &&other)
@@ -391,7 +401,8 @@ public:
     return pointer_[i];
   }
   long use_count() const noexcept {
-    return block_ == nullptr ? 0 : block_->uses;
+    return block_ == nullptr ? 0
+                             : __atomic_load_n(&block_->uses, __ATOMIC_RELAXED);
   }
   bool unique() const noexcept { return use_count() == 1; }
   explicit operator bool() const noexcept { return pointer_ != nullptr; }
@@ -520,11 +531,17 @@ public:
   }
   void reset() noexcept { weak_ptr().swap(*this); }
   long use_count() const noexcept {
-    return block_ == nullptr ? 0 : block_->uses;
+    return block_ == nullptr ? 0
+                             : __atomic_load_n(&block_->uses, __ATOMIC_RELAXED);
   }
   bool expired() const noexcept { return use_count() == 0; }
   shared_ptr<T> lock() const noexcept {
-    return expired() ? shared_ptr<T>() : shared_ptr<T>(*this);
+    shared_ptr<T> result;
+    if (__control_block::acquire_used(block_)) {
+      result.pointer_ = pointer_;
+      result.block_ = block_;
+    }
+    return result;
   }
   template <class U>
   bool owner_before(const shared_ptr<U> &other) const noexcept {

@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -29,25 +31,25 @@ impl Destructible for Dy {
         libc::printf(c"~Dy%d\n".as_ptr() as *const libc::c_char, (*this).k);
     }
 }
-pub unsafe fn get_0() -> i32 {
+pub unsafe fn get_1() -> i32 {
     return 3;
 }
-pub static mut dy_1: std::cell::LazyCell<Box<Dy>> = std::cell::LazyCell::new(|| unsafe {
+pub static mut dy_2: std::cell::LazyCell<Box<Dy>> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Box<Dy> = Box::new(ZeroInitialization::zero_init());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_1),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_2),
             ))
         });
         __static
     }
 });
-unsafe fn __init_dy_1() {
+unsafe fn __init_dy_2() {
     Dy::constructor_1(
-        &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_1)),
-        &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_1)) as *mut Dy,
-        get_0(),
+        &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_2)),
+        &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_2)) as *mut Dy,
+        get_1(),
     );
 }
 #[repr(C)]
@@ -71,20 +73,20 @@ impl Ag {
         (&raw mut (*this).a).write(std::ptr::null_mut());
     }
 }
-pub static mut ag_3: std::cell::LazyCell<Ag> = std::cell::LazyCell::new(|| unsafe {
+pub static mut ag_4: std::cell::LazyCell<Ag> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Ag = unsafe { <Ag>::zero_init() };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut ag_3),
+                std::cell::LazyCell::force_mut(&mut *&raw mut ag_4),
             ))
         });
         __static
     }
 });
-unsafe fn __init_ag_3() {
+unsafe fn __init_ag_4() {
     {
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ag_3)))).s).write({
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ag_4)))).s).write({
             let mut __tmp2 = std::slice::from_raw_parts(
                 c"x".as_ptr(),
                 (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1,
@@ -98,8 +100,8 @@ unsafe fn __init_ag_3() {
             __tmp2.push(0);
             __tmp2
         });
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ag_3)))).a)
-            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ag_3)) as *mut Ag);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ag_4)))).a)
+            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ag_4)) as *mut Ag);
     };
 }
 #[repr(C, align(32))]
@@ -129,29 +131,29 @@ pub struct SI {
     pub me: *mut SI,
     pub k: i32,
 }
-pub static mut si_4: std::cell::LazyCell<SI> =
+pub static mut si_5: std::cell::LazyCell<SI> =
     std::cell::LazyCell::new(|| unsafe { unsafe { <SI>::zero_init() } });
-unsafe fn __init_si_4() {
+unsafe fn __init_si_5() {
     {
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_4)))).me)
-            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_4)) as *mut SI);
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_4)))).k).write(4);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)))).me)
+            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)) as *mut SI);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)))).k).write(4);
     };
 }
-pub static mut arr_5: std::cell::LazyCell<[SI; 2]> =
+pub static mut arr_6: std::cell::LazyCell<[SI; 2]> =
     std::cell::LazyCell::new(|| unsafe { [<SI>::default(); 2] });
-unsafe fn __init_arr_5() {
+unsafe fn __init_arr_6() {
     {
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_5))))[0]).write(
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))))[0]).write(
             SI {
-                me: (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_5))[(1) as usize]
+                me: (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))[(1) as usize]
                     as *mut SI),
                 k: 1,
             },
         );
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_5))))[1]).write(
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))))[1]).write(
             SI {
-                me: (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_5))[(0) as usize]
+                me: (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))[(0) as usize]
                     as *mut SI),
                 k: 2,
             },
@@ -179,7 +181,7 @@ impl Node {
         (&raw mut (*this).up).write(std::ptr::null_mut());
     }
 }
-pub static mut root_6: std::cell::LazyCell<Node> = std::cell::LazyCell::new(|| unsafe {
+pub static mut root_7: std::cell::LazyCell<Node> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Node = Node {
             n: std::slice::from_raw_parts(
@@ -194,13 +196,13 @@ pub static mut root_6: std::cell::LazyCell<Node> = std::cell::LazyCell::new(|| u
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut root_6),
+                std::cell::LazyCell::force_mut(&mut *&raw mut root_7),
             ))
         });
         __static
     }
 });
-pub static mut kid_7: std::cell::LazyCell<Node> = std::cell::LazyCell::new(|| unsafe {
+pub static mut kid_8: std::cell::LazyCell<Node> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Node = Node {
             n: std::slice::from_raw_parts(
@@ -211,17 +213,17 @@ pub static mut kid_7: std::cell::LazyCell<Node> = std::cell::LazyCell::new(|| un
                     + 1,
             )
             .to_vec(),
-            up: (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut root_6)) as *mut Node),
+            up: (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut root_7)) as *mut Node),
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut kid_7),
+                std::cell::LazyCell::force_mut(&mut *&raw mut kid_8),
             ))
         });
         __static
     }
 });
-pub unsafe fn acc_8(a: LvalueRef<i32>, b: LvalueRef<i32>) {
+pub unsafe fn acc_9(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     let a = a.as_ptr() as *mut i32;
     let b = b.as_ptr() as *mut i32;
     (*a) = 1;
@@ -229,7 +231,7 @@ pub unsafe fn acc_8(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     (*a) += *b;
     libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, *a, *b);
 }
-pub unsafe fn app_9(a: LvalueRef<Vec<libc::c_char>>, b: LvalueRef<Const<Vec<libc::c_char>>>) {
+pub unsafe fn app_10(a: LvalueRef<Vec<libc::c_char>>, b: LvalueRef<Const<Vec<libc::c_char>>>) {
     let a = a.as_ptr() as *mut Vec<libc::c_char>;
     let b = b.as_ptr() as *const Vec<libc::c_char>;
     {
@@ -263,7 +265,7 @@ impl P {
         Constructor::construct(&raw mut (*this).v, ());
     }
 }
-pub unsafe fn pick_10(a: LvalueRef<i32>, b: LvalueRef<i32>, mut c: bool) -> LvalueRef<i32> {
+pub unsafe fn pick_11(a: LvalueRef<i32>, b: LvalueRef<i32>, mut c: bool) -> LvalueRef<i32> {
     let a = a.as_ptr() as *mut i32;
     let b = b.as_ptr() as *mut i32;
     return LvalueRef::bind(if c { a } else { b });
@@ -277,8 +279,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %s\n".as_ptr() as *const libc::c_char,
-        (*(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_1)).p).k,
-        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut ag_3)).a).s).as_ptr(),
+        (*(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut dy_2)).p).k,
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut ag_4)).a).s).as_ptr(),
     );
     let mut p: *mut Al = Box::leak(Box::<Al>::new(<Al>::default())) as *mut Al;
     libc::printf(
@@ -302,19 +304,19 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        (*(*(*std::cell::LazyCell::force_mut(&mut *&raw mut si_4)).me).me).k,
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut arr_5))[(0) as usize].me).k,
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut arr_5))[(1) as usize].me).k,
+        (*(*(*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)).me).me).k,
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))[(0) as usize].me).k,
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut arr_6))[(1) as usize].me).k,
     );
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut kid_7)).up).n).as_ptr(),
+        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut kid_8)).up).n).as_ptr(),
     );
     let mut z: i32 = 0_i32;
     {
         let _a: *mut i32 = &mut z;
         let _b: *mut i32 = &mut z;
-        acc_8(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        acc_9(LvalueRef::bind(_a), LvalueRef::bind(_b))
     };
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"ab".as_ptr(),
@@ -325,7 +327,7 @@ unsafe fn main_0() -> i32 {
     {
         let _a: *mut Vec<libc::c_char> = &mut s;
         let _b: *const Vec<libc::c_char> = &s;
-        app_9(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        app_10(LvalueRef::bind(_a), LvalueRef::bind(_b))
     };
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s).as_ptr());
     object!(pp, P::constructor_1());
@@ -355,12 +357,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: i32 = 1;
     let mut b: i32 = 2;
-    (*((pick_10(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), false)).as_ptr() as *mut i32)) =
+    (*((pick_11(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), false)).as_ptr() as *mut i32)) =
         9;
     swap(
-        ((pick_10(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), true)).as_ptr() as *mut i32)
+        ((pick_11(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), true)).as_ptr() as *mut i32)
             .bind_lvalue(),
-        ((pick_10(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), false)).as_ptr() as *mut i32)
+        ((pick_11(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b), false)).as_ptr() as *mut i32)
             .bind_lvalue(),
     );
     libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, a, b);
@@ -395,16 +397,16 @@ unsafe fn main_0() -> i32 {
         c"%s\n".as_ptr() as *const libc::c_char,
         (*(sp).cast_const()).as_ptr(),
     );
-    destroy_at_11(sp);
+    destroy_at_12(sp);
     let mut mm: [u128; 2] = [0; 2];
     libc::printf(
         c"%zu\n".as_ptr() as *const libc::c_char,
         ::std::mem::align_of::<[u128; 2]>(),
     );
-    std::cell::LazyCell::force(&*&raw const ls_12);
+    std::cell::LazyCell::force(&*&raw const ls_13);
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut ls_12))).as_ptr(),
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut ls_13))).as_ptr(),
     );
     return 0;
 }
@@ -427,27 +429,30 @@ static mut __static_tmp_0: std::cell::LazyCell<Vec<libc::c_char>> =
             __static
         }
     });
-static mut ls_12: std::cell::LazyCell<*const Vec<libc::c_char>> =
+static mut ls_13: std::cell::LazyCell<*const Vec<libc::c_char>> =
     std::cell::LazyCell::new(|| unsafe {
         std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_0)
     });
-pub unsafe fn destroy_object_13(mut location: *mut Vec<libc::c_char>) {
+pub unsafe fn destroy_object_14(mut location: *mut Vec<libc::c_char>) {
     {
         Destructible::destroy(ReferenceBinding::bind_lvalue(location));
     }
 }
-pub unsafe fn destroy_at_11(mut location: *mut Vec<libc::c_char>) {
-    destroy_object_13(location);
+pub unsafe fn destroy_at_12(mut location: *mut Vec<libc::c_char>) {
+    destroy_object_14(location);
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    __init_si_4();
-    __init_arr_5();
-    std::cell::LazyCell::force(&*&raw const dy_1);
-    __init_dy_1();
-    std::cell::LazyCell::force(&*&raw const ag_3);
-    __init_ag_3();
-    std::cell::LazyCell::force(&*&raw const si_4);
-    std::cell::LazyCell::force(&*&raw const arr_5);
-    std::cell::LazyCell::force(&*&raw const root_6);
-    std::cell::LazyCell::force(&*&raw const kid_7);
+    __init_si_5();
+    __init_arr_6();
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const dy_2);
+    __init_dy_2();
+    std::cell::LazyCell::force(&*&raw const ag_4);
+    __init_ag_4();
+    std::cell::LazyCell::force(&*&raw const si_5);
+    std::cell::LazyCell::force(&*&raw const arr_6);
+    std::cell::LazyCell::force(&*&raw const root_7);
+    std::cell::LazyCell::force(&*&raw const kid_8);
 }

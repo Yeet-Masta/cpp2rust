@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -124,7 +126,7 @@ unsafe fn main_0() -> i32 {
                 let _first: *mut i32 = input.as_mut_ptr();
                 let _last: *mut i32 = input.as_mut_ptr().offset((3) as isize);
                 temporary!(__tmp_3 = (widened).begin());
-                copy_0(
+                copy_1(
                     &raw mut __v,
                     _first,
                     _last,
@@ -155,7 +157,7 @@ unsafe fn main_0() -> i32 {
                 let _first: *mut i32 = input.as_mut_ptr();
                 let _last: *mut i32 = input.as_mut_ptr().offset((3) as isize);
                 temporary!(__tmp_5 = (constructed).begin());
-                copy_1(
+                copy_2(
                     &raw mut __v,
                     _first,
                     _last,
@@ -181,7 +183,7 @@ unsafe fn main_0() -> i32 {
                 let _first: *mut i64 = wide.as_mut_ptr();
                 let _last: *mut i64 = wide.as_mut_ptr().offset((2) as isize);
                 temporary!(__tmp_6 = (floating).begin());
-                copy_2(
+                copy_3(
                     &raw mut __v,
                     _first,
                     _last,
@@ -204,7 +206,7 @@ unsafe fn main_0() -> i32 {
                 let _first: *mut Counter = counters.as_mut_ptr();
                 let _last: *mut Counter = counters.as_mut_ptr().offset((2) as isize);
                 temporary!(__tmp_7 = (tallies).begin());
-                copy_3(
+                copy_4(
                     &raw mut __v,
                     _first,
                     _last,
@@ -227,7 +229,7 @@ unsafe fn main_0() -> i32 {
                 let _first: *const Counter = const_counters;
                 let _last: *const Counter = const_counters.offset((2) as isize);
                 temporary!(__tmp_8 = (tallies).begin());
-                copy_4(
+                copy_5(
                     &raw mut __v,
                     _first,
                     _last,
@@ -243,7 +245,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub unsafe fn copy_0(
+pub unsafe fn copy_1(
     __return: *mut RandomAccessIterator<i64>,
     mut first: *mut i32,
     mut last: *mut i32,
@@ -261,7 +263,7 @@ pub unsafe fn copy_0(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn copy_1(
+pub unsafe fn copy_2(
     __return: *mut RandomAccessIterator<Degrees>,
     mut first: *mut i32,
     mut last: *mut i32,
@@ -282,7 +284,7 @@ pub unsafe fn copy_1(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn copy_2(
+pub unsafe fn copy_3(
     __return: *mut RandomAccessIterator<f64>,
     mut first: *mut i64,
     mut last: *mut i64,
@@ -300,7 +302,7 @@ pub unsafe fn copy_2(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn copy_3(
+pub unsafe fn copy_4(
     __return: *mut RandomAccessIterator<Tally>,
     mut first: *mut Counter,
     mut last: *mut Counter,
@@ -323,7 +325,7 @@ pub unsafe fn copy_3(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn copy_4(
+pub unsafe fn copy_5(
     __return: *mut RandomAccessIterator<Tally>,
     mut first: *const Counter,
     mut last: *const Counter,
@@ -366,4 +368,8 @@ impl Constructor<(RvalueRef<Self>,)> for Degrees {
         __return.write(*args);
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

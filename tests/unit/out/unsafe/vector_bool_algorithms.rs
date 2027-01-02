@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn algorithms_0() {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn algorithms_1() {
     object!(v, CxxVector<bool>, |v| Constructor::construct(
         v,
         (
@@ -115,7 +117,7 @@ pub unsafe fn algorithms_0() {
                     )
                 );
                 temporary!(__tmp_11 = (w).end());
-                copy_backward_1(
+                copy_backward_2(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_9),
                     ParameterObject::bind(&mut __tmp_10),
@@ -154,7 +156,7 @@ pub unsafe fn algorithms_0() {
                     temporary!(__tmp_14 = (v).end());
                     temporary!(__tmp_15 = (f).begin());
                     temporary!(__tmp_16 = (f).end());
-                    find_first_of_2(
+                    find_first_of_3(
                         &raw mut __tmp_12,
                         ParameterObject::bind(&mut __tmp_13),
                         ParameterObject::bind(&mut __tmp_14),
@@ -168,7 +170,7 @@ pub unsafe fn algorithms_0() {
             __r
         })
     };
-    vector_flip_3(LvalueRef::bind(&mut w));
+    vector_flip_4(LvalueRef::bind(&mut w));
     {
         temporary!(__tmp_19: bool = ZeroInitialization::zero_init());
         temporary!(__tmp_20: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
@@ -202,7 +204,7 @@ pub unsafe fn algorithms_0() {
             temporary!(__tmp_22 = (w).begin());
             temporary!(__tmp_23 = (w).end());
             temporary!(__tmp_24 = true);
-            count_4(
+            count_5(
                 ParameterObject::bind(&mut __tmp_22),
                 ParameterObject::bind(&mut __tmp_23),
                 LvalueRef::bind(&mut __tmp_24),
@@ -217,10 +219,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    algorithms_0();
+    algorithms_1();
     0
 }
-pub unsafe fn find_first_of_2(
+pub unsafe fn find_first_of_3(
     __return: *mut RandomAccessIterator<bool>,
     first1: ParameterObject<RandomAccessIterator<bool>>,
     last1: ParameterObject<RandomAccessIterator<bool>>,
@@ -260,7 +262,7 @@ pub unsafe fn find_first_of_2(
                                         Indirection::indirection((&mut it).bind_lvalue_const())
                                             .as_ptr()
                                 );
-                                _Bit_reference_operator_EqualEqual_5(
+                                _Bit_reference_operator_EqualEqual_6(
                                     LvalueRef::bind(_self_),
                                     LvalueRef::bind(&mut __tmp_26),
                                 )
@@ -279,7 +281,7 @@ pub unsafe fn find_first_of_2(
     Constructor::construct(__return, ((last1).bind_rvalue(),));
     return;
 }
-pub unsafe fn count_4(
+pub unsafe fn count_5(
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
     value: LvalueRef<Const<bool>>,
@@ -303,7 +305,7 @@ pub unsafe fn count_4(
     }
     return n;
 }
-pub unsafe fn copy_backward_1(
+pub unsafe fn copy_backward_2(
     __return: *mut RandomAccessIterator<bool>,
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
@@ -345,7 +347,7 @@ pub unsafe fn copy_backward_1(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn vector_flip_3(self_: LvalueRef<CxxVector<bool>>) {
+pub unsafe fn vector_flip_4(self_: LvalueRef<CxxVector<bool>>) {
     let self_ = self_.as_ptr() as *mut CxxVector<bool>;
     {
         let mut i: usize = 0_usize;
@@ -368,7 +370,7 @@ pub unsafe fn vector_flip_3(self_: LvalueRef<CxxVector<bool>>) {
         }
     }
 }
-pub unsafe fn _Bit_reference_operator_EqualEqual_5(
+pub unsafe fn _Bit_reference_operator_EqualEqual_6(
     self_: LvalueRef<Const<*mut bool>>,
     other: LvalueRef<Const<*mut bool>>,
 ) -> bool {
@@ -376,4 +378,8 @@ pub unsafe fn _Bit_reference_operator_EqualEqual_5(
     let other = other.as_ptr() as *const *mut bool;
     return ((*(*self_)) as i32) == ((*(*other)) as i32);
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

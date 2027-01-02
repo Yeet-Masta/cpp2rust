@@ -2238,13 +2238,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -2256,13 +2283,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -14158,9 +14193,7 @@ pub fn throwing___throw_bad_array_new_length_133() {
     );
 }
 pub fn checked_array_size_11(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
-        as usize)
-    {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_133()
         };
@@ -14313,6 +14346,41 @@ pub fn char_traits_lt_9(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> b
     }
     panic!("ub: non-void function does not return a value")
 }
+pub fn check_memory_of_vector_135(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i64>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_132()
+        };
+    }
+}
+pub fn check_memory_of_vector_136(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(24usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_132()
+        };
+    }
+}
+pub fn check_memory_of_vector_137(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_132()
+        };
+    }
+}
+pub fn check_memory_of_vector_138(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(24usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_132()
+        };
+    }
+}
+pub fn check_memory_of_vector_139(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(24usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_132()
+        };
+    }
+}
 pub fn throwing_vector_construct_113(
     __return: Ptr< CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture> >,
     mut n: usize,
@@ -14326,6 +14394,7 @@ pub fn throwing_vector_construct_113(
             ))
         };
     }
+    ({ check_memory_of_vector_136(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -14344,6 +14413,7 @@ pub fn throwing_vector_construct_114(
             ))
         };
     }
+    ({ check_memory_of_vector_135(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -14362,6 +14432,7 @@ pub fn throwing_vector_construct_115(
             ))
         };
     }
+    ({ check_memory_of_vector_137(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -14386,6 +14457,7 @@ pub fn throwing_vector_construct_116(
             ))
         };
     }
+    ({ check_memory_of_vector_138(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -14412,6 +14484,7 @@ pub fn throwing_vector_construct_118(
             ))
         };
     }
+    ({ check_memory_of_vector_139(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -14429,6 +14502,7 @@ pub fn throwing_vector_resize_82(
             ))
         };
     }
+    ({ check_memory_of_vector_135(n) });
     CxxVector::resize_value(((self_).clone()).bind_lvalue(), n, value.read());
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>

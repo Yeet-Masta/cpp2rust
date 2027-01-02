@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -54,7 +56,7 @@ static mut __static_tmp_0: std::cell::LazyCell<Box<Self_>> = std::cell::LazyCell
         __v
     }
 });
-pub static mut ext_0: std::cell::LazyCell<*const Self_> = std::cell::LazyCell::new(|| unsafe {
+pub static mut ext_1: std::cell::LazyCell<*const Self_> = std::cell::LazyCell::new(|| unsafe {
     &mut **std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_0)
 });
 static mut __static_tmp_1: std::cell::LazyCell<Box<Self_>> = std::cell::LazyCell::new(|| unsafe {
@@ -64,7 +66,7 @@ static mut __static_tmp_1: std::cell::LazyCell<Box<Self_>> = std::cell::LazyCell
         __v
     }
 });
-pub static mut h_1: std::cell::LazyCell<Holder> = std::cell::LazyCell::new(|| unsafe {
+pub static mut h_2: std::cell::LazyCell<Holder> = std::cell::LazyCell::new(|| unsafe {
     Holder {
         r: &mut **std::cell::LazyCell::force_mut(&mut *&raw mut __static_tmp_1),
     }
@@ -78,22 +80,22 @@ pub struct Loop {
     pub next: *mut Loop,
     pub v: i32,
 }
-pub static mut a_3: std::cell::LazyCell<Loop> = std::cell::LazyCell::new(|| unsafe {
+pub static mut a_4: std::cell::LazyCell<Loop> = std::cell::LazyCell::new(|| unsafe {
     Loop {
-        next: (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut b_2)) as *mut Loop),
+        next: (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut b_3)) as *mut Loop),
         v: 1,
     }
 });
-pub static mut b_2: std::cell::LazyCell<Loop> =
+pub static mut b_3: std::cell::LazyCell<Loop> =
     std::cell::LazyCell::new(|| unsafe { unsafe { <Loop>::zero_init() } });
-unsafe fn __init_b_2() {
+unsafe fn __init_b_3() {
     {
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut b_2)))).next)
-            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut a_3)) as *mut Loop);
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut b_2)))).v).write(2);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut b_3)))).next)
+            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut a_4)) as *mut Loop);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut b_3)))).v).write(2);
     };
 }
-pub static mut self_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+pub static mut self_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     ((::std::mem::size_of::<i32>() as usize).wrapping_add(1_usize)) as i32
 });
 #[repr(C)]
@@ -104,19 +106,19 @@ pub static mut self_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub struct SI {
     pub me: *mut SI,
 }
-pub static mut si_5: std::cell::LazyCell<SI> =
+pub static mut si_6: std::cell::LazyCell<SI> =
     std::cell::LazyCell::new(|| unsafe { unsafe { <SI>::zero_init() } });
-unsafe fn __init_si_5() {
+unsafe fn __init_si_6() {
     {
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)))).me)
-            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)) as *mut SI);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_6)))).me)
+            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_6)) as *mut SI);
     };
 }
-pub static mut vp_6: std::cell::LazyCell<*mut ::libc::c_void> =
+pub static mut vp_7: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { unsafe { <*mut ::libc::c_void>::zero_init() } });
-unsafe fn __init_vp_6() {
-    (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut vp_6))).write(
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut vp_6))
+unsafe fn __init_vp_7() {
+    (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut vp_7))).write(
+        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut vp_7))
             as *mut *mut ::libc::c_void) as *mut ::libc::c_void,
     );
 }
@@ -130,22 +132,22 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d %d %d %d %d\n".as_ptr() as *const libc::c_char,
         Self_::get(LvalueRef::bind(
-            &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut ext_0))),
+            &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut ext_1))),
         )),
         Self_::get(LvalueRef::bind(
-            &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut h_1)).r),
+            &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut h_2)).r),
         )),
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut a_3)).next).v,
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut b_2)).next).v,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut self_4),
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)).me)
-            == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_5)) as *mut SI))
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut a_4)).next).v,
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut b_3)).next).v,
+        *std::cell::LazyCell::force_mut(&mut *&raw mut self_5),
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut si_6)).me)
+            == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut si_6)) as *mut SI))
             as i32,
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut vp_6))
-            == ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut vp_6))
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut vp_7))
+            == ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut vp_7))
                 as *mut *mut ::libc::c_void) as *mut ::libc::c_void)) as i32,
     );
     libc::printf(
@@ -154,30 +156,33 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_7)).me)
-            == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_7)) as *mut SI))
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_8)).me)
+            == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_8)) as *mut SI))
             as i32,
     );
     return 0;
 }
-static mut lsi_7: std::cell::LazyCell<SI> =
+static mut lsi_8: std::cell::LazyCell<SI> =
     std::cell::LazyCell::new(|| unsafe { unsafe { <SI>::zero_init() } });
-unsafe fn __init_lsi_7() {
+unsafe fn __init_lsi_8() {
     {
-        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_7)))).me)
-            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_7)) as *mut SI);
+        (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_8)))).me)
+            .write(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lsi_8)) as *mut SI);
     };
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    __init_b_2();
-    __init_si_5();
-    __init_vp_6();
-    __init_lsi_7();
-    std::cell::LazyCell::force(&*&raw const ext_0);
-    std::cell::LazyCell::force(&*&raw const h_1);
-    std::cell::LazyCell::force(&*&raw const a_3);
-    std::cell::LazyCell::force(&*&raw const b_2);
-    std::cell::LazyCell::force(&*&raw const self_4);
-    std::cell::LazyCell::force(&*&raw const si_5);
-    std::cell::LazyCell::force(&*&raw const vp_6);
+    __init_b_3();
+    __init_si_6();
+    __init_vp_7();
+    __init_lsi_8();
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const ext_1);
+    std::cell::LazyCell::force(&*&raw const h_2);
+    std::cell::LazyCell::force(&*&raw const a_4);
+    std::cell::LazyCell::force(&*&raw const b_3);
+    std::cell::LazyCell::force(&*&raw const self_5);
+    std::cell::LazyCell::force(&*&raw const si_6);
+    std::cell::LazyCell::force(&*&raw const vp_7);
 }

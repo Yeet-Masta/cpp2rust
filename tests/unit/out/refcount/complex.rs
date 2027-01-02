@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn __cpp2rust_multiply_0(re: LvalueRef<f32>, im: LvalueRef<f32>, mut c: f32, mut d: f32) {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn __cpp2rust_multiply_1(re: LvalueRef<f32>, im: LvalueRef<f32>, mut c: f32, mut d: f32) {
     let re = re.as_pointer();
     let im = im.as_pointer();
     let mut result: ::libcc2rs::Complex<f32> =
@@ -14,7 +18,7 @@ pub fn __cpp2rust_multiply_0(re: LvalueRef<f32>, im: LvalueRef<f32>, mut c: f32,
     re.write((result).re);
     im.write((result).im);
 }
-pub fn __cpp2rust_multiply_1(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64, mut d: f64) {
+pub fn __cpp2rust_multiply_2(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64, mut d: f64) {
     let re = re.as_pointer();
     let im = im.as_pointer();
     let mut result: ::libcc2rs::Complex<f64> =
@@ -22,7 +26,7 @@ pub fn __cpp2rust_multiply_1(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64,
     re.write((result).re);
     im.write((result).im);
 }
-pub fn __cpp2rust_divide_2(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64, mut d: f64) {
+pub fn __cpp2rust_divide_3(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64, mut d: f64) {
     let re = re.as_pointer();
     let im = im.as_pointer();
     let mut result: ::libcc2rs::Complex<f64> =
@@ -63,7 +67,7 @@ impl std_complex_float_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            __cpp2rust_multiply_0(
+            __cpp2rust_multiply_1(
                 LvalueRef::bind(field_ptr!(this, re_)),
                 LvalueRef::bind(field_ptr!(this, im_)),
                 { std_complex_float_::real_4(LvalueRef::bind((other).clone())) },
@@ -154,7 +158,7 @@ impl std_complex_double_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            __cpp2rust_multiply_1(
+            __cpp2rust_multiply_2(
                 LvalueRef::bind(field_ptr!(this, re_)),
                 LvalueRef::bind(field_ptr!(this, im_)),
                 { std_complex_double_::real_4(LvalueRef::bind((other).clone())) },
@@ -170,7 +174,7 @@ impl std_complex_double_ {
         let this = this.as_pointer();
         let other = other.const_cast();
         {
-            __cpp2rust_divide_2(
+            __cpp2rust_divide_3(
                 LvalueRef::bind(field_ptr!(this, re_)),
                 LvalueRef::bind(field_ptr!(this, im_)),
                 { std_complex_double_::real_4(LvalueRef::bind((other).clone())) },
@@ -180,7 +184,7 @@ impl std_complex_double_ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_add_3(
+pub fn operator_add_4(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<f64>>,
 ) -> std_complex_double_ {
@@ -193,7 +197,7 @@ pub fn operator_add_3(
     );
     return *result.borrow();
 }
-pub fn operator_add_4(
+pub fn operator_add_5(
     a: LvalueRef<Const<f64>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
@@ -213,7 +217,7 @@ pub fn operator_add_4(
     );
     return *result.borrow();
 }
-pub fn operator_mul_5(
+pub fn operator_mul_6(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
@@ -226,7 +230,7 @@ pub fn operator_mul_5(
     );
     return *result.borrow();
 }
-pub fn operator_div_6(
+pub fn operator_div_7(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
@@ -239,7 +243,7 @@ pub fn operator_div_6(
     );
     return *result.borrow();
 }
-pub fn operator_eq_7(
+pub fn operator_eq_8(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> bool {
@@ -251,15 +255,15 @@ pub fn operator_eq_7(
         { std_complex_double_::imag_5(LvalueRef::bind((b).clone())) }
     });
 }
-pub fn operator_ne_8(
+pub fn operator_ne_9(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return !({ operator_eq_7(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+    return !({ operator_eq_8(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
 }
-pub fn operator_shl_9(
+pub fn operator_shl_10(
     os: LvalueRef<Stream>,
     value: LvalueRef<Const<std_complex_double_>>,
 ) -> LvalueRef<Stream> {
@@ -342,21 +346,21 @@ pub fn operator_shl_9(
         (os).clone()
     });
 }
-pub fn __cpp2rust_abs_10(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub fn __cpp2rust_abs_11(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.const_cast();
     return libcc2rs::c_cabs(::libcc2rs::Complex::new(
         { std_complex_double_::real_4(LvalueRef::bind((value).clone())) },
         { std_complex_double_::imag_5(LvalueRef::bind((value).clone())) },
     ));
 }
-pub fn __cpp2rust_arg_11(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub fn __cpp2rust_arg_12(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.const_cast();
     return libcc2rs::c_carg(::libcc2rs::Complex::new(
         { std_complex_double_::real_4(LvalueRef::bind((value).clone())) },
         { std_complex_double_::imag_5(LvalueRef::bind((value).clone())) },
     ));
 }
-pub fn __cpp2rust_exp_12(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub fn __cpp2rust_exp_13(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.const_cast();
     let result: Value<::libcc2rs::Complex<f64>> =
         Rc::new(RefCell::new(libcc2rs::c_cexp(::libcc2rs::Complex::new(
@@ -374,11 +378,11 @@ pub fn __cpp2rust_exp_12(value: LvalueRef<Const<std_complex_double_>>) -> std_co
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn exp_13(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub fn exp_14(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.const_cast();
-    return { __cpp2rust_exp_12(LvalueRef::bind((value).clone())) };
+    return { __cpp2rust_exp_13(LvalueRef::bind((value).clone())) };
 }
-pub fn __cpp2rust_sqrt_14(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub fn __cpp2rust_sqrt_15(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.const_cast();
     let result: Value<::libcc2rs::Complex<f64>> =
         Rc::new(RefCell::new(libcc2rs::c_csqrt(::libcc2rs::Complex::new(
@@ -396,25 +400,25 @@ pub fn __cpp2rust_sqrt_14(value: LvalueRef<Const<std_complex_double_>>) -> std_c
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn sqrt_15(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub fn sqrt_16(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.const_cast();
-    return { __cpp2rust_sqrt_14(LvalueRef::bind((value).clone())) };
+    return { __cpp2rust_sqrt_15(LvalueRef::bind((value).clone())) };
 }
-pub fn abs_16(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub fn abs_17(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.const_cast();
-    return { __cpp2rust_abs_10(LvalueRef::bind((value).clone())) };
+    return { __cpp2rust_abs_11(LvalueRef::bind((value).clone())) };
 }
-pub fn arg_17(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub fn arg_18(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.const_cast();
-    return { __cpp2rust_arg_11(LvalueRef::bind((value).clone())) };
+    return { __cpp2rust_arg_12(LvalueRef::bind((value).clone())) };
 }
-pub fn norm_18(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub fn norm_19(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.const_cast();
     let mut re: f64 = { std_complex_double_::real_4(LvalueRef::bind((value).clone())) };
     let mut im: f64 = { std_complex_double_::imag_5(LvalueRef::bind((value).clone())) };
     return (re * re) + (im * im);
 }
-pub fn conj_19(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub fn conj_20(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.const_cast();
     return {
         temporary!(__tmp_12: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -439,7 +443,7 @@ pub fn conj_19(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_doub
         }
     };
 }
-pub fn polar_20(rho: LvalueRef<Const<f64>>, theta: LvalueRef<Const<f64>>) -> std_complex_double_ {
+pub fn polar_21(rho: LvalueRef<Const<f64>>, theta: LvalueRef<Const<f64>>) -> std_complex_double_ {
     let rho = rho.const_cast();
     let theta = theta.const_cast();
     return {
@@ -461,7 +465,7 @@ pub fn polar_20(rho: LvalueRef<Const<f64>>, theta: LvalueRef<Const<f64>>) -> std
         }
     };
 }
-pub fn __cpp2rust_power_21(x: std_complex_double_, mut n: u32) -> std_complex_double_ {
+pub fn __cpp2rust_power_22(x: std_complex_double_, mut n: u32) -> std_complex_double_ {
     let x: Value<std_complex_double_> = Rc::new(RefCell::new(x));
     object!(result, std_complex_double_, |result| {
         temporary!(__tmp_16: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -494,7 +498,7 @@ pub fn __cpp2rust_power_21(x: std_complex_double_, mut n: u32) -> std_complex_do
     }
     return *result.borrow();
 }
-pub fn pow_22(x: LvalueRef<Const<std_complex_double_>>, mut n: i32) -> std_complex_double_ {
+pub fn pow_23(x: LvalueRef<Const<std_complex_double_>>, mut n: i32) -> std_complex_double_ {
     let x = x.const_cast();
     return {
         temporary!(__tmp_19: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -513,20 +517,20 @@ pub fn pow_22(x: LvalueRef<Const<std_complex_double_>>, mut n: i32) -> std_compl
                 );
                 temporary!(
                     __tmp_21 = Rc::new(RefCell::new({
-                        __cpp2rust_power_21(x.read(), (n as u32).wrapping_neg())
+                        __cpp2rust_power_22(x.read(), (n as u32).wrapping_neg())
                     }))
                 );
-                operator_div_6(
+                operator_div_7(
                     LvalueRef::bind(__tmp_18.as_pointer()),
                     LvalueRef::bind(__tmp_21.as_pointer()),
                 )
             }
         } else {
-            { __cpp2rust_power_21(x.read(), n as u32) }
+            { __cpp2rust_power_22(x.read(), n as u32) }
         }
     };
 }
-pub fn operator_literal_i_23(mut value: u64) -> std_complex_double_ {
+pub fn operator_literal_i_24(mut value: u64) -> std_complex_double_ {
     return {
         temporary!(__tmp_22: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_23: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -571,14 +575,14 @@ fn main_0() -> i32 {
         {
             temporary!(
                 __tmp_28 = Rc::new(RefCell::new({
-                    operator_mul_5(
+                    operator_mul_6(
                         LvalueRef::bind(a.as_pointer()),
                         LvalueRef::bind(b.as_pointer()),
                     )
                 }))
             );
             temporary!(__tmp_29 = Rc::new(RefCell::new(2_f64)));
-            operator_add_3(
+            operator_add_4(
                 LvalueRef::bind(__tmp_28.as_pointer()),
                 LvalueRef::bind(__tmp_29.as_pointer()),
             )
@@ -604,9 +608,9 @@ fn main_0() -> i32 {
     );
     printf!(
         b"%g %g %g\n",
-        { abs_16(LvalueRef::bind(a.as_pointer()),) },
-        { arg_17(LvalueRef::bind(a.as_pointer()),) },
-        { norm_18(LvalueRef::bind(a.as_pointer()),) }
+        { abs_17(LvalueRef::bind(a.as_pointer()),) },
+        { arg_18(LvalueRef::bind(a.as_pointer()),) },
+        { norm_19(LvalueRef::bind(a.as_pointer()),) }
     );
     let e: Value<std_complex_double_> = Rc::new(RefCell::new({
         temporary!(__tmp_31: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -621,7 +625,7 @@ fn main_0() -> i32 {
                     LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(1_f64))))
                 )
             );
-            exp_13(LvalueRef::bind(__tmp_30.as_pointer()))
+            exp_14(LvalueRef::bind(__tmp_30.as_pointer()))
         }
     }));
     printf!(
@@ -635,7 +639,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_33 = Rc::new(RefCell::new(2_f64)));
             temporary!(__tmp_34 = Rc::new(RefCell::new(0.5_f64)));
-            polar_20(
+            polar_21(
                 LvalueRef::bind(__tmp_33.as_pointer()),
                 LvalueRef::bind(__tmp_34.as_pointer()),
             )
@@ -650,7 +654,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_37: Value<std_complex_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (({
             let _os: Ptr<Stream> = match (({
-                operator_shl_9(
+                operator_shl_10(
                     LvalueRef::bind(libcc2rs::cout()),
                     LvalueRef::bind(a.as_pointer()),
                 )
@@ -663,9 +667,9 @@ fn main_0() -> i32 {
                 }
             };
             temporary!(
-                __tmp_37 = Rc::new(RefCell::new({ conj_19(LvalueRef::bind(b.as_pointer()),) }))
+                __tmp_37 = Rc::new(RefCell::new({ conj_20(LvalueRef::bind(b.as_pointer()),) }))
             );
-            operator_shl_9(LvalueRef::bind(_os), LvalueRef::bind(__tmp_37.as_pointer()))
+            operator_shl_10(LvalueRef::bind(_os), LvalueRef::bind(__tmp_37.as_pointer()))
         })
         .as_pointer(),)
         {
@@ -677,13 +681,13 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         ({
-            operator_eq_7(
+            operator_eq_8(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
         }) as i32,
         ({
-            operator_ne_8(
+            operator_ne_9(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
@@ -727,8 +731,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_44: Value<std_complex_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_43 = Rc::new(RefCell::new(3_f64)));
-            temporary!(__tmp_44 = Rc::new(RefCell::new({ operator_literal_i_23(4_u64,) })));
-            operator_add_4(
+            temporary!(__tmp_44 = Rc::new(RefCell::new({ operator_literal_i_24(4_u64,) })));
+            operator_add_5(
                 LvalueRef::bind(__tmp_43.as_pointer()),
                 LvalueRef::bind(__tmp_44.as_pointer()),
             )
@@ -736,9 +740,9 @@ fn main_0() -> i32 {
     }));
     {
         temporary!(__tmp_45: Value<std_complex_double_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(b"%g %g\n", { abs_16(LvalueRef::bind(l.as_pointer()),) }, {
+        printf!(b"%g %g\n", { abs_17(LvalueRef::bind(l.as_pointer()),) }, {
             std_complex_double_::real_4(LvalueRef::bind(temporary!(
-                __tmp_45 = Rc::new(RefCell::new({ sqrt_15(LvalueRef::bind(l.as_pointer()),) }))
+                __tmp_45 = Rc::new(RefCell::new({ sqrt_16(LvalueRef::bind(l.as_pointer()),) }))
             )))
         })
     };
@@ -750,11 +754,26 @@ fn main_0() -> i32 {
         printf!(b"%g\n", {
             std_complex_double_::real_4(LvalueRef::bind(temporary!(
                 __tmp_46 = Rc::new(RefCell::new({
-                    pow_22(LvalueRef::bind(a.as_pointer()), 2)
+                    pow_23(LvalueRef::bind(a.as_pointer()), 2)
                 }))
             )))
         })
     };
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

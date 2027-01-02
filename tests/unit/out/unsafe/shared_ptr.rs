@@ -7,87 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Memberwise, MoveAssignable)]
-#[memberwise(copy_assign)]
-pub struct std_exception {
-    pub __vptr: VPtr<std_exception_VTable>,
-}
-pub struct std_exception_VTable {
-    pub __type: TypeInfo,
-    pub __cast: unsafe fn(*mut std_exception, ::std::any::TypeId) -> *mut (),
-    pub __delete: unsafe fn(*mut std_exception),
-    pub __destroy: unsafe fn(*mut std_exception),
-    pub what: unsafe fn(LvalueRef<Const<std_exception>>) -> *const libc::c_char,
-}
-impl std_exception {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_exception>(c"St9exception"),
-        __cast: |__this, __type| unsafe {
-            let __p = __this;
-            if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            ::core::ptr::null_mut()
-        },
-        __delete: |__this| unsafe {
-            let __p = __this;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
-            ::std::mem::drop(Box::from_raw(__p));
-        },
-        __destroy: |__this| unsafe {
-            let __p = __this;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| unsafe {
-            std_exception::what(LvalueRef::bind(__this.as_ptr() as *const std_exception))
-        },
-    };
-    pub unsafe fn what_virtual(this: LvalueRef<Const<std_exception>>) -> *const libc::c_char {
-        let __f = (*(this.as_ptr() as *const std_exception)).__vptr.get().what;
-        __f(this)
-    }
-}
-impl std_exception {
-    unsafe fn delete_virtual(__p: *mut std_exception) {
-        let __p = __p as *mut std_exception;
-        let __f = (*__p).__vptr.get().__delete;
-        __f(__p);
-    }
-}
-impl std_exception {
-    unsafe fn destroy_virtual(this: LvalueRef<std_exception>) {
-        let __p = this.as_ptr() as *mut std_exception;
-        let __p = __p as *mut std_exception;
-        let __f = (*__p).__vptr.get().__destroy;
-        __f(__p);
-    }
-}
-impl std_exception {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_exception>>) {
-        let _a0 = _a0.as_ptr() as *const std_exception;
-        (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_exception;
-        return c"std::exception".as_ptr();
-    }
-}
-impl Destructible for std_exception {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut std_exception;
-        (&raw mut (*this).__vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    unsafe fn delete_object(this: *mut Self) {
-        Self::delete_virtual(this)
-    }
-}
 pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
     std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
@@ -279,31 +198,6 @@ impl std_shared_ptr_Node_ {
         std_shared_ptr_Node_::__share_this_43_struct_Node(LvalueRef::bind(this), p);
     }
 }
-impl std_shared_ptr_Node_ {
-    pub unsafe fn constructor_13_2(this: *mut Self, other: LvalueRef<Const<std_weak_ptr_Node_>>) {
-        let other = other.as_ptr() as *const std_weak_ptr_Node_;
-        (&raw mut (*this).pointer_).write((*other).pointer_);
-        (&raw mut (*this).block_).write((*other).block_);
-        if std_weak_ptr_Node_::expired(LvalueRef::bind(&raw const (*other))) {
-            ::libcc2rs::throw_unsafe(
-                {
-                    let __p: *mut std_bad_weak_ptr =
-                        Box::leak(Box::new(<std_bad_weak_ptr>::zero_init()));
-                    std_bad_weak_ptr::constructor_1(__p);
-                    __p
-                },
-                "bad_weak_ptr",
-                [
-                    ("St12bad_weak_ptr", |__p| Box::new(__p)),
-                    ("St9exception", |__p| {
-                        Box::new(base_ptr!(__p, __base) as *mut std_exception)
-                    }),
-                ],
-            );
-        }
-        std___control_block::acquire((*this).block_);
-    }
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -355,7 +249,7 @@ impl std_shared_ptr_Node_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -597,7 +491,7 @@ impl std_shared_ptr_A_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -792,7 +686,7 @@ impl std_shared_ptr_Base_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     unsafe fn __new_block_39_struct_Der(
@@ -1062,7 +956,7 @@ impl std_weak_ptr_Node_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     pub unsafe fn expired(this: LvalueRef<Const<Self>>) -> bool {
@@ -1071,11 +965,19 @@ impl std_weak_ptr_Node_ {
     }
     pub unsafe fn lock(this: LvalueRef<Const<Self>>, __return: *mut std_shared_ptr_Node_) {
         let this = this.as_ptr() as *const std_weak_ptr_Node_;
-        if std_weak_ptr_Node_::expired(LvalueRef::bind(this)) {
-            (__return).write(<std_shared_ptr_Node_>::default());
-        } else {
-            std_shared_ptr_Node_::constructor_13_2(__return, LvalueRef::bind(&(*this)));
-        };
+        let result: *mut std_shared_ptr_Node_ = __return as *mut std_shared_ptr_Node_;
+        __return.write(<std_shared_ptr_Node_>::default());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
+        if std___control_block::acquire_used((*this).block_) {
+            (*result).pointer_ = (*this).pointer_;
+            (*result).block_ = (*this).block_;
+        }
+        _returned_result.release();
         return;
     }
     pub unsafe fn operator_assign_10_struct_Node_void(
@@ -1138,88 +1040,6 @@ impl Default for std_weak_ptr_Node_ {
                 block_: std::ptr::null_mut(),
             }
         }
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-pub struct std_bad_weak_ptr {
-    pub __base: std_exception,
-}
-impl std_bad_weak_ptr {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_bad_weak_ptr>(c"St12bad_weak_ptr"),
-        __cast: |__this, __type| unsafe {
-            let __p = derived_ptr!(__this, std_bad_weak_ptr, __base) as *mut std_bad_weak_ptr;
-            if __type == ::std::any::TypeId::of::<()>() {
-                return __p.cast();
-            }
-            if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
-                return __p.cast();
-            }
-            ::core::ptr::null_mut()
-        },
-        __delete: |__this| unsafe {
-            let __p = derived_ptr!(__this, std_bad_weak_ptr, __base) as *mut std_bad_weak_ptr;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
-            ::std::mem::drop(Box::from_raw(__p));
-        },
-        __destroy: |__this| unsafe {
-            let __p = derived_ptr!(__this, std_bad_weak_ptr, __base) as *mut std_bad_weak_ptr;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| unsafe {
-            std_bad_weak_ptr::what(LvalueRef::bind(derived_ptr!(
-                __this.as_ptr() as *const std_exception,
-                std_bad_weak_ptr,
-                __base
-            ) as *const std_bad_weak_ptr))
-        },
-    };
-    pub unsafe fn what_virtual(this: LvalueRef<Const<std_bad_weak_ptr>>) -> *const libc::c_char {
-        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
-            this.as_ptr() as *const std_bad_weak_ptr,
-            __base
-        ) as *const std_exception))
-    }
-}
-impl std_bad_weak_ptr {
-    unsafe fn delete_virtual(__p: *mut std_bad_weak_ptr) {
-        let __p = base_ptr!(__p, __base) as *mut std_exception;
-        let __f = (*__p).__vptr.get().__delete;
-        __f(__p);
-    }
-}
-impl std_bad_weak_ptr {
-    unsafe fn destroy_virtual(this: LvalueRef<std_bad_weak_ptr>) {
-        let __p = this.as_ptr() as *mut std_bad_weak_ptr;
-        let __p = base_ptr!(__p, __base) as *mut std_exception;
-        let __f = (*__p).__vptr.get().__destroy;
-        __f(__p);
-    }
-}
-impl std_bad_weak_ptr {
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_bad_weak_ptr;
-        return c"bad_weak_ptr".as_ptr();
-    }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_bad_weak_ptr>>) {
-        let _a0 = _a0.as_ptr() as *const std_bad_weak_ptr;
-        std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
-        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
-    }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_bad_weak_ptr>) {
-        let _a0 = _a0.as_ptr() as *mut std_bad_weak_ptr;
-        std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
-        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
-    }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        std_exception::constructor_1(&raw mut (*this).__base);
-        (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
     }
 }
 #[repr(C)]
@@ -1310,13 +1130,37 @@ impl std___control_block {
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) + (1_i64);
+            {
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub unsafe fn acquire_used(mut block: *mut std___control_block) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let mut uses: i64 = ::libcc2rs::atomic_load_unsafe(&mut (*block).uses as *mut i64);
+        'loop_: while (uses) != (0_i64) {
+            if ::libcc2rs::atomic_compare_exchange_unsafe(
+                &mut (*block).uses as *mut i64,
+                &mut uses as *mut i64,
+                (uses) + (1_i64),
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) - (1_i64);
-            if ((*block).uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -1324,13 +1168,21 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
+            {
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
-            if ((*block).weak_uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 {
                     let __p = block;
                     if !__p.is_null() {
@@ -1860,7 +1712,6 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
         (&raw mut (*this).deleter_).write((*_a0).deleter_);
     }
 }
-impl std_shared_ptr_Node_ {}
 impl std_shared_ptr_Node_ {}
 impl std_shared_ptr_A_ {}
 impl std_shared_ptr_A_ {}

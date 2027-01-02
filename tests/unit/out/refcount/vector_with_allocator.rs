@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn end_0(arr_: Ptr<u32>) -> Ptr<u32> {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn end_1(arr_: Ptr<u32>) -> Ptr<u32> {
     return arr_.offset((3_u64) as isize);
 }
 #[derive(TypeTraits)]
@@ -41,10 +45,10 @@ impl TestAllocator_double_ {
         p.delete();
     }
 }
-pub fn copy_1(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
+pub fn copy_2(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
     let copy_vector = copy_vector.as_pointer();
 }
-pub fn fn_2(
+pub fn fn_3(
     v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
@@ -183,7 +187,7 @@ fn main_0() -> i32 {
                     ((v2.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            copy_1(ParameterObject::bind(__tmp_2.as_pointer()))
+            copy_2(ParameterObject::bind(__tmp_2.as_pointer()))
         }
     };
     assert!({ (*v2.borrow()).size() == 3_usize });
@@ -315,7 +319,7 @@ fn main_0() -> i32 {
                     ((v8.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            fn_2(
+            fn_3(
                 LvalueRef::bind(v7.as_pointer()),
                 ParameterObject::bind(__tmp_3.as_pointer()),
             )
@@ -365,7 +369,7 @@ fn main_0() -> i32 {
     object!(mut v12, CxxVector<u32>, |v12| CxxVector::construct_range(
         v12,
         ((Rc::new(RefCell::new(src1.decay()))).as_pointer()).bind_parameter_object(),
-        ((Rc::new(RefCell::new({ end_0(src1.decay(),) }))).as_pointer()).bind_parameter_object(),
+        ((Rc::new(RefCell::new({ end_1(src1.decay(),) }))).as_pointer()).bind_parameter_object(),
         ()
     ));
     assert!((v12).size() == 3_usize);
@@ -512,4 +516,19 @@ impl Constructor<(RvalueRef<Self>,)> for TestAllocator_double_ {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

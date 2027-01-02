@@ -1192,7 +1192,11 @@ pub fn operator_literal_ms_52(mut n: u64) -> std_chrono_duration_long__std_ratio
         }
     };
 }
-pub fn sleep_for_53(time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>) {
+thread_local!(
+    pub static in_place_index_53: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn sleep_for_54(time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>) {
     let time = time.const_cast();
     if {
         temporary!(__tmp_41: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1275,7 +1279,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_44: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_44 = Rc::new(RefCell::new({ operator_literal_ms_52(1_u64,) })));
-            sleep_for_53(LvalueRef::bind(__tmp_44.as_pointer()))
+            sleep_for_54(LvalueRef::bind(__tmp_44.as_pointer()))
         }
     };
     let dt: Value<std_chrono_duration_long__std_ratio_1__1000000000__> = Rc::new(RefCell::new({
@@ -1339,6 +1343,19 @@ fn main_0() -> i32 {
     };
     0
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = num_0.with(|_| ());
     let _ = den_2.with(|_| ());
@@ -1367,4 +1384,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = __is_ratio_v_28.with(|_| ());
     let _ = is_steady_47.with(|_| ());
     let _ = is_steady_48.with(|_| ());
+    let _ = in_place_index_53.with(|_| ());
 }

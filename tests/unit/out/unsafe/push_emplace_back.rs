@@ -103,7 +103,9 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub unsafe fn __cpp2rust_new_node_0(
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<Pair>>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -120,14 +122,14 @@ pub unsafe fn __cpp2rust_new_node_0(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_1(allocator: LvalueRef<Const<CxxAllocator<Pair>>>) -> *mut Pair {
+pub unsafe fn __cpp2rust_new_node_2(allocator: LvalueRef<Const<CxxAllocator<Pair>>>) -> *mut Pair {
     let allocator = allocator.as_ptr() as *const CxxAllocator<Pair>;
     {
         return Box::leak(Box::<Pair>::new(<Pair>::default())) as *mut Pair;
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_2(
+pub unsafe fn __cpp2rust_new_node_3(
     allocator: LvalueRef<Const<CxxAllocator<Pair>>>,
     args: LvalueRef<Pair>,
 ) -> *mut Pair {
@@ -138,7 +140,7 @@ pub unsafe fn __cpp2rust_new_node_2(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_3(
+pub unsafe fn __cpp2rust_new_node_4(
     allocator: LvalueRef<Const<CxxAllocator<Owner>>>,
     args: RvalueRef<Owner>,
 ) -> *mut Owner {
@@ -153,7 +155,7 @@ pub unsafe fn __cpp2rust_new_node_3(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_4(
+pub unsafe fn __cpp2rust_new_node_5(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: RvalueRef<i32>,
 ) -> *mut i32 {
@@ -164,7 +166,7 @@ pub unsafe fn __cpp2rust_new_node_4(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_5(
+pub unsafe fn __cpp2rust_new_element_6(
     allocator: LvalueRef<Const<CxxAllocator<Pair>>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -176,7 +178,7 @@ pub unsafe fn __cpp2rust_new_element_5(
         return {
             let _args_1: *mut i32 = args_1;
             let _args_2: *mut i32 = args_2;
-            __cpp2rust_new_node_0(
+            __cpp2rust_new_node_1(
                 LvalueRef::bind(allocator),
                 RvalueRef::bind(_args_1),
                 RvalueRef::bind(_args_2),
@@ -185,49 +187,49 @@ pub unsafe fn __cpp2rust_new_element_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_6(
+pub unsafe fn __cpp2rust_new_element_7(
     allocator: LvalueRef<Const<CxxAllocator<Pair>>>,
 ) -> *mut Pair {
     let allocator = allocator.as_ptr() as *const CxxAllocator<Pair>;
     {
-        return __cpp2rust_new_node_1(LvalueRef::bind(allocator));
+        return __cpp2rust_new_node_2(LvalueRef::bind(allocator));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_7(
+pub unsafe fn __cpp2rust_new_element_8(
     allocator: LvalueRef<Const<CxxAllocator<Pair>>>,
     args: LvalueRef<Pair>,
 ) -> *mut Pair {
     let allocator = allocator.as_ptr() as *const CxxAllocator<Pair>;
     let args = args.as_ptr() as *mut Pair;
     {
-        return __cpp2rust_new_node_2(LvalueRef::bind(allocator), LvalueRef::bind(args));
+        return __cpp2rust_new_node_3(LvalueRef::bind(allocator), LvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_8(
+pub unsafe fn __cpp2rust_new_element_9(
     allocator: LvalueRef<Const<CxxAllocator<Owner>>>,
     args: RvalueRef<Owner>,
 ) -> *mut Owner {
     let allocator = allocator.as_ptr() as *const CxxAllocator<Owner>;
     let args = args.as_ptr() as *mut Owner;
     {
-        return __cpp2rust_new_node_3(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_4(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_element_9(
+pub unsafe fn __cpp2rust_new_element_10(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: RvalueRef<i32>,
 ) -> *mut i32 {
     let allocator = allocator.as_ptr() as *const CxxAllocator<i32>;
     let args = args.as_ptr() as *mut i32;
     {
-        return __cpp2rust_new_node_4(LvalueRef::bind(allocator), RvalueRef::bind(args));
+        return __cpp2rust_new_node_5(LvalueRef::bind(allocator), RvalueRef::bind(args));
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_delete_10(
+pub unsafe fn __cpp2rust_delete_11(
     allocator: LvalueRef<Const<CxxAllocator<Pair>>>,
     mut object: *mut Pair,
 ) {
@@ -241,7 +243,7 @@ pub unsafe fn __cpp2rust_delete_10(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_11(
+pub unsafe fn __cpp2rust_delete_12(
     allocator: LvalueRef<Const<CxxAllocator<Owner>>>,
     mut object: *mut Owner,
 ) {
@@ -256,7 +258,7 @@ pub unsafe fn __cpp2rust_delete_11(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_12(
+pub unsafe fn __cpp2rust_delete_13(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     mut object: *mut i32,
 ) {
@@ -448,7 +450,7 @@ impl std_deque_Pair__std_allocator_Pair__ {
     }
     unsafe fn __delete(this: LvalueRef<Self>, mut value: *mut Pair) {
         let this = this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__;
-        __cpp2rust_delete_10(LvalueRef::bind(&(*this).allocator_), value);
+        __cpp2rust_delete_11(LvalueRef::bind(&(*this).allocator_), value);
     }
     unsafe fn __reserve_one(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__;
@@ -571,7 +573,7 @@ impl std_deque_Pair__std_allocator_Pair__ {
         return {
             let _args_1: *mut i32 = args_0;
             let _args_2: *mut i32 = args_1;
-            __cpp2rust_new_element_5(
+            __cpp2rust_new_element_6(
                 LvalueRef::bind(&(*this).allocator_),
                 RvalueRef::bind(_args_1),
                 RvalueRef::bind(_args_2),
@@ -580,12 +582,12 @@ impl std_deque_Pair__std_allocator_Pair__ {
     }
     unsafe fn __new_63(this: LvalueRef<Self>) -> *mut Pair {
         let this = this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__;
-        return __cpp2rust_new_element_6(LvalueRef::bind(&(*this).allocator_));
+        return __cpp2rust_new_element_7(LvalueRef::bind(&(*this).allocator_));
     }
     unsafe fn __new_63_struct_Pair_ref(this: LvalueRef<Self>, args: LvalueRef<Pair>) -> *mut Pair {
         let this = this.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__;
         let args = args.as_ptr() as *mut Pair;
-        return __cpp2rust_new_element_7(
+        return __cpp2rust_new_element_8(
             LvalueRef::bind(&(*this).allocator_),
             LvalueRef::bind(args),
         );
@@ -678,7 +680,7 @@ impl std_deque_Owner__std_allocator_Owner__ {
     }
     unsafe fn __delete(this: LvalueRef<Self>, mut value: *mut Owner) {
         let this = this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__;
-        __cpp2rust_delete_11(LvalueRef::bind(&(*this).allocator_), value);
+        __cpp2rust_delete_12(LvalueRef::bind(&(*this).allocator_), value);
     }
     unsafe fn __reserve_one(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__;
@@ -754,7 +756,7 @@ impl std_deque_Owner__std_allocator_Owner__ {
     unsafe fn __new_63_struct_Owner(this: LvalueRef<Self>, args: RvalueRef<Owner>) -> *mut Owner {
         let this = this.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__;
         let args = args.as_ptr() as *mut Owner;
-        return __cpp2rust_new_element_8(
+        return __cpp2rust_new_element_9(
             LvalueRef::bind(&(*this).allocator_),
             RvalueRef::bind(args),
         );
@@ -847,7 +849,7 @@ impl std_deque_int__std_allocator_int__ {
     }
     unsafe fn __delete(this: LvalueRef<Self>, mut value: *mut i32) {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
-        __cpp2rust_delete_12(LvalueRef::bind(&(*this).allocator_), value);
+        __cpp2rust_delete_13(LvalueRef::bind(&(*this).allocator_), value);
     }
     unsafe fn __reserve_one(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
@@ -923,7 +925,7 @@ impl std_deque_int__std_allocator_int__ {
     unsafe fn __new_63_int(this: LvalueRef<Self>, args: RvalueRef<i32>) -> *mut i32 {
         let this = this.as_ptr() as *mut std_deque_int__std_allocator_int__;
         let args = args.as_ptr() as *mut i32;
-        return __cpp2rust_new_element_9(
+        return __cpp2rust_new_element_10(
             LvalueRef::bind(&(*this).allocator_),
             RvalueRef::bind(args),
         );
@@ -1200,7 +1202,7 @@ impl Destructible for std_unique_ptr_FromArray__std_default_delete_FromArray__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn operator_eq_13(
+pub unsafe fn operator_eq_14(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -1209,7 +1211,7 @@ pub unsafe fn operator_eq_13(
         &raw const (*p),
     )));
 }
-pub unsafe fn make_unique_14(
+pub unsafe fn make_unique_15(
     __return: *mut std_unique_ptr_FromArray__std_default_delete_FromArray__,
     args: *const [i32; 3],
 ) {
@@ -1220,7 +1222,7 @@ pub unsafe fn make_unique_14(
     });
     return;
 }
-pub unsafe fn make_unique_15(
+pub unsafe fn make_unique_16(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -1275,7 +1277,7 @@ impl JPEGData {
         Constructor::construct(&raw mut (*this).app_data, ());
     }
 }
-pub unsafe fn push_param_16(mut dest: *mut CxxVector<CxxVector<u8>>) {
+pub unsafe fn push_param_17(mut dest: *mut CxxVector<CxxVector<u8>>) {
     {
         temporary!(__tmp_0: CxxVector<u8> = ZeroInitialization::zero_init());
         CxxVector::push_back(
@@ -1284,7 +1286,7 @@ pub unsafe fn push_param_16(mut dest: *mut CxxVector<CxxVector<u8>>) {
         )
     };
 }
-pub unsafe fn push_local_from_field_17(mut jpg: *mut JPEGData, mut cond: bool) {
+pub unsafe fn push_local_from_field_18(mut jpg: *mut JPEGData, mut cond: bool) {
     let mut head: [u8; 3] = [1_u8, 2_u8, 3_u8];
     let mut dest: *mut CxxVector<CxxVector<u8>> = std::ptr::null_mut();
     if cond {
@@ -1313,13 +1315,13 @@ pub unsafe fn push_local_from_field_17(mut jpg: *mut JPEGData, mut cond: bool) {
         )
     };
 }
-pub unsafe fn shrink_through_ptr_18(mut comps: *mut CxxVector<Chunk>) {
+pub unsafe fn shrink_through_ptr_19(mut comps: *mut CxxVector<Chunk>) {
     CxxVector::shrink_to_fit((comps).bind_lvalue());
 }
-pub unsafe fn nested_push_move_19(mut bw: *mut Writer) {
+pub unsafe fn nested_push_move_20(mut bw: *mut Writer) {
     CxxVector::push_back(((*bw).output).bind_lvalue(), (*bw).chunk);
 }
-pub unsafe fn emplace_local_from_field_20(mut jpg: *mut JPEGData, mut cond: bool) {
+pub unsafe fn emplace_local_from_field_21(mut jpg: *mut JPEGData, mut cond: bool) {
     let mut head: [u8; 3] = [1_u8, 2_u8, 3_u8];
     let mut dest: *mut CxxVector<CxxVector<u8>> = std::ptr::null_mut();
     if cond {
@@ -1335,10 +1337,10 @@ pub unsafe fn emplace_local_from_field_20(mut jpg: *mut JPEGData, mut cond: bool
         ),
     );
 }
-pub unsafe fn nested_emplace_move_21(mut bw: *mut Writer) {
+pub unsafe fn nested_emplace_move_22(mut bw: *mut Writer) {
     &mut *CxxVector::emplace_back(((*bw).output).bind_lvalue(), (*bw).chunk);
 }
-pub unsafe fn self_ref_push_22(mut comps: *mut CxxVector<Chunk>) {
+pub unsafe fn self_ref_push_23(mut comps: *mut CxxVector<Chunk>) {
     CxxVector::push_back((comps).bind_lvalue(), *(*comps).front());
 }
 #[repr(C)]
@@ -1373,7 +1375,7 @@ impl Default for Pair {
         }
     }
 }
-pub unsafe fn emplace_ctor_args_23(mut pairs: *mut CxxVector<Pair>) {
+pub unsafe fn emplace_ctor_args_24(mut pairs: *mut CxxVector<Pair>) {
     &mut *CxxVector::emplace_back((pairs).bind_lvalue(), <Pair>::default());
     &mut *CxxVector::emplace_back((pairs).bind_lvalue(), {
         let mut __v: Pair = ZeroInitialization::zero_init();
@@ -1388,7 +1390,7 @@ pub unsafe fn emplace_ctor_args_23(mut pairs: *mut CxxVector<Pair>) {
         ),
     );
 }
-pub unsafe fn emplace_reads_last_24(mut pairs: *mut CxxVector<Pair>) {
+pub unsafe fn emplace_reads_last_25(mut pairs: *mut CxxVector<Pair>) {
     let mut k: i32 = 5;
     &mut *CxxVector::emplace_back(
         (pairs).bind_lvalue(),
@@ -1398,7 +1400,7 @@ pub unsafe fn emplace_reads_last_24(mut pairs: *mut CxxVector<Pair>) {
         ),
     );
 }
-pub unsafe fn emplace_deque_25(mut queue: *mut std_deque_Pair__std_allocator_Pair__) {
+pub unsafe fn emplace_deque_26(mut queue: *mut std_deque_Pair__std_allocator_Pair__) {
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
@@ -1414,7 +1416,7 @@ pub unsafe fn emplace_deque_25(mut queue: *mut std_deque_Pair__std_allocator_Pai
     };
     std_deque_Pair__std_allocator_Pair__::emplace_back_47(LvalueRef::bind(&raw mut (*queue)));
 }
-pub unsafe fn emplace_deque_self_read_26(queue: LvalueRef<std_deque_Pair__std_allocator_Pair__>) {
+pub unsafe fn emplace_deque_self_read_27(queue: LvalueRef<std_deque_Pair__std_allocator_Pair__>) {
     let queue = queue.as_ptr() as *mut std_deque_Pair__std_allocator_Pair__;
     {
         let __object = &raw mut (*queue);
@@ -1447,7 +1449,7 @@ impl Owner {
         std_unique_ptr_int__std_default_delete_int__::construct_1(&raw mut (*this).value);
     }
 }
-pub unsafe fn emplace_deque_self_move_27(queue: LvalueRef<std_deque_Owner__std_allocator_Owner__>) {
+pub unsafe fn emplace_deque_self_move_28(queue: LvalueRef<std_deque_Owner__std_allocator_Owner__>) {
     let queue = queue.as_ptr() as *mut std_deque_Owner__std_allocator_Owner__;
     {
         let __object = &raw mut (*queue);
@@ -1460,11 +1462,11 @@ pub unsafe fn emplace_deque_self_move_27(queue: LvalueRef<std_deque_Owner__std_a
         )
     };
 }
-pub unsafe fn emplace_scalar_28(mut values: *mut CxxVector<i64>, mut x: i32) {
+pub unsafe fn emplace_scalar_29(mut values: *mut CxxVector<i64>, mut x: i32) {
     &mut *CxxVector::emplace_back((values).bind_lvalue(), 0_i64);
     &mut *CxxVector::emplace_back((values).bind_lvalue(), x as i64);
 }
-pub unsafe fn emplace_ref_through_ptr_29(mut pairs: *mut CxxVector<Pair>) {
+pub unsafe fn emplace_ref_through_ptr_30(mut pairs: *mut CxxVector<Pair>) {
     let p: *mut Pair = &mut *CxxVector::emplace_back(
         (pairs).bind_lvalue(),
         (
@@ -1480,11 +1482,11 @@ pub unsafe fn emplace_ref_through_ptr_29(mut pairs: *mut CxxVector<Pair>) {
     }))
     .second += 1;
 }
-pub unsafe fn emplace_addr_30(values: LvalueRef<CxxVector<i32>>) -> *mut i32 {
+pub unsafe fn emplace_addr_31(values: LvalueRef<CxxVector<i32>>) -> *mut i32 {
     let values = values.as_ptr() as *mut CxxVector<i32>;
     return &mut *CxxVector::emplace_back((values).bind_lvalue(), 9);
 }
-pub unsafe fn emplace_self_reads_31(
+pub unsafe fn emplace_self_reads_32(
     mut values: *mut CxxVector<i64>,
     mut pairs: *mut CxxVector<Pair>,
 ) {
@@ -1501,7 +1503,7 @@ pub unsafe fn emplace_self_reads_31(
         ),
     );
 }
-pub unsafe fn emplace_ref_self_read_32(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
+pub unsafe fn emplace_ref_self_read_33(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
     let values = values.as_ptr() as *mut CxxVector<i64>;
     return LvalueRef::bind(&mut *CxxVector::emplace_back(
         (values).bind_lvalue(),
@@ -1529,7 +1531,7 @@ impl Bytes {
         (&raw mut (*this).b).write([0_u8; 3]);
     }
 }
-pub unsafe fn emplace_from_element_33(mut v: *mut CxxVector<CxxVector<u8>>) {
+pub unsafe fn emplace_from_element_34(mut v: *mut CxxVector<CxxVector<u8>>) {
     let mut p: *mut u8 = (*(*v).element(0_usize)).data();
     &mut *CxxVector::emplace_back(
         (v).bind_lvalue(),
@@ -1548,7 +1550,7 @@ pub struct Plain {
     pub a: i32,
     pub b: [f64; 2],
 }
-pub unsafe fn emplace_plain_34(mut v: *mut CxxVector<Plain>) {
+pub unsafe fn emplace_plain_35(mut v: *mut CxxVector<Plain>) {
     let mut p: Plain = Plain {
         a: 1,
         b: [2_f64, 3_f64],
@@ -1583,7 +1585,7 @@ impl FromArray {
         (*a)[(0) as usize] = 0;
     }
 }
-pub unsafe fn emplace_from_arrays_35() {
+pub unsafe fn emplace_from_arrays_36() {
     let constant: [i32; 3] = [4, 5, 6];
     let mut array: [i32; 2] = [7, 8];
     object!(v, CxxVector<FromArray>, |v| Constructor::construct(v, ()));
@@ -1599,7 +1601,7 @@ pub unsafe fn emplace_from_arrays_35() {
         assert!(
             ((*std_unique_ptr_FromArray__std_default_delete_FromArray__::operator_arrow(
                 LvalueRef::bind(
-                    &(*(temporary!(__tmp_6, make_unique_14(&raw mut __tmp_6, &constant,))))
+                    &(*(temporary!(__tmp_6, make_unique_15(&raw mut __tmp_6, &constant,))))
                 ),
             ))
             .n) == (15)
@@ -1625,7 +1627,7 @@ pub unsafe fn emplace_from_arrays_35() {
         }
     );
 }
-pub static mut all_counted_36: std::cell::LazyCell<*mut CxxVector<Counted>> =
+pub static mut all_counted_37: std::cell::LazyCell<*mut CxxVector<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1638,14 +1640,14 @@ pub struct Counted {
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {
         (&raw mut (*this).seen).write(
-            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_36)).cast_const()).size(),
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_37)).cast_const()).size(),
         );
     }
 }
-pub unsafe fn emplace_counted_37(mut v: *mut CxxVector<Counted>) {
+pub unsafe fn emplace_counted_38(mut v: *mut CxxVector<Counted>) {
     &mut *CxxVector::emplace_back((v).bind_lvalue(), (<RvalueRef<i32>>::bind(&mut (1)),));
 }
-pub unsafe fn emplace_from_sibling_38(mut s: *mut Bytes) {
+pub unsafe fn emplace_from_sibling_39(mut s: *mut Bytes) {
     let mut p: *mut u8 = (*s).b.as_mut_ptr();
     let mut v: *mut CxxVector<CxxVector<u8>> = &mut (*s).v as *mut CxxVector<CxxVector<u8>>;
     &mut *CxxVector::emplace_back(
@@ -1656,7 +1658,7 @@ pub unsafe fn emplace_from_sibling_38(mut s: *mut Bytes) {
         ),
     );
 }
-pub unsafe fn push_addresses_39(
+pub unsafe fn push_addresses_40(
     mut dest: *mut CxxVector<*mut Chunk>,
     chunks: LvalueRef<CxxVector<Chunk>>,
 ) {
@@ -1675,7 +1677,7 @@ pub unsafe fn push_addresses_39(
         }
     }
 }
-pub unsafe fn push_values_40(v: LvalueRef<CxxVector<i32>>) {
+pub unsafe fn push_values_41(v: LvalueRef<CxxVector<i32>>) {
     let v = v.as_ptr() as *mut CxxVector<i32>;
     let mut x: i32 = 3;
     CxxVector::push_back((v).bind_lvalue(), x);
@@ -1732,7 +1734,7 @@ pub unsafe fn push_values_40(v: LvalueRef<CxxVector<i32>>) {
             && (((*(chunks).element(1_usize)).data) == (4))
     );
 }
-pub unsafe fn push_self_reads_41(mut v: *mut CxxVector<i32>) {
+pub unsafe fn push_self_reads_42(mut v: *mut CxxVector<i32>) {
     CxxVector::push_back((v).bind_lvalue(), ((*(v).cast_const()).size()) as i32);
     CxxVector::push_back(
         (v).bind_lvalue(),
@@ -1775,7 +1777,7 @@ impl Copied {
         (&raw mut (*this).n).write(((*o).n) + (10));
     }
 }
-pub unsafe fn push_copied_42() {
+pub unsafe fn push_copied_43() {
     object!(v, CxxVector<Copied>, |v| Constructor::construct(v, ()));
     CxxVector::reserve((&mut v).bind_lvalue(), 3_usize);
     object!(c, Copied::constructor_1(1));
@@ -1794,7 +1796,7 @@ pub unsafe fn push_copied_42() {
             && (((*(v).element(2_usize)).n) == (11))
     );
 }
-pub unsafe fn fill_scalars_43() {
+pub unsafe fn fill_scalars_44() {
     let mut x: i32 = 4;
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
@@ -1854,7 +1856,7 @@ pub unsafe fn fill_scalars_43() {
             && ((*(v).element(3_usize)) == (8))
     );
 }
-pub unsafe fn sum_const_parameter_44(v: ParameterObject<CxxVector<i32>>) -> i32 {
+pub unsafe fn sum_const_parameter_45(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = v.as_ptr() as *const CxxVector<i32>;
     let mut sum: i32 = 0;
     {
@@ -1878,11 +1880,11 @@ unsafe fn main_0() -> i32 {
     object!(vecs, CxxVector<CxxVector<u8>>, |vecs| {
         Constructor::construct(vecs, ())
     });
-    push_param_16(&mut vecs as *mut CxxVector<CxxVector<u8>>);
+    push_param_17(&mut vecs as *mut CxxVector<CxxVector<u8>>);
     assert!(((vecs).size()) == (1_usize));
     assert!((*(vecs).element(0_usize)).empty());
     object!(jpg, JPEGData::constructor_1());
-    push_local_from_field_17(&mut jpg as *mut JPEGData, true);
+    push_local_from_field_18(&mut jpg as *mut JPEGData, true);
     assert!(((jpg.com_data).size()) == (1_usize));
     assert!(((*(jpg.com_data).element(0_usize)).size()) == (3_usize));
     assert!(((*(*(jpg.com_data).element(0_usize)).element(0_usize)) as i32) == (1));
@@ -1893,15 +1895,15 @@ unsafe fn main_0() -> i32 {
         chunks,
         ()
     ));
-    shrink_through_ptr_18(&mut chunks as *mut CxxVector<Chunk>);
+    shrink_through_ptr_19(&mut chunks as *mut CxxVector<Chunk>);
     assert!((chunks).empty());
     let mut w: Writer = <Writer>::default();
     w.chunk.data = 42;
     w.output = &mut chunks as *mut CxxVector<Chunk>;
-    nested_push_move_19(&mut w as *mut Writer);
+    nested_push_move_20(&mut w as *mut Writer);
     assert!(((chunks).size()) == (1_usize));
     assert!(((*(chunks).element(0_usize)).data) == (42));
-    emplace_local_from_field_20(&mut jpg as *mut JPEGData, false);
+    emplace_local_from_field_21(&mut jpg as *mut JPEGData, false);
     assert!(((jpg.app_data).size()) == (1_usize));
     assert!(((*(jpg.app_data).element(0_usize)).size()) == (3_usize));
     assert!(((*(*(jpg.app_data).element(0_usize)).element(0_usize)) as i32) == (1));
@@ -1909,10 +1911,10 @@ unsafe fn main_0() -> i32 {
     assert!(((jpg.com_data).size()) == (1_usize));
     w.chunk.data = 99;
     w.output = &mut chunks as *mut CxxVector<Chunk>;
-    nested_emplace_move_21(&mut w as *mut Writer);
+    nested_emplace_move_22(&mut w as *mut Writer);
     assert!(((chunks).size()) == (2_usize));
     assert!(((*(chunks).element(1_usize)).data) == (99));
-    self_ref_push_22(&mut chunks as *mut CxxVector<Chunk>);
+    self_ref_push_23(&mut chunks as *mut CxxVector<Chunk>);
     assert!(((chunks).size()) == (3_usize));
     assert!(((*(chunks).element(2_usize)).data) == (42));
     object!(reserved, CxxVector<Chunk>, |reserved| {
@@ -1920,7 +1922,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut reserved).bind_lvalue(), 2_usize);
     CxxVector::push_back((&mut reserved).bind_lvalue(), *(chunks).element(1_usize));
-    self_ref_push_22(&mut reserved as *mut CxxVector<Chunk>);
+    self_ref_push_23(&mut reserved as *mut CxxVector<Chunk>);
     assert!(((reserved).size()) == (2_usize));
     assert!(
         (((*(reserved).element(0_usize)).data) == (99))
@@ -1930,7 +1932,7 @@ unsafe fn main_0() -> i32 {
         pairs,
         ()
     ));
-    emplace_ctor_args_23(&mut pairs as *mut CxxVector<Pair>);
+    emplace_ctor_args_24(&mut pairs as *mut CxxVector<Pair>);
     assert!(((pairs).size()) == (3_usize));
     assert!(
         (((*(pairs).element(0_usize)).first) == (-1_i32))
@@ -1944,13 +1946,13 @@ unsafe fn main_0() -> i32 {
         (((*(pairs).element(2_usize)).first) == (4))
             && (((*(pairs).element(2_usize)).second) == (10))
     );
-    emplace_reads_last_24(&mut pairs as *mut CxxVector<Pair>);
+    emplace_reads_last_25(&mut pairs as *mut CxxVector<Pair>);
     assert!(
         (((*(pairs).element(3_usize)).first) == (6))
             && (((*(pairs).element(3_usize)).second) == (10))
     );
     object!(queue, std_deque_Pair__std_allocator_Pair__::constructor_1());
-    emplace_deque_25(&mut queue as *mut std_deque_Pair__std_allocator_Pair__);
+    emplace_deque_26(&mut queue as *mut std_deque_Pair__std_allocator_Pair__);
     assert!(
         (((*((std_deque_Pair__std_allocator_Pair__::front_41(LvalueRef::bind(&raw mut queue),))
             .as_ptr() as *mut Pair))
@@ -1964,7 +1966,7 @@ unsafe fn main_0() -> i32 {
                 == (14))
     );
     assert!( (   ( ( * ((std_deque_Pair__std_allocator_Pair__::back_43 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( - 1_i32 )   ) && (   ( ( * ((std_deque_Pair__std_allocator_Pair__::back_43 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( - 1_i32 )   )  );
-    emplace_deque_self_read_26(LvalueRef::bind(&mut queue));
+    emplace_deque_self_read_27(LvalueRef::bind(&mut queue));
     assert!( (   ( ( * ((std_deque_Pair__std_allocator_Pair__::back_43 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . first ) == ( 6 )   ) && (   ( ( * ((std_deque_Pair__std_allocator_Pair__::back_43 ( LvalueRef::bind(&raw mut queue ) , ) ).as_ptr() as *mut Pair ) ) . second ) == ( 14 )   )  );
     object!(
         owners,
@@ -1978,7 +1980,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_14, {
                 {
                     temporary!(__tmp_15 = 3);
-                    make_unique_15(
+                    make_unique_16(
                         &raw mut (*&raw mut __tmp_14).value,
                         RvalueRef::bind(&mut __tmp_15),
                     )
@@ -1990,7 +1992,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    emplace_deque_self_move_27(LvalueRef::bind(&mut owners));
+    emplace_deque_self_move_28(LvalueRef::bind(&mut owners));
     assert!(
         ({
             let _p: *const std_unique_ptr_int__std_default_delete_int__ =
@@ -1999,7 +2001,7 @@ unsafe fn main_0() -> i32 {
                 )))
                 .as_ptr() as *mut Owner))
                     .value;
-            operator_eq_13(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_14(LvalueRef::bind(_p), std::ptr::null_mut())
         }) && ((*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
             &raw const (*((std_deque_Owner__std_allocator_Owner__::back_43(LvalueRef::bind(
                 &raw mut owners
@@ -2014,7 +2016,7 @@ unsafe fn main_0() -> i32 {
         values,
         ()
     ));
-    emplace_scalar_28(&mut values as *mut CxxVector<i64>, 7);
+    emplace_scalar_29(&mut values as *mut CxxVector<i64>, 7);
     assert!(((values).size()) == (2_usize));
     assert!((*(values).element(0_usize)) == (0_i64));
     assert!((*(values).element(1_usize)) == (7_i64));
@@ -2025,7 +2027,7 @@ unsafe fn main_0() -> i32 {
     &mut *CxxVector::emplace_back((&mut ints).bind_lvalue(), 0);
     let r: *mut i32 = &mut *CxxVector::emplace_back((&mut ints).bind_lvalue(), 1);
     (*r) = 5;
-    let mut q: *mut i32 = emplace_addr_30(LvalueRef::bind(&mut ints));
+    let mut q: *mut i32 = emplace_addr_31(LvalueRef::bind(&mut ints));
     (*q) += 1;
     assert!(
         (((ints).size()) == (3_usize))
@@ -2055,7 +2057,7 @@ unsafe fn main_0() -> i32 {
     object!(more_pairs, CxxVector<Pair>, |more_pairs| {
         Constructor::construct(more_pairs, ())
     });
-    emplace_ref_through_ptr_29(&mut more_pairs as *mut CxxVector<Pair>);
+    emplace_ref_through_ptr_30(&mut more_pairs as *mut CxxVector<Pair>);
     assert!(
         (((*(more_pairs).element(0_usize)).first) == (1))
             && (((*(more_pairs).element(0_usize)).second) == (3))
@@ -2083,11 +2085,11 @@ unsafe fn main_0() -> i32 {
             <RvalueRef<i32>>::bind(&mut (2)),
         ),
     );
-    emplace_self_reads_31(
+    emplace_self_reads_32(
         &mut self_values as *mut CxxVector<i64>,
         &mut self_pairs as *mut CxxVector<Pair>,
     );
-    (*((emplace_ref_self_read_32(LvalueRef::bind(&mut self_values))).as_ptr() as *mut i64)) +=
+    (*((emplace_ref_self_read_33(LvalueRef::bind(&mut self_values))).as_ptr() as *mut i64)) +=
         1_i64;
     assert!(
         (((self_values).size()) == (3_usize))
@@ -2122,7 +2124,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),),
         )
     });
-    emplace_from_element_33(&mut rows as *mut CxxVector<CxxVector<u8>>);
+    emplace_from_element_34(&mut rows as *mut CxxVector<CxxVector<u8>>);
     assert!(
         (((rows).size()) == (2_usize))
             && (((*(*(rows).element(1_usize)).element(2_usize)) as i32) == (3))
@@ -2131,7 +2133,7 @@ unsafe fn main_0() -> i32 {
         Constructor::construct(&raw mut (*bytes).v, ());
         (&raw mut (*bytes).b).write([4_u8, 5_u8, 6_u8]);
     });
-    emplace_from_sibling_38(&mut bytes as *mut Bytes);
+    emplace_from_sibling_39(&mut bytes as *mut Bytes);
     assert!(
         (((bytes.v).size()) == (1_usize))
             && (((*(*(bytes.v).element(0_usize)).element(2_usize)) as i32) == (6))
@@ -2140,19 +2142,19 @@ unsafe fn main_0() -> i32 {
         plains,
         ()
     ));
-    emplace_plain_34(&mut plains as *mut CxxVector<Plain>);
+    emplace_plain_35(&mut plains as *mut CxxVector<Plain>);
     assert!(
         (((*(plains).element(0_usize)).a) == (1))
             && (((*(plains).element(0_usize)).b[(1) as usize]) == (3_f64))
     );
-    emplace_from_arrays_35();
+    emplace_from_arrays_36();
     object!(counted, CxxVector<Counted>, |counted| {
         Constructor::construct(counted, ())
     });
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_36)) =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_37)) =
         &mut counted as *mut CxxVector<Counted>;
-    emplace_counted_37(&mut counted as *mut CxxVector<Counted>);
-    emplace_counted_37(&mut counted as *mut CxxVector<Counted>);
+    emplace_counted_38(&mut counted as *mut CxxVector<Counted>);
+    emplace_counted_38(&mut counted as *mut CxxVector<Counted>);
     assert!(
         (((*(counted).element(0_usize)).seen) == (0_usize))
             && (((*(counted).element(1_usize)).seen) == (1_usize))
@@ -2160,7 +2162,7 @@ unsafe fn main_0() -> i32 {
     object!(pointers, CxxVector<*mut Chunk>, |pointers| {
         Constructor::construct(pointers, ())
     });
-    push_addresses_39(
+    push_addresses_40(
         &mut pointers as *mut CxxVector<*mut Chunk>,
         LvalueRef::bind(&mut chunks),
     );
@@ -2175,7 +2177,7 @@ unsafe fn main_0() -> i32 {
         pushed,
         ()
     ));
-    push_values_40(LvalueRef::bind(&mut pushed));
+    push_values_41(LvalueRef::bind(&mut pushed));
     assert!(
         (((pushed).size()) == (5_usize))
             && ((*(pushed).element(0_usize)) == (3))
@@ -2186,15 +2188,15 @@ unsafe fn main_0() -> i32 {
             && ((*(pushed).element(3_usize)) == (3))
             && ((*(pushed).element(4_usize)) == (5))
     );
-    push_self_reads_41(&mut pushed as *mut CxxVector<i32>);
+    push_self_reads_42(&mut pushed as *mut CxxVector<i32>);
     assert!((((pushed).size()) == (9_usize)) && ((*(pushed).element(0_usize)) == (12)));
     assert!(
         ((*(pushed).element(6_usize)) == (5))
             && ((*(pushed).element(7_usize)) == (2))
             && ((*(pushed).element(8_usize)) == (2))
     );
-    push_copied_42();
-    fill_scalars_43();
+    push_copied_43();
+    fill_scalars_44();
     {
         temporary!(__tmp_18: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
@@ -2209,7 +2211,7 @@ unsafe fn main_0() -> i32 {
                         )
                     )
                 );
-                sum_const_parameter_44(ParameterObject::bind(&mut __tmp_18))
+                sum_const_parameter_45(ParameterObject::bind(&mut __tmp_18))
             }) == (6)
         )
     };
@@ -2469,6 +2471,8 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Copied {
         Copied::constructor_2(__return, LvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_deque_Owner__std_allocator_Owner__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_deque_Owner__std_allocator_Owner__::copy_assign is never defined")
@@ -2507,5 +2511,6 @@ impl MoveAssignable for std_unique_ptr_FromArray__std_default_delete_FromArray__
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const all_counted_36);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const all_counted_37);
 }

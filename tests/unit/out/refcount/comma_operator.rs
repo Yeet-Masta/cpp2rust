@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -35,11 +39,11 @@ impl Counted {
         field!(this, value).write(field!(other, value).read() + 100);
     }
 }
-pub fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {
+pub fn twice_1(v: LvalueRef<Const<i64>>) -> i64 {
     let v = v.const_cast();
     return (v.read()) * 2_i64;
 }
-pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
+pub fn sum_2(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.const_cast();
     return { field!(p, first).read() } + { field!(p, second).read() };
 }
@@ -122,13 +126,13 @@ fn main_0() -> i32 {
         assert!(
             ({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(a as i64)));
-                twice_0(LvalueRef::bind(__tmp_0.as_pointer()))
+                twice_1(LvalueRef::bind(__tmp_0.as_pointer()))
             }) == 10_i64
         )
     };
     assert!(
         ({
-            sum_1(LvalueRef::bind({
+            sum_2(LvalueRef::bind({
                 a = 7;
                 p1.as_pointer()
             }))
@@ -143,4 +147,19 @@ fn main_0() -> i32 {
     assert!({ (*c.borrow()).value } == 4);
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(CppRecord)]
@@ -21,7 +25,7 @@ impl H_long_ {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<H_long_>) {
         let o = o.as_pointer();
-        field!(this, p).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_0 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } );
+        field!(this, p).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_1 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } );
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<H_long_>) -> LvalueRef<H_long_> {
         let o = o.as_pointer();
@@ -70,7 +74,7 @@ impl H_int_ {
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<H_int_>) {
         let o = o.as_pointer();
-        field!(this, p).write({ temporary!(__tmp_1: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_1 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_1 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_1.as_pointer() ) , ) }   } );
+        field!(this, p).write({ temporary!(__tmp_1: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_1 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_2 ( LvalueRef ::bind ( field_ptr!(o , p) ) , RvalueRef ::bind ( __tmp_1.as_pointer() ) , ) }   } );
     }
     pub fn copy_assign(this: LvalueRef<Self>, o: ParameterObject<H_int_>) -> LvalueRef<H_int_> {
         let o = o.as_pointer();
@@ -176,7 +180,7 @@ impl Holder {
         C::constructor_2(field_ptr!(this, c), LvalueRef::bind(field_ptr!(_a0, c)));
     }
 }
-pub fn make_2(__return: Ptr<H_long_>, mut v: i64) {
+pub fn make_3(__return: Ptr<H_long_>, mut v: i64) {
     H_long_::constructor_1(__return.clone(), Ptr::alloc(v));
     return;
 }
@@ -221,13 +225,13 @@ fn main_0() -> i32 {
     printf!(b"%d\n", { (*a.borrow()).p.clone() }.read());
     object!(x, Holder, |x| {
         {
-            make_2(field_ptr!(x.clone(), h), 5_i64)
+            make_3(field_ptr!(x.clone(), h), 5_i64)
         };
         C::constructor_1(field_ptr!(x.clone(), c), 6);
     });
     object!(y, Holder, |y| {
         {
-            make_2(field_ptr!(y.clone(), h), 7_i64)
+            make_3(field_ptr!(y.clone(), h), 7_i64)
         };
         C::constructor_1(field_ptr!(y.clone(), c), 8);
     });
@@ -321,26 +325,40 @@ impl Un {
     }
 }
 thread_local!(
-    pub static un_3: Value<Un> = Rc::new(RefCell::new({
+    pub static un_4: Value<Un> = Rc::new(RefCell::new({
         let __v: Value<Un> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Un::constructor_1(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-pub fn exchange_0(object: LvalueRef<Ptr<i64>>, value: RvalueRef<AnyPtr>) -> Ptr<i64> {
+pub fn exchange_1(object: LvalueRef<Ptr<i64>>, value: RvalueRef<AnyPtr>) -> Ptr<i64> {
     let object = object.as_pointer();
     let value = value.as_pointer();
     let mut old: Ptr<i64> = object.read();
     object.write(Ptr::<i64>::null());
     return old;
 }
-pub fn exchange_1(object: LvalueRef<Ptr<i32>>, value: RvalueRef<AnyPtr>) -> Ptr<i32> {
+pub fn exchange_2(object: LvalueRef<Ptr<i32>>, value: RvalueRef<AnyPtr>) -> Ptr<i32> {
     let object = object.as_pointer();
     let value = value.as_pointer();
     let mut old: Ptr<i32> = object.read();
     object.write(Ptr::<i32>::null());
     return old;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = un_3.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = un_4.with(|_| ());
 }

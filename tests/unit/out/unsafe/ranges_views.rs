@@ -2028,7 +2028,8 @@ pub unsafe fn __invoke_45(f: LvalueRef<*mut FnPtr<fn(i32) -> bool>>, args: Rvalu
     let f = f.as_ptr() as *mut *mut FnPtr<fn(i32) -> bool>;
     let args = args.as_ptr() as *mut i32;
     {
-        return reference_wrapper_operator_Call_46(LvalueRef::bind(f), RvalueRef::bind(args));
+        return reference_wrapper_operator_Call_46(LvalueRef::bind(f), RvalueRef::bind(args))
+            as bool;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -2066,7 +2067,8 @@ pub unsafe fn __invoke_50(f: LvalueRef<*mut FnPtr<fn(i32) -> bool>>, args: Lvalu
     let f = f.as_ptr() as *mut *mut FnPtr<fn(i32) -> bool>;
     let args = args.as_ptr() as *mut i32;
     {
-        return reference_wrapper_operator_Call_51(LvalueRef::bind(f), LvalueRef::bind(args));
+        return reference_wrapper_operator_Call_51(LvalueRef::bind(f), LvalueRef::bind(args))
+            as bool;
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -2082,7 +2084,8 @@ pub unsafe fn __invoke_53(f: LvalueRef<*mut FnPtr<fn(i32) -> bool>>, args: Lvalu
     let f = f.as_ptr() as *mut *mut FnPtr<fn(i32) -> bool>;
     let args = args.as_ptr() as *mut i32;
     {
-        return reference_wrapper_operator_Call_54(LvalueRef::bind(f), LvalueRef::bind(args));
+        return reference_wrapper_operator_Call_54(LvalueRef::bind(f), LvalueRef::bind(args))
+            as bool;
     }
     panic!("ub: non-void function does not return a value")
 }

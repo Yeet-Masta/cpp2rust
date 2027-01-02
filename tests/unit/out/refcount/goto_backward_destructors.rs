@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -59,7 +63,7 @@ impl Destructible for T {
         field!(this, id).write(-1_i32);
     }
 }
-pub fn f_0(mut n: i32) -> i32 {
+pub fn f_1(mut n: i32) -> i32 {
     let i: Value<i32> = Rc::new(RefCell::new(0_i32));
     let a: Value<T> = <Value<T> as ZeroInitialization>::zero_init();
     let mut _dtor_a = None;
@@ -159,7 +163,7 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         {
-            let mut __tmp_7 = { { f_0(3) } };
+            let mut __tmp_7 = { { f_1(3) } };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_7));
         };
         {
@@ -168,4 +172,19 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

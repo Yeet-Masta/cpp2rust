@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -24,7 +26,7 @@ impl H_long_ {
             temporary!(__tmp_0: *mut ::libc::c_void = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_0 = std::ptr::null_mut());
-                exchange_0(LvalueRef::bind(&mut (*o).p), RvalueRef::bind(&mut __tmp_0))
+                exchange_1(LvalueRef::bind(&mut (*o).p), RvalueRef::bind(&mut __tmp_0))
             }
         });
     }
@@ -79,7 +81,7 @@ impl H_int_ {
             temporary!(__tmp_1: *mut ::libc::c_void = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_1 = std::ptr::null_mut());
-                exchange_1(LvalueRef::bind(&mut (*o).p), RvalueRef::bind(&mut __tmp_1))
+                exchange_2(LvalueRef::bind(&mut (*o).p), RvalueRef::bind(&mut __tmp_1))
             }
         });
     }
@@ -185,7 +187,7 @@ impl Holder {
         C::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
     }
 }
-pub unsafe fn make_2(__return: *mut H_long_, mut v: i64) {
+pub unsafe fn make_3(__return: *mut H_long_, mut v: i64) {
     H_long_::constructor_1(__return, Box::leak(Box::new(v)) as *mut i64);
     return;
 }
@@ -231,11 +233,11 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *a.p);
     object!(x, Holder, |x| {
-        make_2(&raw mut (*x).h, 5_i64);
+        make_3(&raw mut (*x).h, 5_i64);
         C::constructor_1(&raw mut (*x).c, 6);
     });
     object!(y, Holder, |y| {
-        make_2(&raw mut (*y).h, 7_i64);
+        make_3(&raw mut (*y).h, 7_i64);
         C::constructor_1(&raw mut (*y).c, 8);
     });
     assign!(x = RvalueRef(y));
@@ -324,14 +326,14 @@ impl Un {
         Unused_int_::constructor_1(&raw mut (*this).a, 3);
     }
 }
-pub static mut un_3: std::cell::LazyCell<Un> = std::cell::LazyCell::new(|| unsafe {
+pub static mut un_4: std::cell::LazyCell<Un> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Un = ZeroInitialization::zero_init();
         Un::constructor_1(&raw mut __v);
         __v
     }
 });
-pub unsafe fn exchange_0(
+pub unsafe fn exchange_1(
     object: LvalueRef<*mut i64>,
     value: RvalueRef<*mut ::libc::c_void>,
 ) -> *mut i64 {
@@ -341,7 +343,7 @@ pub unsafe fn exchange_0(
     (*object) = std::ptr::null_mut();
     return old;
 }
-pub unsafe fn exchange_1(
+pub unsafe fn exchange_2(
     object: LvalueRef<*mut i32>,
     value: RvalueRef<*mut ::libc::c_void>,
 ) -> *mut i32 {
@@ -351,6 +353,9 @@ pub unsafe fn exchange_1(
     (*object) = std::ptr::null_mut();
     return old;
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const un_3);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const un_4);
 }

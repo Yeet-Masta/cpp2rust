@@ -6214,7 +6214,7 @@ pub fn throwing___throw_bad_array_new_length_124() {
     );
 }
 pub fn checked_array_size_32(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_124()
         };
@@ -6835,6 +6835,13 @@ pub fn throwing_vector_at_103(self_: LvalueRef<CxxVector<i32>>, mut n: usize) ->
     }
     return LvalueRef::bind({ (*self_.upgrade().deref()).element(n) });
 }
+pub fn check_memory_of_vector_129(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_123()
+        };
+    }
+}
 pub fn throwing_vector_reserve_116(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
@@ -6842,6 +6849,7 @@ pub fn throwing_vector_reserve_116(self_: LvalueRef<CxxVector<i32>>, mut n: usiz
             throwing___throw_length_error_122(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
+    ({ check_memory_of_vector_129(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 #[derive(TypeTraits)]

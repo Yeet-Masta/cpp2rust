@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -53,7 +57,7 @@ impl IteratorTraits for std_back_insert_iterator_std_vector_int__std_allocator_i
     type Reference = ();
     type IteratorCategory = OutputIteratorTag;
 }
-pub fn back_inserter_0(
+pub fn back_inserter_1(
     container: LvalueRef<CxxVector<i32>>,
 ) -> std_back_insert_iterator_std_vector_int__std_allocator_int___ {
     let container = container.as_pointer();
@@ -158,7 +162,7 @@ impl Default for std_istreambuf_iterator_char__std_char_traits_char__ {
         }
     }
 }
-pub fn operator_ne_1(
+pub fn operator_ne_2(
     a: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
     b: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
 ) -> bool {
@@ -312,7 +316,7 @@ impl Default for std_istream_iterator_int__char__std_char_traits_char___long_ {
         }
     }
 }
-pub fn operator_ne_2(
+pub fn operator_ne_3(
     a: LvalueRef<Const<std_istream_iterator_int__char__std_char_traits_char___long_>>,
     b: LvalueRef<Const<std_istream_iterator_int__char__std_char_traits_char___long_>>,
 ) -> bool {
@@ -353,7 +357,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_2 = Rc::new(RefCell::new('w' as i8)));
-            find_3(
+            find_4(
                 {
                     let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -381,7 +385,7 @@ fn main_0() -> i32 {
                                     )
                                 ))
                             );
-                            operator_ne_1(
+                            operator_ne_2(
                                 LvalueRef::bind(it.as_pointer()),
                                 LvalueRef::bind(__tmp_5.as_pointer()),
                             )
@@ -410,7 +414,7 @@ fn main_0() -> i32 {
     let out: Value<Stream> = Rc::new(RefCell::new(Stream::from_bytes(Vec::new(), Stream::OUT)));
     let _dtor_out = DestroyGuard::new(&out);
     {
-        copy_4(
+        copy_5(
             { (*it.borrow()).clone() },
             <std_istreambuf_iterator_char__std_char_traits_char__>::default(),
             {
@@ -453,7 +457,7 @@ fn main_0() -> i32 {
     let _dtor_n = DestroyGuard::new(&n);
     object!(v, CxxVector<i32>, |v| CxxVector::construct(v.clone(), ()));
     {
-        copy_5(
+        copy_6(
             {
                 let __v: Value<std_istream_iterator_int__char__std_char_traits_char___long_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -464,7 +468,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             <std_istream_iterator_int__char__std_char_traits_char___long_>::default(),
-            { back_inserter_0(LvalueRef::bind(v.as_pointer())) },
+            { back_inserter_1(LvalueRef::bind(v.as_pointer())) },
         )
     };
     object!(mut b, CxxVector<bool>, |b| CxxVector::construct(
@@ -569,7 +573,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn find_3(
+pub fn find_4(
     first: std_istreambuf_iterator_char__std_char_traits_char__,
     last: std_istreambuf_iterator_char__std_char_traits_char__,
     value: LvalueRef<Const<i8>>,
@@ -580,7 +584,7 @@ pub fn find_3(
     let last: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
         Rc::new(RefCell::new(last));
     'loop_: while ({
-        operator_ne_1(
+        operator_ne_2(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -598,7 +602,7 @@ pub fn find_3(
     }
     return (*first.borrow()).clone();
 }
-pub fn copy_4(
+pub fn copy_5(
     first: std_istreambuf_iterator_char__std_char_traits_char__,
     last: std_istreambuf_iterator_char__std_char_traits_char__,
     out: std_ostreambuf_iterator_char__std_char_traits_char__,
@@ -610,7 +614,7 @@ pub fn copy_4(
     let out: Value<std_ostreambuf_iterator_char__std_char_traits_char__> =
         Rc::new(RefCell::new(out));
     'loop_: while {
-        operator_ne_1(
+        operator_ne_2(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -644,7 +648,7 @@ pub fn copy_4(
     }
     return (*out.borrow()).clone();
 }
-pub fn copy_5(
+pub fn copy_6(
     first: std_istream_iterator_int__char__std_char_traits_char___long_,
     last: std_istream_iterator_int__char__std_char_traits_char___long_,
     out: std_back_insert_iterator_std_vector_int__std_allocator_int___,
@@ -656,7 +660,7 @@ pub fn copy_5(
     let out: Value<std_back_insert_iterator_std_vector_int__std_allocator_int___> =
         Rc::new(RefCell::new(out));
     'loop_: while {
-        operator_ne_2(
+        operator_ne_3(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -681,4 +685,19 @@ pub fn copy_5(
     }
     return (*out.borrow()).clone();
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

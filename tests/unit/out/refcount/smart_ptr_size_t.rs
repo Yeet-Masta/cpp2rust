@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -245,7 +249,7 @@ impl std_shared_ptr_unsigned_long_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn reset_25_unsigned_long_void(this: LvalueRef<Self>, mut p: Ptr<u64>) {
@@ -397,13 +401,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -415,13 +446,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -653,6 +692,19 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct std_is_array_unsigned_long_ {}
 libcc2rs::foreign_struct!(std_is_array_unsigned_long_);
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_unsigned_long_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_unsigned_long_::copy_assign is never defined")
@@ -670,4 +722,6 @@ impl MoveAssignable for std_unique_ptr_unsigned_long__std_default_delete_unsigne
         )
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

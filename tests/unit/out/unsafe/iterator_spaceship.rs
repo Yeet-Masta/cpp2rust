@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -25,18 +27,18 @@ unsafe fn main_0() -> i32 {
     let mut b: RandomAccessIterator<i32> = (v).end();
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_0(
+        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_1(
             LvalueRef::bind(&a),
             LvalueRef::bind(&b),
         ))) as i32,
-        (libcc2rs::is_gt(__normal_iterator_operator_Spaceship_0(
+        (libcc2rs::is_gt(__normal_iterator_operator_Spaceship_1(
             LvalueRef::bind(&b),
             LvalueRef::bind(&a),
         ))) as i32,
     );
     0
 }
-pub unsafe fn __normal_iterator_operator_Spaceship_0(
+pub unsafe fn __normal_iterator_operator_Spaceship_1(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -55,4 +57,8 @@ pub unsafe fn __normal_iterator_operator_Spaceship_0(
         &(0_isize),
     ));
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

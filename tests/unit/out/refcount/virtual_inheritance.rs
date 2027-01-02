@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, MoveAssignable)]
@@ -924,7 +928,7 @@ impl E {
         field!(this, e).write(5);
     }
 }
-pub fn use_1(a: LvalueRef<A>) -> i32 {
+pub fn use_2(a: LvalueRef<A>) -> i32 {
     let a = a.as_pointer();
     return { { A::f_virtual(LvalueRef::bind((a).clone())) } } + {
         { A::g_virtual(LvalueRef::bind((a).clone())) }
@@ -940,7 +944,7 @@ fn main_0() -> i32 {
         printf!(
             b"\n%d %d\n",
             { (*{ (*b.borrow()).__vbase_ptr.clone() }.upgrade().deref()).a },
-            { use_1(LvalueRef::bind({ (*b.borrow()).__vbase_ptr.clone() }),) }
+            { use_2(LvalueRef::bind({ (*b.borrow()).__vbase_ptr.clone() }),) }
         );
     }
     {
@@ -954,7 +958,7 @@ fn main_0() -> i32 {
             { (*field!(b, __vbase_ptr).cloned().upgrade().deref()).a },
             { (*field!(c, __vbase_ptr).cloned().upgrade().deref()).a },
             field!(a, a).read(),
-            { use_1(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) },
+            { use_2(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) },
             { C::h_virtual(LvalueRef::bind((c).clone()),) }
         );
         field!(field!(b, __vbase_ptr).cloned(), a).write(9);
@@ -987,7 +991,7 @@ fn main_0() -> i32 {
             __p
         })
         .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        printf!(b"\n%d\n", { use_1(LvalueRef::bind((p).clone()),) });
+        printf!(b"\n%d\n", { use_2(LvalueRef::bind((p).clone()),) });
         let mut c: Ptr<C> = {
             let __p = (p).clone();
             if __p.is_null() {
@@ -1039,4 +1043,19 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

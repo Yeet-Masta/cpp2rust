@@ -145,7 +145,8 @@ public:
   }
 
   bool TraverseDecl(clang::Decl *decl) {
-    if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+    if (decl &&
+        !llvm::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl) &&
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
       return true;
     }
@@ -585,7 +586,11 @@ private:
     if (!IsUserDefinedDecl(decl)) {
       return;
     }
-    if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+    // A binding of a class like std::tuple is an implicit variable.
+    if (auto *binding = clang::dyn_cast<clang::BindingDecl>(decl)) {
+      decl = binding->getHoldingVar();
+    }
+    if (auto *var = clang::dyn_cast_or_null<clang::VarDecl>(decl);
         var && CanUnbox(ctx_, var)) {
       address_taken_.insert(var);
     }

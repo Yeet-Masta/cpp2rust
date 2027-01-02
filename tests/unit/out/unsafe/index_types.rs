@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn last_0(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn last_1(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char {
     let s = s.as_ptr() as *mut Vec<libc::c_char>;
     {
         let mut i: usize = 0_usize;
@@ -50,7 +52,7 @@ unsafe fn main_0() -> i32 {
     (*(v).element(((j).wrapping_add(1_u64)) as usize)) += 1;
     s[((i).wrapping_add(1_u64)) as usize] = 'd' as libc::c_char;
     return (((*(v).element(i as usize)) - (6))
-        + (((last_0(LvalueRef::bind(&mut s)) as i32) != (('x' as libc::c_char) as i32)) as i32))
+        + (((last_1(LvalueRef::bind(&mut s)) as i32) != (('x' as libc::c_char) as i32)) as i32))
         + (((s[((2_u64 as u64).wrapping_sub(i)) as usize] as i32) != (('b' as libc::c_char) as i32))
             as i32);
 }
@@ -107,7 +109,7 @@ impl A {
         );
     }
 }
-pub static mut a_2: std::cell::LazyCell<A> = std::cell::LazyCell::new(|| unsafe {
+pub static mut a_3: std::cell::LazyCell<A> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: A = {
             let mut __v: A = ZeroInitialization::zero_init();
@@ -116,7 +118,7 @@ pub static mut a_2: std::cell::LazyCell<A> = std::cell::LazyCell::new(|| unsafe 
         };
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                std::cell::LazyCell::force_mut(&mut *&raw mut a_2),
+                std::cell::LazyCell::force_mut(&mut *&raw mut a_3),
             ))
         });
         __static
@@ -135,20 +137,23 @@ impl P {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             A::f(
-                LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut a_2))),
+                LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut a_3))),
                 1_u64,
             ),
         );
     }
 }
-pub static mut p_3: std::cell::LazyCell<P> = std::cell::LazyCell::new(|| unsafe {
+pub static mut p_4: std::cell::LazyCell<P> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: P = ZeroInitialization::zero_init();
         P::constructor_1(&raw mut __v);
         __v
     }
 });
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const a_2);
-    std::cell::LazyCell::force(&*&raw const p_3);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const a_3);
+    std::cell::LazyCell::force(&*&raw const p_4);
 }

@@ -58,12 +58,12 @@ impl H_std_reference_wrapper_C__ {
     pub fn go(this: LvalueRef<Self>, x: i32) {
         let this = this.as_pointer();
         let x: Value<i32> = Rc::new(RefCell::new(x));
-        {
+        ({
             reference_wrapper_operator_Call_2(
                 LvalueRef::bind(field_ptr!(this, f)),
                 LvalueRef::bind(x.as_pointer()),
             )
-        };
+        }) as i32;
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<H_std_reference_wrapper_C__>) {
         let _a0 = _a0.as_pointer();

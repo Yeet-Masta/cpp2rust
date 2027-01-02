@@ -841,6 +841,16 @@ constexpr bool __has_fraction<duration<Rep, Period>> =
 template <class T>
 concept __has_fields = requires(const T &value) { chrono::__fields(value); };
 
+// Whether operator<< accepts it. The time of a clock has to be a date, or one
+// with an exact time of the day.
+template <class T> constexpr bool __has_operator = true;
+template <class Clock, class Duration>
+  requires is_same_v<Clock, system_clock> || is_same_v<Clock, local_t>
+constexpr bool __has_operator<time_point<Clock, Duration>> =
+    is_convertible_v<Duration, days> ||
+    (!treat_as_floating_point_v<typename Duration::rep> &&
+     ratio_less_v<typename Duration::period, days::period>);
+
 template <class CharT, class Traits, class Rep, class Period>
 basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &out,
                                          const duration<Rep, Period> &d) {
@@ -852,6 +862,7 @@ basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &out,
   return out << text.str();
 }
 template <class CharT, class Traits, __has_fields T>
+  requires __has_operator<T>
 basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &out,
                                          const T &value) {
   const string text = chrono::__text(value);

@@ -1016,7 +1016,9 @@ pub unsafe fn operator_literal_ms_52(mut n: u64) -> std_chrono_duration_long__st
         }
     };
 }
-pub unsafe fn sleep_for_53(time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>) {
+pub static mut in_place_index_53: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn sleep_for_54(time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>) {
     let time = time.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000__;
     if {
         temporary!(__tmp_40: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
@@ -1088,7 +1090,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_43: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_43 = operator_literal_ms_52(1_u64,));
-            sleep_for_53(LvalueRef::bind(&mut __tmp_43))
+            sleep_for_54(LvalueRef::bind(&mut __tmp_43))
         }
     };
     let mut dt: std_chrono_duration_long__std_ratio_1__1000000000__ = {
@@ -1137,6 +1139,8 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const num_0);
     std::cell::LazyCell::force(&*&raw const den_2);
@@ -1165,4 +1169,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const __is_ratio_v_28);
     std::cell::LazyCell::force(&*&raw const is_steady_47);
     std::cell::LazyCell::force(&*&raw const is_steady_48);
+    std::cell::LazyCell::force(&*&raw const in_place_index_53);
 }

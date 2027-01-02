@@ -17,6 +17,9 @@ thread_local!(
     pub static memory_order_seq_cst_0: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
+pub fn __cpp2rust_clear_padding_1(_a0: LvalueRef<i32>) {
+    let _a0 = _a0.as_pointer();
+}
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__ {
     pub fn constructor_2_1(this: Ptr<Self>, value: LvalueRef<i32>) {
         let value = value.as_pointer();
@@ -174,12 +177,16 @@ impl Default for std___cpp2rust_atomic_object_int_ {
         { std___cpp2rust_atomic_object_int_ { value_: 0_i32 } }
     }
 }
-pub fn __cpp2rust_atomic_wait_3(
+pub fn __cpp2rust_atomic_wait_5(
     object: LvalueRef<Const<Volatile<std_atomic_int_>>>,
     old: LvalueRef<Const<i32>>,
 ) {
     let object = object.const_cast();
     let old = old.const_cast();
+    let expected: Value<i32> = Rc::new(RefCell::new(old.read()));
+    {
+        __cpp2rust_clear_padding_1(LvalueRef::bind(expected.as_pointer()))
+    };
     'loop_: while true {
         let value: Value<i32> = Rc::new(RefCell::new({
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
@@ -187,8 +194,13 @@ pub fn __cpp2rust_atomic_wait_3(
                 memory_order_seq_cst_0.with(|rc| *rc.borrow()),
             )
         }));
-        if ((value.as_pointer()).to_any()).memcmp(&((old).to_any()), ::std::mem::size_of::<i32>())
-            != 0
+        {
+            __cpp2rust_clear_padding_1(LvalueRef::bind(value.as_pointer()))
+        };
+        if ((value.as_pointer()).to_any()).memcmp(
+            &((expected.as_pointer()).to_any()),
+            ::std::mem::size_of::<i32>(),
+        ) != 0
         {
             return;
         }
@@ -215,7 +227,7 @@ impl std_atomic_int_ {
         let this = this.const_cast();
         let old: Value<i32> = Rc::new(RefCell::new(old));
         {
-            __cpp2rust_atomic_wait_3(
+            __cpp2rust_atomic_wait_5(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind(old.as_pointer()),
             )

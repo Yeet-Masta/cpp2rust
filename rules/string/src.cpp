@@ -206,3 +206,7 @@ std::string f89(const std::string &a0, const std::allocator<char> &a1) {
 std::string f90(std::string &&a0, const std::allocator<char> &a1) {
   return std::string(std::move(a0), a1);
 }
+
+std::size_t f91(const std::string &s) { return s.capacity(); }
+
+void f92(std::string &s) { return s.reserve(); }

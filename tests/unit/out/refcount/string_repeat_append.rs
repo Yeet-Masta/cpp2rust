@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn append_to_reference_1(s: LvalueRef<Vec<i8>>) {
     let s = s.as_pointer();
     s.with_mut(|__b0| {
         (*__b0).pop();
@@ -14,7 +18,7 @@ pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
         (*__b0).push(0);
     });
 }
-pub fn append_and_get_1(s: LvalueRef<Vec<i8>>) -> i8 {
+pub fn append_and_get_2(s: LvalueRef<Vec<i8>>) -> i8 {
     let s = s.as_pointer();
     s.with_mut(|__b0| {
         (*__b0).pop();
@@ -23,7 +27,7 @@ pub fn append_and_get_1(s: LvalueRef<Vec<i8>>) -> i8 {
     });
     return 'q' as i8;
 }
-pub fn modify_from_own_size_2() {
+pub fn modify_from_own_size_3() {
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_s = DestroyGuard::new(&s);
     {
@@ -90,7 +94,7 @@ pub fn modify_from_own_size_2() {
             .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s)
     });
     {
-        let mut __tmp_6 = { { append_and_get_1(LvalueRef::bind(s.as_pointer())) } };
+        let mut __tmp_6 = { { append_and_get_2(LvalueRef::bind(s.as_pointer())) } };
         s.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).push(__tmp_6);
@@ -265,7 +269,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_indirect = DestroyGuard::new(&indirect);
     {
-        append_to_reference_0(LvalueRef::bind(indirect.as_pointer()))
+        append_to_reference_1(LvalueRef::bind(indirect.as_pointer()))
     };
     assert!({
         (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
@@ -332,8 +336,23 @@ fn main_0() -> i32 {
     });
     printf!(b"checked %zu appends\n", cases);
     {
-        modify_from_own_size_2()
+        modify_from_own_size_3()
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

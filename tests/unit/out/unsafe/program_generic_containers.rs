@@ -2382,6 +2382,14 @@ pub unsafe fn throwing_operator_New_13(mut size: usize) -> *mut ::libc::c_void {
     }
     panic!("ub: non-void function does not return a value")
 }
+pub unsafe fn check_memory_of_string_41(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_40();
+    }
+}
 pub unsafe fn throwing_basic_string_construct_24(
     __return: *mut Vec<libc::c_char>,
     mut n: usize,
@@ -2395,6 +2403,7 @@ pub unsafe fn throwing_basic_string_construct_24(
     {
         throwing___throw_length_error_39(c"basic_string::_M_create".as_ptr());
     }
+    check_memory_of_string_41(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()

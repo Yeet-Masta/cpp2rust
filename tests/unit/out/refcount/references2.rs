@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -124,7 +128,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn make_unique_0(
+pub fn make_unique_1(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -135,13 +139,13 @@ pub fn make_unique_0(
     );
     return;
 }
-pub fn change_1(p: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
+pub fn change_2(p: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
     let p = p.as_pointer();
     object!(q, std_unique_ptr_int__std_default_delete_int__, |q| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_0 = Rc::new(RefCell::new(7)));
-            make_unique_0(q.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
+            make_unique_1(q.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
         }
     });
     assign!(p = RvalueRef(q));
@@ -155,11 +159,11 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_1 = Rc::new(RefCell::new(5)));
-            make_unique_0(a.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
+            make_unique_1(a.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
         }
     });
     {
-        change_1(LvalueRef::bind(a.as_pointer()))
+        change_2(LvalueRef::bind(a.as_pointer()))
     };
     assert!(
         (({
@@ -173,4 +177,19 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

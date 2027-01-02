@@ -112,7 +112,7 @@ template <class = void>
 }
 // The length of an array of T that is allocated.
 template <class T> size_t checked_array_size(size_t n) {
-  if (n > static_cast<size_t>(__PTRDIFF_MAX__) / sizeof(T)) {
+  if (n > static_cast<size_t>(-1) / sizeof(T)) {
     throwing___throw_bad_array_new_length();
   }
   if (n * sizeof(T) >> 47 != 0) {

@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn test_0() {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn test_1() {
     object!(a, CxxVector<i32>, |a| CxxVector::construct(
         a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -69,7 +73,7 @@ impl ordering_Key {
         return { field!(this, v).read() } < { field!(o, v).read() };
     }
 }
-pub fn test_1() {
+pub fn test_2() {
     object!(a, CxxVector<ordering_Key>, |a| CxxVector::construct(
         a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -156,7 +160,7 @@ pub fn test_1() {
         )))
     );
 }
-pub fn test_2() {
+pub fn test_3() {
     object!(a, CxxVector<f64>, |a| CxxVector::construct(
         a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -197,13 +201,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_0()
-    };
-    {
         test_1()
     };
     {
         test_2()
+    };
+    {
+        test_3()
     };
     return 0;
 }
@@ -231,4 +235,19 @@ impl Constructor<(RvalueRef<Self>,)> for ordering_Key {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -7,19 +7,21 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn __bsrd_0(mut a: i32) -> i32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn __bsrd_1(mut a: i32) -> i32 {
     return (31) - ((a as u32).leading_zeros() as i32);
 }
-pub unsafe fn __bswapq_1(mut a: i64) -> i64 {
+pub unsafe fn __bswapq_2(mut a: i64) -> i64 {
     return ((a as u64).swap_bytes()) as i64;
 }
-pub unsafe fn __rolw_2(mut a: u16, mut count: i32) -> u16 {
+pub unsafe fn __rolw_3(mut a: u16, mut count: i32) -> u16 {
     return (((a as i32) << ((count) & (15))) | ((a as i32) >> ((-count) & (15)))) as u16;
 }
-pub unsafe fn __rold_3(mut a: u32, mut count: i32) -> u32 {
+pub unsafe fn __rold_4(mut a: u32, mut count: i32) -> u32 {
     return ((a) << ((count) & (31))) | ((a) >> ((-count) & (31)));
 }
-pub unsafe fn _mm_storeu_pd_4(
+pub unsafe fn _mm_storeu_pd_5(
     mut p: *mut f64,
     mut value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>,
 ) {
@@ -39,7 +41,7 @@ pub unsafe fn _mm_storeu_pd_4(
         (__tmp_0)
     };
 }
-pub unsafe fn _mm_loadu_si128_5(
+pub unsafe fn _mm_loadu_si128_6(
     mut p: *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let mut result: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> =
@@ -61,7 +63,7 @@ pub unsafe fn _mm_loadu_si128_5(
     };
     return result;
 }
-pub unsafe fn _mm_store_si128_6(
+pub unsafe fn _mm_store_si128_7(
     mut p: *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
     mut value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) {
@@ -81,7 +83,7 @@ pub unsafe fn _mm_store_si128_6(
         (__tmp_4)
     };
 }
-pub unsafe fn _mm256_loadu_si256_7(
+pub unsafe fn _mm256_loadu_si256_8(
     mut p: *const ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>,
 ) -> ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> {
     let mut result: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> =
@@ -103,17 +105,17 @@ pub unsafe fn _mm256_loadu_si256_7(
     };
     return result;
 }
-pub unsafe fn __tzcnt_u32_8(mut a: u32) -> u32 {
+pub unsafe fn __tzcnt_u32_9(mut a: u32) -> u32 {
     return if a != 0 {
         ((a).trailing_zeros() as i32) as u32
     } else {
         32_u32
     };
 }
-pub unsafe fn __blsr_u32_9(mut a: u32) -> u32 {
+pub unsafe fn __blsr_u32_10(mut a: u32) -> u32 {
     return (a) & ((a).wrapping_sub(1_u32));
 }
-pub unsafe fn operator_add_10(mut a: Vec8, mut b: Vec8) -> Vec8 {
+pub unsafe fn operator_add_11(mut a: Vec8, mut b: Vec8) -> Vec8 {
     return {
         let mut __v: Vec8 = ZeroInitialization::zero_init();
         Vec8::constructor_2(
@@ -126,7 +128,7 @@ pub unsafe fn operator_add_10(mut a: Vec8, mut b: Vec8) -> Vec8 {
         __v
     };
 }
-pub unsafe fn operator_mul_11(mut a: Vec8, mut b: Vec8) -> Vec8 {
+pub unsafe fn operator_mul_12(mut a: Vec8, mut b: Vec8) -> Vec8 {
     return {
         let mut __v: Vec8 = ZeroInitialization::zero_init();
         Vec8::constructor_2(
@@ -167,7 +169,7 @@ impl Vec8 {
         return LvalueRef::bind({
             (*this) = {
                 let _a: Vec8 = *this;
-                operator_add_10(_a, o)
+                operator_add_11(_a, o)
             };
             this
         });
@@ -204,7 +206,7 @@ impl Default for Vec8 {
         }
     }
 }
-pub unsafe fn rotate_12(
+pub unsafe fn rotate_13(
     mut x: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_or_si128(
@@ -214,9 +216,9 @@ pub unsafe fn rotate_12(
             .into()
     )));
 }
-pub unsafe fn print_13(mut v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
+pub unsafe fn print_14(mut v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
     let mut b: libcc2rs::Aligned<[u8; 16], libcc2rs::Align16> = libcc2rs::Aligned::new([0_u8; 16]);
-    _mm_store_si128_6(
+    _mm_store_si128_7(
         (b.value.as_mut_ptr() as *mut ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         v,
     );
@@ -233,7 +235,7 @@ pub unsafe fn print_13(mut v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>)
     }
     libc::puts(c"".as_ptr());
 }
-pub unsafe fn count_14(
+pub unsafe fn count_15(
     data: LvalueRef<Const<CxxVector<libc::c_char>>>,
     mut c: libc::c_char,
 ) -> i32 {
@@ -244,7 +246,7 @@ pub unsafe fn count_14(
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm256_set1_epi8((c) as _)));
     'loop_: while ((i).wrapping_add(32_usize)) <= ((*data).size()) {
         'for_body: {
-            let mut block: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_loadu_si256_7(
+            let mut block: ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> = _mm256_loadu_si256_8(
                 ((&(*(*data).element(i)) as *const libc::c_char) as *const libc::c_char
                     as *const ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>),
             );
@@ -285,7 +287,7 @@ unsafe fn main_0() -> i32 {
                         Vec8::constructor_3(&raw mut __v, i as f32);
                         __v
                     };
-                    operator_mul_11(_a, {
+                    operator_mul_12(_a, {
                         let mut __v: Vec8 = ZeroInitialization::zero_init();
                         Vec8::constructor_3(&raw mut __v, 0.5_f32);
                         __v
@@ -299,7 +301,7 @@ unsafe fn main_0() -> i32 {
         c"%g\n".as_ptr() as *const libc::c_char,
         Vec8::sum(LvalueRef::bind(&raw const total)) as f64,
     );
-    print_13(rotate_12(::libcc2rs::Vector::from(::libcc2rs::simd!(
+    print_14(rotate_13(::libcc2rs::Vector::from(::libcc2rs::simd!(
         _mm_set1_epi32(16909188)
     ))));
     object!(
@@ -321,7 +323,7 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        count_14(LvalueRef::bind(&data), 'y' as libc::c_char),
+        count_15(LvalueRef::bind(&data), 'y' as libc::c_char),
     );
     let mut rows: [::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>; 2] = [
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setr_ps(
@@ -368,7 +370,7 @@ unsafe fn main_0() -> i32 {
         (*(pile).element(0_usize)).lanes[(2) as usize],
         (*(pile).element(3_usize)).lanes[(0) as usize],
     );
-    print_13(::libcc2rs::Vector::from(::libcc2rs::simd!(
+    print_14(::libcc2rs::Vector::from(::libcc2rs::simd!(
         _mm_clmulepi64_si128(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(3, 5)))).into(),
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(7, 9)))).into(),
@@ -386,7 +388,7 @@ unsafe fn main_0() -> i32 {
             .into(),
             0
         )));
-    print_13(half);
+    print_14(half);
     libc::printf(
         c"%g\n".as_ptr() as *const libc::c_char,
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_cvtph_ps(((half).clone()).into()))).lanes
@@ -395,18 +397,18 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%u %u %u %d\n".as_ptr() as *const libc::c_char,
         ::libcc2rs::simd!(_lzcnt_u32(1)) as u32,
-        __tzcnt_u32_8(8_u32),
-        __blsr_u32_9(12_u32),
-        __bsrd_0(1000),
+        __tzcnt_u32_9(8_u32),
+        __blsr_u32_10(12_u32),
+        __bsrd_1(1000),
     );
     libc::printf(
         c"%x %x %llx\n".as_ptr() as *const libc::c_char,
-        __rold_3(2147483649_u32, 4),
-        __rolw_2(32769_u16, 1) as i32,
-        __bswapq_1((1) as i64),
+        __rold_4(2147483649_u32, 4),
+        __rolw_3(32769_u16, 1) as i32,
+        __bswapq_2((1) as i64),
     );
     let mut length: i32 = ::libcc2rs::simd!(_mm_cmpistri(
-        (_mm_loadu_si128_5(
+        (_mm_loadu_si128_6(
             (c"hello, world!!!".as_ptr()
                 as *const ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>),
         ))
@@ -426,7 +428,7 @@ unsafe fn main_0() -> i32 {
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_ss((2_f32) as _)))).into()
         )) as i32,
     );
-    print_13(::libcc2rs::Vector::from(::libcc2rs::simd!(
+    print_14(::libcc2rs::Vector::from(::libcc2rs::simd!(
         _mm_insert_epi16(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setzero_si128()))).into(),
             65535,
@@ -462,7 +464,7 @@ unsafe fn main_0() -> i32 {
         )) as f64,
     );
     let mut shifted: [f64; 2] = [0_f64; 2];
-    _mm_storeu_pd_4(
+    _mm_storeu_pd_5(
         shifted.as_mut_ptr(),
         ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_castsi128_pd(
             (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_slli_epi64(
@@ -478,4 +480,8 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

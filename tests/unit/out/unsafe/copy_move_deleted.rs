@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct NoCopy {
@@ -109,10 +111,10 @@ impl VecHolder {
         Constructor::construct(&raw mut (*this).items, ());
     }
 }
-pub unsafe fn bump_0(mut p: *mut NoCopy) {
+pub unsafe fn bump_1(mut p: *mut NoCopy) {
     (*p).v.postfix_inc();
 }
-pub unsafe fn bump_ref_1(r: LvalueRef<Immovable>) {
+pub unsafe fn bump_ref_2(r: LvalueRef<Immovable>) {
     let r = r.as_ptr() as *mut Immovable;
     (*r).v.postfix_inc();
 }
@@ -128,7 +130,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b.v) == (1)) && ((a.v) == (0)));
     assign!(a = RvalueRef(b));
     assert!(((a.v) == (1)) && ((b.v) == (0)));
-    bump_0(&mut a as *mut NoCopy);
+    bump_1(&mut a as *mut NoCopy);
     assert!((a.v) == (2));
     let mut p: PrivateCopy = <PrivateCopy>::default();
     p.v = 3;
@@ -138,7 +140,7 @@ unsafe fn main_0() -> i32 {
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
-    bump_ref_1(LvalueRef::bind(&mut im));
+    bump_ref_2(LvalueRef::bind(&mut im));
     let mut pim: *mut Immovable = &mut im as *mut Immovable;
     assert!(((*pim).v) == (5));
     object!(c, Container, |c| {
@@ -152,9 +154,13 @@ unsafe fn main_0() -> i32 {
     assert!(((h2.items).size()) == (0_usize));
     return 0;
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for PrivateCopy {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn fn_1(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
     let v = v.as_pointer();
     __return.write({
         let mut r = { (*v.upgrade().deref()).clone() };
@@ -17,32 +21,32 @@ pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
     });
     return;
 }
-pub fn fn2_1(v: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Const<Vec<i8>>> {
+pub fn fn2_2(v: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Const<Vec<i8>>> {
     let v = v.const_cast();
     return LvalueRef::bind((v).clone());
 }
-pub fn log_to_2(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args_2: Ptr<i8>, mut args_3: i32) {
+pub fn log_to_3(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args_2: Ptr<i8>, mut args_3: i32) {
     libcc2rs::fprintf(
         (out).clone(),
         (fmt).clone(),
         &Box::<[VaArg]>::from([((args_2).clone()).into(), (args_3).into()]),
     );
 }
-pub fn log_to_3(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args: i32) {
+pub fn log_to_4(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args: i32) {
     libcc2rs::fprintf(
         (out).clone(),
         (fmt).clone(),
         &Box::<[VaArg]>::from([(args).into()]),
     );
 }
-pub fn log_fmt_4(mut fmt: Ptr<i8>, mut v: i32) {
+pub fn log_fmt_5(mut fmt: Ptr<i8>, mut v: i32) {
     libcc2rs::fprintf(
         libcc2rs::c_stdout(),
         (fmt).clone(),
         &Box::<[VaArg]>::from([(v).into()]),
     );
 }
-pub fn put_5(out: LvalueRef<CFile>, mut s: Ptr<i8>) {
+pub fn put_6(out: LvalueRef<CFile>, mut s: Ptr<i8>) {
     let out = out.as_pointer();
     {
         let mut __tmp_0 = { (out).clone() };
@@ -88,7 +92,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                fn_0(
+                fn_1(
                     __tmp_1.as_pointer(),
                     ParameterObject::bind(__tmp_2.as_pointer()),
                 )
@@ -98,12 +102,12 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%s\n",
-        ({ fn2_1(LvalueRef::bind(s.as_pointer()),) })
+        ({ fn2_2(LvalueRef::bind(s.as_pointer()),) })
             .const_cast()
             .decay()
     );
     {
-        log_to_2(
+        log_to_3(
             libcc2rs::c_stdout(),
             Ptr::<i8>::from_string_literal(b"%s %d\n"),
             Ptr::<i8>::from_string_literal(b"runtime"),
@@ -111,19 +115,19 @@ fn main_0() -> i32 {
         )
     };
     {
-        log_to_3(
+        log_to_4(
             libcc2rs::c_stderr(),
             Ptr::<i8>::from_string_literal(b"%d\n"),
             5,
         )
     };
     {
-        log_fmt_4(Ptr::<i8>::from_string_literal(b"%d\n"), 6)
+        log_fmt_5(Ptr::<i8>::from_string_literal(b"%d\n"), 6)
     };
     printf!(b"{} %ju %jd\n", 5_u64, -6_i32 as i64);
     let mut fp: Ptr<CFile> = libcc2rs::c_stdout();
     {
-        put_5(
+        put_6(
             LvalueRef::bind((fp).clone()),
             Ptr::<i8>::from_string_literal(b"value\n"),
         )
@@ -139,11 +143,26 @@ fn main_0() -> i32 {
     fprintf!(libcc2rs::c_stderr(), b"\xff%s\n", (bytes).clone());
     printf!(b"no newline, ");
     {
-        put_5(
+        put_6(
             LvalueRef::bind((fp).clone()),
             Ptr::<i8>::from_string_literal(b"then fputs\n"),
         )
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

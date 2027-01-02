@@ -7,8 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut alive_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub static mut alive_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -30,7 +32,7 @@ impl Buffer {
                 i.prefix_inc();
             }
         }
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Buffer>>) {
         let o = o.as_ptr() as *const Buffer;
@@ -45,14 +47,14 @@ impl Buffer {
                 i.prefix_inc();
             }
         }
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
 }
 impl Destructible for Buffer {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Buffer;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
@@ -72,11 +74,11 @@ impl CopyAssignable for Buffer {
                 i.prefix_inc();
             }
         }
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn sum_2(b: LvalueRef<Const<Buffer>>) -> i32 {
+pub unsafe fn sum_3(b: LvalueRef<Const<Buffer>>) -> i32 {
     let b = b.as_ptr() as *const Buffer;
     let mut s: i32 = 0;
     {
@@ -101,8 +103,8 @@ unsafe fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)) == (2))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (1))
         );
         b.data[(0) as usize] = 100;
         assert!((a.data[(0) as usize]) == (0));
@@ -110,30 +112,33 @@ unsafe fn main_0() -> i32 {
         assign!(c = a);
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)) == (3))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (2))
         );
         {
             let _o: *const Buffer = &c;
             assign!(c = *_o)
         };
-        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2));
-        assert!((sum_2(LvalueRef::bind(&a),)) == (6));
-        assert!((sum_2(LvalueRef::bind(&b),)) == (106));
+        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (2));
+        assert!((sum_3(LvalueRef::bind(&a),)) == (6));
+        assert!((sum_3(LvalueRef::bind(&b),)) == (106));
         object!(d, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3))
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)) == (4))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
         );
         assert!(((a.size) == (4)) && ((a.data[(3) as usize]) == (3)));
         assign!(d = b);
-        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (4));
+        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (4));
         assert!(((b.data[(0) as usize]) == (100)) && ((d.data[(0) as usize]) == (100)));
     }
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_1)) == (0));
     return 0;
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const alive_0);
-    std::cell::LazyCell::force(&*&raw const copies_1);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const alive_1);
+    std::cell::LazyCell::force(&*&raw const copies_2);
 }

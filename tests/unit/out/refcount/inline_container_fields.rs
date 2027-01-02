@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -110,7 +114,7 @@ impl State {
         CxxVector::construct(field_ptr!(this, rows), ());
     }
 }
-pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
+pub fn sum_1(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -123,7 +127,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     }
     return s;
 }
-pub fn fill_1(mut s: Ptr<State>) {
+pub fn fill_2(mut s: Ptr<State>) {
     {
         let mut i: i32 = 0;
         'loop_: while i < 2 {
@@ -188,16 +192,16 @@ pub fn fill_1(mut s: Ptr<State>) {
     };
 }
 thread_local!(
-    pub static copies_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static copy_assigns_4: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copy_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
+    pub static move_assigns_6: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -214,13 +218,13 @@ impl Counted {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
         field!(o, v).write(-1_i32);
-        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
+        (*moves_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Counted {
@@ -228,7 +232,7 @@ impl CopyAssignable for Counted {
         let this = this.as_pointer();
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copy_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
     }
 }
@@ -238,7 +242,7 @@ impl MoveAssignable for Counted {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
         field!(o, v).write(-1_i32);
-        (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
+        (*move_assigns_6.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
     }
 }
@@ -266,11 +270,11 @@ fn main_0() -> i32 {
         CxxVector::construct(field_ptr!(s.clone(), rows), ());
     });
     {
-        fill_1(s.as_pointer())
+        fill_2(s.as_pointer())
     };
     assert!({
         ((*s.borrow()).grid[(1) as usize][(2) as usize] == 5)
-            && (({ sum_0(array_field_ptr!(s.as_pointer(), grid).offset(1).decay(), 3) }) == 12)
+            && (({ sum_1(array_field_ptr!(s.as_pointer(), grid).offset(1).decay(), 3) }) == 12)
     });
     assert!((elem!(field_ref!(s.as_pointer(), arr).decay(), 1_usize).read()) == 7);
     let mut e: Ptr<Elem> = { ((*s.borrow()).elems).element(2_usize) };
@@ -293,7 +297,7 @@ fn main_0() -> i32 {
     (*s.borrow_mut()).count = 3;
     assert!(
         (({
-            sum_0(
+            sum_1(
                 array_field_ptr!({ ((*s.borrow()).elems).element(2_usize) }, hist),
                 4,
             )
@@ -465,8 +469,8 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        (moves_3.with(|rc| *rc.borrow()) == 3)
-            && (copies_2.with(|rc| *rc.borrow()) == 0)
+        (moves_4.with(|rc| *rc.borrow()) == 3)
+            && (copies_3.with(|rc| *rc.borrow()) == 0)
             && ({ (*cb.borrow())[1_usize].v } == 5)
             && ({ (*ca.borrow())[1_usize].v } == -1_i32)
     );
@@ -481,7 +485,7 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        (copies_2.with(|rc| *rc.borrow()) == 3)
+        (copies_3.with(|rc| *rc.borrow()) == 3)
             && ({ (*cc.borrow())[1_usize].v } == 5)
             && ({ (*cb.borrow())[1_usize].v } == 5)
     );
@@ -494,8 +498,8 @@ fn main_0() -> i32 {
         (cb.as_pointer())
     };
     assert!(
-        (copy_assigns_4.with(|rc| *rc.borrow()) == 3)
-            && (move_assigns_5.with(|rc| *rc.borrow()) == 0)
+        (copy_assigns_5.with(|rc| *rc.borrow()) == 3)
+            && (move_assigns_6.with(|rc| *rc.borrow()) == 0)
             && ({ (*cb.borrow())[2_usize].v } == 8)
     );
     {
@@ -505,14 +509,14 @@ fn main_0() -> i32 {
         (ca.as_pointer())
     };
     assert!(
-        (move_assigns_5.with(|rc| *rc.borrow()) == 3)
+        (move_assigns_6.with(|rc| *rc.borrow()) == 3)
             && ({ (*ca.borrow())[2_usize].v } == 8)
             && ({ (*cb.borrow())[2_usize].v } == -1_i32)
     );
     assert!(
-        (moves_3.with(|rc| *rc.borrow()) == 3)
-            && (copies_2.with(|rc| *rc.borrow()) == 3)
-            && (copy_assigns_4.with(|rc| *rc.borrow()) == 3)
+        (moves_4.with(|rc| *rc.borrow()) == 3)
+            && (copies_3.with(|rc| *rc.borrow()) == 3)
+            && (copy_assigns_5.with(|rc| *rc.borrow()) == 3)
     );
     let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
@@ -584,9 +588,23 @@ impl Constructor<(RvalueRef<Self>,)> for Elem {
         Elem::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = copies_2.with(|_| ());
-    let _ = moves_3.with(|_| ());
-    let _ = copy_assigns_4.with(|_| ());
-    let _ = move_assigns_5.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = copies_3.with(|_| ());
+    let _ = moves_4.with(|_| ());
+    let _ = copy_assigns_5.with(|_| ());
+    let _ = move_assigns_6.with(|_| ());
 }

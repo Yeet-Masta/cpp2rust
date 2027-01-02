@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn f_0(list: ParameterObject<CxxInitializerList<i32>>) {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn f_1(list: ParameterObject<CxxInitializerList<i32>>) {
     let list = list.as_pointer();
 }
 #[derive(TypeTraits)]
@@ -41,7 +45,7 @@ impl Holder {
         field!(this, p).write(Pair { a: 0, b: 0 });
     }
 }
-pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
+pub fn sum_2(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.const_cast();
     return { field!(p, a).read() } + { field!(p, b).read() };
 }
@@ -94,7 +98,7 @@ fn main_0() -> i32 {
                     4
                 )))
             );
-            f_0(ParameterObject::bind(__tmp_0.as_pointer()))
+            f_1(ParameterObject::bind(__tmp_0.as_pointer()))
         }
     };
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
@@ -104,7 +108,7 @@ fn main_0() -> i32 {
         RvalueRef::bind(p.as_pointer()),
     );
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
-    assert!(({ sum_1(LvalueRef::bind(p.as_pointer()),) }) == 3);
+    assert!(({ sum_2(LvalueRef::bind(p.as_pointer()),) }) == 3);
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
@@ -117,4 +121,19 @@ fn main_0() -> i32 {
     }
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

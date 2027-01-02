@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -17,7 +21,7 @@ pub struct p4_function_pointer_Item {
     #[offset(4)]
     pub payload: i32,
 }
-pub fn by_key_0(
+pub fn by_key_1(
     a: LvalueRef<Const<p4_function_pointer_Item>>,
     b: LvalueRef<Const<p4_function_pointer_Item>>,
 ) -> bool {
@@ -25,7 +29,7 @@ pub fn by_key_0(
     let b = b.const_cast();
     return { field!(a, key).read() } < { field!(b, key).read() };
 }
-pub fn test_1() {
+pub fn test_2() {
     object!(mut v, CxxVector<p4_function_pointer_Item>, |v| {
         CxxVector::construct(
             v,
@@ -52,7 +56,7 @@ pub fn test_1() {
                 LvalueRef<Const<p4_function_pointer_Item>>,
                 LvalueRef<Const<p4_function_pointer_Item>>,
             ) -> bool,
-        >::new(by_key_0))))
+        >::new(by_key_1))))
         .as_pointer())
         .bind_parameter_object(),
     );
@@ -95,7 +99,7 @@ impl p4_function_object_Descending {
         return { a.read() } > { b.read() };
     }
 }
-pub fn test_2() {
+pub fn test_3() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -142,7 +146,7 @@ impl p4_int_result_ByRemainder {
         }) as i32;
     }
 }
-pub fn test_3() {
+pub fn test_4() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -172,13 +176,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
-    };
-    {
         test_2()
     };
     {
         test_3()
+    };
+    {
+        test_4()
     };
     return 0;
 }
@@ -228,4 +232,19 @@ impl Constructor<(RvalueRef<Self>,)> for p4_function_pointer_Item {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

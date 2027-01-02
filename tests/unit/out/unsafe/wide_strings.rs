@@ -10102,9 +10102,7 @@ pub unsafe fn throwing___throw_bad_array_new_length_128() {
     );
 }
 pub unsafe fn checked_array_size_80(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_128();
     }
@@ -10114,9 +10112,7 @@ pub unsafe fn checked_array_size_80(mut n: usize) -> usize {
     return n;
 }
 pub unsafe fn checked_array_size_92(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u16>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u16>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_128();
     }
@@ -10126,9 +10122,7 @@ pub unsafe fn checked_array_size_92(mut n: usize) -> usize {
     return n;
 }
 pub unsafe fn checked_array_size_103(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u32>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u32>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_128();
     }
@@ -10139,7 +10133,7 @@ pub unsafe fn checked_array_size_103(mut n: usize) -> usize {
 }
 pub unsafe fn checked_array_size_109(mut n: usize) -> usize {
     if (n)
-        > ((9223372036854775807_usize as u64)
+        > (((-1_i32 as usize) as u64)
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {

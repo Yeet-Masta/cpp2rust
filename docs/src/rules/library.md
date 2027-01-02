@@ -121,6 +121,17 @@ makes, whose lines are those of the C++ file, like `__LINE__`. The searchers of
 on a `std::valarray` returns an array, not an expression that is evaluated
 later.
 
+`<bits/c++config.h>` turns off `_GLIBCXX_DEBUG` and `_GLIBCXX_PARALLEL`, whose
+containers and algorithms are other classes and functions, without rules.
+
+Headers of the system include others inside of `extern "C++" {}`, as `<cmath>`
+does, so a visitor that skips the declarations of system headers must not skip a
+`LinkageSpecDecl`.
+
+The operators that the program declares in the global namespace are hidden from
+rules and library functions, as from the code of the standard library, which
+only finds those in the namespaces of their operands.
+
 The containers of `cpp2rust/library` take any allocator, through the functions
 of `<bits/cpp2rust_allocator.h>`. For `std::allocator` these are `new` and
 `delete`, so the nodes of a container are objects like any other. The memory of

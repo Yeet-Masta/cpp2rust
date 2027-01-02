@@ -2592,6 +2592,13 @@ pub fn throwing_operator_New_13(mut size: usize) -> AnyPtr {
     }
     panic!("ub: non-void function does not return a value")
 }
+pub fn check_memory_of_string_41(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_40()
+        };
+    }
+}
 pub fn throwing_basic_string_construct_24(
     __return: Ptr<Vec<i8>>,
     mut n: usize,
@@ -2608,6 +2615,7 @@ pub fn throwing_basic_string_construct_24(
             ))
         };
     }
+    ({ check_memory_of_string_41(n) });
     __return.write(
         vec![c; (n) as usize]
             .iter()

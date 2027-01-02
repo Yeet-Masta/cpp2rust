@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -737,7 +739,7 @@ impl Vir2 {
         (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&Vir2::__VTABLE_0));
     }
 }
-pub unsafe fn as_e1_0(d: LvalueRef<Const<D>>) -> LvalueRef<Const<E1>> {
+pub unsafe fn as_e1_1(d: LvalueRef<Const<D>>) -> LvalueRef<Const<E1>> {
     let d = d.as_ptr() as *const D;
     return LvalueRef::bind(&(*(&raw const (*d).__base_1).cast_mut().cast::<E1>()));
 }
@@ -792,7 +794,7 @@ unsafe fn main_0() -> i32 {
     d2.__base.a = 4;
     d2.d = 3;
     E1::operator_eq(
-        LvalueRef::bind(&raw const (*((as_e1_0(LvalueRef::bind(&d2))).as_ptr() as *const E1))),
+        LvalueRef::bind(&raw const (*((as_e1_1(LvalueRef::bind(&d2))).as_ptr() as *const E1))),
         LvalueRef::bind(&(*(&raw const d.__base_1).cast_mut().cast::<E1>())),
     );
     _ = (
@@ -924,4 +926,8 @@ impl Constructor<(RvalueRef<Self>,)> for D {
         __return.write(*args);
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

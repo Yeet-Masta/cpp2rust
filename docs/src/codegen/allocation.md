@@ -58,4 +58,8 @@ exceptions, `operator new` is `throwing_operator_New` of
 `rules/exception/library.h`, which calls the handler of `std::set_new_handler`
 and throws `std::bad_alloc`, and the length of an array passes through
 `checked_array_size<T>()`, which throws if the size isn't one that can be
-allocated. `malloc()` and `new (std::nothrow)` return a null pointer.
+allocated. The `throwing_…` members of `std::vector`, `std::basic_string` and
+`std::allocator` check the size in the same way. They, and `malloc()` and
+`new (std::nothrow)`, which return a null pointer, only fail for sizes that no
+machine has: one that the system refuses for lack of memory still aborts the
+containers of Rust.

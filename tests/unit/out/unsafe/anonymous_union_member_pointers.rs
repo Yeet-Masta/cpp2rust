@@ -7,12 +7,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_1 {
+pub struct anon_2 {
     pub lo: i16,
     pub hi: i16,
 }
@@ -21,10 +23,10 @@ pub struct anon_1 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union anon_0 {
+pub union anon_1 {
     pub i: i32,
     pub f: f32,
-    pub s: anon_1,
+    pub s: anon_2,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -34,19 +36,19 @@ pub union anon_0 {
 #[memberwise(copy_assign, move_assign)]
 pub struct V {
     pub k: i32,
-    pub anon_0: anon_0,
+    pub anon_1: anon_1,
     pub name: Vec<libc::c_char>,
 }
 impl V {
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<V>) {
         let _a0 = _a0.as_ptr() as *mut V;
         (&raw mut (*this).k).write((*_a0).k);
-        (&raw mut (*this).anon_0).write((*_a0).anon_0);
+        (&raw mut (*this).anon_1).write((*_a0).anon_1);
         (&raw mut (*this).name).write(std::mem::replace(&mut (*_a0).name, vec![0]));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).k).write(0_i32);
-        (&raw mut (*this).anon_0).write(<anon_0>::default());
+        (&raw mut (*this).anon_1).write(<anon_1>::default());
         (&raw mut (*this).name).write(vec![0]);
     }
 }
@@ -90,11 +92,11 @@ unsafe fn main_0() -> i32 {
         __s.push(0);
         (v[(1) as usize].name) = __s;
     };
-    v[(1) as usize].anon_0.i = 65538;
+    v[(1) as usize].anon_1.i = 65538;
     let mut p: DataMemberPointer =
-        DataMemberPointer::from_offset(::std::mem::offset_of!(V, anon_0) as isize);
+        DataMemberPointer::from_offset(::std::mem::offset_of!(V, anon_1) as isize);
     let mut q: DataMemberPointer =
-        DataMemberPointer::from_offset(::std::mem::offset_of!(V, anon_0) as isize);
+        DataMemberPointer::from_offset(::std::mem::offset_of!(V, anon_1) as isize);
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         *(&mut v[(1) as usize] as *mut V)
@@ -106,12 +108,12 @@ unsafe fn main_0() -> i32 {
         .cast::<f32>()) = 1.5_f32;
     libc::printf(
         c"%g %d %s\n".as_ptr() as *const libc::c_char,
-        v[(1) as usize].anon_0.f as f64,
+        v[(1) as usize].anon_1.f as f64,
         v[(1) as usize].k,
         (v[(1) as usize].name).as_ptr(),
     );
     object!(d, D::constructor_1());
-    d.__base.anon_0.i = 5;
+    d.__base.anon_1.i = 5;
     let mut r: DataMemberPointer = (p).convert((::std::mem::offset_of!(D, __base)) as isize);
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
@@ -123,7 +125,7 @@ unsafe fn main_0() -> i32 {
     (*(vp).wrapping_byte_offset((p).offset()).cast::<i32>()) = 9;
     libc::printf(
         c"%d %s\n".as_ptr() as *const libc::c_char,
-        v[(1) as usize].anon_0.i,
+        v[(1) as usize].anon_1.i,
         (v[(1) as usize].name).as_ptr(),
     );
     let mut n: DataMemberPointer =
@@ -141,4 +143,8 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

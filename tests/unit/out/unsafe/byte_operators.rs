@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -22,7 +24,7 @@ unsafe fn main_0() -> i32 {
             match ({
                 match ({
                     {
-                        let mut __tmp_3 = { to_integer_0((a) | (240_u8)) };
+                        let mut __tmp_3 = { to_integer_1((a) | (240_u8)) };
                         (*libcc2rs::cout_unsafe()).put(__tmp_3);
                     };
                     {
@@ -32,7 +34,7 @@ unsafe fn main_0() -> i32 {
                 } as *mut Stream,)
                 {
                     (__tmp_2,) => {
-                        (*__tmp_2).put(to_integer_0((r[(1) as usize]) | (a)));
+                        (*__tmp_2).put(to_integer_1((r[(1) as usize]) | (a)));
                     }
                 };
                 {
@@ -42,7 +44,7 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_1,) => {
-                    (*__tmp_1).put(to_integer_0((!(a)) & (r[(1) as usize])));
+                    (*__tmp_1).put(to_integer_1((!(a)) & (r[(1) as usize])));
                 }
             };
             {
@@ -52,7 +54,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_0,) => {
-                (*__tmp_0).put(to_integer_1((!(a)) ^ (r[(1) as usize])));
+                (*__tmp_0).put(to_integer_2((!(a)) ^ (r[(1) as usize])));
             }
         };
         {
@@ -102,7 +104,7 @@ unsafe fn main_0() -> i32 {
                 .as_ptr() as *mut u8);
             {
                 {
-                    let mut __tmp_7 = { to_integer_0(b) };
+                    let mut __tmp_7 = { to_integer_1(b) };
                     (*libcc2rs::cout_unsafe()).put(__tmp_7);
                 };
                 {
@@ -114,7 +116,7 @@ unsafe fn main_0() -> i32 {
     {
         match ({
             {
-                let mut __tmp_9 = { to_integer_0(r[(1) as usize]) };
+                let mut __tmp_9 = { to_integer_1(r[(1) as usize]) };
                 (*libcc2rs::cout_unsafe()).put(__tmp_9);
             };
             {
@@ -124,7 +126,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_8,) => {
-                (*__tmp_8).put(to_integer_0(r[(2) as usize]));
+                (*__tmp_8).put(to_integer_1(r[(2) as usize]));
             }
         };
         {
@@ -133,10 +135,14 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn to_integer_0(mut b: u8) -> i32 {
+pub unsafe fn to_integer_1(mut b: u8) -> i32 {
     return b as i32;
 }
-pub unsafe fn to_integer_1(mut b: u8) -> u32 {
+pub unsafe fn to_integer_2(mut b: u8) -> u32 {
     return b as u32;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

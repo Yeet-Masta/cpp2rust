@@ -7,6 +7,7 @@
 #ifndef _LOCALE_CLASSES_H
 #define _LOCALE_CLASSES_H 1
 
+#include <bits/cpp2rust_lock.h>
 #include <bits/localefwd.h>
 #include <clocale>
 #include <cstdlib>
@@ -19,9 +20,16 @@
 #include <vector>
 
 // Not a system header, even if one includes it.
-# 23 "bits/locale_classes.h"
+# 24 "bits/locale_classes.h"
 namespace std {
 struct __cpp2rust_locale_impl;
+
+// Guards the indices and the lists of the facets, which grow when they are
+// used, and the global locale.
+inline bool &__cpp2rust_locale_lock() noexcept {
+  static bool locked = false;
+  return locked;
+}
 
 class locale {
 public:
@@ -64,6 +72,7 @@ public:
 
     size_t __index() const {
       static size_t last = 0;
+      __cpp2rust_lock lock(std::__cpp2rust_locale_lock());
       if (index_ == 0) {
         index_ = ++last;
       }
@@ -103,7 +112,9 @@ public:
   static const locale &classic();
 
   const facet *__find(const id &which) const;
-  void __install(const id &which, const facet *added, bool is_made) const;
+  void __install(const id &which, const facet *added) const;
+  // Adds a facet that is made when it is used.
+  const facet *__add(const id &which, const facet *made) const;
   const string &__name_of(category category) const;
 
 private:
@@ -114,25 +125,38 @@ inline bool __cpp2rust_is_classic(const string &name) {
   return name == "C" || name == "POSIX";
 }
 
-// Has the C library use a locale.
+// Has the C library use a locale in this thread.
 class __cpp2rust_c_locale {
 public:
   __cpp2rust_c_locale(int category, const string &name)
-      : category_(category), old_(setlocale(category, nullptr)),
-        is_valid_(true) {
-    if (old_ != name) {
-      is_valid_ = setlocale(category, name.c_str()) != nullptr;
+      : locale_((locale_t)0), old_(uselocale((locale_t)0)), is_valid_(true) {
+    if (old_ == LC_GLOBAL_LOCALE && setlocale(category, nullptr) == name) {
+      return;
+    }
+    locale_ = duplocale(old_);
+    locale_t changed =
+        newlocale(category == LC_ALL ? LC_ALL_MASK : 1 << category,
+                  name.c_str(), locale_);
+    is_valid_ = changed != (locale_t)0;
+    if (is_valid_) {
+      locale_ = changed;
+    }
+    uselocale(locale_);
+  }
+  ~__cpp2rust_c_locale() {
+    if (locale_ != (locale_t)0) {
+      uselocale(old_);
+      freelocale(locale_);
     }
   }
-  ~__cpp2rust_c_locale() { setlocale(category_, old_.c_str()); }
   __cpp2rust_c_locale(const __cpp2rust_c_locale &) = delete;
   __cpp2rust_c_locale &operator=(const __cpp2rust_c_locale &) = delete;
 
   bool is_valid() const { return is_valid_; }
 
 private:
-  int category_;
-  string old_;
+  locale_t locale_;
+  locale_t old_;
   bool is_valid_;
 };
 
@@ -154,12 +178,11 @@ struct __cpp2rust_locale_impl {
   explicit __cpp2rust_locale_impl(const string &name)
       : references(1), is_named(true), facets(64), names(7, name) {}
   __cpp2rust_locale_impl(const __cpp2rust_locale_impl &other)
-      : references(1), is_named(other.is_named), facets(other.facets),
-        names(other.names) {
+      : references(1), is_named(other.is_named), names(other.names) {
+    __cpp2rust_lock lock(std::__cpp2rust_locale_lock());
+    facets = other.facets;
     for (__cpp2rust_locale_facet &it : facets) {
-      if (it.facet != nullptr) {
-        ++it.facet->references_;
-      }
+      acquire(it.facet);
     }
   }
   ~__cpp2rust_locale_impl() {
@@ -168,35 +191,70 @@ struct __cpp2rust_locale_impl {
     }
   }
 
+  static void acquire(const locale::facet *facet) {
+    if (facet != nullptr) {
+      __atomic_add_fetch(&facet->references_, 1, __ATOMIC_RELAXED);
+    }
+  }
+  static void release(const locale::facet *facet) {
+    if (facet != nullptr &&
+        __atomic_sub_fetch(&facet->references_, 1, __ATOMIC_ACQ_REL) == 0) {
+      delete facet;
+    }
+  }
+
+  // Only of an object that no other thread has yet.
   void set(size_t index, const locale::facet *facet, locale::category category,
            bool is_made) {
     if (index >= facets.size()) {
       facets.resize(index + 1);
     }
-    if (facet != nullptr) {
-      ++facet->references_;
-    }
+    acquire(facet);
     const locale::facet *old = facets[index].facet;
     facets[index].facet = facet;
     facets[index].category = category;
     facets[index].is_made = is_made;
-    if (old != nullptr && --old->references_ == 0) {
-      delete old;
+    release(old);
+  }
+
+  // Adds a facet that was just made, unless another thread was faster. Returns
+  // the one that there is then.
+  const locale::facet *add(size_t index, const locale::facet *facet,
+                           locale::category category) {
+    acquire(facet);
+    {
+      __cpp2rust_lock lock(std::__cpp2rust_locale_lock());
+      if (index >= facets.size()) {
+        facets.resize(index + 1);
+      }
+      if (facets[index].facet == nullptr) {
+        facets[index].facet = facet;
+        facets[index].category = category;
+        facets[index].is_made = true;
+        return facet;
+      }
     }
+    release(facet);
+    return find(index);
+  }
+  const locale::facet *find(size_t index) const {
+    __cpp2rust_lock lock(std::__cpp2rust_locale_lock());
+    return index < facets.size() ? facets[index].facet : nullptr;
   }
 
   // Uses the names, and the facets if there are any, of some categories.
   void replace(const __cpp2rust_locale_impl &other,
                locale::category categories) {
+    const __cpp2rust_locale_impl copy(other);
     for (size_t i = 1; i < facets.size(); ++i) {
       if ((facets[i].category & categories) != 0) {
         set(i, nullptr, locale::none, false);
       }
     }
-    for (size_t i = 1; i < other.facets.size(); ++i) {
-      if ((other.facets[i].category & categories) != 0) {
-        set(i, other.facets[i].facet, other.facets[i].category,
-            other.facets[i].is_made);
+    for (size_t i = 1; i < copy.facets.size(); ++i) {
+      if ((copy.facets[i].category & categories) != 0) {
+        set(i, copy.facets[i].facet, copy.facets[i].category,
+            copy.facets[i].is_made);
       }
     }
     is_named = is_named && other.is_named;
@@ -290,11 +348,14 @@ inline locale &__cpp2rust_global_locale() {
   return global;
 }
 
-inline locale::locale() noexcept : impl_(__cpp2rust_global_locale().impl_) {
-  ++impl_->references;
+inline locale::locale() noexcept {
+  const locale &global = __cpp2rust_global_locale();
+  __cpp2rust_lock lock(std::__cpp2rust_locale_lock());
+  impl_ = global.impl_;
+  __atomic_add_fetch(&impl_->references, 1, __ATOMIC_RELAXED);
 }
 inline locale::locale(const locale &other) noexcept : impl_(other.impl_) {
-  ++impl_->references;
+  __atomic_add_fetch(&impl_->references, 1, __ATOMIC_RELAXED);
 }
 inline locale::locale(const char *name)
     : impl_(__cpp2rust_locale_impl::make(name)) {}
@@ -310,18 +371,18 @@ template <class Facet>
 locale::locale(const locale &other, Facet *added)
     : impl_(new __cpp2rust_locale_impl(*other.impl_)) {
   if (added != nullptr) {
-    __install(Facet::id, added, false);
+    __install(Facet::id, added);
     impl_->is_named = false;
   }
 }
 inline locale::~locale() {
-  if (--impl_->references == 0) {
+  if (__atomic_sub_fetch(&impl_->references, 1, __ATOMIC_ACQ_REL) == 0) {
     delete impl_;
   }
 }
 inline const locale &locale::operator=(const locale &other) noexcept {
-  ++other.impl_->references;
-  if (--impl_->references == 0) {
+  __atomic_add_fetch(&other.impl_->references, 1, __ATOMIC_RELAXED);
+  if (__atomic_sub_fetch(&impl_->references, 1, __ATOMIC_ACQ_REL) == 0) {
     delete impl_;
   }
   impl_ = other.impl_;
@@ -335,8 +396,11 @@ inline bool locale::operator==(const locale &other) const {
 }
 inline locale locale::global(const locale &loc) {
   locale &global = __cpp2rust_global_locale();
-  locale old = global;
-  global = loc;
+  locale old = loc;
+  {
+    __cpp2rust_lock lock(std::__cpp2rust_locale_lock());
+    std::swap(global.impl_, old.impl_);
+  }
   if (loc.name() != "*") {
     setlocale(LC_ALL, loc.name().c_str());
   }
@@ -344,12 +408,14 @@ inline locale locale::global(const locale &loc) {
 }
 
 inline const locale::facet *locale::__find(const id &which) const {
-  size_t index = which.__index();
-  return index < impl_->facets.size() ? impl_->facets[index].facet : nullptr;
+  return impl_->find(which.__index());
 }
-inline void locale::__install(const id &which, const facet *added,
-                              bool is_made) const {
-  impl_->set(which.__index(), added, which.__get_category(), is_made);
+inline void locale::__install(const id &which, const facet *added) const {
+  impl_->set(which.__index(), added, which.__get_category(), false);
+}
+inline const locale::facet *locale::__add(const id &which,
+                                          const facet *made) const {
+  return impl_->add(which.__index(), made, which.__get_category());
 }
 inline const string &locale::__name_of(category category) const {
   int index = 0;
@@ -366,11 +432,11 @@ template <class Facet> struct __cpp2rust_standard_facet {
 template <class Facet> const Facet *__cpp2rust_find_facet(const locale &loc) {
   const locale::facet *found = loc.__find(Facet::id);
   if (found == nullptr) {
-    const Facet *made = __cpp2rust_standard_facet<Facet>::make(loc);
-    if (made != nullptr) {
-      loc.__install(Facet::id, made, true);
+    found = __cpp2rust_standard_facet<Facet>::make(loc);
+    if (found == nullptr) {
+      return nullptr;
     }
-    return made;
+    found = loc.__add(Facet::id, found);
   }
   return dynamic_cast<const Facet *>(found);
 }
@@ -391,7 +457,7 @@ template <class Facet> locale locale::combine(const locale &other) const {
     throw runtime_error("locale::combine locale missing facet");
   }
   locale result(*this, static_cast<Facet *>(nullptr));
-  result.__install(Facet::id, found, false);
+  result.__install(Facet::id, found);
   result.impl_->is_named = false;
   return result;
 }

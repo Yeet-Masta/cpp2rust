@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -42,7 +44,7 @@ impl p2_push_back_nothrow_move_Element {
         (&raw mut (*this).copies).write((*other).copies);
     }
 }
-pub unsafe fn test_0() {
+pub unsafe fn test_1() {
     object!(v, CxxVector<p2_push_back_nothrow_move_Element>, |v| {
         Constructor::construct(v, ())
     });
@@ -113,7 +115,7 @@ impl p2_push_back_throwing_move_copyable_Element {
         (&raw mut (*this).copies).write((*other).copies);
     }
 }
-pub unsafe fn test_1() {
+pub unsafe fn test_2() {
     object!(
         v,
         CxxVector<p2_push_back_throwing_move_copyable_Element>,
@@ -172,7 +174,7 @@ impl p2_push_back_throwing_move_not_copyable_Element {
         (&raw mut (*this).moves).write(((*other).moves) + (1));
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_3() {
     object!(
         v,
         CxxVector<p2_push_back_throwing_move_not_copyable_Element>,
@@ -234,7 +236,7 @@ impl Default for p2_push_back_vector_of_vectors_Element {
         unsafe { p2_push_back_vector_of_vectors_Element { copies: 0 } }
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_4() {
     object!(
         inner,
         CxxVector<p2_push_back_vector_of_vectors_Element>,
@@ -250,8 +252,8 @@ pub unsafe fn test_3() {
     assert!(((*(*(v).element(0_usize)).element(0_usize)).copies) == (1));
     assert!(((*(*(v).element(1_usize)).element(0_usize)).copies) == (1));
 }
-pub static mut destructions_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut assignments_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut destructions_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut assignments_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -279,17 +281,17 @@ impl CopyAssignable for p5_erase_range_counts_Element {
         let this = this.as_ptr() as *mut p5_erase_range_counts_Element;
         let other = other.as_ptr() as *const p5_erase_range_counts_Element;
         (*this).value = (*other).value;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_6)).prefix_inc();
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl Destructible for p5_erase_range_counts_Element {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut p5_erase_range_counts_Element;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_5)).prefix_inc();
     }
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_7() {
     object!(v, CxxVector<p5_erase_range_counts_Element>, |v| {
         Constructor::construct(v, ())
     });
@@ -313,8 +315,8 @@ pub unsafe fn test_6() {
             i.prefix_inc();
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_5)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_6)) = 0;
     {
         temporary!(__tmp_8: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
@@ -356,8 +358,8 @@ pub unsafe fn test_6() {
             .bind_parameter_object(),
         )
     };
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) == (2));
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_5)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_6)) == (2));
     assert!(
         (((v).size()) == (3_usize))
             && (((*(v).element(0_usize)).value) == (0))
@@ -372,11 +374,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_0();
     test_1();
     test_2();
     test_3();
-    test_6();
+    test_4();
+    test_7();
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for p2_push_back_nothrow_move_Element {
@@ -444,7 +446,10 @@ impl Constructor<(RvalueRef<Self>,)> for p2_push_back_vector_of_vectors_Element 
         p2_push_back_vector_of_vectors_Element::constructor_3(__return, RvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const destructions_4);
-    std::cell::LazyCell::force(&*&raw const assignments_5);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const destructions_5);
+    std::cell::LazyCell::force(&*&raw const assignments_6);
 }

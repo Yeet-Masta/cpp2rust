@@ -16,7 +16,11 @@ thread_local!(
     pub static in_place_0: Value<std_in_place_t> =
         Rc::new(RefCell::new(<std_in_place_t>::default()));
 );
-pub fn __cpp2rust_construct_1(object: LvalueRef<T>, args: RvalueRef<T>) {
+thread_local!(
+    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn __cpp2rust_construct_2(object: LvalueRef<T>, args: RvalueRef<T>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
@@ -25,7 +29,7 @@ pub fn __cpp2rust_construct_1(object: LvalueRef<T>, args: RvalueRef<T>) {
         __p
     };
 }
-pub fn __cpp2rust_construct_2(object: LvalueRef<T>, args: LvalueRef<Const<T>>) {
+pub fn __cpp2rust_construct_3(object: LvalueRef<T>, args: LvalueRef<Const<T>>) {
     let object = object.as_pointer();
     let args = args.const_cast();
     {
@@ -34,7 +38,7 @@ pub fn __cpp2rust_construct_2(object: LvalueRef<T>, args: LvalueRef<Const<T>>) {
         __p
     };
 }
-pub fn __cpp2rust_construct_3(object: LvalueRef<T>, args: RvalueRef<i32>) {
+pub fn __cpp2rust_construct_4(object: LvalueRef<T>, args: RvalueRef<i32>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
@@ -53,7 +57,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 thread_local!(
-    pub static nullopt_4: Value<std_nullopt_t> = Rc::new(RefCell::new({
+    pub static nullopt_5: Value<std_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_nullopt_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_nullopt_t::constructor_1(__v.as_pointer(), 0);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -70,7 +74,7 @@ impl std_optional_int_ {
     }
 }
 thread_local!(
-    static trivial__6: Value<bool> = Rc::new(RefCell::new(true));
+    static trivial__7: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -105,13 +109,13 @@ impl std_optional_int_ {
     pub fn operator_deref_24(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            (anon_5::value_(field_ptr!(field_ptr!(this, __base), anon_5))).clone(),
+            (anon_6::value_(field_ptr!(field_ptr!(this, __base), anon_6))).clone(),
         );
     }
     pub fn operator_deref_25(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
         return LvalueRef::bind(
-            (anon_5::value_(field_ptr!(field_ptr!(this, __base), anon_5))).clone(),
+            (anon_6::value_(field_ptr!(field_ptr!(this, __base), anon_6))).clone(),
         );
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -126,7 +130,7 @@ impl std_optional_int_ {
         let this = this.const_cast();
         let other = other.as_pointer();
         if field!(field!(this, __base), has_value_).read() {
-            return anon_5::value_(field_ptr!(field_ptr!(this, __base), anon_5)).read();
+            return anon_6::value_(field_ptr!(field_ptr!(this, __base), anon_6)).read();
         }
         return (other.read()) as i32;
     }
@@ -141,7 +145,7 @@ impl std_optional_std_basic_string_char__ {
     }
 }
 thread_local!(
-    static trivial__10: Value<bool> = Rc::new(RefCell::new(false));
+    static trivial__11: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -161,7 +165,7 @@ impl std_optional_std_basic_string_char__ {
     }
     pub fn operator_arrow_23(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
-        return (anon_8::value_(field_ptr!(field_ptr!(this, __base), anon_8))).clone();
+        return (anon_9::value_(field_ptr!(field_ptr!(this, __base), anon_9))).clone();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -175,7 +179,7 @@ impl std_optional_std_basic_string_char__ {
         let this = this.as_pointer();
         if field!(field!(this, __base), has_value_).read() {
             __return.write(
-                anon_8::value_(field_ptr!(field_ptr!(this, __base), anon_8))
+                anon_9::value_(field_ptr!(field_ptr!(this, __base), anon_9))
                     .with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
             );
             return;
@@ -189,7 +193,7 @@ impl std_optional_std_basic_string_char__ {
     }
 }
 thread_local!(
-    static trivial__13: Value<bool> = Rc::new(RefCell::new(false));
+    static trivial__14: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -212,7 +216,7 @@ impl std_optional_T_ {
                 std_optional_T_::construct_36_const_struct_T_ref(
                     LvalueRef::bind(this.clone()),
                     LvalueRef::bind(
-                        (anon_12::value_(field_ptr!(field_ptr!(other, __base), anon_12))).clone(),
+                        (anon_13::value_(field_ptr!(field_ptr!(other, __base), anon_13))).clone(),
                     ),
                 )
             };
@@ -224,14 +228,14 @@ impl std_optional_T_ {
             field!(field!(this, __base), has_value_).write(false);
             {
                 <T as Destructible>::destroy(LvalueRef::bind(
-                    (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone(),
+                    (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone(),
                 ))
             };
         }
     }
     pub fn operator_arrow_23(this: LvalueRef<Self>) -> Ptr<T> {
         let this = this.as_pointer();
-        return (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone();
+        return (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone();
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -243,7 +247,7 @@ impl std_optional_T_ {
             std_optional_T_::check(LvalueRef::bind(this.clone()))
         };
         return LvalueRef::bind(
-            (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone(),
+            (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone(),
         );
     }
     fn check(this: LvalueRef<Const<Self>>) {
@@ -259,7 +263,7 @@ impl std_optional_T_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if field!(field!(this, __base), has_value_).read() {
-            assign!(*anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12)) = value);
+            assign!(*anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13)) = value);
         } else {
             {
                 std_optional_T_::construct_36_struct_T(
@@ -283,16 +287,16 @@ impl std_optional_T_ {
             )
         };
         return LvalueRef::bind(
-            (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone(),
+            (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone(),
         );
     }
     fn construct_36_struct_T(this: LvalueRef<Self>, args: RvalueRef<T>) {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_1(
+            __cpp2rust_construct_2(
                 LvalueRef::bind(
-                    (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone(),
+                    (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -303,9 +307,9 @@ impl std_optional_T_ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_2(
+            __cpp2rust_construct_3(
                 LvalueRef::bind(
-                    (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone(),
+                    (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -316,9 +320,9 @@ impl std_optional_T_ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_3(
+            __cpp2rust_construct_4(
                 LvalueRef::bind(
-                    (anon_12::value_(field_ptr!(field_ptr!(this, __base), anon_12))).clone(),
+                    (anon_13::value_(field_ptr!(field_ptr!(this, __base), anon_13))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -341,16 +345,16 @@ impl std_cpp2rust_optional_unusable_true_ {}
 pub struct std_cpp2rust_optional_unusable_false_ {}
 impl std_cpp2rust_optional_unusable_false_ {}
 thread_local!(
-    pub static cpp2rust_is_trivial_optional_7: Value<bool> =
+    pub static cpp2rust_is_trivial_optional_8: Value<bool> =
         Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
 );
 thread_local!(
-    pub static cpp2rust_is_trivial_optional_11: Value<bool> = Rc::new(RefCell::new(
+    pub static cpp2rust_is_trivial_optional_12: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (false) && (false) && (false),
     ));
 );
 thread_local!(
-    pub static cpp2rust_is_trivial_optional_14: Value<bool> = Rc::new(RefCell::new(
+    pub static cpp2rust_is_trivial_optional_15: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (false) && (false) && (false),
     ));
 );
@@ -363,10 +367,10 @@ pub struct std_cpp2rust_invoke_t {}
 impl std_cpp2rust_optional_storage_int__true_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std_in_place_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_5).write({
-            let __u: Value<anon_5> =
-                Rc::new(RefCell::new(<anon_5 as ZeroInitialization>::zero_init()));
-            anon_5::value_(__u.as_pointer()).write(args.read());
+        field!(this, anon_6).write({
+            let __u: Value<anon_6> =
+                Rc::new(RefCell::new(<anon_6 as ZeroInitialization>::zero_init()));
+            anon_6::value_(__u.as_pointer()).write(args.read());
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         field!(this, has_value_).write(true);
@@ -377,13 +381,13 @@ impl std_cpp2rust_optional_storage_int__true_ {
 #[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
-pub struct anon_5 {
+pub struct anon_6 {
     #[offset(0)]
     #[byte_size(4)]
     #[array_len(4)]
     __bytes: Box<[u8]>,
 }
-impl anon_5 {
+impl anon_6 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -399,16 +403,16 @@ impl anon_5 {
 pub struct std_cpp2rust_optional_storage_int__true_ {
     #[offset(0)]
     #[byte_size(4)]
-    pub anon_5: anon_5,
+    pub anon_6: anon_6,
     #[offset(4)]
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_int__true_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, anon_5).write({
-            let __u: Value<anon_5> =
-                Rc::new(RefCell::new(<anon_5 as ZeroInitialization>::zero_init()));
-            anon_5::none_(__u.as_pointer()).write(0_i8);
+        field!(this, anon_6).write({
+            let __u: Value<anon_6> =
+                Rc::new(RefCell::new(<anon_6 as ZeroInitialization>::zero_init()));
+            anon_6::none_(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         field!(this, has_value_).write(false);
@@ -416,10 +420,10 @@ impl std_cpp2rust_optional_storage_int__true_ {
 }
 impl std_cpp2rust_optional_storage_std_basic_string_char___false_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std_in_place_t, args: Ptr<i8>) {
-        field!(this, anon_8).write({
-            let __u: Value<anon_8> =
-                Rc::new(RefCell::new(<anon_8 as ZeroInitialization>::zero_init()));
-            anon_8::value_(__u.as_pointer()).write({
+        field!(this, anon_9).write({
+            let __u: Value<anon_9> =
+                Rc::new(RefCell::new(<anon_9 as ZeroInitialization>::zero_init()));
+            anon_9::value_(__u.as_pointer()).write({
                 let mut __bytes = (args).to_c_bytes();
                 __bytes.push(0);
                 __bytes
@@ -431,7 +435,7 @@ impl std_cpp2rust_optional_storage_std_basic_string_char___false_ {
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(32)]
-pub struct anon_8 {
+pub struct anon_9 {
     #[offset(0)]
     #[byte_size(32)]
     #[array_len(32)]
@@ -441,7 +445,7 @@ pub struct anon_8 {
     #[byte_size(32)]
     pub value_: Vec<i8>,
 }
-impl anon_8 {
+impl anon_9 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -449,9 +453,9 @@ impl anon_8 {
         field_ptr!(this, value_)
     }
 }
-impl Default for anon_8 {
+impl Default for anon_9 {
     fn default() -> Self {
-        <anon_8 as ZeroInitialization>::zero_init()
+        <anon_9 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -459,16 +463,16 @@ impl Default for anon_8 {
 pub struct std_cpp2rust_optional_storage_std_basic_string_char___false_ {
     #[offset(0)]
     #[byte_size(32)]
-    pub anon_8: anon_8,
+    pub anon_9: anon_9,
     #[offset(32)]
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_std_basic_string_char___false_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, anon_8).write({
-            let __u: Value<anon_8> =
-                Rc::new(RefCell::new(<anon_8 as ZeroInitialization>::zero_init()));
-            anon_8::none_(__u.as_pointer()).write(0_i8);
+        field!(this, anon_9).write({
+            let __u: Value<anon_9> =
+                Rc::new(RefCell::new(<anon_9 as ZeroInitialization>::zero_init()));
+            anon_9::none_(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         field!(this, has_value_).write(false);
@@ -479,15 +483,15 @@ impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char___fals
         let this = this.as_pointer();
         if field!(this, has_value_).read() {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                (anon_8::value_(field_ptr!(this, anon_8))).clone(),
+                (anon_9::value_(field_ptr!(this, anon_9))).clone(),
             ));
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_8)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_9)));
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(4)]
-pub struct anon_12 {
+pub struct anon_13 {
     #[offset(0)]
     #[byte_size(4)]
     #[array_len(4)]
@@ -497,7 +501,7 @@ pub struct anon_12 {
     #[byte_size(4)]
     pub value_: T,
 }
-impl anon_12 {
+impl anon_13 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -505,9 +509,9 @@ impl anon_12 {
         field_ptr!(this, value_)
     }
 }
-impl Default for anon_12 {
+impl Default for anon_13 {
     fn default() -> Self {
-        <anon_12 as ZeroInitialization>::zero_init()
+        <anon_13 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -515,16 +519,16 @@ impl Default for anon_12 {
 pub struct std_cpp2rust_optional_storage_T__false_ {
     #[offset(0)]
     #[byte_size(4)]
-    pub anon_12: anon_12,
+    pub anon_13: anon_13,
     #[offset(4)]
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_T__false_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, anon_12).write({
-            let __u: Value<anon_12> =
-                Rc::new(RefCell::new(<anon_12 as ZeroInitialization>::zero_init()));
-            anon_12::none_(__u.as_pointer()).write(0_i8);
+        field!(this, anon_13).write({
+            let __u: Value<anon_13> =
+                Rc::new(RefCell::new(<anon_13 as ZeroInitialization>::zero_init()));
+            anon_13::none_(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         field!(this, has_value_).write(false);
@@ -536,16 +540,16 @@ impl Destructible for std_cpp2rust_optional_storage_T__false_ {
         if field!(this, has_value_).read() {
             {
                 <T as Destructible>::destroy(LvalueRef::bind(
-                    (anon_12::value_(field_ptr!(this, anon_12))).clone(),
+                    (anon_13::value_(field_ptr!(this, anon_13))).clone(),
                 ))
             };
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_12)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_13)));
     }
 }
 impl std_optional_int_ {}
 impl std_optional_std_basic_string_char__ {}
-pub fn operator_eq_30(
+pub fn operator_eq_31(
     a: LvalueRef<Const<std_optional_int_>>,
     b: LvalueRef<Const<std_optional_int_>>,
 ) -> bool {
@@ -564,11 +568,11 @@ pub fn operator_eq_30(
                 .read()
         }));
 }
-pub fn operator_eq_31(a: LvalueRef<Const<std_optional_int_>>, mut _a1: std_nullopt_t) -> bool {
+pub fn operator_eq_32(a: LvalueRef<Const<std_optional_int_>>, mut _a1: std_nullopt_t) -> bool {
     let a = a.const_cast();
     return !({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) });
 }
-pub fn operator_eq_32(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<i32>>) -> bool {
+pub fn operator_eq_33(a: LvalueRef<Const<std_optional_int_>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({ std_optional_int_::has_value(LvalueRef::bind((a).clone())) })
@@ -618,7 +622,7 @@ impl Destructible for T {
         printf!(b"d%d ", field!(this, v).read());
     }
 }
-pub fn f_33(mut x: i32) -> std_optional_int_ {
+pub fn f_34(mut x: i32) -> std_optional_int_ {
     if x > 0 {
         return {
             temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -635,11 +639,11 @@ pub fn f_33(mut x: i32) -> std_optional_int_ {
     }
     return {
         let __v: Value<std_optional_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        std_optional_int_::constructor_2(__v.as_pointer(), nullopt_4.with(|rc| *rc.borrow()));
+        std_optional_int_::constructor_2(__v.as_pointer(), nullopt_5.with(|rc| *rc.borrow()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn g_34(__return: Ptr<std_optional_std_basic_string_char__>, mut b: bool) {
+pub fn g_35(__return: Ptr<std_optional_std_basic_string_char__>, mut b: bool) {
     if !(b) {
         std_optional_std_basic_string_char__::constructor_1(__return.clone());
         return;
@@ -655,8 +659,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<std_optional_int_> = Rc::new(RefCell::new({ f_33(3) }));
-    let b: Value<std_optional_int_> = Rc::new(RefCell::new({ f_33(-1_i32) }));
+    let a: Value<std_optional_int_> = Rc::new(RefCell::new({ f_34(3) }));
+    let b: Value<std_optional_int_> = Rc::new(RefCell::new({ f_34(-1_i32) }));
     {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
@@ -676,7 +680,7 @@ fn main_0() -> i32 {
     };
     {
         object!(s, std_optional_std_basic_string_char__, |s| ({
-            g_34(s.clone(), true)
+            g_35(s.clone(), true)
         }));
         if { std_optional_std_basic_string_char__::to_bool(LvalueRef::bind(s.as_pointer())) } {
             printf!(
@@ -706,7 +710,7 @@ fn main_0() -> i32 {
             b"%s\n",
             temporary!(__tmp_2, {
                 std_optional_std_basic_string_char__::value_or_35_const_char__ref_arr5arr(
-                    RvalueRef::bind(temporary!(__tmp_3, { g_34(__tmp_3.as_pointer(), false,) })),
+                    RvalueRef::bind(temporary!(__tmp_3, { g_35(__tmp_3.as_pointer(), false,) })),
                     __tmp_2.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"none"),
                 )
@@ -773,7 +777,7 @@ fn main_0() -> i32 {
                     );
                     std_optional_int_::constructor_2(
                         __tmp_6.as_pointer().decay().offset(1),
-                        nullopt_4.with(|rc| *rc.borrow()),
+                        nullopt_5.with(|rc| *rc.borrow()),
                     );
                     std_optional_int_::constructor_6_1(
                         __tmp_6.as_pointer().decay().offset(2),
@@ -814,27 +818,27 @@ fn main_0() -> i32 {
             n,
             ({
                 temporary!(__tmp_9 = Rc::new(RefCell::new(6)));
-                operator_eq_32(
+                operator_eq_33(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(__tmp_9.as_pointer()),
                 )
             }) as i32,
             ({
-                operator_eq_31(
+                operator_eq_32(
                     LvalueRef::bind(b.as_pointer()),
-                    nullopt_4.with(|rc| *rc.borrow()),
+                    nullopt_5.with(|rc| *rc.borrow()),
                 )
             }) as i32
         )
     };
     std_optional_int_::operator_assign_11(
         LvalueRef::bind(a.as_pointer()),
-        nullopt_4.with(|rc| *rc.borrow()),
+        nullopt_5.with(|rc| *rc.borrow()),
     );
     printf!(
         b"%d\n",
         ({
-            operator_eq_30(
+            operator_eq_31(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
@@ -856,6 +860,19 @@ impl Constructor<(RvalueRef<Self>,)> for std_optional_int_ {
         __return.write(args.read());
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_optional_T_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_optional_T_::copy_assign is never defined")
@@ -878,11 +895,12 @@ impl MoveAssignable for std_optional_std_basic_string_char__ {
 }
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_0.with(|_| ());
-    let _ = nullopt_4.with(|_| ());
-    let _ = trivial__6.with(|_| ());
-    let _ = trivial__10.with(|_| ());
-    let _ = trivial__13.with(|_| ());
-    let _ = cpp2rust_is_trivial_optional_7.with(|_| ());
-    let _ = cpp2rust_is_trivial_optional_11.with(|_| ());
-    let _ = cpp2rust_is_trivial_optional_14.with(|_| ());
+    let _ = in_place_index_1.with(|_| ());
+    let _ = nullopt_5.with(|_| ());
+    let _ = trivial__7.with(|_| ());
+    let _ = trivial__11.with(|_| ());
+    let _ = trivial__14.with(|_| ());
+    let _ = cpp2rust_is_trivial_optional_8.with(|_| ());
+    let _ = cpp2rust_is_trivial_optional_12.with(|_| ());
+    let _ = cpp2rust_is_trivial_optional_15.with(|_| ());
 }

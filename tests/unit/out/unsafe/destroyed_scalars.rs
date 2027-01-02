@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -26,16 +28,16 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_0)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_1)).prefix_inc();
     }
 }
 impl Destructible for Counted {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Counted;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_0)).prefix_dec();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_1)).prefix_dec();
     }
 }
-pub static mut live_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut live_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -239,7 +241,7 @@ impl Stack_Counted_ {
         (&raw mut (*this).size).write(4);
     }
 }
-pub unsafe fn test_1(mut name: *const libc::c_char) {
+pub unsafe fn test_2(mut name: *const libc::c_char) {
     let mut stack: *mut Stack_int_ =
         Box::leak(Box::<Stack_int_>::new(<Stack_int_>::default())) as *mut Stack_int_;
     Stack_int_::pop(LvalueRef::bind(&raw mut (*stack)));
@@ -278,7 +280,7 @@ pub unsafe fn test_1(mut name: *const libc::c_char) {
         calls,
     );
 }
-pub unsafe fn test_2(mut name: *const libc::c_char) {
+pub unsafe fn test_3(mut name: *const libc::c_char) {
     let mut stack: *mut Stack_double_ =
         Box::leak(Box::<Stack_double_>::new(<Stack_double_>::default())) as *mut Stack_double_;
     Stack_double_::pop(LvalueRef::bind(&raw mut (*stack)));
@@ -317,7 +319,7 @@ pub unsafe fn test_2(mut name: *const libc::c_char) {
         calls,
     );
 }
-pub unsafe fn test_3(mut name: *const libc::c_char) {
+pub unsafe fn test_4(mut name: *const libc::c_char) {
     let mut stack: *mut Stack_int_ptr_ =
         Box::leak(Box::<Stack_int_ptr_>::new(<Stack_int_ptr_>::default())) as *mut Stack_int_ptr_;
     Stack_int_ptr_::pop(LvalueRef::bind(&raw mut (*stack)));
@@ -356,7 +358,7 @@ pub unsafe fn test_3(mut name: *const libc::c_char) {
         calls,
     );
 }
-pub unsafe fn test_4(mut name: *const libc::c_char) {
+pub unsafe fn test_5(mut name: *const libc::c_char) {
     let mut stack: *mut Stack_Plain_ =
         Box::leak(Box::<Stack_Plain_>::new(<Stack_Plain_>::default())) as *mut Stack_Plain_;
     Stack_Plain_::pop(LvalueRef::bind(&raw mut (*stack)));
@@ -395,7 +397,7 @@ pub unsafe fn test_4(mut name: *const libc::c_char) {
         calls,
     );
 }
-pub unsafe fn test_5(mut name: *const libc::c_char) {
+pub unsafe fn test_6(mut name: *const libc::c_char) {
     let mut stack: *mut Stack_Counted_ = {
         let __p: *mut Stack_Counted_ = Box::leak(Box::new(<Stack_Counted_>::zero_init()));
         Stack_Counted_::constructor_1(__p);
@@ -450,27 +452,30 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_1(c"int".as_ptr());
-    test_2(c"double".as_ptr());
-    test_3(c"pointer".as_ptr());
-    test_4(c"struct".as_ptr());
-    test_5(c"counted".as_ptr());
+    test_2(c"int".as_ptr());
+    test_3(c"double".as_ptr());
+    test_4(c"pointer".as_ptr());
+    test_5(c"struct".as_ptr());
+    test_6(c"counted".as_ptr());
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut live_0),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut live_1),
     );
     let mut numbers: [i32; 3] = [1, 2, 3];
     let mut p: *mut i32 = numbers.as_mut_ptr();
-    destroy_at_6(p.postfix_inc());
+    destroy_at_7(p.postfix_inc());
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *p);
     0
 }
-pub unsafe fn destroy_object_7(mut location: *mut i32) {
+pub unsafe fn destroy_object_8(mut location: *mut i32) {
     {}
 }
-pub unsafe fn destroy_at_6(mut location: *mut i32) {
-    destroy_object_7(location);
+pub unsafe fn destroy_at_7(mut location: *mut i32) {
+    destroy_object_8(location);
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const live_0);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const live_1);
 }

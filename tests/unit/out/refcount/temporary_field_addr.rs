@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -68,7 +72,7 @@ impl Outer {
         field!(this, name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
 }
-pub fn make_0(__return: Ptr<Outer>, calls: LvalueRef<i32>) {
+pub fn make_1(__return: Ptr<Outer>, calls: LvalueRef<i32>) {
     let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
@@ -98,7 +102,7 @@ pub fn make_0(__return: Ptr<Outer>, calls: LvalueRef<i32>) {
     };
     return;
 }
-pub fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+pub fn sum_2(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let values = values.const_cast();
     let mut total: i32 = 0;
     {
@@ -128,9 +132,9 @@ fn main_0() -> i32 {
     let mut member: i32 = {
         temporary!(__tmp_1: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            sum_1(LvalueRef::bind(
+            sum_2(LvalueRef::bind(
                 match temporary!(__tmp_1, {
-                    make_0(__tmp_1.as_pointer(), LvalueRef::bind(calls.as_pointer()))
+                    make_1(__tmp_1.as_pointer(), LvalueRef::bind(calls.as_pointer()))
                 }) {
                     __tmp_0 => field_ptr!(__tmp_0, values),
                 },
@@ -140,9 +144,9 @@ fn main_0() -> i32 {
     let mut nested: i32 = {
         temporary!(__tmp_3: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            sum_1(LvalueRef::bind(
+            sum_2(LvalueRef::bind(
                 match temporary!(__tmp_3, {
-                    make_0(__tmp_3.as_pointer(), LvalueRef::bind(calls.as_pointer()))
+                    make_1(__tmp_3.as_pointer(), LvalueRef::bind(calls.as_pointer()))
                 }) {
                     __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                 },
@@ -152,7 +156,7 @@ fn main_0() -> i32 {
     let mut element: i32 = {
         temporary!(__tmp_4: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ((*temporary!(__tmp_4, {
-            make_0(__tmp_4.as_pointer(), LvalueRef::bind(calls.as_pointer()))
+            make_1(__tmp_4.as_pointer(), LvalueRef::bind(calls.as_pointer()))
         })
         .upgrade()
         .deref())
@@ -163,7 +167,7 @@ fn main_0() -> i32 {
     let mut length: usize = {
         temporary!(__tmp_6: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match temporary!(__tmp_6, {
-            make_0(__tmp_6.as_pointer(), LvalueRef::bind(calls.as_pointer()))
+            make_1(__tmp_6.as_pointer(), LvalueRef::bind(calls.as_pointer()))
         }) {
             __tmp_5 => array_field_ptr!(__tmp_5, name),
         })
@@ -173,7 +177,7 @@ fn main_0() -> i32 {
     let mut aggregate: i32 = {
         temporary!(__tmp_8: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            sum_1(LvalueRef::bind(
+            sum_2(LvalueRef::bind(
                 match temporary!(__tmp_8, {
                     CxxVector::construct(
                         field_ptr!(__tmp_8.as_pointer(), values),
@@ -214,4 +218,19 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -16,6 +16,8 @@ pub struct __mbstate_t {
     pub __count: i32,
     pub __value: u32,
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -150,4 +152,8 @@ unsafe fn main_0() -> i32 {
     libc::remove(c"d6.txt".as_ptr());
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

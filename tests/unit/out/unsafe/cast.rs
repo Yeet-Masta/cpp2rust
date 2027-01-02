@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub type E = u32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
@@ -59,7 +61,7 @@ impl Bag {
         Constructor::construct(&raw mut (*this).items, ());
     }
 }
-pub unsafe fn adjacent_arrays_0() {
+pub unsafe fn adjacent_arrays_1() {
     let mut a: [i32; 4] = [1, 2, 3, 4];
     let mut b: [i32; 4] = [5, 6, 7, 8];
     let mut ia: usize = a.as_mut_ptr() as usize;
@@ -95,7 +97,7 @@ pub unsafe fn adjacent_arrays_0() {
     assert!((pa as usize) == (ia));
     assert!((*((pa as usize) as *mut i32).offset((1) as isize)) == (2));
 }
-pub unsafe fn compare_physical_1() {
+pub unsafe fn compare_physical_2() {
     let mut a: [i32; 4] = [1, 2, 3, 4];
     let mut b: [i32; 2] = [5, 6];
     let mut ia: usize = a.as_mut_ptr() as usize;
@@ -148,7 +150,7 @@ pub unsafe fn compare_physical_1() {
     assert!((null as usize) == (0_usize));
     assert!(((null as usize) as *mut i32).is_null());
 }
-pub unsafe fn order_physical_2() {
+pub unsafe fn order_physical_3() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let mut px: *mut i32 = &mut x as *mut i32;
@@ -217,7 +219,7 @@ pub unsafe fn order_physical_2() {
     assert!(((kept) != (px as *mut ::libc::c_void)) && (!((kept).is_null())));
     assert!((((px as usize) as *mut ::libc::c_void) as *mut i32) == (px));
 }
-pub unsafe fn compare_fields_3() {
+pub unsafe fn compare_fields_4() {
     let mut grids: [Grid; 2] = [<Grid>::default(); 2];
     let mut g: *mut Grid = &mut grids[(1) as usize] as *mut Grid;
     let mut cells: *mut i32 = (*g).cells[(0) as usize].as_mut_ptr();
@@ -246,7 +248,7 @@ pub unsafe fn compare_fields_3() {
             != ((*g).cells[(1) as usize].as_mut_ptr())
     );
 }
-pub unsafe fn over_aligned_4() {
+pub unsafe fn over_aligned_5() {
     let mut c: libc::c_char = 'c' as libc::c_char;
     assert!(((&mut c as *mut libc::c_char) as usize) != (0_usize));
     let mut w: [Wide; 3] = [<Wide>::default(); 3];
@@ -274,7 +276,7 @@ pub unsafe fn over_aligned_4() {
         }
     };
 }
-pub unsafe fn vector_capacity_5() {
+pub unsafe fn vector_capacity_6() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
     CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     CxxVector::push_back((&mut v).bind_lvalue(), 1);
@@ -303,7 +305,7 @@ pub unsafe fn vector_capacity_5() {
             == (3)
     );
 }
-pub unsafe fn nested_6() {
+pub unsafe fn nested_7() {
     let mut g: Grid = <Grid>::default();
     let mut ig: usize = (&mut g as *mut Grid) as usize;
     assert!(
@@ -398,7 +400,7 @@ pub unsafe fn nested_6() {
             == (&mut (*(*(vv).element(1_usize)).element(2_usize)) as *mut i32)
     );
 }
-pub unsafe fn struct_fields_7() {
+pub unsafe fn struct_fields_8() {
     let mut pr: Pair = Pair { x: 1, y: 2 };
     let mut ip: usize = (&mut pr as *mut Pair) as usize;
     assert!(
@@ -416,7 +418,7 @@ pub unsafe fn struct_fields_7() {
     assert!(((*pp).y) == (20));
     assert!((pp) == (&mut pr as *mut Pair));
 }
-pub unsafe fn heap_8() {
+pub unsafe fn heap_9() {
     let mut h: *mut i32 = Box::leak(Box::new([1, 2, 3])).as_mut_ptr();
     let mut ih: usize = h as usize;
     (*(ih as *mut i32).offset((2) as isize)) = 9;
@@ -441,7 +443,7 @@ pub unsafe fn heap_8() {
             as *mut ::libc::c_void,
     );
 }
-pub unsafe fn c_strings_9() {
+pub unsafe fn c_strings_10() {
     let mut s: [libc::c_char; 6] = std::mem::transmute(*b"hello\0");
     let mut p: *mut libc::c_char = (s.as_mut_ptr() as usize) as *mut libc::c_char;
     assert!((libc::strlen((p).cast_const())) == (5_usize));
@@ -483,15 +485,15 @@ pub unsafe fn c_strings_9() {
     );
     assert!((libc::strcmp((d.as_mut_ptr()).cast_const(), c"hello".as_ptr())) == (0));
 }
-pub unsafe fn half_10(mut x: f64) -> f64 {
+pub unsafe fn half_11(mut x: f64) -> f64 {
     return (x) / (2_f64);
 }
-pub unsafe fn bool_to_floating_11() {
+pub unsafe fn bool_to_floating_12() {
     let mut b: bool = true;
     let mut d: f64 = b as u8 as f64;
     let mut f: f32 = b as u8 as f32;
     assert!(((d) == (1_f64)) && ((f) == (1_f32)));
-    assert!(((b as u8 as f64) + (half_10(b as u8 as f64,))) == (1.5_f64));
+    assert!(((b as u8 as f64) + (half_11(b as u8 as f64,))) == (1.5_f64));
     b = 0.5_f64 != 0.0;
     assert!(b);
 }
@@ -513,17 +515,21 @@ unsafe fn main_0() -> i32 {
     let mut e: E = (i) as E;
     assert!((e as i32) == (E_C as i32));
     assert!((e as i32) == (2));
-    adjacent_arrays_0();
-    compare_physical_1();
-    order_physical_2();
-    compare_fields_3();
-    over_aligned_4();
-    vector_capacity_5();
-    nested_6();
-    struct_fields_7();
-    heap_8();
-    c_strings_9();
-    bool_to_floating_11();
+    adjacent_arrays_1();
+    compare_physical_2();
+    order_physical_3();
+    compare_fields_4();
+    over_aligned_5();
+    vector_capacity_6();
+    nested_7();
+    struct_fields_8();
+    heap_9();
+    c_strings_10();
+    bool_to_floating_12();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

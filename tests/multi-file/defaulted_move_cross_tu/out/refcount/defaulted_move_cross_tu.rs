@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
@@ -57,7 +61,7 @@ impl T {
         CxxVector::construct(field_ptr!(this, v), ());
     }
 }
-pub fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
+pub fn sum_1(s: LvalueRef<Const<S>>) -> i32 {
     let s = s.const_cast();
     return { ({ (((*s.upgrade().deref()).v).size()) as i32 } + { array_elem!(s, n, 0).read() }) }
         + { array_elem!(s, n, 1).read() };
@@ -68,8 +72,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
-    assert!(({ sum_0(LvalueRef::bind(s.as_pointer()),) }) == 7);
-    assert!(({ shuffle_1(3,) }) == 10);
+    assert!(({ sum_1(LvalueRef::bind(s.as_pointer()),) }) == 7);
+    assert!(({ shuffle_2(3,) }) == 10);
     object!(t, T, |t| {
         CxxVector::construct(
             field_ptr!(t.clone(), v),
@@ -84,7 +88,7 @@ fn main_0() -> i32 {
     assert!(({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 2);
     return 0;
 }
-pub fn shuffle_1(mut x: i32) -> i32 {
+pub fn shuffle_2(mut x: i32) -> i32 {
     object!(a, S::constructor_1(x));
     object!(b, S::constructor_3(RvalueRef::bind(a.as_pointer())));
     assert!({ ((*a.borrow()).v).empty() });
@@ -110,6 +114,21 @@ pub fn shuffle_1(mut x: i32) -> i32 {
             && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0)
             && (({ T::size(LvalueRef::bind(w.as_pointer()),) }) == 1)
     );
-    return { sum_0(LvalueRef::bind(c.as_pointer())) };
+    return { sum_1(LvalueRef::bind(c.as_pointer())) };
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -27,6 +27,33 @@ pub static mut memory_order_seq_cst_4: std::cell::LazyCell<std_memory_order> =
 pub unsafe fn atomic_thread_fence_5(mut _a0: std_memory_order) {
     ::libcc2rs::atomic_fence();
 }
+pub unsafe fn __cpp2rust_clear_padding_6(value: LvalueRef<P>) {
+    let value = value.as_ptr() as *mut P;
+    {
+        let _ = value;
+    };
+}
+pub unsafe fn __cpp2rust_clear_padding_7(_a0: LvalueRef<i32>) {
+    let _a0 = _a0.as_ptr() as *mut i32;
+}
+pub unsafe fn __cpp2rust_clear_padding_8(_a0: LvalueRef<u64>) {
+    let _a0 = _a0.as_ptr() as *mut u64;
+}
+pub unsafe fn __cpp2rust_clear_padding_9(_a0: LvalueRef<bool>) {
+    let _a0 = _a0.as_ptr() as *mut bool;
+}
+pub unsafe fn __cpp2rust_clear_padding_10(_a0: LvalueRef<*mut S>) {
+    let _a0 = _a0.as_ptr() as *mut *mut S;
+}
+pub unsafe fn __cpp2rust_clear_padding_11(_a0: LvalueRef<f64>) {
+    let _a0 = _a0.as_ptr() as *mut f64;
+}
+pub unsafe fn __cpp2rust_clear_padding_12(_a0: LvalueRef<*mut i32>) {
+    let _a0 = _a0.as_ptr() as *mut *mut i32;
+}
+pub unsafe fn __cpp2rust_clear_padding_13(_a0: LvalueRef<E>) {
+    let _a0 = _a0.as_ptr() as *mut E;
+}
 impl std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
     pub unsafe fn constructor_2_1(this: *mut Self, value: LvalueRef<f64>) {
         let value = value.as_ptr() as *mut f64;
@@ -71,13 +98,62 @@ impl std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
         let this = this.as_ptr()
             as *const std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__;
         let expected = expected.as_ptr() as *mut f64;
-        return ::libcc2rs::atomic_compare_exchange_unsafe(
+        __cpp2rust_clear_padding_11(LvalueRef::bind(expected));
+        __cpp2rust_clear_padding_11(LvalueRef::bind(&mut desired));
+        {
+            return ::libcc2rs::atomic_compare_exchange_unsafe(
+                std___cpp2rust_atomic_object_double_::__object(LvalueRef::bind(
+                    &raw const (*this).__base,
+                )),
+                expected,
+                (&mut desired as *mut f64).read(),
+            );
+        }
+        let mut found: f64 = *expected;
+        'loop_: while !(::libcc2rs::atomic_compare_exchange_unsafe(
             std___cpp2rust_atomic_object_double_::__object(LvalueRef::bind(
                 &raw const (*this).__base,
             )),
-            expected,
+            &mut found as *mut f64,
             (&mut desired as *mut f64).read(),
-        );
+        )) {
+            let mut value: f64 = found;
+            __cpp2rust_clear_padding_11(LvalueRef::bind(&mut value));
+            if ({
+                let sa = core::slice::from_raw_parts(
+                    ((&mut value as *mut f64) as *const ::libc::c_void) as *const u8,
+                    ::std::mem::size_of::<f64>(),
+                );
+                let sb = core::slice::from_raw_parts(
+                    ((expected) as *const ::libc::c_void) as *const u8,
+                    ::std::mem::size_of::<f64>(),
+                );
+                let mut diff = 0_i32;
+                for (x, y) in sa.iter().zip(sb.iter()) {
+                    if x != y {
+                        diff = (*x as i32) - (*y as i32);
+                        break;
+                    }
+                }
+                diff
+            }) != (0)
+            {
+                {
+                    let mut __tmp_0 = { (expected) as *mut ::libc::c_void };
+                    let mut __tmp_1 = { (&mut found as *mut f64) as *const ::libc::c_void };
+                    if (::std::mem::size_of::<f64>()) != 0 {
+                        ::std::ptr::copy_nonoverlapping(
+                            __tmp_1,
+                            __tmp_0,
+                            ::std::mem::size_of::<f64>(),
+                        )
+                    }
+                    (__tmp_0)
+                };
+                return false;
+            }
+        }
+        return true;
     }
 }
 impl Default for std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
@@ -112,17 +188,24 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
             this.as_ptr() as *const std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__;
         let mut value: P =
             *std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base));
-        (&mut value as *mut P).write(::libcc2rs::atomic_load_unsafe(
-            std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base)),
-        ));
+        ((&mut value as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>()).write(
+            ::libcc2rs::atomic_load_unsafe(
+                (std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(
+                    &raw const (*this).__base,
+                )))
+                .cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+            ),
+        );
         return value;
     }
     pub unsafe fn store(this: LvalueRef<Const<Self>>, mut value: P, mut _a1: std_memory_order) {
         let this =
             this.as_ptr() as *const std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__;
+        __cpp2rust_clear_padding_6(LvalueRef::bind(&mut value));
         ::libcc2rs::atomic_store_unsafe(
-            std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base)),
-            (&mut value as *mut P).read(),
+            (std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base)))
+                .cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+            ((&mut value as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>()).read(),
         );
     }
     pub unsafe fn exchange(
@@ -132,11 +215,17 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
     ) -> P {
         let this =
             this.as_ptr() as *const std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__;
+        __cpp2rust_clear_padding_6(LvalueRef::bind(&mut value));
         let mut old: P = value;
-        (&mut old as *mut P).write(::libcc2rs::atomic_exchange_unsafe(
-            std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base)),
-            (&mut value as *mut P).read(),
-        ));
+        ((&mut old as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>()).write(
+            ::libcc2rs::atomic_exchange_unsafe(
+                (std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(
+                    &raw const (*this).__base,
+                )))
+                .cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+                ((&mut value as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>()).read(),
+            ),
+        );
         return old;
     }
     pub unsafe fn compare_exchange_strong_8(
@@ -148,11 +237,62 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
         let this =
             this.as_ptr() as *const std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__;
         let expected = expected.as_ptr() as *mut P;
-        return ::libcc2rs::atomic_compare_exchange_unsafe(
-            std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base)),
-            expected,
-            (&mut desired as *mut P).read(),
-        );
+        __cpp2rust_clear_padding_6(LvalueRef::bind(expected));
+        __cpp2rust_clear_padding_6(LvalueRef::bind(&mut desired));
+        {
+            return ::libcc2rs::atomic_compare_exchange_unsafe(
+                (std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(
+                    &raw const (*this).__base,
+                )))
+                .cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+                (expected).cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+                ((&mut desired as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>()).read(),
+            );
+        }
+        let mut found: P = *expected;
+        'loop_: while !(::libcc2rs::atomic_compare_exchange_unsafe(
+            (std___cpp2rust_atomic_object_P_::__object(LvalueRef::bind(&raw const (*this).__base)))
+                .cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+            (&mut found as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>(),
+            ((&mut desired as *mut P).cast::<[::std::mem::MaybeUninit<u8>; 8]>()).read(),
+        )) {
+            let mut value: P = found;
+            __cpp2rust_clear_padding_6(LvalueRef::bind(&mut value));
+            if ({
+                let sa = core::slice::from_raw_parts(
+                    ((&mut value as *mut P) as *const ::libc::c_void) as *const u8,
+                    ::std::mem::size_of::<P>(),
+                );
+                let sb = core::slice::from_raw_parts(
+                    ((expected) as *const ::libc::c_void) as *const u8,
+                    ::std::mem::size_of::<P>(),
+                );
+                let mut diff = 0_i32;
+                for (x, y) in sa.iter().zip(sb.iter()) {
+                    if x != y {
+                        diff = (*x as i32) - (*y as i32);
+                        break;
+                    }
+                }
+                diff
+            }) != (0)
+            {
+                {
+                    let mut __tmp_2 = { (expected) as *mut ::libc::c_void };
+                    let mut __tmp_3 = { (&mut found as *mut P) as *const ::libc::c_void };
+                    if (::std::mem::size_of::<P>()) != 0 {
+                        ::std::ptr::copy_nonoverlapping(
+                            __tmp_3,
+                            __tmp_2,
+                            ::std::mem::size_of::<P>(),
+                        )
+                    }
+                    (__tmp_2)
+                };
+                return false;
+            }
+        }
+        return true;
     }
 }
 impl std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
@@ -198,6 +338,7 @@ impl std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
     pub unsafe fn store(this: LvalueRef<Const<Self>>, mut value: E, mut _a1: std_memory_order) {
         let this =
             this.as_ptr() as *const std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__;
+        __cpp2rust_clear_padding_13(LvalueRef::bind(&mut value));
         ::libcc2rs::atomic_store_unsafe(
             std___cpp2rust_atomic_object_E_::__object(LvalueRef::bind(&raw const (*this).__base)),
             (&mut value as *mut E).read(),
@@ -222,7 +363,7 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
         );
     }
 }
-pub static mut is_always_lock_free_9: std::cell::LazyCell<bool> =
+pub static mut is_always_lock_free_17: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -911,6 +1052,9 @@ impl std___cpp2rust_atomic_object_int_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<i32>) {
         let value = value.as_ptr() as *mut i32;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_7(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut i32 {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_int_;
@@ -937,6 +1081,9 @@ impl std___cpp2rust_atomic_object_bool_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<bool>) {
         let value = value.as_ptr() as *mut bool;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_9(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut bool {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_bool_;
@@ -963,6 +1110,9 @@ impl std___cpp2rust_atomic_object_unsigned_long_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<u64>) {
         let value = value.as_ptr() as *mut u64;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_8(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut u64 {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_unsigned_long_;
@@ -989,6 +1139,9 @@ impl std___cpp2rust_atomic_object_S_ptr_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<*mut S>) {
         let value = value.as_ptr() as *mut *mut S;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_10(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut *mut S {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_S_ptr_;
@@ -1004,6 +1157,7 @@ impl Default for std___cpp2rust_atomic_object_S_ptr_ {
         }
     }
 }
+static mut __refers_26: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1019,6 +1173,9 @@ impl std___cpp2rust_atomic_object_double_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<f64>) {
         let value = value.as_ptr() as *mut f64;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_11(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut f64 {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_double_;
@@ -1045,6 +1202,9 @@ impl std___cpp2rust_atomic_object_int_ptr_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<*mut i32>) {
         let value = value.as_ptr() as *mut *mut i32;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_12(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut *mut i32 {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_int_ptr_;
@@ -1060,6 +1220,7 @@ impl Default for std___cpp2rust_atomic_object_int_ptr_ {
         }
     }
 }
+static mut __refers_28: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1072,6 +1233,9 @@ impl std___cpp2rust_atomic_object_P_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<P>) {
         let value = value.as_ptr() as *mut P;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_6(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut P {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_P_;
@@ -1093,6 +1257,9 @@ impl std___cpp2rust_atomic_object_E_ {
     unsafe fn constructor_2(this: *mut Self, value: LvalueRef<E>) {
         let value = value.as_ptr() as *mut E;
         (&raw mut (*this).value_).write(*value);
+        {
+            __cpp2rust_clear_padding_13(LvalueRef::bind(&mut (*this).value_));
+        }
     }
     unsafe fn __object(this: LvalueRef<Const<Self>>) -> *mut E {
         let this = this.as_ptr() as *const std___cpp2rust_atomic_object_E_;
@@ -1379,19 +1546,21 @@ impl Default for std_atomic_flag {
         unsafe { std_atomic_flag { value_: false } }
     }
 }
-pub unsafe fn atomic_store_14(mut a: *mut std_atomic_unsigned_long_, mut value: u64) {
+pub unsafe fn atomic_store_30(mut a: *mut std_atomic_unsigned_long_, mut value: u64) {
     std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__::store(
         LvalueRef::bind(&raw const (*a).__base.__base),
         value,
         *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
     );
 }
-pub unsafe fn atomic_load_15(mut a: *const std_atomic_unsigned_long_) -> u64 {
+pub unsafe fn atomic_load_31(mut a: *const std_atomic_unsigned_long_) -> u64 {
     return std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__::load ( LvalueRef::bind(&raw const ( * a ) . __base . __base ) ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4)  , ) ;
 }
-pub unsafe fn atomic_fetch_add_16(mut a: *mut std_atomic_unsigned_long_, mut n: u64) -> u64 {
+pub unsafe fn atomic_fetch_add_32(mut a: *mut std_atomic_unsigned_long_, mut n: u64) -> u64 {
     return std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__::fetch_add ( LvalueRef::bind(&raw const ( * a ) . __base ) , n ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4)  , ) ;
 }
+pub static mut in_place_index_33: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1633,13 +1802,37 @@ impl std___control_block {
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) + (1_i64);
+            {
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub unsafe fn acquire_used(mut block: *mut std___control_block) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let mut uses: i64 = ::libcc2rs::atomic_load_unsafe(&mut (*block).uses as *mut i64);
+        'loop_: while (uses) != (0_i64) {
+            if ::libcc2rs::atomic_compare_exchange_unsafe(
+                &mut (*block).uses as *mut i64,
+                &mut uses as *mut i64,
+                (uses) + (1_i64),
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) - (1_i64);
-            if ((*block).uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -1647,13 +1840,21 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
+            {
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
-            if ((*block).weak_uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 {
                     let __p = block;
                     if !__p.is_null() {
@@ -1800,7 +2001,7 @@ impl std___pointer_block_std_atomic_int__ {
     }
 }
 impl std_shared_ptr_std_atomic_int__ {}
-pub unsafe fn make_shared_17(__return: *mut std_shared_ptr_std_atomic_int__, args: RvalueRef<i32>) {
+pub unsafe fn make_shared_34(__return: *mut std_shared_ptr_std_atomic_int__, args: RvalueRef<i32>) {
     let args = args.as_ptr() as *mut i32;
     let mut p: *mut std_atomic_int_ = {
         let __p: *mut std_atomic_int_ = Box::leak(Box::new(<std_atomic_int_>::zero_init()));
@@ -1828,23 +2029,23 @@ impl P {
 pub type E = i32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
-pub static mut g_18: std::cell::LazyCell<std_atomic_int_> = std::cell::LazyCell::new(|| unsafe {
+pub static mut g_35: std::cell::LazyCell<std_atomic_int_> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: std_atomic_int_ = ZeroInitialization::zero_init();
         std_atomic_int_::constructor_2(&raw mut __v, 1);
         __v
     }
 });
-pub static mut flag_19: std::cell::LazyCell<std_atomic_bool_> =
+pub static mut flag_36: std::cell::LazyCell<std_atomic_bool_> =
     std::cell::LazyCell::new(|| unsafe { <std_atomic_bool_>::default() });
-pub static mut fl_20: std::cell::LazyCell<std_atomic_flag> = std::cell::LazyCell::new(|| unsafe {
+pub static mut fl_37: std::cell::LazyCell<std_atomic_flag> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: std_atomic_flag = ZeroInitialization::zero_init();
         std_atomic_flag::constructor_2(&raw mut __v, 0);
         __v
     }
 });
-pub static mut ul_21: std::cell::LazyCell<std_atomic_unsigned_long_> =
+pub static mut ul_38: std::cell::LazyCell<std_atomic_unsigned_long_> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_atomic_unsigned_long_ = ZeroInitialization::zero_init();
@@ -1881,21 +2082,21 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::fetch_add(
-        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base),
+        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base),
         2,
         *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
     );
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_add_assign(
-        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base),
+        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base),
         3,
     );
     let mut e: i32 = 6;
-    let mut ok : bool = std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::compare_exchange_strong_8 ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)) . __base . __base ) , LvalueRef ::bind ( & mut e ) , 9 ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4)  , ) ;
+    let mut ok : bool = std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::compare_exchange_strong_8 ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)) . __base . __base ) , LvalueRef ::bind ( & mut e ) , 9 ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4)  , ) ;
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18))
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35))
                     .__base
                     .__base,
             ),
@@ -1903,14 +2104,14 @@ unsafe fn main_0() -> i32 {
         ),
         ok as i32,
     );
-    ok = std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::compare_exchange_weak_11 ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)) . __base . __base ) , LvalueRef ::bind ( & mut e ) , 1 ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_acq_rel_3)  ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_relaxed_0)  , ) ;
+    ok = std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::compare_exchange_weak_11 ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)) . __base . __base ) , LvalueRef ::bind ( & mut e ) , 1 ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_acq_rel_3)  ,  *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_relaxed_0)  , ) ;
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         ok as i32,
         e,
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::to_i32(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18))
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35))
                     .__base
                     .__base,
             ),
@@ -1920,24 +2121,24 @@ unsafe fn main_0() -> i32 {
         c"%d %d %d %d ".as_ptr() as *const libc::c_char,
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_post_inc_8(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base,
             ),
             0,
         ),
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_inc_10(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base,
             ),
         ),
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_post_dec_9(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base,
             ),
             0,
         ),
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_dec_11(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base,
             ),
         ),
     );
@@ -1945,7 +2146,7 @@ unsafe fn main_0() -> i32 {
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::exchange(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18))
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35))
                     .__base
                     .__base,
             ),
@@ -1954,29 +2155,29 @@ unsafe fn main_0() -> i32 {
         ),
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::fetch_or(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base,
             ),
             3,
             *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
         ),
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::fetch_xor(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base,
             ),
             1,
             *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
         ),
     );
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_bitand_assign(
-        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18)).__base),
+        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35)).__base),
         6,
     );
     std_atomic_int_::operator_assign_6(
-        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18))),
+        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35))),
         5,
     );
     let mut k: i32 = std_atomic_int_::operator_assign_6(
-        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18))),
+        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35))),
         7,
     );
     libc::printf(
@@ -1984,7 +2185,7 @@ unsafe fn main_0() -> i32 {
         k,
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_18))
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut g_35))
                     .__base
                     .__base,
             ),
@@ -1994,42 +2195,42 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d%d ".as_ptr() as *const libc::c_char,
         std_atomic_flag::test_and_set(
-            LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_20))),
+            LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_37))),
             *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
         ) as i32,
         std_atomic_flag::test_and_set(
-            LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_20))),
+            LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_37))),
             *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
         ) as i32,
     );
     std_atomic_flag::clear(
-        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_20))),
+        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_37))),
         *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         std_atomic_flag::test_and_set(
-            LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_20))),
+            LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut fl_37))),
             *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_4),
         ) as i32,
     );
     std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::store(
         LvalueRef::bind(
-            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_19)).__base,
+            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_36)).__base,
         ),
         true,
         *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_release_2),
     );
     if std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::to_bool(
         LvalueRef::bind(
-            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_19)).__base,
+            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_36)).__base,
         ),
     ) {
         libc::printf(
             c"flag %d\n".as_ptr() as *const libc::c_char,
             !(std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::to_bool(
                 LvalueRef::bind(
-                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_19)).__base,
+                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut flag_36)).__base,
                 ),
             )) as i32,
         );
@@ -2133,25 +2334,25 @@ unsafe fn main_0() -> i32 {
             &raw const en.__base,
         ))) == (E_B)) as i32,
     );
-    atomic_store_14(
-        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_21))
+    atomic_store_30(
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_38))
             as *mut std_atomic_unsigned_long_,
         8_u64,
     );
-    atomic_fetch_add_16(
-        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_21))
+    atomic_fetch_add_32(
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_38))
             as *mut std_atomic_unsigned_long_,
         1_u64,
     );
-    libc:: printf ( c"%lu %d\n" .as_ptr() as *const libc::c_char ,   atomic_load_15 ( (   &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_21)) as *mut std_atomic_unsigned_long_   ) .cast_const() , )   ,     std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__::is_lock_free ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_21)) . __base . __base ) , ) as i32     , ) ;
+    libc:: printf ( c"%lu %d\n" .as_ptr() as *const libc::c_char ,   atomic_load_31 ( (   &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_38)) as *mut std_atomic_unsigned_long_   ) .cast_const() , )   ,     std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_unsigned_long__::is_lock_free ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut ul_38)) . __base . __base ) , ) as i32     , ) ;
     atomic_thread_fence_5(*std::cell::LazyCell::force_mut(
         &mut *&raw mut memory_order_seq_cst_4,
     ));
     object!(sp, std_shared_ptr_std_atomic_int__, |sp| {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_0 = 3);
-            make_shared_17(sp, RvalueRef::bind(&mut __tmp_0))
+            temporary!(__tmp_4 = 3);
+            make_shared_34(sp, RvalueRef::bind(&mut __tmp_4))
         }
     });
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_post_dec_9(
@@ -2182,13 +2383,13 @@ unsafe fn main_0() -> i32 {
         c"%d\n".as_ptr() as *const libc::c_char,
         std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_inc_10(
             LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_22)).__base,
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut cnt_39)).__base,
             ),
         ),
     );
     0
 }
-static mut cnt_22: std::cell::LazyCell<std_atomic_int_> =
+static mut cnt_39: std::cell::LazyCell<std_atomic_int_> =
     std::cell::LazyCell::new(|| unsafe { <std_atomic_int_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2199,6 +2400,8 @@ static mut cnt_22: std::cell::LazyCell<std_atomic_int_> =
 pub struct std_is_array_std_atomic_int__ {
     __empty: EmptyObject,
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_std_atomic_int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_std_atomic_int__::copy_assign is never defined")
@@ -2215,9 +2418,12 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const memory_order_release_2);
     std::cell::LazyCell::force(&*&raw const memory_order_acq_rel_3);
     std::cell::LazyCell::force(&*&raw const memory_order_seq_cst_4);
-    std::cell::LazyCell::force(&*&raw const is_always_lock_free_9);
-    std::cell::LazyCell::force(&*&raw const g_18);
-    std::cell::LazyCell::force(&*&raw const flag_19);
-    std::cell::LazyCell::force(&*&raw const fl_20);
-    std::cell::LazyCell::force(&*&raw const ul_21);
+    std::cell::LazyCell::force(&*&raw const is_always_lock_free_17);
+    std::cell::LazyCell::force(&*&raw const __refers_26);
+    std::cell::LazyCell::force(&*&raw const __refers_28);
+    std::cell::LazyCell::force(&*&raw const in_place_index_33);
+    std::cell::LazyCell::force(&*&raw const g_35);
+    std::cell::LazyCell::force(&*&raw const flag_36);
+    std::cell::LazyCell::force(&*&raw const fl_37);
+    std::cell::LazyCell::force(&*&raw const ul_38);
 }

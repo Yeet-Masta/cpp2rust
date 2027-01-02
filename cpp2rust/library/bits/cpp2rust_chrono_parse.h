@@ -454,6 +454,7 @@ private:
       offset(modifier != 0);
       break;
     case 'Z':
+      name_.clear();
       while (!at_end() && ((lower(peek()) >= 'a' && lower(peek()) <= 'z') ||
                            (peek() >= CharT('0') && peek() <= CharT('9')) ||
                            peek() == CharT('_') || peek() == CharT('/') ||

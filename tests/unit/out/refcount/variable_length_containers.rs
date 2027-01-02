@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -32,7 +36,7 @@ impl Destructible for Noisy {
         };
     }
 }
-pub fn total_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
+pub fn total_1(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0_i32;
     {
         let mut i: i32 = 0;
@@ -125,7 +129,7 @@ fn main_0() -> i32 {
     }
     {
         {
-            let mut __tmp_2 = { { total_0({ (*a.borrow()).clone() }, { *n.borrow() }) } };
+            let mut __tmp_2 = { { total_1({ (*a.borrow()).clone() }, { *n.borrow() }) } };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
         };
         {
@@ -535,7 +539,7 @@ fn main_0() -> i32 {
                 let mut __tmp_17 = {
                     ({
                         temporary!(__tmp_18 = Rc::new(RefCell::new(true)));
-                        count_1(
+                        count_2(
                             seen.decay(),
                             {
                                 seen.decay()
@@ -555,7 +559,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn count_1(mut first: Ptr<bool>, mut last: Ptr<bool>, value: LvalueRef<Const<bool>>) -> isize {
+pub fn count_2(mut first: Ptr<bool>, mut last: Ptr<bool>, value: LvalueRef<Const<bool>>) -> isize {
     let value = value.const_cast();
     let mut n: isize = 0_isize;
     'loop_: while { (first).clone() } != { (last).clone() } {
@@ -568,4 +572,19 @@ pub fn count_1(mut first: Ptr<bool>, mut last: Ptr<bool>, value: LvalueRef<Const
     }
     return n;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

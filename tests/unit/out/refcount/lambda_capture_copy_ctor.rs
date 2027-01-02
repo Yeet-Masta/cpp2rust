@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
@@ -42,7 +46,7 @@ impl Default for Counted {
     }
 }
 thread_local!(
-    pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static drops_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -63,7 +67,7 @@ impl Dropped {
 impl Destructible for Dropped {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
+        (*drops_1.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
 impl Default for Dropped {
@@ -173,7 +177,7 @@ fn main_0() -> i32 {
         let m2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*m.borrow()).move_from()));
         let _dtor_m2 = DestroyGuard::new(&m2);
     }
-    assert!(drops_0.with(|rc| *rc.borrow()) == 2);
+    assert!(drops_1.with(|rc| *rc.borrow()) == 2);
     {
         let k: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
@@ -187,7 +191,7 @@ fn main_0() -> i32 {
         let k2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*k.borrow()).copy_from()));
         let _dtor_k2 = DestroyGuard::new(&k2);
     }
-    assert!(drops_0.with(|rc| *rc.borrow()) == 4);
+    assert!(drops_1.with(|rc| *rc.borrow()) == 4);
     {
         let inner: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
@@ -207,9 +211,23 @@ fn main_0() -> i32 {
         )));
         let _dtor_outer = DestroyGuard::new(&outer);
     }
-    assert!(drops_0.with(|rc| *rc.borrow()) == 6);
+    assert!(drops_1.with(|rc| *rc.borrow()) == 6);
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = drops_0.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = drops_1.with(|_| ());
 }

@@ -105,10 +105,10 @@ unsafe fn main_0() -> i32 {
     let mut u: TrueType = t;
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        integral_constant_operator_Call_9(LvalueRef::bind(&five)),
+        integral_constant_operator_Call_9(LvalueRef::bind(&five)) as i32,
         5 as i32,
-        integral_constant_operator_Call_10(LvalueRef::bind(&t)) as i32,
-        (integral_constant_convert_11(LvalueRef::bind(&u)) as bool) as i32,
+        (integral_constant_operator_Call_10(LvalueRef::bind(&t)) as bool) as i32,
+        ((integral_constant_convert_11(LvalueRef::bind(&u)) as bool) as bool) as i32,
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,

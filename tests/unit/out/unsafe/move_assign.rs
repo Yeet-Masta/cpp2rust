@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct MoveOnly {
@@ -67,7 +69,7 @@ impl Default for ConstMoveAssign {
         unsafe { ConstMoveAssign { mark: 0 } }
     }
 }
-pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {
+pub unsafe fn make_1(__return: *mut MoveOnly, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));
     MoveOnly::constructor_3(__return, RvalueRef::bind(&mut m));
     return;
@@ -105,7 +107,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_2: MoveOnly = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_2, make_0(&raw mut __tmp_2, 6,));
+            temporary!(__tmp_2, make_1(&raw mut __tmp_2, 6,));
             assign!(a = RvalueRef(__tmp_2))
         }
     };
@@ -147,4 +149,8 @@ impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
         MoveOnly::constructor_3(__return, RvalueRef::bind(args));
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

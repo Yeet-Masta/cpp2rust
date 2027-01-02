@@ -7,10 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
 thread_local!(
-    pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
+);
+thread_local!(
+    pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -31,7 +35,7 @@ impl Movable_ {
         let other = other.const_cast();
         field!(this, x).write(field!(other, x).read());
         field!(this, y).write(field!(other, y).read());
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable_>) {
         let other = other.as_pointer();
@@ -39,7 +43,7 @@ impl Movable_ {
         field!(this, y).write(field!(other, y).read());
         field!(other, x).write(0);
         field!(other, y).write(0);
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+        (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(TypeTraits)]
@@ -88,13 +92,13 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(m, Movable_::constructor_1(3, 4));
     object!(
-        __decomp_2,
+        __decomp_3,
         Movable_::constructor_3(RvalueRef::bind(m.as_pointer()))
     );
-    assert!(moves_1.with(|rc| *rc.borrow()) == 1);
-    assert!(copies_0.with(|rc| *rc.borrow()) == 0);
-    assert!({ (*__decomp_2.borrow()).x } == 3);
-    assert!({ (*__decomp_2.borrow()).y } == 4);
+    assert!(moves_2.with(|rc| *rc.borrow()) == 1);
+    assert!(copies_1.with(|rc| *rc.borrow()) == 0);
+    assert!({ (*__decomp_3.borrow()).x } == 3);
+    assert!({ (*__decomp_3.borrow()).y } == 4);
     assert!({ (*m.borrow()).x } == 0);
     assert!({ (*m.borrow()).y } == 0);
     object!(h, Holder, |h| {
@@ -117,18 +121,32 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         );
     });
-    object!(__decomp_3, Holder, |__decomp_3| ({
-        Holder::extract(RvalueRef::bind(h.as_pointer()), __decomp_3.clone())
+    object!(__decomp_4, Holder, |__decomp_4| ({
+        Holder::extract(RvalueRef::bind(h.as_pointer()), __decomp_4.clone())
     }));
-    assert!({ ((*__decomp_3.borrow()).xs).size() == 3_usize });
-    assert!({ ((*__decomp_3.borrow()).ys).size() == 2_usize });
-    assert!((({ ((*__decomp_3.borrow()).xs).element(2_usize) }).read()) == 3);
-    assert!((({ ((*__decomp_3.borrow()).ys).element(0_usize) }).read()) == 4);
+    assert!({ ((*__decomp_4.borrow()).xs).size() == 3_usize });
+    assert!({ ((*__decomp_4.borrow()).ys).size() == 2_usize });
+    assert!((({ ((*__decomp_4.borrow()).xs).element(2_usize) }).read()) == 3);
+    assert!((({ ((*__decomp_4.borrow()).ys).element(0_usize) }).read()) == 4);
     assert!({ ((*h.borrow()).xs).empty() });
     assert!({ ((*h.borrow()).ys).empty() });
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = copies_0.with(|_| ());
-    let _ = moves_1.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = copies_1.with(|_| ());
+    let _ = moves_2.with(|_| ());
 }

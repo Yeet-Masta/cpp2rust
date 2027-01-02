@@ -133,6 +133,10 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     fn deallocate(_: LvalueRef<Self>, p: Ptr<T>, _: usize) {
         free(p);
     }
+
+    fn max_size(_: LvalueRef<Const<Self>>) -> usize {
+        max_size::<T>()
+    }
 }
 
 // std::allocator<T> in the unsafe model.
@@ -267,6 +271,15 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     unsafe fn deallocate(_: LvalueRefUnsafe<Self>, p: *mut T, n: usize) {
         unsafe { free_unsafe(p, n) }
     }
+
+    unsafe fn max_size(_: LvalueRefUnsafe<Const<Self>>) -> usize {
+        max_size::<T>()
+    }
+}
+
+// The differences of the pointers are signed.
+fn max_size<T>() -> usize {
+    isize::MAX as usize / size_of::<T>().max(1)
 }
 
 fn allocate<T: ZeroInitialization + ByteRepr>(n: usize) -> Ptr<T> {

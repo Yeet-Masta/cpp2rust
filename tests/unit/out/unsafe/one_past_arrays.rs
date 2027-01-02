@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn count_0(mut first: *const libc::c_char, mut last: *const libc::c_char) -> i32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn count_1(mut first: *const libc::c_char, mut last: *const libc::c_char) -> i32 {
     let mut n: i32 = 0;
     'loop_: while (first) != (last) {
         first.prefix_inc();
@@ -36,7 +38,7 @@ unsafe fn main_0() -> i32 {
         let _last: *const libc::c_char = (*((&s as *const [libc::c_char; 9]).offset((1) as isize)))
             .as_ptr()
             .offset(-((1) as isize));
-        count_0(_first, _last)
+        count_1(_first, _last)
     });
     let mut a: [i32; 3] = [1, 2, 3];
     libc::printf(
@@ -60,7 +62,7 @@ unsafe fn main_0() -> i32 {
             .as_ptr()
             .offset(-((1) as isize));
             temporary!(__tmp_0 = CxxAllocator::zero_init());
-            basic_string_construct_1(t, _first, _last, LvalueRef::bind(&mut __tmp_0))
+            basic_string_construct_2(t, _first, _last, LvalueRef::bind(&mut __tmp_0))
         }
     });
     libc::puts((t).as_ptr());
@@ -75,7 +77,7 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn basic_string_construct_1(
+pub unsafe fn basic_string_construct_2(
     __return: *mut Vec<libc::c_char>,
     mut first: *const libc::c_char,
     mut last: *const libc::c_char,
@@ -98,4 +100,8 @@ pub unsafe fn basic_string_construct_1(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

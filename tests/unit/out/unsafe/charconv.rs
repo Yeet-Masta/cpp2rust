@@ -1391,6 +1391,15 @@ pub unsafe fn __charconv_to_chars_26(
             'g' as libc::c_char
         }
     };
+    let mut zeros: i32 = 0;
+    if (precision) > (1100) {
+        zeros = if (letter as i32) == (('g' as libc::c_char) as i32) {
+            0
+        } else {
+            (precision) - (1100)
+        };
+        precision = 1100;
+    }
     let mut size: i32 = __charconv_print_15(
         std::ptr::null_mut(),
         0_usize,
@@ -1411,7 +1420,22 @@ pub unsafe fn __charconv_to_chars_26(
         precision,
         value as f64,
     );
-    std___charconv_output::put_2(LvalueRef::bind(&raw mut out), (text).cast_const());
+    let mut p: *const libc::c_char = (text).cast_const();
+    'loop_: while (((*p) as i32) != (('\0' as libc::c_char) as i32))
+        && (((zeros) == (0)) || (((*p) as i32) != (('e' as libc::c_char) as i32)))
+    {
+        'for_body: {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), *p);
+        }
+        p.prefix_inc();
+    }
+    'loop_: while ((zeros) > (0)) && (!(out.failed)) {
+        'for_body: {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), '0' as libc::c_char);
+        }
+        zeros.prefix_dec();
+    }
+    std___charconv_output::put_2(LvalueRef::bind(&raw mut out), p);
     {
         let __p = text;
         if !__p.is_null() {
@@ -1455,6 +1479,15 @@ pub unsafe fn __charconv_to_chars_27(
             'g' as libc::c_char
         }
     };
+    let mut zeros: i32 = 0;
+    if (precision) > (1100) {
+        zeros = if (letter as i32) == (('g' as libc::c_char) as i32) {
+            0
+        } else {
+            (precision) - (1100)
+        };
+        precision = 1100;
+    }
     let mut size: i32 = __charconv_print_15(
         std::ptr::null_mut(),
         0_usize,
@@ -1475,7 +1508,22 @@ pub unsafe fn __charconv_to_chars_27(
         precision,
         value as f64,
     );
-    std___charconv_output::put_2(LvalueRef::bind(&raw mut out), (text).cast_const());
+    let mut p: *const libc::c_char = (text).cast_const();
+    'loop_: while (((*p) as i32) != (('\0' as libc::c_char) as i32))
+        && (((zeros) == (0)) || (((*p) as i32) != (('e' as libc::c_char) as i32)))
+    {
+        'for_body: {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), *p);
+        }
+        p.prefix_inc();
+    }
+    'loop_: while ((zeros) > (0)) && (!(out.failed)) {
+        'for_body: {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut out), '0' as libc::c_char);
+        }
+        zeros.prefix_dec();
+    }
+    std___charconv_output::put_2(LvalueRef::bind(&raw mut out), p);
     {
         let __p = text;
         if !__p.is_null() {

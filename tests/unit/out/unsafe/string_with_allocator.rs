@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -33,7 +35,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_t = DestroyGuard::new(&raw mut t);
     let mut u: Vec<libc::c_char> = (s).clone();
     let _dtor_u = DestroyGuard::new(&raw mut u);
-    object!(v, Vec<libc::c_char>, |v| basic_string_construct_0(
+    object!(v, Vec<libc::c_char>, |v| basic_string_construct_1(
         v,
         LvalueRef::bind(&s),
         1_usize,
@@ -47,7 +49,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_0 = RandomAccessIterator::Vec((s).as_mut_ptr()));
             temporary!(__tmp_1 = RandomAccessIterator::Vec((s).as_mut_ptr().add((s).len() - 1)));
-            basic_string_construct_1(
+            basic_string_construct_2(
                 x,
                 ParameterObject::bind(&mut __tmp_0),
                 ParameterObject::bind(&mut __tmp_1),
@@ -66,7 +68,7 @@ unsafe fn main_0() -> i32 {
                     2
                 )
             );
-            basic_string_construct_2(y, ParameterObject::bind(&mut __tmp_2), LvalueRef::bind(&a))
+            basic_string_construct_3(y, ParameterObject::bind(&mut __tmp_2), LvalueRef::bind(&a))
         }
     });
     let mut z: Vec<libc::c_char> = std::slice::from_raw_parts(c"hello".as_ptr(), 2_usize)
@@ -128,7 +130,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn basic_string_construct_0(
+pub unsafe fn basic_string_construct_1(
     __return: *mut Vec<libc::c_char>,
     other: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
@@ -152,7 +154,7 @@ pub unsafe fn basic_string_construct_0(
     );
     return;
 }
-pub unsafe fn basic_string_construct_1(
+pub unsafe fn basic_string_construct_2(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
@@ -183,7 +185,7 @@ pub unsafe fn basic_string_construct_1(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_construct_2(
+pub unsafe fn basic_string_construct_3(
     __return: *mut Vec<libc::c_char>,
     list: ParameterObject<CxxInitializerList<libc::c_char>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -200,4 +202,8 @@ pub unsafe fn basic_string_construct_2(
     );
     return;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

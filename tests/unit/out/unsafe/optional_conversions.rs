@@ -4714,7 +4714,7 @@ pub unsafe fn throwing___throw_bad_array_new_length_160() {
 }
 pub unsafe fn checked_array_size_147(mut n: usize) -> usize {
     if (n)
-        > ((9223372036854775807_usize as u64)
+        > (((-1_i32 as usize) as u64)
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {
@@ -4794,6 +4794,14 @@ pub unsafe fn char_traits_eq_13(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
+pub unsafe fn check_memory_of_string_161(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_159();
+    }
+}
 pub unsafe fn throwing_basic_string_construct_124(
     __return: *mut Vec<libc::c_char>,
     mut n: usize,
@@ -4807,6 +4815,7 @@ pub unsafe fn throwing_basic_string_construct_124(
     {
         throwing___throw_length_error_157(c"basic_string::_M_create".as_ptr());
     }
+    check_memory_of_string_161(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()

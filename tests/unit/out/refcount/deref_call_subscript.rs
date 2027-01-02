@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -55,7 +59,7 @@ impl Destructible for std_unique_ptr_std_vector_unsigned_char__std_allocator_uns
 } field!(field!(this , data_), pointer_) .write( Ptr::<CxxVector<u8>>::null() ) ;
 } }
 thread_local!(
-    pub static g_0: Value<CxxVector<u8>> = {
+    pub static g_1: Value<CxxVector<u8>> = {
         let __static: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CxxVector::construct(__v.as_pointer(), (3_usize,));
@@ -63,32 +67,46 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                g_0.with(Value::clone).as_pointer(),
+                g_1.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn get_1() -> LvalueRef<CxxVector<u8>> {
-    return LvalueRef::bind(g_0.with(|v| v.as_pointer()));
+pub fn get_2() -> LvalueRef<CxxVector<u8>> {
+    return LvalueRef::bind(g_1.with(|v| v.as_pointer()));
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ (*({ get_1() }).as_pointer().upgrade().deref()).element(1_usize) }).write(4_u8);
+    ({ (*({ get_2() }).as_pointer().upgrade().deref()).element(1_usize) }).write(4_u8);
     object!(v, std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::constructor_3_1({ let __p = Ptr::alloc(<CxxVector<u8>  as ZeroInitialization>::zero_init()); CxxVector::construct( __p.clone() , ( 3_usize  ,)) ;
 __p } ));
     ({ (   *(  { std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_deref ( LvalueRef::bind(v .as_pointer() ) , ) }   ).as_pointer().upgrade().deref()    ).element( 2_usize  ) }) .write( 5_u8 ) ;
     assert!(
-        ((({ (*({ get_1() }).as_pointer().upgrade().deref()).element(1_usize) }).read()) as i32)
+        ((({ (*({ get_2() }).as_pointer().upgrade().deref()).element(1_usize) }).read()) as i32)
             == 4
     );
     assert!(   ( (  ({ (   *(  { std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_deref ( LvalueRef::bind(v .as_pointer() ) , ) }   ).as_pointer().upgrade().deref()    ).element( 2_usize  ) }) .read()  ) as i32 ) == 5    );
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {
-    let _ = g_0.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = g_1.with(|_| ());
 }

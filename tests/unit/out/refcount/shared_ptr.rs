@@ -6,87 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Memberwise, MoveAssignable)]
-#[memberwise(copy_assign)]
-#[byte_size(8)]
-pub struct std_exception {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __vptr: VPtr<std_exception_VTable>,
-}
-pub struct std_exception_VTable {
-    pub __type: TypeInfo,
-    pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
-    pub __delete: fn(Ptr<std_exception>),
-    pub __destroy: fn(Ptr<std_exception>),
-    pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
-}
-impl std_exception {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_exception>(c"St9exception"),
-        __cast: |__this, __type| {
-            let __p = __this;
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = __this;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        __destroy: |__this| {
-            let __p = __this;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_exception>>) -> Ptr<i8> {
-        let __f = this.const_cast().with(|__s| __s.__vptr).get().what;
-        __f(this)
-    }
-}
-impl std_exception {
-    fn delete_virtual(__p: Ptr<std_exception>) {
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_exception {
-    fn destroy_virtual(this: LvalueRef<std_exception>) {
-        let __p = this.as_pointer();
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
-        __f(__p);
-    }
-}
-impl std_exception {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_exception>>) {
-        let _a0 = _a0.const_cast();
-        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return Ptr::<i8>::from_string_literal(b"std::exception");
-    }
-}
-impl Destructible for std_exception {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    fn delete_object(this: Ptr<Self>) {
-        Self::delete_virtual(this)
-    }
-}
 thread_local!(
     pub static in_place_index_0: Value<std_in_place_index_t_0_> =
         Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
@@ -301,30 +220,6 @@ impl std_shared_ptr_Node_ {
         };
     }
 }
-impl std_shared_ptr_Node_ {
-    pub fn constructor_13_2(this: Ptr<Self>, other: LvalueRef<Const<std_weak_ptr_Node_>>) {
-        let other = other.const_cast();
-        field!(this, pointer_).write(field!(other, pointer_).cloned());
-        field!(this, block_).write(field!(other, block_).cloned());
-        if { std_weak_ptr_Node_::expired(LvalueRef::bind((other).clone())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<std_bad_weak_ptr as ZeroInitialization>::zero_init());
-                    std_bad_weak_ptr::constructor_1(__p.clone());
-                    __p
-                },
-                "bad_weak_ptr",
-                [
-                    ("St12bad_weak_ptr", |__p| Box::new(__p)),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                ],
-            );
-        }
-        ({ std___control_block::acquire(field!(this, block_).cloned()) });
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -382,7 +277,7 @@ impl std_shared_ptr_Node_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -634,7 +529,7 @@ impl std_shared_ptr_A_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -849,7 +744,7 @@ impl std_shared_ptr_Base_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     fn __new_block_39_struct_Der(mut p: Ptr<Der>, _a1: FalseType) -> Ptr<std___control_block> {
@@ -1152,7 +1047,7 @@ impl std_weak_ptr_Node_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn expired(this: LvalueRef<Const<Self>>) -> bool {
@@ -1161,14 +1056,19 @@ impl std_weak_ptr_Node_ {
     }
     pub fn lock(this: LvalueRef<Const<Self>>, __return: Ptr<std_shared_ptr_Node_>) {
         let this = this.const_cast();
-        if { std_weak_ptr_Node_::expired(LvalueRef::bind(this.clone())) } {
-            (__return.clone()).write(<std_shared_ptr_Node_>::default());
-        } else {
-            std_shared_ptr_Node_::constructor_13_2(
-                __return.clone(),
-                LvalueRef::bind((this).clone()),
-            );
-        };
+        let result: Ptr<std_shared_ptr_Node_> = __return.clone();
+        __return.write(<std_shared_ptr_Node_>::default());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
+        if { std___control_block::acquire_used(field!(this, block_).cloned()) } {
+            field!(result, pointer_).write(field!(this, pointer_).cloned());
+            field!(result, block_).write(field!(this, block_).cloned());
+        }
+        _returned_result.release();
         return;
     }
     pub fn operator_assign_10_struct_Node_void(
@@ -1236,97 +1136,6 @@ impl Default for std_weak_ptr_Node_ {
                 block_: Ptr::<std___control_block>::null(),
             }
         }
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(8)]
-pub struct std_bad_weak_ptr {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_exception,
-}
-impl std_bad_weak_ptr {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_bad_weak_ptr>(c"St12bad_weak_ptr"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
-                return Some(Box::new(__p.clone()));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        __destroy: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| {
-            std_bad_weak_ptr::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base)),
-            ))
-        },
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_bad_weak_ptr>>) -> Ptr<i8> {
-        std_exception::what_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl std_bad_weak_ptr {
-    fn delete_virtual(__p: Ptr<std_bad_weak_ptr>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_bad_weak_ptr {
-    fn destroy_virtual(this: LvalueRef<std_bad_weak_ptr>) {
-        let __p = this.as_pointer();
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
-        __f(__p);
-    }
-}
-impl std_bad_weak_ptr {
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return Ptr::<i8>::from_string_literal(b"bad_weak_ptr");
-    }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_bad_weak_ptr>>) {
-        let _a0 = _a0.const_cast();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
-    }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std_bad_weak_ptr>) {
-        let _a0 = _a0.as_pointer();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
-    }
-    pub fn constructor_1(this: Ptr<Self>) {
-        std_exception::constructor_1(field_ptr!(this, __base));
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
     }
 }
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
@@ -1407,13 +1216,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -1425,13 +1261,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -1980,7 +1824,6 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
         field!(this, deleter_).write({ (*_a0.upgrade().deref()).deleter_ });
     }
 }
-impl std_shared_ptr_Node_ {}
 impl std_shared_ptr_Node_ {}
 impl std_shared_ptr_A_ {}
 impl std_shared_ptr_A_ {}

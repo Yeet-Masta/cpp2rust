@@ -13,6 +13,9 @@ pub const std_memory_order_memory_order_acquire: std_memory_order = 2;
 pub const std_memory_order_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_memory_order_seq_cst: std_memory_order = 5;
+pub fn __cpp2rust_clear_padding_0(_a0: LvalueRef<i32>) {
+    let _a0 = _a0.as_pointer();
+}
 impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
     pub fn constructor_2_1(this: Ptr<Self>, value: LvalueRef<i32>) {
         let value = value.as_pointer();
@@ -87,6 +90,11 @@ impl std___cpp2rust_atomic_object_int_ {
     fn constructor_2(this: Ptr<Self>, value: LvalueRef<i32>) {
         let value = value.as_pointer();
         field!(this, value_).write(value.read());
+        {
+            {
+                __cpp2rust_clear_padding_0(LvalueRef::bind(field_ptr!(this, value_)))
+            };
+        }
     }
     fn __object(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
@@ -112,23 +120,23 @@ impl std_atomic_int_ {
     }
 }
 thread_local!(
-    pub static status_1: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static status_3: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static hits_2: Value<std_atomic_int_> = Rc::new(RefCell::new({
+    pub static hits_4: Value<std_atomic_int_> = Rc::new(RefCell::new({
         let __v: Value<std_atomic_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_atomic_int_::constructor_2(__v.as_pointer(), 0);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-pub fn handler_3(mut s: i32) {
+pub fn handler_5(mut s: i32) {
     {
         let __rhs = ::std::hint::black_box(s);
         let __access = ::libcc2rs::VolatileAccess::new();
-        status_1.with(|rc| *rc.borrow_mut() = __rhs)
+        status_3.with(|rc| *rc.borrow_mut() = __rhs)
     };
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_inc_10(
-        LvalueRef::bind(field_ptr!(hits_2.with(|v| v.as_pointer()), __base)),
+        LvalueRef::bind(field_ptr!(hits_4.with(|v| v.as_pointer()), __base)),
     );
 }
 pub fn main() {
@@ -136,16 +144,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut old: FnPtr<fn(i32)> = libcc2rs::set_signal_handler(2, FnPtr::<fn(i32)>::new(handler_3));
+    let mut old: FnPtr<fn(i32)> = libcc2rs::set_signal_handler(2, FnPtr::<fn(i32)>::new(handler_5));
     printf!(b"%d\n", ((old).is_null()) as i32);
     libcc2rs::raise_signal(2);
     printf!(
         b"%d %d\n",
-        (::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == 2) as i32,
+        (::libcc2rs::VolatileAccess::new().get({ status_3.with(|rc| *rc.borrow()) }) == 2) as i32,
         {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(field_ptr!(
-                    field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
+                    field_ptr!(hits_4.with(|v| v.as_pointer()), __base),
                     __base
                 )),
                 std_memory_order_memory_order_seq_cst,
@@ -158,19 +166,19 @@ fn main_0() -> i32 {
             {
                 let __rhs = ::std::hint::black_box(-s);
                 let __access = ::libcc2rs::VolatileAccess::new();
-                status_1.with(|rc| *rc.borrow_mut() = __rhs)
+                status_3.with(|rc| *rc.borrow_mut() = __rhs)
             };
         }),
     );
     libcc2rs::raise_signal(2);
     printf!(
         b"%d %d\n",
-        (::libcc2rs::VolatileAccess::new().get({ status_1.with(|rc| *rc.borrow()) }) == -2_i32)
+        (::libcc2rs::VolatileAccess::new().get({ status_3.with(|rc| *rc.borrow()) }) == -2_i32)
             as i32,
         {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(field_ptr!(
-                    field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
+                    field_ptr!(hits_4.with(|v| v.as_pointer()), __base),
                     __base
                 )),
                 std_memory_order_memory_order_seq_cst,
@@ -182,7 +190,7 @@ fn main_0() -> i32 {
     printf!(b"%d\n", {
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
             LvalueRef::bind(field_ptr!(
-                field_ptr!(hits_2.with(|v| v.as_pointer()), __base),
+                field_ptr!(hits_4.with(|v| v.as_pointer()), __base),
                 __base
             )),
             std_memory_order_memory_order_seq_cst,
@@ -191,6 +199,6 @@ fn main_0() -> i32 {
     0
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = status_1.with(|_| ());
-    let _ = hits_2.with(|_| ());
+    let _ = status_3.with(|_| ());
+    let _ = hits_4.with(|_| ());
 }

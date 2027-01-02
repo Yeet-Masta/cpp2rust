@@ -376,7 +376,7 @@ impl std_shared_ptr_Node_ {
         let other = other.as_ptr() as *const std_weak_ptr_Node_;
         (&raw mut (*this).pointer_).write((*other).pointer_);
         (&raw mut (*this).block_).write((*other).block_);
-        if std_weak_ptr_Node_::expired(LvalueRef::bind(&raw const (*other))) {
+        if !(std___control_block::acquire_used((*this).block_)) {
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_bad_weak_ptr =
@@ -393,7 +393,6 @@ impl std_shared_ptr_Node_ {
                 ],
             );
         }
-        std___control_block::acquire((*this).block_);
     }
 }
 #[repr(C)]
@@ -409,6 +408,13 @@ pub struct std_shared_ptr_Node_ {
 impl std_shared_ptr_Node_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
+    }
+    pub unsafe fn constructor_12(this: *mut Self, other: RvalueRef<std_shared_ptr_Node_>) {
+        let other = other.as_ptr() as *mut std_shared_ptr_Node_;
+        (&raw mut (*this).pointer_).write((*other).pointer_);
+        (&raw mut (*this).block_).write((*other).block_);
+        (*other).pointer_ = std::ptr::null_mut();
+        (*other).block_ = std::ptr::null_mut();
     }
     pub unsafe fn swap(this: LvalueRef<Self>, other: LvalueRef<std_shared_ptr_Node_>) {
         let this = this.as_ptr() as *mut std_shared_ptr_Node_;
@@ -445,7 +451,7 @@ impl std_shared_ptr_Node_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -642,7 +648,7 @@ impl std_shared_ptr_int_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     pub unsafe fn reset_27_int_void__ptr__int_ptr__void(
@@ -733,7 +739,7 @@ impl std_shared_ptr_Base_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
 }
@@ -1065,7 +1071,7 @@ impl std_weak_ptr_Node_ {
         return if ((*this).block_).is_null() {
             0_i64
         } else {
-            (*(*this).block_).uses
+            ::libcc2rs::atomic_load_unsafe(&mut (*(*this).block_).uses as *mut i64)
         };
     }
     pub unsafe fn expired(this: LvalueRef<Const<Self>>) -> bool {
@@ -1074,11 +1080,19 @@ impl std_weak_ptr_Node_ {
     }
     pub unsafe fn lock(this: LvalueRef<Const<Self>>, __return: *mut std_shared_ptr_Node_) {
         let this = this.as_ptr() as *const std_weak_ptr_Node_;
-        if std_weak_ptr_Node_::expired(LvalueRef::bind(this)) {
-            (__return).write(<std_shared_ptr_Node_>::default());
-        } else {
-            std_shared_ptr_Node_::constructor_14_3(__return, LvalueRef::bind(&(*this)));
-        };
+        let result: *mut std_shared_ptr_Node_ = __return as *mut std_shared_ptr_Node_;
+        __return.write(<std_shared_ptr_Node_>::default());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
+        if std___control_block::acquire_used((*this).block_) {
+            (*result).pointer_ = (*this).pointer_;
+            (*result).block_ = (*this).block_;
+        }
+        _returned_result.release();
         return;
     }
     pub unsafe fn operator_assign_10_struct_Node_void(
@@ -1368,13 +1382,37 @@ impl std___control_block {
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) + (1_i64);
+            {
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub unsafe fn acquire_used(mut block: *mut std___control_block) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let mut uses: i64 = ::libcc2rs::atomic_load_unsafe(&mut (*block).uses as *mut i64);
+        'loop_: while (uses) != (0_i64) {
+            if ::libcc2rs::atomic_compare_exchange_unsafe(
+                &mut (*block).uses as *mut i64,
+                &mut uses as *mut i64,
+                (uses) + (1_i64),
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) - (1_i64);
-            if ((*block).uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -1382,13 +1420,21 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
+            {
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
-            if ((*block).weak_uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 {
                     let __p = block;
                     if !__p.is_null() {

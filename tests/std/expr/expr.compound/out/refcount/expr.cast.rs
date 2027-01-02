@@ -6,23 +6,27 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn set_0(r: LvalueRef<i32>) {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn set_1(r: LvalueRef<i32>) {
     let r = r.as_pointer();
     r.write(7);
 }
-pub fn take_1(r: RvalueRef<i32>) {
+pub fn take_2(r: RvalueRef<i32>) {
     let r = r.as_pointer();
     r.write(8);
 }
-pub fn test_2() {
+pub fn test_3() {
     let v: Value<i32> = Rc::new(RefCell::new(1));
     let cr: Ptr<i32> = v.as_pointer();
     {
-        set_0(LvalueRef::bind((cr).clone()))
+        set_1(LvalueRef::bind((cr).clone()))
     };
     assert!({ (*v.borrow()) == 7 });
     {
-        take_1(RvalueRef::bind((cr).clone()))
+        take_2(RvalueRef::bind((cr).clone()))
     };
     assert!({ (*v.borrow()) == 8 });
     object!(vec_, CxxVector<i32>, |vec_| CxxVector::construct(
@@ -44,8 +48,23 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_2()
+        test_3()
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -364,7 +366,7 @@ impl Derived {
         (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&Derived::__VTABLE_1));
     }
 }
-pub unsafe fn invoke_0(
+pub unsafe fn invoke_1(
     __return: *mut N,
     mut f: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Derived>, *mut N)>>,
     t: LvalueRef<Derived>,
@@ -373,7 +375,7 @@ pub unsafe fn invoke_0(
     f.call(LvalueRef::bind(t), __return);
     return;
 }
-pub unsafe fn invoke_1(
+pub unsafe fn invoke_2(
     __return: *mut Vec<libc::c_char>,
     mut f: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Base>, *mut Vec<libc::c_char>, i32)>>,
     t: LvalueRef<Base>,
@@ -384,7 +386,7 @@ pub unsafe fn invoke_1(
     f.call(LvalueRef::bind(t), __return, *a);
     return;
 }
-pub unsafe fn invoke_2(
+pub unsafe fn invoke_3(
     __return: *mut N,
     mut f: MemberFunctionPointer<Option<unsafe fn(RvalueRef<Base>, *mut N)>>,
     t: RvalueRef<Base>,
@@ -486,7 +488,7 @@ unsafe fn main_0() -> i32 {
             c"%d %s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_4,
-                invoke_0(
+                invoke_1(
                     &raw mut __tmp_4,
                     MemberFunctionPointer::new(Some(
                         Derived::own as unsafe fn(LvalueRef<Derived>, *mut N)
@@ -497,7 +499,7 @@ unsafe fn main_0() -> i32 {
             .v,
             (*temporary!(__tmp_5, {
                 temporary!(__tmp_6 = 3);
-                invoke_1(
+                invoke_2(
                     &raw mut __tmp_5,
                     MemberFunctionPointer::new(Some(
                         Base::text as unsafe fn(LvalueRef<Base>, *mut Vec<libc::c_char>, i32),
@@ -516,7 +518,7 @@ unsafe fn main_0() -> i32 {
             c"%d\n".as_ptr() as *const libc::c_char,
             (*temporary!(__tmp_7, {
                 temporary!(__tmp_8, Base::constructor_1(&raw mut __tmp_8));
-                invoke_2(
+                invoke_3(
                     &raw mut __tmp_7,
                     MemberFunctionPointer::new(Some(
                         Base::next as unsafe fn(RvalueRef<Base>, *mut N),
@@ -527,7 +529,7 @@ unsafe fn main_0() -> i32 {
             .v,
         )
     };
-    let mut s: anon_3 = anon_3 {
+    let mut s: anon_4 = anon_4 {
         m: MemberFunctionPointer::new(Some(
             Base::make as unsafe fn(LvalueRef<Const<Base>>, *mut N, i32, LvalueRef<Const<N>>),
         )),
@@ -574,10 +576,14 @@ unsafe fn main_0() -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_3 {
+pub struct anon_4 {
     pub m: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<Const<Base>>, *mut N, i32, LvalueRef<Const<N>>)>,
     >,
     pub v: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Base>, *mut N, ParameterObject<N>)>>,
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

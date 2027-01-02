@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -260,13 +264,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -278,13 +309,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -427,7 +466,7 @@ impl std___pointer_block_T_ {
     }
 }
 impl std_shared_ptr_T_ {}
-pub fn make_shared_0(__return: Ptr<std_shared_ptr_T_>, args: RvalueRef<i32>) {
+pub fn make_shared_1(__return: Ptr<std_shared_ptr_T_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<T> = {
         let __p = Ptr::alloc(<T as ZeroInitialization>::zero_init());
@@ -475,7 +514,7 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
                 temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
-                pair_construct_1(
+                pair_construct_2(
                     p.clone(),
                     RvalueRef::bind(__tmp_0.as_pointer()),
                     RvalueRef::bind(__tmp_1.as_pointer()),
@@ -487,7 +526,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_2 = Rc::new(RefCell::new(4)));
-                pair_construct_2(
+                pair_construct_3(
                     q.clone(),
                     LvalueRef::bind({ (*p.borrow()).1.as_pointer() }),
                     RvalueRef::bind(__tmp_2.as_pointer()),
@@ -501,7 +540,7 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
                 temporary!(__tmp_4, T::constructor_1(__tmp_4.as_pointer(), 5));
-                make_pair_3(
+                make_pair_4(
                     r.clone(),
                     RvalueRef::bind(__tmp_3.as_pointer()),
                     RvalueRef::bind(__tmp_4.as_pointer()),
@@ -520,9 +559,9 @@ fn main_0() -> i32 {
                 temporary!(__tmp_5 = Rc::new(RefCell::new(1)));
                 temporary!(__tmp_6, {
                     temporary!(__tmp_7 = Rc::new(RefCell::new(3)));
-                    make_shared_0(__tmp_6.as_pointer(), RvalueRef::bind(__tmp_7.as_pointer()))
+                    make_shared_1(__tmp_6.as_pointer(), RvalueRef::bind(__tmp_7.as_pointer()))
                 });
-                pair_construct_4(
+                pair_construct_5(
                     p.clone(),
                     RvalueRef::bind(__tmp_5.as_pointer()),
                     RvalueRef::bind(__tmp_6.as_pointer()),
@@ -552,7 +591,7 @@ fn main_0() -> i32 {
                 (temporary!(__tmp_8, {
                     temporary!(__tmp_9 = Rc::new(RefCell::new(2)));
                     temporary!(__tmp_10 = Rc::new(RefCell::new(8)));
-                    pair_construct_1(
+                    pair_construct_2(
                         __tmp_8.as_pointer(),
                         RvalueRef::bind(__tmp_9.as_pointer()),
                         RvalueRef::bind(__tmp_10.as_pointer()),
@@ -566,12 +605,12 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-pub fn make_pair_3(__return: Ptr<(Value<i32>, Value<T>)>, x: RvalueRef<i32>, y: RvalueRef<T>) {
+pub fn make_pair_4(__return: Ptr<(Value<i32>, Value<T>)>, x: RvalueRef<i32>, y: RvalueRef<T>) {
     let x = x.as_pointer();
     let y = y.as_pointer();
     {
         {
-            pair_construct_5(
+            pair_construct_6(
                 __return.clone(),
                 RvalueRef::bind((x).clone()),
                 RvalueRef::bind((y).clone()),
@@ -581,7 +620,7 @@ pub fn make_pair_3(__return: Ptr<(Value<i32>, Value<T>)>, x: RvalueRef<i32>, y: 
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn pair_construct_1(
+pub fn pair_construct_2(
     __return: Ptr<(Value<i32>, Value<T>)>,
     first: RvalueRef<i32>,
     second: RvalueRef<i32>,
@@ -597,7 +636,7 @@ pub fn pair_construct_1(
     };
     return;
 }
-pub fn pair_construct_2(
+pub fn pair_construct_3(
     __return: Ptr<(Value<T>, Value<T>)>,
     first: LvalueRef<T>,
     second: RvalueRef<i32>,
@@ -616,7 +655,7 @@ pub fn pair_construct_2(
     };
     return;
 }
-pub fn pair_construct_4(
+pub fn pair_construct_5(
     __return: Ptr<(Value<i32>, Value<std_shared_ptr_T_>)>,
     first: RvalueRef<i32>,
     second: RvalueRef<std_shared_ptr_T_>,
@@ -632,7 +671,7 @@ pub fn pair_construct_4(
     };
     return;
 }
-pub fn pair_construct_5(
+pub fn pair_construct_6(
     __return: Ptr<(Value<i32>, Value<T>)>,
     first: RvalueRef<i32>,
     second: RvalueRef<T>,
@@ -700,6 +739,19 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for T {
 #[byte_size(1)]
 pub struct std_is_array_T_ {}
 libcc2rs::foreign_struct!(std_is_array_T_);
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_T_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_T_::copy_assign is never defined")
@@ -710,4 +762,6 @@ impl MoveAssignable for std_shared_ptr_T_ {
         unreachable!("std_shared_ptr_T_::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

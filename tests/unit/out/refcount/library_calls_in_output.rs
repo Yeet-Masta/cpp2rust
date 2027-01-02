@@ -6,16 +6,20 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 pub type O = i32;
 pub const O_A: O = 0;
 pub const O_B: O = 1;
-pub fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Stream> {
+pub fn operator_shl_1(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Stream> {
     let os = os.as_pointer();
     return LvalueRef::bind({
         let mut __tmp_0 = {
             {
                 let __idx0 = (o as i32) as usize;
-                n_1.with(|rc| rc.borrow()[__idx0].clone())
+                n_2.with(|rc| rc.borrow()[__idx0].clone())
             }
         };
         os.with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_0)));
@@ -23,7 +27,7 @@ pub fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Stream> {
     });
 }
 thread_local!(
-    static n_1: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static n_2: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Ptr::<i8>::from_string_literal(b"a"),
         Ptr::<i8>::from_string_literal(b"b"),
     ])));
@@ -51,7 +55,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (({
-            operator_shl_0(
+            operator_shl_1(
                 LvalueRef::bind({
                     {
                         {
@@ -67,7 +71,7 @@ fn main_0() -> i32 {
                                                 __bytes
                                             }))
                                         );
-                                        stoi_2(
+                                        stoi_3(
                                             LvalueRef::bind(__tmp_3.as_pointer()),
                                             used.as_pointer(),
                                             0,
@@ -173,7 +177,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn stoi_2(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
+pub fn stoi_3(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = string.decay();
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -192,4 +196,19 @@ pub fn stoi_2(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: 
     }
     return value as i32;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

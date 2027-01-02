@@ -25,7 +25,8 @@ public:
       : ctx_(ctx), model_(model), library_uses_(ctx) {}
 
   bool TraverseDecl(clang::Decl *decl) {
-    if (decl && !clang::isa<clang::TranslationUnitDecl>(decl) &&
+    if (decl &&
+        !clang::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl) &&
         ctx_.getSourceManager().isInSystemHeader(decl->getLocation())) {
       return true;
     }

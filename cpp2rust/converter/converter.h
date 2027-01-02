@@ -2123,6 +2123,8 @@ protected:
   bool is_undefined_ = false;
 
   void NoteReferences(clang::Stmt *stmt);
+  // Notes that generated code may call the function.
+  void NoteReference(const clang::FunctionDecl *function);
   void NoteDefinition(std::string name);
   // Returns the name with the one of the class, and sets name without it.
   std::string ConvertUndefinedFunction(clang::FunctionDecl *function,

@@ -439,3 +439,11 @@ std::vector<bool>::reference f163(const std::vector<bool>::iterator &a0,
 bool f164(const std::vector<bool>::const_iterator &a0, std::ptrdiff_t a1) {
   return a0[a1];
 }
+
+std::vector<bool>::reference f165(std::vector<bool> &a0) { return a0.front(); }
+
+std::vector<bool>::reference f166(std::vector<bool> &a0) { return a0.back(); }
+
+bool f167(const std::vector<bool> &a0) { return a0.front(); }
+
+bool f168(const std::vector<bool> &a0) { return a0.back(); }

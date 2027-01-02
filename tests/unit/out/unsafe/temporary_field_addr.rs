@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -57,7 +59,7 @@ impl Outer {
         (&raw mut (*this).name).write([0 as libc::c_char; 8]);
     }
 }
-pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
+pub unsafe fn make_1(__return: *mut Outer, calls: LvalueRef<i32>) {
     let calls = calls.as_ptr() as *mut i32;
     (*calls).prefix_inc();
     {
@@ -81,7 +83,7 @@ pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
     };
     return;
 }
-pub unsafe fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+pub unsafe fn sum_2(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let values = values.as_ptr() as *const CxxVector<i32>;
     let mut total: i32 = 0;
     {
@@ -108,20 +110,20 @@ unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut member: i32 = {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
-        sum_1(LvalueRef::bind(
+        sum_2(LvalueRef::bind(
             &(*(temporary!(
                 __tmp_0,
-                make_0(&raw mut __tmp_0, LvalueRef::bind(&mut calls),)
+                make_1(&raw mut __tmp_0, LvalueRef::bind(&mut calls),)
             )))
             .values,
         ))
     };
     let mut nested: i32 = {
         temporary!(__tmp_1: Outer = ZeroInitialization::zero_init());
-        sum_1(LvalueRef::bind(
+        sum_2(LvalueRef::bind(
             &(*(temporary!(
                 __tmp_1,
-                make_0(&raw mut __tmp_1, LvalueRef::bind(&mut calls),)
+                make_1(&raw mut __tmp_1, LvalueRef::bind(&mut calls),)
             )))
             .inner
             .values,
@@ -131,7 +133,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
         *((*temporary!(
             __tmp_2,
-            make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
+            make_1(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
         ))
         .values)
             .at(((calls) - (2)) as usize)
@@ -141,7 +143,7 @@ unsafe fn main_0() -> i32 {
         libc::strlen(
             ((*(temporary!(
                 __tmp_3,
-                make_0(&raw mut __tmp_3, LvalueRef::bind(&mut calls),)
+                make_1(&raw mut __tmp_3, LvalueRef::bind(&mut calls),)
             )))
             .name
             .as_mut_ptr())
@@ -150,7 +152,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut aggregate: i32 = {
         temporary!(__tmp_4: Outer = ZeroInitialization::zero_init());
-        sum_1(LvalueRef::bind(
+        sum_2(LvalueRef::bind(
             &(*(temporary!(__tmp_4, {
                 Constructor::construct(
                     &raw mut (*&raw mut __tmp_4).values,
@@ -185,4 +187,8 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

@@ -6459,7 +6459,7 @@ pub unsafe fn throwing___throw_bad_array_new_length_208() {
 }
 pub unsafe fn checked_array_size_81(mut n: usize) -> usize {
     if (n)
-        > ((9223372036854775807_usize as u64)
+        > (((-1_i32 as usize) as u64)
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {
@@ -6569,6 +6569,22 @@ pub unsafe fn throwing_vector_at_182(
     }
     return LvalueRef::bind(&mut (*(*self_).element(n)));
 }
+pub unsafe fn check_memory_of_vector_209(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<CxxVector<Graph_int__Edge>>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_207();
+    }
+}
+pub unsafe fn check_memory_of_vector_210(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_207();
+    }
+}
 pub unsafe fn throwing_vector_construct_181(
     __return: *mut CxxVector<CxxVector<Graph_int__Edge>>,
     mut n: usize,
@@ -6584,6 +6600,7 @@ pub unsafe fn throwing_vector_construct_181(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_209(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -6601,6 +6618,7 @@ pub unsafe fn throwing_vector_construct_186(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_210(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -6620,6 +6638,7 @@ pub unsafe fn throwing_vector_construct_183(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_210(n);
     Constructor::construct(__return, (n, (value).bind_lvalue_const()));
     return;
 }

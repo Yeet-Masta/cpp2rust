@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn count_0(mut first: Ptr<i8>, mut last: Ptr<i8>) -> i32 {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn count_1(mut first: Ptr<i8>, mut last: Ptr<i8>) -> i32 {
     let mut n: i32 = 0;
     'loop_: while { (first).clone() } != { (last).clone() } {
         first.prefix_inc();
@@ -25,7 +29,7 @@ fn main_0() -> i32 {
         .offset(-((1) as isize));
     printf!(b"%d\n", (((e).clone() - s.decay()) as i64) as i32);
     printf!(b"%d\n", {
-        count_0(
+        count_1(
             s.decay(),
             ((s.as_pointer()).offset((1) as isize))
                 .decay()
@@ -43,7 +47,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_0 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_1(
+            basic_string_construct_2(
                 t.clone(),
                 s.decay(),
                 ((s.as_pointer()).offset((1) as isize))
@@ -76,7 +80,7 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn basic_string_construct_1(
+pub fn basic_string_construct_2(
     __return: Ptr<Vec<i8>>,
     mut first: Ptr<i8>,
     mut last: Ptr<i8>,
@@ -101,4 +105,19 @@ pub fn basic_string_construct_1(
     __return.write((*string.borrow_mut()).take_chars());
     return;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -3642,7 +3642,7 @@ pub unsafe fn throwing___throw_bad_array_new_length_46() {
 }
 pub unsafe fn checked_array_size_22(mut n: usize) -> usize {
     if (n)
-        > ((9223372036854775807_usize as u64)
+        > (((-1_i32 as usize) as u64)
             .wrapping_div(::std::mem::size_of::<*mut std_coroutine_handle_void_>() as u64)
             as usize)
     {

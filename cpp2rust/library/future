@@ -118,6 +118,12 @@ public:
     }
     unique_lock<mutex> lock(mutex_);
     while (!ready_) {
+      // Asking whether there is a result is as fast as for one that is there.
+      if (time.time_since_epoch().count() <= 0) {
+        lock.unlock();
+        sched_yield();
+        return future_status::timeout;
+      }
       if (cond_.wait_until(lock, time) == cv_status::timeout && !ready_) {
         return future_status::timeout;
       }
@@ -255,6 +261,9 @@ public:
   void wait() const { state().wait(); }
   template <class Rep, class Period>
   future_status wait_for(const chrono::duration<Rep, Period> &time) const {
+    if (time <= time.zero()) {
+      return state().wait_until(chrono::steady_clock::time_point());
+    }
     return state().wait_until(__cpp2rust_deadline(time));
   }
   template <class Clock, class Duration>

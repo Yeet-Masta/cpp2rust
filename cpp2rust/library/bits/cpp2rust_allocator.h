@@ -85,10 +85,17 @@ template <class T1, class T2> struct __cpp2rust_using_allocator<pair<T1, T2>> {
   }
   template <class Alloc, class... Args1, class... Args2>
   static pair<T1, T2> make(const Alloc &allocator, piecewise_construct_t,
-                           tuple<Args1...> first, tuple<Args2...> second) {
+                           tuple<Args1...> &&first, tuple<Args2...> &&second) {
     return make(allocator, first, second,
                 typename _Build_index_tuple<sizeof...(Args1)>::__type(),
                 typename _Build_index_tuple<sizeof...(Args2)>::__type());
+  }
+  template <class Alloc, class... Args1, class... Args2>
+  static pair<T1, T2> make(const Alloc &allocator, piecewise_construct_t piece,
+                           const tuple<Args1...> &first,
+                           const tuple<Args2...> &second) {
+    return make(allocator, piece, tuple<Args1...>(first),
+                tuple<Args2...>(second));
   }
 
 private:

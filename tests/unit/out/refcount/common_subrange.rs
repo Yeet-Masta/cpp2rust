@@ -426,7 +426,7 @@ return ;
 } pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<i8> > , ) { let this = this.const_cast(); Constructor::construct( __return.clone() , ((field_ptr!(this , _M_end) ).bind_lvalue_const(),)) ;
 return ;
 ;
-} pub fn size ( this: LvalueRef<Const<Self>> , ) -> u64 { let this = this.const_cast(); { return   { __to_unsigned_like_4 (   ( ( { __normal_iterator_operator_Minus_14 ( LvalueRef ::bind ( field_ptr!(this , _M_end) ) , LvalueRef ::bind ( field_ptr!(this , _M_begin) ) , ) } ) as i64 ) as i64   , ) }   ;
+} pub fn size ( this: LvalueRef<Const<Self>> , ) -> u64 { let this = this.const_cast(); { return   { __to_unsigned_like_4 (   ( { __normal_iterator_operator_Minus_14 ( LvalueRef ::bind ( field_ptr!(this , _M_end) ) , LvalueRef ::bind ( field_ptr!(this , _M_begin) ) , ) } ) as i64   , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

@@ -39,6 +39,8 @@ impl IteratorTraits for std_reverse_iterator_wchar_t_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -69,10 +71,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_1: std::cell::LazyCell<usize> =
+pub static mut npos_2: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub type anon_2 = usize;
-pub const anon_2___local: anon_2 = 3;
+pub type anon_3 = usize;
+pub const anon_3___local: anon_3 = 3;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -133,10 +135,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return if ((*this).capacity_) > (anon_2___local as usize) {
+        return if ((*this).capacity_) > (anon_3___local as usize) {
             (*this).capacity_
         } else {
-            anon_2___local as usize
+            anon_3___local as usize
         };
     }
     pub unsafe fn append_56(
@@ -324,7 +326,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity(
                 LvalueRef::bind(this),
             ),
-        ))) && ((n) > (anon_2___local as usize))
+        ))) && ((n) > (anon_3___local as usize))
         {
             ( 2_usize ) . wrapping_mul ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this ) , ) )
         } else {
@@ -528,7 +530,7 @@ impl S1 {
         Constructor::construct(&raw mut (*this).v, ((&mut (*_a0).v).bind_rvalue(),));
     }
 }
-pub unsafe fn f0_4() -> i32 {
+pub unsafe fn f0_5() -> i32 {
     object!(x, CxxVector<CxxVector<i32>>, |x| Constructor::construct(
         x,
         (3_usize,)
@@ -619,7 +621,7 @@ pub unsafe fn f0_4() -> i32 {
     };
     return 0;
 }
-pub static mut g0_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { f0_4() });
+pub static mut g0_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { f0_5() });
 impl Constructor<()> for S0 {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
@@ -656,6 +658,8 @@ impl Constructor<()>
         );
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable
     for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
 {
@@ -675,6 +679,7 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_1);
-    std::cell::LazyCell::force(&*&raw const g0_5);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const npos_2);
+    std::cell::LazyCell::force(&*&raw const g0_6);
 }

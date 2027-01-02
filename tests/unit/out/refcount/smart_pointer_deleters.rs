@@ -409,7 +409,7 @@ impl std_shared_ptr_Node_ {
         let other = other.const_cast();
         field!(this, pointer_).write(field!(other, pointer_).cloned());
         field!(this, block_).write(field!(other, block_).cloned());
-        if { std_weak_ptr_Node_::expired(LvalueRef::bind((other).clone())) } {
+        if !({ std___control_block::acquire_used(field!(this, block_).cloned()) }) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_bad_weak_ptr as ZeroInitialization>::zero_init());
@@ -425,7 +425,6 @@ impl std_shared_ptr_Node_ {
                 ],
             );
         }
-        ({ std___control_block::acquire(field!(this, block_).cloned()) });
     }
 }
 #[derive(TypeTraits)]
@@ -445,6 +444,13 @@ pub struct std_shared_ptr_Node_ {
 impl std_shared_ptr_Node_ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
+    }
+    pub fn constructor_12(this: Ptr<Self>, other: RvalueRef<std_shared_ptr_Node_>) {
+        let other = other.as_pointer();
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        field!(other, pointer_).write(Ptr::<Node>::null());
+        field!(other, block_).write(Ptr::<std___control_block>::null());
     }
     pub fn swap(this: LvalueRef<Self>, other: LvalueRef<std_shared_ptr_Node_>) {
         let this = this.as_pointer();
@@ -485,7 +491,7 @@ impl std_shared_ptr_Node_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
@@ -677,7 +683,7 @@ impl std_shared_ptr_int_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn reset_27_int_void__ptr__int_ptr__void(
@@ -784,7 +790,7 @@ impl std_shared_ptr_Base_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
 }
@@ -1160,7 +1166,7 @@ impl std_weak_ptr_Node_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn expired(this: LvalueRef<Const<Self>>) -> bool {
@@ -1169,14 +1175,19 @@ impl std_weak_ptr_Node_ {
     }
     pub fn lock(this: LvalueRef<Const<Self>>, __return: Ptr<std_shared_ptr_Node_>) {
         let this = this.const_cast();
-        if { std_weak_ptr_Node_::expired(LvalueRef::bind(this.clone())) } {
-            (__return.clone()).write(<std_shared_ptr_Node_>::default());
-        } else {
-            std_shared_ptr_Node_::constructor_14_3(
-                __return.clone(),
-                LvalueRef::bind((this).clone()),
-            );
-        };
+        let result: Ptr<std_shared_ptr_Node_> = __return.clone();
+        __return.write(<std_shared_ptr_Node_>::default());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
+        if { std___control_block::acquire_used(field!(this, block_).cloned()) } {
+            field!(result, pointer_).write(field!(this, pointer_).cloned());
+            field!(result, block_).write(field!(this, block_).cloned());
+        }
+        _returned_result.release();
         return;
     }
     pub fn operator_assign_10_struct_Node_void(
@@ -1471,13 +1482,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -1489,13 +1527,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {

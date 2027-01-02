@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn end_0(arr_: *const [u32; 3]) -> *const u32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn end_1(arr_: *const [u32; 3]) -> *const u32 {
     return (*arr_).as_ptr().offset((3_u64) as isize);
 }
 #[repr(C)]
@@ -64,10 +66,10 @@ impl TestAllocator_double_ {
         };
     }
 }
-pub unsafe fn copy_1(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
+pub unsafe fn copy_2(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
     let copy_vector = (copy_vector.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
 }
-pub unsafe fn fn_2(
+pub unsafe fn fn_3(
     v: LvalueRef<CxxVector<i32, TestAllocator_int_>>,
     v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
 ) {
@@ -166,7 +168,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_2,
                 Constructor::construct(&raw mut __tmp_2, ((&mut v2).bind_lvalue_const(),))
             );
-            copy_1(ParameterObject::bind(&mut __tmp_2))
+            copy_2(ParameterObject::bind(&mut __tmp_2))
         }
     };
     assert!(((v2).size()) == (3_usize));
@@ -266,7 +268,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_3,
                 Constructor::construct(&raw mut __tmp_3, ((&mut v8).bind_lvalue_const(),))
             );
-            fn_2(
+            fn_3(
                 LvalueRef::bind(&mut v7),
                 ParameterObject::bind(&mut __tmp_3),
             )
@@ -347,7 +349,7 @@ unsafe fn main_0() -> i32 {
                 (v12).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_10 = src1.as_ptr())).bind_parameter_object(),
-                (temporary!(__tmp_11 = end_0(&src1,))).bind_parameter_object(),
+                (temporary!(__tmp_11 = end_1(&src1,))).bind_parameter_object(),
             );
         }
     });
@@ -505,4 +507,8 @@ impl Constructor<(RvalueRef<Self>,)> for TestAllocator_double_ {
         __return.write(*args);
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

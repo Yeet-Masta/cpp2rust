@@ -6,11 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn g_0(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn g_1(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_pointer();
     return { ({ (*f.upgrade().deref()).clone() }).call(2) };
 }
-pub fn g_1(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
+pub fn g_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_pointer();
     return { ({ (*f.upgrade().deref()).clone() }).call(2) };
 }
@@ -51,7 +55,7 @@ impl H__lambda_at_lambda_forwarding_reference_cpp_25_20__ {
         field!(this, f).write((*x.upgrade().deref()).move_from());
     }
 }
-pub fn h_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
+pub fn h_3(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_pointer();
     let mut p: Ptr<H__lambda_at_lambda_forwarding_reference_cpp_25_20__> = {
         let __p = Ptr::alloc(
@@ -86,7 +90,7 @@ fn main_0() -> i32 {
                     }
                 )))
             );
-            g_0(RvalueRef::bind(__tmp_0.as_pointer()))
+            g_1(RvalueRef::bind(__tmp_0.as_pointer()))
         })
     };
     {
@@ -102,7 +106,7 @@ fn main_0() -> i32 {
                     }
                 )))
             );
-            g_1(RvalueRef::bind(__tmp_1.as_pointer()))
+            g_2(RvalueRef::bind(__tmp_1.as_pointer()))
         })
     };
     object!(w, W, |w| {
@@ -150,9 +154,24 @@ fn main_0() -> i32 {
                     }
                 )))
             );
-            h_2(RvalueRef::bind(__tmp_4.as_pointer()))
+            h_3(RvalueRef::bind(__tmp_4.as_pointer()))
         })
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

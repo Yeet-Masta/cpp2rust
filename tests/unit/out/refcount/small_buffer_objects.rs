@@ -26,6 +26,10 @@ thread_local!(
     pub static in_place_type_1: Value<std_in_place_type_t_Named_> =
         Rc::new(RefCell::new(<std_in_place_type_t_Named_>::default()));
 );
+thread_local!(
+    pub static in_place_index_2: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
@@ -493,7 +497,7 @@ impl Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_84_26_()
     -> Ptr<Fn_std_basic_string_char___int___Ops> {
-        return o_4.with(|v| v.as_pointer());
+        return o_5.with(|v| v.as_pointer());
     }
 }
 impl Destructible for Fn_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ {
@@ -584,10 +588,10 @@ impl Fn_int__int__ {
         };
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_92_15_() -> Ptr<Fn_int__int___Ops> {
-        return o_5.with(|v| v.as_pointer());
+        return o_6.with(|v| v.as_pointer());
     }
     fn ops_1_class__lambda_at_small_buffer_objects_cpp_93_15_() -> Ptr<Fn_int__int___Ops> {
-        return o_6.with(|v| v.as_pointer());
+        return o_7.with(|v| v.as_pointer());
     }
 }
 impl Destructible for Fn_int__int__ {
@@ -601,7 +605,7 @@ impl Destructible for Fn_int__int__ {
     }
 }
 thread_local!(
-    static o_4: Value<Fn_std_basic_string_char___int___Ops> =
+    static o_5: Value<Fn_std_basic_string_char___int___Ops> =
         Rc::new(RefCell::new(Fn_std_basic_string_char___int___Ops {
             call: FnPtr::<fn(Ptr<Vec<i8>>, AnyPtr, i32)>::new(
                 |__return: Ptr<Vec<i8>>, mut p: AnyPtr, mut a: i32| {
@@ -637,7 +641,7 @@ thread_local!(
         }));
 );
 thread_local!(
-    static o_5: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
+    static o_6: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return {
@@ -671,7 +675,7 @@ thread_local!(
     }));
 );
 thread_local!(
-    static o_6: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
+    static o_7: Value<Fn_int__int___Ops> = Rc::new(RefCell::new(Fn_int__int___Ops {
         call: FnPtr::<fn(AnyPtr, i32) -> i32>::new(|mut p: AnyPtr, mut a: i32| -> i32 {
             {
                 return {
@@ -1021,7 +1025,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Fn_int__int__ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
-pub struct anon_3 {}
+pub struct anon_4 {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1037,13 +1041,27 @@ impl std_aligned_storage_48__16__type {
     pub fn __data(this: Ptr<Self>) -> Ptr<u8> {
         this.reinterpret_cast()
     }
-    pub fn __align(this: Ptr<Self>) -> Ptr<anon_3> {
+    pub fn __align(this: Ptr<Self>) -> Ptr<anon_4> {
         this.reinterpret_cast()
     }
 }
 libcc2rs::foreign_struct!(std_aligned_storage_48__16__type);
-libcc2rs::foreign_struct!(anon_3);
+libcc2rs::foreign_struct!(anon_4);
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_type_0.with(|_| ());
     let _ = in_place_type_1.with(|_| ());
+    let _ = in_place_index_2.with(|_| ());
 }

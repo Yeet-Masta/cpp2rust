@@ -7,22 +7,24 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut next_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn bump_1(mut v: *mut CxxVector<i32>, mut x: i32) -> i32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub static mut next_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn bump_2(mut v: *mut CxxVector<i32>, mut x: i32) -> i32 {
     (*(*v).element(0_usize)) += x;
-    return (*std::cell::LazyCell::force_mut(&mut *&raw mut next_0)).postfix_inc();
+    return (*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)).postfix_inc();
 }
-pub unsafe fn push_and_size_2(v: LvalueRef<CxxVector<i32>>) -> i32 {
+pub unsafe fn push_and_size_3(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let v = v.as_ptr() as *mut CxxVector<i32>;
     CxxVector::push_back((v).bind_lvalue(), 42);
     return ((*v).size()) as i32;
 }
-pub unsafe fn at_after_push_3(mut v: *mut CxxVector<i32>) -> i32 {
-    return *match ({ ((push_and_size_2(LvalueRef::bind(&mut (*v)))) - (1)) as usize },) {
+pub unsafe fn at_after_push_4(mut v: *mut CxxVector<i32>) -> i32 {
+    return *match ({ ((push_and_size_3(LvalueRef::bind(&mut (*v)))) - (1)) as usize },) {
         (mut __tmp_0,) => &mut *(*v).at(__tmp_0),
     };
 }
-pub unsafe fn conditional_receiver_4(mut first: bool) {
+pub unsafe fn conditional_receiver_5(mut first: bool) {
     object!(a, CxxVector<i32>, |a| Constructor::construct(
         a,
         (
@@ -109,7 +111,7 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut i32 = &mut (*(v).element(0_usize)) as *mut i32;
     (*(v).element((*p) as usize)) = 9;
     assert!((*(v).element(1_usize)) == (9));
-    (*match ({ bump_1(&mut v as *mut CxxVector<i32>, 10) as usize },) {
+    (*match ({ bump_2(&mut v as *mut CxxVector<i32>, 10) as usize },) {
         (mut __tmp_5,) => &mut *(v).element(__tmp_5),
     }) = 2;
     assert!((*(v).element(0_usize)) == (2));
@@ -117,7 +119,7 @@ unsafe fn main_0() -> i32 {
         (({
             let _v: *mut CxxVector<i32> = &mut v as *mut CxxVector<i32>;
             let _x: i32 = *(v).element(2_usize);
-            bump_1(_v, _x)
+            bump_2(_v, _x)
         }) == (1))
             && ((*(v).element(0_usize)) == (3))
     );
@@ -125,19 +127,22 @@ unsafe fn main_0() -> i32 {
         pushed,
         ()
     ));
-    assert!((at_after_push_3(&mut pushed as *mut CxxVector<i32>,)) == (42));
+    assert!((at_after_push_4(&mut pushed as *mut CxxVector<i32>,)) == (42));
     assert!(
-        ((*match ({ ((push_and_size_2(LvalueRef::bind(&mut pushed),)) - (2)) as usize },) {
+        ((*match ({ ((push_and_size_3(LvalueRef::bind(&mut pushed),)) - (2)) as usize },) {
             (mut __tmp_6,) => {
                 &mut *(pushed).at(__tmp_6)
             }
         }) == (42))
             && (((pushed).size()) == (2_usize))
     );
-    conditional_receiver_4(true);
-    conditional_receiver_4(false);
+    conditional_receiver_5(true);
+    conditional_receiver_5(false);
     return 0;
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const next_0);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const next_1);
 }

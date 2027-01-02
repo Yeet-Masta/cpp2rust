@@ -51,6 +51,17 @@ inline void atomic_signal_fence(memory_order) noexcept {
 }
 template <class T> T kill_dependency(T value) noexcept { return value; }
 
+// The bytes of a class that belong to none of its members are zero in an atomic
+// object, as compare_exchange compares them, too.
+template <class T>
+typename enable_if<is_class<T>::value>::type
+__cpp2rust_clear_padding(T &value) noexcept {
+  __builtin_clear_padding(&value);
+}
+template <class T>
+typename enable_if<!is_class<T>::value>::type
+__cpp2rust_clear_padding(T &) noexcept {}
+
 // All the operations are sequentially consistent.
 //
 // Storage has the object, or a pointer to it. The operations are const, as
@@ -82,11 +93,13 @@ public:
 
   void store(T value, memory_order = memory_order_seq_cst) const
       volatile noexcept {
+    std::__cpp2rust_clear_padding(value);
     __atomic_store(this->__object(), &value, __ATOMIC_SEQ_CST);
   }
 
   T exchange(T value, memory_order = memory_order_seq_cst) const
       volatile noexcept {
+    std::__cpp2rust_clear_padding(value);
     T old(value);
     __atomic_exchange(this->__object(), &value, &old, __ATOMIC_SEQ_CST);
     return old;
@@ -95,8 +108,25 @@ public:
   bool compare_exchange_strong(T &expected, T desired,
                                memory_order = memory_order_seq_cst) const
       volatile noexcept {
-    return __atomic_compare_exchange(this->__object(), &expected, &desired,
-                                     false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    std::__cpp2rust_clear_padding(expected);
+    std::__cpp2rust_clear_padding(desired);
+    if (!Storage::__refers) {
+      return __atomic_compare_exchange(this->__object(), &expected, &desired,
+                                       false, __ATOMIC_SEQ_CST,
+                                       __ATOMIC_SEQ_CST);
+    }
+    // The object may have other bytes between its members.
+    T found(expected);
+    while (!__atomic_compare_exchange(this->__object(), &found, &desired, false,
+                                      __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)) {
+      T value(found);
+      std::__cpp2rust_clear_padding(value);
+      if (__builtin_memcmp(&value, &expected, sizeof(T)) != 0) {
+        __builtin_memcpy(&expected, &found, sizeof(T));
+        return false;
+      }
+    }
+    return true;
   }
   bool compare_exchange_strong(T &expected, T desired, memory_order,
                                memory_order) const volatile noexcept {
@@ -305,7 +335,17 @@ protected:
 #else
   __cpp2rust_atomic_object() = default;
 #endif
+  static constexpr bool __refers = false;
+
+#if __cplusplus >= 201402L
+  constexpr explicit __cpp2rust_atomic_object(T &value) : value_(value) {
+    if (!__builtin_is_constant_evaluated()) {
+      std::__cpp2rust_clear_padding(value_);
+    }
+  }
+#else
   constexpr explicit __cpp2rust_atomic_object(T &value) : value_(value) {}
+#endif
   T *__object() const volatile noexcept { return const_cast<T *>(&value_); }
 
 private:
@@ -315,9 +355,12 @@ private:
 #if __cplusplus > 201703L
 template <class T, class Atomic>
 void __cpp2rust_atomic_wait(const Atomic &object, const T &old) noexcept {
+  T expected(old);
+  std::__cpp2rust_clear_padding(expected);
   while (true) {
     T value = object.load();
-    if (__builtin_memcmp(&value, &old, sizeof(T)) != 0) {
+    std::__cpp2rust_clear_padding(value);
+    if (__builtin_memcmp(&value, &expected, sizeof(T)) != 0) {
       return;
     }
     sched_yield();
@@ -358,6 +401,8 @@ struct atomic : __cpp2rust_atomic_type<T, __cpp2rust_atomic_object<T>>::type {
 #if __cplusplus > 201703L
 template <class T> class __cpp2rust_atomic_reference {
 protected:
+  static constexpr bool __refers = true;
+
   explicit __cpp2rust_atomic_reference(T &object) : object_(&object) {}
   T *__object() const volatile noexcept { return object_; }
 

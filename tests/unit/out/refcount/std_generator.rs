@@ -305,12 +305,12 @@ pub fn __invoke_3(f: LvalueRef<Ptr<FnPtr<fn(i32) -> i32>>>, args: RvalueRef<i32>
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
-        return {
+        return ({
             reference_wrapper_operator_Call_4(
                 LvalueRef::bind((f).clone()),
                 RvalueRef::bind((args).clone()),
             )
-        };
+        }) as i32;
     }
     panic!("ub: non-void function does not return a value")
 }

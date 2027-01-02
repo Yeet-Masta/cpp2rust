@@ -444,12 +444,25 @@ to_chars_result __charconv_to_chars(char *first, char *last, T value,
   char letter = format == chars_format::scientific ? 'e'
                 : format == chars_format::fixed    ? 'f'
                                                    : 'g';
+  // The digits after those of the smallest number are zeros.
+  int zeros = 0;
+  if (precision > 1100) {
+    zeros = letter == 'g' ? 0 : precision - 1100;
+    precision = 1100;
+  }
   int size = std::__charconv_print(nullptr, 0, letter, precision,
                                    static_cast<Printed>(value));
   char *text = new char[size + 1];
   std::__charconv_print(text, size + 1, letter, precision,
                         static_cast<Printed>(value));
-  out.put(text);
+  const char *p = text;
+  for (; *p != '\0' && (zeros == 0 || *p != 'e'); ++p) {
+    out.put(*p);
+  }
+  for (; zeros > 0 && !out.failed; --zeros) {
+    out.put('0');
+  }
+  out.put(p);
   delete[] text;
   return out.result();
 }

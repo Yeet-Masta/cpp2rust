@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(CppRecord, Memberwise)]
@@ -84,7 +88,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(u, U::constructor_1());
     {
-        construct_at_1(
+        construct_at_2(
             (U::e(u.as_pointer())).clone(),
             Ptr::<i8>::from_string_literal(b"err"),
         )
@@ -118,7 +122,7 @@ fn main_0() -> i32 {
                     ))
                 )
             );
-            construct_at_2(
+            construct_at_3(
                 (U::v(u.as_pointer())).clone(),
                 RvalueRef::bind(__tmp_0.as_pointer()),
             )
@@ -158,7 +162,7 @@ fn main_0() -> i32 {
         <N as Destructible>::destroy(LvalueRef::bind((U::v(u.as_pointer())).clone()))
     };
     {
-        construct_at_1(
+        construct_at_2(
             (U::e(u.as_pointer())).clone(),
             Ptr::<i8>::from_string_literal(b"err"),
         )
@@ -197,18 +201,18 @@ fn main_0() -> i32 {
     printf!(b"%s\n", field_ref!(m.as_pointer(), n).decay());
     0
 }
-pub fn raw_address_3(object: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn raw_address_4(object: LvalueRef<Vec<i8>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_4(object: LvalueRef<N>) -> AnyPtr {
+pub fn raw_address_5(object: LvalueRef<N>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn construct_at_1(mut location: Ptr<Vec<i8>>, args: Ptr<i8>) -> Ptr<Vec<i8>> {
+pub fn construct_at_2(mut location: Ptr<Vec<i8>>, args: Ptr<i8>) -> Ptr<Vec<i8>> {
     {
         return {
-            let __p = ({ raw_address_3(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_4(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write({
                 let mut __bytes = (args).to_c_bytes();
@@ -220,16 +224,31 @@ pub fn construct_at_1(mut location: Ptr<Vec<i8>>, args: Ptr<i8>) -> Ptr<Vec<i8>>
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_2(mut location: Ptr<N>, args: RvalueRef<N>) -> Ptr<N> {
+pub fn construct_at_3(mut location: Ptr<N>, args: RvalueRef<N>) -> Ptr<N> {
     let args = args.as_pointer();
     {
         return {
             let __p =
-                ({ raw_address_4(LvalueRef::bind((location).clone())) }).reinterpret_cast::<N>();
+                ({ raw_address_5(LvalueRef::bind((location).clone())) }).reinterpret_cast::<N>();
             N::constructor_2(__p.clone(), RvalueRef::bind((args).clone()));
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

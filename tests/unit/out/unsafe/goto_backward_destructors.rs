@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -53,7 +55,7 @@ impl Destructible for T {
         (*this).id = -1_i32;
     }
 }
-pub unsafe fn f_0(mut n: i32) -> i32 {
+pub unsafe fn f_1(mut n: i32) -> i32 {
     let mut i: i32 = 0_i32;
     let mut a: T = unsafe { <T>::zero_init() };
     let mut _dtor_a = None;
@@ -147,7 +149,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         {
-            let mut __tmp_1 = { f_0(3) };
+            let mut __tmp_1 = { f_1(3) };
             (*libcc2rs::cout_unsafe()).put(__tmp_1);
         };
         {
@@ -156,4 +158,8 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

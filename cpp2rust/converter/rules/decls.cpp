@@ -232,21 +232,25 @@ DeduceMemberType(clang::Sema &sema, const clang::TemplateDecl *rule,
   }
   auto member = pattern->getAs<clang::DependentNameType>();
   auto params = rule->getTemplateParameters();
+  std::optional<std::vector<clang::TemplateArgument>> of_owner;
   if (auto alias = SpelledTypedef(ctx, use)) {
     if (alias->getIdentifier() != member->getIdentifier()) {
       return std::nullopt;
     }
     auto owner = llvm::dyn_cast<clang::CXXRecordDecl>(alias->getDeclContext());
-    if (auto args = owner
-                        ? DeduceFromType(sema, params, clang::QualType(spec, 0),
-                                         ctx.getCanonicalTagType(owner))
-                        : std::nullopt) {
-      return args;
+    if (owner) {
+      of_owner = DeduceFromType(sema, params, clang::QualType(spec, 0),
+                                ctx.getCanonicalTagType(owner));
+    }
+    // A member whose type doesn't depend on the arguments of the class may be
+    // that of the template.
+    if (of_owner && !owner->isDependentContext()) {
+      return of_owner;
     }
   }
   auto args = getDefaultedArgumentsOfRule(sema, rule, tmpl, spec);
   if (!args || !resolvesTo(sema, rule, *args, pattern, use)) {
-    return std::nullopt;
+    return of_owner;
   }
   return args;
 }

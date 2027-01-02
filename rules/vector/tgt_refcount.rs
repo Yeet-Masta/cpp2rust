@@ -781,3 +781,19 @@ fn f164(a0: LvalueRef<Const<RandomAccessIterator<bool>>>, a1: isize) -> bool {
 fn t21() -> isize {
     0
 }
+
+fn f165(a0: &CxxVector<bool>) -> Ptr<bool> {
+    a0.front()
+}
+
+fn f166(a0: &CxxVector<bool>) -> Ptr<bool> {
+    a0.back()
+}
+
+fn f167(a0: &CxxVector<bool>) -> bool {
+    a0.front().read()
+}
+
+fn f168(a0: &CxxVector<bool>) -> bool {
+    a0.back().read()
+}

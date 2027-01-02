@@ -5358,7 +5358,7 @@ pub fn throwing___throw_bad_array_new_length_160() {
     );
 }
 pub fn checked_array_size_147(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_160()
         };
@@ -5437,6 +5437,13 @@ pub fn char_traits_eq_13(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bo
     let b = b.const_cast();
     return { (a.read()) as i32 } == { (b.read()) as i32 };
 }
+pub fn check_memory_of_string_161(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_159()
+        };
+    }
+}
 pub fn throwing_basic_string_construct_124(
     __return: Ptr<Vec<i8>>,
     mut n: usize,
@@ -5453,6 +5460,7 @@ pub fn throwing_basic_string_construct_124(
             ))
         };
     }
+    ({ check_memory_of_string_161(n) });
     __return.write(
         vec![c; (n) as usize]
             .iter()

@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -103,7 +107,7 @@ pub struct Same {
     #[offset(4)]
     pub b: i8,
 }
-pub fn get_0(mut p: Ptr<u8>) -> u32 {
+pub fn get_1(mut p: Ptr<u8>) -> u32 {
     let t: Value<u32> = Rc::new(RefCell::new(0_u32));
     {
         let mut __tmp_0 = { (t.as_pointer()).to_any() };
@@ -112,7 +116,7 @@ pub fn get_0(mut p: Ptr<u8>) -> u32 {
     };
     return *t.borrow();
 }
-pub fn get_1(mut p: Ptr<u8>) -> u64 {
+pub fn get_2(mut p: Ptr<u8>) -> u64 {
     let t: Value<u64> = Rc::new(RefCell::new(0_u64));
     {
         let mut __tmp_1 = { (t.as_pointer()).to_any() };
@@ -181,8 +185,8 @@ fn main_0() -> i32 {
         (__tmp_5).memcpy(&((r.as_pointer()).to_any()), 39usize);
         (__tmp_5).clone()
     };
-    printf!(b"%u %llu\n", { get_0(b.decay().offset((5) as isize),) }, {
-        get_1(b.decay().offset((9) as isize))
+    printf!(b"%u %llu\n", { get_1(b.decay().offset((5) as isize),) }, {
+        get_2(b.decay().offset((9) as isize))
     });
     let mut s: Rec = (*r.borrow()).clone();
     let mut in_: Inner = s.in_;
@@ -231,4 +235,19 @@ impl Constructor<(RvalueRef<Self>,)> for Rec {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

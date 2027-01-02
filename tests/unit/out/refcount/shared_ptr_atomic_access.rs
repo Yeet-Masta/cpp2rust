@@ -18,10 +18,10 @@ thread_local!(
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
 #[derive(TypeTraits, CppRecord, Destructible)]
-#[byte_size(16)]
+#[byte_size(24)]
 pub struct std_atomic_std_weak_ptr_int__ {
     #[offset(0)]
-    #[byte_size(16)]
+    #[byte_size(24)]
     pub __base: std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__,
 }
 impl std_atomic_std_weak_ptr_int__ {
@@ -39,10 +39,10 @@ impl Default for std_atomic_std_weak_ptr_int__ {
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
-#[byte_size(16)]
+#[byte_size(24)]
 pub struct std_atomic_std_shared_ptr_int__ {
     #[offset(0)]
-    #[byte_size(16)]
+    #[byte_size(24)]
     pub __base: std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__,
 }
 impl std_atomic_std_shared_ptr_int__ {
@@ -75,87 +75,10 @@ impl Default for std_atomic_std_shared_ptr_int__ {
         }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Memberwise, MoveAssignable)]
-#[memberwise(copy_assign)]
-#[byte_size(8)]
-pub struct std_exception {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __vptr: VPtr<std_exception_VTable>,
-}
-pub struct std_exception_VTable {
-    pub __type: TypeInfo,
-    pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
-    pub __delete: fn(Ptr<std_exception>),
-    pub __destroy: fn(Ptr<std_exception>),
-    pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
-}
-impl std_exception {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_exception>(c"St9exception"),
-        __cast: |__this, __type| {
-            let __p = __this;
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = __this;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        __destroy: |__this| {
-            let __p = __this;
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_exception>>) -> Ptr<i8> {
-        let __f = this.const_cast().with(|__s| __s.__vptr).get().what;
-        __f(this)
-    }
-}
-impl std_exception {
-    fn delete_virtual(__p: Ptr<std_exception>) {
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_exception {
-    fn destroy_virtual(this: LvalueRef<std_exception>) {
-        let __p = this.as_pointer();
-        let __p = __p.clone();
-        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
-        __f(__p);
-    }
-}
-impl std_exception {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_exception>>) {
-        let _a0 = _a0.const_cast();
-        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return Ptr::<i8>::from_string_literal(b"std::exception");
-    }
-}
-impl Destructible for std_exception {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
-    }
-    fn delete_object(this: Ptr<Self>) {
-        Self::delete_virtual(this)
-    }
-}
+thread_local!(
+    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -253,30 +176,6 @@ impl std_shared_ptr_int_ {
         };
     }
 }
-impl std_shared_ptr_int_ {
-    pub fn constructor_14_2(this: Ptr<Self>, other: LvalueRef<Const<std_weak_ptr_int_>>) {
-        let other = other.const_cast();
-        field!(this, pointer_).write(field!(other, pointer_).cloned());
-        field!(this, block_).write(field!(other, block_).cloned());
-        if { std_weak_ptr_int_::expired(LvalueRef::bind((other).clone())) } {
-            ::libcc2rs::throw(
-                {
-                    let __p = Ptr::alloc(<std_bad_weak_ptr as ZeroInitialization>::zero_init());
-                    std_bad_weak_ptr::constructor_1(__p.clone());
-                    __p
-                },
-                "bad_weak_ptr",
-                [
-                    ("St12bad_weak_ptr", |__p| Box::new(__p)),
-                    ("St9exception", |__p| {
-                        Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
-                    }),
-                ],
-            );
-        }
-        ({ std___control_block::acquire(field!(this, block_).cloned()) });
-    }
-}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -339,7 +238,7 @@ impl std_shared_ptr_int_ {
         return if (field!(this, block_).cloned()).is_null() {
             0_i64
         } else {
-            field!(field!(this, block_).cloned(), uses).read()
+            ::libcc2rs::atomic_load(field_ptr!(field!(this, block_).cloned(), uses))
         };
     }
     pub fn owner_before_36_int(
@@ -514,13 +413,6 @@ impl std_weak_ptr_int_ {
             std___control_block::acquire_weak(field!(this, block_).cloned())
         };
     }
-    pub fn constructor_5(this: Ptr<Self>, other: RvalueRef<std_weak_ptr_int_>) {
-        let other = other.as_pointer();
-        field!(this, pointer_).write(field!(other, pointer_).cloned());
-        field!(this, block_).write(field!(other, block_).cloned());
-        field!(other, pointer_).write(Ptr::<i32>::null());
-        field!(other, block_).write(Ptr::<std___control_block>::null());
-    }
     pub fn swap(this: LvalueRef<Self>, other: LvalueRef<std_weak_ptr_int_>) {
         let this = this.as_pointer();
         let other = other.as_pointer();
@@ -533,28 +425,21 @@ impl std_weak_ptr_int_ {
             (field_ptr!(other, block_)).bind_lvalue(),
         );
     }
-    pub fn use_count(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.const_cast();
-        return if (field!(this, block_).cloned()).is_null() {
-            0_i64
-        } else {
-            field!(field!(this, block_).cloned(), uses).read()
-        };
-    }
-    pub fn expired(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.const_cast();
-        return ({ std_weak_ptr_int_::use_count(LvalueRef::bind(this.clone())) }) == 0_i64;
-    }
     pub fn lock(this: LvalueRef<Const<Self>>, __return: Ptr<std_shared_ptr_int_>) {
         let this = this.const_cast();
-        if { std_weak_ptr_int_::expired(LvalueRef::bind(this.clone())) } {
-            (__return.clone()).write(<std_shared_ptr_int_>::default());
-        } else {
-            std_shared_ptr_int_::constructor_14_2(
-                __return.clone(),
-                LvalueRef::bind((this).clone()),
-            );
-        };
+        let result: Ptr<std_shared_ptr_int_> = __return.clone();
+        __return.write(<std_shared_ptr_int_>::default());
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
+        if { std___control_block::acquire_used(field!(this, block_).cloned()) } {
+            field!(result, pointer_).write(field!(this, pointer_).cloned());
+            field!(result, block_).write(field!(this, block_).cloned());
+        }
+        _returned_result.release();
         return;
     }
 }
@@ -566,31 +451,6 @@ impl Destructible for std_weak_ptr_int_ {
         };
     }
 }
-impl MoveAssignable for std_weak_ptr_int_ {
-    fn move_assign(
-        this: LvalueRef<Self>,
-        other: RvalueRef<std_weak_ptr_int_>,
-    ) -> LvalueRef<std_weak_ptr_int_> {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
-        {
-            temporary!(__tmp_4: Value<std_weak_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                std_weak_ptr_int_::swap(
-                    LvalueRef::bind(temporary!(
-                        __tmp_4,
-                        std_weak_ptr_int_::constructor_5(
-                            __tmp_4.as_pointer(),
-                            RvalueRef::bind((other).clone())
-                        )
-                    )),
-                    LvalueRef::bind((this).clone()),
-                )
-            }
-        };
-        return LvalueRef::bind((this).clone());
-    }
-}
 impl Default for std_weak_ptr_int_ {
     fn default() -> Self {
         {
@@ -599,97 +459,6 @@ impl Default for std_weak_ptr_int_ {
                 block_: Ptr::<std___control_block>::null(),
             }
         }
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(CppRecord, Destructible, Memberwise)]
-#[virtual_delete]
-#[memberwise(copy_assign, move_assign)]
-#[byte_size(8)]
-pub struct std_bad_weak_ptr {
-    #[offset(0)]
-    #[byte_size(8)]
-    pub __base: std_exception,
-}
-impl std_bad_weak_ptr {
-    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
-        __type: TypeInfo::of::<std_bad_weak_ptr>(c"St12bad_weak_ptr"),
-        __cast: |__this, __type| {
-            let __p = (__this)
-                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
-            if __type == ::std::any::TypeId::of::<()>() {
-                return Some(Box::new(__p.to_any().clone()));
-            }
-            if __type == ::std::any::TypeId::of::<std_bad_weak_ptr>() {
-                return Some(Box::new(__p.clone()));
-            }
-            None
-        },
-        __delete: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
-            __p.delete();
-        },
-        __destroy: |__this| {
-            let __p = (__this)
-                .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base));
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        },
-        what: |__this| {
-            std_bad_weak_ptr::what(LvalueRef::bind(
-                (__this.const_cast())
-                    .derived_ptr::<std_bad_weak_ptr>(offset_of_field!(std_bad_weak_ptr, __base)),
-            ))
-        },
-    };
-    pub fn what_virtual(this: LvalueRef<Const<std_bad_weak_ptr>>) -> Ptr<i8> {
-        std_exception::what_virtual(LvalueRef::bind(
-            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
-        ))
-    }
-}
-impl std_bad_weak_ptr {
-    fn delete_virtual(__p: Ptr<std_bad_weak_ptr>) {
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__delete;
-        __f(__p);
-    }
-}
-impl std_bad_weak_ptr {
-    fn destroy_virtual(this: LvalueRef<std_bad_weak_ptr>) {
-        let __p = this.as_pointer();
-        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
-        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
-        __f(__p);
-    }
-}
-impl std_bad_weak_ptr {
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return Ptr::<i8>::from_string_literal(b"bad_weak_ptr");
-    }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_bad_weak_ptr>>) {
-        let _a0 = _a0.const_cast();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
-    }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std_bad_weak_ptr>) {
-        let _a0 = _a0.as_pointer();
-        std_exception::constructor_2(
-            field_ptr!(this, __base),
-            LvalueRef::bind(field_ptr!(_a0, __base)),
-        );
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
-    }
-    pub fn constructor_1(this: Ptr<Self>) {
-        std_exception::constructor_1(field_ptr!(this, __base));
-        field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_weak_ptr::__VTABLE_0));
     }
 }
 #[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
@@ -770,13 +539,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -788,13 +584,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -934,15 +738,14 @@ impl std___pointer_block_int_ {
     }
 }
 impl std_shared_ptr_int_ {}
-impl std_shared_ptr_int_ {}
 impl std_weak_ptr_int_ {}
-pub fn make_shared_1(__return: Ptr<std_shared_ptr_int_>, args: RvalueRef<i32>) {
+pub fn make_shared_2(__return: Ptr<std_shared_ptr_int_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<i32> = Ptr::alloc(args.read());
     std_shared_ptr_int_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn operator_eq_2(
+pub fn operator_eq_3(
     a: LvalueRef<Const<std_shared_ptr_int_>>,
     b: LvalueRef<Const<std_shared_ptr_int_>>,
 ) -> bool {
@@ -952,18 +755,58 @@ pub fn operator_eq_2(
         { std_shared_ptr_int_::get(LvalueRef::bind((b).clone())) }
     };
 }
-pub fn atomic_is_lock_free_3(mut _a0: Ptr<std_shared_ptr_int_>) -> bool {
+#[derive(TypeTraits, CppRecord)]
+#[byte_size(8)]
+pub struct std___cpp2rust_lock {
+    #[offset(0)]
+    #[byte_size(8)]
+    locked_: Ptr<bool>,
+}
+impl std___cpp2rust_lock {
+    pub fn constructor_1(this: Ptr<Self>, locked: LvalueRef<bool>) {
+        let locked = locked.as_pointer();
+        field!(this, locked_).write((locked).clone());
+        'loop_: while ::libcc2rs::atomic_exchange((field!(this, locked_).cloned()).clone(), true) {
+            {
+                libcc2rs::yield_turn();
+                0
+            };
+        }
+    }
+}
+impl Destructible for std___cpp2rust_lock {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        ::libcc2rs::atomic_store((field!(this, locked_).cloned()).clone(), false);
+    }
+}
+pub fn __cpp2rust_shared_ptr_lock_4() -> LvalueRef<bool> {
+    return LvalueRef::bind(locked_5.with(|v| v.as_pointer()));
+}
+pub fn atomic_is_lock_free_6(mut _a0: Ptr<std_shared_ptr_int_>) -> bool {
     return false;
 }
-pub fn atomic_load_4(__return: Ptr<std_shared_ptr_int_>, mut p: Ptr<std_shared_ptr_int_>) {
+pub fn atomic_load_7(__return: Ptr<std_shared_ptr_int_>, mut p: Ptr<std_shared_ptr_int_>) {
+    object!(
+        lock,
+        std___cpp2rust_lock::constructor_1(LvalueRef::bind(
+            ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+        ))
+    );
     std_shared_ptr_int_::constructor_10(__return.clone(), LvalueRef::bind((p).clone()));
     return;
 }
-pub fn atomic_store_5(
+pub fn atomic_store_8(
     mut p: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
 ) {
     let value = value.as_pointer();
+    object!(
+        lock,
+        std___cpp2rust_lock::constructor_1(LvalueRef::bind(
+            ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+        ))
+    );
     {
         std_shared_ptr_int_::swap(
             LvalueRef::bind((p).clone()),
@@ -971,50 +814,74 @@ pub fn atomic_store_5(
         )
     };
 }
-pub fn atomic_exchange_6(
+pub fn atomic_exchange_9(
     __return: Ptr<std_shared_ptr_int_>,
     mut p: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
 ) {
     let value = value.as_pointer();
     {
-        std_shared_ptr_int_::swap(
-            LvalueRef::bind((p).clone()),
-            LvalueRef::bind((value).clone()),
-        )
-    };
+        object!(
+            lock,
+            std___cpp2rust_lock::constructor_1(LvalueRef::bind(
+                ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+            ))
+        );
+        {
+            std_shared_ptr_int_::swap(
+                LvalueRef::bind((p).clone()),
+                LvalueRef::bind((value).clone()),
+            )
+        };
+    }
     std_shared_ptr_int_::constructor_12(__return.clone(), RvalueRef::bind((value).clone()));
     return;
 }
-pub fn atomic_compare_exchange_strong_7(
+pub fn atomic_compare_exchange_strong_10(
     mut p: Ptr<std_shared_ptr_int_>,
     mut expected: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
 ) -> bool {
     let value = value.as_pointer();
-    if ({
-        operator_eq_2(
-            LvalueRef::bind((p).clone()),
-            LvalueRef::bind((expected).clone()),
-        )
-    }) && (!({
-        std_shared_ptr_int_::owner_before_36_int(
-            LvalueRef::bind((p).clone()),
-            LvalueRef::bind((expected).clone()),
-        )
-    })) && (!({
-        std_shared_ptr_int_::owner_before_36_int(
-            LvalueRef::bind((expected).clone()),
-            LvalueRef::bind((p).clone()),
-        )
-    })) {
-        assign!(*p = RvalueRef(value));
-        return true;
+    let found: Value<std_shared_ptr_int_> = Rc::new(RefCell::new(<std_shared_ptr_int_>::default()));
+    let _dtor_found = DestroyGuard::new(&found);
+    {
+        object!(
+            lock,
+            std___cpp2rust_lock::constructor_1(LvalueRef::bind(
+                ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+            ))
+        );
+        if ({
+            operator_eq_3(
+                LvalueRef::bind((p).clone()),
+                LvalueRef::bind((expected).clone()),
+            )
+        }) && (!({
+            std_shared_ptr_int_::owner_before_36_int(
+                LvalueRef::bind((p).clone()),
+                LvalueRef::bind((expected).clone()),
+            )
+        })) && (!({
+            std_shared_ptr_int_::owner_before_36_int(
+                LvalueRef::bind((expected).clone()),
+                LvalueRef::bind((p).clone()),
+            )
+        })) {
+            {
+                std_shared_ptr_int_::swap(
+                    LvalueRef::bind((p).clone()),
+                    LvalueRef::bind((value).clone()),
+                )
+            };
+            return true;
+        }
+        assign!(found = *p);
     }
-    assign!(*expected = *p);
+    assign!(*expected = RvalueRef(found));
     return false;
 }
-pub fn atomic_compare_exchange_weak_explicit_8(
+pub fn atomic_compare_exchange_weak_explicit_11(
     mut p: Ptr<std_shared_ptr_int_>,
     mut expected: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -1023,29 +890,31 @@ pub fn atomic_compare_exchange_weak_explicit_8(
 ) -> bool {
     let value = value.as_pointer();
     return {
-        temporary!(__tmp_5: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_5,
+                __tmp_4,
                 std_shared_ptr_int_::constructor_12(
-                    __tmp_5.as_pointer(),
+                    __tmp_4.as_pointer(),
                     RvalueRef::bind((value).clone())
                 )
             );
-            atomic_compare_exchange_strong_7(
+            atomic_compare_exchange_strong_10(
                 p,
                 expected,
-                ParameterObject::bind(__tmp_5.as_pointer()),
+                ParameterObject::bind(__tmp_4.as_pointer()),
             )
         }
     };
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
-#[byte_size(16)]
+#[byte_size(24)]
 pub struct std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__ {
     #[offset(0)]
     #[byte_size(16)]
     value_: std_weak_ptr_int_,
+    #[offset(16)]
+    locked_: bool,
 }
 impl std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__ {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -1058,7 +927,16 @@ impl std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__ {
     ) {
         let value = value.as_pointer();
         let this = this.as_pointer();
-        assign!(*field_ptr!(this, value_) = RvalueRef(value));
+        object!(
+            lock,
+            std___cpp2rust_lock::constructor_1(LvalueRef::bind(field_ptr!(this, locked_)))
+        );
+        {
+            std_weak_ptr_int_::swap(
+                LvalueRef::bind(field_ptr!(this, value_)),
+                LvalueRef::bind((value).clone()),
+            )
+        };
     }
     pub fn load(
         this: LvalueRef<Const<Self>>,
@@ -1066,6 +944,10 @@ impl std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__ {
         mut _a0: std_memory_order,
     ) {
         let this = this.const_cast();
+        object!(
+            lock,
+            std___cpp2rust_lock::constructor_1(LvalueRef::bind(field_ptr!(this, locked_)))
+        );
         std_weak_ptr_int_::constructor_2(
             __return.clone(),
             LvalueRef::bind(field_ptr!(this, value_)),
@@ -1078,16 +960,19 @@ impl Default for std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__ {
         {
             std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__ {
                 value_: <std_weak_ptr_int_>::default(),
+                locked_: false,
             }
         }
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
-#[byte_size(16)]
+#[byte_size(24)]
 pub struct std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
     #[offset(0)]
     #[byte_size(16)]
     value_: std_shared_ptr_int_,
+    #[offset(16)]
+    locked_: bool,
 }
 impl std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -1099,6 +984,7 @@ impl std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
             field_ptr!(this, value_),
             RvalueRef::bind((value).clone()),
         );
+        field!(this, locked_).write(false);
     }
     pub fn compare_exchange_strong_11(
         this: LvalueRef<Self>,
@@ -1109,35 +995,59 @@ impl std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
         let value = value.as_pointer();
         let this = this.as_pointer();
         let expected = expected.as_pointer();
-        if {
-            std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__::__holds(
-                LvalueRef::bind(this.clone()),
-                LvalueRef::bind((expected).clone()),
-            )
-        } {
-            assign!(*field_ptr!(this, value_) = RvalueRef(value));
-            return true;
+        let found: Value<std_shared_ptr_int_> =
+            Rc::new(RefCell::new(<std_shared_ptr_int_>::default()));
+        let _dtor_found = DestroyGuard::new(&found);
+        {
+            object!(
+                lock,
+                std___cpp2rust_lock::constructor_1(LvalueRef::bind(field_ptr!(this, locked_)))
+            );
+            if {
+                std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__::__holds(
+                    LvalueRef::bind(field_ptr!(this, value_)),
+                    LvalueRef::bind((expected).clone()),
+                )
+            } {
+                {
+                    std_shared_ptr_int_::swap(
+                        LvalueRef::bind(found.as_pointer()),
+                        LvalueRef::bind(field_ptr!(this, value_)),
+                    )
+                };
+                {
+                    std_shared_ptr_int_::swap(
+                        LvalueRef::bind(field_ptr!(this, value_)),
+                        LvalueRef::bind((value).clone()),
+                    )
+                };
+                return true;
+            }
+            assign!(found = *field_ptr!(this, value_));
         }
-        assign!(expected = *field_ptr!(this, value_));
+        assign!(expected = RvalueRef(found));
         return false;
     }
-    fn __holds(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_shared_ptr_int_>>) -> bool {
-        let this = this.const_cast();
+    fn __holds(
+        value: LvalueRef<Const<std_shared_ptr_int_>>,
+        other: LvalueRef<Const<std_shared_ptr_int_>>,
+    ) -> bool {
+        let value = value.const_cast();
         let other = other.const_cast();
         return (!({
             std_shared_ptr_int_::owner_before_36_int(
-                LvalueRef::bind(field_ptr!(this, value_)),
+                LvalueRef::bind((value).clone()),
                 LvalueRef::bind((other).clone()),
             )
         })) && (!({
             std_shared_ptr_int_::owner_before_36_int(
                 LvalueRef::bind((other).clone()),
-                LvalueRef::bind(field_ptr!(this, value_)),
+                LvalueRef::bind((value).clone()),
             )
         })) && ({
             {
                 std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__::__pointer_18_int(
-                    LvalueRef::bind(field_ptr!(this, value_)),
+                    LvalueRef::bind((value).clone()),
                 )
             }
         } == {
@@ -1158,30 +1068,34 @@ impl Default for std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
         {
             std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
                 value_: <std_shared_ptr_int_>::default(),
+                locked_: false,
             }
         }
     }
 }
-pub fn functions_11() {
+thread_local!(
+    static locked_5: Value<bool> = Rc::new(RefCell::new(false));
+);
+pub fn functions_14() {
     object!(p, std_shared_ptr_int_, |p| {
-        temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_6 = Rc::new(RefCell::new(3)));
-            make_shared_1(p.clone(), RvalueRef::bind(__tmp_6.as_pointer()))
+            temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
+            make_shared_2(p.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
         }
     });
     object!(q, std_shared_ptr_int_, |q| ({
-        atomic_load_4(q.clone(), p.as_pointer())
+        atomic_load_7(q.clone(), p.as_pointer())
     }));
     {
-        temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_7: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_7, {
-                temporary!(__tmp_8 = Rc::new(RefCell::new(4)));
-                make_shared_1(__tmp_7.as_pointer(), RvalueRef::bind(__tmp_8.as_pointer()))
+            temporary!(__tmp_6, {
+                temporary!(__tmp_7 = Rc::new(RefCell::new(4)));
+                make_shared_2(__tmp_6.as_pointer(), RvalueRef::bind(__tmp_7.as_pointer()))
             });
-            atomic_store_5(p.as_pointer(), ParameterObject::bind(__tmp_7.as_pointer()))
+            atomic_store_8(p.as_pointer(), ParameterObject::bind(__tmp_6.as_pointer()))
         }
     };
     printf!(
@@ -1198,21 +1112,21 @@ pub fn functions_11() {
         std_shared_ptr_int_::constructor_10(LvalueRef::bind(q.as_pointer()))
     );
     {
-        temporary!(__tmp_9: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
                 temporary!(
-                    __tmp_9,
+                    __tmp_8,
                     std_shared_ptr_int_::constructor_10(
-                        __tmp_9.as_pointer(),
+                        __tmp_8.as_pointer(),
                         LvalueRef::bind(q.as_pointer())
                     )
                 );
-                atomic_compare_exchange_strong_7(
+                atomic_compare_exchange_strong_10(
                     p.as_pointer(),
                     e.as_pointer(),
-                    ParameterObject::bind(__tmp_9.as_pointer()),
+                    ParameterObject::bind(__tmp_8.as_pointer()),
                 )
             }) as i32
         )
@@ -1225,21 +1139,21 @@ pub fn functions_11() {
     );
     assign!(e = p);
     {
-        temporary!(__tmp_10: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
                 temporary!(
-                    __tmp_10,
+                    __tmp_9,
                     std_shared_ptr_int_::constructor_10(
-                        __tmp_10.as_pointer(),
+                        __tmp_9.as_pointer(),
                         LvalueRef::bind(q.as_pointer())
                     )
                 );
-                atomic_compare_exchange_weak_explicit_8(
+                atomic_compare_exchange_weak_explicit_11(
                     p.as_pointer(),
                     e.as_pointer(),
-                    ParameterObject::bind(__tmp_10.as_pointer()),
+                    ParameterObject::bind(__tmp_9.as_pointer()),
                     memory_order_seq_cst_0.with(|rc| *rc.borrow()),
                     memory_order_seq_cst_0.with(|rc| *rc.borrow()),
                 )
@@ -1247,24 +1161,24 @@ pub fn functions_11() {
         )
     };
     {
-        temporary!(__tmp_13: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_12: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_11: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
-                std_shared_ptr_int_::operator_deref(LvalueRef::bind(temporary!(__tmp_11, {
-                    temporary!(__tmp_12, {
-                        temporary!(__tmp_13 = Rc::new(RefCell::new(9)));
-                        make_shared_1(
-                            __tmp_12.as_pointer(),
-                            RvalueRef::bind(__tmp_13.as_pointer()),
+                std_shared_ptr_int_::operator_deref(LvalueRef::bind(temporary!(__tmp_10, {
+                    temporary!(__tmp_11, {
+                        temporary!(__tmp_12 = Rc::new(RefCell::new(9)));
+                        make_shared_2(
+                            __tmp_11.as_pointer(),
+                            RvalueRef::bind(__tmp_12.as_pointer()),
                         )
                     });
-                    atomic_exchange_6(
-                        __tmp_11.as_pointer(),
+                    atomic_exchange_9(
+                        __tmp_10.as_pointer(),
                         p.as_pointer(),
-                        ParameterObject::bind(__tmp_12.as_pointer()),
+                        ParameterObject::bind(__tmp_11.as_pointer()),
                     )
                 })))
             })
@@ -1277,54 +1191,54 @@ pub fn functions_11() {
         ({ std_shared_ptr_int_::operator_deref(LvalueRef::bind(p.as_pointer()),) })
             .as_pointer()
             .read(),
-        ({ atomic_is_lock_free_3(p.as_pointer(),) }) as i32
+        ({ atomic_is_lock_free_6(p.as_pointer(),) }) as i32
     );
 }
-pub fn objects_12() {
+pub fn objects_15() {
     let w: Value<std_atomic_std_weak_ptr_int__> =
         Rc::new(RefCell::new(<std_atomic_std_weak_ptr_int__>::default()));
     let _dtor_w = DestroyGuard::new(&w);
     object!(p, std_shared_ptr_int_, |p| {
-        temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_14 = Rc::new(RefCell::new(3)));
-            make_shared_1(p.clone(), RvalueRef::bind(__tmp_14.as_pointer()))
+            temporary!(__tmp_13 = Rc::new(RefCell::new(3)));
+            make_shared_2(p.clone(), RvalueRef::bind(__tmp_13.as_pointer()))
         }
     });
     {
-        temporary!(__tmp_15: Value<std_weak_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_14: Value<std_weak_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = field_ptr!(w.as_pointer(), __base);
             temporary!(
-                __tmp_15,
+                __tmp_14,
                 std_weak_ptr_int_::constructor_4_1(
-                    __tmp_15.as_pointer(),
+                    __tmp_14.as_pointer(),
                     LvalueRef::bind(p.as_pointer())
                 )
             );
             std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__::store(
                 LvalueRef::bind(__object),
-                ParameterObject::bind(__tmp_15.as_pointer()),
+                ParameterObject::bind(__tmp_14.as_pointer()),
                 memory_order_seq_cst_0.with(|rc| *rc.borrow()),
             )
         }
     };
     {
-        temporary!(__tmp_17: Value<std_weak_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_16: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<std_weak_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
-                std_shared_ptr_int_::operator_deref(LvalueRef::bind(temporary!(__tmp_16, {
+                std_shared_ptr_int_::operator_deref(LvalueRef::bind(temporary!(__tmp_15, {
                     std_weak_ptr_int_::lock(
-                        LvalueRef::bind(temporary!(__tmp_17, {
+                        LvalueRef::bind(temporary!(__tmp_16, {
                             std___cpp2rust_atomic_smart_pointer_std_weak_ptr_int__::load(
                                 LvalueRef::bind(field_ptr!(w.as_pointer(), __base)),
-                                __tmp_17.as_pointer(),
+                                __tmp_16.as_pointer(),
                                 memory_order_seq_cst_0.with(|rc| *rc.borrow()),
                             )
                         })),
-                        __tmp_16.as_pointer(),
+                        __tmp_15.as_pointer(),
                     )
                 })))
             })
@@ -1333,13 +1247,13 @@ pub fn objects_12() {
         )
     };
     object!(s, std_atomic_std_shared_ptr_int__, |s| {
-        temporary!(__tmp_18: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_17: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_atomic_std_shared_ptr_int__::constructor_3(
             s.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_18,
+                __tmp_17,
                 std_shared_ptr_int_::constructor_10(
-                    __tmp_18.as_pointer(),
+                    __tmp_17.as_pointer(),
                     LvalueRef::bind(p.as_pointer())
                 )
             )),
@@ -1350,22 +1264,22 @@ pub fn objects_12() {
         std_shared_ptr_int_::constructor_10(LvalueRef::bind(p.as_pointer()))
     );
     {
-        temporary!(__tmp_19: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<std_shared_ptr_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %ld\n",
             ({
                 let __object = field_ptr!(s.as_pointer(), __base);
                 temporary!(
-                    __tmp_19,
+                    __tmp_18,
                     std_shared_ptr_int_::constructor_2(
-                        __tmp_19.as_pointer(),
+                        __tmp_18.as_pointer(),
                         Ptr::<()>::null().to_any()
                     )
                 );
                 std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__::compare_exchange_strong_11(
                     LvalueRef::bind(__object),
                     LvalueRef::bind(e.as_pointer()),
-                    ParameterObject::bind(__tmp_19.as_pointer()),
+                    ParameterObject::bind(__tmp_18.as_pointer()),
                     memory_order_seq_cst_0.with(|rc| *rc.borrow()),
                 )
             }) as i32,
@@ -1379,10 +1293,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        functions_11()
+        functions_14()
     };
     {
-        objects_12()
+        objects_15()
     };
     0
 }
@@ -1394,11 +1308,30 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct std_is_array_int_ {}
 libcc2rs::foreign_struct!(std_is_array_int_);
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_weak_ptr_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_weak_ptr_int_::copy_assign is never defined")
     }
 }
+impl MoveAssignable for std_weak_ptr_int_ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!("std_weak_ptr_int_::move_assign is never defined")
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = memory_order_seq_cst_0.with(|_| ());
+    let _ = in_place_index_1.with(|_| ());
 }

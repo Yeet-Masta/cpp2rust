@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f_0(it: LvalueRef<*mut i32>, mut n: isize, mut b: *mut i32) -> isize {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn f_1(it: LvalueRef<*mut i32>, mut n: isize, mut b: *mut i32) -> isize {
     let it = it.as_ptr() as *mut *mut i32;
     let d: i64 = ((b as usize).wrapping_sub((*it) as usize).cast_signed()
         / ::std::mem::size_of::<i32>().cast_signed()) as i64;
@@ -20,7 +22,7 @@ pub unsafe fn f_0(it: LvalueRef<*mut i32>, mut n: isize, mut b: *mut i32) -> isi
     }
     return n;
 }
-pub unsafe fn g_1(mut a: *mut i32, mut b: *mut i32, mut n: i64, mut m: isize) -> i64 {
+pub unsafe fn g_2(mut a: *mut i32, mut b: *mut i32, mut n: i64, mut m: isize) -> i64 {
     let mut d: i64 = ((b as usize).wrapping_sub(a as usize).cast_signed()
         / ::std::mem::size_of::<i32>().cast_signed()) as i64;
     let e: i64 = ((b as usize).wrapping_sub(a as usize).cast_signed()
@@ -33,12 +35,12 @@ pub unsafe fn g_1(mut a: *mut i32, mut b: *mut i32, mut n: i64, mut m: isize) ->
         + ((((d as isize) == (k)) as i32) * (16)))
         + ((((d) == (e)) as i32) * (32))) as i64;
 }
-pub unsafe fn test_df_2() {
+pub unsafe fn test_df_3() {
     let mut a: [i32; 5] = [0_i32; 5];
     let mut p: *mut i32 = a.as_mut_ptr();
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        f_0(
+        f_1(
             LvalueRef::bind(&mut p),
             6_isize,
             a.as_mut_ptr().offset((5) as isize),
@@ -46,11 +48,11 @@ pub unsafe fn test_df_2() {
         ({
             let _a: *mut i32 = a.as_mut_ptr();
             let _b: *mut i32 = a.as_mut_ptr().offset((3) as isize);
-            g_1(_a, _b, 2_i64, 5_isize)
+            g_2(_a, _b, 2_i64, 5_isize)
         }) as i32,
     );
 }
-pub unsafe fn test_df2_3() {
+pub unsafe fn test_df2_4() {
     let mut a: [i32; 5] = [0_i32; 5];
     let mut p: *mut i32 = a.as_mut_ptr();
     let mut q: *mut i32 = a.as_mut_ptr().offset((3) as isize);
@@ -86,8 +88,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_df_2();
-    test_df2_3();
+    test_df_3();
+    test_df2_4();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

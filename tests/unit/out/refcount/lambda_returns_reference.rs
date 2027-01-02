@@ -118,13 +118,16 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new({ cref_2(LvalueRef::bind(h.as_pointer())) }));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!(b"%d\n", {
-            temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
-            reference_wrapper_operator_Call_3(
-                LvalueRef::bind(r.as_pointer()),
-                RvalueRef::bind(__tmp_0.as_pointer()),
-            )
-        })
+        printf!(
+            b"%d\n",
+            ({
+                temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
+                reference_wrapper_operator_Call_3(
+                    LvalueRef::bind(r.as_pointer()),
+                    RvalueRef::bind(__tmp_0.as_pointer()),
+                )
+            }) as i32
+        )
     };
     let mut k: Ptr<i32> = { cref_4(LvalueRef::bind(n.as_pointer())) };
     printf!(b"%d\n", (k).read());

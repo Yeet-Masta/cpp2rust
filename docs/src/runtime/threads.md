@@ -96,7 +96,14 @@ operations on them are the `atomic_*` functions of `libcc2rs`:
   others.
 
 All of them are sequentially consistent, whatever the memory order that the
-program asks for.
+program asks for. The bytes of padding of an object are cleared before its bytes
+are compared.
+
+The classes in `cpp2rust/library` and `cpp2rust/streams` run in both models, so
+what threads may share without a lock of the program has to be safe with real
+threads: the counts of `std::shared_ptr` and of the facets of a `std::locale`
+are changed with the `__atomic_*` builtins, and `std::atomic<std::shared_ptr>`
+and the list of facets have a `std::__cpp2rust_lock`, which waits by yielding.
 
 ## Volatile Objects and Signals
 

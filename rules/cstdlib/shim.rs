@@ -187,7 +187,7 @@ pub fn c_setenv(name: Ptr<i8>, value: Ptr<i8>, overwrite: i32) -> i32 {
     }
     let name = std::ffi::OsStr::from_bytes(&name);
     if overwrite != 0 || std::env::var_os(name).is_none() {
-        // The programs of this model have a single thread.
+        // Only one thread of a program of this model runs at a time.
         unsafe { std::env::set_var(name, std::ffi::OsStr::from_bytes(&value)) };
     }
     0

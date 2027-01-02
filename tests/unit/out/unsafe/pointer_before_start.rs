@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -16,7 +18,7 @@ pub struct P {
     pub x: i32,
     pub y: i32,
 }
-pub unsafe fn check_0(mut begin: *const libc::c_char, mut limit: *const libc::c_char) {
+pub unsafe fn check_1(mut begin: *const libc::c_char, mut limit: *const libc::c_char) {
     let mut limit8: *const libc::c_char = limit.offset(-((7) as isize));
     let mut fast: i32 = 0;
     let mut slow: i32 = 0;
@@ -41,7 +43,7 @@ pub unsafe fn check_0(mut begin: *const libc::c_char, mut limit: *const libc::c_
             / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64,
     );
 }
-pub unsafe fn check_1(mut begin: *const i32, mut limit: *const i32) {
+pub unsafe fn check_2(mut begin: *const i32, mut limit: *const i32) {
     let mut limit8: *const i32 = limit.offset(-((7) as isize));
     let mut fast: i32 = 0;
     let mut slow: i32 = 0;
@@ -66,7 +68,7 @@ pub unsafe fn check_1(mut begin: *const i32, mut limit: *const i32) {
             / ::std::mem::size_of::<i32>().cast_signed()) as i64,
     );
 }
-pub unsafe fn check_2(mut begin: *const f64, mut limit: *const f64) {
+pub unsafe fn check_3(mut begin: *const f64, mut limit: *const f64) {
     let mut limit8: *const f64 = limit.offset(-((7) as isize));
     let mut fast: i32 = 0;
     let mut slow: i32 = 0;
@@ -91,7 +93,7 @@ pub unsafe fn check_2(mut begin: *const f64, mut limit: *const f64) {
             / ::std::mem::size_of::<f64>().cast_signed()) as i64,
     );
 }
-pub unsafe fn check_3(mut begin: *const P, mut limit: *const P) {
+pub unsafe fn check_4(mut begin: *const P, mut limit: *const P) {
     let mut limit8: *const P = limit.offset(-((7) as isize));
     let mut fast: i32 = 0;
     let mut slow: i32 = 0;
@@ -116,7 +118,7 @@ pub unsafe fn check_3(mut begin: *const P, mut limit: *const P) {
             / ::std::mem::size_of::<P>().cast_signed()) as i64,
     );
 }
-pub unsafe fn check_4(mut begin: *const u8, mut limit: *const u8) {
+pub unsafe fn check_5(mut begin: *const u8, mut limit: *const u8) {
     let mut limit8: *const u8 = limit.offset(-((7) as isize));
     let mut fast: i32 = 0;
     let mut slow: i32 = 0;
@@ -141,7 +143,7 @@ pub unsafe fn check_4(mut begin: *const u8, mut limit: *const u8) {
             / ::std::mem::size_of::<u8>().cast_signed()) as i64,
     );
 }
-pub unsafe fn check_5(mut begin: *const u16, mut limit: *const u16) {
+pub unsafe fn check_6(mut begin: *const u16, mut limit: *const u16) {
     let mut limit8: *const u16 = limit.offset(-((7) as isize));
     let mut fast: i32 = 0;
     let mut slow: i32 = 0;
@@ -177,42 +179,42 @@ unsafe fn main_0() -> i32 {
     {
         let _begin: *const libc::c_char = text;
         let _limit: *const libc::c_char = text.offset((6) as isize);
-        check_0(_begin, _limit)
+        check_1(_begin, _limit)
     };
     let mut a: [i32; 3] = [1, 2, 3];
     {
         let _begin: *const i32 = (a.as_mut_ptr()).cast_const();
         let _limit: *const i32 = (a.as_mut_ptr().offset((3) as isize)).cast_const();
-        check_1(_begin, _limit)
+        check_2(_begin, _limit)
     };
     object!(v, CxxVector<f64>, |v| Constructor::construct(v, (5_usize,)));
     {
         let _begin: *const f64 = ((v).data()).cast_const();
         let _limit: *const f64 = ((v).data().offset((5) as isize)).cast_const();
-        check_2(_begin, _limit)
+        check_3(_begin, _limit)
     };
     let mut q: [P; 2] = [<P>::default(); 2];
     {
         let _begin: *const P = (q.as_mut_ptr()).cast_const();
         let _limit: *const P = (q.as_mut_ptr().offset((2) as isize)).cast_const();
-        check_3(_begin, _limit)
+        check_4(_begin, _limit)
     };
     {
         let _begin: *const i32 = (&raw mut q[(0) as usize].x as *mut i32).cast_const();
         let _limit: *const i32 =
             ((&raw mut q[(0) as usize].x as *mut i32).offset((1) as isize)).cast_const();
-        check_1(_begin, _limit)
+        check_2(_begin, _limit)
     };
     let mut h: *mut u8 = Box::leak((0..4_usize).map(|_| 0_u8).collect::<Box<[u8]>>()).as_mut_ptr();
     {
         let _begin: *const u8 = (h).cast_const();
         let _limit: *const u8 = (h.offset((4) as isize)).cast_const();
-        check_4(_begin, _limit)
+        check_5(_begin, _limit)
     };
     {
         let _begin: *const u16 = h as *const u16;
         let _limit: *const u16 = h.offset((4) as isize) as *const u16;
-        check_5(_begin, _limit)
+        check_6(_begin, _limit)
     };
     {
         let __p = h;
@@ -231,4 +233,8 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn __cpp2rust_multiply_0(
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn __cpp2rust_multiply_1(
     re: LvalueRef<f32>,
     im: LvalueRef<f32>,
     mut c: f32,
@@ -20,7 +22,7 @@ pub unsafe fn __cpp2rust_multiply_0(
     (*re) = (result).re;
     (*im) = (result).im;
 }
-pub unsafe fn __cpp2rust_multiply_1(
+pub unsafe fn __cpp2rust_multiply_2(
     re: LvalueRef<f64>,
     im: LvalueRef<f64>,
     mut c: f64,
@@ -33,7 +35,7 @@ pub unsafe fn __cpp2rust_multiply_1(
     (*re) = (result).re;
     (*im) = (result).im;
 }
-pub unsafe fn __cpp2rust_divide_2(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64, mut d: f64) {
+pub unsafe fn __cpp2rust_divide_3(re: LvalueRef<f64>, im: LvalueRef<f64>, mut c: f64, mut d: f64) {
     let re = re.as_ptr() as *mut f64;
     let im = im.as_ptr() as *mut f64;
     let result: ::libcc2rs::Complex<f64> =
@@ -80,7 +82,7 @@ impl std_complex_float_ {
             let _im: *mut f32 = &mut (*this).im_;
             let _c: f32 = std_complex_float_::real_4(LvalueRef::bind(&raw const (*other)));
             let _d: f32 = std_complex_float_::imag_5(LvalueRef::bind(&raw const (*other)));
-            __cpp2rust_multiply_0(LvalueRef::bind(_re), LvalueRef::bind(_im), _c, _d)
+            __cpp2rust_multiply_1(LvalueRef::bind(_re), LvalueRef::bind(_im), _c, _d)
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -157,7 +159,7 @@ impl std_complex_double_ {
             let _im: *mut f64 = &mut (*this).im_;
             let _c: f64 = std_complex_double_::real_4(LvalueRef::bind(&raw const (*other)));
             let _d: f64 = std_complex_double_::imag_5(LvalueRef::bind(&raw const (*other)));
-            __cpp2rust_multiply_1(LvalueRef::bind(_re), LvalueRef::bind(_im), _c, _d)
+            __cpp2rust_multiply_2(LvalueRef::bind(_re), LvalueRef::bind(_im), _c, _d)
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -172,12 +174,12 @@ impl std_complex_double_ {
             let _im: *mut f64 = &mut (*this).im_;
             let _c: f64 = std_complex_double_::real_4(LvalueRef::bind(&raw const (*other)));
             let _d: f64 = std_complex_double_::imag_5(LvalueRef::bind(&raw const (*other)));
-            __cpp2rust_divide_2(LvalueRef::bind(_re), LvalueRef::bind(_im), _c, _d)
+            __cpp2rust_divide_3(LvalueRef::bind(_re), LvalueRef::bind(_im), _c, _d)
         };
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_add_3(
+pub unsafe fn operator_add_4(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<f64>>,
 ) -> std_complex_double_ {
@@ -187,7 +189,7 @@ pub unsafe fn operator_add_3(
     std_complex_double_::operator_add_assign(LvalueRef::bind(&raw mut result), LvalueRef::bind(b));
     return result;
 }
-pub unsafe fn operator_add_4(
+pub unsafe fn operator_add_5(
     a: LvalueRef<Const<f64>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
@@ -207,7 +209,7 @@ pub unsafe fn operator_add_4(
     );
     return result;
 }
-pub unsafe fn operator_mul_5(
+pub unsafe fn operator_mul_6(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
@@ -220,7 +222,7 @@ pub unsafe fn operator_mul_5(
     );
     return result;
 }
-pub unsafe fn operator_div_6(
+pub unsafe fn operator_div_7(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
@@ -233,7 +235,7 @@ pub unsafe fn operator_div_6(
     );
     return result;
 }
-pub unsafe fn operator_eq_7(
+pub unsafe fn operator_eq_8(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> bool {
@@ -244,7 +246,7 @@ pub unsafe fn operator_eq_7(
         && ((std_complex_double_::imag_5(LvalueRef::bind(&raw const (*a))))
             == (std_complex_double_::imag_5(LvalueRef::bind(&raw const (*b)))));
 }
-pub unsafe fn operator_ne_8(
+pub unsafe fn operator_ne_9(
     a: LvalueRef<Const<std_complex_double_>>,
     b: LvalueRef<Const<std_complex_double_>>,
 ) -> bool {
@@ -252,10 +254,10 @@ pub unsafe fn operator_ne_8(
     let b = b.as_ptr() as *const std_complex_double_;
     return !({
         let _a: *const std_complex_double_ = a;
-        operator_eq_7(LvalueRef::bind(_a), LvalueRef::bind(b))
+        operator_eq_8(LvalueRef::bind(_a), LvalueRef::bind(b))
     });
 }
-pub unsafe fn operator_shl_9(
+pub unsafe fn operator_shl_10(
     os: LvalueRef<Stream>,
     value: LvalueRef<Const<std_complex_double_>>,
 ) -> LvalueRef<Stream> {
@@ -339,21 +341,21 @@ pub unsafe fn operator_shl_9(
         })
     });
 }
-pub unsafe fn __cpp2rust_abs_10(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub unsafe fn __cpp2rust_abs_11(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.as_ptr() as *const std_complex_double_;
     return libcc2rs::c_cabs(::libcc2rs::Complex::new(
         std_complex_double_::real_4(LvalueRef::bind(&raw const (*value))),
         std_complex_double_::imag_5(LvalueRef::bind(&raw const (*value))),
     ));
 }
-pub unsafe fn __cpp2rust_arg_11(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub unsafe fn __cpp2rust_arg_12(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.as_ptr() as *const std_complex_double_;
     return libcc2rs::c_carg(::libcc2rs::Complex::new(
         std_complex_double_::real_4(LvalueRef::bind(&raw const (*value))),
         std_complex_double_::imag_5(LvalueRef::bind(&raw const (*value))),
     ));
 }
-pub unsafe fn __cpp2rust_exp_12(
+pub unsafe fn __cpp2rust_exp_13(
     value: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
     let value = value.as_ptr() as *const std_complex_double_;
@@ -371,11 +373,11 @@ pub unsafe fn __cpp2rust_exp_12(
         __v
     };
 }
-pub unsafe fn exp_13(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub unsafe fn exp_14(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.as_ptr() as *const std_complex_double_;
-    return __cpp2rust_exp_12(LvalueRef::bind(value));
+    return __cpp2rust_exp_13(LvalueRef::bind(value));
 }
-pub unsafe fn __cpp2rust_sqrt_14(
+pub unsafe fn __cpp2rust_sqrt_15(
     value: LvalueRef<Const<std_complex_double_>>,
 ) -> std_complex_double_ {
     let value = value.as_ptr() as *const std_complex_double_;
@@ -393,25 +395,25 @@ pub unsafe fn __cpp2rust_sqrt_14(
         __v
     };
 }
-pub unsafe fn sqrt_15(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub unsafe fn sqrt_16(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.as_ptr() as *const std_complex_double_;
-    return __cpp2rust_sqrt_14(LvalueRef::bind(value));
+    return __cpp2rust_sqrt_15(LvalueRef::bind(value));
 }
-pub unsafe fn abs_16(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub unsafe fn abs_17(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.as_ptr() as *const std_complex_double_;
-    return __cpp2rust_abs_10(LvalueRef::bind(value));
+    return __cpp2rust_abs_11(LvalueRef::bind(value));
 }
-pub unsafe fn arg_17(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub unsafe fn arg_18(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.as_ptr() as *const std_complex_double_;
-    return __cpp2rust_arg_11(LvalueRef::bind(value));
+    return __cpp2rust_arg_12(LvalueRef::bind(value));
 }
-pub unsafe fn norm_18(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
+pub unsafe fn norm_19(value: LvalueRef<Const<std_complex_double_>>) -> f64 {
     let value = value.as_ptr() as *const std_complex_double_;
     let re: f64 = std_complex_double_::real_4(LvalueRef::bind(&raw const (*value)));
     let im: f64 = std_complex_double_::imag_5(LvalueRef::bind(&raw const (*value)));
     return ((re) * (re)) + ((im) * (im));
 }
-pub unsafe fn conj_19(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
+pub unsafe fn conj_20(value: LvalueRef<Const<std_complex_double_>>) -> std_complex_double_ {
     let value = value.as_ptr() as *const std_complex_double_;
     return {
         temporary!(__tmp_7: f64 = ZeroInitialization::zero_init());
@@ -431,7 +433,7 @@ pub unsafe fn conj_19(value: LvalueRef<Const<std_complex_double_>>) -> std_compl
         }
     };
 }
-pub unsafe fn polar_20(
+pub unsafe fn polar_21(
     rho: LvalueRef<Const<f64>>,
     theta: LvalueRef<Const<f64>>,
 ) -> std_complex_double_ {
@@ -451,7 +453,7 @@ pub unsafe fn polar_20(
         }
     };
 }
-pub unsafe fn __cpp2rust_power_21(mut x: std_complex_double_, mut n: u32) -> std_complex_double_ {
+pub unsafe fn __cpp2rust_power_22(mut x: std_complex_double_, mut n: u32) -> std_complex_double_ {
     object!(result, std_complex_double_, |result| {
         temporary!(__tmp_11: f64 = ZeroInitialization::zero_init());
         temporary!(__tmp_12: f64 = ZeroInitialization::zero_init());
@@ -486,7 +488,7 @@ pub unsafe fn __cpp2rust_power_21(mut x: std_complex_double_, mut n: u32) -> std
     }
     return result;
 }
-pub unsafe fn pow_22(x: LvalueRef<Const<std_complex_double_>>, mut n: i32) -> std_complex_double_ {
+pub unsafe fn pow_23(x: LvalueRef<Const<std_complex_double_>>, mut n: i32) -> std_complex_double_ {
     let x = x.as_ptr() as *const std_complex_double_;
     return {
         temporary!(__tmp_14: f64 = ZeroInitialization::zero_init());
@@ -503,18 +505,18 @@ pub unsafe fn pow_22(x: LvalueRef<Const<std_complex_double_>>, mut n: i32) -> st
                         LvalueRef::bind(temporary!(__tmp_15 = 0_f64))
                     )
                 );
-                temporary!(__tmp_16 = __cpp2rust_power_21(*x, (n as u32).wrapping_neg(),));
-                operator_div_6(
+                temporary!(__tmp_16 = __cpp2rust_power_22(*x, (n as u32).wrapping_neg(),));
+                operator_div_7(
                     LvalueRef::bind(&mut __tmp_13),
                     LvalueRef::bind(&mut __tmp_16),
                 )
             }
         } else {
-            __cpp2rust_power_21(*x, n as u32)
+            __cpp2rust_power_22(*x, n as u32)
         }
     };
 }
-pub unsafe fn operator_literal_i_23(mut value: u64) -> std_complex_double_ {
+pub unsafe fn operator_literal_i_24(mut value: u64) -> std_complex_double_ {
     return {
         temporary!(__tmp_17: f64 = ZeroInitialization::zero_init());
         temporary!(__tmp_18: f64 = ZeroInitialization::zero_init());
@@ -561,11 +563,11 @@ unsafe fn main_0() -> i32 {
             temporary!(
                 __tmp_23 = {
                     let _a: *const std_complex_double_ = &a;
-                    operator_mul_5(LvalueRef::bind(_a), LvalueRef::bind(&b))
+                    operator_mul_6(LvalueRef::bind(_a), LvalueRef::bind(&b))
                 }
             );
             temporary!(__tmp_24 = 2_f64);
-            operator_add_3(
+            operator_add_4(
                 LvalueRef::bind(&mut __tmp_23),
                 LvalueRef::bind(&mut __tmp_24),
             )
@@ -591,9 +593,9 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%g %g %g\n".as_ptr() as *const libc::c_char,
-        abs_16(LvalueRef::bind(&a)),
-        arg_17(LvalueRef::bind(&a)),
-        norm_18(LvalueRef::bind(&a)),
+        abs_17(LvalueRef::bind(&a)),
+        arg_18(LvalueRef::bind(&a)),
+        norm_19(LvalueRef::bind(&a)),
     );
     let mut e: std_complex_double_ = {
         temporary!(__tmp_26: f64 = ZeroInitialization::zero_init());
@@ -608,7 +610,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(temporary!(__tmp_27 = 1_f64))
                 )
             );
-            exp_13(LvalueRef::bind(&mut __tmp_25))
+            exp_14(LvalueRef::bind(&mut __tmp_25))
         }
     };
     libc::printf(
@@ -622,7 +624,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_28 = 2_f64);
             temporary!(__tmp_29 = 0.5_f64);
-            polar_20(
+            polar_21(
                 LvalueRef::bind(&mut __tmp_28),
                 LvalueRef::bind(&mut __tmp_29),
             )
@@ -638,7 +640,7 @@ unsafe fn main_0() -> i32 {
         match ((({
             let _os: *mut Stream = &mut (*match ((({
                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                operator_shl_9(LvalueRef::bind(_os), LvalueRef::bind(&a))
+                operator_shl_10(LvalueRef::bind(_os), LvalueRef::bind(&a))
             })
             .as_ptr() as *mut Stream)
                 as *mut Stream,)
@@ -648,8 +650,8 @@ unsafe fn main_0() -> i32 {
                     &mut (*__tmp_31)
                 }
             });
-            temporary!(__tmp_32 = conj_19(LvalueRef::bind(&b),));
-            operator_shl_9(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_32))
+            temporary!(__tmp_32 = conj_20(LvalueRef::bind(&b),));
+            operator_shl_10(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_32))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
@@ -662,11 +664,11 @@ unsafe fn main_0() -> i32 {
         c"%d %d\n".as_ptr() as *const libc::c_char,
         ({
             let _a: *const std_complex_double_ = &a;
-            operator_eq_7(LvalueRef::bind(_a), LvalueRef::bind(&b))
+            operator_eq_8(LvalueRef::bind(_a), LvalueRef::bind(&b))
         }) as i32,
         ({
             let _a: *const std_complex_double_ = &a;
-            operator_ne_8(LvalueRef::bind(_a), LvalueRef::bind(&b))
+            operator_ne_9(LvalueRef::bind(_a), LvalueRef::bind(&b))
         }) as i32,
     );
     object!(f, std_complex_float_, |f| {
@@ -707,8 +709,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_39: std_complex_double_ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_38 = 3_f64);
-            temporary!(__tmp_39 = operator_literal_i_23(4_u64,));
-            operator_add_4(
+            temporary!(__tmp_39 = operator_literal_i_24(4_u64,));
+            operator_add_5(
                 LvalueRef::bind(&mut __tmp_38),
                 LvalueRef::bind(&mut __tmp_39),
             )
@@ -718,9 +720,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_40: std_complex_double_ = ZeroInitialization::zero_init());
         libc::printf(
             c"%g %g\n".as_ptr() as *const libc::c_char,
-            abs_16(LvalueRef::bind(&l)),
+            abs_17(LvalueRef::bind(&l)),
             std_complex_double_::real_4(LvalueRef::bind(
-                &(*(temporary!(__tmp_40 = sqrt_15(LvalueRef::bind(&l),)))),
+                &(*(temporary!(__tmp_40 = sqrt_16(LvalueRef::bind(&l),)))),
             )),
         )
     };
@@ -730,10 +732,14 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%g\n".as_ptr() as *const libc::c_char,
             std_complex_double_::real_4(LvalueRef::bind(
-                &(*(temporary!(__tmp_41 = pow_22(LvalueRef::bind(&a), 2,)))),
+                &(*(temporary!(__tmp_41 = pow_23(LvalueRef::bind(&a), 2,)))),
             )),
         )
     };
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

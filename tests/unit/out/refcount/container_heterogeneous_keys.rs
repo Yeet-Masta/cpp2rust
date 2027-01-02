@@ -6385,7 +6385,7 @@ pub fn throwing___throw_bad_array_new_length_82() {
     );
 }
 pub fn checked_array_size_52(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_82()
         };
@@ -6398,7 +6398,7 @@ pub fn checked_array_size_52(mut n: usize) -> usize {
     return n;
 }
 pub fn checked_array_size_76(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_82()
         };

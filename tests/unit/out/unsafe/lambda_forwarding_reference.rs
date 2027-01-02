@@ -7,11 +7,13 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn g_0(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn g_1(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
     return (*f).call(2);
 }
-pub unsafe fn g_1(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
+pub unsafe fn g_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
     return (*f).call(2);
 }
@@ -49,7 +51,7 @@ impl H__lambda_at_lambda_forwarding_reference_cpp_25_20__ {
         (&raw mut (*this).f).write((*x).move_from());
     }
 }
-pub unsafe fn h_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
+pub unsafe fn h_3(f: RvalueRef<FnPtr<fn(i32) -> i32>>) -> i32 {
     let f = f.as_ptr() as *mut FnPtr<fn(i32) -> i32>;
     let mut p: *mut H__lambda_at_lambda_forwarding_reference_cpp_25_20__ = {
         let __p: *mut H__lambda_at_lambda_forwarding_reference_cpp_25_20__ = Box::leak(Box::new(
@@ -88,7 +90,7 @@ unsafe fn main_0() -> i32 {
                     }
                 })
             );
-            g_0(RvalueRef::bind(&mut __tmp_0))
+            g_1(RvalueRef::bind(&mut __tmp_0))
         })
     };
     {
@@ -104,7 +106,7 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            g_1(RvalueRef::bind(&mut __tmp_1))
+            g_2(RvalueRef::bind(&mut __tmp_1))
         })
     };
     object!(w, W, |w| {
@@ -150,9 +152,13 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            h_2(RvalueRef::bind(&mut __tmp_4))
+            h_3(RvalueRef::bind(&mut __tmp_4))
         })
     };
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

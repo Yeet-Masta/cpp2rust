@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn append_to_reference_1(s: LvalueRef<Vec<libc::c_char>>) {
     let s = s.as_ptr() as *mut Vec<libc::c_char>;
     {
         (*s).splice(
@@ -16,7 +18,7 @@ pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
         );
     };
 }
-pub unsafe fn append_and_get_1(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char {
+pub unsafe fn append_and_get_2(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char {
     let s = s.as_ptr() as *mut Vec<libc::c_char>;
     {
         (*s).pop();
@@ -25,7 +27,7 @@ pub unsafe fn append_and_get_1(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char 
     };
     return 'q' as libc::c_char;
 }
-pub unsafe fn modify_from_own_size_2() {
+pub unsafe fn modify_from_own_size_3() {
     let mut s: Vec<libc::c_char> = vec![0];
     let _dtor_s = DestroyGuard::new(&raw mut s);
     {
@@ -101,7 +103,7 @@ pub unsafe fn modify_from_own_size_2() {
         }
     );
     {
-        let mut __tmp_6 = { append_and_get_1(LvalueRef::bind(&mut s)) };
+        let mut __tmp_6 = { append_and_get_2(LvalueRef::bind(&mut s)) };
         (s).pop();
         (s).push(__tmp_6);
         (s).push(0)
@@ -294,7 +296,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_indirect = DestroyGuard::new(&raw mut indirect);
-    append_to_reference_0(LvalueRef::bind(&mut indirect));
+    append_to_reference_1(LvalueRef::bind(&mut indirect));
     assert!(
         (indirect) == {
             std::slice::from_raw_parts(
@@ -402,7 +404,11 @@ unsafe fn main_0() -> i32 {
         c"checked %zu appends\n".as_ptr() as *const libc::c_char,
         cases,
     );
-    modify_from_own_size_2();
+    modify_from_own_size_3();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

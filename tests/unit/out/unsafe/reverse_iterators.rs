@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -277,7 +279,7 @@ impl IteratorTraits for std_reverse_iterator_int_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub unsafe fn operator_eq_0(
+pub unsafe fn operator_eq_1(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -289,7 +291,7 @@ pub unsafe fn operator_eq_0(
         Cpp17EqualityComparable::is_equal((temporary!(__tmp_4, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_4 , ) )).bind_lvalue_const(), (temporary!(__tmp_5, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_5 , ) )).bind_lvalue_const())
     };
 }
-pub unsafe fn operator_ne_1(
+pub unsafe fn operator_ne_2(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -301,7 +303,7 @@ pub unsafe fn operator_ne_1(
         NotEqualComparable::is_not_equal((temporary!(__tmp_6, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_6 , ) )).bind_lvalue_const(), (temporary!(__tmp_7, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_7 , ) )).bind_lvalue_const())
     };
 }
-pub unsafe fn operator_ne_2(
+pub unsafe fn operator_ne_3(
     a: LvalueRef<
         Const<std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___>,
     >,
@@ -317,7 +319,7 @@ pub unsafe fn operator_ne_2(
         NotEqualComparable::is_not_equal((temporary!(__tmp_8, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_8 , ) )).bind_lvalue_const(), (temporary!(__tmp_9, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_9 , ) )).bind_lvalue_const())
     };
 }
-pub unsafe fn operator_lt_3(
+pub unsafe fn operator_lt_4(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -329,7 +331,7 @@ pub unsafe fn operator_lt_3(
         LessThanComparable::is_less((temporary!(__tmp_10, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_10 , ) )).bind_lvalue_const(), (temporary!(__tmp_11, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_11 , ) )).bind_lvalue_const())
     };
 }
-pub unsafe fn operator_gt_4(
+pub unsafe fn operator_gt_5(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -341,7 +343,7 @@ pub unsafe fn operator_gt_4(
         LessThanComparable::is_less((temporary!(__tmp_12, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_12 , ) )).bind_lvalue_const(), (temporary!(__tmp_13, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_13 , ) )).bind_lvalue_const())
     };
 }
-pub unsafe fn operator_le_5(
+pub unsafe fn operator_le_6(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -353,7 +355,7 @@ pub unsafe fn operator_le_5(
         ! (   LessThanComparable::is_less((temporary!(__tmp_14, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_14 , ) )).bind_lvalue_const(), (temporary!(__tmp_15, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_15 , ) )).bind_lvalue_const())   )
     };
 }
-pub unsafe fn operator_ge_6(
+pub unsafe fn operator_ge_7(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -365,7 +367,7 @@ pub unsafe fn operator_ge_6(
         ! (   LessThanComparable::is_less((temporary!(__tmp_16, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_16 , ) )).bind_lvalue_const(), (temporary!(__tmp_17, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_17 , ) )).bind_lvalue_const())   )
     };
 }
-pub unsafe fn operator_sub_7(
+pub unsafe fn operator_sub_8(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> isize {
@@ -377,7 +379,7 @@ pub unsafe fn operator_sub_7(
         match ( temporary!(__tmp_19, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_19 , ) ) as *const RandomAccessIterator<i32>  ,  temporary!(__tmp_21, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_21 , ) ) as *const RandomAccessIterator<i32>  ,) { (__tmp_18, __tmp_20,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_18 ).bind_lvalue_const(), (__tmp_20 ).bind_lvalue_const()); __r} } }
     };
 }
-pub unsafe fn operator_sub_8(
+pub unsafe fn operator_sub_9(
     a: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
 ) -> isize {
@@ -390,7 +392,7 @@ pub unsafe fn operator_sub_8(
         .cast_signed()
         / ::std::mem::size_of::<i32>().cast_signed()) as i64 as isize;
 }
-pub unsafe fn operator_sub_9(
+pub unsafe fn operator_sub_10(
     a: LvalueRef<
         Const<std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___>,
     >,
@@ -406,7 +408,7 @@ pub unsafe fn operator_sub_9(
         match ( temporary!(__tmp_23, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_23 , ) ) as *const RandomAccessIterator<libc::c_char>  ,  temporary!(__tmp_25, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_25 , ) ) as *const RandomAccessIterator<libc::c_char>  ,) { (__tmp_22, __tmp_24,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_22 ).bind_lvalue_const(), (__tmp_24 ).bind_lvalue_const()); __r} } }
     };
 }
-pub unsafe fn make_reverse_iterator_10(mut it: *mut i32) -> std_reverse_iterator_int_ptr_ {
+pub unsafe fn make_reverse_iterator_11(mut it: *mut i32) -> std_reverse_iterator_int_ptr_ {
     return {
         let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
         std_reverse_iterator_int_ptr_::constructor_2(&raw mut __v, it);
@@ -429,13 +431,13 @@ unsafe fn main_0() -> i32 {
     ));
     let mut digits: i32 = 0;
     {
-        let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = vector_rbegin_11 ( LvalueRef ::bind ( & mut v ) , ) ;
+        let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = vector_rbegin_12 ( LvalueRef ::bind ( & mut v ) , ) ;
         'loop_: while {
             temporary!(__tmp_26: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
             {
                 let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  = & it ;
-                temporary!(__tmp_26 = vector_rend_12(LvalueRef::bind(&mut v),));
-                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_26))
+                temporary!(__tmp_26 = vector_rend_13(LvalueRef::bind(&mut v),));
+                operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_26))
             }
         } {
             'for_body: {
@@ -448,7 +450,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_28: std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
         temporary!(__tmp_27: std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
         temporary!(__tmp_29: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
-        assert!( (   ( digits ) == ( 4321 )   ) && (   (   * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_27 =   std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ :: operator_add ( LvalueRef::bind(& ( * (temporary!(__tmp_28 = vector_crbegin_13 ( LvalueRef ::bind ( & v ) , ) ) ) ) ) , 1_isize , )   ) ) ) ) , ) ).as_ptr() as *const i32 )   ) == ( 3 )   ) && (   (   * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_index ( LvalueRef::bind(& ( * (temporary!(__tmp_29 = vector_rbegin_11 ( LvalueRef ::bind ( & mut v ) , ) ) ) ) ) , 2_isize , ) ).as_ptr() as *mut i32 )   ) == ( 2 )   )  )
+        assert!( (   ( digits ) == ( 4321 )   ) && (   (   * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_27 =   std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ :: operator_add ( LvalueRef::bind(& ( * (temporary!(__tmp_28 = vector_crbegin_14 ( LvalueRef ::bind ( & v ) , ) ) ) ) ) , 1_isize , )   ) ) ) ) , ) ).as_ptr() as *const i32 )   ) == ( 3 )   ) && (   (   * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_index ( LvalueRef::bind(& ( * (temporary!(__tmp_29 = vector_rbegin_12 ( LvalueRef ::bind ( & mut v ) , ) ) ) ) ) , 2_isize , ) ).as_ptr() as *mut i32 )   ) == ( 2 )   )  )
     };
     {
         temporary!(__tmp_30: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
@@ -457,17 +459,17 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_33: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_30 = vector_rend_12(LvalueRef::bind(&mut v),));
-                temporary!(__tmp_31 = vector_rbegin_11(LvalueRef::bind(&mut v),));
-                operator_sub_7(
+                temporary!(__tmp_30 = vector_rend_13(LvalueRef::bind(&mut v),));
+                temporary!(__tmp_31 = vector_rbegin_12(LvalueRef::bind(&mut v),));
+                operator_sub_8(
                     LvalueRef::bind(&mut __tmp_30),
                     LvalueRef::bind(&mut __tmp_31),
                 )
             }) == (4_isize))
                 && ({
-                    temporary!(__tmp_32 = vector_rbegin_11(LvalueRef::bind(&mut v),));
-                    temporary!(__tmp_33 = vector_rend_12(LvalueRef::bind(&mut v),));
-                    operator_lt_3(
+                    temporary!(__tmp_32 = vector_rbegin_12(LvalueRef::bind(&mut v),));
+                    temporary!(__tmp_33 = vector_rend_13(LvalueRef::bind(&mut v),));
+                    operator_lt_4(
                         LvalueRef::bind(&mut __tmp_32),
                         LvalueRef::bind(&mut __tmp_33),
                     )
@@ -476,10 +478,10 @@ unsafe fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_34: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
-        ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_34 = vector_rbegin_11 ( LvalueRef ::bind ( & mut v ) , ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) ) = 9
+        ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_34 = vector_rbegin_12 ( LvalueRef ::bind ( & mut v ) , ) ) ) ) ) , ) ).as_ptr() as *mut i32 ) ) = 9
     };
     assert!((*(v).back()) == (9));
-    object!(found,  std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  , |found| { temporary!(__tmp_36: i32 = ZeroInitialization::zero_init());temporary!(__tmp_37: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());temporary!(__tmp_38: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());match ( temporary!(__tmp_36 = 2 ) as *const i32  ,) { (__tmp_35,) => { {let __it = (temporary!(__tmp_37 = vector_rbegin_11 ( LvalueRef ::bind ( & mut v ) , ) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_38 = vector_rend_12 ( LvalueRef ::bind ( & mut v ) , ) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !Cpp17EqualityComparable::is_equal( Indirection::indirection(__it.bind_lvalue_const()), ( &( * __tmp_35 )  ).bind_lvalue_const(), ) { PrefixIncrement::prefix_increment(__it.bind_lvalue()); } Constructor::construct( found , (__it.bind_rvalue(),));} } }  });
+    object!(found,  std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  , |found| { temporary!(__tmp_36: i32 = ZeroInitialization::zero_init());temporary!(__tmp_37: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());temporary!(__tmp_38: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());match ( temporary!(__tmp_36 = 2 ) as *const i32  ,) { (__tmp_35,) => { {let __it = (temporary!(__tmp_37 = vector_rbegin_12 ( LvalueRef ::bind ( & mut v ) , ) )).bind_parameter_object().as_ptr(); let __last = (temporary!(__tmp_38 = vector_rend_13 ( LvalueRef ::bind ( & mut v ) , ) )).bind_parameter_object().as_ptr(); while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) && !Cpp17EqualityComparable::is_equal( Indirection::indirection(__it.bind_lvalue_const()), ( &( * __tmp_35 )  ).bind_lvalue_const(), ) { PrefixIncrement::prefix_increment(__it.bind_lvalue()); } Constructor::construct( found , (__it.bind_rvalue(),));} } }  });
     {
         temporary!(__tmp_39: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!( (   (   * ((std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref ( LvalueRef::bind(&raw const found ) , ) ).as_ptr() as *mut i32 )   ) == ( 2 )   ) && (   (   * ((Indirection::indirection((temporary!(__tmp_39, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const found ) , &raw mut __tmp_39 , ) )).bind_lvalue_const())).as_ptr() as *mut i32 )   ) == ( 3 )   )  )
@@ -488,10 +490,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_40: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
         temporary!(__tmp_41: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_40 = vector_rbegin_11(LvalueRef::bind(&mut v),)))
+            let __first = (temporary!(__tmp_40 = vector_rbegin_12(LvalueRef::bind(&mut v),)))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_41 = vector_rend_12(LvalueRef::bind(&mut v),)))
+            let __last = (temporary!(__tmp_41 = vector_rend_13(LvalueRef::bind(&mut v),)))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -543,10 +545,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_42: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (*temporary!(__tmp_42, {
-                let _first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___  = basic_string_rbegin_14 ( LvalueRef ::bind ( & mut s ) , ) ;
-                let _last: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___  = basic_string_rend_15 ( LvalueRef ::bind ( & mut s ) , ) ;
+                let _first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___  = basic_string_rbegin_15 ( LvalueRef ::bind ( & mut s ) , ) ;
+                let _last: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___  = basic_string_rend_16 ( LvalueRef ::bind ( & mut s ) , ) ;
                 temporary!(__tmp_43 = CxxAllocator::zero_init());
-                basic_string_construct_16(
+                basic_string_construct_17(
                     &raw mut __tmp_42,
                     _first,
                     _last,
@@ -576,7 +578,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_44: std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ = ZeroInitialization::zero_init());
         temporary!(__tmp_45: std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ = ZeroInitialization::zero_init());
-        assert!( (   (   ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_44 = basic_string_rbegin_17 ( LvalueRef ::bind ( & constant ) , ) ) ) ) ) , ) ).as_ptr() as *const libc::c_char ) ) as i32   ) == (   ( 'z' as libc::c_char ) as i32   )   ) && (   (   ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_45 = prev_18 ( basic_string_crend_19 ( LvalueRef ::bind ( & constant ) , ) , 1_isize , ) ) ) ) ) , ) ).as_ptr() as *const libc::c_char ) ) as i32   ) == (   ( 'x' as libc::c_char ) as i32   )   )  )
+        assert!( (   (   ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_44 = basic_string_rbegin_18 ( LvalueRef ::bind ( & constant ) , ) ) ) ) ) , ) ).as_ptr() as *const libc::c_char ) ) as i32   ) == (   ( 'z' as libc::c_char ) as i32   )   ) && (   (   ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ :: operator_deref ( LvalueRef::bind(& ( * (temporary!(__tmp_45 = prev_19 ( basic_string_crend_20 ( LvalueRef ::bind ( & constant ) , ) , 1_isize , ) ) ) ) ) , ) ).as_ptr() as *const libc::c_char ) ) as i32   ) == (   ( 'x' as libc::c_char ) as i32   )   )  )
     };
     let mut numbers: [i32; 3] = [1, 2, 3];
     {
@@ -585,14 +587,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_48: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init());
         assert!(
             ((*((std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(
-                &(*(temporary!(__tmp_46 = rbegin_20(&mut numbers,))))
+                &(*(temporary!(__tmp_46 = rbegin_21(&mut numbers,))))
             ),))
             .as_ptr() as *mut i32))
                 == (3))
                 && (({
-                    temporary!(__tmp_47 = rend_21(&mut numbers,));
-                    temporary!(__tmp_48 = rbegin_20(&mut numbers,));
-                    operator_sub_8(
+                    temporary!(__tmp_47 = rend_22(&mut numbers,));
+                    temporary!(__tmp_48 = rbegin_21(&mut numbers,));
+                    operator_sub_9(
                         LvalueRef::bind(&mut __tmp_47),
                         LvalueRef::bind(&mut __tmp_48),
                     )
@@ -605,19 +607,19 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_50: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init());
         assert!(
             ((*((std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(
-                &(*(temporary!(__tmp_49 = array_rbegin_22(LvalueRef::bind(&mut array),))))
+                &(*(temporary!(__tmp_49 = array_rbegin_23(LvalueRef::bind(&mut array),))))
             ),))
             .as_ptr() as *mut i32))
                 == (6))
                 && ((*((std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(
-                    &(*(temporary!(__tmp_50 = rbegin_23(LvalueRef::bind(&mut array),))))
+                    &(*(temporary!(__tmp_50 = rbegin_24(LvalueRef::bind(&mut array),))))
                 ),))
                 .as_ptr() as *mut i32))
                     == (6))
         )
     };
     let mut reversed: std_reverse_iterator_int_ptr_ =
-        make_reverse_iterator_10(numbers.as_mut_ptr().offset((2) as isize));
+        make_reverse_iterator_11(numbers.as_mut_ptr().offset((2) as isize));
     assert!(
         (*((std_reverse_iterator_int_ptr_::operator_deref(LvalueRef::bind(&raw const reversed),))
             .as_ptr() as *mut i32))
@@ -625,7 +627,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub unsafe fn advance_by_24(
+pub unsafe fn advance_by_25(
     it: LvalueRef<
         std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___,
     >,
@@ -635,27 +637,27 @@ pub unsafe fn advance_by_24(
     let it =  it.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___  ;
     std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ :: operator_add_assign ( LvalueRef::bind(&raw mut ( * it ) ) ,   n as isize   , ) ;
 }
-pub unsafe fn advance_25(
+pub unsafe fn advance_26(
     it: LvalueRef<
         std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___,
     >,
     mut n: i64,
 ) {
     let it =  it.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___  ;
-    advance_by_24(LvalueRef::bind(it), n, RandomAccessIteratorTag);
+    advance_by_25(LvalueRef::bind(it), n, RandomAccessIteratorTag);
 }
-pub unsafe fn prev_18(
+pub unsafe fn prev_19(
     mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___,
     mut n: isize,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
-    advance_25(LvalueRef::bind(&mut it), -n as i64);
+    advance_26(LvalueRef::bind(&mut it), -n as i64);
     return it.clone();
 }
-pub unsafe fn rbegin_23(c: LvalueRef<[i32; 3]>) -> std_reverse_iterator_int_ptr_ {
+pub unsafe fn rbegin_24(c: LvalueRef<[i32; 3]>) -> std_reverse_iterator_int_ptr_ {
     let c = c.as_ptr() as *mut [i32; 3];
-    return array_rbegin_22(LvalueRef::bind(c));
+    return array_rbegin_23(LvalueRef::bind(c));
 }
-pub unsafe fn rbegin_20(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
+pub unsafe fn rbegin_21(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
     return {
         let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
         std_reverse_iterator_int_ptr_::constructor_2(
@@ -665,7 +667,7 @@ pub unsafe fn rbegin_20(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
         __v
     };
 }
-pub unsafe fn rend_21(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
+pub unsafe fn rend_22(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
     return {
         let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
         std_reverse_iterator_int_ptr_::constructor_2(
@@ -675,22 +677,22 @@ pub unsafe fn rend_21(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
         __v
     };
 }
-pub unsafe fn array_end_26(self_: LvalueRef<[i32; 3]>) -> *mut i32 {
+pub unsafe fn array_end_27(self_: LvalueRef<[i32; 3]>) -> *mut i32 {
     let self_ = self_.as_ptr() as *mut [i32; 3];
     return (*self_).as_mut_ptr().offset((3_u64) as isize);
 }
-pub unsafe fn array_rbegin_22(self_: LvalueRef<[i32; 3]>) -> std_reverse_iterator_int_ptr_ {
+pub unsafe fn array_rbegin_23(self_: LvalueRef<[i32; 3]>) -> std_reverse_iterator_int_ptr_ {
     let self_ = self_.as_ptr() as *mut [i32; 3];
     return {
         let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
         std_reverse_iterator_int_ptr_::constructor_2(
             &raw mut __v,
-            array_end_26(LvalueRef::bind(self_)),
+            array_end_27(LvalueRef::bind(self_)),
         );
         __v
     };
 }
-pub unsafe fn basic_string_construct_16(
+pub unsafe fn basic_string_construct_17(
     __return: *mut Vec<libc::c_char>,
     mut first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
     mut last: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,
@@ -701,7 +703,7 @@ pub unsafe fn basic_string_construct_16(
     let _dtor_string = DestroyGuard::new(&raw mut string);
     'loop_: while {
         let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___  = & first ;
-        operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&last))
+        operator_ne_3(LvalueRef::bind(_a), LvalueRef::bind(&last))
     } {
         'for_body: {
             {
@@ -718,7 +720,7 @@ pub unsafe fn basic_string_construct_16(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_rbegin_14(
+pub unsafe fn basic_string_rbegin_15(
     self_: LvalueRef<Vec<libc::c_char>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
@@ -731,7 +733,7 @@ pub unsafe fn basic_string_rbegin_14(
         };
     };
 }
-pub unsafe fn basic_string_rbegin_17(
+pub unsafe fn basic_string_rbegin_18(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
@@ -744,7 +746,7 @@ pub unsafe fn basic_string_rbegin_17(
         };
     };
 }
-pub unsafe fn basic_string_rend_15(
+pub unsafe fn basic_string_rend_16(
     self_: LvalueRef<Vec<libc::c_char>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___ {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
@@ -757,7 +759,7 @@ pub unsafe fn basic_string_rend_15(
         };
     };
 }
-pub unsafe fn basic_string_crend_19(
+pub unsafe fn basic_string_crend_20(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
@@ -770,7 +772,7 @@ pub unsafe fn basic_string_crend_19(
         };
     };
 }
-pub unsafe fn vector_rbegin_11(
+pub unsafe fn vector_rbegin_12(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -783,7 +785,7 @@ pub unsafe fn vector_rbegin_11(
             __v
         };
     };
-}pub unsafe fn vector_crbegin_13 ( self_: LvalueRef<Const<CxxVector<i32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____{
+}pub unsafe fn vector_crbegin_14 ( self_: LvalueRef<Const<CxxVector<i32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____{
     let self_ = self_.as_ptr() as *const CxxVector<i32>;
     {
         temporary!(__tmp_57: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -794,7 +796,7 @@ pub unsafe fn vector_rbegin_11(
         };
     };
 }
-pub unsafe fn vector_rend_12(
+pub unsafe fn vector_rend_13(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -814,7 +816,7 @@ impl Addition<isize , LvalueRef<Const<Self >>, LvalueRef<Const<isize >>> for std
 } }
 impl Subtraction<isize , LvalueRef<Const<Self >>, LvalueRef<Const<isize >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type SubtractionResult = Self ; unsafe fn subtraction ( __return: *mut Self , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<isize >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const isize  ; __return .write ( Self :: operator_sub ( LvalueRef::bind(&raw const ( * a ) ) ,   ( * b ) as isize   , ) ) ;
 } }
-impl Subtraction<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type SubtractionResult = isize ; unsafe fn subtraction ( __return: *mut isize , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_sub_7 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl Subtraction<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type SubtractionResult = isize ; unsafe fn subtraction ( __return: *mut isize , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_sub_8 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
 impl Subscripting<isize , LvalueRef<Const<Self >>, LvalueRef<Const<isize >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type SubscriptingResult = LvalueRef<i32 >; unsafe fn subscripting ( a: LvalueRef<Const<Self >>, b: LvalueRef<Const<isize >>, ) -> LvalueRef<i32 > { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const isize  ; LvalueRef ::bind ( & mut ( * ((Self :: operator_index ( LvalueRef::bind(&raw const ( * a ) ) ,   ( * b ) as isize   , ) ).as_ptr() as *mut i32 ) ) ) } }
 impl Swappable for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { unsafe fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t =  t.as_ptr() as *mut Self  ; let u =  u.as_ptr() as *mut Self  ; swap((t ).bind_lvalue(), (u ).bind_lvalue()) ;
@@ -828,20 +830,24 @@ impl PostfixDecrement<LvalueRef<Self >> for std_reverse_iterator___gnu_cxx___nor
 } }
 impl Constructor<(LvalueRef<Const<Self >>,)> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { unsafe fn construct ( __return: *mut Self , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args =  args.as_ptr() as *const Self  ; __return .write ( ( * args ) .clone() ) ;
 } }
-impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_eq_0 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_eq_1 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
-impl NotEqualComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type NotEqualResult = bool ; unsafe fn not_equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_ne_1 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl NotEqualComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type NotEqualResult = bool ; unsafe fn not_equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_ne_2 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
-impl LessThanComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type Result = bool ; unsafe fn less ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_lt_3 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl LessThanComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type Result = bool ; unsafe fn less ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_lt_4 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
-impl GreaterThanComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type GreaterResult = bool ; unsafe fn greater ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_gt_4 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl GreaterThanComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type GreaterResult = bool ; unsafe fn greater ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_gt_5 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
-impl LessEqualComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type LessEqualResult = bool ; unsafe fn less_equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_le_5 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl LessEqualComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type LessEqualResult = bool ; unsafe fn less_equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_le_6 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
-impl GreaterEqualComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type GreaterEqualResult = bool ; unsafe fn greater_equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_ge_6 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
+impl GreaterEqualComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type GreaterEqualResult = bool ; unsafe fn greater_equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write (   { let _a: *const Self  = a ; operator_ge_7 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }   ) ;
 } }
 impl Constructor<(RvalueRef<Self >,)> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { unsafe fn construct ( __return: *mut Self , __args: (RvalueRef<Self >,) ) { let (args,) = __args; let args =  args.as_ptr() as *mut Self  ; __return .write ( ( * args ) .clone() ) ;
 } }
 impl Constructor<()> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { unsafe fn construct ( __return: *mut Self , __args: () ) { let () = __args; std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::constructor_1(__return) ;
 } }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

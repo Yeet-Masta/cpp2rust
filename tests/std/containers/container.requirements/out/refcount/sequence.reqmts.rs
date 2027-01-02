@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -156,7 +160,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_eq_0(
+pub fn operator_eq_1(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -180,7 +184,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return field!(this, num).read();
     }
 }
-pub fn test_1() {
+pub fn test_2() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             p38_insert_range_by_conversion_function_Ratio { num: 1 },
@@ -234,7 +238,7 @@ impl p38_insert_range_best_conversion_function_Level {
         return (field!(this, raw_).read() as i64) * 100_i64;
     }
 }
-pub fn test_2() {
+pub fn test_3() {
     let levels: Value<Box<[p38_insert_range_best_conversion_function_Level]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             p38_insert_range_best_conversion_function_Level { raw_: 3 },
@@ -269,7 +273,7 @@ pub fn test_2() {
             && ((({ (*ints.borrow()).element(1_usize) }).read()) == 4)
     );
 }
-pub fn test_3() {
+pub fn test_4() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -327,7 +331,7 @@ pub fn test_3() {
             && (((v).element(3_usize).read()) == 9)
     );
 }
-pub fn test_4() {
+pub fn test_5() {
     object!(
         source,
         (
@@ -346,7 +350,7 @@ pub fn test_4() {
                     )
                 );
                 temporary!(__tmp_7 = Rc::new(RefCell::new(2)));
-                pair_construct_5(
+                pair_construct_6(
                     source.clone(),
                     RvalueRef::bind(__tmp_6.as_pointer()),
                     RvalueRef::bind(__tmp_7.as_pointer()),
@@ -393,14 +397,14 @@ pub fn test_4() {
             == 1
     );
     assert!({
-        operator_eq_0(
+        operator_eq_1(
             LvalueRef::bind({ (*source.borrow()).0.as_pointer() }),
             Ptr::<()>::null().to_any(),
         )
     });
     assert!({ (*(*source.borrow()).1.borrow()) == 2 });
 }
-pub fn test_6() {
+pub fn test_7() {
     object!(v, CxxVector<i32>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -572,7 +576,7 @@ pub fn test_6() {
         )) && ((*v.borrow()).size() == 1_usize)
     );
 }
-pub fn test_7() {
+pub fn test_8() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
@@ -701,7 +705,7 @@ impl IteratorTraits for p63_assign_input_iterators_Input {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
-pub fn test_8() {
+pub fn test_9() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
@@ -763,7 +767,7 @@ pub fn test_8() {
     );
     assert!((v).empty());
 }
-pub fn test_9() {
+pub fn test_10() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -830,7 +834,7 @@ impl CopyAssignable for p67_assign_fill_Element {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn test_10() {
+pub fn test_11() {
     object!(mut v, CxxVector<p67_assign_fill_Element>, |v| {
         CxxVector::construct(v, ())
     });
@@ -904,7 +908,7 @@ pub fn test_10() {
             && (field!((v).element(4_usize), value).read() == 9)
     );
 }
-pub fn test_11() {
+pub fn test_12() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -917,7 +921,7 @@ pub fn test_11() {
     let first: Ptr<i32> = (v).front();
     assert!(((first.read()) == 4) && (((v).front().read()) == ((v).element(0_usize).read())));
 }
-pub fn test_12() {
+pub fn test_13() {
     object!(
         source,
         (
@@ -936,7 +940,7 @@ pub fn test_12() {
                     )
                 );
                 temporary!(__tmp_29 = Rc::new(RefCell::new(2)));
-                pair_construct_5(
+                pair_construct_6(
                     source.clone(),
                     RvalueRef::bind(__tmp_28.as_pointer()),
                     RvalueRef::bind(__tmp_29.as_pointer()),
@@ -964,7 +968,7 @@ pub fn test_12() {
             == 1
     );
     assert!({
-        operator_eq_0(
+        operator_eq_1(
             LvalueRef::bind({ (*source.borrow()).0.as_pointer() }),
             Ptr::<()>::null().to_any(),
         )
@@ -977,9 +981,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
-    };
-    {
         test_2()
     };
     {
@@ -989,7 +990,7 @@ fn main_0() -> i32 {
         test_4()
     };
     {
-        test_6()
+        test_5()
     };
     {
         test_7()
@@ -1009,9 +1010,12 @@ fn main_0() -> i32 {
     {
         test_12()
     };
+    {
+        test_13()
+    };
     return 0;
 }
-pub fn pair_construct_5(
+pub fn pair_construct_6(
     __return: Ptr<(
         Value<std_unique_ptr_int__std_default_delete_int__>,
         Value<i32>,
@@ -1132,4 +1136,19 @@ impl Constructor<(RvalueRef<Self>,)> for p63_assign_input_iterators_Input {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

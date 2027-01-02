@@ -44,6 +44,15 @@ template <class A> void vector_flip(std::vector<bool, A> &self) {
   }
 }
 
+#if __cplusplus >= 201703L
+template <class A, class... Args>
+typename std::vector<bool, A>::reference
+vector_emplace_back(std::vector<bool, A> &self, Args &&...args) {
+  self.push_back(bool(std::forward<Args>(args)...));
+  return self.back();
+}
+#endif
+
 template <class = void>
 bool _Bit_reference_operator_EqualEqual(const std::_Bit_reference &self,
                                         const std::_Bit_reference &other) {
@@ -105,11 +114,19 @@ throwing_vector_at(const std::vector<T, A> &self, size_t n) {
   return self[n];
 }
 
+// More than the address space holds can't be allocated.
+template <class T> void check_memory_of_vector(size_t n) {
+  if (n > (size_t(1) << 47) / sizeof(T)) {
+    std::__throw_bad_alloc();
+  }
+}
+
 template <class T, class A>
 void throwing_vector_reserve(std::vector<T, A> &self, size_t n) {
   if (n > self.max_size()) {
     std::__throw_length_error("vector::reserve");
   }
+  check_memory_of_vector<T>(n);
   self.reserve(n);
 }
 
@@ -120,6 +137,7 @@ std::vector<T, A> throwing_vector_construct(size_t n,
     std::__throw_length_error(
         "cannot create std::vector larger than max_size()");
   }
+  check_memory_of_vector<T>(n);
   return std::vector<T, A>(n, allocator);
 }
 
@@ -130,6 +148,7 @@ std::vector<T, A> throwing_vector_construct(size_t n, const T &value,
     std::__throw_length_error(
         "cannot create std::vector larger than max_size()");
   }
+  check_memory_of_vector<T>(n);
   return std::vector<T, A>(n, value, allocator);
 }
 
@@ -138,6 +157,7 @@ void throwing_vector_resize(std::vector<T, A> &self, size_t n) {
   if (n > self.max_size()) {
     std::__throw_length_error("vector::_M_default_append");
   }
+  check_memory_of_vector<T>(n);
   self.resize(n);
 }
 
@@ -146,6 +166,7 @@ void throwing_vector_resize(std::vector<T, A> &self, size_t n, const T &value) {
   if (n > self.max_size()) {
     std::__throw_length_error("vector::_M_fill_insert");
   }
+  check_memory_of_vector<T>(n);
   self.resize(n, value);
 }
 
@@ -157,6 +178,7 @@ throwing_vector_insert(std::vector<T, A> &self,
   if (n > self.max_size() - self.size()) {
     std::__throw_length_error("vector::_M_fill_insert");
   }
+  check_memory_of_vector<T>(self.size() + n);
   return self.insert(position, n, value);
 }
 

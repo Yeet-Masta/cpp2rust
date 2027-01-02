@@ -7,10 +7,12 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn to_int_0(mut c: libc::c_char) -> i32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn to_int_1(mut c: libc::c_char) -> i32 {
     return c as i32;
 }
-pub unsafe fn is_negative_1(mut s: *const libc::c_char) -> bool {
+pub unsafe fn is_negative_2(mut s: *const libc::c_char) -> bool {
     return ((*s.offset((0) as isize)) as i32) < (0);
 }
 pub fn main() {
@@ -25,7 +27,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         widened,
-        to_int_0(b'\xff' as libc::c_char),
+        to_int_1(b'\xff' as libc::c_char),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
@@ -40,7 +42,7 @@ unsafe fn main_0() -> i32 {
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        is_negative_1((lit.as_mut_ptr()).cast_const()) as i32,
+        is_negative_2((lit.as_mut_ptr()).cast_const()) as i32,
     );
     let mut u8s: *const libc::c_char = c"\xc3\xa9".as_ptr();
     libc::printf(
@@ -76,4 +78,8 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, sum as i32);
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

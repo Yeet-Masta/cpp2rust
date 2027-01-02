@@ -773,7 +773,8 @@ bool Converter::VisitRecordType(clang::RecordType *type) {
 bool Converter::VisitEnumType(clang::EnumType *type) {
   // The enums of C are integers.
   if (IsForeignEnum(type->getDecl())) {
-    return Convert(type->getDecl()->getIntegerType());
+    StrCat(GetUnboxedTypeAsString(type->getDecl()->getIntegerType()));
+    return false;
   }
   WarnIfUnmapped(type->getDecl());
   StrCat(GetRecordSpelling(type->getDecl()));
@@ -3097,6 +3098,7 @@ bool Converter::ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
+  NoteReference(decl);
   if (auto *trait = GetMethodTrait(decl)) {
     return trait->method;
   }
@@ -3185,6 +3187,7 @@ std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
+  NoteReference(decl);
   if (auto method = GetInitMethod(decl)) {
     return *method;
   }
@@ -6258,7 +6261,7 @@ bool Converter::VisitCXXNoexceptExpr(clang::CXXNoexceptExpr *expr) {
 std::string Converter::GetForeignEnumerator(const clang::EnumConstantDecl *decl,
                                             clang::QualType type) {
   return std::format("({}_{})", llvm::toString(decl->getInitVal(), 10),
-                     ToString(type));
+                     GetUnboxedTypeAsString(type));
 }
 
 void Converter::ConvertIntegerToEnumeralCast(clang::Expr *to,

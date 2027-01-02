@@ -7,18 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
 thread_local!(
-    pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
+    pub static calls_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-pub fn size_of_2(mut i: i32) -> usize {
-    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+thread_local!(
+    pub static xs_2: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
+);
+pub fn size_of_3(mut i: i32) -> usize {
+    (*calls_1.with(Value::clone).borrow_mut()).prefix_inc();
     return (i * 3) as usize;
 }
-pub fn pick_3(mut i: i32) -> LvalueRef<i32> {
-    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    return LvalueRef::bind(xs_1.with(|v| v.decay()).offset(i));
+pub fn pick_4(mut i: i32) -> LvalueRef<i32> {
+    (*calls_1.with(Value::clone).borrow_mut()).prefix_inc();
+    return LvalueRef::bind(xs_2.with(|v| v.decay()).offset(i));
 }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -36,22 +40,22 @@ impl Bag {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.const_cast();
         field!(this, n).write(field!(o, n).read());
-        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*calls_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+pub fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { field!(a, n).read() } < { field!(b, n).read() };
 }
-pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
+pub fn make_6(__return: Ptr<Bag>, mut n: i32) {
     Bag::constructor_1(__return.clone(), n);
     return;
 }
-pub fn clamp_6(mut x: i32, mut lo: i32, mut hi: i32) -> i32 {
+pub fn clamp_7(mut x: i32, mut lo: i32, mut hi: i32) -> i32 {
     return libcc2rs::min(libcc2rs::max(x, lo), hi);
 }
-pub fn larger_7(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
+pub fn larger_8(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
     let a = a.const_cast();
     let b = b.const_cast();
     return LvalueRef::bind(
@@ -62,7 +66,7 @@ pub fn larger_7(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> LvalueRef
         .const_cast(),
     );
 }
-pub fn max_references_8() {
+pub fn max_references_9() {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
     let r: Ptr<i32> = (libcc2rs::max(
@@ -81,7 +85,7 @@ pub fn max_references_8() {
     assert!(
         ((p.read()) == -4_i32)
             && ((({
-                larger_7(
+                larger_8(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(b.as_pointer()),
                 )
@@ -93,7 +97,7 @@ pub fn max_references_8() {
     assert!((libcc2rs::max(i.postfix_inc(), 5) == 5) && (i == 1));
 }
 thread_local!(
-    pub static less_calls_9: Value<i32> = Rc::new(RefCell::new(0));
+    pub static less_calls_10: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -108,7 +112,7 @@ impl Reversed {
     pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
         let this = this.const_cast();
         let o = o.const_cast();
-        (*less_calls_9.with(Value::clone).borrow_mut()).prefix_inc();
+        (*less_calls_10.with(Value::clone).borrow_mut()).prefix_inc();
         return { field!(this, n).read() } > { field!(o, n).read() };
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
@@ -120,7 +124,7 @@ impl Reversed {
 pub type Level = i32;
 pub const Level_kLow: Level = 0;
 pub const Level_kHigh: Level = 1;
-pub fn max_arrays_10() {
+pub fn max_arrays_11() {
     let a: Value<Box<[Reversed]>> = Rc::new(RefCell::new(Box::<[Reversed]>::from([
         Reversed { n: 1 },
         Reversed { n: 2 },
@@ -150,7 +154,7 @@ pub fn max_arrays_10() {
     });
     assert!(
         ({ { (*largest.borrow())[1_usize] }.n } == 2)
-            && (less_calls_9.with(|rc| *rc.borrow()) == 4)
+            && (less_calls_10.with(|rc| *rc.borrow()) == 4)
     );
     assert!(
         field!(
@@ -315,19 +319,19 @@ fn main_0() -> i32 {
     assert!({ ({ (*max.borrow()).clone() } == { values.decay().offset((1) as isize) }) });
     assert!(
         (libcc2rs::max(
-            ({ pick_3(0,) }).as_pointer().read(),
-            ({ pick_3(1,) }).as_pointer().read()
+            ({ pick_4(0,) }).as_pointer().read(),
+            ({ pick_4(1,) }).as_pointer().read()
         ) == 2)
-            && (calls_0.with(|rc| *rc.borrow()) == 2)
+            && (calls_1.with(|rc| *rc.borrow()) == 2)
     );
     assert!(
         (libcc2rs::min(
-            ({ pick_3(1,) }).as_pointer().read(),
-            ({ pick_3(0,) }).as_pointer().read()
+            ({ pick_4(1,) }).as_pointer().read(),
+            ({ pick_4(0,) }).as_pointer().read()
         ) == 1)
-            && (calls_0.with(|rc| *rc.borrow()) == 4)
+            && (calls_1.with(|rc| *rc.borrow()) == 4)
     );
-    calls_0.with(|rc| *rc.borrow_mut() = 0);
+    calls_1.with(|rc| *rc.borrow_mut() = 0);
     {
         temporary!(__tmp_3: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -336,8 +340,8 @@ fn main_0() -> i32 {
         assert!(
             (field!(
                 (libcc2rs::max(
-                    (temporary!(__tmp_3, { make_5(__tmp_3.as_pointer(), 1,) })).bind_lvalue_const(),
-                    (temporary!(__tmp_4, { make_5(__tmp_4.as_pointer(), 2,) })).bind_lvalue_const()
+                    (temporary!(__tmp_3, { make_6(__tmp_3.as_pointer(), 1,) })).bind_lvalue_const(),
+                    (temporary!(__tmp_4, { make_6(__tmp_4.as_pointer(), 2,) })).bind_lvalue_const()
                 ))
                 .const_cast(),
                 n
@@ -346,9 +350,9 @@ fn main_0() -> i32 {
                 == 2)
                 && (field!(
                     (libcc2rs::min(
-                        (temporary!(__tmp_5, { make_5(__tmp_5.as_pointer(), 1,) }))
+                        (temporary!(__tmp_5, { make_6(__tmp_5.as_pointer(), 1,) }))
                             .bind_lvalue_const(),
-                        (temporary!(__tmp_6, { make_5(__tmp_6.as_pointer(), 2,) }))
+                        (temporary!(__tmp_6, { make_6(__tmp_6.as_pointer(), 2,) }))
                             .bind_lvalue_const()
                     ))
                     .const_cast(),
@@ -358,24 +362,24 @@ fn main_0() -> i32 {
                     == 1)
         )
     };
-    assert!(calls_0.with(|rc| *rc.borrow()) == 0);
+    assert!(calls_1.with(|rc| *rc.borrow()) == 0);
     let mut largest: usize = 0_usize;
     {
         let mut i: i32 = 0;
         'loop_: while i < 3 {
             'for_body: {
-                largest = (libcc2rs::max(largest as u64, ({ size_of_2(i) }) as u64)) as usize;
+                largest = (libcc2rs::max(largest as u64, ({ size_of_3(i) }) as u64)) as usize;
             }
             i.prefix_inc();
         }
     }
-    assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));
-    assert!((({ clamp_6(7, 0, 5,) }) == 5) && (({ clamp_6(-3_i32, 0, 5,) }) == 0));
+    assert!((largest == 6_usize) && (calls_1.with(|rc| *rc.borrow()) == 3));
+    assert!((({ clamp_7(7, 0, 5,) }) == 5) && (({ clamp_7(-3_i32, 0, 5,) }) == 0));
     {
-        max_references_8()
+        max_references_9()
     };
     {
-        max_arrays_10()
+        max_arrays_11()
     };
     return 0;
 }
@@ -405,7 +409,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_lt_5(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Reversed {
@@ -422,8 +426,22 @@ impl Constructor<(RvalueRef<Self>,)> for Reversed {
         __return.write(args.read());
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = calls_0.with(|_| ());
-    let _ = xs_1.with(|_| ());
-    let _ = less_calls_9.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = calls_1.with(|_| ());
+    let _ = xs_2.with(|_| ());
+    let _ = less_calls_10.with(|_| ());
 }

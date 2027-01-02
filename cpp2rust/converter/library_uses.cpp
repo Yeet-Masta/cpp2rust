@@ -51,7 +51,7 @@ public:
   bool shouldVisitImplicitCode() const { return true; }
 
   void Run(clang::ASTContext &ctx) {
-    CollectOperators(ctx);
+    CollectOperators(*ctx.getTranslationUnitDecl());
     TraverseDecl(ctx.getTranslationUnitDecl());
     do {
       while (!pending_.empty()) {
@@ -64,7 +64,9 @@ public:
   }
 
   bool TraverseDecl(clang::Decl *decl) {
-    if (!decl || clang::isa<clang::TranslationUnitDecl>(decl)) {
+    // A header of the system may include others in extern "C++" {}.
+    if (!decl ||
+        clang::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(decl)) {
       return RecursiveASTVisitor::TraverseDecl(decl);
     }
     const auto &src_mgr = decl->getASTContext().getSourceManager();
@@ -172,8 +174,12 @@ public:
 
 private:
   // The traits of a class call its operators, though the program may not.
-  void CollectOperators(clang::ASTContext &ctx) {
-    for (auto *context : ctx.getTranslationUnitDecl()->decls()) {
+  void CollectOperators(const clang::DeclContext &parent) {
+    for (auto *context : parent.decls()) {
+      if (auto *linkage = llvm::dyn_cast<clang::LinkageSpecDecl>(context)) {
+        CollectOperators(*linkage);
+        continue;
+      }
       auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(context);
       if (!ns || !ns->isStdNamespace()) {
         continue;

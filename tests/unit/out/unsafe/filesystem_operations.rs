@@ -350,6 +350,23 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_reverse_iterator_const_char8_t_ptr_ {
+    base_: *const u8,
+}
+impl std_reverse_iterator_const_char8_t_ptr_ {}
+impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
+    type DifferenceType = isize;
+    type ValueType = u8;
+    type Pointer = *const u8;
+    type Reference = LvalueRef<Const<u8>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_const_char16_t_ptr_ {
     base_: *const u16,
 }
@@ -444,23 +461,6 @@ impl IteratorTraits for std_reverse_iterator_char8_t_ptr_ {
     type ValueType = u8;
     type Pointer = *mut u8;
     type Reference = LvalueRef<u8>;
-    type IteratorCategory = RandomAccessIteratorTag;
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct std_reverse_iterator_const_char8_t_ptr_ {
-    base_: *const u8,
-}
-impl std_reverse_iterator_const_char8_t_ptr_ {}
-impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
-    type DifferenceType = isize;
-    type ValueType = u8;
-    type Pointer = *const u8;
-    type Reference = LvalueRef<Const<u8>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
 pub static mut num_1: std::cell::LazyCell<i64> =
@@ -6324,13 +6324,37 @@ impl std___control_block {
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) + (1_i64);
+            {
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub unsafe fn acquire_used(mut block: *mut std___control_block) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let mut uses: i64 = ::libcc2rs::atomic_load_unsafe(&mut (*block).uses as *mut i64);
+        'loop_: while (uses) != (0_i64) {
+            if ::libcc2rs::atomic_compare_exchange_unsafe(
+                &mut (*block).uses as *mut i64,
+                &mut uses as *mut i64,
+                (uses) + (1_i64),
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) - (1_i64);
-            if ((*block).uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -6338,13 +6362,21 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
+            {
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
-            if ((*block).weak_uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 {
                     let __p = block;
                     if !__p.is_null() {
@@ -21596,9 +21628,7 @@ pub unsafe fn throwing___throw_bad_array_new_length_266() {
     );
 }
 pub unsafe fn checked_array_size_75(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_266();
     }
@@ -21608,9 +21638,7 @@ pub unsafe fn checked_array_size_75(mut n: usize) -> usize {
     return n;
 }
 pub unsafe fn checked_array_size_80(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u16>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u16>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_266();
     }
@@ -21620,9 +21648,7 @@ pub unsafe fn checked_array_size_80(mut n: usize) -> usize {
     return n;
 }
 pub unsafe fn checked_array_size_84(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u32>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u32>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_266();
     }
@@ -21632,9 +21658,7 @@ pub unsafe fn checked_array_size_84(mut n: usize) -> usize {
     return n;
 }
 pub unsafe fn checked_array_size_88(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u8>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u8>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_266();
     }

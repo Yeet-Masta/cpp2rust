@@ -42,6 +42,10 @@ impl IteratorTraits for std_reverse_iterator_wchar_t_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -78,10 +82,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
 }
 thread_local!(
-    pub static npos_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static npos_2: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
-pub type anon_2 = usize;
-pub const anon_2___local: anon_2 = 3;
+pub type anon_3 = usize;
+pub const anon_3___local: anon_3 = 3;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -148,10 +152,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     }
     pub fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
-        return if field!(this, capacity_).read() > (anon_2___local as usize) {
+        return if field!(this, capacity_).read() > (anon_3___local as usize) {
             field!(this, capacity_).read()
         } else {
-            anon_2___local as usize
+            anon_3___local as usize
         };
     }
     pub fn append_56(
@@ -324,7 +328,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity(
                 LvalueRef::bind(this.clone()),
             )
-        })) && (n > (anon_2___local as usize))
+        })) && (n > (anon_3___local as usize))
         {
             ( 2_usize ) . wrapping_mul (   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this.clone()) , ) }   )
         } else {
@@ -538,7 +542,7 @@ impl S1 {
         CxxVector::construct(field_ptr!(this, v), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
 }
-pub fn f0_4() -> i32 {
+pub fn f0_5() -> i32 {
     object!(mut x, CxxVector<CxxVector<i32>>, |x| CxxVector::construct(
         x,
         (3_usize,)
@@ -658,7 +662,7 @@ pub fn f0_4() -> i32 {
     return 0;
 }
 thread_local!(
-    pub static g0_5: Value<i32> = Rc::new(RefCell::new({ f0_4() }));
+    pub static g0_6: Value<i32> = Rc::new(RefCell::new({ f0_5() }));
 );
 impl Constructor<()> for S0 {
     fn construct(__return: Ptr<Self>, __args: ()) {
@@ -696,6 +700,19 @@ impl Constructor<()>
         );
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable
     for std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
 {
@@ -715,6 +732,7 @@ impl MoveAssignable
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = npos_1.with(|_| ());
-    let _ = g0_5.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = npos_2.with(|_| ());
+    let _ = g0_6.with(|_| ());
 }

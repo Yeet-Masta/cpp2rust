@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -29,7 +31,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
             } else {
                 1_usize
             };
-            let mut q: *mut Noisy = allocator_traits_allocate_0(LvalueRef::bind(&mut (*this).a), k);
+            let mut q: *mut Noisy = allocator_traits_allocate_1(LvalueRef::bind(&mut (*this).a), k);
             {
                 let mut i: usize = 0_usize;
                 'loop_: while (i) < ((*this).n) {
@@ -38,7 +40,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
                             let _allocator: *mut CxxAllocator<Noisy> = &mut (*this).a;
                             let _object: *mut Noisy = q.offset((i) as isize);
                             let _args: *mut Noisy = &mut (*(*this).d.offset((i) as isize));
-                            allocator_traits_construct_1(
+                            allocator_traits_construct_2(
                                 LvalueRef::bind(_allocator),
                                 _object,
                                 RvalueRef::bind(_args),
@@ -47,7 +49,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
                         {
                             let _allocator: *mut CxxAllocator<Noisy> = &mut (*this).a;
                             let _object: *mut Noisy = (*this).d.offset((i) as isize);
-                            allocator_traits_destroy_2(LvalueRef::bind(_allocator), _object)
+                            allocator_traits_destroy_3(LvalueRef::bind(_allocator), _object)
                         };
                     }
                     i.postfix_inc();
@@ -58,7 +60,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
                     let _allocator: *mut CxxAllocator<Noisy> = &mut (*this).a;
                     let _pointer: *mut Noisy = (*this).d;
                     let _size: usize = (*this).c;
-                    allocator_traits_deallocate_3(LvalueRef::bind(_allocator), _pointer, _size)
+                    allocator_traits_deallocate_4(LvalueRef::bind(_allocator), _pointer, _size)
                 };
             }
             (*this).d = q;
@@ -67,7 +69,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
         ({
             let _allocator: *mut CxxAllocator<Noisy> = &mut (*this).a;
             let _object: *mut Noisy = (*this).d.offset(((*this).n) as isize);
-            allocator_traits_construct_4(LvalueRef::bind(_allocator), _object, LvalueRef::bind(v))
+            allocator_traits_construct_5(LvalueRef::bind(_allocator), _object, LvalueRef::bind(v))
         });
         (*this).n.prefix_inc();
     }
@@ -98,7 +100,7 @@ impl Destructible for Vec_Noisy__std_allocator_Noisy__ {
                     {
                         let _allocator: *mut CxxAllocator<Noisy> = &mut (*this).a;
                         let _object: *mut Noisy = (*this).d.offset((i) as isize);
-                        allocator_traits_destroy_2(LvalueRef::bind(_allocator), _object)
+                        allocator_traits_destroy_3(LvalueRef::bind(_allocator), _object)
                     };
                 }
                 i.postfix_inc();
@@ -109,7 +111,7 @@ impl Destructible for Vec_Noisy__std_allocator_Noisy__ {
                 let _allocator: *mut CxxAllocator<Noisy> = &mut (*this).a;
                 let _pointer: *mut Noisy = (*this).d;
                 let _size: usize = (*this).c;
-                allocator_traits_deallocate_3(LvalueRef::bind(_allocator), _pointer, _size)
+                allocator_traits_deallocate_4(LvalueRef::bind(_allocator), _pointer, _size)
             };
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).a));
@@ -131,27 +133,27 @@ pub struct Vec_std_basic_string_char__std_char_traits_char___std_allocator_char_
 impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub unsafe fn push ( this: LvalueRef<Self> , v: LvalueRef<Const<Vec<libc::c_char> >>, ) { let this =  this.as_ptr() as *mut Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let v =  v.as_ptr() as *const Vec<libc::c_char>  ; if   ( ( * this ) . n ) == ( ( * this ) . c )   { let mut k : usize = if   ( * this ) . c != 0   { ( 2_usize ) . wrapping_mul ( ( * this ) . c ) } else { 1_usize } ;
 ;
 ;
-let mut q : *mut Vec<libc::c_char> = allocator_traits_allocate_5 ( LvalueRef ::bind ( & mut ( * this ) . a ) , k , ) ;
+let mut q : *mut Vec<libc::c_char> = allocator_traits_allocate_6 ( LvalueRef ::bind ( & mut ( * this ) . a ) , k , ) ;
 ;
 ;
 { let mut i : usize = 0_usize ;
 ;
 ;
-'loop_: while   ( i ) < ( ( * this ) . n )   { 'for_body: {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = q . offset ( ( i ) as isize ) ; let _args: *mut Vec<libc::c_char>  = & mut ( * ( * this ) . d . offset ( ( i ) as isize ) ) ; allocator_traits_construct_6 ( LvalueRef ::bind ( _allocator ) , _object , RvalueRef ::bind ( _args ) , ) }   ;
-  { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( i ) as isize ) ; allocator_traits_destroy_7 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
+'loop_: while   ( i ) < ( ( * this ) . n )   { 'for_body: {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = q . offset ( ( i ) as isize ) ; let _args: *mut Vec<libc::c_char>  = & mut ( * ( * this ) . d . offset ( ( i ) as isize ) ) ; allocator_traits_construct_7 ( LvalueRef ::bind ( _allocator ) , _object , RvalueRef ::bind ( _args ) , ) }   ;
+  { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( i ) as isize ) ; allocator_traits_destroy_8 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
 } i .postfix_inc() ;
-} } if ! ( ( * this ) . d ).is_null() {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _pointer: *mut Vec<libc::c_char>  = ( * this ) . d ; let _size: usize  = ( * this ) . c ; allocator_traits_deallocate_8 ( LvalueRef ::bind ( _allocator ) , _pointer , _size , ) }   ;
+} } if ! ( ( * this ) . d ).is_null() {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _pointer: *mut Vec<libc::c_char>  = ( * this ) . d ; let _size: usize  = ( * this ) . c ; allocator_traits_deallocate_9 ( LvalueRef ::bind ( _allocator ) , _pointer , _size , ) }   ;
 } ( * this ) . d = q ;
 ( * this ) . c = k ;
-} ( { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( ( * this ) . n ) as isize ) ; allocator_traits_construct_9 ( LvalueRef ::bind ( _allocator ) , _object , LvalueRef ::bind ( v ) , ) } ) ;
+} ( { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( ( * this ) . n ) as isize ) ; allocator_traits_construct_10 ( LvalueRef ::bind ( _allocator ) , _object , LvalueRef ::bind ( v ) , ) } ) ;
 ( * this ) . n .prefix_inc() ;
 } pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).a).write(CxxAllocator::zero_init() ); (&raw mut (*this).d).write(std::ptr::null_mut() ); (&raw mut (*this).n).write(0_usize ); (&raw mut (*this).c).write(0_usize ); } }
 impl Destructible for Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; { let mut i : usize = 0_usize ;
 ;
 ;
-'loop_: while   ( i ) < ( ( * this ) . n )   { 'for_body: {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( i ) as isize ) ; allocator_traits_destroy_7 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
+'loop_: while   ( i ) < ( ( * this ) . n )   { 'for_body: {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _object: *mut Vec<libc::c_char>  = ( * this ) . d . offset ( ( i ) as isize ) ; allocator_traits_destroy_8 ( LvalueRef ::bind ( _allocator ) , _object , ) }   ;
 } i .postfix_inc() ;
-} } if ! ( ( * this ) . d ).is_null() {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _pointer: *mut Vec<libc::c_char>  = ( * this ) . d ; let _size: usize  = ( * this ) . c ; allocator_traits_deallocate_8 ( LvalueRef ::bind ( _allocator ) , _pointer , _size , ) }   ;
+} } if ! ( ( * this ) . d ).is_null() {   { let _allocator: *mut CxxAllocator<Vec<libc::c_char>>  = & mut ( * this ) . a ; let _pointer: *mut Vec<libc::c_char>  = ( * this ) . d ; let _size: usize  = ( * this ) . c ; allocator_traits_deallocate_9 ( LvalueRef ::bind ( _allocator ) , _pointer , _size , ) }   ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).a));
 } }
 #[repr(C)]
@@ -290,14 +292,14 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn allocator_traits_allocate_0(
+pub unsafe fn allocator_traits_allocate_1(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut size: usize,
 ) -> *mut Noisy {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Noisy>;
     return <CxxAllocator<Noisy> as Cpp17Allocator>::allocate((allocator).bind_lvalue(), size);
 }
-pub unsafe fn allocator_traits_allocate_5(
+pub unsafe fn allocator_traits_allocate_6(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut size: usize,
 ) -> *mut Vec<libc::c_char> {
@@ -307,7 +309,7 @@ pub unsafe fn allocator_traits_allocate_5(
         size,
     );
 }
-pub unsafe fn allocator_traits_deallocate_3(
+pub unsafe fn allocator_traits_deallocate_4(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut pointer: *mut Noisy,
     mut size: usize,
@@ -315,7 +317,7 @@ pub unsafe fn allocator_traits_deallocate_3(
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Noisy>;
     <CxxAllocator<Noisy> as Cpp17Allocator>::deallocate((allocator).bind_lvalue(), pointer, size);
 }
-pub unsafe fn allocator_traits_deallocate_8(
+pub unsafe fn allocator_traits_deallocate_9(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut pointer: *mut Vec<libc::c_char>,
     mut size: usize,
@@ -327,7 +329,7 @@ pub unsafe fn allocator_traits_deallocate_8(
         size,
     );
 }
-pub unsafe fn __allocator_construct_10(
+pub unsafe fn __allocator_construct_11(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Noisy>>,
     mut object: *mut Noisy,
@@ -341,7 +343,7 @@ pub unsafe fn __allocator_construct_10(
         __p
     };
 }
-pub unsafe fn __allocator_construct_11(
+pub unsafe fn __allocator_construct_12(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Noisy>>,
     mut object: *mut Noisy,
@@ -355,7 +357,7 @@ pub unsafe fn __allocator_construct_11(
         __p
     };
 }
-pub unsafe fn __allocator_construct_12(
+pub unsafe fn __allocator_construct_13(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut object: *mut Vec<libc::c_char>,
@@ -369,7 +371,7 @@ pub unsafe fn __allocator_construct_12(
         __p
     };
 }
-pub unsafe fn __allocator_construct_13(
+pub unsafe fn __allocator_construct_14(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut object: *mut Vec<libc::c_char>,
@@ -383,63 +385,63 @@ pub unsafe fn __allocator_construct_13(
         __p
     };
 }
-pub unsafe fn allocator_traits_construct_4(
+pub unsafe fn allocator_traits_construct_5(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut object: *mut Noisy,
     args: LvalueRef<Const<Noisy>>,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Noisy>;
     let args = args.as_ptr() as *const Noisy;
-    __allocator_construct_10(
+    __allocator_construct_11(
         0_i64,
         LvalueRef::bind(allocator),
         object,
         LvalueRef::bind(args),
     );
 }
-pub unsafe fn allocator_traits_construct_1(
+pub unsafe fn allocator_traits_construct_2(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut object: *mut Noisy,
     args: RvalueRef<Noisy>,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Noisy>;
     let args = args.as_ptr() as *mut Noisy;
-    __allocator_construct_11(
+    __allocator_construct_12(
         0_i64,
         LvalueRef::bind(allocator),
         object,
         RvalueRef::bind(args),
     );
 }
-pub unsafe fn allocator_traits_construct_9(
+pub unsafe fn allocator_traits_construct_10(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut object: *mut Vec<libc::c_char>,
     args: LvalueRef<Const<Vec<libc::c_char>>>,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
     let args = args.as_ptr() as *const Vec<libc::c_char>;
-    __allocator_construct_12(
+    __allocator_construct_13(
         0_i64,
         LvalueRef::bind(allocator),
         object,
         LvalueRef::bind(args),
     );
 }
-pub unsafe fn allocator_traits_construct_6(
+pub unsafe fn allocator_traits_construct_7(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut object: *mut Vec<libc::c_char>,
     args: RvalueRef<Vec<libc::c_char>>,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
     let args = args.as_ptr() as *mut Vec<libc::c_char>;
-    __allocator_construct_13(
+    __allocator_construct_14(
         0_i64,
         LvalueRef::bind(allocator),
         object,
         RvalueRef::bind(args),
     );
 }
-pub unsafe fn __allocator_destroy_14(
+pub unsafe fn __allocator_destroy_15(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Noisy>>,
     mut object: *mut Noisy,
@@ -447,7 +449,7 @@ pub unsafe fn __allocator_destroy_14(
     let _a1 = _a1.as_ptr() as *mut CxxAllocator<Noisy>;
     <Noisy as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
 }
-pub unsafe fn __allocator_destroy_15(
+pub unsafe fn __allocator_destroy_16(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut object: *mut Vec<libc::c_char>,
@@ -455,18 +457,22 @@ pub unsafe fn __allocator_destroy_15(
     let _a1 = _a1.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
     Destructible::destroy(ReferenceBinding::bind_lvalue(object));
 }
-pub unsafe fn allocator_traits_destroy_2(
+pub unsafe fn allocator_traits_destroy_3(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut object: *mut Noisy,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Noisy>;
-    __allocator_destroy_14(0_i64, LvalueRef::bind(allocator), object);
+    __allocator_destroy_15(0_i64, LvalueRef::bind(allocator), object);
 }
-pub unsafe fn allocator_traits_destroy_7(
+pub unsafe fn allocator_traits_destroy_8(
     allocator: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
     mut object: *mut Vec<libc::c_char>,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
-    __allocator_destroy_15(0_i64, LvalueRef::bind(allocator), object);
+    __allocator_destroy_16(0_i64, LvalueRef::bind(allocator), object);
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

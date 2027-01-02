@@ -1376,7 +1376,8 @@ pub unsafe fn __invoke_31(
     let f = f.as_ptr() as *mut *mut FnPtr<Generic>;
     let args = args.as_ptr() as *mut Vec<libc::c_char>;
     {
-        return reference_wrapper_operator_Call_32(LvalueRef::bind(f), LvalueRef::bind(args));
+        return reference_wrapper_operator_Call_32(LvalueRef::bind(f), LvalueRef::bind(args))
+            as bool;
     }
     panic!("ub: non-void function does not return a value")
 }

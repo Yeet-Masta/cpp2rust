@@ -2,55 +2,72 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-// [depr.util.smartptr.shared.atomic] and [util.smartptr.atomic]. Only one
-// thread of a translated program runs at a time.
+// [depr.util.smartptr.shared.atomic] and [util.smartptr.atomic]. The
+// pointer that an operation replaces is destroyed after it, as the object may
+// be, too.
 #ifndef _SHARED_PTR_ATOMIC_H
 #define _SHARED_PTR_ATOMIC_H 1
 
 #include <bits/atomic_base.h>
+#include <bits/cpp2rust_lock.h>
 #include <bits/shared_ptr.h>
 
 // Not a system header, even if one includes it.
-# 15 "bits/shared_ptr_atomic.h"
+# 17 "bits/shared_ptr_atomic.h"
 namespace std {
+// Guards the pointers that the functions are for.
+inline bool &__cpp2rust_shared_ptr_lock() noexcept {
+  static bool locked = false;
+  return locked;
+}
+
 template <class T> bool atomic_is_lock_free(const shared_ptr<T> *) {
   return false;
 }
 template <class T> shared_ptr<T> atomic_load(const shared_ptr<T> *p) {
+  __cpp2rust_lock lock(std::__cpp2rust_shared_ptr_lock());
   return *p;
 }
 template <class T>
 shared_ptr<T> atomic_load_explicit(const shared_ptr<T> *p, memory_order) {
-  return *p;
+  return std::atomic_load(p);
 }
 template <class T> void atomic_store(shared_ptr<T> *p, shared_ptr<T> value) {
+  __cpp2rust_lock lock(std::__cpp2rust_shared_ptr_lock());
   p->swap(value);
 }
 template <class T>
 void atomic_store_explicit(shared_ptr<T> *p, shared_ptr<T> value,
                            memory_order) {
-  p->swap(value);
+  std::atomic_store(p, std::move(value));
 }
 template <class T>
 shared_ptr<T> atomic_exchange(shared_ptr<T> *p, shared_ptr<T> value) {
-  p->swap(value);
+  {
+    __cpp2rust_lock lock(std::__cpp2rust_shared_ptr_lock());
+    p->swap(value);
+  }
   return value;
 }
 template <class T>
 shared_ptr<T> atomic_exchange_explicit(shared_ptr<T> *p, shared_ptr<T> value,
                                        memory_order) {
-  p->swap(value);
-  return value;
+  return std::atomic_exchange(p, std::move(value));
 }
 template <class T>
 bool atomic_compare_exchange_strong(shared_ptr<T> *p, shared_ptr<T> *expected,
                                     shared_ptr<T> value) {
-  if (*p == *expected && !p->owner_before(*expected) &&
-      !expected->owner_before(*p)) {
-    *p = std::move(value);
-    return true;
+  shared_ptr<T> found;
+  {
+    __cpp2rust_lock lock(std::__cpp2rust_shared_ptr_lock());
+    if (*p == *expected && !p->owner_before(*expected) &&
+        !expected->owner_before(*p)) {
+      p->swap(value);
+      return true;
+    }
+    found = *p;
   }
-  *expected = *p;
+  *expected = std::move(found);
   return false;
 }
 template <class T>
@@ -91,12 +108,19 @@ public:
 
   bool is_lock_free() const noexcept { return false; }
   void store(P value, memory_order = memory_order_seq_cst) noexcept {
-    value_ = std::move(value);
-  }
-  P load(memory_order = memory_order_seq_cst) const noexcept { return value_; }
-  operator P() const noexcept { return value_; }
-  P exchange(P value, memory_order = memory_order_seq_cst) noexcept {
+    __cpp2rust_lock lock(locked_);
     value_.swap(value);
+  }
+  P load(memory_order = memory_order_seq_cst) const noexcept {
+    __cpp2rust_lock lock(locked_);
+    return value_;
+  }
+  operator P() const noexcept { return load(); }
+  P exchange(P value, memory_order = memory_order_seq_cst) noexcept {
+    {
+      __cpp2rust_lock lock(locked_);
+      value_.swap(value);
+    }
     return value;
   }
   bool compare_exchange_strong(P &expected, P value, memory_order,
@@ -105,11 +129,18 @@ public:
   }
   bool compare_exchange_strong(P &expected, P value,
                                memory_order = memory_order_seq_cst) noexcept {
-    if (__holds(expected)) {
-      value_ = std::move(value);
-      return true;
+    // Released before the function returns, unlike value.
+    P found;
+    {
+      __cpp2rust_lock lock(locked_);
+      if (__holds(value_, expected)) {
+        found.swap(value_);
+        value_.swap(value);
+        return true;
+      }
+      found = value_;
     }
-    expected = value_;
+    expected = std::move(found);
     return false;
   }
   bool compare_exchange_weak(P &expected, P value, memory_order,
@@ -121,7 +152,7 @@ public:
     return compare_exchange_strong(expected, std::move(value));
   }
   void wait(P old, memory_order = memory_order_seq_cst) const noexcept {
-    while (__holds(old)) {
+    while (__holds(load(), old)) {
       sched_yield();
     }
   }
@@ -130,9 +161,9 @@ public:
 
 private:
   // Whether both own the same object and store the same pointer.
-  bool __holds(const P &other) const noexcept {
-    return !value_.owner_before(other) && !other.owner_before(value_) &&
-           __pointer(value_) == __pointer(other);
+  static bool __holds(const P &value, const P &other) noexcept {
+    return !value.owner_before(other) && !other.owner_before(value) &&
+           __pointer(value) == __pointer(other);
   }
   template <class T>
   static const volatile void *__pointer(const shared_ptr<T> &p) noexcept {
@@ -144,6 +175,7 @@ private:
   }
 
   P value_;
+  mutable bool locked_ = false;
 };
 
 template <class T>

@@ -261,6 +261,10 @@ pub fn operator_ne_2(
         NotEqualComparable::is_not_equal((temporary!(__tmp_2,   { std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____::base ( LvalueRef::bind((a ).clone()) , __tmp_2.as_pointer() , ) }   )).bind_lvalue_const(), (temporary!(__tmp_3,   { std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____::base ( LvalueRef::bind((b ).clone()) , __tmp_3.as_pointer() , ) }   )).bind_lvalue_const())
     };
 }
+thread_local!(
+    pub static in_place_index_3: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -273,7 +277,7 @@ pub struct std_allocator_arg_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_mapped {}
-pub fn __cpp2rust_new_node_3(
+pub fn __cpp2rust_new_node_4(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: LvalueRef<i32>,
 ) -> Ptr<Pool_Item> {
@@ -288,7 +292,7 @@ pub fn __cpp2rust_new_node_3(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_4(
+pub fn __cpp2rust_new_node_5(
     allocator: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     args: RvalueRef<Ptr<Pool_Item>>,
 ) -> Ptr<Ptr<Pool_Item>> {
@@ -299,7 +303,7 @@ pub fn __cpp2rust_new_node_4(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_5(
+pub fn __cpp2rust_new_node_6(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
     args: RvalueRef<Pool_Key>,
 ) -> Ptr<std___cpp2rust_tree_node_Pool_Key_> {
@@ -318,7 +322,7 @@ pub fn __cpp2rust_new_node_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_6(
+pub fn __cpp2rust_new_node_7(
     allocator: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
     args_1: RvalueRef<std___cpp2rust_mapped>,
     args_2: RvalueRef<Pool_Key>,
@@ -339,7 +343,7 @@ pub fn __cpp2rust_new_node_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_7(
+pub fn __cpp2rust_new_node_8(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: RvalueRef<Pool_Item>,
 ) -> Ptr<std___cpp2rust_list_node_Pool_Item_> {
@@ -359,7 +363,7 @@ pub fn __cpp2rust_new_node_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_8(
+pub fn __cpp2rust_new_node_9(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: RvalueRef<Pool_Item>,
 ) -> Ptr<Pool_Item> {
@@ -370,7 +374,7 @@ pub fn __cpp2rust_new_node_8(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_9(
+pub fn __cpp2rust_new_node_10(
     allocator: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
     args: LvalueRef<Const<(Value<Pool_Key>, Value<Pool_Mode>)>>,
 ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__> {
@@ -388,7 +392,7 @@ pub fn __cpp2rust_new_node_9(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_10(
+pub fn __cpp2rust_new_node_11(
     allocator: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
     args: RvalueRef<(Value<Pool_Key>, Value<Pool_Mode>)>,
 ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__> {
@@ -406,7 +410,7 @@ pub fn __cpp2rust_new_node_10(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_11(
+pub fn __cpp2rust_new_node_12(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: LvalueRef<Const<Pool_Item>>,
 ) -> Ptr<Pool_Item> {
@@ -417,7 +421,7 @@ pub fn __cpp2rust_new_node_11(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_12(
+pub fn __cpp2rust_new_node_13(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
     args: LvalueRef<Const<Pool_Key>>,
 ) -> Ptr<std___cpp2rust_tree_node_Pool_Key_> {
@@ -436,7 +440,7 @@ pub fn __cpp2rust_new_node_12(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_13(
+pub fn __cpp2rust_new_node_14(
     allocator: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     args: LvalueRef<Const<Ptr<Pool_Item>>>,
 ) -> Ptr<Ptr<Pool_Item>> {
@@ -447,7 +451,7 @@ pub fn __cpp2rust_new_node_13(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_14(
+pub fn __cpp2rust_new_node_15(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: LvalueRef<Const<Pool_Item>>,
 ) -> Ptr<std___cpp2rust_list_node_Pool_Item_> {
@@ -467,7 +471,7 @@ pub fn __cpp2rust_new_node_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_15(
+pub fn __cpp2rust_new_element_16(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: LvalueRef<i32>,
 ) -> Ptr<Pool_Item> {
@@ -475,7 +479,7 @@ pub fn __cpp2rust_new_element_15(
     let args = args.as_pointer();
     {
         return {
-            __cpp2rust_new_node_3(
+            __cpp2rust_new_node_4(
                 LvalueRef::bind((allocator).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -483,7 +487,7 @@ pub fn __cpp2rust_new_element_15(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_16(
+pub fn __cpp2rust_new_element_17(
     allocator: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     args: RvalueRef<Ptr<Pool_Item>>,
 ) -> Ptr<Ptr<Pool_Item>> {
@@ -491,23 +495,7 @@ pub fn __cpp2rust_new_element_16(
     let args = args.as_pointer();
     {
         return {
-            __cpp2rust_new_node_4(
-                LvalueRef::bind((allocator).clone()),
-                RvalueRef::bind((args).clone()),
-            )
-        };
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub fn __cpp2rust_new_element_17(
-    allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
-    args: RvalueRef<Pool_Item>,
-) -> Ptr<Pool_Item> {
-    let allocator = allocator.const_cast();
-    let args = args.as_pointer();
-    {
-        return {
-            __cpp2rust_new_node_8(
+            __cpp2rust_new_node_5(
                 LvalueRef::bind((allocator).clone()),
                 RvalueRef::bind((args).clone()),
             )
@@ -517,13 +505,29 @@ pub fn __cpp2rust_new_element_17(
 }
 pub fn __cpp2rust_new_element_18(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
+    args: RvalueRef<Pool_Item>,
+) -> Ptr<Pool_Item> {
+    let allocator = allocator.const_cast();
+    let args = args.as_pointer();
+    {
+        return {
+            __cpp2rust_new_node_9(
+                LvalueRef::bind((allocator).clone()),
+                RvalueRef::bind((args).clone()),
+            )
+        };
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_element_19(
+    allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     args: LvalueRef<Const<Pool_Item>>,
 ) -> Ptr<Pool_Item> {
     let allocator = allocator.const_cast();
     let args = args.const_cast();
     {
         return {
-            __cpp2rust_new_node_11(
+            __cpp2rust_new_node_12(
                 LvalueRef::bind((allocator).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -531,7 +535,7 @@ pub fn __cpp2rust_new_element_18(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_19(
+pub fn __cpp2rust_new_element_20(
     allocator: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     args: LvalueRef<Const<Ptr<Pool_Item>>>,
 ) -> Ptr<Ptr<Pool_Item>> {
@@ -539,7 +543,7 @@ pub fn __cpp2rust_new_element_19(
     let args = args.const_cast();
     {
         return {
-            __cpp2rust_new_node_13(
+            __cpp2rust_new_node_14(
                 LvalueRef::bind((allocator).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -547,7 +551,7 @@ pub fn __cpp2rust_new_element_19(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_20(
+pub fn __cpp2rust_delete_21(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     mut object: Ptr<Pool_Item>,
 ) {
@@ -556,7 +560,7 @@ pub fn __cpp2rust_delete_20(
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_21(
+pub fn __cpp2rust_delete_22(
     allocator: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     mut object: Ptr<Ptr<Pool_Item>>,
 ) {
@@ -565,7 +569,7 @@ pub fn __cpp2rust_delete_21(
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_22(
+pub fn __cpp2rust_delete_23(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
     mut object: Ptr<std___cpp2rust_tree_node_Pool_Key_>,
 ) {
@@ -574,7 +578,7 @@ pub fn __cpp2rust_delete_22(
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_23(
+pub fn __cpp2rust_delete_24(
     allocator: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
     mut object: Ptr<std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__>,
 ) {
@@ -583,7 +587,7 @@ pub fn __cpp2rust_delete_23(
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_24(
+pub fn __cpp2rust_delete_25(
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     mut object: Ptr<std___cpp2rust_list_node_Pool_Item_>,
 ) {
@@ -592,7 +596,7 @@ pub fn __cpp2rust_delete_24(
         object.delete();
     }
 }
-pub fn __cpp2rust_copied_25(
+pub fn __cpp2rust_copied_26(
     __return: Ptr<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>,
     allocator: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
 ) {
@@ -603,7 +607,7 @@ pub fn __cpp2rust_copied_25(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_copied_26(
+pub fn __cpp2rust_copied_27(
     __return: Ptr<CxxAllocator<Pool_Item>>,
     allocator: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
 ) {
@@ -614,7 +618,7 @@ pub fn __cpp2rust_copied_26(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_copied_27(
+pub fn __cpp2rust_copied_28(
     __return: Ptr<CxxAllocator<Pool_Key>>,
     allocator: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
 ) {
@@ -625,7 +629,7 @@ pub fn __cpp2rust_copied_27(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_copied_28(
+pub fn __cpp2rust_copied_29(
     __return: Ptr<CxxAllocator<Ptr<Pool_Item>>>,
     allocator: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
 ) {
@@ -636,20 +640,9 @@ pub fn __cpp2rust_copied_28(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_29(
+pub fn __cpp2rust_same_allocator_30(
     a: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
     b: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    {
-        return true;
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub fn __cpp2rust_same_allocator_30(
-    a: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
-    b: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
@@ -659,6 +652,17 @@ pub fn __cpp2rust_same_allocator_30(
     panic!("ub: non-void function does not return a value")
 }
 pub fn __cpp2rust_same_allocator_31(
+    a: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
+    b: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return true;
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_same_allocator_32(
     a: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
     b: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
 ) -> bool {
@@ -669,7 +673,7 @@ pub fn __cpp2rust_same_allocator_31(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_32(
+pub fn __cpp2rust_same_allocator_33(
     a: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     b: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
 ) -> bool {
@@ -680,7 +684,7 @@ pub fn __cpp2rust_same_allocator_32(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_33(
+pub fn __cpp2rust_takes_memory_34(
     a: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
     b: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
 ) -> bool {
@@ -691,7 +695,7 @@ pub fn __cpp2rust_takes_memory_33(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_34(
+pub fn __cpp2rust_takes_memory_35(
     a: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     b: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
 ) -> bool {
@@ -702,7 +706,7 @@ pub fn __cpp2rust_takes_memory_34(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_35(
+pub fn __cpp2rust_takes_memory_36(
     a: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
     b: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
 ) -> bool {
@@ -713,7 +717,7 @@ pub fn __cpp2rust_takes_memory_35(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_36(
+pub fn __cpp2rust_takes_memory_37(
     a: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     b: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
 ) -> bool {
@@ -724,7 +728,7 @@ pub fn __cpp2rust_takes_memory_36(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_move_allocator_37(
+pub fn __cpp2rust_move_allocator_38(
     allocator: LvalueRef<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>,
     other: LvalueRef<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>,
 ) {
@@ -732,7 +736,7 @@ pub fn __cpp2rust_move_allocator_37(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_move_allocator_38(
+pub fn __cpp2rust_move_allocator_39(
     allocator: LvalueRef<CxxAllocator<Pool_Item>>,
     other: LvalueRef<CxxAllocator<Pool_Item>>,
 ) {
@@ -740,7 +744,7 @@ pub fn __cpp2rust_move_allocator_38(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_move_allocator_39(
+pub fn __cpp2rust_move_allocator_40(
     allocator: LvalueRef<CxxAllocator<Pool_Key>>,
     other: LvalueRef<CxxAllocator<Pool_Key>>,
 ) {
@@ -748,7 +752,7 @@ pub fn __cpp2rust_move_allocator_39(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_move_allocator_40(
+pub fn __cpp2rust_move_allocator_41(
     allocator: LvalueRef<CxxAllocator<Ptr<Pool_Item>>>,
     other: LvalueRef<CxxAllocator<Ptr<Pool_Item>>>,
 ) {
@@ -756,7 +760,7 @@ pub fn __cpp2rust_move_allocator_40(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_replaces_allocator_41(
+pub fn __cpp2rust_replaces_allocator_42(
     a: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
     b: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
 ) -> bool {
@@ -767,7 +771,7 @@ pub fn __cpp2rust_replaces_allocator_41(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_replaces_allocator_42(
+pub fn __cpp2rust_replaces_allocator_43(
     a: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
     b: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
 ) -> bool {
@@ -778,7 +782,7 @@ pub fn __cpp2rust_replaces_allocator_42(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_copy_allocator_43(
+pub fn __cpp2rust_copy_allocator_44(
     allocator: LvalueRef<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>,
     other: LvalueRef<Const<CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>>>,
 ) {
@@ -786,7 +790,7 @@ pub fn __cpp2rust_copy_allocator_43(
     let other = other.const_cast();
     {}
 }
-pub fn __cpp2rust_copy_allocator_44(
+pub fn __cpp2rust_copy_allocator_45(
     allocator: LvalueRef<CxxAllocator<Pool_Item>>,
     other: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
 ) {
@@ -794,7 +798,7 @@ pub fn __cpp2rust_copy_allocator_44(
     let other = other.const_cast();
     {}
 }
-pub fn __cpp2rust_copy_allocator_45(
+pub fn __cpp2rust_copy_allocator_46(
     allocator: LvalueRef<CxxAllocator<Pool_Key>>,
     other: LvalueRef<Const<CxxAllocator<Pool_Key>>>,
 ) {
@@ -802,7 +806,7 @@ pub fn __cpp2rust_copy_allocator_45(
     let other = other.const_cast();
     {}
 }
-pub fn __cpp2rust_copy_allocator_46(
+pub fn __cpp2rust_copy_allocator_47(
     allocator: LvalueRef<CxxAllocator<Ptr<Pool_Item>>>,
     other: LvalueRef<Const<CxxAllocator<Ptr<Pool_Item>>>>,
 ) {
@@ -887,7 +891,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_tree_node_Pool
 if   this != ( other )   {   { std___cpp2rust_node_handle_std___cpp2rust_tree_node_Pool_Key___Pool_Key__std_allocator_Pool_Key__::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_Pool_Key___Pool_Key__std_allocator_Pool_Key__ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_22 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_Pool_Key___Pool_Key__std_allocator_Pool_Key__ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_23 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } { let __p = field!(this , __allocator_).cloned() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
@@ -923,7 +927,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_
 if   this != ( other )   {   { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode____std_pair_const_Pool_Key__Pool_Mode___std_allocator_std_pair_const_Pool_Key__Pool_Mode___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode____std_pair_const_Pool_Key__Pool_Mode___std_allocator_std_pair_const_Pool_Key__Pool_Mode___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_23 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode____std_pair_const_Pool_Key__Pool_Mode___std_allocator_std_pair_const_Pool_Key__Pool_Mode___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_24 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } { let __p = field!(this , __allocator_).cloned() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
@@ -1171,7 +1175,7 @@ pub fn operator_ne_1(
     let b = b.const_cast();
     return { field!(a, __position_).read() } != { field!(b, __position_).read() };
 }
-pub fn operator_ne_47(
+pub fn operator_ne_48(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_Pool_Item_ptr__true_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_Pool_Item_ptr__true_>>,
 ) -> bool {
@@ -1179,7 +1183,7 @@ pub fn operator_ne_47(
     let b = b.const_cast();
     return { field!(a, __position_).read() } != { field!(b, __position_).read() };
 }
-pub fn operator_ne_48(
+pub fn operator_ne_49(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_Pool_Item__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_Pool_Item__false_>>,
 ) -> bool {
@@ -1187,7 +1191,7 @@ pub fn operator_ne_48(
     let b = b.const_cast();
     return { field!(a, __position_).read() } != { field!(b, __position_).read() };
 }
-pub fn operator_ne_49(
+pub fn operator_ne_50(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_Pool_Item_ptr__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_Pool_Item_ptr__false_>>,
 ) -> bool {
@@ -1231,7 +1235,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
         field!(this, first_).write(0_usize);
         field!(this, size_).write(0_usize);
         {
-            __cpp2rust_copied_26(
+            __cpp2rust_copied_27(
                 field_ptr!(this, allocator_),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -1455,7 +1459,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
     fn __delete(this: LvalueRef<Self>, mut value: Ptr<Pool_Item>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_20(
+            __cpp2rust_delete_21(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (value).clone(),
             )
@@ -1491,7 +1495,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         if {
-            __cpp2rust_same_allocator_30(
+            __cpp2rust_same_allocator_31(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -1520,7 +1524,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
                                 )
                             }))
                         );
-                        operator_ne_48(
+                        operator_ne_49(
                             LvalueRef::bind(position.as_pointer()),
                             LvalueRef::bind(__tmp_4.as_pointer()),
                         )
@@ -1711,7 +1715,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         return {
-            __cpp2rust_new_element_15(
+            __cpp2rust_new_element_16(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -1724,7 +1728,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         return {
-            __cpp2rust_new_element_17(
+            __cpp2rust_new_element_18(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 RvalueRef::bind((args).clone()),
             )
@@ -1737,7 +1741,7 @@ impl std_deque_Pool_Item__std_allocator_Pool_Item__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_element_18(
+            __cpp2rust_new_element_19(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -1797,7 +1801,7 @@ impl CopyAssignable for std_deque_Pool_Item__std_allocator_Pool_Item__ {
         let other = other.const_cast();
         if this != (other) {
             if {
-                __cpp2rust_replaces_allocator_41(
+                __cpp2rust_replaces_allocator_42(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -1809,7 +1813,7 @@ impl CopyAssignable for std_deque_Pool_Item__std_allocator_Pool_Item__ {
                 };
             }
             ({
-                __cpp2rust_copy_allocator_44(
+                __cpp2rust_copy_allocator_45(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -1833,13 +1837,13 @@ impl MoveAssignable for std_deque_Pool_Item__std_allocator_Pool_Item__ {
                 std_deque_Pool_Item__std_allocator_Pool_Item__::clear(LvalueRef::bind(this.clone()))
             };
             if {
-                __cpp2rust_takes_memory_34(
+                __cpp2rust_takes_memory_35(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
             } {
                 {
-                    __cpp2rust_move_allocator_38(
+                    __cpp2rust_move_allocator_39(
                         LvalueRef::bind(field_ptr!(this, allocator_)),
                         LvalueRef::bind(field_ptr!(other, allocator_)),
                     )
@@ -1898,7 +1902,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         field!(this, first_).write(0_usize);
         field!(this, size_).write(0_usize);
         {
-            __cpp2rust_copied_28(
+            __cpp2rust_copied_29(
                 field_ptr!(this, allocator_),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -2047,7 +2051,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
     fn __delete(this: LvalueRef<Self>, mut value: Ptr<Ptr<Pool_Item>>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_21(
+            __cpp2rust_delete_22(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (value).clone(),
             )
@@ -2083,7 +2087,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         if {
-            __cpp2rust_same_allocator_32(
+            __cpp2rust_same_allocator_33(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -2112,7 +2116,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
                                 )
                             }))
                         );
-                        operator_ne_49(
+                        operator_ne_50(
                             LvalueRef::bind(position.as_pointer()),
                             LvalueRef::bind(__tmp_5.as_pointer()),
                         )
@@ -2235,7 +2239,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         let mut assigned: usize = 0_usize;
         'loop_: while (assigned < field!(this, size_).read())
             && ({
-                operator_ne_47(
+                operator_ne_48(
                     LvalueRef::bind(first.as_pointer()),
                     LvalueRef::bind(last.as_pointer()),
                 )
@@ -2279,7 +2283,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         return {
-            __cpp2rust_new_element_16(
+            __cpp2rust_new_element_17(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 RvalueRef::bind((args).clone()),
             )
@@ -2292,7 +2296,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_element_19(
+            __cpp2rust_new_element_20(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -2309,7 +2313,7 @@ impl std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         let last: Value<std___cpp2rust_deque_iterator_Pool_Item_ptr__true_> =
             Rc::new(RefCell::new(last));
         'loop_: while {
-            operator_ne_47(
+            operator_ne_48(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -2354,7 +2358,7 @@ impl CopyAssignable for std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
         let other = other.const_cast();
         if this != (other) {
             if {
-                __cpp2rust_replaces_allocator_42(
+                __cpp2rust_replaces_allocator_43(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -2366,7 +2370,7 @@ impl CopyAssignable for std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
                 };
             }
             ({
-                __cpp2rust_copy_allocator_46(
+                __cpp2rust_copy_allocator_47(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -2392,13 +2396,13 @@ impl MoveAssignable for std_deque_Pool_Item_ptr__std_allocator_Pool_Item_ptr__ {
                 ))
             };
             if {
-                __cpp2rust_takes_memory_36(
+                __cpp2rust_takes_memory_37(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
             } {
                 {
-                    __cpp2rust_move_allocator_40(
+                    __cpp2rust_move_allocator_41(
                         LvalueRef::bind(field_ptr!(this, allocator_)),
                         LvalueRef::bind(field_ptr!(other, allocator_)),
                     )
@@ -2577,7 +2581,7 @@ impl IteratorTraits for std___cpp2rust_list_iterator_Pool_Item__true_ {
     type Reference = LvalueRef<Const<Pool_Item>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_eq_50(
+pub fn operator_eq_51(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_Pool_Item__true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_Pool_Item__true_>>,
 ) -> bool {
@@ -2585,7 +2589,7 @@ pub fn operator_eq_50(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } == { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_51(
+pub fn operator_ne_52(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_Pool_Item__true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_Pool_Item__true_>>,
 ) -> bool {
@@ -2593,7 +2597,7 @@ pub fn operator_ne_51(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } != { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_52(
+pub fn operator_ne_53(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_Pool_Item__false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_Pool_Item__false_>>,
 ) -> bool {
@@ -2632,7 +2636,7 @@ impl std_list_Pool_Item__std_allocator_Pool_Item__ {
         field!(this, end_).write(Ptr::alloc(<std___cpp2rust_list_link>::default()));
         field!(this, size_).write(0_usize);
         {
-            __cpp2rust_copied_26(
+            __cpp2rust_copied_27(
                 field_ptr!(this, allocator_),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -2765,7 +2769,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_Pool_Item__std_a
         let last: Value<std___cpp2rust_list_iterator_Pool_Item__true_> =
             Rc::new(RefCell::new(last));
         'loop_: while {
-            operator_ne_51(
+            operator_ne_52(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -2827,7 +2831,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_Pool_Item__std_a
     fn __delete(this: LvalueRef<Self>, mut node: Ptr<std___cpp2rust_list_node_Pool_Item_>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_24(
+            __cpp2rust_delete_25(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (node).clone(),
             )
@@ -2840,7 +2844,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_Pool_Item__std_a
         let this = this.as_pointer();
         let other = other.as_pointer();
         if {
-            __cpp2rust_same_allocator_30(
+            __cpp2rust_same_allocator_31(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -2872,7 +2876,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_Pool_Item__std_a
                             ))
                         }))
                     );
-                    operator_ne_52(
+                    operator_ne_53(
                         LvalueRef::bind(position.as_pointer()),
                         LvalueRef::bind(__tmp_9.as_pointer()),
                     )
@@ -2974,12 +2978,12 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_Pool_Item__std_a
                         ))
                     }))
                 );
-                operator_ne_52(
+                operator_ne_53(
                     LvalueRef::bind(position.as_pointer()),
                     LvalueRef::bind(__tmp_10.as_pointer()),
                 )
             }) && ({
-                operator_ne_51(
+                operator_ne_52(
                     LvalueRef::bind(first.as_pointer()),
                     LvalueRef::bind(last.as_pointer()),
                 )
@@ -3008,7 +3012,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_Pool_Item__std_a
             ));
         }
         if {
-            operator_eq_50(
+            operator_eq_51(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -3068,7 +3072,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { ( *first.borrow()  ).clone(
             Rc::new(RefCell::new(last));
         let mut before: Ptr<std___cpp2rust_list_link> = field!(position.__link_, previous).cloned();
         'loop_: while {
-            operator_ne_51(
+            operator_ne_52(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -3097,7 +3101,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { ( *first.borrow()  ).clone(
         let this = this.as_pointer();
         let args = args.as_pointer();
         return {
-            __cpp2rust_new_node_7(
+            __cpp2rust_new_node_8(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 RvalueRef::bind((args).clone()),
             )
@@ -3110,7 +3114,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { ( *first.borrow()  ).clone(
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_node_14(
+            __cpp2rust_new_node_15(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -3136,7 +3140,7 @@ impl CopyAssignable for std_list_Pool_Item__std_allocator_Pool_Item__ {
         let other = other.const_cast();
         if this != (other) {
             if {
-                __cpp2rust_replaces_allocator_41(
+                __cpp2rust_replaces_allocator_42(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -3148,7 +3152,7 @@ impl CopyAssignable for std_list_Pool_Item__std_allocator_Pool_Item__ {
                 };
             }
             ({
-                __cpp2rust_copy_allocator_44(
+                __cpp2rust_copy_allocator_45(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
@@ -3172,13 +3176,13 @@ impl MoveAssignable for std_list_Pool_Item__std_allocator_Pool_Item__ {
                 std_list_Pool_Item__std_allocator_Pool_Item__::clear(LvalueRef::bind(this.clone()))
             };
             if {
-                __cpp2rust_takes_memory_34(
+                __cpp2rust_takes_memory_35(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
             } {
                 {
-                    __cpp2rust_move_allocator_38(
+                    __cpp2rust_move_allocator_39(
                         LvalueRef::bind(field_ptr!(this, allocator_)),
                         LvalueRef::bind(field_ptr!(other, allocator_)),
                     )
@@ -3314,7 +3318,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ {
     #[byte_size(8)]
     pub value: (Value<Pool_Key>, Value<Pool_Mode>),
 }
-pub fn __cpp2rust_tree_next_53(
+pub fn __cpp2rust_tree_next_54(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if !((field!(link, right).cloned()).is_null()) {
@@ -3335,7 +3339,7 @@ pub fn __cpp2rust_tree_next_53(
         (link).clone()
     };
 }
-pub fn __cpp2rust_tree_previous_54(
+pub fn __cpp2rust_tree_previous_55(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if (field!(link, red).read())
@@ -3358,7 +3362,7 @@ pub fn __cpp2rust_tree_previous_54(
     }
     return parent;
 }
-pub fn __cpp2rust_tree_replace_55(
+pub fn __cpp2rust_tree_replace_56(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut from: Ptr<std___cpp2rust_tree_link>,
     mut to: Ptr<std___cpp2rust_tree_link>,
@@ -3375,7 +3379,7 @@ pub fn __cpp2rust_tree_replace_55(
         field!(to, parent).write((parent).clone());
     }
 }
-pub fn __cpp2rust_tree_rotate_left_56(
+pub fn __cpp2rust_tree_rotate_left_57(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -3384,11 +3388,11 @@ pub fn __cpp2rust_tree_rotate_left_56(
     if !((field!(up, left).cloned()).is_null()) {
         field!(field!(up, left).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_55((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_56((header).clone(), (link).clone(), (up).clone()) });
     field!(up, left).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_rotate_right_57(
+pub fn __cpp2rust_tree_rotate_right_58(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -3397,11 +3401,11 @@ pub fn __cpp2rust_tree_rotate_right_57(
     if !((field!(up, right).cloned()).is_null()) {
         field!(field!(up, right).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_55((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_56((header).clone(), (link).clone(), (up).clone()) });
     field!(up, right).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_insert_58(
+pub fn __cpp2rust_tree_insert_59(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut parent: Ptr<std___cpp2rust_tree_link>,
     mut left: bool,
@@ -3447,7 +3451,7 @@ pub fn __cpp2rust_tree_insert_58(
         if parent_left {
             if { (link).clone() } == { field!(parent, right).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_left_56((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_left_57((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -3455,12 +3459,12 @@ pub fn __cpp2rust_tree_insert_58(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_right_57((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_right_58((header).clone(), (grandparent).clone())
             };
         } else {
             if { (link).clone() } == { field!(parent, left).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_right_57((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_right_58((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -3468,7 +3472,7 @@ pub fn __cpp2rust_tree_insert_58(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_left_56((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_left_57((header).clone(), (grandparent).clone())
             };
         }
     }
@@ -3505,7 +3509,7 @@ impl std___cpp2rust_tree_iterator_Pool_Key__true_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_Pool_Key__true_> {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_next_53(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_54(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -3516,7 +3520,7 @@ impl std___cpp2rust_tree_iterator_Pool_Key__true_ {
         let this = this.as_pointer();
         let mut old: std___cpp2rust_tree_iterator_Pool_Key__true_ =
             (*this.upgrade().deref()).clone();
-        let __rhs = { __cpp2rust_tree_next_53(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_54(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -3590,7 +3594,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_> {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_next_53(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_54(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -3601,7 +3605,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ {
         let this = this.as_pointer();
         let mut old: std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ =
             (*this.upgrade().deref()).clone();
-        let __rhs = { __cpp2rust_tree_next_53(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_54(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -3667,7 +3671,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_> {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_next_53(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_54(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -3679,7 +3683,7 @@ impl IteratorTraits for std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Po
     type Reference = LvalueRef<Const<(Value<Pool_Key>, Value<Pool_Mode>)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_ne_59(
+pub fn operator_ne_60(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_Pool_Key__true_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_Pool_Key__true_>>,
 ) -> bool {
@@ -3687,7 +3691,7 @@ pub fn operator_ne_59(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } != { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_60(
+pub fn operator_ne_61(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_>>,
 ) -> bool {
@@ -3695,7 +3699,7 @@ pub fn operator_ne_60(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } != { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_61(
+pub fn operator_ne_62(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_>>,
 ) -> bool {
@@ -3722,7 +3726,7 @@ pub struct std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Poo
     allocator_: CxxAllocator<Pool_Key>,
 }
 impl std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_Pool_Key_ >::default() ); field!(this, allocator_).write(CxxAllocator::zero_init() );   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
-} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_27 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_28 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_12(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >, ) { let other = other.as_pointer(); field!(this, header_).write(field!(other, header_).cloned() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, compare_).write(field!(other, compare_).read() ); field!(this, allocator_).write(Default::default() ); let __rhs = Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ;
@@ -3749,8 +3753,8 @@ return ;
 ;
 } panic!("ub: non-void function does not return a value") } pub fn lower_bound_60 ( this: LvalueRef<Self> , key: LvalueRef<Const<Pool_Key >>, ) -> std___cpp2rust_tree_iterator_Pool_Key__true_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_Pool_Key__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_Pool_Key__true_::constructor_2(__v.as_pointer(),   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__lower_bound_81_struct_Pool_Key ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_Pool_Key_ > , ) { let this = this.const_cast();   { __cpp2rust_delete_22 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_31 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
+} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_Pool_Key_ > , ) { let this = this.const_cast();   { __cpp2rust_delete_23 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_32 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 ;
 return ;
@@ -3758,7 +3762,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_Pool_Key__true_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_13: Value<std___cpp2rust_tree_iterator_Pool_Key__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_13 = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_59 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_13.as_pointer() ) , ) }   } { 'for_body: {   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__insert_hint ( LvalueRef::bind(this.clone()) ,   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ,   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__new_77_struct_Pool_Key ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_Pool_Key__true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).const_cast() ) , ) }   , ) }   ;
+'loop_: while { temporary!(__tmp_13: Value<std___cpp2rust_tree_iterator_Pool_Key__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_13 = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_60 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_13.as_pointer() ) , ) }   } { 'for_body: {   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__insert_hint ( LvalueRef::bind(this.clone()) ,   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ,   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__new_77_struct_Pool_Key ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_Pool_Key__true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).const_cast() ) , ) }   , ) }   ;
 } std___cpp2rust_tree_iterator_Pool_Key__true_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
 } fn __key ( mut link : Ptr< std___cpp2rust_tree_link > , ) -> LvalueRef<Const<Pool_Key >> { return LvalueRef ::bind ( (  { std___cpp2rust_key_of_set_Pool_Key_::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_Pool_Key_>(offset_of_field!(std___cpp2rust_tree_node_Pool_Key_, __base))) , value) ) , ) }   ).const_cast() ) ;
@@ -3778,12 +3782,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return parent ;
-} previous =   { __cpp2rust_tree_previous_54 ( (parent ).clone() , ) }   ;
+} previous =   { __cpp2rust_tree_previous_55 ( (parent ).clone() , ) }   ;
 } return if   { std_less_Pool_Key_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_Pool_Key_ > , ) -> std___cpp2rust_tree_iterator_Pool_Key__true_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_Pool_Key_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_set_Pool_Key_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-  { __cpp2rust_tree_insert_58 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
+  { __cpp2rust_tree_insert_59 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_Pool_Key__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_Pool_Key__true_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -3836,8 +3840,8 @@ field!(field!(this , header_).cloned() , left) .write( field!(field!(this , head
 } field!(field!(this , header_).cloned() , right) .write( field!(field!(this , header_).cloned() , parent).cloned() ) ;
 'loop_: while ! ( ( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ).is_null() ) { field!(field!(this , header_).cloned() , right) .write( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ) ;
 } field!(this , size_) .write( field!(other, size_).read() ) ;
-} fn __new_77_struct_Pool_Key ( this: LvalueRef<Const<Self>> , args: RvalueRef<Pool_Key >, ) -> Ptr< std___cpp2rust_tree_node_Pool_Key_ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_77_const_struct_Pool_Key_ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<Pool_Key >>, ) -> Ptr< std___cpp2rust_tree_node_Pool_Key_ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_12 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_struct_Pool_Key ( this: LvalueRef<Const<Self>> , args: RvalueRef<Pool_Key >, ) -> Ptr< std___cpp2rust_tree_node_Pool_Key_ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_const_struct_Pool_Key_ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<Pool_Key >>, ) -> Ptr< std___cpp2rust_tree_node_Pool_Key_ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_13 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __lower_bound_81_struct_Pool_Key ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<Pool_Key >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
@@ -3855,12 +3859,12 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)
 } }
 impl CopyAssignable for std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >>, ) -> LvalueRef<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , compare_) .write( field!(other, compare_).read() ) ;
-  { __cpp2rust_copy_allocator_45 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { __cpp2rust_copy_allocator_46 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ >, ) -> LvalueRef<std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
-if   { __cpp2rust_takes_memory_35 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_39 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+if   { __cpp2rust_takes_memory_36 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_40 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 } else {   { std___cpp2rust_tree_Pool_Key__Pool_Key__std___cpp2rust_key_of_set_Pool_Key___std_less_Pool_Key___std_allocator_Pool_Key___true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
@@ -3886,7 +3890,7 @@ pub struct std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___st
     allocator_: CxxAllocator<(Value<Pool_Key>, Value<Pool_Mode>)>,
 }
 impl std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_Pool_Key_ >::default() ); field!(this, allocator_).write(CxxAllocator::zero_init() );   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
-} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_25 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_26 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_12(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >, ) { let other = other.as_pointer(); field!(this, header_).write(field!(other, header_).cloned() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, compare_).write(field!(other, compare_).read() ); field!(this, allocator_).write(Default::default() ); let __rhs = Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ;
@@ -3904,8 +3908,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
 } pub fn lower_bound_60 ( this: LvalueRef<Self> , key: LvalueRef<Const<Pool_Key >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_::constructor_2(__v.as_pointer(),   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__lower_bound_81_struct_Pool_Key ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_23 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_29 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
+} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_24 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_30 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 ;
 return ;
@@ -3913,7 +3917,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_15: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_15 = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_61 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   } { 'for_body: { { temporary!(__tmp_16: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
+'loop_: while { temporary!(__tmp_15: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_15 = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_62 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   } { 'for_body: { { temporary!(__tmp_16: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__new_77_struct_std_pair_const_struct_Pool_Key__enum_Pool_Mode_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).as_pointer() ) , ) }   , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
@@ -3934,12 +3938,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return parent ;
-} previous =   { __cpp2rust_tree_previous_54 ( (parent ).clone() , ) }   ;
+} previous =   { __cpp2rust_tree_previous_55 ( (parent ).clone() , ) }   ;
 } return if   { std_less_Pool_Key_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_Pool_Key_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_Pool_Key__Pool_Mode_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-  { __cpp2rust_tree_insert_58 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
+  { __cpp2rust_tree_insert_59 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -3992,9 +3996,9 @@ field!(field!(this , header_).cloned() , left) .write( field!(field!(this , head
 } field!(field!(this , header_).cloned() , right) .write( field!(field!(this , header_).cloned() , parent).cloned() ) ;
 'loop_: while ! ( ( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ).is_null() ) { field!(field!(this , header_).cloned() , right) .write( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ) ;
 } field!(this , size_) .write( field!(other, size_).read() ) ;
-} fn __new_77_struct_std___cpp2rust_mapped_struct_Pool_Key ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<Pool_Key >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); return   { __cpp2rust_new_node_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
-} fn __new_77_const_struct_std_pair_const_struct_Pool_Key__enum_Pool_Mode__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<Pool_Key>, Value<Pool_Mode>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_77_struct_std_pair_const_struct_Pool_Key__enum_Pool_Mode_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<Pool_Key>, Value<Pool_Mode>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_struct_std___cpp2rust_mapped_struct_Pool_Key ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<Pool_Key >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); return   { __cpp2rust_new_node_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
+} fn __new_77_const_struct_std_pair_const_struct_Pool_Key__enum_Pool_Mode__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<Pool_Key>, Value<Pool_Mode>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_struct_std_pair_const_struct_Pool_Key__enum_Pool_Mode_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<Pool_Key>, Value<Pool_Mode>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_11 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __lower_bound_81_struct_Pool_Key ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<Pool_Key >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
@@ -4012,12 +4016,12 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)
 } }
 impl CopyAssignable for std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , compare_) .write( field!(other, compare_).read() ) ;
-  { __cpp2rust_copy_allocator_43 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { __cpp2rust_copy_allocator_44 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ >, ) -> LvalueRef<std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
-if   { __cpp2rust_takes_memory_33 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_37 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+if   { __cpp2rust_takes_memory_34 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_38 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 } else {   { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
@@ -4305,7 +4309,7 @@ impl Pool {
                     ))
                 }));
             'loop_: while {
-                operator_ne_47(
+                operator_ne_48(
                     LvalueRef::bind(__begin1.as_pointer()),
                     LvalueRef::bind(__end1.as_pointer()),
                 )
@@ -4337,7 +4341,7 @@ impl Pool {
                 }),
             );
             'loop_: while {
-                operator_ne_59(
+                operator_ne_60(
                     LvalueRef::bind(__begin1.as_pointer()),
                     LvalueRef::bind(__end1.as_pointer()),
                 )
@@ -4368,20 +4372,20 @@ impl Pool {
                 std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::end_22 ( LvalueRef::bind(field_ptr!(field_ptr!(this , map_) , __base) ) , )
             }));
             'loop_: while {
-                operator_ne_60(
+                operator_ne_61(
                     LvalueRef::bind(__begin1.as_pointer()),
                     LvalueRef::bind(__end1.as_pointer()),
                 )
             } {
                 'for_body: {
-                    let __decomp_62 : Ptr< (Value<Pool_Key>, Value<Pool_Mode>) > = (  { std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_ :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) }   ).const_cast() ;
+                    let __decomp_63 : Ptr< (Value<Pool_Key>, Value<Pool_Mode>) > = (  { std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___true_ :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) }   ).const_cast() ;
                     let k: Ptr<Pool_Key> = {
-                        (*__decomp_62.upgrade().deref())
+                        (*__decomp_63.upgrade().deref())
                             .get_value::<0>()
                             .as_pointer()
                     };
                     let m: Ptr<Pool_Mode> = {
-                        (*__decomp_62.upgrade().deref())
+                        (*__decomp_63.upgrade().deref())
                             .get_value::<1>()
                             .as_pointer()
                     };
@@ -4404,7 +4408,7 @@ impl Pool {
                     ))
                 }));
             'loop_: while {
-                operator_ne_51(
+                operator_ne_52(
                     LvalueRef::bind(__begin1.as_pointer()),
                     LvalueRef::bind(__end1.as_pointer()),
                 )
@@ -4424,13 +4428,13 @@ impl Pool {
             }
         }
         {
-            let it : Value<std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____ > = Rc::new(RefCell::new(  { vector_crbegin_63 ( LvalueRef ::bind ( field_ptr!(this , vector_) ) , ) }   )) ;
+            let it : Value<std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____ > = Rc::new(RefCell::new(  { vector_crbegin_64 ( LvalueRef ::bind ( field_ptr!(this , vector_) ) , ) }   )) ;
             'loop_: while {
                 temporary!(__tmp_27: Value<std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(
                         __tmp_27 = Rc::new(RefCell::new({
-                            vector_crend_64(LvalueRef::bind(field_ptr!(this, vector_)))
+                            vector_crend_65(LvalueRef::bind(field_ptr!(this, vector_)))
                         }))
                     );
                     operator_ne_2(
@@ -4542,7 +4546,7 @@ fn main_0() -> i32 {
     };
     printf!(b"%d\n", { Pool::sum(LvalueRef::bind(p.as_pointer()),) });
     0
-}pub fn vector_crbegin_63 ( self_: LvalueRef<Const<CxxVector<Pool_Item> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____{
+}pub fn vector_crbegin_64 ( self_: LvalueRef<Const<CxxVector<Pool_Item> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____{
     let self_ = self_.const_cast();
     {
         temporary!(__tmp_28: Value<RandomAccessIterator<Pool_Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4552,7 +4556,7 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     };
-}pub fn vector_crend_64 ( self_: LvalueRef<Const<CxxVector<Pool_Item> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____{
+}pub fn vector_crend_65 ( self_: LvalueRef<Const<CxxVector<Pool_Item> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____{
     let self_ = self_.const_cast();
     {
         temporary!(__tmp_29: Value<RandomAccessIterator<Pool_Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4734,4 +4738,19 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_list_iterator_Pool_Item_
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_3.with(|_| ());
+}

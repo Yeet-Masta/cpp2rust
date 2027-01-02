@@ -134,7 +134,9 @@ private:
 class CatchVisitor : public clang::RecursiveASTVisitor<CatchVisitor> {
 public:
   bool TraverseDecl(clang::Decl *decl) {
-    return (decl && !clang::isa<clang::TranslationUnitDecl>(decl) &&
+    return (decl &&
+            !clang::isa<clang::TranslationUnitDecl, clang::LinkageSpecDecl>(
+                decl) &&
             (decl->getASTContext().getSourceManager().isInSystemHeader(
                  decl->getLocation()) ||
              IsInLibraryHeader(decl))) ||

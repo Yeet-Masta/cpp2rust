@@ -106,10 +106,16 @@ unsafe fn main_0() -> i32 {
     let mut r: *mut FnPtr<fn(i32) -> i32> = cref_2(LvalueRef::bind(&h));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
-            temporary!(__tmp_0 = 3);
-            reference_wrapper_operator_Call_3(LvalueRef::bind(&r), RvalueRef::bind(&mut __tmp_0))
-        })
+        libc::printf(
+            c"%d\n".as_ptr() as *const libc::c_char,
+            ({
+                temporary!(__tmp_0 = 3);
+                reference_wrapper_operator_Call_3(
+                    LvalueRef::bind(&r),
+                    RvalueRef::bind(&mut __tmp_0),
+                )
+            }) as i32,
+        )
     };
     let mut k: *mut i32 = cref_4(LvalueRef::bind(&n));
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *(k));

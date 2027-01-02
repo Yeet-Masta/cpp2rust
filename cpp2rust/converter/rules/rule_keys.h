@@ -49,8 +49,12 @@ std::optional<ExprKey> GetExprKey(clang::ASTContext &ctx,
 
 // The key of a use of a member that a library class inherits, by the class of
 // the object. The base that declares it may be internal to the library.
-std::optional<ExprKey> GetInheritedMemberKey(clang::ASTContext &ctx,
-                                             const clang::Expr *use);
+std::vector<ExprKey> GetInheritedMemberKeys(const clang::Expr *use);
+
+// The classes of the object that a member is called on, from that of the object
+// to the last one that it is converted to.
+std::vector<clang::CXXRecordDecl *>
+GetClassesOfObject(const clang::Expr *object);
 
 std::vector<ExprKey> GetExprKeys(clang::Sema &sema,
                                  const clang::NamedDecl *rule);

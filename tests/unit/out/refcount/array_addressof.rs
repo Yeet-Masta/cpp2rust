@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn begin_0(arr_: Ptr<i32>) -> Ptr<i32> {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn begin_1(arr_: Ptr<i32>) -> Ptr<i32> {
     return (arr_).clone();
 }
 impl V_intarr3arr_ {
@@ -27,14 +31,14 @@ pub struct V_intarr3arr_ {
 impl V_intarr3arr_ {
     pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return { begin_0(field!(this, r).cloned().decay()) };
+        return { begin_1(field!(this, r).cloned().decay()) };
     }
     pub fn base(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
         return field!(this, r).cloned().decay();
     }
 }
-pub fn test_aa_1() {
+pub fn test_aa_2() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<Box<[i32]>> = a.as_pointer();
     index!(p, 1).write(7);
@@ -54,8 +58,23 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_aa_1()
+        test_aa_2()
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

@@ -6,22 +6,26 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn identity_0(mut x: i32) -> i32 {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn identity_1(mut x: i32) -> i32 {
     return x;
 }
-pub fn swap_by_ptr_1(mut a: Ptr<i32>, mut b: Ptr<i32>) {
+pub fn swap_by_ptr_2(mut a: Ptr<i32>, mut b: Ptr<i32>) {
     let mut tmp: i32 = a.read();
     a.write(b.read());
     b.write(tmp);
 }
-pub fn swap_by_ref_2(a: LvalueRef<i32>, b: LvalueRef<i32>) {
+pub fn swap_by_ref_3(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     let mut tmp: i32 = a.read();
     a.write(b.read());
     b.write(tmp);
 }
-pub fn swap_scalars_3() {
+pub fn swap_scalars_4() {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
     swap(&mut (*a.borrow_mut()), &mut (*b.borrow_mut()));
@@ -73,23 +77,38 @@ fn main_0() -> i32 {
     let mut local: i32 = 0;
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
-    let c: Value<i32> = Rc::new(RefCell::new({ identity_0(local) }));
+    let c: Value<i32> = Rc::new(RefCell::new({ identity_1(local) }));
     let mut p: Ptr<i32> = a.as_pointer();
     p = b.as_pointer();
     p = a.as_pointer();
     {
-        swap_by_ptr_1((p).clone(), b.as_pointer())
+        swap_by_ptr_2((p).clone(), b.as_pointer())
     };
     {
-        swap_by_ref_2(
+        swap_by_ref_3(
             LvalueRef::bind(a.as_pointer()),
             LvalueRef::bind(c.as_pointer()),
         )
     };
     assert!({ (*c.borrow()) == 2 });
     {
-        swap_scalars_3()
+        swap_scalars_4()
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

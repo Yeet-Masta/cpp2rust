@@ -1338,7 +1338,7 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
             return reference_wrapper_operator_Call_4(
                 LvalueRef::bind(&(*this).f_),
                 RvalueRef::bind(&mut args),
-            );
+            ) as i32;
         }
         panic!("ub: non-void function does not return a value")
     }

@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -165,7 +167,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int_
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__ { }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____true__ { type DifferenceType = isize ; type ValueType = std_unique_ptr_int__std_default_delete_int__ ; type Pointer = *const std_unique_ptr_int__std_default_delete_int__ ; type Reference = LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__ >>; type IteratorCategory = BidirectionalIteratorTag ; }
-pub unsafe fn operator_ne_0(
+pub unsafe fn operator_ne_1(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_list_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_list_iterator_int__false__>>,
 ) -> bool {
@@ -185,7 +187,7 @@ pub unsafe fn operator_ne_0(
                     LvalueRef::bind(&raw const (*b)),
                 )
             );
-            operator_ne_1(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
+            operator_ne_2(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
         }
     };
 }
@@ -277,7 +279,7 @@ impl std_less_std_basic_string_char__ {
 pub struct std_allocator_arg_t {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_new_node_2(
+pub unsafe fn __cpp2rust_new_node_3(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> *mut std___cpp2rust_list_node_int_ {
@@ -293,7 +295,7 @@ pub unsafe fn __cpp2rust_new_node_2(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_3(
+pub unsafe fn __cpp2rust_new_node_4(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: RvalueRef<i32>,
 ) -> *mut std___cpp2rust_list_node_int_ {
@@ -309,7 +311,7 @@ pub unsafe fn __cpp2rust_new_node_3(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_4(
+pub unsafe fn __cpp2rust_new_node_5(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
 ) -> *mut std___cpp2rust_list_node_int_ {
     let allocator = allocator.as_ptr() as *const CxxAllocator<i32>;
@@ -323,7 +325,7 @@ pub unsafe fn __cpp2rust_new_node_4(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_5(
+pub unsafe fn __cpp2rust_new_node_6(
     allocator: LvalueRef<Const<CxxAllocator<T>>>,
     args: RvalueRef<i32>,
 ) -> *mut std___cpp2rust_list_node_T_ {
@@ -339,7 +341,7 @@ pub unsafe fn __cpp2rust_new_node_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_6(
+pub unsafe fn __cpp2rust_new_node_7(
     allocator: LvalueRef<Const<CxxAllocator<T>>>,
     args: RvalueRef<T>,
 ) -> *mut std___cpp2rust_list_node_T_ {
@@ -355,7 +357,7 @@ pub unsafe fn __cpp2rust_new_node_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_7(
+pub unsafe fn __cpp2rust_new_node_8(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     args: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> *mut std___cpp2rust_list_node_std_basic_string_char__ {
@@ -375,7 +377,7 @@ pub unsafe fn __cpp2rust_new_node_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_new_node_8(
+pub unsafe fn __cpp2rust_new_node_9(
     allocator: LvalueRef<Const<CxxAllocator<std_unique_ptr_int__std_default_delete_int__>>>,
     args: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) -> *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ {
@@ -394,7 +396,7 @@ pub unsafe fn __cpp2rust_new_node_8(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_delete_9(
+pub unsafe fn __cpp2rust_delete_10(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     mut object: *mut std___cpp2rust_list_node_int_,
 ) {
@@ -408,7 +410,7 @@ pub unsafe fn __cpp2rust_delete_9(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_10(
+pub unsafe fn __cpp2rust_delete_11(
     allocator: LvalueRef<Const<CxxAllocator<T>>>,
     mut object: *mut std___cpp2rust_list_node_T_,
 ) {
@@ -423,7 +425,7 @@ pub unsafe fn __cpp2rust_delete_10(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_11(
+pub unsafe fn __cpp2rust_delete_12(
     allocator: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
     mut object: *mut std___cpp2rust_list_node_std_basic_string_char__,
 ) {
@@ -438,7 +440,7 @@ pub unsafe fn __cpp2rust_delete_11(
         };
     }
 }
-pub unsafe fn __cpp2rust_delete_12(
+pub unsafe fn __cpp2rust_delete_13(
     allocator: LvalueRef<Const<CxxAllocator<std_unique_ptr_int__std_default_delete_int__>>>,
     mut object: *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___,
 ) {
@@ -454,7 +456,7 @@ pub unsafe fn __cpp2rust_delete_12(
         };
     }
 }
-pub unsafe fn __cpp2rust_copied_13(
+pub unsafe fn __cpp2rust_copied_14(
     __return: *mut CxxAllocator<i32>,
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
 ) {
@@ -465,7 +467,7 @@ pub unsafe fn __cpp2rust_copied_13(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_same_allocator_14(
+pub unsafe fn __cpp2rust_same_allocator_15(
     a: LvalueRef<Const<CxxAllocator<i32>>>,
     b: LvalueRef<Const<CxxAllocator<i32>>>,
 ) -> bool {
@@ -476,7 +478,7 @@ pub unsafe fn __cpp2rust_same_allocator_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_takes_memory_15(
+pub unsafe fn __cpp2rust_takes_memory_16(
     a: LvalueRef<Const<CxxAllocator<i32>>>,
     b: LvalueRef<Const<CxxAllocator<i32>>>,
 ) -> bool {
@@ -487,7 +489,7 @@ pub unsafe fn __cpp2rust_takes_memory_15(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_move_allocator_16(
+pub unsafe fn __cpp2rust_move_allocator_17(
     allocator: LvalueRef<CxxAllocator<i32>>,
     other: LvalueRef<CxxAllocator<i32>>,
 ) {
@@ -495,7 +497,7 @@ pub unsafe fn __cpp2rust_move_allocator_16(
     let other = other.as_ptr() as *mut CxxAllocator<i32>;
     {}
 }
-pub unsafe fn __cpp2rust_equal_17(
+pub unsafe fn __cpp2rust_equal_18(
     a: LvalueRef<Const<std_list_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_list_int__std_allocator_int__>>,
 ) -> bool {
@@ -514,14 +516,14 @@ pub unsafe fn __cpp2rust_equal_17(
                 __tmp_2 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*a)),)
             );
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_2))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_2))
         }) && ({
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &j;
             temporary!(
                 __tmp_3 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*b)),)
             );
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_3))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_3))
         })
     } {
         if !((*((std___cpp2rust_list_iterator_int__true_::operator_deref(LvalueRef::bind(
@@ -547,18 +549,18 @@ pub unsafe fn __cpp2rust_equal_17(
                 __tmp_4 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*a)),)
             );
-            operator_eq_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_4))
+            operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_4))
         }) && ({
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &j;
             temporary!(
                 __tmp_5 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*b)),)
             );
-            operator_eq_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_5))
+            operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_5))
         })
     };
 }
-pub unsafe fn __cpp2rust_less_20(
+pub unsafe fn __cpp2rust_less_21(
     a: LvalueRef<Const<std_list_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_list_int__std_allocator_int__>>,
 ) -> bool {
@@ -577,14 +579,14 @@ pub unsafe fn __cpp2rust_less_20(
                 __tmp_6 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*a)),)
             );
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_6))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_6))
         }) && ({
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &j;
             temporary!(
                 __tmp_7 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*b)),)
             );
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_7))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_7))
         })
     } {
         if (*((std___cpp2rust_list_iterator_int__true_::operator_deref(LvalueRef::bind(
@@ -621,14 +623,14 @@ pub unsafe fn __cpp2rust_less_20(
                 __tmp_8 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*a)),)
             );
-            operator_eq_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_8))
+            operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_8))
         }) && ({
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &j;
             temporary!(
                 __tmp_9 =
                     std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*b)),)
             );
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_9))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_9))
         })
     };
 }
@@ -1039,7 +1041,7 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub unsafe fn operator_eq_19(
+pub unsafe fn operator_eq_20(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_int__true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_int__true_>>,
 ) -> bool {
@@ -1047,7 +1049,7 @@ pub unsafe fn operator_eq_19(
     let b = b.as_ptr() as *const std___cpp2rust_list_iterator_int__true_;
     return ((*a).__link_) == ((*b).__link_);
 }
-pub unsafe fn operator_eq_22(
+pub unsafe fn operator_eq_23(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___true_>>,
 ) -> bool {
@@ -1055,7 +1057,7 @@ pub unsafe fn operator_eq_22(
     let b = b.as_ptr() as *const std___cpp2rust_list_iterator_std_basic_string_char___true_;
     return ((*a).__link_) == ((*b).__link_);
 }
-pub unsafe fn operator_eq_23(
+pub unsafe fn operator_eq_24(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
 ) -> bool {
@@ -1063,7 +1065,7 @@ pub unsafe fn operator_eq_23(
     let b = b.as_ptr() as *const std___cpp2rust_list_iterator_int__false_;
     return ((*a).__link_) == ((*b).__link_);
 }
-pub unsafe fn operator_ne_1(
+pub unsafe fn operator_ne_2(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
 ) -> bool {
@@ -1071,7 +1073,7 @@ pub unsafe fn operator_ne_1(
     let b = b.as_ptr() as *const std___cpp2rust_list_iterator_int__false_;
     return ((*a).__link_) != ((*b).__link_);
 }
-pub unsafe fn operator_ne_24(
+pub unsafe fn operator_ne_25(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___false_>>,
 ) -> bool {
@@ -1079,7 +1081,7 @@ pub unsafe fn operator_ne_24(
     let b = b.as_ptr() as *const std___cpp2rust_list_iterator_std_basic_string_char___false_;
     return ((*a).__link_) != ((*b).__link_);
 }
-pub unsafe fn operator_ne_18(
+pub unsafe fn operator_ne_19(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_int__true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_int__true_>>,
 ) -> bool {
@@ -1087,7 +1089,7 @@ pub unsafe fn operator_ne_18(
     let b = b.as_ptr() as *const std___cpp2rust_list_iterator_int__true_;
     return ((*a).__link_) != ((*b).__link_);
 }
-pub unsafe fn operator_ne_25(
+pub unsafe fn operator_ne_26(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_std_basic_string_char___true_>>,
 ) -> bool {
@@ -1202,7 +1204,7 @@ impl std_list_int__std_allocator_int__ {
             <std___cpp2rust_list_link>::default(),
         )) as *mut std___cpp2rust_list_link);
         (&raw mut (*this).size_).write(0_usize);
-        __cpp2rust_copied_13(
+        __cpp2rust_copied_14(
             &raw mut (*this).allocator_,
             LvalueRef::bind(&(*other).allocator_),
         );
@@ -1487,7 +1489,7 @@ impl std_list_int__std_allocator_int__ {
         let this = this.as_ptr() as *mut std_list_int__std_allocator_int__;
         'loop_: while {
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &first;
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&last))
         } {
             {
                 temporary!(__tmp_14: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
@@ -1619,13 +1621,13 @@ impl std_list_int__std_allocator_int__ {
         let other = other.as_ptr() as *mut std_list_int__std_allocator_int__;
         if {
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &position;
-            operator_eq_19(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&last))
         } {
             return;
         }
         'loop_: while {
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &first;
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&last))
         } {
             let mut link: *mut std___cpp2rust_list_link = first.__link_;
             std___cpp2rust_list_iterator_int__true_::operator_inc_6(LvalueRef::bind(
@@ -1660,7 +1662,7 @@ impl std_list_int__std_allocator_int__ {
                 temporary!(
                     __tmp_17 = std_list_int__std_allocator_int__::end_22(LvalueRef::bind(this),)
                 );
-                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_17))
+                operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_17))
             }
         } {
             let mut current: std___cpp2rust_list_iterator_int__false_ = position;
@@ -1740,7 +1742,7 @@ impl std_list_int__std_allocator_int__ {
     }
     unsafe fn __delete(this: LvalueRef<Self>, mut node: *mut std___cpp2rust_list_node_int_) {
         let this = this.as_ptr() as *mut std_list_int__std_allocator_int__;
-        __cpp2rust_delete_9(LvalueRef::bind(&(*this).allocator_), node);
+        __cpp2rust_delete_10(LvalueRef::bind(&(*this).allocator_), node);
     }
     unsafe fn __take(this: LvalueRef<Self>, other: LvalueRef<std_list_int__std_allocator_int__>) {
         let this = this.as_ptr() as *mut std_list_int__std_allocator_int__;
@@ -1748,7 +1750,7 @@ impl std_list_int__std_allocator_int__ {
         if {
             let _a: *const CxxAllocator<i32> = &(*this).allocator_;
             let _b: *const CxxAllocator<i32> = &(*other).allocator_;
-            __cpp2rust_same_allocator_14(LvalueRef::bind(_a), LvalueRef::bind(_b))
+            __cpp2rust_same_allocator_15(LvalueRef::bind(_a), LvalueRef::bind(_b))
         } {
             swap(
                 (&mut (*this).end_).bind_lvalue(),
@@ -1772,7 +1774,7 @@ impl std_list_int__std_allocator_int__ {
                             &raw mut (*other)
                         ),)
                     );
-                    operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_19))
+                    operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_19))
                 }
             } {
                 'for_body: {
@@ -1842,7 +1844,7 @@ impl std_list_int__std_allocator_int__ {
                 temporary!(
                     __tmp_20 = std_list_int__std_allocator_int__::end_22(LvalueRef::bind(this),)
                 );
-                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_20))
+                operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_20))
             }) && ((first) != (last))
         } {
             (*((std___cpp2rust_list_iterator_int__false_::operator_deref(LvalueRef::bind(
@@ -1975,7 +1977,7 @@ impl std_list_int__std_allocator_int__ {
         let mut before: *mut std___cpp2rust_list_link = (*position.__link_).previous;
         'loop_: while {
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &first;
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&last))
         } {
             {
                 let __object = this;
@@ -2032,7 +2034,7 @@ impl std_list_int__std_allocator_int__ {
                         __tmp_23 =
                             std_list_int__std_allocator_int__::end_22(LvalueRef::bind(this),)
                     );
-                    operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_23))
+                    operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_23))
                 }
             } {
                 let mut current: std___cpp2rust_list_iterator_int__false_ = position;
@@ -2121,7 +2123,7 @@ impl std_list_int__std_allocator_int__ {
                 temporary!(
                     __tmp_25 = std_list_int__std_allocator_int__::end_22(LvalueRef::bind(this),)
                 );
-                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_25))
+                operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_25))
             }) && (!(std_list_int__std_allocator_int__::empty(LvalueRef::bind(
                 &raw const (*other),
             ))))
@@ -2224,7 +2226,7 @@ impl std_list_int__std_allocator_int__ {
                 temporary!(
                     __tmp_28 = std_list_int__std_allocator_int__::end_22(LvalueRef::bind(this),)
                 );
-                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_28))
+                operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_28))
             }) && (!(std_list_int__std_allocator_int__::empty(LvalueRef::bind(
                 &raw const (*other),
             ))))
@@ -2327,7 +2329,7 @@ impl std_list_int__std_allocator_int__ {
                 temporary!(
                     __tmp_31 = std_list_int__std_allocator_int__::end_22(LvalueRef::bind(this),)
                 );
-                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_31))
+                operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_31))
             }) && (!(std_list_int__std_allocator_int__::empty(LvalueRef::bind(
                 &raw const (*other),
             ))))
@@ -2477,7 +2479,7 @@ impl std_list_int__std_allocator_int__ {
                 )
             }
         };
-        let mut rest: Rest_26 = Rest_26 {
+        let mut rest: Rest_27 = Rest_27 {
             self_: &mut (*this),
             half: &mut half,
         };
@@ -2566,7 +2568,7 @@ impl std_list_int__std_allocator_int__ {
                 )
             }
         };
-        let mut rest: Rest_27 = Rest_27 {
+        let mut rest: Rest_28 = Rest_28 {
             self_: &mut (*this),
             half: &mut half,
         };
@@ -2591,7 +2593,7 @@ impl std_list_int__std_allocator_int__ {
     ) -> *mut std___cpp2rust_list_node_int_ {
         let this = this.as_ptr() as *mut std_list_int__std_allocator_int__;
         let args = args.as_ptr() as *const i32;
-        return __cpp2rust_new_node_2(LvalueRef::bind(&(*this).allocator_), LvalueRef::bind(args));
+        return __cpp2rust_new_node_3(LvalueRef::bind(&(*this).allocator_), LvalueRef::bind(args));
     }
     unsafe fn __new_75_int(
         this: LvalueRef<Self>,
@@ -2599,11 +2601,11 @@ impl std_list_int__std_allocator_int__ {
     ) -> *mut std___cpp2rust_list_node_int_ {
         let this = this.as_ptr() as *mut std_list_int__std_allocator_int__;
         let args = args.as_ptr() as *mut i32;
-        return __cpp2rust_new_node_3(LvalueRef::bind(&(*this).allocator_), RvalueRef::bind(args));
+        return __cpp2rust_new_node_4(LvalueRef::bind(&(*this).allocator_), RvalueRef::bind(args));
     }
     unsafe fn __new_75(this: LvalueRef<Self>) -> *mut std___cpp2rust_list_node_int_ {
         let this = this.as_ptr() as *mut std_list_int__std_allocator_int__;
-        return __cpp2rust_new_node_4(LvalueRef::bind(&(*this).allocator_));
+        return __cpp2rust_new_node_5(LvalueRef::bind(&(*this).allocator_));
     }
 }
 impl Destructible for std_list_int__std_allocator_int__ {
@@ -2631,12 +2633,12 @@ impl MoveAssignable for std_list_int__std_allocator_int__ {
             if {
                 let _a: *const CxxAllocator<i32> = &(*this).allocator_;
                 let _b: *const CxxAllocator<i32> = &(*other).allocator_;
-                __cpp2rust_takes_memory_15(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                __cpp2rust_takes_memory_16(LvalueRef::bind(_a), LvalueRef::bind(_b))
             } {
                 {
                     let _allocator: *mut CxxAllocator<i32> = &mut (*this).allocator_;
                     let _other: *mut CxxAllocator<i32> = &mut (*other).allocator_;
-                    __cpp2rust_move_allocator_16(
+                    __cpp2rust_move_allocator_17(
                         LvalueRef::bind(_allocator),
                         LvalueRef::bind(_other),
                     )
@@ -2749,7 +2751,7 @@ impl std_list_T__std_allocator_T__ {
     }
     unsafe fn __delete(this: LvalueRef<Self>, mut node: *mut std___cpp2rust_list_node_T_) {
         let this = this.as_ptr() as *mut std_list_T__std_allocator_T__;
-        __cpp2rust_delete_10(LvalueRef::bind(&(*this).allocator_), node);
+        __cpp2rust_delete_11(LvalueRef::bind(&(*this).allocator_), node);
     }
     unsafe fn __reset(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_list_T__std_allocator_T__;
@@ -2811,7 +2813,7 @@ impl std_list_T__std_allocator_T__ {
     ) -> *mut std___cpp2rust_list_node_T_ {
         let this = this.as_ptr() as *mut std_list_T__std_allocator_T__;
         let args = args.as_ptr() as *mut i32;
-        return __cpp2rust_new_node_5(LvalueRef::bind(&(*this).allocator_), RvalueRef::bind(args));
+        return __cpp2rust_new_node_6(LvalueRef::bind(&(*this).allocator_), RvalueRef::bind(args));
     }
     unsafe fn __new_75_struct_T(
         this: LvalueRef<Self>,
@@ -2819,7 +2821,7 @@ impl std_list_T__std_allocator_T__ {
     ) -> *mut std___cpp2rust_list_node_T_ {
         let this = this.as_ptr() as *mut std_list_T__std_allocator_T__;
         let args = args.as_ptr() as *mut T;
-        return __cpp2rust_new_node_6(LvalueRef::bind(&(*this).allocator_), RvalueRef::bind(args));
+        return __cpp2rust_new_node_7(LvalueRef::bind(&(*this).allocator_), RvalueRef::bind(args));
     }
 }
 impl Destructible for std_list_T__std_allocator_T__ {
@@ -3028,13 +3030,13 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
             as *mut std_list_std_basic_string_char___std_allocator_std_basic_string_char___;
         if {
             let _a: *const std___cpp2rust_list_iterator_std_basic_string_char___true_ = &position;
-            operator_eq_22(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_eq_23(LvalueRef::bind(_a), LvalueRef::bind(&last))
         } {
             return;
         }
         'loop_: while {
             let _a: *const std___cpp2rust_list_iterator_std_basic_string_char___true_ = &first;
-            operator_ne_25(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_ne_26(LvalueRef::bind(_a), LvalueRef::bind(&last))
         } {
             let mut link: *mut std___cpp2rust_list_link = first.__link_;
             std___cpp2rust_list_iterator_std_basic_string_char___true_::operator_inc_6(
@@ -3054,7 +3056,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
     ) {
         let this = this.as_ptr()
             as *mut std_list_std_basic_string_char___std_allocator_std_basic_string_char___;
-        __cpp2rust_delete_11(LvalueRef::bind(&(*this).allocator_), node);
+        __cpp2rust_delete_12(LvalueRef::bind(&(*this).allocator_), node);
     }
     unsafe fn __reset(this: LvalueRef<Self>) {
         let this = this.as_ptr()
@@ -3149,7 +3151,7 @@ impl std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
             );
         'loop_: while {
             temporary!(__tmp_43: std___cpp2rust_list_iterator_std_basic_string_char___false_ = ZeroInitialization::zero_init());
-            (   { let _a: *const std___cpp2rust_list_iterator_std_basic_string_char___false_  = & position ; temporary!(__tmp_43 = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(this ) , ) ); operator_ne_24 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_43 ) , ) }   ) && ( ! ( std_list_std_basic_string_char___std_allocator_std_basic_string_char___::empty ( LvalueRef::bind(&raw const ( * other ) ) , ) ) )
+            (   { let _a: *const std___cpp2rust_list_iterator_std_basic_string_char___false_  = & position ; temporary!(__tmp_43 = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(this ) , ) ); operator_ne_25 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_43 ) , ) }   ) && ( ! ( std_list_std_basic_string_char___std_allocator_std_basic_string_char___::empty ( LvalueRef::bind(&raw const ( * other ) ) , ) ) )
         } {
             if std_less_std_basic_string_char__ :: operator_call ( LvalueRef::bind(&raw const compare ) , LvalueRef ::bind (  (std_list_std_basic_string_char___std_allocator_std_basic_string_char___::front_36 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , LvalueRef ::bind ( & ( * ((std___cpp2rust_list_iterator_std_basic_string_char___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ) , ) { { temporary!(__tmp_44: std___cpp2rust_list_iterator_std_basic_string_char___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _other: *mut std_list_std_basic_string_char___std_allocator_std_basic_string_char___  = other ; let _element: std___cpp2rust_list_iterator_std_basic_string_char___true_  = { let mut __v: std___cpp2rust_list_iterator_std_basic_string_char___true_  = ZeroInitialization::zero_init(); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_44 = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_19 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ) )) ;
 __v } ; std_list_std_basic_string_char___std_allocator_std_basic_string_char___::splice_60 ( LvalueRef::bind(__object) , { let mut __v: std___cpp2rust_list_iterator_std_basic_string_char___true_  = ZeroInitialization::zero_init(); std___cpp2rust_list_iterator_std_basic_string_char___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(& position )) ;
@@ -3240,7 +3242,7 @@ __v } , LvalueRef ::bind ( _other ) , _element , ) }   } ;
                 )
             }
         };
-        let mut rest: Rest_28 = Rest_28 {
+        let mut rest: Rest_29 = Rest_29 {
             self_: &mut (*this),
             half: &mut half,
         };
@@ -3256,7 +3258,7 @@ __v } , LvalueRef ::bind ( _other ) , _element , ) }   } ;
         let this = this.as_ptr()
             as *mut std_list_std_basic_string_char___std_allocator_std_basic_string_char___;
         let args = args.as_ptr() as *const Vec<libc::c_char>;
-        return __cpp2rust_new_node_7(LvalueRef::bind(&(*this).allocator_), LvalueRef::bind(args));
+        return __cpp2rust_new_node_8(LvalueRef::bind(&(*this).allocator_), LvalueRef::bind(args));
     }
 }
 impl Destructible for std_list_std_basic_string_char___std_allocator_std_basic_string_char___ {
@@ -3297,7 +3299,7 @@ impl std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_un
 std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::__delete ( LvalueRef::bind(this ) ,  derived_ptr!(link , std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___, __base) as *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___   , ) ;
 link = next ;
 } std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::__reset ( LvalueRef::bind(this ) , ) ;
-} unsafe fn __delete ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ , ) { let this =  this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; __cpp2rust_delete_12 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
+} unsafe fn __delete ( this: LvalueRef<Self> , mut node : *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ , ) { let this =  this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; __cpp2rust_delete_13 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , node , ) ;
 } unsafe fn __reset ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; ( * ( * this ) . end_ ) . next = ( * this ) . end_ ;
 ( * ( * this ) . end_ ) . previous = ( * this ) . end_ ;
 ( * this ) . size_ = 0_usize ;
@@ -3308,14 +3310,14 @@ link = next ;
 ( * this ) . size_ .prefix_inc() ;
 return { let mut __v: std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false_  = ZeroInitialization::zero_init(); std___cpp2rust_list_iterator_std_unique_ptr_int__std_default_delete_int____false_::constructor_2(&raw mut __v, link ) ;
 __v } ;
-} unsafe fn __new_75_class_std_unique_ptr_int_ ( this: LvalueRef<Self> , args: RvalueRef<std_unique_ptr_int__std_default_delete_int__ >, ) -> *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ { let this =  this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; let args =  args.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__  ; return __cpp2rust_new_node_8 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
+} unsafe fn __new_75_class_std_unique_ptr_int_ ( this: LvalueRef<Self> , args: RvalueRef<std_unique_ptr_int__std_default_delete_int__ >, ) -> *mut std___cpp2rust_list_node_std_unique_ptr_int__std_default_delete_int___ { let this =  this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; let args =  args.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__  ; return __cpp2rust_new_node_9 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
 } }
 impl Destructible for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::clear ( LvalueRef::bind(this ) , ) ;
 { let __p = ( * this ) . end_ ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(__p)) } } ;
 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
 } }
-pub unsafe fn operator_eq_29(
+pub unsafe fn operator_eq_30(
     a: LvalueRef<Const<std_list_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_list_int__std_allocator_int__>>,
 ) -> bool {
@@ -3323,15 +3325,15 @@ pub unsafe fn operator_eq_29(
     let b = b.as_ptr() as *const std_list_int__std_allocator_int__;
     return ((std_list_int__std_allocator_int__::size(LvalueRef::bind(&raw const (*a))))
         == (std_list_int__std_allocator_int__::size(LvalueRef::bind(&raw const (*b)))))
-        && (__cpp2rust_equal_17(LvalueRef::bind(a), LvalueRef::bind(b)));
+        && (__cpp2rust_equal_18(LvalueRef::bind(a), LvalueRef::bind(b)));
 }
-pub unsafe fn operator_lt_30(
+pub unsafe fn operator_lt_31(
     a: LvalueRef<Const<std_list_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_list_int__std_allocator_int__>>,
 ) -> bool {
     let a = a.as_ptr() as *const std_list_int__std_allocator_int__;
     let b = b.as_ptr() as *const std_list_int__std_allocator_int__;
-    return __cpp2rust_less_20(LvalueRef::bind(a), LvalueRef::bind(b));
+    return __cpp2rust_less_21(LvalueRef::bind(a), LvalueRef::bind(b));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -3340,13 +3342,13 @@ pub unsafe fn operator_lt_30(
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
 )]
-pub struct Rest_26 {
+pub struct Rest_27 {
     pub self_: *mut std_list_int__std_allocator_int__,
     pub half: *mut std_list_int__std_allocator_int__,
 }
-impl Destructible for Rest_26 {
+impl Destructible for Rest_27 {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut Rest_26;
+        let this = this.as_ptr() as *mut Rest_27;
         {
             temporary!(__tmp_36: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
             {
@@ -3381,13 +3383,13 @@ impl Destructible for Rest_26 {
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
 )]
-pub struct Rest_27 {
+pub struct Rest_28 {
     pub self_: *mut std_list_int__std_allocator_int__,
     pub half: *mut std_list_int__std_allocator_int__,
 }
-impl Destructible for Rest_27 {
+impl Destructible for Rest_28 {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut Rest_27;
+        let this = this.as_ptr() as *mut Rest_28;
         {
             temporary!(__tmp_39: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
             {
@@ -3422,13 +3424,13 @@ impl Destructible for Rest_27 {
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
 )]
-pub struct Rest_28 {
+pub struct Rest_29 {
     pub self_: *mut std_list_std_basic_string_char___std_allocator_std_basic_string_char___,
     pub half: *mut std_list_std_basic_string_char___std_allocator_std_basic_string_char___,
 }
-impl Destructible for Rest_28 {
+impl Destructible for Rest_29 {
     unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_ptr() as *mut Rest_28;
+        let this = this.as_ptr() as *mut Rest_29;
         {
             temporary!(__tmp_48: std___cpp2rust_list_iterator_std_basic_string_char___false_ = ZeroInitialization::zero_init());
             {
@@ -3602,7 +3604,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_31(
+pub unsafe fn make_unique_32(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -3613,7 +3615,7 @@ pub unsafe fn make_unique_31(
     );
     return;
 }
-pub unsafe fn pr_32(l: LvalueRef<Const<std_list_int__std_allocator_int__>>) {
+pub unsafe fn pr_33(l: LvalueRef<Const<std_list_int__std_allocator_int__>>) {
     let l = l.as_ptr() as *const std_list_int__std_allocator_int__;
     {
         let mut __begin0: std___cpp2rust_list_iterator_int__true_ =
@@ -3622,7 +3624,7 @@ pub unsafe fn pr_32(l: LvalueRef<Const<std_list_int__std_allocator_int__>>) {
             std_list_int__std_allocator_int__::end_23(LvalueRef::bind(&raw const (*l)));
         'loop_: while {
             let _a: *const std___cpp2rust_list_iterator_int__true_ = &__begin0;
-            operator_ne_18(LvalueRef::bind(_a), LvalueRef::bind(&__end0))
+            operator_ne_19(LvalueRef::bind(_a), LvalueRef::bind(&__end0))
         } {
             'for_body: {
                 let x: *const i32 = &(*((std___cpp2rust_list_iterator_int__true_::operator_deref(
@@ -3711,11 +3713,11 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    pr_32(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&l));
     std_list_int__std_allocator_int__::sort(LvalueRef::bind(&raw mut l));
-    pr_32(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&l));
     std_list_int__std_allocator_int__::reverse(LvalueRef::bind(&raw mut l));
-    pr_32(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&l));
     {
         temporary!(__tmp_54: i32 = ZeroInitialization::zero_init());
         {
@@ -3726,7 +3728,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    pr_32(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&l));
     object!(it, std___cpp2rust_list_iterator_int__false_, |it| {
         temporary!(__tmp_56: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_57: std___cpp2rust_list_iterator_int__false_ = ZeroInitialization::zero_init());
@@ -3796,7 +3798,7 @@ unsafe fn main_0() -> i32 {
         *((std___cpp2rust_list_iterator_int__false_::operator_deref(LvalueRef::bind(&raw const it)))
             .as_ptr() as *mut i32),
     );
-    pr_32(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&l));
     object!(m, std_list_int__std_allocator_int__, |m| {
         temporary!(__tmp_60: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_61: CxxAllocator<i32> = ZeroInitialization::zero_init());
@@ -3817,7 +3819,7 @@ unsafe fn main_0() -> i32 {
                 std___cpp2rust_list_iterator_int__true_::constructor_3_1(
                     &raw mut __v,
                     LvalueRef::bind(temporary!(
-                        __tmp_62 = next_33(
+                        __tmp_62 = next_34(
                             std_list_int__std_allocator_int__::begin_19(LvalueRef::bind(
                                 &raw mut l
                             ),),
@@ -3834,10 +3836,10 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    pr_32(LvalueRef::bind(&l));
-    pr_32(LvalueRef::bind(&m));
+    pr_33(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&m));
     std_list_int__std_allocator_int__::unique(LvalueRef::bind(&raw mut l));
-    pr_32(LvalueRef::bind(&l));
+    pr_33(LvalueRef::bind(&l));
     {
         temporary!(__tmp_64: [ i32 ; 2] = ZeroInitialization::zero_init());
         temporary!(__tmp_63: CxxInitializerList<i32> = ZeroInitialization::zero_init());
@@ -3864,7 +3866,7 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&mut l),
         <std_greater_int_>::default(),
     );
-    pr_32(LvalueRef::bind(&m));
+    pr_33(LvalueRef::bind(&m));
     object!(
         n,
         std_list_int__std_allocator_int__::constructor_7(LvalueRef::bind(&m))
@@ -3874,11 +3876,11 @@ unsafe fn main_0() -> i32 {
         c"%d%d %d %d\n".as_ptr() as *const libc::c_char,
         ({
             let _a: *const std_list_int__std_allocator_int__ = &n;
-            operator_eq_29(LvalueRef::bind(_a), LvalueRef::bind(&m))
+            operator_eq_30(LvalueRef::bind(_a), LvalueRef::bind(&m))
         }) as i32,
         ({
             let _a: *const std_list_int__std_allocator_int__ = &n;
-            operator_lt_30(LvalueRef::bind(_a), LvalueRef::bind(&m))
+            operator_lt_31(LvalueRef::bind(_a), LvalueRef::bind(&m))
         }) as i32,
         *((std_list_int__std_allocator_int__::front_36(LvalueRef::bind(&raw mut n))).as_ptr()
             as *mut i32),
@@ -3896,7 +3898,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_65 =
                         std_list_int__std_allocator_int__::rend_28(LvalueRef::bind(&raw mut m),)
                 );
-                operator_ne_0(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_65))
+                operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_65))
             }
         } {
             'for_body: {
@@ -3992,7 +3994,7 @@ unsafe fn main_0() -> i32 {
             );
         'loop_: while {
             let _a: *const std___cpp2rust_list_iterator_std_basic_string_char___false_ = &__begin1;
-            operator_ne_24(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
+            operator_ne_25(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
         } {
             'for_body: {
                 let x : *mut Vec<libc::c_char> = & mut ( * ((std___cpp2rust_list_iterator_std_basic_string_char___false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut Vec<libc::c_char> ) ) ;
@@ -4011,18 +4013,18 @@ unsafe fn main_0() -> i32 {
             let __object = &raw mut u;
             temporary!(__tmp_72, {
                 temporary!(__tmp_73 = 5);
-                make_unique_31(&raw mut __tmp_72, RvalueRef::bind(&mut __tmp_73))
+                make_unique_32(&raw mut __tmp_72, RvalueRef::bind(&mut __tmp_73))
             });
             std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::push_back_45 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_72 ) , )
         }
     };
-    libc:: printf ( c"%d %d\n" .as_ptr() as *const libc::c_char ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * ((std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::back_38 ( LvalueRef::bind(&raw mut u ) , ) ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) ) ) , ) ).as_ptr() as *mut i32 )     ,     ( { let _first: std___cpp2rust_list_iterator_std_basic_string_char___false_  = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_19 ( LvalueRef::bind(&raw mut s ) , ) ; let _last: std___cpp2rust_list_iterator_std_basic_string_char___false_  = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(&raw mut s ) , ) ; distance_34 ( _first , _last , ) } ) as i32     , ) ;
+    libc:: printf ( c"%d %d\n" .as_ptr() as *const libc::c_char ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * ((std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::back_38 ( LvalueRef::bind(&raw mut u ) , ) ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) ) ) , ) ).as_ptr() as *mut i32 )     ,     ( { let _first: std___cpp2rust_list_iterator_std_basic_string_char___false_  = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_19 ( LvalueRef::bind(&raw mut s ) , ) ; let _last: std___cpp2rust_list_iterator_std_basic_string_char___false_  = std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(&raw mut s ) , ) ; distance_35 ( _first , _last , ) } ) as i32     , ) ;
     assign!(n = RvalueRef(m));
-    pr_32(LvalueRef::bind(&n));
-    pr_32(LvalueRef::bind(&m));
+    pr_33(LvalueRef::bind(&n));
+    pr_33(LvalueRef::bind(&m));
     return 0;
 }
-pub unsafe fn advance_by_35(
+pub unsafe fn advance_by_36(
     it: LvalueRef<std___cpp2rust_list_iterator_int__false_>,
     mut n: i64,
     mut _a2: BidirectionalIteratorTag,
@@ -4045,11 +4047,11 @@ pub unsafe fn advance_by_35(
         n.prefix_inc();
     }
 }
-pub unsafe fn advance_36(it: LvalueRef<std___cpp2rust_list_iterator_int__false_>, mut n: i64) {
+pub unsafe fn advance_37(it: LvalueRef<std___cpp2rust_list_iterator_int__false_>, mut n: i64) {
     let it = it.as_ptr() as *mut std___cpp2rust_list_iterator_int__false_;
-    advance_by_35(LvalueRef::bind(it), n, BidirectionalIteratorTag);
+    advance_by_36(LvalueRef::bind(it), n, BidirectionalIteratorTag);
 }
-pub unsafe fn distance_between_37(
+pub unsafe fn distance_between_38(
     mut first: std___cpp2rust_list_iterator_std_basic_string_char___false_,
     mut last: std___cpp2rust_list_iterator_std_basic_string_char___false_,
     mut _a2: InputIteratorTag,
@@ -4057,7 +4059,7 @@ pub unsafe fn distance_between_37(
     let mut n: isize = 0_isize;
     'loop_: while {
         let _a: *const std___cpp2rust_list_iterator_std_basic_string_char___false_ = &first;
-        operator_ne_24(LvalueRef::bind(_a), LvalueRef::bind(&last))
+        operator_ne_25(LvalueRef::bind(_a), LvalueRef::bind(&last))
     } {
         'for_body: {
             n.prefix_inc();
@@ -4068,17 +4070,17 @@ pub unsafe fn distance_between_37(
     }
     return n;
 }
-pub unsafe fn distance_34(
+pub unsafe fn distance_35(
     mut first: std___cpp2rust_list_iterator_std_basic_string_char___false_,
     mut last: std___cpp2rust_list_iterator_std_basic_string_char___false_,
 ) -> isize {
-    return distance_between_37(first, last, InputIteratorTag);
+    return distance_between_38(first, last, InputIteratorTag);
 }
-pub unsafe fn next_33(
+pub unsafe fn next_34(
     mut it: std___cpp2rust_list_iterator_int__false_,
     mut n: isize,
 ) -> std___cpp2rust_list_iterator_int__false_ {
-    advance_36(LvalueRef::bind(&mut it), n as i64);
+    advance_37(LvalueRef::bind(&mut it), n as i64);
     return it;
 }
 impl Swappable for std___cpp2rust_list_iterator_int__true_ {
@@ -4182,7 +4184,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         let b = b.as_ptr() as *const Self;
         __return.write({
             let _a: *const Self = a;
-            operator_eq_23(LvalueRef::bind(_a), LvalueRef::bind(b))
+            operator_eq_24(LvalueRef::bind(_a), LvalueRef::bind(b))
         });
     }
 }
@@ -4195,10 +4197,12 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let b = b.as_ptr() as *const Self;
         __return.write({
             let _a: *const Self = a;
-            operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(b))
+            operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(b))
         });
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_list_T__std_allocator_T__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_list_T__std_allocator_T__::copy_assign is never defined")
@@ -4230,4 +4234,6 @@ impl MoveAssignable for std_list_std_basic_string_char___std_allocator_std_basic
 }
 impl CopyAssignable for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::move_assign is never defined") } }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

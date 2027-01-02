@@ -450,7 +450,7 @@ impl p4_pointer_into_argument_temporary_Text {
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
         let this = this.as_ptr() as *const p4_pointer_into_argument_temporary_Text;
-        return ((*this).chars).data();
+        return ((*this).chars).data().cast_const();
     }
     pub unsafe fn constructor_4(
         this: *mut Self,

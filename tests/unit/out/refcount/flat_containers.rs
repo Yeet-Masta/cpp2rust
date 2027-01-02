@@ -7337,7 +7337,7 @@ pub fn throwing___throw_bad_array_new_length_122() {
     );
 }
 pub fn checked_array_size_42(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_122()
         };
@@ -7350,7 +7350,7 @@ pub fn checked_array_size_42(mut n: usize) -> usize {
     return n;
 }
 pub fn checked_array_size_43(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_122()
         };
@@ -7390,6 +7390,34 @@ pub fn char_traits_lt_49(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bo
     }
     panic!("ub: non-void function does not return a value")
 }
+pub fn check_memory_of_vector_123(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<u64>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_121()
+        };
+    }
+}
+pub fn check_memory_of_vector_124(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(32usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_121()
+        };
+    }
+}
+pub fn check_memory_of_vector_125(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_121()
+        };
+    }
+}
+pub fn check_memory_of_vector_126(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_121()
+        };
+    }
+}
 pub fn throwing_vector_reserve_77(self_: LvalueRef<CxxVector<Vec<i8>>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
@@ -7397,6 +7425,7 @@ pub fn throwing_vector_reserve_77(self_: LvalueRef<CxxVector<Vec<i8>>>, mut n: u
             throwing___throw_length_error_120(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
+    ({ check_memory_of_vector_124(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_reserve_79(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
@@ -7406,6 +7435,7 @@ pub fn throwing_vector_reserve_79(self_: LvalueRef<CxxVector<i32>>, mut n: usize
             throwing___throw_length_error_120(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
+    ({ check_memory_of_vector_125(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_reserve_81(self_: LvalueRef<CxxVector<i8>>, mut n: usize) {
@@ -7415,6 +7445,7 @@ pub fn throwing_vector_reserve_81(self_: LvalueRef<CxxVector<i8>>, mut n: usize)
             throwing___throw_length_error_120(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
+    ({ check_memory_of_vector_126(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_resize_71(self_: LvalueRef<CxxVector<u64>>, mut n: usize) {
@@ -7426,6 +7457,7 @@ pub fn throwing_vector_resize_71(self_: LvalueRef<CxxVector<u64>>, mut n: usize)
             ))
         };
     }
+    ({ check_memory_of_vector_123(n) });
     CxxVector::resize(((self_).clone()).bind_lvalue(), n);
 }
 pub struct OrphanRuleMarker;

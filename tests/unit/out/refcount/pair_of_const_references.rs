@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -66,7 +70,7 @@ impl S {
         };
     }
 }
-pub fn at_0(
+pub fn at_1(
     __return: Ptr<(
         Value<LvalueRef<Const<i32>>>,
         Value<LvalueRef<Const<Vec<i8>>>>,
@@ -85,7 +89,7 @@ pub fn at_0(
     ));
     return;
 }
-pub fn mut_1(
+pub fn mut_2(
     __return: Ptr<(Value<LvalueRef<Const<i32>>>, Value<LvalueRef<Vec<i8>>>)>,
     s: LvalueRef<S>,
     mut i: i32,
@@ -108,17 +112,17 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S::constructor_1());
     object!(
-        __decomp_2,
+        __decomp_3,
         (
             Value<LvalueRef<Const<i32>>>,
             Value<LvalueRef<Const<Vec<i8>>>>
         ),
-        |__decomp_2| ({ at_0(__decomp_2.clone(), LvalueRef::bind(s.as_pointer()), 0,) })
+        |__decomp_3| ({ at_1(__decomp_3.clone(), LvalueRef::bind(s.as_pointer()), 0,) })
     );
     let a: Ptr<i32> =
-        ({ (*__decomp_2.borrow()).get_value::<0>().as_pointer() }).with(|__r| __r.const_cast());
+        ({ (*__decomp_3.borrow()).get_value::<0>().as_pointer() }).with(|__r| __r.const_cast());
     let b: Ptr<Vec<i8>> =
-        ({ (*__decomp_2.borrow()).get_value::<1>().as_pointer() }).with(|__r| __r.const_cast());
+        ({ (*__decomp_3.borrow()).get_value::<1>().as_pointer() }).with(|__r| __r.const_cast());
     {
         {
             {
@@ -137,17 +141,17 @@ fn main_0() -> i32 {
     };
     {
         object!(
-            __decomp_3,
+            __decomp_4,
             (
                 Value<LvalueRef<Const<i32>>>,
                 Value<LvalueRef<Const<Vec<i8>>>>
             ),
-            |__decomp_3| ({ at_0(__decomp_3.clone(), LvalueRef::bind(s.as_pointer()), 1,) })
+            |__decomp_4| ({ at_1(__decomp_4.clone(), LvalueRef::bind(s.as_pointer()), 1,) })
         );
         let k: Ptr<i32> =
-            ({ (*__decomp_3.borrow()).get_value::<0>().as_pointer() }).with(|__r| __r.const_cast());
+            ({ (*__decomp_4.borrow()).get_value::<0>().as_pointer() }).with(|__r| __r.const_cast());
         let v: Ptr<Vec<i8>> =
-            ({ (*__decomp_3.borrow()).get_value::<1>().as_pointer() }).with(|__r| __r.const_cast());
+            ({ (*__decomp_4.borrow()).get_value::<1>().as_pointer() }).with(|__r| __r.const_cast());
         {
             {
                 {
@@ -166,14 +170,14 @@ fn main_0() -> i32 {
         };
     }
     object!(
-        __decomp_4,
+        __decomp_5,
         (Value<LvalueRef<Const<i32>>>, Value<LvalueRef<Vec<i8>>>),
-        |__decomp_4| ({ mut_1(__decomp_4.clone(), LvalueRef::bind(s.as_pointer()), 1,) })
+        |__decomp_5| ({ mut_2(__decomp_5.clone(), LvalueRef::bind(s.as_pointer()), 1,) })
     );
     let k: Ptr<i32> =
-        ({ (*__decomp_4.borrow()).get_value::<0>().as_pointer() }).with(|__r| __r.const_cast());
+        ({ (*__decomp_5.borrow()).get_value::<0>().as_pointer() }).with(|__r| __r.const_cast());
     let v: Ptr<Vec<i8>> =
-        ({ (*__decomp_4.borrow()).get_value::<1>().as_pointer() }).with(|__r| __r.as_pointer());
+        ({ (*__decomp_5.borrow()).get_value::<1>().as_pointer() }).with(|__r| __r.as_pointer());
     {
         let __s = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
         v.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
@@ -198,7 +202,7 @@ fn main_0() -> i32 {
     object!(
         p,
         (Value<LvalueRef<Const<i32>>>, Value<LvalueRef<Vec<i8>>>),
-        |p| ({ mut_1(p.clone(), LvalueRef::bind(s.as_pointer()), 0,) })
+        |p| ({ mut_2(p.clone(), LvalueRef::bind(s.as_pointer()), 0,) })
     );
     {
         let __s = (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
@@ -287,4 +291,19 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

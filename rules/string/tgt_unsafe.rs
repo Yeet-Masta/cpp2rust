@@ -460,7 +460,13 @@ unsafe fn f75(
 }
 
 fn f76(a0: &mut Vec<libc::c_char>, a1: usize) {
-    a0.reserve((a1 + 1).saturating_sub(a0.len()))
+    let __capacity = a0.capacity().max(16) - 1;
+    let __size = if a1 > __capacity {
+        a1.max(2 * __capacity)
+    } else {
+        __capacity
+    };
+    a0.reserve_exact(__size + 1 - a0.len())
 }
 
 fn f77(a0: &Vec<libc::c_char>, a1: &Vec<libc::c_char>) -> bool {
@@ -519,4 +525,13 @@ fn f89(a0: &Vec<libc::c_char>, a1: &CxxAllocator<libc::c_char>) -> Vec<libc::c_c
 
 fn f90(a0: &mut Vec<libc::c_char>, a1: &CxxAllocator<libc::c_char>) -> Vec<libc::c_char> {
     std::mem::replace(a0, vec![0])
+}
+
+fn f91(a0: &Vec<libc::c_char>) -> usize {
+    // Of a string that fits in its object.
+    a0.capacity().max(16) - 1
+}
+
+fn f92(a0: &mut Vec<libc::c_char>) {
+    a0.shrink_to_fit()
 }

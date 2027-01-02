@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
@@ -76,7 +80,7 @@ impl S {
         return LvalueRef::bind(array_field_ptr!(this, p).offset((0) as isize));
     }
 }
-pub fn f_0(__return: Ptr<O>, x: i32) {
+pub fn f_1(__return: Ptr<O>, x: i32) {
     let x: Value<i32> = Rc::new(RefCell::new(x));
     object!(r, R::constructor_1(LvalueRef::bind(x.as_pointer())));
     {
@@ -84,7 +88,7 @@ pub fn f_0(__return: Ptr<O>, x: i32) {
     };
     return;
 }
-pub fn g_1(mut x: i32) -> i32 {
+pub fn g_2(mut x: i32) -> i32 {
     object!(r, S::constructor_1(x));
     return { S::to_i32(LvalueRef::bind(r.as_pointer())) };
 }
@@ -97,8 +101,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<O > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d %d\n",
-            field!(temporary!(__tmp_0, { f_0(__tmp_0.as_pointer(), 4,) }), v).read(),
-            { g_1(5,) }
+            field!(temporary!(__tmp_0, { f_1(__tmp_0.as_pointer(), 4,) }), v).read(),
+            { g_2(5,) }
         )
     };
     object!(s, S::constructor_1(7));
@@ -112,4 +116,19 @@ fn main_0() -> i32 {
     printf!(b"%d %d\n", a, array_elem!(s.as_pointer(), p, 0).read());
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

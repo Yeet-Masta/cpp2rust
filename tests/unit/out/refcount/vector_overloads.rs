@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn reduce_0(v: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>) -> i32 {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn reduce_1(v: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>) -> i32 {
     let v: Value<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>> = Rc::new(RefCell::new(v));
     let mut r: i32 = 0;
     {
@@ -88,7 +92,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 }
             },
-            { { reduce_0({ (*a.borrow()).clone() }) } },
+            { { reduce_1({ (*a.borrow()).clone() }) } },
         ) {
             (__tmp_0, mut __tmp_5) => {
                 __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
@@ -194,4 +198,19 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

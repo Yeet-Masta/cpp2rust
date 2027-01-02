@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -78,7 +82,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn make_unique_0(
+pub fn make_unique_1(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -89,15 +93,15 @@ pub fn make_unique_0(
     );
     return;
 }
-pub fn identity_1(mut x: i32) -> i32 {
+pub fn identity_2(mut x: i32) -> i32 {
     return x;
 }
-pub fn swap_by_ptr_2(mut a: Ptr<i32>, mut b: Ptr<i32>) {
+pub fn swap_by_ptr_3(mut a: Ptr<i32>, mut b: Ptr<i32>) {
     let mut tmp: i32 = a.read();
     a.write(b.read());
     b.write(tmp);
 }
-pub fn swap_by_ref_3(a: LvalueRef<i32>, b: LvalueRef<i32>) {
+pub fn swap_by_ref_4(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     let mut tmp: i32 = a.read();
@@ -119,7 +123,7 @@ fn main_0() -> i32 {
         }
     };
     let mut a: i32 = 1;
-    let mut b: i32 = { identity_1(a) };
+    let mut b: i32 = { identity_2(a) };
     {
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(b));
@@ -142,12 +146,12 @@ fn main_0() -> i32 {
     let d: Value<i32> = Rc::new(RefCell::new(3));
     let e: Value<i32> = Rc::new(RefCell::new(4));
     {
-        swap_by_ptr_2(d.as_pointer(), e.as_pointer())
+        swap_by_ptr_3(d.as_pointer(), e.as_pointer())
     };
     let f: Value<i32> = Rc::new(RefCell::new(4));
     let g: Value<i32> = Rc::new(RefCell::new(5));
     {
-        swap_by_ref_3(
+        swap_by_ref_4(
             LvalueRef::bind(f.as_pointer()),
             LvalueRef::bind(g.as_pointer()),
         )
@@ -186,22 +190,22 @@ fn main_0() -> i32 {
     };
     i.delete();
     {
-        swap_by_ptr_2(Ptr::alloc(7), Ptr::alloc(8))
+        swap_by_ptr_3(Ptr::alloc(7), Ptr::alloc(8))
     };
     {
-        swap_by_ptr_2(
+        swap_by_ptr_3(
             Ptr::alloc(7).offset((0) as isize),
             Ptr::alloc(8).offset((0) as isize),
         )
     };
     {
-        swap_by_ref_3(
+        swap_by_ref_4(
             LvalueRef::bind(Ptr::alloc(9)),
             LvalueRef::bind(Ptr::alloc(10)),
         )
     };
     {
-        swap_by_ref_3(
+        swap_by_ref_4(
             LvalueRef::bind((Ptr::alloc(9)).offset((0) as isize)),
             LvalueRef::bind((Ptr::alloc(10)).offset((0) as isize)),
         )
@@ -225,7 +229,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_5 = Rc::new(RefCell::new(11)));
-            make_unique_0(l.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
+            make_unique_1(l.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
         }
     });
     let mut m: Ptr<i32> =
@@ -242,9 +246,24 @@ fn main_0() -> i32 {
     assert!({ (*c.borrow()) == 2 });
     return 0;
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

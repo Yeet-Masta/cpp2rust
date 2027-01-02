@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -97,7 +101,7 @@ fn main_0() -> i32 {
                         (str.decay()).to_last()
                     )))
                 );
-                copy_0(
+                copy_1(
                     ParameterObject::bind(__tmp_2.as_pointer()),
                     ParameterObject::bind(__tmp_3.as_pointer()),
                     {
@@ -145,7 +149,7 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn copy_0(
+pub fn copy_1(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
     out: std_ostream_iterator_char__char__std_char_traits_char__,
@@ -180,4 +184,19 @@ pub fn copy_0(
     }
     return (*out.borrow()).clone();
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

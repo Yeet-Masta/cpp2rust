@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -73,7 +75,7 @@ impl Odd {
         Constructor::construct(&raw mut (*this).next, ((&(*o).next).bind_lvalue_const(),));
     }
 }
-pub unsafe fn sum_0(node: LvalueRef<Const<Node>>) -> i32 {
+pub unsafe fn sum_1(node: LvalueRef<Const<Node>>) -> i32 {
     let node = node.as_ptr() as *const Node;
     let mut result: i32 = (*node).value;
     {
@@ -86,12 +88,12 @@ pub unsafe fn sum_0(node: LvalueRef<Const<Node>>) -> i32 {
             let child: *const Node =
                 &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *const Node));
-            result += sum_0(LvalueRef::bind(child));
+            result += sum_1(LvalueRef::bind(child));
         }
     }
     return result;
 }
-pub unsafe fn recursive_types_1() {
+pub unsafe fn recursive_types_2() {
     object!(child, Node::constructor_1());
     child.value = 2;
     {
@@ -115,7 +117,7 @@ pub unsafe fn recursive_types_1() {
     let _dtor_copy = DestroyGuard::new(&raw mut copy);
     (*((*(copy.children).element(1_usize)).children).element(0_usize)).value = 10;
     assert!(
-        ((sum_0(LvalueRef::bind(&root),)) == (14)) && ((sum_0(LvalueRef::bind(&copy),)) == (19))
+        ((sum_1(LvalueRef::bind(&root),)) == (14)) && ((sum_1(LvalueRef::bind(&copy),)) == (19))
     );
     object!(even, Even::constructor_1());
     {
@@ -149,7 +151,7 @@ unsafe fn main_0() -> i32 {
     ));
     CxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
     assert!((*(*(v1).back()).at(0_usize)) == (1));
-    recursive_types_1();
+    recursive_types_2();
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Node {
@@ -194,4 +196,8 @@ impl Constructor<(RvalueRef<Self>,)> for Even {
         Even::constructor_3(__return, RvalueRef::bind(args));
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

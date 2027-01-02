@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -16,12 +18,12 @@ pub struct Item {
     pub key: i32,
     pub value: i32,
 }
-pub unsafe fn Compare_0(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
+pub unsafe fn Compare_1(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
     let a = a.as_ptr() as *const Item;
     let b = b.as_ptr() as *const Item;
     return ((*a).key) < ((*b).key);
 }
-pub unsafe fn CompareDesc_1(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
+pub unsafe fn CompareDesc_2(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
     let a = a.as_ptr() as *const Item;
     let b = b.as_ptr() as *const Item;
     return ((*a).key) > ((*b).key);
@@ -41,7 +43,7 @@ unsafe fn main_0() -> i32 {
         (&mut ((v).begin())).bind_parameter_object(),
         (&mut ((v).end())).bind_parameter_object(),
         (&mut (Some(
-            Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+            Compare_1 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
         )))
             .bind_parameter_object(),
     );
@@ -52,7 +54,7 @@ unsafe fn main_0() -> i32 {
         (&mut ((v).begin())).bind_parameter_object(),
         (&mut ((v).end())).bind_parameter_object(),
         (&mut (Some(
-            CompareDesc_1 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+            CompareDesc_2 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
         )))
             .bind_parameter_object(),
     );
@@ -62,7 +64,7 @@ unsafe fn main_0() -> i32 {
     assert!({
         let _a: *const Item = &(*(v).element(2_usize));
         let _b: *const Item = &(*(v).element(0_usize));
-        (Compare_0)(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        (Compare_1)(LvalueRef::bind(_a), LvalueRef::bind(_b))
     });
     return 0;
 }
@@ -73,4 +75,8 @@ impl Constructor<(RvalueRef<Self>,)> for Item {
         __return.write(*args);
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

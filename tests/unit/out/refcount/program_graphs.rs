@@ -7032,7 +7032,7 @@ pub fn throwing___throw_bad_array_new_length_208() {
     );
 }
 pub fn checked_array_size_81(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_208()
         };
@@ -7140,6 +7140,20 @@ pub fn throwing_vector_at_182(
     }
     return LvalueRef::bind({ (*self_.upgrade().deref()).element(n) });
 }
+pub fn check_memory_of_vector_209(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(24usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_207()
+        };
+    }
+}
+pub fn check_memory_of_vector_210(mut n: usize) {
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_207()
+        };
+    }
+}
 pub fn throwing_vector_construct_181(
     __return: Ptr<CxxVector<CxxVector<Graph_int__Edge>>>,
     mut n: usize,
@@ -7153,6 +7167,7 @@ pub fn throwing_vector_construct_181(
             ))
         };
     }
+    ({ check_memory_of_vector_209(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -7171,6 +7186,7 @@ pub fn throwing_vector_construct_186(
             ))
         };
     }
+    ({ check_memory_of_vector_210(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -7191,6 +7207,7 @@ pub fn throwing_vector_construct_183(
             ))
         };
     }
+    ({ check_memory_of_vector_210(n) });
     CxxVector::construct(__return.clone(), (n, value.read()));
     return;
 }

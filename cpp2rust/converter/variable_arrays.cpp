@@ -540,7 +540,15 @@ private:
                                       record->captures_begin()));
       record->setCaptures(ctx_, captures);
     }
-    RewriteFunction(lambda->getCallOperator());
+    if (auto *generic = record->getDependentLambdaCallOperator()) {
+      for (auto *instance : generic->specializations()) {
+        if (instance->hasBody()) {
+          RewriteFunction(instance);
+        }
+      }
+    } else {
+      RewriteFunction(lambda->getCallOperator());
+    }
     lengths_ = std::move(outer_lengths);
     return lambda;
   }
@@ -770,8 +778,19 @@ public:
   explicit ArrayVisitor(clang::Sema &sema)
       : sema_(sema), ctx_(sema.Context), types_(ctx_) {}
 
-  // It is rewritten with the function that has it.
-  bool TraverseLambdaExpr(clang::LambdaExpr *) { return true; }
+  // It is rewritten with the function that has it, if any.
+  bool TraverseLambdaExpr(clang::LambdaExpr *lambda) {
+    auto *record = lambda->getLambdaClass();
+    if (record->getParentFunctionOrMethod()) {
+      return true;
+    }
+    if (auto *generic = record->getDependentLambdaCallOperator()) {
+      llvm::append_range(functions_, generic->specializations());
+    } else {
+      functions_.push_back(lambda->getCallOperator());
+    }
+    return true;
+  }
 
   bool VisitFunctionDecl(clang::FunctionDecl *function) {
     if (function->isDependentContext()) {

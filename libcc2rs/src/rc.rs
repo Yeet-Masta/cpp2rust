@@ -2250,6 +2250,11 @@ impl<T: ByteRepr> Ptr<T> {
         }
     }
 
+    /// Whether the object that it pointed to has been freed.
+    pub fn is_freed(&self) -> bool {
+        self.freed_position().is_some()
+    }
+
     // The Value that the pointer points into, if it was freed and a pointer to
     // it alone can be made, and the offset in it.
     fn freed_position(&self) -> Option<(Option<OriginalAlloc>, usize)> {

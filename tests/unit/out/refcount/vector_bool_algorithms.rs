@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn algorithms_0() {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn algorithms_1() {
     object!(v, CxxVector<bool>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -123,7 +127,7 @@ pub fn algorithms_0() {
                     }
                 );
                 temporary!(__tmp_11 = Rc::new(RefCell::new((*w.borrow()).end())));
-                copy_backward_1(
+                copy_backward_2(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_7.as_pointer()),
                     ParameterObject::bind(__tmp_8.as_pointer()),
@@ -164,7 +168,7 @@ pub fn algorithms_0() {
                     temporary!(__tmp_14 = Rc::new(RefCell::new((*v.borrow()).end())));
                     temporary!(__tmp_15 = Rc::new(RefCell::new((f).begin())));
                     temporary!(__tmp_16 = Rc::new(RefCell::new((f).end())));
-                    find_first_of_2(
+                    find_first_of_3(
                         __tmp_12.as_pointer(),
                         ParameterObject::bind(__tmp_13.as_pointer()),
                         ParameterObject::bind(__tmp_14.as_pointer()),
@@ -180,7 +184,7 @@ pub fn algorithms_0() {
         })
     };
     {
-        vector_flip_3(LvalueRef::bind(w.as_pointer()))
+        vector_flip_4(LvalueRef::bind(w.as_pointer()))
     };
     {
         temporary!(__tmp_18: Value<RandomAccessIterator<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -211,7 +215,7 @@ pub fn algorithms_0() {
             temporary!(__tmp_20 = Rc::new(RefCell::new((*w.borrow()).begin())));
             temporary!(__tmp_21 = Rc::new(RefCell::new((*w.borrow()).end())));
             temporary!(__tmp_22 = Rc::new(RefCell::new(true)));
-            count_4(
+            count_5(
                 ParameterObject::bind(__tmp_20.as_pointer()),
                 ParameterObject::bind(__tmp_21.as_pointer()),
                 LvalueRef::bind(__tmp_22.as_pointer()),
@@ -225,11 +229,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        algorithms_0()
+        algorithms_1()
     };
     0
 }
-pub fn find_first_of_2(
+pub fn find_first_of_3(
     __return: Ptr<RandomAccessIterator<bool>>,
     first1: ParameterObject<RandomAccessIterator<bool>>,
     last1: ParameterObject<RandomAccessIterator<bool>>,
@@ -267,7 +271,7 @@ pub fn find_first_of_2(
                                         .as_pointer()
                                     ))
                                 );
-                                _Bit_reference_operator_EqualEqual_5(
+                                _Bit_reference_operator_EqualEqual_6(
                                     LvalueRef::bind(temporary!(
                                         __tmp_24 = Rc::new(RefCell::new(
                                             Indirection::indirection(
@@ -296,7 +300,7 @@ pub fn find_first_of_2(
     Constructor::construct(__return.clone(), (((last1).clone()).bind_rvalue(),));
     return;
 }
-pub fn count_4(
+pub fn count_5(
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
     value: LvalueRef<Const<bool>>,
@@ -322,7 +326,7 @@ pub fn count_4(
     }
     return n;
 }
-pub fn copy_backward_1(
+pub fn copy_backward_2(
     __return: Ptr<RandomAccessIterator<bool>>,
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
@@ -370,7 +374,7 @@ pub fn copy_backward_1(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn vector_flip_3(self_: LvalueRef<CxxVector<bool>>) {
+pub fn vector_flip_4(self_: LvalueRef<CxxVector<bool>>) {
     let self_ = self_.as_pointer();
     {
         let mut i: usize = 0_usize;
@@ -396,7 +400,7 @@ pub fn vector_flip_3(self_: LvalueRef<CxxVector<bool>>) {
         }
     }
 }
-pub fn _Bit_reference_operator_EqualEqual_5(
+pub fn _Bit_reference_operator_EqualEqual_6(
     self_: LvalueRef<Const<Ptr<bool>>>,
     other: LvalueRef<Const<Ptr<bool>>>,
 ) -> bool {
@@ -406,4 +410,19 @@ pub fn _Bit_reference_operator_EqualEqual_5(
         ((*other.upgrade().deref()).read()) as i32
     };
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

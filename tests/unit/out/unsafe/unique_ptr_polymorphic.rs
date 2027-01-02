@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -393,14 +395,14 @@ impl Destructible for std_unique_ptr_C__std_default_delete_C__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn operator_eq_0(
+pub unsafe fn operator_eq_1(
     p: LvalueRef<Const<std_unique_ptr_A__std_default_delete_A__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
     let p = p.as_ptr() as *const std_unique_ptr_A__std_default_delete_A__;
     return !(std_unique_ptr_A__std_default_delete_A__::to_bool(LvalueRef::bind(&raw const (*p))));
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_2(
     __return: *mut std_unique_ptr_B__std_default_delete_B__,
     args: RvalueRef<Vec<libc::c_char>>,
 ) {
@@ -420,7 +422,7 @@ pub unsafe fn make_unique_1(
     };
     return;
 }
-pub unsafe fn make_unique_2(
+pub unsafe fn make_unique_3(
     __return: *mut std_unique_ptr_C__std_default_delete_C__,
     args: LvalueRef<i32>,
 ) {
@@ -432,7 +434,7 @@ pub unsafe fn make_unique_2(
     });
     return;
 }
-pub unsafe fn make_unique_3(
+pub unsafe fn make_unique_4(
     __return: *mut std_unique_ptr_C__std_default_delete_C__,
     args: RvalueRef<i32>,
 ) {
@@ -444,7 +446,7 @@ pub unsafe fn make_unique_3(
     });
     return;
 }
-pub unsafe fn make_unique_4(
+pub unsafe fn make_unique_5(
     __return: *mut std_unique_ptr_B__std_default_delete_B__,
     args: *const [libc::c_char; 2],
 ) {
@@ -741,7 +743,7 @@ impl C {
         (&raw mut (*this).n).write((*_a0).n);
     }
 }
-pub unsafe fn make_6(__return: *mut std_unique_ptr_A__std_default_delete_A__, mut i: i32) {
+pub unsafe fn make_7(__return: *mut std_unique_ptr_A__std_default_delete_A__, mut i: i32) {
     if ((i) % (2)) != 0 {
         {
             temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -756,7 +758,7 @@ pub unsafe fn make_6(__return: *mut std_unique_ptr_A__std_default_delete_A__, mu
                             .chain([0])
                             .collect::<Vec<_>>()
                     );
-                    make_unique_1(&raw mut __tmp_4, RvalueRef::bind(&mut __tmp_5))
+                    make_unique_2(&raw mut __tmp_4, RvalueRef::bind(&mut __tmp_5))
                 })),
             )
         };
@@ -768,13 +770,13 @@ pub unsafe fn make_6(__return: *mut std_unique_ptr_A__std_default_delete_A__, mu
             __return,
             RvalueRef::bind(temporary!(
                 __tmp_6,
-                make_unique_2(&raw mut __tmp_6, LvalueRef::bind(&mut i),)
+                make_unique_3(&raw mut __tmp_6, LvalueRef::bind(&mut i),)
             )),
         )
     };
     return;
 }
-pub unsafe fn use_7(a: LvalueRef<Const<A>>) {
+pub unsafe fn use_8(a: LvalueRef<Const<A>>) {
     let a = a.as_ptr() as *const A;
     {
         temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -788,7 +790,7 @@ pub unsafe fn use_7(a: LvalueRef<Const<A>>) {
         )
     };
 }
-pub unsafe fn take_8(a: ParameterObject<std_unique_ptr_A__std_default_delete_A__>) {
+pub unsafe fn take_9(a: ParameterObject<std_unique_ptr_A__std_default_delete_A__>) {
     let a = a.as_ptr() as *mut std_unique_ptr_A__std_default_delete_A__;
     {
         temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -830,7 +832,7 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_9: std_unique_ptr_A__std_default_delete_A__ = ZeroInitialization::zero_init());
                     CxxVector::push_back(
                         (&mut v).bind_lvalue(),
-                        (temporary!(__tmp_9, make_6(&raw mut __tmp_9, i,))).bind_rvalue(),
+                        (temporary!(__tmp_9, make_7(&raw mut __tmp_9, i,))).bind_rvalue(),
                     )
                 };
             }
@@ -848,7 +850,7 @@ unsafe fn main_0() -> i32 {
             let p: *mut std_unique_ptr_A__std_default_delete_A__ =
                 &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *mut std_unique_ptr_A__std_default_delete_A__));
-            use_7(LvalueRef::bind(
+            use_8(LvalueRef::bind(
                 &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
                     &raw const (*p),
                 )))
@@ -897,12 +899,12 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_11, {
                 temporary!(__tmp_12 = 7);
-                make_unique_3(&raw mut __tmp_11, RvalueRef::bind(&mut __tmp_12))
+                make_unique_4(&raw mut __tmp_11, RvalueRef::bind(&mut __tmp_12))
             });
             std_unique_ptr_A__std_default_delete_A__ :: operator_assign_12_struct_C_struct_std_default_delete_struct_C_ ( LvalueRef::bind(&raw mut p ) , RvalueRef ::bind ( & mut __tmp_11 ) , )
         }
     };
-    use_7(LvalueRef::bind(
+    use_8(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const p,
         )))
@@ -931,7 +933,7 @@ unsafe fn main_0() -> i32 {
             ) as *mut A,
         )
     };
-    use_7(LvalueRef::bind(
+    use_8(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const p,
         )))
@@ -947,29 +949,29 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(&mut p)
                 )
             );
-            take_8(ParameterObject::bind(&mut __tmp_14))
+            take_9(ParameterObject::bind(&mut __tmp_14))
         }
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         ({
             let _p: *const std_unique_ptr_A__std_default_delete_A__ = &p;
-            operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_1(LvalueRef::bind(_p), std::ptr::null_mut())
         }) as i32,
     );
     object!(b, std_unique_ptr_B__std_default_delete_B__, |b| {
-        make_unique_4(b, &std::mem::transmute(*b"z\0"))
+        make_unique_5(b, &std::mem::transmute(*b"z\0"))
     });
     let mut raw_: *mut A = base_ptr!(
         std_unique_ptr_B__std_default_delete_B__::get(LvalueRef::bind(&raw const b),),
         __base
     ) as *mut A;
-    use_7(LvalueRef::bind(&(*raw_)));
+    use_8(LvalueRef::bind(&(*raw_)));
     object!(
         up,
         std_unique_ptr_A__std_default_delete_A__::constructor_7_2(RvalueRef::bind(&mut b))
     );
-    use_7(LvalueRef::bind(
+    use_8(LvalueRef::bind(
         &(*((std_unique_ptr_A__std_default_delete_A__::operator_deref(LvalueRef::bind(
             &raw const up,
         )))
@@ -997,6 +999,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_unique_ptr_A__std_default_delete_A_
         std_unique_ptr_A__std_default_delete_A__::constructor_6(__return, RvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_A__std_default_delete_A__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_A__std_default_delete_A__::move_assign is never defined")
@@ -1012,4 +1016,6 @@ impl MoveAssignable for std_unique_ptr_C__std_default_delete_C__ {
         unreachable!("std_unique_ptr_C__std_default_delete_C__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

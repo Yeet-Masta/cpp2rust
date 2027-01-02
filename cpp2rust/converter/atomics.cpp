@@ -257,23 +257,35 @@ bool Converter::VisitAtomicExpr(clang::AtomicExpr *expr) {
     ReportUnsupported("this atomic operation");
   }
   auto type = expr->getValueType();
-  auto ptr = ConvertAtomicPointer(expr->getPtr());
-
   // The generic functions of GNU C take pointers to the values.
   bool by_pointer = !c11 && (name == "load" || name == "store" ||
                              name == "exchange" || name == "compare_exchange");
+  // A copy of a struct in Rust doesn't have the bytes between its fields, which
+  // compare_exchange compares.
+  auto bytes = by_pointer && *keyword_unsafe_ && type->isRecordType()
+                   ? std::format(".cast::<[::std::mem::MaybeUninit<u8>; {}]>()",
+                                 ctx_.getTypeSizeInChars(type).getQuantity())
+                   : std::string();
+  auto pointer = [&](clang::Expr *arg) {
+    auto str = ConvertFreshPointer(arg);
+    return bytes.empty() ? str : std::format("({}){}", str, bytes);
+  };
+  auto ptr = ConvertAtomicPointer(expr->getPtr());
+  if (!bytes.empty()) {
+    ptr = std::format("({}){}", ptr, bytes);
+  }
   auto value = [&](clang::Expr *arg) {
     if (!by_pointer) {
       return ConvertAtomicOperand(arg, type.getUnqualifiedType());
     }
-    return std::format("({}).read()", ConvertFreshPointer(arg));
+    return std::format("({}).read()", pointer(arg));
   };
   auto store_result = [&](clang::Expr *result, auto emit) {
     if (!by_pointer) {
       emit();
       return;
     }
-    StrCat(std::format("({}).write(", ConvertFreshPointer(result)));
+    StrCat(std::format("({}).write(", pointer(result)));
     emit();
     StrCat(')');
   };
@@ -293,7 +305,7 @@ bool Converter::VisitAtomicExpr(clang::AtomicExpr *expr) {
                          value(expr->getVal1())));
     });
   } else if (name.starts_with("compare_exchange")) {
-    EmitAtomicCompareExchange(ptr, ConvertFreshPointer(expr->getVal1()),
+    EmitAtomicCompareExchange(ptr, pointer(expr->getVal1()),
                               value(expr->getVal2()), type);
   } else if (name == "test_and_set") {
     StrCat(std::format("({}(({}).cast::<bool>(), true) as {})",

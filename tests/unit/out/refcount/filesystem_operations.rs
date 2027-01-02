@@ -383,6 +383,25 @@ impl IteratorTraits for std_reverse_iterator_const_wchar_t_ptr_ {
 #[is_three_way_comparable]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
+pub struct std_reverse_iterator_const_char8_t_ptr_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    base_: Ptr<u8>,
+}
+impl std_reverse_iterator_const_char8_t_ptr_ {}
+impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
+    type DifferenceType = isize;
+    type ValueType = u8;
+    type Pointer = Ptr<u8>;
+    type Reference = LvalueRef<Const<u8>>;
+    type IteratorCategory = RandomAccessIteratorTag;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
 pub struct std_reverse_iterator_const_char16_t_ptr_ {
     #[offset(0)]
     #[byte_size(8)]
@@ -489,25 +508,6 @@ impl IteratorTraits for std_reverse_iterator_char8_t_ptr_ {
     type ValueType = u8;
     type Pointer = Ptr<u8>;
     type Reference = LvalueRef<u8>;
-    type IteratorCategory = RandomAccessIteratorTag;
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(8)]
-pub struct std_reverse_iterator_const_char8_t_ptr_ {
-    #[offset(0)]
-    #[byte_size(8)]
-    base_: Ptr<u8>,
-}
-impl std_reverse_iterator_const_char8_t_ptr_ {}
-impl IteratorTraits for std_reverse_iterator_const_char8_t_ptr_ {
-    type DifferenceType = isize;
-    type ValueType = u8;
-    type Pointer = Ptr<u8>;
-    type Reference = LvalueRef<Const<u8>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
 thread_local!(
@@ -6707,13 +6707,40 @@ impl std___control_block {
     }
     pub fn acquire(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub fn acquire_used(mut block: Ptr<std___control_block>) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let uses: Value<i64> = Rc::new(RefCell::new(::libcc2rs::atomic_load(field_ptr!(
+            block, uses
+        ))));
+        'loop_: while (*uses.borrow()) != 0_i64 {
+            if ::libcc2rs::atomic_compare_exchange(
+                field_ptr!(block, uses),
+                uses.as_pointer(),
+                { (*uses.borrow()) + 1_i64 },
+                |__a, __b| __a == __b,
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub fn release(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, uses).write(field!(block, uses).read() - 1_i64);
-            if field!(block, uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
                 };
@@ -6725,13 +6752,21 @@ impl std___control_block {
     }
     pub fn acquire_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+            {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub fn release_weak(mut block: Ptr<std___control_block>) {
         if !((block).is_null()) {
-            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
-            if field!(block, weak_uses).read() == 0_i64 {
+            if {
+                let __p = field_ptr!(block, weak_uses);
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            } == 0_i64
+            {
                 {
                     let __p = (block).clone();
                     if !__p.is_null() {
@@ -21374,9 +21409,7 @@ pub fn throwing___throw_bad_array_new_length_266() {
     );
 }
 pub fn checked_array_size_75(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
-        as usize)
-    {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_266()
         };
@@ -21389,9 +21422,7 @@ pub fn checked_array_size_75(mut n: usize) -> usize {
     return n;
 }
 pub fn checked_array_size_80(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u16>() as u64)
-        as usize)
-    {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u16>() as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_266()
         };
@@ -21404,9 +21435,7 @@ pub fn checked_array_size_80(mut n: usize) -> usize {
     return n;
 }
 pub fn checked_array_size_84(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u32>() as u64)
-        as usize)
-    {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u32>() as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_266()
         };
@@ -21419,9 +21448,7 @@ pub fn checked_array_size_84(mut n: usize) -> usize {
     return n;
 }
 pub fn checked_array_size_88(mut n: usize) -> usize {
-    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<u8>() as u64)
-        as usize)
-    {
+    if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u8>() as u64) as usize) {
         {
             throwing___throw_bad_array_new_length_266()
         };

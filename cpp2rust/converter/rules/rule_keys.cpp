@@ -13,6 +13,7 @@
 #include <clang/Sema/TemplateDeduction.h>
 #include <llvm/ADT/STLExtras.h>
 
+#include <algorithm>
 #include <cassert>
 #include <optional>
 #include <vector>
@@ -247,8 +248,33 @@ std::optional<ExprKey> GetExprKey(clang::ASTContext &ctx,
   return std::nullopt;
 }
 
-std::optional<ExprKey> GetInheritedMemberKey(clang::ASTContext &ctx,
-                                             const clang::Expr *use) {
+std::vector<clang::CXXRecordDecl *>
+GetClassesOfObject(const clang::Expr *object) {
+  std::vector<clang::CXXRecordDecl *> classes;
+  auto add = [&](clang::QualType type) {
+    if (type->isPointerType()) {
+      type = type->getPointeeType();
+    }
+    if (auto *record = type->getAsCXXRecordDecl()) {
+      classes.push_back(record);
+    }
+  };
+  add(object->IgnoreParenImpCasts()->getType());
+  auto *inner = object->IgnoreParens();
+  auto end = classes.size();
+  while (auto *cast = llvm::dyn_cast<clang::ImplicitCastExpr>(inner)) {
+    // From the last one.
+    auto count = classes.size();
+    for (auto *base : cast->path()) {
+      add(base->getType());
+    }
+    std::rotate(classes.begin() + end, classes.begin() + count, classes.end());
+    inner = cast->getSubExpr()->IgnoreParens();
+  }
+  return classes;
+}
+
+std::vector<ExprKey> GetInheritedMemberKeys(const clang::Expr *use) {
   use = RuleDecls::SkipImplicit(use);
   const clang::Expr *object = nullptr;
   const clang::Decl *callee = nullptr;
@@ -260,14 +286,21 @@ std::optional<ExprKey> GetInheritedMemberKey(clang::ASTContext &ctx,
     object = call->getImplicitObjectArgument();
   }
   auto method = llvm::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
+  std::vector<ExprKey> keys;
   if (!method || !object || IsUserDefinedDecl(method)) {
-    return std::nullopt;
+    return keys;
   }
-  auto parent = getParent(object->IgnoreParenImpCasts()->getType());
-  if (!parent || parent == getParent(method)) {
-    return std::nullopt;
+  for (auto *record : GetClassesOfObject(object)) {
+    auto *parent =
+        getParent(method->getASTContext().getCanonicalTagType(record));
+    if (!parent || parent == getParent(method)) {
+      continue;
+    }
+    if (auto key = getMemberKey(parent, method->getDeclName())) {
+      keys.push_back(*key);
+    }
   }
-  return getMemberKey(parent, method->getDeclName());
+  return keys;
 }
 
 std::vector<ExprKey> GetExprKeys(clang::Sema &sema,

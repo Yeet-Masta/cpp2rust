@@ -656,7 +656,8 @@ fn wait_cond(cond: Ptr<PthreadCond>, mutex: Ptr<PthreadMutex>, deadline: Option<
     c_pthread_mutex_unlock(mutex.clone());
     let mut is_released = false;
     let result = wait_for(deadline, || {
-        is_released = cond.with(|cond| cond.released > number);
+        // Another thread may destroy it once it has woken all of them.
+        is_released = cond.is_freed() || cond.with(|cond| cond.released > number);
         is_released || is_cancelled()
     });
     if !is_released {

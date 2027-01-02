@@ -275,7 +275,7 @@ unsafe fn f92<
 }
 
 fn f93<T1, T2>(a0: &CxxVector<T1, T2>) -> *const T1 {
-    a0.data()
+    a0.data().cast_const()
 }
 
 fn f95<T1, T2>(a0: &CxxVector<T1, T2>) -> RandomAccessIterator<T1> {
@@ -811,4 +811,20 @@ unsafe fn f164(a0: LvalueRef<Const<RandomAccessIterator<bool>>>, a1: isize) -> b
 
 fn t21() -> isize {
     0
+}
+
+fn f165(a0: &CxxVector<bool>) -> *mut bool {
+    a0.front()
+}
+
+unsafe fn f166(a0: &CxxVector<bool>) -> *mut bool {
+    a0.back()
+}
+
+unsafe fn f167(a0: &CxxVector<bool>) -> bool {
+    *a0.front()
+}
+
+unsafe fn f168(a0: &CxxVector<bool>) -> bool {
+    *a0.back()
 }

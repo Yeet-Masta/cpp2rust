@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -22,7 +26,7 @@ fn main_0() -> i32 {
                         match (
                             {
                                 {
-                                    let mut __tmp_3 = { { to_integer_0((a) | (240_u8)) } };
+                                    let mut __tmp_3 = { { to_integer_1((a) | (240_u8)) } };
                                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_3));
                                 };
                                 {
@@ -31,7 +35,7 @@ fn main_0() -> i32 {
                                     libcc2rs::cout()
                                 }
                             },
-                            { { to_integer_0(({ (*r.borrow())[(1) as usize] }) | (a)) } },
+                            { { to_integer_1(({ (*r.borrow())[(1) as usize] }) | (a)) } },
                         ) {
                             (__tmp_2, mut __tmp_4) => {
                                 __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_4));
@@ -42,7 +46,7 @@ fn main_0() -> i32 {
                             libcc2rs::cout()
                         }
                     },
-                    { { to_integer_0((!(a)) & ({ (*r.borrow())[(1) as usize] })) } },
+                    { { to_integer_1((!(a)) & ({ (*r.borrow())[(1) as usize] })) } },
                 ) {
                     (__tmp_1, mut __tmp_5) => {
                         __tmp_1.with_mut(|__v: &mut Stream| __v.put(__tmp_5));
@@ -53,7 +57,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 }
             },
-            { { to_integer_1((!(a)) ^ ({ (*r.borrow())[(1) as usize] })) } },
+            { { to_integer_2((!(a)) ^ ({ (*r.borrow())[(1) as usize] })) } },
         ) {
             (__tmp_0, mut __tmp_6) => {
                 __tmp_0.with_mut(|__v: &mut Stream| __v.put(__tmp_6));
@@ -109,7 +113,7 @@ fn main_0() -> i32 {
                 .read();
             {
                 {
-                    let mut __tmp_11 = { { to_integer_0(b) } };
+                    let mut __tmp_11 = { { to_integer_1(b) } };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_11));
                 };
                 {
@@ -122,7 +126,7 @@ fn main_0() -> i32 {
         match (
             {
                 {
-                    let mut __tmp_13 = { { to_integer_0({ (*r.borrow())[(1) as usize] }) } };
+                    let mut __tmp_13 = { { to_integer_1({ (*r.borrow())[(1) as usize] }) } };
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_13));
                 };
                 {
@@ -130,7 +134,7 @@ fn main_0() -> i32 {
                     libcc2rs::cout()
                 }
             },
-            { { to_integer_0({ (*r.borrow())[(2) as usize] }) } },
+            { { to_integer_1({ (*r.borrow())[(2) as usize] }) } },
         ) {
             (__tmp_12, mut __tmp_14) => {
                 __tmp_12.with_mut(|__v: &mut Stream| __v.put(__tmp_14));
@@ -142,10 +146,25 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn to_integer_0(mut b: u8) -> i32 {
+pub fn to_integer_1(mut b: u8) -> i32 {
     return b as i32;
 }
-pub fn to_integer_1(mut b: u8) -> u32 {
+pub fn to_integer_2(mut b: u8) -> u32 {
     return b as u32;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

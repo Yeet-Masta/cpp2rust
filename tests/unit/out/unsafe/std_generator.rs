@@ -306,7 +306,7 @@ pub unsafe fn __invoke_3(f: LvalueRef<*mut FnPtr<fn(i32) -> i32>>, args: RvalueR
     let f = f.as_ptr() as *mut *mut FnPtr<fn(i32) -> i32>;
     let args = args.as_ptr() as *mut i32;
     {
-        return reference_wrapper_operator_Call_4(LvalueRef::bind(f), RvalueRef::bind(args));
+        return reference_wrapper_operator_Call_4(LvalueRef::bind(f), RvalueRef::bind(args)) as i32;
     }
     panic!("ub: non-void function does not return a value")
 }

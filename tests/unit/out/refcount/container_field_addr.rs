@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -30,12 +34,12 @@ impl S {
         CxxVector::construct(field_ptr!(this, v), ());
     }
 }
-pub fn add_0(mut v: Ptr<CxxVector<i32>>, mut k: i32) {
+pub fn add_1(mut v: Ptr<CxxVector<i32>>, mut k: i32) {
     CxxVector::push_back(((v).clone()).bind_lvalue(), k);
 }
-pub fn run_1(mut h: Ptr<S>) {
+pub fn run_2(mut h: Ptr<S>) {
     {
-        add_0(field_ptr!(h, v), field!(h, tag).read())
+        add_1(field_ptr!(h, v), field!(h, tag).read())
     };
     let mut pv: Ptr<CxxVector<i32>> = field_ptr!(h, v);
     CxxVector::push_back(((pv).clone()).bind_lvalue(), {
@@ -56,7 +60,7 @@ fn main_0() -> i32 {
     object!(local, S::constructor_1());
     (*local.borrow_mut()).tag = 7;
     {
-        run_1(local.as_pointer())
+        run_2(local.as_pointer())
     };
     let mut heap: Ptr<S> = {
         let __p = Ptr::alloc(<S as ZeroInitialization>::zero_init());
@@ -65,7 +69,7 @@ fn main_0() -> i32 {
     };
     field!(heap, tag).write(7);
     {
-        run_1((heap).clone())
+        run_2((heap).clone())
     };
     {
         let __p = (heap).clone();
@@ -76,4 +80,19 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

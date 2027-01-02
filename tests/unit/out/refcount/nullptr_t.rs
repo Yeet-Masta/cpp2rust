@@ -109,10 +109,11 @@ fn main_0() -> i32 {
     let u: Value<TrueType> = Rc::new(RefCell::new(*t.borrow()));
     printf!(
         b"%d %d %d %d\n",
-        { integral_constant_operator_Call_9(LvalueRef::bind(five.as_pointer()),) },
+        ({ integral_constant_operator_Call_9(LvalueRef::bind(five.as_pointer()),) }) as i32,
         5 as i32,
-        ({ integral_constant_operator_Call_10(LvalueRef::bind(t.as_pointer()),) }) as i32,
-        (({ integral_constant_convert_11(LvalueRef::bind(u.as_pointer()),) }) as bool) as i32
+        (({ integral_constant_operator_Call_10(LvalueRef::bind(t.as_pointer()),) }) as bool) as i32,
+        ((({ integral_constant_convert_11(LvalueRef::bind(u.as_pointer()),) }) as bool) as bool)
+            as i32
     );
     printf!(b"%d\n", (8usize == 8usize) as i32);
     0

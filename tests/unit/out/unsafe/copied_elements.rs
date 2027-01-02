@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -179,7 +181,7 @@ impl Copier_Res_ {
         return Box::leak(Box::new((*p).clone())) as *mut Res;
     }
 }
-pub unsafe fn c1_1(o: LvalueRef<Const<Slice>>, mut i: i32) -> *mut Res {
+pub unsafe fn c1_2(o: LvalueRef<Const<Slice>>, mut i: i32) -> *mut Res {
     let o = o.as_ptr() as *const Slice;
     return Box::leak(Box::new((*(*o).ptr.offset((i) as isize)).clone())) as *mut Res;
 }
@@ -208,7 +210,7 @@ unsafe fn main_0() -> i32 {
         let mut t: Copier_Res_ = Copier_Res_ {
             ptr: r.as_mut_ptr(),
         };
-        let mut a: *mut Res = c1_1(LvalueRef::bind(&v), 1);
+        let mut a: *mut Res = c1_2(LvalueRef::bind(&v), 1);
         let mut b: *mut Res = {
             let _o: *const Copier_Res_ = &t;
             Copier_Res_::copy(LvalueRef::bind(&raw mut t), LvalueRef::bind(_o), 1)
@@ -275,4 +277,8 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

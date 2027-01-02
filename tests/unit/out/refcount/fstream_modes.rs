@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -108,7 +112,7 @@ impl Default for std_istreambuf_iterator_char__std_char_traits_char__ {
         }
     }
 }
-pub fn operator_ne_0(
+pub fn operator_ne_1(
     a: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
     b: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
 ) -> bool {
@@ -365,7 +369,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_9: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_9 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_1(
+                basic_string_construct_2(
                     all.clone(),
                     {
                         let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
@@ -537,7 +541,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_29 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_30 = Rc::new(RefCell::new((v).end())));
-            copy_2(
+            copy_3(
                 ParameterObject::bind(__tmp_29.as_pointer()),
                 ParameterObject::bind(__tmp_30.as_pointer()),
                 {
@@ -567,7 +571,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn copy_2(
+pub fn copy_3(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     out: std_ostream_iterator_int__char__std_char_traits_char__,
@@ -602,7 +606,7 @@ pub fn copy_2(
     }
     return (*out.borrow()).clone();
 }
-pub fn basic_string_construct_1(
+pub fn basic_string_construct_2(
     __return: Ptr<Vec<i8>>,
     first: std_istreambuf_iterator_char__std_char_traits_char__,
     last: std_istreambuf_iterator_char__std_char_traits_char__,
@@ -616,7 +620,7 @@ pub fn basic_string_construct_1(
     let string: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_string = DestroyGuard::new(&string);
     'loop_: while {
-        operator_ne_0(
+        operator_ne_1(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -644,4 +648,19 @@ pub fn basic_string_construct_1(
     __return.write((*string.borrow_mut()).take_chars());
     return;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

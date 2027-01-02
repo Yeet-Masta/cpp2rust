@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct MoveOnly {
@@ -111,11 +115,11 @@ impl NoexceptMove {
         field!(o, v).write(0);
     }
 }
-pub fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
+pub fn by_value_1(m: ParameterObject<MoveOnly>) -> i32 {
     let m = m.as_pointer();
     return field!(m, v).read();
 }
-pub fn make_1(__return: Ptr<MoveOnly>, mut v: i32) {
+pub fn make_2(__return: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));
     MoveOnly::constructor_3(__return.clone(), RvalueRef::bind(m.as_pointer()));
     return;
@@ -135,14 +139,14 @@ fn main_0() -> i32 {
     object!(d, MoveOnly::constructor_3(RvalueRef::bind(c.as_pointer())));
     assert!({ (*d.borrow()).v } == 1);
     assert!({ (*c.borrow()).v } == 0);
-    object!(e, MoveOnly, |e| ({ make_1(e.clone(), 5,) }));
+    object!(e, MoveOnly, |e| ({ make_2(e.clone(), 5,) }));
     assert!({ (*e.borrow()).v } == 5);
     {
         temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(__tmp_0, MoveOnly::constructor_1(__tmp_0.as_pointer(), 6));
-                by_value_0(ParameterObject::bind(__tmp_0.as_pointer()))
+                by_value_1(ParameterObject::bind(__tmp_0.as_pointer()))
             }) == 6
         )
     };
@@ -154,7 +158,7 @@ fn main_0() -> i32 {
                     __tmp_1,
                     MoveOnly::constructor_3(__tmp_1.as_pointer(), RvalueRef::bind(e.as_pointer()))
                 );
-                by_value_0(ParameterObject::bind(__tmp_1.as_pointer()))
+                by_value_1(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 5
         )
     };
@@ -247,4 +251,19 @@ impl Constructor<(RvalueRef<Self>,)> for NoexceptMove {
         NoexceptMove::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

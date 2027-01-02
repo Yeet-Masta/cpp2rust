@@ -2151,13 +2151,37 @@ impl std___control_block {
     }
     pub unsafe fn acquire(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) + (1_i64);
+            {
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
+    }
+    pub unsafe fn acquire_used(mut block: *mut std___control_block) -> bool {
+        if (block).is_null() {
+            return false;
+        }
+        let mut uses: i64 = ::libcc2rs::atomic_load_unsafe(&mut (*block).uses as *mut i64);
+        'loop_: while (uses) != (0_i64) {
+            if ::libcc2rs::atomic_compare_exchange_unsafe(
+                &mut (*block).uses as *mut i64,
+                &mut uses as *mut i64,
+                (uses) + (1_i64),
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
     pub unsafe fn release(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).uses = ((*block).uses) - (1_i64);
-            if ((*block).uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 std___control_block::dispose_virtual(LvalueRef::bind(&raw mut (*block)));
                 std___control_block::release_weak(block);
             }
@@ -2165,13 +2189,21 @@ impl std___control_block {
     }
     pub unsafe fn acquire_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) + (1_i64);
+            {
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_add(__a));
+            };
         }
     }
     pub unsafe fn release_weak(mut block: *mut std___control_block) {
         if !((block).is_null()) {
-            (*block).weak_uses = ((*block).weak_uses) - (1_i64);
-            if ((*block).weak_uses) == (0_i64) {
+            if ({
+                let __p = &mut (*block).weak_uses as *mut i64;
+                let __a = 1_i64;
+                ::libcc2rs::atomic_update_unsafe(__p, |__v: i64| __v.wrapping_sub(__a)).1
+            }) == (0_i64)
+            {
                 {
                     let __p = block;
                     if !__p.is_null() {
@@ -12711,9 +12743,7 @@ pub unsafe fn throwing___throw_bad_array_new_length_133() {
     );
 }
 pub unsafe fn checked_array_size_11(mut n: usize) -> usize {
-    if (n)
-        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
-            as usize)
+    if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
         throwing___throw_bad_array_new_length_133();
     }
@@ -12848,6 +12878,42 @@ pub unsafe fn char_traits_lt_9(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>
     }
     panic!("ub: non-void function does not return a value")
 }
+pub unsafe fn check_memory_of_vector_135(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<i64>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_132();
+    }
+}
+pub unsafe fn check_memory_of_vector_136(mut n: usize) {
+    if   ( n ) > (   (   (   ( 1_usize ) << ( 47 )   ) as u64   ) . wrapping_div (   ::std::mem::size_of::<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture>() as u64   ) as usize   )   { throwing___throw_bad_alloc_132 ( ) ;
+}
+}
+pub unsafe fn check_memory_of_vector_137(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_132();
+    }
+}
+pub unsafe fn check_memory_of_vector_138(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<
+            std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___capture,
+        >() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_132();
+    }
+}
+pub unsafe fn check_memory_of_vector_139(mut n: usize) {
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<
+            std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___capture,
+        >() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_132();
+    }
+}
 pub unsafe fn throwing_vector_construct_113(
     __return: *mut CxxVector<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture>,
     mut n: usize,
@@ -12856,6 +12922,7 @@ pub unsafe fn throwing_vector_construct_113(
     let allocator =  allocator.as_ptr() as *const CxxAllocator<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture>  ;
     if   ( n ) > (   (   9223372036854775807_usize as u64   ) . wrapping_div (   ::std::mem::size_of::<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture>() as u64   ) as usize   )   { throwing___throw_length_error_12 ( c"cannot create std::vector larger than max_size()" .as_ptr() , ) ;
 }
+    check_memory_of_vector_136(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -12873,6 +12940,7 @@ pub unsafe fn throwing_vector_construct_114(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_135(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -12890,6 +12958,7 @@ pub unsafe fn throwing_vector_construct_115(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_137(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -12919,6 +12988,7 @@ pub unsafe fn throwing_vector_construct_116(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_138(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -12948,6 +13018,7 @@ pub unsafe fn throwing_vector_construct_118(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
+    check_memory_of_vector_139(n);
     Constructor::construct(__return, (n,));
     return;
 }
@@ -12961,6 +13032,7 @@ pub unsafe fn throwing_vector_resize_82(
     if (n) > ((*self_).max_size()) {
         throwing___throw_length_error_12(c"vector::_M_fill_insert".as_ptr());
     }
+    check_memory_of_vector_135(n);
     CxxVector::resize_value((self_).bind_lvalue(), n, (value).bind_lvalue_const());
 }
 impl Constructor<(LvalueRef<Const<Self>>,)>

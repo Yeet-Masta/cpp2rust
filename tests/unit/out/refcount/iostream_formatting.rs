@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn operator_shl_1(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
     let o = o.as_pointer();
     let p = p.const_cast();
     return LvalueRef::bind({
@@ -47,7 +51,7 @@ pub struct P {
     #[offset(8)]
     pub y: f64,
 }
-pub fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
+pub fn operator_shr_2(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
     let i = i.as_pointer();
     let p = p.as_pointer();
     let mut c: i8 = 0_i8;
@@ -76,7 +80,7 @@ pub fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream
     };
     return LvalueRef::bind((i).clone());
 }
-pub fn side_2() -> i32 {
+pub fn side_3() -> i32 {
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| {
             __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[side]")))
@@ -84,7 +88,7 @@ pub fn side_2() -> i32 {
     };
     return 3;
 }
-pub fn str_3(__return: Ptr<Vec<i8>>, t: LvalueRef<Const<i32>>) {
+pub fn str_4(__return: Ptr<Vec<i8>>, t: LvalueRef<Const<i32>>) {
     let t = t.const_cast();
     let o: Value<Stream> = Rc::new(RefCell::new(Stream::from_bytes(Vec::new(), Stream::OUT)));
     let _dtor_o = DestroyGuard::new(&o);
@@ -95,11 +99,11 @@ pub fn str_3(__return: Ptr<Vec<i8>>, t: LvalueRef<Const<i32>>) {
     __return.write(bytes_to_string((*o.borrow()).contents().to_vec()));
     return;
 }
-pub fn str_4(__return: Ptr<Vec<i8>>, t: LvalueRef<Const<P>>) {
+pub fn str_5(__return: Ptr<Vec<i8>>, t: LvalueRef<Const<P>>) {
     let t = t.const_cast();
     let o: Value<Stream> = Rc::new(RefCell::new(Stream::from_bytes(Vec::new(), Stream::OUT)));
     let _dtor_o = DestroyGuard::new(&o);
-    operator_shl_0(
+    operator_shl_1(
         LvalueRef::bind(o.as_pointer()),
         LvalueRef::bind((t).clone()),
     );
@@ -457,17 +461,17 @@ fn main_0() -> i32 {
             match (
                 ({
                     let _o: Ptr<Stream> = ({
-                        operator_shl_0(
+                        operator_shl_1(
                             LvalueRef::bind(libcc2rs::cout()),
                             LvalueRef::bind(p.as_pointer()),
                         )
                     })
                     .as_pointer();
                     temporary!(__tmp_21 = Rc::new(RefCell::new(P { x: 3, y: 4_f64 })));
-                    operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(__tmp_21.as_pointer()))
+                    operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(__tmp_21.as_pointer()))
                 })
                 .as_pointer(),
-                { { side_2() } },
+                { { side_3() } },
             ) {
                 (__tmp_20, mut __tmp_22) => {
                     __tmp_20.with_mut(|__v: &mut Stream| __v.put(__tmp_22));
@@ -504,7 +508,7 @@ fn main_0() -> i32 {
     };
     let o: Value<Stream> = Rc::new(RefCell::new(Stream::from_bytes(Vec::new(), Stream::OUT)));
     let _dtor_o = DestroyGuard::new(&o);
-    operator_shl_0(
+    operator_shl_1(
         LvalueRef::bind({
             {
                 {
@@ -570,7 +574,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             {
                                 temporary!(__tmp_30 = Rc::new(RefCell::new(12)));
-                                str_3(__v.as_pointer(), LvalueRef::bind(__tmp_30.as_pointer()))
+                                str_4(__v.as_pointer(), LvalueRef::bind(__tmp_30.as_pointer()))
                             };
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }
@@ -587,7 +591,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         {
                             temporary!(__tmp_32 = Rc::new(RefCell::new(P { x: 9, y: 8_f64 })));
-                            str_4(__v.as_pointer(), LvalueRef::bind(__tmp_32.as_pointer()))
+                            str_5(__v.as_pointer(), LvalueRef::bind(__tmp_32.as_pointer()))
                         };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
@@ -630,7 +634,7 @@ fn main_0() -> i32 {
     let q: Value<P> = Rc::new(RefCell::new(<P>::default()));
     let mut c: i8 = 0_i8;
     match (({
-        operator_shr_1(
+        operator_shr_2(
             LvalueRef::bind({
                 {
                     {
@@ -660,7 +664,7 @@ fn main_0() -> i32 {
         match (
             match (
                 match (({
-                    operator_shl_0(
+                    operator_shl_1(
                         LvalueRef::bind({
                             {
                                 {
@@ -1122,4 +1126,19 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

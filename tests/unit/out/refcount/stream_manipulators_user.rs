@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -17,7 +21,7 @@ pub struct P {
     #[offset(4)]
     pub y: i32,
 }
-pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
+pub fn operator_shl_1(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
     let o = o.as_pointer();
     let p = p.const_cast();
     return LvalueRef::bind({
@@ -53,7 +57,7 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
         }
     });
 }
-pub fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
+pub fn operator_shr_2(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
     let i = i.as_pointer();
     let p = p.as_pointer();
     return LvalueRef::bind({
@@ -66,7 +70,7 @@ pub fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream
         })
     });
 }
-pub fn tab_2(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
+pub fn tab_3(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let o = o.as_pointer();
     return LvalueRef::bind({
         o.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\t"))));
@@ -91,20 +95,20 @@ fn main_0() -> i32 {
                     match (
                         match (
                             ({
-                                basic_ostream_operator_LessLess_3(
+                                basic_ostream_operator_LessLess_4(
                                     LvalueRef::bind(
                                         ({
                                             temporary!(
                                                 __tmp_7 = Rc::new(RefCell::new(P { x: 1, y: 2 }))
                                             );
-                                            operator_shl_0(
+                                            operator_shl_1(
                                                 LvalueRef::bind(s.as_pointer()),
                                                 LvalueRef::bind(__tmp_7.as_pointer()),
                                             )
                                         })
                                         .as_pointer(),
                                     ),
-                                    FnPtr::<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>::new(tab_2),
+                                    FnPtr::<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>::new(tab_3),
                                 )
                             })
                             .as_pointer(),
@@ -169,7 +173,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_i = DestroyGuard::new(&i);
     let p: Value<P> = Rc::new(RefCell::new(<P>::default()));
-    operator_shr_1(
+    operator_shr_2(
         LvalueRef::bind(i.as_pointer()),
         LvalueRef::bind(p.as_pointer()),
     );
@@ -183,7 +187,7 @@ fn main_0() -> i32 {
             match (
                 match (
                     ({
-                        operator_shl_0(
+                        operator_shl_1(
                             LvalueRef::bind(libcc2rs::cout()),
                             LvalueRef::bind(p.as_pointer()),
                         )
@@ -296,11 +300,26 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn basic_ostream_operator_LessLess_3(
+pub fn basic_ostream_operator_LessLess_4(
     self_: LvalueRef<Stream>,
     mut f: FnPtr<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>,
 ) -> LvalueRef<Stream> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind(({ f.call(LvalueRef::bind((self_).clone())) }).as_pointer());
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

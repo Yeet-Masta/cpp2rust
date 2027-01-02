@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -48,7 +52,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__t
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-pub fn __cpp2rust_new_node_0(
+pub fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> Ptr<std___cpp2rust_forward_node_int_> {
@@ -67,7 +71,7 @@ pub fn __cpp2rust_new_node_0(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_1(
+pub fn __cpp2rust_new_node_2(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> Ptr<std___cpp2rust_list_node_int_> {
@@ -86,7 +90,7 @@ pub fn __cpp2rust_new_node_1(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_2(
+pub fn __cpp2rust_delete_3(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     mut object: Ptr<std___cpp2rust_forward_node_int_>,
 ) {
@@ -95,7 +99,7 @@ pub fn __cpp2rust_delete_2(
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_3(
+pub fn __cpp2rust_delete_4(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     mut object: Ptr<std___cpp2rust_list_node_int_>,
 ) {
@@ -223,7 +227,7 @@ impl IteratorTraits for std___cpp2rust_forward_iterator_int__true_ {
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = ForwardIteratorTag;
 }
-pub fn operator_eq_4(
+pub fn operator_eq_5(
     a: LvalueRef<Const<std___cpp2rust_forward_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_forward_iterator_int__false_>>,
 ) -> bool {
@@ -231,7 +235,7 @@ pub fn operator_eq_4(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } == { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_5(
+pub fn operator_ne_6(
     a: LvalueRef<Const<std___cpp2rust_forward_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_forward_iterator_int__false_>>,
 ) -> bool {
@@ -396,7 +400,7 @@ impl std_forward_list_int__std_allocator_int__ {
     fn __delete(this: LvalueRef<Self>, mut node: Ptr<std___cpp2rust_forward_node_int_>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_2(
+            __cpp2rust_delete_3(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (node).clone(),
             )
@@ -471,7 +475,7 @@ impl std_forward_list_int__std_allocator_int__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_node_0(
+            __cpp2rust_new_node_1(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -618,7 +622,7 @@ impl IteratorTraits for std___cpp2rust_list_iterator_int__true_ {
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_eq_6(
+pub fn operator_eq_7(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
 ) -> bool {
@@ -626,7 +630,7 @@ pub fn operator_eq_6(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } == { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_7(
+pub fn operator_ne_8(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_int__false_>>,
 ) -> bool {
@@ -736,7 +740,7 @@ impl std_list_int__std_allocator_int__ {
     fn __delete(this: LvalueRef<Self>, mut node: Ptr<std___cpp2rust_list_node_int_>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_3(
+            __cpp2rust_delete_4(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (node).clone(),
             )
@@ -812,7 +816,7 @@ impl std_list_int__std_allocator_int__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_node_1(
+            __cpp2rust_new_node_2(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -844,7 +848,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_4 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_5 = Rc::new(RefCell::new((v).end())));
-            iota_8(
+            iota_9(
                 ParameterObject::bind(__tmp_4.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
                 0,
@@ -867,7 +871,7 @@ fn main_0() -> i32 {
                 )
             });
             temporary!(__tmp_9 = Rc::new(RefCell::new((v).end())));
-            rotate_9(
+            rotate_10(
                 it.clone(),
                 ParameterObject::bind(__tmp_6.as_pointer()),
                 ParameterObject::bind(__tmp_7.as_pointer()),
@@ -916,7 +920,7 @@ fn main_0() -> i32 {
                     )
                 });
                 temporary!(__tmp_16 = Rc::new(RefCell::new((v).end())));
-                rotate_9(
+                rotate_10(
                     __tmp_12.as_pointer(),
                     ParameterObject::bind(__tmp_13.as_pointer()),
                     ParameterObject::bind(__tmp_14.as_pointer()),
@@ -957,7 +961,7 @@ fn main_0() -> i32 {
             (temporary!(__tmp_19, {
                 temporary!(__tmp_20 = Rc::new(RefCell::new((v).begin())));
                 temporary!(__tmp_21 = Rc::new(RefCell::new((v).end())));
-                stable_partition_10(
+                stable_partition_11(
                     __tmp_19.as_pointer(),
                     ParameterObject::bind(__tmp_20.as_pointer()),
                     ParameterObject::bind(__tmp_21.as_pointer()),
@@ -1020,14 +1024,14 @@ fn main_0() -> i32 {
                     )
                 });
                 let mut m: std___cpp2rust_forward_iterator_int__false_ = {
-                    rotate_11(
+                    rotate_12(
                         {
                             std_forward_list_int__std_allocator_int__::begin_22(LvalueRef::bind(
                                 f.as_pointer(),
                             ))
                         },
                         {
-                            next_12(
+                            next_13(
                                 {
                                     std_forward_list_int__std_allocator_int__::begin_22(
                                         LvalueRef::bind(f.as_pointer()),
@@ -1057,7 +1061,7 @@ fn main_0() -> i32 {
                             ))
                         }));
                     'loop_: while {
-                        operator_ne_5(
+                        operator_ne_6(
                             LvalueRef::bind(__begin2.as_pointer()),
                             LvalueRef::bind(__end2.as_pointer()),
                         )
@@ -1080,7 +1084,7 @@ fn main_0() -> i32 {
                 printf!(
                     b" %d\n",
                     ({
-                        distance_13(
+                        distance_14(
                             {
                                 std_forward_list_int__std_allocator_int__::begin_22(
                                     LvalueRef::bind(f.as_pointer()),
@@ -1116,7 +1120,7 @@ fn main_0() -> i32 {
     });
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let p: Value<std___cpp2rust_list_iterator_int__false_> = Rc::new(RefCell::new({
-        stable_partition_14(
+        stable_partition_15(
             { std_list_int__std_allocator_int__::begin_19(LvalueRef::bind(l.as_pointer())) },
             { std_list_int__std_allocator_int__::end_22(LvalueRef::bind(l.as_pointer())) },
             lambda!(
@@ -1140,7 +1144,7 @@ fn main_0() -> i32 {
             std_list_int__std_allocator_int__::end_22(LvalueRef::bind(l.as_pointer()))
         }));
         'loop_: while {
-            operator_ne_7(
+            operator_ne_8(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -1201,7 +1205,7 @@ fn main_0() -> i32 {
                 )
             });
             temporary!(__tmp_33 = Rc::new(RefCell::new((w).end())));
-            inplace_merge_15(
+            inplace_merge_16(
                 ParameterObject::bind(__tmp_30.as_pointer()),
                 ParameterObject::bind(__tmp_31.as_pointer()),
                 ParameterObject::bind(__tmp_33.as_pointer()),
@@ -1216,7 +1220,7 @@ fn main_0() -> i32 {
             ({
                 temporary!(__tmp_34 = Rc::new(RefCell::new((w).begin())));
                 temporary!(__tmp_35 = Rc::new(RefCell::new((w).end())));
-                is_sorted_16(
+                is_sorted_17(
                     ParameterObject::bind(__tmp_34.as_pointer()),
                     ParameterObject::bind(__tmp_35.as_pointer()),
                 )
@@ -1225,7 +1229,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn advance_by_17(
+pub fn advance_by_18(
     it: LvalueRef<std___cpp2rust_forward_iterator_int__false_>,
     mut n: i64,
     _a2: InputIteratorTag,
@@ -1241,7 +1245,7 @@ pub fn advance_by_17(
         n.prefix_dec();
     }
 }
-pub fn advance_by_18(
+pub fn advance_by_19(
     it: LvalueRef<std___cpp2rust_list_iterator_int__false_>,
     mut n: i64,
     _a2: BidirectionalIteratorTag,
@@ -1261,7 +1265,7 @@ pub fn advance_by_18(
         n.prefix_inc();
     }
 }
-pub fn advance_by_19(
+pub fn advance_by_20(
     it: LvalueRef<RandomAccessIterator<i32>>,
     mut n: i64,
     _a2: RandomAccessIteratorTag,
@@ -1277,25 +1281,25 @@ pub fn advance_by_19(
         .as_pointer()
     };
 }
-pub fn advance_20(it: LvalueRef<std___cpp2rust_forward_iterator_int__false_>, mut n: i64) {
+pub fn advance_21(it: LvalueRef<std___cpp2rust_forward_iterator_int__false_>, mut n: i64) {
     let it = it.as_pointer();
     {
-        advance_by_17(LvalueRef::bind((it).clone()), n, InputIteratorTag)
+        advance_by_18(LvalueRef::bind((it).clone()), n, InputIteratorTag)
     };
 }
-pub fn advance_21(it: LvalueRef<RandomAccessIterator<i32>>, mut n: i64) {
+pub fn advance_22(it: LvalueRef<RandomAccessIterator<i32>>, mut n: i64) {
     let it = it.as_pointer();
     {
-        advance_by_19(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag)
+        advance_by_20(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag)
     };
 }
-pub fn advance_22(it: LvalueRef<std___cpp2rust_list_iterator_int__false_>, mut n: i64) {
+pub fn advance_23(it: LvalueRef<std___cpp2rust_list_iterator_int__false_>, mut n: i64) {
     let it = it.as_pointer();
     {
-        advance_by_18(LvalueRef::bind((it).clone()), n, BidirectionalIteratorTag)
+        advance_by_19(LvalueRef::bind((it).clone()), n, BidirectionalIteratorTag)
     };
 }
-pub fn distance_between_23(
+pub fn distance_between_24(
     first: std___cpp2rust_forward_iterator_int__false_,
     last: std___cpp2rust_forward_iterator_int__false_,
     _a2: InputIteratorTag,
@@ -1305,7 +1309,7 @@ pub fn distance_between_23(
     let _a2: Value<InputIteratorTag> = Rc::new(RefCell::new(_a2));
     let mut n: isize = 0_isize;
     'loop_: while {
-        operator_ne_5(
+        operator_ne_6(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -1319,7 +1323,7 @@ pub fn distance_between_23(
     }
     return n;
 }
-pub fn distance_between_24(
+pub fn distance_between_25(
     first: std___cpp2rust_list_iterator_int__false_,
     last: std___cpp2rust_list_iterator_int__false_,
     _a2: InputIteratorTag,
@@ -1329,7 +1333,7 @@ pub fn distance_between_24(
     let _a2: Value<InputIteratorTag> = Rc::new(RefCell::new(_a2));
     let mut n: isize = 0_isize;
     'loop_: while {
-        operator_ne_7(
+        operator_ne_8(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -1343,7 +1347,7 @@ pub fn distance_between_24(
     }
     return n;
 }
-pub fn distance_between_25(
+pub fn distance_between_26(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     _a2: RandomAccessIteratorTag,
@@ -1361,7 +1365,7 @@ pub fn distance_between_25(
         __r.as_pointer().read()
     };
 }
-pub fn distance_26(
+pub fn distance_27(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> isize {
@@ -1385,7 +1389,7 @@ pub fn distance_26(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            distance_between_25(
+            distance_between_26(
                 ParameterObject::bind(__tmp_36.as_pointer()),
                 ParameterObject::bind(__tmp_37.as_pointer()),
                 RandomAccessIteratorTag,
@@ -1393,29 +1397,29 @@ pub fn distance_26(
         };
     };
 }
-pub fn distance_13(
+pub fn distance_14(
     mut first: std___cpp2rust_forward_iterator_int__false_,
     mut last: std___cpp2rust_forward_iterator_int__false_,
 ) -> isize {
-    return { distance_between_23(first, last, InputIteratorTag) };
+    return { distance_between_24(first, last, InputIteratorTag) };
 }
-pub fn distance_27(
+pub fn distance_28(
     mut first: std___cpp2rust_list_iterator_int__false_,
     mut last: std___cpp2rust_list_iterator_int__false_,
 ) -> isize {
-    return { distance_between_24(first, last, InputIteratorTag) };
+    return { distance_between_25(first, last, InputIteratorTag) };
 }
-pub fn next_12(
+pub fn next_13(
     it: std___cpp2rust_forward_iterator_int__false_,
     mut n: isize,
 ) -> std___cpp2rust_forward_iterator_int__false_ {
     let it: Value<std___cpp2rust_forward_iterator_int__false_> = Rc::new(RefCell::new(it));
     {
-        advance_20(LvalueRef::bind(it.as_pointer()), n as i64)
+        advance_21(LvalueRef::bind(it.as_pointer()), n as i64)
     };
     return (*it.borrow()).clone();
 }
-pub fn iter_swap_28(
+pub fn iter_swap_29(
     a: ParameterObject<RandomAccessIterator<i32>>,
     b: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -1426,7 +1430,7 @@ pub fn iter_swap_28(
         ((Indirection::indirection(((b).clone()).bind_lvalue_const())).as_pointer()).bind_lvalue(),
     );
 }
-pub fn iter_swap_29(
+pub fn iter_swap_30(
     a: std___cpp2rust_forward_iterator_int__false_,
     b: std___cpp2rust_forward_iterator_int__false_,
 ) {
@@ -1449,7 +1453,7 @@ pub fn iter_swap_29(
         .bind_lvalue(),
     );
 }
-pub fn iter_swap_30(
+pub fn iter_swap_31(
     a: std___cpp2rust_list_iterator_int__false_,
     b: std___cpp2rust_list_iterator_int__false_,
 ) {
@@ -1472,7 +1476,7 @@ pub fn iter_swap_30(
         .bind_lvalue(),
     );
 }
-pub fn rotate_9(
+pub fn rotate_10(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     middle: ParameterObject<RandomAccessIterator<i32>>,
@@ -1538,7 +1542,7 @@ pub fn rotate_9(
                                 ((read.as_pointer()).bind_lvalue_const(),)
                             )
                         );
-                        iter_swap_28(
+                        iter_swap_29(
                             ParameterObject::bind(__tmp_38.as_pointer()),
                             ParameterObject::bind(__tmp_39.as_pointer()),
                         )
@@ -1607,7 +1611,7 @@ pub fn rotate_9(
                                     ((read.as_pointer()).bind_lvalue_const(),)
                                 )
                             );
-                            iter_swap_28(
+                            iter_swap_29(
                                 ParameterObject::bind(__tmp_40.as_pointer()),
                                 ParameterObject::bind(__tmp_41.as_pointer()),
                             )
@@ -1626,7 +1630,7 @@ pub fn rotate_9(
     );
     return;
 }
-pub fn rotate_11(
+pub fn rotate_12(
     first: std___cpp2rust_forward_iterator_int__false_,
     middle: std___cpp2rust_forward_iterator_int__false_,
     last: std___cpp2rust_forward_iterator_int__false_,
@@ -1635,7 +1639,7 @@ pub fn rotate_11(
     let middle: Value<std___cpp2rust_forward_iterator_int__false_> = Rc::new(RefCell::new(middle));
     let last: Value<std___cpp2rust_forward_iterator_int__false_> = Rc::new(RefCell::new(last));
     if {
-        operator_eq_4(
+        operator_eq_5(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(middle.as_pointer()),
         )
@@ -1643,7 +1647,7 @@ pub fn rotate_11(
         return (*last.borrow()).clone();
     }
     if {
-        operator_eq_4(
+        operator_eq_5(
             LvalueRef::bind(middle.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -1658,14 +1662,14 @@ pub fn rotate_11(
         let read: Value<std___cpp2rust_forward_iterator_int__false_> =
             Rc::new(RefCell::new((*middle.borrow()).clone()));
         'loop_: while {
-            operator_ne_5(
+            operator_ne_6(
                 LvalueRef::bind(read.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
         } {
             'for_body: {
                 if {
-                    operator_eq_4(
+                    operator_eq_5(
                         LvalueRef::bind(write.as_pointer()),
                         LvalueRef::bind(next_read.as_pointer()),
                     )
@@ -1676,7 +1680,7 @@ pub fn rotate_11(
                     )
                     .as_pointer();
                 }
-                ({ iter_swap_29({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
+                ({ iter_swap_30({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
                 std___cpp2rust_forward_iterator_int__false_::operator_inc_6(LvalueRef::bind(
                     write.as_pointer(),
                 ));
@@ -1688,7 +1692,7 @@ pub fn rotate_11(
     }
     let mut result: std___cpp2rust_forward_iterator_int__false_ = (*write.borrow()).clone();
     'loop_: while {
-        operator_ne_5(
+        operator_ne_6(
             LvalueRef::bind(write.as_pointer()),
             LvalueRef::bind(next_read.as_pointer()),
         )
@@ -1704,14 +1708,14 @@ pub fn rotate_11(
             let read: Value<std___cpp2rust_forward_iterator_int__false_> =
                 Rc::new(RefCell::new((next_middle).clone()));
             'loop_: while {
-                operator_ne_5(
+                operator_ne_6(
                     LvalueRef::bind(read.as_pointer()),
                     LvalueRef::bind(last.as_pointer()),
                 )
             } {
                 'for_body: {
                     if {
-                        operator_eq_4(
+                        operator_eq_5(
                             LvalueRef::bind(write.as_pointer()),
                             LvalueRef::bind(next_read.as_pointer()),
                         )
@@ -1722,7 +1726,7 @@ pub fn rotate_11(
                         )
                         .as_pointer();
                     }
-                    ({ iter_swap_29({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
+                    ({ iter_swap_30({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
                     std___cpp2rust_forward_iterator_int__false_::operator_inc_6(LvalueRef::bind(
                         write.as_pointer(),
                     ));
@@ -1735,7 +1739,7 @@ pub fn rotate_11(
     }
     return result;
 }
-pub fn rotate_31(
+pub fn rotate_32(
     first: std___cpp2rust_list_iterator_int__false_,
     middle: std___cpp2rust_list_iterator_int__false_,
     last: std___cpp2rust_list_iterator_int__false_,
@@ -1744,7 +1748,7 @@ pub fn rotate_31(
     let middle: Value<std___cpp2rust_list_iterator_int__false_> = Rc::new(RefCell::new(middle));
     let last: Value<std___cpp2rust_list_iterator_int__false_> = Rc::new(RefCell::new(last));
     if {
-        operator_eq_6(
+        operator_eq_7(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(middle.as_pointer()),
         )
@@ -1752,7 +1756,7 @@ pub fn rotate_31(
         return (*last.borrow()).clone();
     }
     if {
-        operator_eq_6(
+        operator_eq_7(
             LvalueRef::bind(middle.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -1767,14 +1771,14 @@ pub fn rotate_31(
         let read: Value<std___cpp2rust_list_iterator_int__false_> =
             Rc::new(RefCell::new((*middle.borrow()).clone()));
         'loop_: while {
-            operator_ne_7(
+            operator_ne_8(
                 LvalueRef::bind(read.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
         } {
             'for_body: {
                 if {
-                    operator_eq_6(
+                    operator_eq_7(
                         LvalueRef::bind(write.as_pointer()),
                         LvalueRef::bind(next_read.as_pointer()),
                     )
@@ -1785,7 +1789,7 @@ pub fn rotate_31(
                     )
                     .as_pointer();
                 }
-                ({ iter_swap_30({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
+                ({ iter_swap_31({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
                 std___cpp2rust_list_iterator_int__false_::operator_inc_6(LvalueRef::bind(
                     write.as_pointer(),
                 ));
@@ -1797,7 +1801,7 @@ pub fn rotate_31(
     }
     let mut result: std___cpp2rust_list_iterator_int__false_ = (*write.borrow()).clone();
     'loop_: while {
-        operator_ne_7(
+        operator_ne_8(
             LvalueRef::bind(write.as_pointer()),
             LvalueRef::bind(next_read.as_pointer()),
         )
@@ -1813,14 +1817,14 @@ pub fn rotate_31(
             let read: Value<std___cpp2rust_list_iterator_int__false_> =
                 Rc::new(RefCell::new((next_middle).clone()));
             'loop_: while {
-                operator_ne_7(
+                operator_ne_8(
                     LvalueRef::bind(read.as_pointer()),
                     LvalueRef::bind(last.as_pointer()),
                 )
             } {
                 'for_body: {
                     if {
-                        operator_eq_6(
+                        operator_eq_7(
                             LvalueRef::bind(write.as_pointer()),
                             LvalueRef::bind(next_read.as_pointer()),
                         )
@@ -1831,7 +1835,7 @@ pub fn rotate_31(
                         )
                         .as_pointer();
                     }
-                    ({ iter_swap_30({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
+                    ({ iter_swap_31({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
                     std___cpp2rust_list_iterator_int__false_::operator_inc_6(LvalueRef::bind(
                         write.as_pointer(),
                     ));
@@ -1844,7 +1848,7 @@ pub fn rotate_31(
     }
     return result;
 }
-pub fn partition_halves_32(
+pub fn partition_halves_33(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -1876,7 +1880,7 @@ pub fn partition_halves_32(
         Constructor::construct(middle.clone(), (((first).clone()).bind_lvalue_const(),))
     });
     {
-        advance_21(LvalueRef::bind(middle.as_pointer()), n / 2_i64)
+        advance_22(LvalueRef::bind(middle.as_pointer()), n / 2_i64)
     };
     object!(begin, RandomAccessIterator<i32>, |begin| {
         temporary!(__tmp_42: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1896,7 +1900,7 @@ pub fn partition_halves_32(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            partition_halves_32(
+            partition_halves_33(
                 begin.clone(),
                 ParameterObject::bind(__tmp_42.as_pointer()),
                 ParameterObject::bind(__tmp_43.as_pointer()),
@@ -1923,7 +1927,7 @@ pub fn partition_halves_32(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            partition_halves_32(
+            partition_halves_33(
                 end.clone(),
                 ParameterObject::bind(__tmp_44.as_pointer()),
                 ParameterObject::bind(__tmp_45.as_pointer()),
@@ -1958,7 +1962,7 @@ pub fn partition_halves_32(
                     ((end.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            rotate_9(
+            rotate_10(
                 __return.clone(),
                 ParameterObject::bind(__tmp_46.as_pointer()),
                 ParameterObject::bind(__tmp_47.as_pointer()),
@@ -1968,7 +1972,7 @@ pub fn partition_halves_32(
     };
     return;
 }
-pub fn partition_halves_33(
+pub fn partition_halves_34(
     first: std___cpp2rust_list_iterator_int__false_,
     mut last: std___cpp2rust_list_iterator_int__false_,
     pred: LvalueRef<FnPtr<fn(i32) -> bool>>,
@@ -1996,10 +2000,10 @@ pub fn partition_halves_33(
     let middle: Value<std___cpp2rust_list_iterator_int__false_> =
         Rc::new(RefCell::new((*first.borrow()).clone()));
     {
-        advance_22(LvalueRef::bind(middle.as_pointer()), n / 2_i64)
+        advance_23(LvalueRef::bind(middle.as_pointer()), n / 2_i64)
     };
     let mut begin: std___cpp2rust_list_iterator_int__false_ = {
-        partition_halves_33(
+        partition_halves_34(
             { (*first.borrow()).clone() },
             { (*middle.borrow()).clone() },
             LvalueRef::bind((pred).clone()),
@@ -2007,16 +2011,16 @@ pub fn partition_halves_33(
         )
     };
     let mut end: std___cpp2rust_list_iterator_int__false_ = {
-        partition_halves_33(
+        partition_halves_34(
             { (*middle.borrow()).clone() },
             (last).clone(),
             LvalueRef::bind((pred).clone()),
             n - (n / 2_i64),
         )
     };
-    return { rotate_31(begin, { (*middle.borrow()).clone() }, end) };
+    return { rotate_32(begin, { (*middle.borrow()).clone() }, end) };
 }
-pub fn stable_partition_10(
+pub fn stable_partition_11(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2052,7 +2056,7 @@ pub fn stable_partition_10(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            partition_halves_32(
+            partition_halves_33(
                 __return.clone(),
                 ParameterObject::bind(__tmp_49.as_pointer()),
                 ParameterObject::bind(__tmp_50.as_pointer()),
@@ -2072,7 +2076,7 @@ pub fn stable_partition_10(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    distance_26(
+                    distance_27(
                         ParameterObject::bind(__tmp_51.as_pointer()),
                         ParameterObject::bind(__tmp_52.as_pointer()),
                     )
@@ -2082,7 +2086,7 @@ pub fn stable_partition_10(
     };
     return;
 }
-pub fn stable_partition_14(
+pub fn stable_partition_15(
     first: std___cpp2rust_list_iterator_int__false_,
     last: std___cpp2rust_list_iterator_int__false_,
     pred: FnPtr<fn(i32) -> bool>,
@@ -2091,7 +2095,7 @@ pub fn stable_partition_14(
     let last: Value<std___cpp2rust_list_iterator_int__false_> = Rc::new(RefCell::new(last));
     let pred: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(pred));
     if {
-        operator_eq_6(
+        operator_eq_7(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -2099,15 +2103,15 @@ pub fn stable_partition_14(
         return (*first.borrow()).clone();
     }
     return {
-        partition_halves_33(
+        partition_halves_34(
             { (*first.borrow()).clone() },
             { (*last.borrow()).clone() },
             LvalueRef::bind(pred.as_pointer()),
-            ({ distance_27({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) }) as i64,
+            ({ distance_28({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) }) as i64,
         )
     };
 }
-pub fn is_sorted_until_34(
+pub fn is_sorted_until_35(
     __return: Ptr<RandomAccessIterator<i32>>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2151,7 +2155,7 @@ pub fn is_sorted_until_34(
     Constructor::construct(__return.clone(), (((last).clone()).bind_rvalue(),));
     return;
 }
-pub fn is_sorted_16(
+pub fn is_sorted_17(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) -> bool {
@@ -2177,7 +2181,7 @@ pub fn is_sorted_16(
                         (((last).clone()).bind_lvalue_const(),)
                     )
                 );
-                is_sorted_until_34(
+                is_sorted_until_35(
                     __tmp_53.as_pointer(),
                     ParameterObject::bind(__tmp_54.as_pointer()),
                     ParameterObject::bind(__tmp_55.as_pointer()),
@@ -2188,7 +2192,7 @@ pub fn is_sorted_16(
         )
     };
 }
-pub fn merge_ranges_35(
+pub fn merge_ranges_36(
     first: ParameterObject<RandomAccessIterator<i32>>,
     middle: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2233,7 +2237,7 @@ pub fn merge_ranges_35(
                             (((middle).clone()).bind_lvalue_const(),)
                         )
                     );
-                    iter_swap_28(
+                    iter_swap_29(
                         ParameterObject::bind(__tmp_56.as_pointer()),
                         ParameterObject::bind(__tmp_57.as_pointer()),
                     )
@@ -2253,7 +2257,7 @@ pub fn merge_ranges_35(
     if n1 > n2 {
         half1 = n1 / 2_i64;
         {
-            advance_21(LvalueRef::bind(cut1.as_pointer()), half1)
+            advance_22(LvalueRef::bind(cut1.as_pointer()), half1)
         };
         {
             let mut n: i64 = n2;
@@ -2263,7 +2267,7 @@ pub fn merge_ranges_35(
                     ((cut2.as_pointer()).bind_lvalue_const(),)
                 ));
                 {
-                    advance_21(LvalueRef::bind(it.as_pointer()), n / 2_i64)
+                    advance_22(LvalueRef::bind(it.as_pointer()), n / 2_i64)
                 };
                 if {
                     cpp2rust_library_LessElements::operator_call_1_int_int(
@@ -2295,7 +2299,7 @@ pub fn merge_ranges_35(
     } else {
         half2 = n2 / 2_i64;
         {
-            advance_21(LvalueRef::bind(cut2.as_pointer()), half2)
+            advance_22(LvalueRef::bind(cut2.as_pointer()), half2)
         };
         {
             let mut n: i64 = n1;
@@ -2305,7 +2309,7 @@ pub fn merge_ranges_35(
                     ((cut1.as_pointer()).bind_lvalue_const(),)
                 ));
                 {
-                    advance_21(LvalueRef::bind(it.as_pointer()), n / 2_i64)
+                    advance_22(LvalueRef::bind(it.as_pointer()), n / 2_i64)
                 };
                 if !({
                     cpp2rust_library_LessElements::operator_call_1_int_int(
@@ -2361,7 +2365,7 @@ pub fn merge_ranges_35(
                     ((cut2.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            rotate_9(
+            rotate_10(
                 next.clone(),
                 ParameterObject::bind(__tmp_58.as_pointer()),
                 ParameterObject::bind(__tmp_59.as_pointer()),
@@ -2395,7 +2399,7 @@ pub fn merge_ranges_35(
                     ((next.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            merge_ranges_35(
+            merge_ranges_36(
                 ParameterObject::bind(__tmp_61.as_pointer()),
                 ParameterObject::bind(__tmp_62.as_pointer()),
                 ParameterObject::bind(__tmp_63.as_pointer()),
@@ -2431,7 +2435,7 @@ pub fn merge_ranges_35(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            merge_ranges_35(
+            merge_ranges_36(
                 ParameterObject::bind(__tmp_64.as_pointer()),
                 ParameterObject::bind(__tmp_65.as_pointer()),
                 ParameterObject::bind(__tmp_66.as_pointer()),
@@ -2460,7 +2464,7 @@ impl cpp2rust_library_LessElements {
         return { a.read() } < { b.read() };
     }
 }
-pub fn inplace_merge_15(
+pub fn inplace_merge_16(
     first: ParameterObject<RandomAccessIterator<i32>>,
     middle: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -2500,7 +2504,7 @@ pub fn inplace_merge_15(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            merge_ranges_35(
+            merge_ranges_36(
                 ParameterObject::bind(__tmp_67.as_pointer()),
                 ParameterObject::bind(__tmp_68.as_pointer()),
                 ParameterObject::bind(__tmp_69.as_pointer()),
@@ -2519,7 +2523,7 @@ pub fn inplace_merge_15(
                             (((middle).clone()).bind_lvalue_const(),)
                         )
                     );
-                    distance_26(
+                    distance_27(
                         ParameterObject::bind(__tmp_70.as_pointer()),
                         ParameterObject::bind(__tmp_71.as_pointer()),
                     )
@@ -2539,7 +2543,7 @@ pub fn inplace_merge_15(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    distance_26(
+                    distance_27(
                         ParameterObject::bind(__tmp_72.as_pointer()),
                         ParameterObject::bind(__tmp_73.as_pointer()),
                     )
@@ -2549,7 +2553,7 @@ pub fn inplace_merge_15(
         }
     };
 }
-pub fn iota_8(
+pub fn iota_9(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut value: i32,
@@ -2653,6 +2657,19 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_list_iterator_int__false
         __return.write(args.read());
     }
 }
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_forward_list_int__std_allocator_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_forward_list_int__std_allocator_int__::copy_assign is never defined")
@@ -2673,4 +2690,6 @@ impl MoveAssignable for std_list_int__std_allocator_int__ {
         unreachable!("std_list_int__std_allocator_int__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

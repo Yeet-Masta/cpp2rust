@@ -103,6 +103,8 @@ impl IteratorTraits for std_reverse_iterator_const_short_ptr_ {
     type Reference = LvalueRef<Const<i16>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -194,7 +196,7 @@ pub struct std_basic_string_view_short__std_char_traits_short__ {
     size_: usize,
 }
 impl std_basic_string_view_short__std_char_traits_short__ {}
-pub unsafe fn operator_shl_4(
+pub unsafe fn operator_shl_5(
     out: LvalueRef<Stream>,
     mut chars: std_basic_string_view_char__std_char_traits_char__,
 ) -> LvalueRef<Stream> {
@@ -241,9 +243,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_61_const_char_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_5: std::cell::LazyCell<usize> =
+pub static mut npos_6: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_eq_6(
+pub unsafe fn operator_eq_7(
     a: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
     >,
@@ -253,8 +255,8 @@ pub unsafe fn operator_eq_6(
         as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
     return   ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::compare_148 ( LvalueRef::bind(&raw const ( * a ) ) , b , ) ) == ( 0 )   ;
 }
-pub type anon_7 = usize;
-pub const anon_7___local: anon_7 = 3;
+pub type anon_8 = usize;
+pub const anon_8___local: anon_8 = 3;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -360,10 +362,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return if ((*this).capacity_) > (anon_7___local as usize) {
+        return if ((*this).capacity_) > (anon_8___local as usize) {
             (*this).capacity_
         } else {
-            anon_7___local as usize
+            anon_8___local as usize
         };
     }
     pub unsafe fn append_56(
@@ -670,7 +672,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_5 = 0_i32);
-                char_traits_eq_8(
+                char_traits_eq_9(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_5),
                 )
@@ -704,14 +706,14 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
                     if {
                         let _a: *const i32 = &(*a.offset((i) as isize));
                         let _b: *const i32 = &(*b.offset((i) as isize));
-                        char_traits_lt_9(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_10(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const i32 = &(*b.offset((i) as isize));
                         let _b: *const i32 = &(*a.offset((i) as isize));
-                        char_traits_lt_9(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_10(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -796,7 +798,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity(
                 LvalueRef::bind(this),
             ),
-        ))) && ((n) > (anon_7___local as usize))
+        ))) && ((n) > (anon_8___local as usize))
         {
             ( 2_usize ) . wrapping_mul ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this ) , ) )
         } else {
@@ -900,9 +902,9 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_10: std::cell::LazyCell<usize> =
+pub static mut npos_11: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_add_11(
+pub unsafe fn operator_add_12(
     __return: *mut std_basic_string_char__Tr__std_allocator_char__,
     mut a: libc::c_char,
     b: LvalueRef<Const<std_basic_string_char__Tr__std_allocator_char__>>,
@@ -923,7 +925,7 @@ pub unsafe fn operator_add_11(
     };
     return;
 }
-pub unsafe fn operator_add_12(
+pub unsafe fn operator_add_13(
     __return: *mut std_basic_string_char__Tr__std_allocator_char__,
     a: RvalueRef<std_basic_string_char__Tr__std_allocator_char__>,
     b: LvalueRef<Const<std_basic_string_char__Tr__std_allocator_char__>>,
@@ -942,7 +944,7 @@ pub unsafe fn operator_add_12(
     );
     return;
 }
-pub unsafe fn operator_add_13(
+pub unsafe fn operator_add_14(
     __return: *mut std_basic_string_char__Tr__std_allocator_char__,
     a: RvalueRef<std_basic_string_char__Tr__std_allocator_char__>,
     mut b: *const libc::c_char,
@@ -960,7 +962,7 @@ pub unsafe fn operator_add_13(
     );
     return;
 }
-pub unsafe fn operator_eq_14(
+pub unsafe fn operator_eq_15(
     a: LvalueRef<Const<std_basic_string_char__Tr__std_allocator_char__>>,
     b: LvalueRef<Const<std_basic_string_char__Tr__std_allocator_char__>>,
 ) -> bool {
@@ -972,7 +974,7 @@ pub unsafe fn operator_eq_14(
             LvalueRef::bind(b),
         )) == (0));
 }
-pub unsafe fn operator_lt_15(
+pub unsafe fn operator_lt_16(
     a: LvalueRef<Const<std_basic_string_char__Tr__std_allocator_char__>>,
     mut b: *const libc::c_char,
 ) -> bool {
@@ -982,8 +984,8 @@ pub unsafe fn operator_lt_15(
         b,
     )) < (0);
 }
-pub type anon_16 = usize;
-pub const anon_16___local: anon_16 = 15;
+pub type anon_17 = usize;
+pub const anon_17___local: anon_17 = 15;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1079,10 +1081,10 @@ impl std_basic_string_char__Tr__std_allocator_char__ {
     }
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr() as *const std_basic_string_char__Tr__std_allocator_char__;
-        return if ((*this).capacity_) > (anon_16___local as usize) {
+        return if ((*this).capacity_) > (anon_17___local as usize) {
             (*this).capacity_
         } else {
-            anon_16___local as usize
+            anon_17___local as usize
         };
     }
     pub unsafe fn reserve_44(this: LvalueRef<Self>, mut n: usize) {
@@ -1764,7 +1766,7 @@ impl std_basic_string_char__Tr__std_allocator_char__ {
             < ((2_usize).wrapping_mul(std_basic_string_char__Tr__std_allocator_char__::capacity(
                 LvalueRef::bind(this),
             ))))
-            && ((n) > (anon_16___local as usize))
+            && ((n) > (anon_17___local as usize))
         {
             (2_usize).wrapping_mul(std_basic_string_char__Tr__std_allocator_char__::capacity(
                 LvalueRef::bind(this),
@@ -1926,9 +1928,9 @@ impl Destructible for std_basic_string_char__Tr__std_allocator_char__ {
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_17: std::cell::LazyCell<usize> =
+pub static mut npos_18: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_add_18(
+pub unsafe fn operator_add_19(
     __return: *mut std_basic_string_char__std_char_traits_char___Al_char__,
     a: LvalueRef<Const<std_basic_string_char__std_char_traits_char___Al_char__>>,
     mut b: *const libc::c_char,
@@ -1948,15 +1950,15 @@ pub unsafe fn operator_add_18(
     };
     return;
 }
-pub unsafe fn operator_shl_19(
+pub unsafe fn operator_shl_20(
     os: LvalueRef<Stream>,
     s: LvalueRef<Const<std_basic_string_char__std_char_traits_char___Al_char__>>,
 ) -> LvalueRef<Stream> {
     let os = os.as_ptr() as *mut Stream;
     let s = s.as_ptr() as *const std_basic_string_char__std_char_traits_char___Al_char__;
-    return LvalueRef ::bind ( & mut ( * ((  { let _out: *mut Stream  = os ; operator_shl_4 ( LvalueRef ::bind ( _out ) , std_basic_string_char__std_char_traits_char___Al_char__::to_std_basic_string_view_char__std_char_traits_char__ ( LvalueRef::bind(&raw const ( * s ) ) , ) , ) }   ).as_ptr() as *mut Stream ) ) ) ;
+    return LvalueRef ::bind ( & mut ( * ((  { let _out: *mut Stream  = os ; operator_shl_5 ( LvalueRef ::bind ( _out ) , std_basic_string_char__std_char_traits_char___Al_char__::to_std_basic_string_view_char__std_char_traits_char__ ( LvalueRef::bind(&raw const ( * s ) ) , ) , ) }   ).as_ptr() as *mut Stream ) ) ) ;
 }
-pub unsafe fn operator_shr_20(
+pub unsafe fn operator_shr_21(
     is: LvalueRef<Stream>,
     s: LvalueRef<std_basic_string_char__std_char_traits_char___Al_char__>,
 ) -> LvalueRef<Stream> {
@@ -1981,7 +1983,7 @@ pub unsafe fn operator_shr_20(
     }
     return LvalueRef::bind(is);
 }
-pub unsafe fn getline_21(
+pub unsafe fn getline_22(
     is: LvalueRef<Stream>,
     s: LvalueRef<std_basic_string_char__std_char_traits_char___Al_char__>,
     mut delimiter: libc::c_char,
@@ -2007,8 +2009,8 @@ pub unsafe fn getline_21(
     }
     return LvalueRef::bind(is);
 }
-pub type anon_22 = usize;
-pub const anon_22___local: anon_22 = 15;
+pub type anon_23 = usize;
+pub const anon_23___local: anon_23 = 15;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2094,10 +2096,10 @@ impl std_basic_string_char__std_char_traits_char___Al_char__ {
     }
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr() as *const std_basic_string_char__std_char_traits_char___Al_char__;
-        return if ((*this).capacity_) > (anon_22___local as usize) {
+        return if ((*this).capacity_) > (anon_23___local as usize) {
             (*this).capacity_
         } else {
-            anon_22___local as usize
+            anon_23___local as usize
         };
     }
     pub unsafe fn reserve_44(this: LvalueRef<Self>, mut n: usize) {
@@ -2311,7 +2313,7 @@ impl std_basic_string_char__std_char_traits_char___Al_char__ {
             temporary!(__tmp_10: libc::c_char = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_10 = 0 as libc::c_char);
-                char_traits_eq_23(
+                char_traits_eq_24(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_10),
                 )
@@ -2403,7 +2405,7 @@ impl std_basic_string_char__std_char_traits_char___Al_char__ {
     unsafe fn __allocate(this: LvalueRef<Self>, mut n: usize) -> *mut libc::c_char {
         let this = this.as_ptr() as *mut std_basic_string_char__std_char_traits_char___Al_char__;
         {
-            let mut allocated: *mut libc::c_char = allocator_traits_allocate_24(
+            let mut allocated: *mut libc::c_char = allocator_traits_allocate_25(
                 LvalueRef::bind(&mut (*this).allocator_),
                 (n).wrapping_add(1_usize),
             );
@@ -2411,7 +2413,7 @@ impl std_basic_string_char__std_char_traits_char___Al_char__ {
                 let mut i: usize = 0_usize;
                 'loop_: while (i) <= (n) {
                     'for_body: {
-                        allocator_traits_construct_25(
+                        allocator_traits_construct_26(
                             LvalueRef::bind(&mut (*this).allocator_),
                             allocated.offset((i) as isize),
                         );
@@ -2427,7 +2429,7 @@ impl std_basic_string_char__std_char_traits_char___Al_char__ {
         let this = this.as_ptr() as *mut std_basic_string_char__std_char_traits_char___Al_char__;
         {
             if !((allocated).is_null()) {
-                allocator_traits_deallocate_26(
+                allocator_traits_deallocate_27(
                     LvalueRef::bind(&mut (*this).allocator_),
                     allocated,
                     (n).wrapping_add(1_usize),
@@ -2450,7 +2452,7 @@ impl std_basic_string_char__std_char_traits_char___Al_char__ {
                     this,
                 )),
             )))
-            && ((n) > (anon_22___local as usize))
+            && ((n) > (anon_23___local as usize))
         {
             (2_usize).wrapping_mul(
                 std_basic_string_char__std_char_traits_char___Al_char__::capacity(LvalueRef::bind(
@@ -2535,10 +2537,10 @@ impl Default for std_basic_string_char__std_char_traits_char___Al_char__ {
         }
     }
 }
-pub static mut npos_27: std::cell::LazyCell<usize> =
+pub static mut npos_28: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub type anon_28 = usize;
-pub const anon_28___local: anon_28 = 7;
+pub type anon_29 = usize;
+pub const anon_29___local: anon_29 = 7;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2589,10 +2591,10 @@ impl std_basic_string_short__std_char_traits_short___std_allocator_short__ {
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_short__std_char_traits_short___std_allocator_short__;
-        return if ((*this).capacity_) > (anon_28___local as usize) {
+        return if ((*this).capacity_) > (anon_29___local as usize) {
             (*this).capacity_
         } else {
-            anon_28___local as usize
+            anon_29___local as usize
         };
     }
     pub unsafe fn append_56(
@@ -2819,7 +2821,7 @@ impl std_basic_string_short__std_char_traits_short___std_allocator_short__ {
                     LvalueRef::bind(this),
                 ),
             )))
-            && ((n) > (anon_28___local as usize))
+            && ((n) > (anon_29___local as usize))
         {
             (2_usize).wrapping_mul(
                 std_basic_string_short__std_char_traits_short___std_allocator_short__::capacity(
@@ -2967,7 +2969,7 @@ impl Tr {
         return std::ptr::null();
     }
 }
-pub static mut count_29: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut count_30: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2979,7 +2981,7 @@ pub struct Al_char_ {
 impl Al_char_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut libc::c_char {
         let this = this.as_ptr() as *mut Al_char_;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut count_29)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut count_30)).prefix_inc();
         return {
             temporary!(__tmp_11: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             <CxxAllocator<libc::c_char> as Cpp17Allocator>::allocate(
@@ -2990,7 +2992,7 @@ impl Al_char_ {
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut libc::c_char, mut n: usize) {
         let this = this.as_ptr() as *mut Al_char_;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut count_29)).prefix_dec();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut count_30)).prefix_dec();
         {
             temporary!(__tmp_12: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             <CxxAllocator<libc::c_char> as Cpp17Allocator>::deallocate(
@@ -3029,7 +3031,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_18 = {
                 {
                     let _a: *const std_basic_string_char__Tr__std_allocator_char__ = &a;
-                    operator_eq_14(LvalueRef::bind(_a), LvalueRef::bind(&b))
+                    operator_eq_15(LvalueRef::bind(_a), LvalueRef::bind(&b))
                 }
             };
             {
@@ -3041,7 +3043,7 @@ unsafe fn main_0() -> i32 {
             (__tmp_17,) => {
                 (*__tmp_17).put({
                     let _a: *const std_basic_string_char__Tr__std_allocator_char__ = &a;
-                    operator_lt_15(LvalueRef::bind(_a), c"help".as_ptr())
+                    operator_lt_16(LvalueRef::bind(_a), c"help".as_ptr())
                 });
                 &raw mut (*__tmp_17)
             }
@@ -3132,15 +3134,15 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_19, {
                 temporary!(
                     __tmp_20,
-                    operator_add_11(&raw mut __tmp_20, 'c' as libc::c_char, LvalueRef::bind(&a),)
+                    operator_add_12(&raw mut __tmp_20, 'c' as libc::c_char, LvalueRef::bind(&a),)
                 );
-                operator_add_12(
+                operator_add_13(
                     &raw mut __tmp_19,
                     RvalueRef::bind(&mut __tmp_20),
                     LvalueRef::bind(&b),
                 )
             });
-            operator_add_13(c, RvalueRef::bind(&mut __tmp_19), c"d".as_ptr())
+            operator_add_14(c, RvalueRef::bind(&mut __tmp_19), c"d".as_ptr())
         }
     });
     {
@@ -3187,16 +3189,16 @@ unsafe fn main_0() -> i32 {
             std_basic_string_char__std_char_traits_char___Al_char__,
             |y| ({
                 let _a: *const std_basic_string_char__std_char_traits_char___Al_char__ = &x;
-                operator_add_18(y, LvalueRef::bind(_a), c"!".as_ptr())
+                operator_add_19(y, LvalueRef::bind(_a), c"!".as_ptr())
             })
         );
         match ((({
             let _os: *mut Stream = &mut (*(({
                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                operator_shl_19(LvalueRef::bind(_os), LvalueRef::bind(&x))
+                operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(&x))
             })
             .as_ptr() as *mut Stream));
-            operator_shl_19(LvalueRef::bind(_os), LvalueRef::bind(&y))
+            operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(&y))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
@@ -3225,9 +3227,9 @@ unsafe fn main_0() -> i32 {
         let _dtor_in_ = DestroyGuard::new(&raw mut in_);
         {
             let _is: *mut Stream = &mut in_;
-            operator_shr_20(LvalueRef::bind(_is), LvalueRef::bind(&mut x))
+            operator_shr_21(LvalueRef::bind(_is), LvalueRef::bind(&mut x))
         };
-        getline_21(
+        getline_22(
             LvalueRef::bind(&mut in_),
             LvalueRef::bind(&mut y),
             ',' as libc::c_char,
@@ -3235,7 +3237,7 @@ unsafe fn main_0() -> i32 {
         match ((({
             let _os: *mut Stream = &mut (*match ((({
                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                operator_shl_19(LvalueRef::bind(_os), LvalueRef::bind(&x))
+                operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(&x))
             })
             .as_ptr() as *mut Stream)
                 as *mut Stream,)
@@ -3245,7 +3247,7 @@ unsafe fn main_0() -> i32 {
                     &mut (*__tmp_27)
                 }
             });
-            operator_shl_19(LvalueRef::bind(_os), LvalueRef::bind(&y))
+            operator_shl_20(LvalueRef::bind(_os), LvalueRef::bind(&y))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
@@ -3257,7 +3259,7 @@ unsafe fn main_0() -> i32 {
     {
         {
             (*libcc2rs::cout_unsafe())
-                .put(*std::cell::LazyCell::force_mut(&mut *&raw mut count_29));
+                .put(*std::cell::LazyCell::force_mut(&mut *&raw mut count_30));
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
@@ -3364,7 +3366,7 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_31,) => {
-                    (  * __tmp_31   ).put(     { let _a: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & w2 ; operator_eq_6 ( LvalueRef ::bind ( _a ) , [100 as i32 , 99 as i32 , 97 as i32 , 98 as i32 , 99 as i32 , 0 as i32 , ] .as_ptr() , ) }      );
+                    (  * __tmp_31   ).put(     { let _a: *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__  = & w2 ; operator_eq_7 ( LvalueRef ::bind ( _a ) , [100 as i32 , 99 as i32 , 97 as i32 , 98 as i32 , 99 as i32 , 0 as i32 , ] .as_ptr() , ) }      );
                     &raw mut (*__tmp_31)
                 }
             } as *mut Stream,)
@@ -3380,14 +3382,14 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn allocator_traits_allocate_24(
+pub unsafe fn allocator_traits_allocate_25(
     allocator: LvalueRef<Al_char_>,
     mut size: usize,
 ) -> *mut libc::c_char {
     let allocator = allocator.as_ptr() as *mut Al_char_;
     return Al_char_::allocate(LvalueRef::bind(&raw mut (*allocator)), size);
 }
-pub unsafe fn allocator_traits_deallocate_26(
+pub unsafe fn allocator_traits_deallocate_27(
     allocator: LvalueRef<Al_char_>,
     mut pointer: *mut libc::c_char,
     mut size: usize,
@@ -3395,7 +3397,7 @@ pub unsafe fn allocator_traits_deallocate_26(
     let allocator = allocator.as_ptr() as *mut Al_char_;
     Al_char_::deallocate(LvalueRef::bind(&raw mut (*allocator)), pointer, size);
 }
-pub unsafe fn __allocator_construct_30(
+pub unsafe fn __allocator_construct_31(
     mut _a0: i64,
     _a1: LvalueRef<Al_char_>,
     mut object: *mut libc::c_char,
@@ -3407,19 +3409,19 @@ pub unsafe fn __allocator_construct_30(
         __p
     };
 }
-pub unsafe fn allocator_traits_construct_25(
+pub unsafe fn allocator_traits_construct_26(
     allocator: LvalueRef<Al_char_>,
     mut object: *mut libc::c_char,
 ) {
     let allocator = allocator.as_ptr() as *mut Al_char_;
-    __allocator_construct_30(0_i64, LvalueRef::bind(allocator), object);
+    __allocator_construct_31(0_i64, LvalueRef::bind(allocator), object);
 }
-pub unsafe fn char_traits_eq_8(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+pub unsafe fn char_traits_eq_9(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.as_ptr() as *const i32;
     let b = b.as_ptr() as *const i32;
     return (*a) == (*b);
 }
-pub unsafe fn char_traits_eq_23(
+pub unsafe fn char_traits_eq_24(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -3427,7 +3429,7 @@ pub unsafe fn char_traits_eq_23(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn char_traits_lt_9(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+pub unsafe fn char_traits_lt_10(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.as_ptr() as *const i32;
     let b = b.as_ptr() as *const i32;
     {
@@ -3435,6 +3437,8 @@ pub unsafe fn char_traits_lt_9(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>
     }
     panic!("ub: non-void function does not return a value")
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_basic_string_char__Tr__std_allocator_char__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(
@@ -3496,9 +3500,10 @@ impl MoveAssignable
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const npos_5);
-    std::cell::LazyCell::force(&*&raw const npos_10);
-    std::cell::LazyCell::force(&*&raw const npos_17);
-    std::cell::LazyCell::force(&*&raw const npos_27);
-    std::cell::LazyCell::force(&*&raw const count_29);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const npos_6);
+    std::cell::LazyCell::force(&*&raw const npos_11);
+    std::cell::LazyCell::force(&*&raw const npos_18);
+    std::cell::LazyCell::force(&*&raw const npos_28);
+    std::cell::LazyCell::force(&*&raw const count_30);
 }

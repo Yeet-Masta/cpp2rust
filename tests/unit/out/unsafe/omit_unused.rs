@@ -7,12 +7,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut log_count_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn log_creation_4() -> i32 {
-    return *(*std::cell::LazyCell::force_mut(&mut *&raw mut log_count_3)).prefix_inc();
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub static mut log_count_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn log_creation_5() -> i32 {
+    return *(*std::cell::LazyCell::force_mut(&mut *&raw mut log_count_4)).prefix_inc();
 }
-pub static mut created_5: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { log_creation_4() });
+pub static mut created_6: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { log_creation_5() });
 pub type Color = u32;
 pub const Color_kGreen: Color = 1;
 #[repr(C)]
@@ -174,15 +176,15 @@ impl Box_int_ {
         return (*this).value;
     }
 }
-pub unsafe fn pick_6(box_: LvalueRef<Const<Box_int_>>) -> i32 {
+pub unsafe fn pick_7(box_: LvalueRef<Const<Box_int_>>) -> i32 {
     let box_ = box_.as_ptr() as *const Box_int_;
     return Box_int_::get(LvalueRef::bind(&raw const (*box_)));
 }
-pub unsafe fn increment_7(mut x: i32) -> i32 {
+pub unsafe fn increment_8(mut x: i32) -> i32 {
     return (x) + (1);
 }
-pub static mut callbacks_9: std::cell::LazyCell<[Option<unsafe fn(i32) -> i32>; 1]> =
-    std::cell::LazyCell::new(|| unsafe { [Some(increment_7 as unsafe fn(i32) -> i32)] });
+pub static mut callbacks_10: std::cell::LazyCell<[Option<unsafe fn(i32) -> i32>; 1]> =
+    std::cell::LazyCell::new(|| unsafe { [Some(increment_8 as unsafe fn(i32) -> i32)] });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -264,12 +266,12 @@ unsafe fn main_0() -> i32 {
             c"%d %d %d\n".as_ptr() as *const libc::c_char,
             {
                 temporary!(__tmp_3 = Box_int_ { value: 5 });
-                pick_6(LvalueRef::bind(&mut __tmp_3))
+                pick_7(LvalueRef::bind(&mut __tmp_3))
             },
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut callbacks_9))[(0) as usize]).unwrap()(
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut callbacks_10))[(0) as usize]).unwrap()(
                 Color_kGreen as i32,
             ),
-            *std::cell::LazyCell::force_mut(&mut *&raw mut log_count_3),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut log_count_4),
         )
     };
     0
@@ -316,8 +318,11 @@ impl Constructor<(RvalueRef<Self>,)> for Square {
         Square::constructor_5(__return, RvalueRef::bind(args));
     }
 }
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const log_count_3);
-    std::cell::LazyCell::force(&*&raw const created_5);
-    std::cell::LazyCell::force(&*&raw const callbacks_9);
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const log_count_4);
+    std::cell::LazyCell::force(&*&raw const created_6);
+    std::cell::LazyCell::force(&*&raw const callbacks_10);
 }

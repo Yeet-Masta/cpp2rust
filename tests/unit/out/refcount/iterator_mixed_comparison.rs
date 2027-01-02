@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
     let c = c.as_pointer();
     object!(i, RandomAccessIterator<i32>, |i| {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -68,7 +72,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                                         },
                                         {
                                             {
-                                                __normal_iterator_operator_ExclaimEqual_1(
+                                                __normal_iterator_operator_ExclaimEqual_2(
                                                     LvalueRef::bind(i.as_pointer()),
                                                     LvalueRef::bind(j.as_pointer()),
                                                 )
@@ -82,7 +86,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                                     },
                                     {
                                         {
-                                            __normal_iterator_operator_Less_2(
+                                            __normal_iterator_operator_Less_3(
                                                 LvalueRef::bind(i.as_pointer()),
                                                 LvalueRef::bind(j.as_pointer()),
                                             )
@@ -96,7 +100,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                                 },
                                 {
                                     {
-                                        __normal_iterator_operator_Less_3(
+                                        __normal_iterator_operator_Less_4(
                                             LvalueRef::bind(j.as_pointer()),
                                             LvalueRef::bind(i.as_pointer()),
                                         )
@@ -110,7 +114,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                             },
                             {
                                 {
-                                    __normal_iterator_operator_Greater_4(
+                                    __normal_iterator_operator_Greater_5(
                                         LvalueRef::bind(i.as_pointer()),
                                         LvalueRef::bind(j.as_pointer()),
                                     )
@@ -124,7 +128,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                         },
                         {
                             {
-                                __normal_iterator_operator_LessEqual_5(
+                                __normal_iterator_operator_LessEqual_6(
                                     LvalueRef::bind(i.as_pointer()),
                                     LvalueRef::bind(j.as_pointer()),
                                 )
@@ -138,7 +142,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                     },
                     {
                         {
-                            __normal_iterator_operator_GreaterEqual_6(
+                            __normal_iterator_operator_GreaterEqual_7(
                                 LvalueRef::bind(j.as_pointer()),
                                 LvalueRef::bind(i.as_pointer()),
                             )
@@ -152,7 +156,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
                 },
                 {
                     ({
-                        __normal_iterator_operator_Minus_7(
+                        __normal_iterator_operator_Minus_8(
                             LvalueRef::bind(j.as_pointer()),
                             LvalueRef::bind(i.as_pointer()),
                         )
@@ -166,7 +170,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
             },
             {
                 ({
-                    __normal_iterator_operator_Minus_8(
+                    __normal_iterator_operator_Minus_9(
                         LvalueRef::bind(i.as_pointer()),
                         LvalueRef::bind(j.as_pointer()),
                     )
@@ -182,7 +186,7 @@ pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
         }
     };
 }
-pub fn test_9(c: ParameterObject<Vec<i8>>) {
+pub fn test_10(c: ParameterObject<Vec<i8>>) {
     let c = c.as_pointer();
     object!(i, RandomAccessIterator<i8>, |i| {
         temporary!(__tmp_21: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -248,7 +252,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                                         },
                                         {
                                             {
-                                                __normal_iterator_operator_ExclaimEqual_10(
+                                                __normal_iterator_operator_ExclaimEqual_11(
                                                     LvalueRef::bind(i.as_pointer()),
                                                     LvalueRef::bind(j.as_pointer()),
                                                 )
@@ -262,7 +266,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                                     },
                                     {
                                         {
-                                            __normal_iterator_operator_Less_11(
+                                            __normal_iterator_operator_Less_12(
                                                 LvalueRef::bind(i.as_pointer()),
                                                 LvalueRef::bind(j.as_pointer()),
                                             )
@@ -276,7 +280,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                                 },
                                 {
                                     {
-                                        __normal_iterator_operator_Less_12(
+                                        __normal_iterator_operator_Less_13(
                                             LvalueRef::bind(j.as_pointer()),
                                             LvalueRef::bind(i.as_pointer()),
                                         )
@@ -290,7 +294,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                             },
                             {
                                 {
-                                    __normal_iterator_operator_Greater_13(
+                                    __normal_iterator_operator_Greater_14(
                                         LvalueRef::bind(i.as_pointer()),
                                         LvalueRef::bind(j.as_pointer()),
                                     )
@@ -304,7 +308,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                         },
                         {
                             {
-                                __normal_iterator_operator_LessEqual_14(
+                                __normal_iterator_operator_LessEqual_15(
                                     LvalueRef::bind(i.as_pointer()),
                                     LvalueRef::bind(j.as_pointer()),
                                 )
@@ -318,7 +322,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                     },
                     {
                         {
-                            __normal_iterator_operator_GreaterEqual_15(
+                            __normal_iterator_operator_GreaterEqual_16(
                                 LvalueRef::bind(j.as_pointer()),
                                 LvalueRef::bind(i.as_pointer()),
                             )
@@ -332,7 +336,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
                 },
                 {
                     ({
-                        __normal_iterator_operator_Minus_16(
+                        __normal_iterator_operator_Minus_17(
                             LvalueRef::bind(j.as_pointer()),
                             LvalueRef::bind(i.as_pointer()),
                         )
@@ -346,7 +350,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
             },
             {
                 ({
-                    __normal_iterator_operator_Minus_17(
+                    __normal_iterator_operator_Minus_18(
                         LvalueRef::bind(i.as_pointer()),
                         LvalueRef::bind(j.as_pointer()),
                     )
@@ -362,7 +366,7 @@ pub fn test_9(c: ParameterObject<Vec<i8>>) {
         }
     };
 }
-pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
+pub fn test_19(c: ParameterObject<CxxVector<Vec<i8>>>) {
     let c = c.as_pointer();
     object!(i, RandomAccessIterator<Vec<i8>>, |i| {
         temporary!(__tmp_42: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -424,7 +428,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                                         },
                                         {
                                             {
-                                                __normal_iterator_operator_ExclaimEqual_19(
+                                                __normal_iterator_operator_ExclaimEqual_20(
                                                     LvalueRef::bind(i.as_pointer()),
                                                     LvalueRef::bind(j.as_pointer()),
                                                 )
@@ -438,7 +442,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                                     },
                                     {
                                         {
-                                            __normal_iterator_operator_Less_20(
+                                            __normal_iterator_operator_Less_21(
                                                 LvalueRef::bind(i.as_pointer()),
                                                 LvalueRef::bind(j.as_pointer()),
                                             )
@@ -452,7 +456,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                                 },
                                 {
                                     {
-                                        __normal_iterator_operator_Less_21(
+                                        __normal_iterator_operator_Less_22(
                                             LvalueRef::bind(j.as_pointer()),
                                             LvalueRef::bind(i.as_pointer()),
                                         )
@@ -466,7 +470,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                             },
                             {
                                 {
-                                    __normal_iterator_operator_Greater_22(
+                                    __normal_iterator_operator_Greater_23(
                                         LvalueRef::bind(i.as_pointer()),
                                         LvalueRef::bind(j.as_pointer()),
                                     )
@@ -480,7 +484,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                         },
                         {
                             {
-                                __normal_iterator_operator_LessEqual_23(
+                                __normal_iterator_operator_LessEqual_24(
                                     LvalueRef::bind(i.as_pointer()),
                                     LvalueRef::bind(j.as_pointer()),
                                 )
@@ -494,7 +498,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                     },
                     {
                         {
-                            __normal_iterator_operator_GreaterEqual_24(
+                            __normal_iterator_operator_GreaterEqual_25(
                                 LvalueRef::bind(j.as_pointer()),
                                 LvalueRef::bind(i.as_pointer()),
                             )
@@ -508,7 +512,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
                 },
                 {
                     ({
-                        __normal_iterator_operator_Minus_25(
+                        __normal_iterator_operator_Minus_26(
                             LvalueRef::bind(j.as_pointer()),
                             LvalueRef::bind(i.as_pointer()),
                         )
@@ -522,7 +526,7 @@ pub fn test_18(c: ParameterObject<CxxVector<Vec<i8>>>) {
             },
             {
                 ({
-                    __normal_iterator_operator_Minus_26(
+                    __normal_iterator_operator_Minus_27(
                         LvalueRef::bind(i.as_pointer()),
                         LvalueRef::bind(j.as_pointer()),
                     )
@@ -558,7 +562,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),)
                 )
             );
-            test_0(ParameterObject::bind(__tmp_63.as_pointer()))
+            test_1(ParameterObject::bind(__tmp_63.as_pointer()))
         }
     };
     {
@@ -571,7 +575,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            test_9(ParameterObject::bind(__tmp_64.as_pointer()))
+            test_10(ParameterObject::bind(__tmp_64.as_pointer()))
         }
     };
     {
@@ -612,12 +616,12 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),)
                 )
             );
-            test_18(ParameterObject::bind(__tmp_65.as_pointer()))
+            test_19(ParameterObject::bind(__tmp_65.as_pointer()))
         }
     };
     0
 }
-pub fn __normal_iterator_operator_ExclaimEqual_1(
+pub fn __normal_iterator_operator_ExclaimEqual_2(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> bool {
@@ -628,7 +632,7 @@ pub fn __normal_iterator_operator_ExclaimEqual_1(
         ((b).clone()).bind_lvalue_const(),
     ));
 }
-pub fn __normal_iterator_operator_ExclaimEqual_10(
+pub fn __normal_iterator_operator_ExclaimEqual_11(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> bool {
@@ -639,7 +643,7 @@ pub fn __normal_iterator_operator_ExclaimEqual_10(
         ((b).clone()).bind_lvalue_const(),
     ));
 }
-pub fn __normal_iterator_operator_ExclaimEqual_19(
+pub fn __normal_iterator_operator_ExclaimEqual_20(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> bool {
@@ -650,20 +654,6 @@ pub fn __normal_iterator_operator_ExclaimEqual_19(
         ((b).clone()).bind_lvalue_const(),
     ));
 }
-pub fn __normal_iterator_operator_Less_2(
-    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return (({
-        __normal_iterator_operator_Minus_8(
-            LvalueRef::bind((a).clone()),
-            LvalueRef::bind((b).clone()),
-        )
-    }) as i64)
-        < 0_i64;
-}
 pub fn __normal_iterator_operator_Less_3(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
@@ -671,21 +661,21 @@ pub fn __normal_iterator_operator_Less_3(
     let a = a.const_cast();
     let b = b.const_cast();
     return (({
-        __normal_iterator_operator_Minus_7(
+        __normal_iterator_operator_Minus_9(
             LvalueRef::bind((a).clone()),
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
         < 0_i64;
 }
-pub fn __normal_iterator_operator_Less_11(
-    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
+pub fn __normal_iterator_operator_Less_4(
+    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return (({
-        __normal_iterator_operator_Minus_17(
+        __normal_iterator_operator_Minus_8(
             LvalueRef::bind((a).clone()),
             LvalueRef::bind((b).clone()),
         )
@@ -699,21 +689,21 @@ pub fn __normal_iterator_operator_Less_12(
     let a = a.const_cast();
     let b = b.const_cast();
     return (({
-        __normal_iterator_operator_Minus_16(
+        __normal_iterator_operator_Minus_18(
             LvalueRef::bind((a).clone()),
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
         < 0_i64;
 }
-pub fn __normal_iterator_operator_Less_20(
-    a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
-    b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+pub fn __normal_iterator_operator_Less_13(
+    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return (({
-        __normal_iterator_operator_Minus_26(
+        __normal_iterator_operator_Minus_17(
             LvalueRef::bind((a).clone()),
             LvalueRef::bind((b).clone()),
         )
@@ -727,42 +717,14 @@ pub fn __normal_iterator_operator_Less_21(
     let a = a.const_cast();
     let b = b.const_cast();
     return (({
-        __normal_iterator_operator_Minus_25(
+        __normal_iterator_operator_Minus_27(
             LvalueRef::bind((a).clone()),
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
         < 0_i64;
 }
-pub fn __normal_iterator_operator_Greater_4(
-    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return (({
-        __normal_iterator_operator_Minus_8(
-            LvalueRef::bind((a).clone()),
-            LvalueRef::bind((b).clone()),
-        )
-    }) as i64)
-        > 0_i64;
-}
-pub fn __normal_iterator_operator_Greater_13(
-    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return (({
-        __normal_iterator_operator_Minus_17(
-            LvalueRef::bind((a).clone()),
-            LvalueRef::bind((b).clone()),
-        )
-    }) as i64)
-        > 0_i64;
-}
-pub fn __normal_iterator_operator_Greater_22(
+pub fn __normal_iterator_operator_Less_22(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> bool {
@@ -774,9 +736,93 @@ pub fn __normal_iterator_operator_Greater_22(
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
+        < 0_i64;
+}
+pub fn __normal_iterator_operator_Greater_5(
+    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return (({
+        __normal_iterator_operator_Minus_9(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    }) as i64)
         > 0_i64;
 }
-pub fn __normal_iterator_operator_LessEqual_5(
+pub fn __normal_iterator_operator_Greater_14(
+    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return (({
+        __normal_iterator_operator_Minus_18(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    }) as i64)
+        > 0_i64;
+}
+pub fn __normal_iterator_operator_Greater_23(
+    a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+    b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return (({
+        __normal_iterator_operator_Minus_27(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    }) as i64)
+        > 0_i64;
+}
+pub fn __normal_iterator_operator_LessEqual_6(
+    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return (({
+        __normal_iterator_operator_Minus_9(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    }) as i64)
+        <= 0_i64;
+}
+pub fn __normal_iterator_operator_LessEqual_15(
+    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return (({
+        __normal_iterator_operator_Minus_18(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    }) as i64)
+        <= 0_i64;
+}
+pub fn __normal_iterator_operator_LessEqual_24(
+    a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+    b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return (({
+        __normal_iterator_operator_Minus_27(
+            LvalueRef::bind((a).clone()),
+            LvalueRef::bind((b).clone()),
+        )
+    }) as i64)
+        <= 0_i64;
+}
+pub fn __normal_iterator_operator_GreaterEqual_7(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> bool {
@@ -788,9 +834,9 @@ pub fn __normal_iterator_operator_LessEqual_5(
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
-        <= 0_i64;
+        >= 0_i64;
 }
-pub fn __normal_iterator_operator_LessEqual_14(
+pub fn __normal_iterator_operator_GreaterEqual_16(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> bool {
@@ -802,9 +848,9 @@ pub fn __normal_iterator_operator_LessEqual_14(
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
-        <= 0_i64;
+        >= 0_i64;
 }
-pub fn __normal_iterator_operator_LessEqual_23(
+pub fn __normal_iterator_operator_GreaterEqual_25(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> bool {
@@ -816,51 +862,9 @@ pub fn __normal_iterator_operator_LessEqual_23(
             LvalueRef::bind((b).clone()),
         )
     }) as i64)
-        <= 0_i64;
-}
-pub fn __normal_iterator_operator_GreaterEqual_6(
-    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return (({
-        __normal_iterator_operator_Minus_7(
-            LvalueRef::bind((a).clone()),
-            LvalueRef::bind((b).clone()),
-        )
-    }) as i64)
         >= 0_i64;
 }
-pub fn __normal_iterator_operator_GreaterEqual_15(
-    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return (({
-        __normal_iterator_operator_Minus_16(
-            LvalueRef::bind((a).clone()),
-            LvalueRef::bind((b).clone()),
-        )
-    }) as i64)
-        >= 0_i64;
-}
-pub fn __normal_iterator_operator_GreaterEqual_24(
-    a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
-    b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
-) -> bool {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return (({
-        __normal_iterator_operator_Minus_25(
-            LvalueRef::bind((a).clone()),
-            LvalueRef::bind((b).clone()),
-        )
-    }) as i64)
-        >= 0_i64;
-}
-pub fn __normal_iterator_operator_Minus_7(
+pub fn __normal_iterator_operator_Minus_8(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> isize {
@@ -892,7 +896,7 @@ pub fn __normal_iterator_operator_Minus_7(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_8(
+pub fn __normal_iterator_operator_Minus_9(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> isize {
@@ -924,7 +928,7 @@ pub fn __normal_iterator_operator_Minus_8(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_16(
+pub fn __normal_iterator_operator_Minus_17(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> isize {
@@ -956,7 +960,7 @@ pub fn __normal_iterator_operator_Minus_16(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_17(
+pub fn __normal_iterator_operator_Minus_18(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> isize {
@@ -988,7 +992,7 @@ pub fn __normal_iterator_operator_Minus_17(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_25(
+pub fn __normal_iterator_operator_Minus_26(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> isize {
@@ -1020,7 +1024,7 @@ pub fn __normal_iterator_operator_Minus_25(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_26(
+pub fn __normal_iterator_operator_Minus_27(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> isize {
@@ -1052,4 +1056,19 @@ pub fn __normal_iterator_operator_Minus_26(
         }
     };
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

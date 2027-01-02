@@ -14,12 +14,28 @@ allocator_traits_allocate(A &allocator,
                           typename std::allocator_traits<A>::size_type size) {
   return allocator.allocate(size);
 }
+
+template <class A>
+auto __allocator_allocate(
+    int, A &allocator, typename std::allocator_traits<A>::size_type size,
+    typename std::allocator_traits<A>::const_void_pointer hint)
+    -> decltype(allocator.allocate(size, hint)) {
+  return allocator.allocate(size, hint);
+}
+template <class A>
+typename std::allocator_traits<A>::pointer
+__allocator_allocate(long, A &allocator,
+                     typename std::allocator_traits<A>::size_type size,
+                     typename std::allocator_traits<A>::const_void_pointer) {
+  return allocator.allocate(size);
+}
 template <class A>
 typename std::allocator_traits<A>::pointer allocator_traits_allocate(
     A &allocator, typename std::allocator_traits<A>::size_type size,
-    typename std::allocator_traits<A>::const_void_pointer) {
-  return allocator.allocate(size);
+    typename std::allocator_traits<A>::const_void_pointer hint) {
+  return __allocator_allocate(0, allocator, size, hint);
 }
+
 template <class A>
 void allocator_traits_deallocate(
     A &allocator, typename std::allocator_traits<A>::pointer pointer,

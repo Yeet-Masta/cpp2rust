@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -15,7 +19,7 @@ pub struct S {
     #[offset(0)]
     pub x: i32,
 }
-pub fn copy_0(copy_vector: ParameterObject<CxxVector<i32>>) {
+pub fn copy_1(copy_vector: ParameterObject<CxxVector<i32>>) {
     let copy_vector = copy_vector.as_pointer();
 }
 #[derive(TypeTraits)]
@@ -57,12 +61,12 @@ impl Wrapped {
         field!(this, v).write(v);
     }
 }
-pub fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
+pub fn exchange_2(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
     let x = x.as_pointer();
     let y = y.as_pointer();
     Swappable::swap(((x).clone()).bind_lvalue(), ((y).clone()).bind_lvalue());
 }
-pub fn assign_lists_2() {
+pub fn assign_lists_3() {
     object!(v, CxxVector<i32>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -130,7 +134,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        assign_lists_2()
+        assign_lists_3()
     };
     object!(mut v1, CxxVector<i32>, |v1| CxxVector::construct(v1, ()));
     assert!((v1).size() == 0_usize);
@@ -204,7 +208,7 @@ fn main_0() -> i32 {
                     ((v2.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            copy_0(ParameterObject::bind(__tmp_6.as_pointer()))
+            copy_1(ParameterObject::bind(__tmp_6.as_pointer()))
         }
     };
     assert!({ (*v2.borrow()).size() == 3_usize });
@@ -596,7 +600,7 @@ fn main_0() -> i32 {
             && ((({ ((*foo.borrow()).b).element(0_usize) }).read()) == 5)
     });
     {
-        exchange_1(
+        exchange_2(
             LvalueRef::bind(field_ptr!(foo.as_pointer(), a)),
             LvalueRef::bind(v10.as_pointer()),
         )
@@ -927,4 +931,19 @@ impl Constructor<(RvalueRef<Self>,)> for Wrapped {
         __return.write(args.read());
     }
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}

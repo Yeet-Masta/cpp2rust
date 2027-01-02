@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: LvalueRef<i32>) {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn counted_string_1(__return: *mut Vec<libc::c_char>, calls: LvalueRef<i32>) {
     let calls = calls.as_ptr() as *mut i32;
     (*calls).prefix_inc();
     __return.write(
@@ -22,7 +24,7 @@ pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: LvalueRe
     );
     return;
 }
-pub unsafe fn counted_ref_1(
+pub unsafe fn counted_ref_2(
     s: LvalueRef<Vec<libc::c_char>>,
     calls: LvalueRef<i32>,
 ) -> LvalueRef<Vec<libc::c_char>> {
@@ -504,7 +506,7 @@ unsafe fn main_0() -> i32 {
                 &mut (*(temporary!(
                     __tmp_2 = match (temporary!(
                         __tmp_4,
-                        counted_string_0(&raw mut __tmp_4, LvalueRef::bind(&mut receiver_calls),)
+                        counted_string_1(&raw mut __tmp_4, LvalueRef::bind(&mut receiver_calls),)
                     ) as *const Vec<libc::c_char>,)
                     {
                         (__tmp_3,) => {
@@ -537,7 +539,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_target = DestroyGuard::new(&raw mut target);
-    match (((counted_ref_1(
+    match (((counted_ref_2(
         LvalueRef::bind(&mut target),
         LvalueRef::bind(&mut ref_calls),
     ))
@@ -549,7 +551,7 @@ unsafe fn main_0() -> i32 {
             (*__tmp_5).push(0)
         }
     };
-    (*match (((counted_ref_1(
+    (*match (((counted_ref_2(
         LvalueRef::bind(&mut target),
         LvalueRef::bind(&mut ref_calls),
     ))
@@ -1040,4 +1042,8 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

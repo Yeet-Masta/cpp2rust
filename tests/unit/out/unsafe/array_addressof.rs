@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn begin_0(arr_: *mut [i32; 3]) -> *mut i32 {
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
+pub unsafe fn begin_1(arr_: *mut [i32; 3]) -> *mut i32 {
     return (*arr_).as_mut_ptr();
 }
 impl V_intarr3arr_ {
@@ -26,14 +28,14 @@ pub struct V_intarr3arr_ {
 impl V_intarr3arr_ {
     pub unsafe fn begin(this: LvalueRef<Const<Self>>) -> *mut i32 {
         let this = this.as_ptr() as *const V_intarr3arr_;
-        return begin_0(&mut (*(*this).r));
+        return begin_1(&mut (*(*this).r));
     }
     pub unsafe fn base(this: LvalueRef<Const<Self>>) -> *mut [i32; 3] {
         let this = this.as_ptr() as *const V_intarr3arr_;
         return &mut (*(*this).r);
     }
 }
-pub unsafe fn test_aa_1() {
+pub unsafe fn test_aa_2() {
     let mut a: [i32; 3] = [1, 2, 3];
     let mut p: *mut [i32; 3] = &mut a as *mut [i32; 3];
     (*p)[(1) as usize] = 7;
@@ -54,7 +56,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_aa_1();
+    test_aa_2();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

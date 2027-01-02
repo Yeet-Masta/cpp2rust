@@ -337,8 +337,8 @@ ExprMatch findExpr(const clang::Expr *use) {
   }
   consider(*key);
   if (!best.rule_decl) {
-    if (auto inherited = RuleKeys::GetInheritedMemberKey(sema_->Context, use)) {
-      consider(*inherited);
+    for (const auto &inherited : RuleKeys::GetInheritedMemberKeys(use)) {
+      consider(inherited);
     }
   }
   if (auto member = std::get_if<RuleKeys::Member>(&*key)) {

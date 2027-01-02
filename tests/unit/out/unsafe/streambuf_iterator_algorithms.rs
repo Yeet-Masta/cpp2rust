@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
+    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -52,7 +54,7 @@ impl IteratorTraits for std_back_insert_iterator_std_vector_int__std_allocator_i
     type Reference = ();
     type IteratorCategory = OutputIteratorTag;
 }
-pub unsafe fn back_inserter_0(
+pub unsafe fn back_inserter_1(
     container: LvalueRef<CxxVector<i32>>,
 ) -> std_back_insert_iterator_std_vector_int__std_allocator_int___ {
     let container = container.as_ptr() as *mut CxxVector<i32>;
@@ -139,7 +141,7 @@ impl Default for std_istreambuf_iterator_char__std_char_traits_char__ {
         }
     }
 }
-pub unsafe fn operator_ne_1(
+pub unsafe fn operator_ne_2(
     a: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
     b: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
 ) -> bool {
@@ -275,7 +277,7 @@ impl Default for std_istream_iterator_int__char__std_char_traits_char___long_ {
         }
     }
 }
-pub unsafe fn operator_ne_2(
+pub unsafe fn operator_ne_3(
     a: LvalueRef<Const<std_istream_iterator_int__char__std_char_traits_char___long_>>,
     b: LvalueRef<Const<std_istream_iterator_int__char__std_char_traits_char___long_>>,
 ) -> bool {
@@ -316,7 +318,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: libc::c_char = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_1 = 'w' as libc::c_char);
-            find_3(
+            find_4(
                 {
                     let mut __v: std_istreambuf_iterator_char__std_char_traits_char__ =
                         ZeroInitialization::zero_init();
@@ -342,7 +344,7 @@ unsafe fn main_0() -> i32 {
                             __tmp_4 =
                                 <std_istreambuf_iterator_char__std_char_traits_char__>::default()
                         );
-                        operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_4))
+                        operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_4))
                     }
                 };
                 {
@@ -366,7 +368,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut out: Stream = Stream::from_bytes(Vec::new(), Stream::OUT);
     let _dtor_out = DestroyGuard::new(&raw mut out);
-    copy_4(
+    copy_5(
         it,
         <std_istreambuf_iterator_char__std_char_traits_char__>::default(),
         {
@@ -412,7 +414,7 @@ unsafe fn main_0() -> i32 {
     };
     let _dtor_n = DestroyGuard::new(&raw mut n);
     object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
-    copy_5(
+    copy_6(
         {
             let mut __v: std_istream_iterator_int__char__std_char_traits_char___long_ =
                 ZeroInitialization::zero_init();
@@ -423,7 +425,7 @@ unsafe fn main_0() -> i32 {
             __v
         },
         <std_istream_iterator_int__char__std_char_traits_char___long_>::default(),
-        back_inserter_0(LvalueRef::bind(&mut v)),
+        back_inserter_1(LvalueRef::bind(&mut v)),
     );
     object!(b, CxxVector<bool>, |b| Constructor::construct(
         b,
@@ -532,7 +534,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn find_3(
+pub unsafe fn find_4(
     mut first: std_istreambuf_iterator_char__std_char_traits_char__,
     mut last: std_istreambuf_iterator_char__std_char_traits_char__,
     value: LvalueRef<Const<libc::c_char>>,
@@ -540,7 +542,7 @@ pub unsafe fn find_3(
     let value = value.as_ptr() as *const libc::c_char;
     'loop_: while ({
         let _a: *const std_istreambuf_iterator_char__std_char_traits_char__ = &first;
-        operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&last))
+        operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&last))
     }) && (!((std_istreambuf_iterator_char__std_char_traits_char__::operator_deref(
         LvalueRef::bind(&raw const first),
     ) as i32)
@@ -552,14 +554,14 @@ pub unsafe fn find_3(
     }
     return first;
 }
-pub unsafe fn copy_4(
+pub unsafe fn copy_5(
     mut first: std_istreambuf_iterator_char__std_char_traits_char__,
     mut last: std_istreambuf_iterator_char__std_char_traits_char__,
     mut out: std_ostreambuf_iterator_char__std_char_traits_char__,
 ) -> std_ostreambuf_iterator_char__std_char_traits_char__ {
     'loop_: while {
         let _a: *const std_istreambuf_iterator_char__std_char_traits_char__ = &first;
-        operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&last))
+        operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&last))
     } {
         'for_body: {
             {
@@ -579,14 +581,14 @@ pub unsafe fn copy_4(
     }
     return out;
 }
-pub unsafe fn copy_5(
+pub unsafe fn copy_6(
     mut first: std_istream_iterator_int__char__std_char_traits_char___long_,
     mut last: std_istream_iterator_int__char__std_char_traits_char___long_,
     mut out: std_back_insert_iterator_std_vector_int__std_allocator_int___,
 ) -> std_back_insert_iterator_std_vector_int__std_allocator_int___ {
     'loop_: while {
         let _a: *const std_istream_iterator_int__char__std_char_traits_char___long_ = &first;
-        operator_ne_2(LvalueRef::bind(_a), LvalueRef::bind(&last))
+        operator_ne_3(LvalueRef::bind(_a), LvalueRef::bind(&last))
     } {
         'for_body: {
             {
@@ -603,4 +605,8 @@ pub unsafe fn copy_5(
     }
     return out;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
+pub struct std_in_place_index_t_0_;
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+}

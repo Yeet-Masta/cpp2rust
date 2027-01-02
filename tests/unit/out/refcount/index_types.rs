@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn last_0(s: LvalueRef<Vec<i8>>) -> i8 {
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
+pub fn last_1(s: LvalueRef<Vec<i8>>) -> i8 {
     let s = s.as_pointer();
     {
         let mut i: usize = 0_usize;
@@ -52,7 +56,7 @@ fn main_0() -> i32 {
     };
     (*s.borrow_mut())[((i).wrapping_add(1_u64)) as usize] = 'd' as i8;
     return ((((v).element(i as usize).read()) - 6)
-        + (((({ last_0(LvalueRef::bind(s.as_pointer())) }) as i32) != (('x' as i8) as i32))
+        + (((({ last_1(LvalueRef::bind(s.as_pointer())) }) as i32) != (('x' as i8) as i32))
             as i32))
         + ((({ (*s.borrow())[((2_u64 as u64).wrapping_sub(i)) as usize] } as i32)
             != (('b' as i8) as i32)) as i32);
@@ -116,7 +120,7 @@ impl A {
     }
 }
 thread_local!(
-    pub static a_2: Value<A> = {
+    pub static a_3: Value<A> = {
         let __static: Value<A> = Rc::new(RefCell::new({
             let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             A::constructor_1(__v.as_pointer());
@@ -124,7 +128,7 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                a_2.with(Value::clone).as_pointer(),
+                a_3.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -139,18 +143,32 @@ pub struct P {}
 impl P {
     pub fn constructor_1(this: Ptr<Self>) {
         printf!(b"%d\n", {
-            A::f(LvalueRef::bind(a_2.with(|v| v.as_pointer())), 1_u64)
+            A::f(LvalueRef::bind(a_3.with(|v| v.as_pointer())), 1_u64)
         });
     }
 }
 thread_local!(
-    pub static p_3: Value<P> = Rc::new(RefCell::new({
+    pub static p_4: Value<P> = Rc::new(RefCell::new({
         let __v: Value<P> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         P::constructor_1(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = a_2.with(|_| ());
-    let _ = p_3.with(|_| ());
+    let _ = in_place_index_0.with(|_| ());
+    let _ = a_3.with(|_| ());
+    let _ = p_4.with(|_| ());
 }

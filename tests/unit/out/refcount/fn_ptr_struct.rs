@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+thread_local!(
+    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
+        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -18,10 +22,10 @@ pub struct Handler {
     #[byte_size(8)]
     pub cb: FnPtr<fn(i32) -> i32>,
 }
-pub fn double_it_0(mut x: i32) -> i32 {
+pub fn double_it_1(mut x: i32) -> i32 {
     return x * 2;
 }
-pub fn negate_1(mut x: i32) -> i32 {
+pub fn negate_2(mut x: i32) -> i32 {
     return -x;
 }
 #[derive(TypeTraits)]
@@ -61,11 +65,11 @@ impl MoveOnly {
         return field!(this, data_).read();
     }
 }
-pub fn make_move_only_2(__return: Ptr<MoveOnly>) {
+pub fn make_move_only_3(__return: Ptr<MoveOnly>) {
     MoveOnly::constructor_1(__return.clone(), 4);
     return;
 }
-pub fn scale_move_only_3(__return: Ptr<MoveOnly>, x: ParameterObject<MoveOnly>) {
+pub fn scale_move_only_4(__return: Ptr<MoveOnly>, x: ParameterObject<MoveOnly>) {
     let x = x.as_pointer();
     MoveOnly::constructor_1(
         __return.clone(),
@@ -90,23 +94,23 @@ fn main_0() -> i32 {
     assert!(({ h3.cb.call(1,) }) == 2);
     let mut h1: Handler = Handler {
         tag: 1,
-        cb: FnPtr::<fn(i32) -> i32>::new(double_it_0),
+        cb: FnPtr::<fn(i32) -> i32>::new(double_it_1),
     };
     let mut h2: Handler = Handler {
         tag: 2,
-        cb: FnPtr::<fn(i32) -> i32>::new(negate_1),
+        cb: FnPtr::<fn(i32) -> i32>::new(negate_2),
     };
     assert!(!((h1.cb).is_null()));
     assert!(({ h1.cb.call(5,) }) == 10);
     assert!(({ h2.cb.call(7,) }) == -7_i32);
-    h1.cb = FnPtr::<fn(i32) -> i32>::new(negate_1);
+    h1.cb = FnPtr::<fn(i32) -> i32>::new(negate_2);
     assert!(({ h1.cb.call(3,) }) == -3_i32);
     assert!({ (h1.cb).clone() } == { (h2.cb).clone() });
-    let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_2);
+    let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_3);
     object!(m, MoveOnly, |m| ({ mk.call(m.clone(),) }));
     assert!(({ MoveOnly::get(LvalueRef::bind(m.as_pointer()),) }) == 4);
     let mut sc: FnPtr<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)> =
-        FnPtr::<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)>::new(scale_move_only_3);
+        FnPtr::<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)>::new(scale_move_only_4);
     object!(n, MoveOnly, |n| {
         temporary!(__tmp_0: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -122,4 +126,19 @@ fn main_0() -> i32 {
     assert!(({ MoveOnly::get(LvalueRef::bind(m.as_pointer()),) }) == 0);
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    ByteRepr,
+    VaArg,
+    FnPtrArg,
+    ZeroInitialization,
+    Destructible,
+    TriviallyDestructible,
+)]
+#[byte_size(1)]
+pub struct std_in_place_index_t_0_;
+pub fn __cpp2rust_init_globals() {
+    let _ = in_place_index_0.with(|_| ());
+}
