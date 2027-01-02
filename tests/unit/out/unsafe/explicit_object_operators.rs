@@ -27,7 +27,9 @@ pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
     std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_1_> =
     std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_1_>::default() });
-pub static mut variant_npos_2: std::cell::LazyCell<usize> =
+pub static mut disable_sized_range_2: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut variant_npos_3: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_variant_int__Tree_ptr_ {
     pub unsafe fn constructor_4_1(this: *mut Self, value: RvalueRef<i32>) {
@@ -49,15 +51,15 @@ impl std_variant_int__Tree_ptr_ {
         );
     }
 }
-static mut __trivial_3: std::cell::LazyCell<bool> =
+static mut __trivial_4: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __copies_6: std::cell::LazyCell<bool> =
+static mut __copies_7: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __moves_9: std::cell::LazyCell<bool> =
+static mut __moves_10: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) });
-static mut __copy_assigns_12: std::cell::LazyCell<bool> =
+static mut __copy_assigns_13: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
-static mut __move_assigns_15: std::cell::LazyCell<bool> =
+static mut __move_assigns_16: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && ((true) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -91,9 +93,9 @@ pub struct std___cpp2rust_unusable {
     __empty: EmptyObject,
 }
 impl std___cpp2rust_unusable {}
-pub static mut __cpp2rust_is_trivial_alternative_5: std::cell::LazyCell<bool> =
+pub static mut __cpp2rust_is_trivial_alternative_6: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
-pub static mut __cpp2rust_is_trivial_alternative_4: std::cell::LazyCell<bool> =
+pub static mut __cpp2rust_is_trivial_alternative_5: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
 impl std___cpp2rust_union_true__int__Tree_ptr_ {
     pub unsafe fn construct_1(
@@ -160,7 +162,7 @@ impl std___cpp2rust_union_true__Tree_ptr_ {}
 pub union std___cpp2rust_union_true_ {
     __empty: u8,
 }
-pub unsafe fn __cpp2rust_alternative_28(
+pub unsafe fn __cpp2rust_alternative_29(
     all: LvalueRef<Const<std___cpp2rust_union_true__int__Tree_ptr_>>,
 ) -> LvalueRef<Const<i32>> {
     let all = all.as_ptr() as *const std___cpp2rust_union_true__int__Tree_ptr_;
@@ -169,19 +171,19 @@ pub unsafe fn __cpp2rust_alternative_28(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_29(
+pub unsafe fn __cpp2rust_alternative_30(
     all: LvalueRef<Const<std___cpp2rust_union_true__int__Tree_ptr_>>,
 ) -> LvalueRef<Const<*mut Tree_>> {
     let all = all.as_ptr() as *const std___cpp2rust_union_true__int__Tree_ptr_;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_30(LvalueRef::bind(&(*all).rest))).as_ptr()
+            (__cpp2rust_alternative_31(LvalueRef::bind(&(*all).rest))).as_ptr()
                 as *const *mut Tree_,
         );
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_30(
+pub unsafe fn __cpp2rust_alternative_31(
     all: LvalueRef<Const<std___cpp2rust_union_true__Tree_ptr_>>,
 ) -> LvalueRef<Const<*mut Tree_>> {
     let all = all.as_ptr() as *const std___cpp2rust_union_true__Tree_ptr_;
@@ -232,16 +234,16 @@ pub struct std___cpp2rust_variant_storage_true__int__Tree_ptr_ {
 impl std___cpp2rust_variant_storage_true__int__Tree_ptr_ {}
 impl std_variant_int__Tree_ptr_ {}
 impl std_variant_int__Tree_ptr_ {}
-pub unsafe fn get_31(v: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> LvalueRef<Const<i32>> {
+pub unsafe fn get_32(v: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> LvalueRef<Const<i32>> {
     let v = v.as_ptr() as *const std_variant_int__Tree_ptr_;
     if (std_variant_int__Tree_ptr_::index(LvalueRef::bind(&raw const (*v)))) != (0_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        (__cpp2rust_alternative_28(LvalueRef::bind(&(*v).__base.__all))).as_ptr() as *const i32,
+        (__cpp2rust_alternative_29(LvalueRef::bind(&(*v).__base.__all))).as_ptr() as *const i32,
     );
 }
-pub unsafe fn get_32(
+pub unsafe fn get_33(
     v: LvalueRef<Const<std_variant_int__Tree_ptr_>>,
 ) -> LvalueRef<Const<*mut Tree_>> {
     let v = v.as_ptr() as *const std_variant_int__Tree_ptr_;
@@ -249,7 +251,7 @@ pub unsafe fn get_32(
         std::process::abort();
     }
     return LvalueRef::bind(
-        (__cpp2rust_alternative_29(LvalueRef::bind(&(*v).__base.__all))).as_ptr()
+        (__cpp2rust_alternative_30(LvalueRef::bind(&(*v).__base.__all))).as_ptr()
             as *const *mut Tree_,
     );
 }
@@ -284,7 +286,7 @@ impl Tree_ {
         Constructor::construct(&raw mut (*this).nodes, ());
     }
 }
-pub unsafe fn sum_33(node: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> i32 {
+pub unsafe fn sum_34(node: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> i32 {
     let node = node.as_ptr() as *const std_variant_int__Tree_ptr_;
     let mut visitor : overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ = overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ { __base : FnPtr::<fn(i32 ,) -> i32 >::new ( | mut leaf : i32 , | -> i32 { unsafe { return leaf ;
 } } ) .move_from() , __base_1 : lambda! ( Generic , { } , | self_: LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>, mut tree : *mut Tree_ , | -> i32 { let self_ =  self_.as_ptr() as *const overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__  ; let mut total : i32 = ( * tree ) . value ;
@@ -300,18 +302,18 @@ let mut __end2 : RandomAccessIterator<std_variant_int__Tree_ptr_> = (( * tree ) 
 'loop_: for _ in Iterator::new( (& mut __begin2 ).bind_lvalue() , (& mut __end2 ).bind_lvalue_const() ) { let child : *const std_variant_int__Tree_ptr_ = & ( * ((Indirection::indirection((& mut __begin2 ).bind_lvalue_const())).as_ptr() as *mut std_variant_int__Tree_ptr_ ) ) ;
 ;
 ;
-total += if   ( std_variant_int__Tree_ptr_::index ( LvalueRef::bind(&raw const ( * child ) ) , ) ) == ( 0_usize )   { ( * self_ ) . __base .call (   * ((get_31 ( LvalueRef ::bind ( child ) , ) ).as_ptr() as *const i32 )   , ) } else {   { let _self_: *const overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__  = self_ ; ( * self_ ) . __base_1 .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,*mut Tree_ ,) -> i32 >(0) .call ( LvalueRef ::bind ( _self_ ) ,   * ((get_32 ( LvalueRef ::bind ( child ) , ) ).as_ptr() as *const *mut Tree_ )   , ) }   } ;
+total += if   ( std_variant_int__Tree_ptr_::index ( LvalueRef::bind(&raw const ( * child ) ) , ) ) == ( 0_usize )   { ( * self_ ) . __base .call (   * ((get_32 ( LvalueRef ::bind ( child ) , ) ).as_ptr() as *const i32 )   , ) } else {   { let _self_: *const overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__  = self_ ; ( * self_ ) . __base_1 .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,*mut Tree_ ,) -> i32 >(0) .call ( LvalueRef ::bind ( _self_ ) ,   * ((get_33 ( LvalueRef ::bind ( child ) , ) ).as_ptr() as *const *mut Tree_ )   , ) }   } ;
 } } return total ;
 } ) .move_from() , } ;
     return if (std_variant_int__Tree_ptr_::index(LvalueRef::bind(&raw const (*node)))) == (0_usize)
     {
         visitor
             .__base
-            .call(*((get_31(LvalueRef::bind(node))).as_ptr() as *const i32))
+            .call(*((get_32(LvalueRef::bind(node))).as_ptr() as *const i32))
     } else {
         {
             let _self_: *const overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__  = & visitor ;
-            visitor . __base_1 .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,*mut Tree_ ,) -> i32 >(0) .call ( LvalueRef ::bind ( _self_ ) ,   * ((get_32 ( LvalueRef ::bind ( node ) , ) ).as_ptr() as *const *mut Tree_ )   , )
+            visitor . __base_1 .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,*mut Tree_ ,) -> i32 >(0) .call ( LvalueRef ::bind ( _self_ ) ,   * ((get_33 ( LvalueRef ::bind ( node ) , ) ).as_ptr() as *const *mut Tree_ )   , )
         }
     };
 }
@@ -475,7 +477,7 @@ unsafe fn main_0() -> i32 {
                     RvalueRef::bind(temporary!(__tmp_7 = &mut outer as *mut Tree_))
                 )
             );
-            sum_33(LvalueRef::bind(&mut __tmp_6))
+            sum_34(LvalueRef::bind(&mut __tmp_6))
         })
     };
     object!(s0, S, |s0| {
@@ -567,12 +569,13 @@ impl Constructor<(RvalueRef<Self>,)> for std_variant_int__Tree_ptr_ {
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
     std::cell::LazyCell::force(&*&raw const in_place_index_1);
-    std::cell::LazyCell::force(&*&raw const variant_npos_2);
-    std::cell::LazyCell::force(&*&raw const __trivial_3);
-    std::cell::LazyCell::force(&*&raw const __copies_6);
-    std::cell::LazyCell::force(&*&raw const __moves_9);
-    std::cell::LazyCell::force(&*&raw const __copy_assigns_12);
-    std::cell::LazyCell::force(&*&raw const __move_assigns_15);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_2);
+    std::cell::LazyCell::force(&*&raw const variant_npos_3);
+    std::cell::LazyCell::force(&*&raw const __trivial_4);
+    std::cell::LazyCell::force(&*&raw const __copies_7);
+    std::cell::LazyCell::force(&*&raw const __moves_10);
+    std::cell::LazyCell::force(&*&raw const __copy_assigns_13);
+    std::cell::LazyCell::force(&*&raw const __move_assigns_16);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_6);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_5);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_4);
 }

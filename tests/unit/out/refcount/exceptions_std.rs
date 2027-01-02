@@ -768,7 +768,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (Value<i32>, Value<i32>);
     type Pointer = Ptr<(Value<i32>, Value<i32>)>;
     type Reference = LvalueRef<(Value<i32>, Value<i32>)>;
@@ -788,7 +788,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (Value<i32>, Value<i32>);
     type Pointer = Ptr<(Value<i32>, Value<i32>)>;
     type Reference = LvalueRef<Const<(Value<i32>, Value<i32>)>>;
@@ -1613,11 +1613,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1638,7 +1634,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1659,6 +1655,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -1775,7 +1775,7 @@ impl std_invalid_argument {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_invalid_argument>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1790,7 +1790,7 @@ impl std_invalid_argument {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_invalid_argument>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1898,7 +1898,7 @@ impl std_out_of_range {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1913,7 +1913,7 @@ impl std_out_of_range {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2034,11 +2034,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -2059,7 +2055,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -2080,6 +2076,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_runtime_error {
@@ -2187,7 +2187,7 @@ impl std_range_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_range_error>>) {
         let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
+        std_runtime_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2202,7 +2202,7 @@ impl std_range_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_range_error>) {
         let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2310,7 +2310,7 @@ impl std_overflow_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_overflow_error>>) {
         let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
+        std_runtime_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2325,7 +2325,7 @@ impl std_overflow_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_overflow_error>) {
         let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -3005,7 +3005,7 @@ impl MyError {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<MyError>>) {
         let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
+        std_runtime_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -3020,7 +3020,7 @@ impl MyError {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<MyError>) {
         let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );

@@ -10,8 +10,12 @@ use crate::format::{Spec, format_float, format_integer};
 #[derive(Clone, Copy)]
 pub struct StandardStream {
     pub get: fn() -> Option<u8>,
+    /// Puts a byte back.
+    pub unget: fn(u8),
     pub write: fn(&[u8]) -> bool,
     pub flush: fn(),
+    /// Moves the position, and returns the new one, or -1.
+    pub seek: fn(i64, i32) -> i64,
 }
 
 enum Source {
@@ -157,6 +161,13 @@ impl Stream {
         Self::with_source(Source::Standard(stream), Self::IN | Self::OUT)
     }
 
+    /// std::cerr, which is flushed after each output.
+    pub fn standard_error(stream: StandardStream) -> Self {
+        let mut stream = Self::standard(stream);
+        stream.flags |= Self::UNITBUF;
+        stream
+    }
+
     /// A stream that uses the buffer of another one.
     pub fn over(buffer: impl BufferPointer) -> Self {
         let mut stream = Self::closed();
@@ -205,7 +216,20 @@ impl Stream {
 
     pub fn open(&mut self, path: &[u8], mode: i32) {
         use std::os::unix::ffi::OsStrExt;
-        let file = if self.is_open() {
+        // The combinations that fopen has a mode for.
+        const MODES: [i32; 9] = [
+            Stream::OUT,
+            Stream::OUT | Stream::TRUNC,
+            Stream::OUT | Stream::APP,
+            Stream::APP,
+            Stream::IN,
+            Stream::IN | Stream::OUT,
+            Stream::IN | Stream::OUT | Stream::TRUNC,
+            Stream::IN | Stream::OUT | Stream::APP,
+            Stream::IN | Stream::APP,
+        ];
+        let is_valid = MODES.contains(&(mode & !(Self::ATE | Self::BINARY)));
+        let file = if self.is_open() || !is_valid {
             None
         } else {
             let mode = if mode & Self::APP != 0 {
@@ -494,6 +518,27 @@ impl Stream {
         self.put_padded(bytes, 0);
     }
 
+    /// Writes a C string. A null one is an error, as for libstdc++.
+    ///
+    /// # Safety
+    ///
+    /// The string ends with a null character.
+    pub unsafe fn put_c_str(&mut self, string: *const libc::c_char) {
+        if string.is_null() {
+            self.state |= Self::BAD;
+        } else {
+            self.put_str(unsafe { std::ffi::CStr::from_ptr(string) }.to_bytes());
+        }
+    }
+
+    pub fn put_c_string<T: crate::CChar>(&mut self, string: &crate::Ptr<T>) {
+        if string.is_null() {
+            self.state |= Self::BAD;
+        } else {
+            self.put_str(&string.to_c_u8_bytes());
+        }
+    }
+
     pub fn put_address(&mut self, address: usize) {
         let mut number = Vec::new();
         let spec = Spec {
@@ -512,16 +557,17 @@ impl Stream {
     }
 
     fn peek_own(&mut self) -> Option<u8> {
+        // The functions of C read on from where the stream is, and so the
+        // buffer only has the last byte that was read.
+        if let Source::Standard(stream) = &self.source {
+            let byte = (stream.get)()?;
+            (stream.unget)(byte);
+            return Some(byte);
+        }
         if self.read_pos < self.buffer.len() {
             return Some(self.buffer[self.read_pos]);
         }
         match &mut self.source {
-            Source::Standard(stream) => {
-                let byte = (stream.get)()?;
-                self.buffer.clear();
-                self.buffer.push(byte);
-                self.read_pos = 0;
-            }
             Source::File(_) if self.mode & Self::IN == 0 => return None,
             Source::File(_) => {
                 self.flush_own();
@@ -538,26 +584,42 @@ impl Stream {
                 let len = file.read(&mut self.buffer[start..]).unwrap_or(0);
                 self.buffer.truncate(start + len);
             }
-            Source::None | Source::String => return None,
+            Source::None | Source::Standard(_) | Source::String => return None,
         }
         self.buffer.get(self.read_pos).copied()
     }
 
+    fn next_own(&mut self) -> Option<u8> {
+        if let Source::Standard(stream) = &self.source {
+            let byte = (stream.get)()?;
+            self.buffer.clear();
+            self.buffer.push(byte);
+            self.read_pos = 1;
+            return Some(byte);
+        }
+        let byte = self.peek_own()?;
+        self.read_pos += 1;
+        Some(byte)
+    }
+
     fn next_byte(&mut self) -> Option<u8> {
-        self.with_buffer(|buffer| {
-            let byte = buffer.peek_own()?;
-            buffer.read_pos += 1;
-            Some(byte)
-        })
+        self.with_buffer(Self::next_own)
     }
 
     // Consumes the byte that peek_byte returned.
     fn skip_byte(&mut self) {
-        self.with_buffer(|buffer| buffer.read_pos += 1);
+        self.with_buffer(Self::next_own);
     }
 
     // Puts the last byte back, or another one in its place.
     fn back_own(&mut self, byte: Option<u8>) -> Option<u8> {
+        if let Source::Standard(stream) = &self.source {
+            let byte = byte.or(self.buffer.pop())?;
+            (stream.unget)(byte);
+            self.buffer.clear();
+            self.read_pos = 0;
+            return Some(byte);
+        }
         let at = self.read_pos.checked_sub(1)?;
         if let Some(byte) = byte.filter(|&byte| byte != self.buffer[at]) {
             if self.mode & Self::OUT == 0 {
@@ -705,7 +767,7 @@ impl Stream {
         Some((negative, magnitude))
     }
 
-    fn float(&mut self) -> Option<f64> {
+    fn float<T: std::str::FromStr>(&mut self) -> Option<T> {
         let text = self.number_text(|text, byte| {
             let exponent = text.iter().position(|b| matches!(b, b'e' | b'E'));
             match byte {
@@ -786,9 +848,7 @@ impl Stream {
 
     /// `sbumpc`
     pub fn buffer_next(&mut self) -> i32 {
-        let byte = self.buffer_peek();
-        self.read_pos += usize::from(byte >= 0);
-        byte
+        self.next_own().map_or(-1, i32::from)
     }
 
     /// `sungetc` and `sputbackc`
@@ -819,6 +879,9 @@ impl Stream {
 
     /// `in_avail`
     pub fn buffer_available(&self) -> i64 {
+        if self.mode & Self::IN == 0 {
+            return -1;
+        }
         (self.buffer.len() - self.read_pos) as i64
     }
 
@@ -885,7 +948,7 @@ impl Stream {
 
     /// Reads a line of less than `size` characters, for std::istream::getline
     /// and, if the delimiter is to stay in the stream, std::istream::get.
-    pub fn bounded_line(&mut self, size: i64, delimiter: u8, consumes: bool) -> Vec<u8> {
+    fn bounded_line(&mut self, size: i64, delimiter: u8, consumes: bool) -> Vec<u8> {
         self.count = 0;
         let mut line = Vec::new();
         if !self.begin_input(false) {
@@ -923,6 +986,43 @@ impl Stream {
         line
     }
 
+    /// Reads a line into an array of `size` characters.
+    ///
+    /// # Safety
+    ///
+    /// The array has that size.
+    pub unsafe fn read_line(
+        &mut self,
+        to: *mut libc::c_char,
+        size: i64,
+        delimiter: u8,
+        consumes: bool,
+    ) {
+        let line = self.bounded_line(size, delimiter, consumes);
+        if size > 0 {
+            unsafe {
+                std::ptr::copy_nonoverlapping(line.as_ptr().cast(), to, line.len());
+                *to.add(line.len()) = 0;
+            }
+        }
+    }
+
+    pub fn read_line_to<T: crate::CChar>(
+        &mut self,
+        to: &crate::Ptr<T>,
+        size: i64,
+        delimiter: u8,
+        consumes: bool,
+    ) {
+        let line = self.bounded_line(size, delimiter, consumes);
+        if size > 0 {
+            let bytes = line.into_iter().chain(std::iter::once(0));
+            for (at, byte) in bytes.enumerate() {
+                to.offset(at).write(T::from_byte(byte));
+            }
+        }
+    }
+
     pub fn ignore(&mut self, count: i64, delimiter: i32) {
         self.count = 0;
         if self.begin_input(false) {
@@ -956,7 +1056,8 @@ impl Stream {
     // The positions. A file has only one for both reading and writing.
 
     pub fn read_position(&mut self) -> i64 {
-        if self.is_failed() {
+        if self.state != Self::GOOD {
+            self.state |= Self::FAIL;
             return -1;
         }
         self.with_buffer(Self::own_read_position)
@@ -971,7 +1072,8 @@ impl Stream {
                 file.stream_position()
                     .map_or(-1, |at| at as i64 - unread + pending)
             }
-            _ => -1,
+            Source::Standard(stream) => (stream.seek)(0, 1),
+            Source::None => -1,
         }
     }
 
@@ -1012,7 +1114,12 @@ impl Stream {
                 .ok()?;
                 Some(0)
             }
-            _ => None,
+            Source::Standard(stream) => {
+                let position = (stream.seek)(offset, whence);
+                self.buffer.clear();
+                (position >= 0).then_some(0)
+            }
+            Source::None => None,
         }
     }
 
@@ -1125,8 +1232,12 @@ macro_rules! impl_stream_float {
 
         impl StreamGet for $ty {
             fn extract(stream: &mut Stream, value: &mut Self) {
-                *value = match stream.float() {
-                    Some(number) => number as $ty,
+                *value = match stream.float::<$ty>() {
+                    Some(number) if number.is_finite() => number,
+                    Some(number) => {
+                        stream.state |= Stream::FAIL;
+                        <$ty>::MAX.copysign(number)
+                    }
                     None => {
                         stream.state |= Stream::FAIL;
                         0.0

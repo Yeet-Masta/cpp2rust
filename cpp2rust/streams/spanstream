@@ -6,6 +6,7 @@
 #ifndef _GLIBCXX_SPANSTREAM
 #define _GLIBCXX_SPANSTREAM 1
 
+#define __glibcxx_want_spanstream
 #include <bits/version.h>
 #include <concepts>
 #include <istream>
@@ -14,7 +15,7 @@
 #include <span>
 
 // Not a system header, even if one includes it.
-# 18 "spanstream"
+# 19 "spanstream"
 namespace std {
 template <class CharT, class Traits>
 class basic_spanbuf : public basic_streambuf<CharT, Traits> {

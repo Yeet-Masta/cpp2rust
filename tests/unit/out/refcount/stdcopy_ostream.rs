@@ -40,10 +40,9 @@ impl std_ostream_iterator_char__char__std_char_traits_char__ {
         if !((field!(this, delimiter_).cloned()).is_null()) {
             {
                 let mut __tmp_1 = { field!(this, delimiter_).cloned() };
-                let __bytes = (__tmp_1).to_c_u8_bytes();
                 field!(this, stream_)
                     .cloned()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    .with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_1)));
             };
         }
         return LvalueRef::bind((this).clone());

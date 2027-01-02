@@ -659,6 +659,10 @@ public:
   // The value of the pointer that __p points to, and a pointer to a copy of it
   // that is converted to type.
   virtual std::string ReadThrownPointer();
+
+  // A pointer to a new null pointer of the type.
+  virtual std::string AllocateThrownNull(clang::QualType type);
+
   virtual std::string ConvertThrownPointer(clang::QualType type,
                                            const std::string &value);
 
@@ -1538,6 +1542,7 @@ protected:
   virtual std::string ConvertPointeeType(clang::QualType ptr_type);
 
   virtual bool Convert(clang::Decl *decl);
+  bool IsDiscardedObject(const clang::Stmt *stmt) const;
   virtual bool Convert(clang::Stmt *stmt);
   virtual bool Convert(clang::Expr *expr,
                        std::optional<clang::QualType> implicit_convert_to = {});
@@ -2301,6 +2306,10 @@ protected:
 
   virtual std::string TemporaryPointer(std::string_view name,
                                        clang::QualType type, bool is_static);
+
+  // Converts a pointer to an array to one to an array of unknown bound.
+  virtual std::string ToUnboundedArray(std::string pointer,
+                                       clang::QualType array);
 
   virtual std::string TemporaryReferencePointer(std::string pointer,
                                                 clang::QualType type);

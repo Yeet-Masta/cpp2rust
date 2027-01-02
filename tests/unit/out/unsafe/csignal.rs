@@ -58,9 +58,9 @@ pub struct std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
     pub __base: std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-    pub unsafe fn operator_inc_10(this: LvalueRef<Self>) -> i32 {
+    pub unsafe fn operator_inc_10(this: LvalueRef<Const<Self>>) -> i32 {
         let this = this.as_ptr()
-            as *mut std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__;
+            as *const std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__;
         return {
             let __p = std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(
                 &raw const (*this).__base.__base,
@@ -123,7 +123,7 @@ pub unsafe fn handler_3(mut s: i32) {
         s,
     );
     std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::operator_inc_10(
-        LvalueRef::bind(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut hits_2)).__base),
+        LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut hits_2)).__base),
     );
 }
 pub fn main() {

@@ -9,7 +9,9 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
     std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut not_equal_calls_1: std::cell::LazyCell<i32> =
+pub static mut disable_sized_range_1: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut not_equal_calls_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -34,11 +36,11 @@ impl p1_3_not_equal_Meters {
     ) -> bool {
         let this = this.as_ptr() as *const p1_3_not_equal_Meters;
         let other = other.as_ptr() as *const p1_3_not_equal_Meters;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_1)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_2)).prefix_inc();
         return ((*this).value) != ((*other).value);
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_3() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut four: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 4 };
@@ -56,7 +58,7 @@ pub unsafe fn test_2() {
         LvalueRef::bind(&raw const three),
         LvalueRef::bind(&four),
     ));
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_1)) == (2));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_2)) == (2));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -73,7 +75,7 @@ impl p1_2_reversed_operands_Meters {
         return ((*this).value) == (*other);
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_4() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
@@ -135,7 +137,7 @@ impl p1_different_types_Meters {
         return ((*this).value) == (*other);
     }
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_5() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
         Constructor::construct(
             lengths,
@@ -161,7 +163,7 @@ pub unsafe fn test_4() {
                 temporary!(__tmp_4 = (lengths).begin());
                 temporary!(__tmp_5 = (lengths).end());
                 temporary!(__tmp_6 = 2);
-                find_5(
+                find_6(
                     found,
                     ParameterObject::bind(&mut __tmp_4),
                     ParameterObject::bind(&mut __tmp_5),
@@ -185,7 +187,7 @@ pub unsafe fn test_4() {
                 temporary!(__tmp_8 = (lengths).begin());
                 temporary!(__tmp_9 = (lengths).end());
                 temporary!(__tmp_10 = 7);
-                find_5(
+                find_6(
                     &raw mut __tmp_7,
                     ParameterObject::bind(&mut __tmp_8),
                     ParameterObject::bind(&mut __tmp_9),
@@ -216,7 +218,7 @@ impl p1_not_equal_only_Code {
     }
 }
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
-pub unsafe fn test_6() {
+pub unsafe fn test_7() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };
     let mut b: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 2 };
     assert!(p1_not_equal_only_Code::operator_ne(
@@ -240,13 +242,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_2();
     test_3();
     test_4();
-    test_6();
+    test_5();
+    test_7();
     return 0;
 }
-pub unsafe fn find_5(
+pub unsafe fn find_6(
     __return: *mut RandomAccessIterator<p1_different_types_Meters>,
     first: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
     last: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
@@ -288,5 +290,6 @@ impl Constructor<(RvalueRef<Self>,)> for p1_different_types_Meters {
 pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const not_equal_calls_1);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_1);
+    std::cell::LazyCell::force(&*&raw const not_equal_calls_2);
 }

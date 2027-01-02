@@ -55,7 +55,7 @@ pub unsafe fn __cpp2rust_new_node_2(
         return {
             let __p: *mut std___cpp2rust_forward_node_int_ =
                 Box::leak(Box::new(<std___cpp2rust_forward_node_int_>::zero_init()));
-            std___cpp2rust_forward_node_int_::constructor_1_3(__p);
+            std___cpp2rust_forward_node_int_::construct_3(__p);
             __p
         };
     }
@@ -458,7 +458,7 @@ impl std___cpp2rust_forward_node_int_ {
     }
 }
 impl std___cpp2rust_forward_node_int_ {
-    pub unsafe fn constructor_1_3(this: *mut Self) {
+    pub unsafe fn construct_3(this: *mut Self) {
         (&raw mut (*this).__base).write(<std___cpp2rust_forward_link>::default());
         (&raw mut (*this).value).write(0_i32);
     }
@@ -2212,9 +2212,7 @@ pub unsafe fn show_28(l: LvalueRef<Const<std_forward_list_int__std_allocator_int
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"|\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"|\n".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_29(
@@ -2243,9 +2241,7 @@ pub unsafe fn show_29(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"|\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"|\n".as_ptr()) as *const libc::c_char);
     };
 }
 #[repr(C)]

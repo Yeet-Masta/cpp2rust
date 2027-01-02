@@ -431,7 +431,7 @@ impl Less {
     }
 }
 impl Forever_Less_ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct(this: Ptr<Self>) {
         field!(this, storage_).write(<std_aligned_storage_8__8__type>::default());
         {
             let __p = ((field_ptr!(this, storage_)).to_any()).reinterpret_cast::<Less>();
@@ -464,7 +464,7 @@ pub fn less_6() -> Ptr<Compare_> {
 thread_local!(
     static s_7: Value<Forever_Less_> = {
         let __v: Value<Forever_Less_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Forever_Less_::constructor_1_1(__v.as_pointer());
+        Forever_Less_::construct(__v.as_pointer());
         __v
     };
 );

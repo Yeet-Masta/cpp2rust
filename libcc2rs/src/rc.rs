@@ -2007,16 +2007,25 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
         Ptr::from_original_alloc(alloc, byte_offset)
     }
 
+    // The elements before this array, for one past the only one.
+    #[inline]
+    fn past_arrays(&self, array: &Weak<RefCell<Box<[T]>>>) -> usize {
+        match self.offset {
+            0 => 0,
+            count => count.wrapping_mul(upgrade(array).borrow().len()),
+        }
+    }
+
     #[inline]
     pub fn decay(&self) -> Ptr<T> {
         match &self.kind {
             PtrKind::Null => Ptr::null(),
             PtrKind::StackSingle(weak) => Ptr {
-                offset: self.offset,
+                offset: self.past_arrays(weak),
                 kind: PtrKind::StackArray(weak.clone()),
             },
             PtrKind::HeapSingle(weak) => Ptr {
-                offset: self.offset,
+                offset: self.past_arrays(weak),
                 kind: PtrKind::HeapArray(weak.clone()),
             },
             // The elements of a field are reached through the struct.
@@ -2065,9 +2074,37 @@ impl<T: ByteRepr> Ptr<T> {
     // decay(), or a view of the elements as an array if they are only a part
     // of one, or of other types.
     pub fn to_array(&self, len: usize) -> Ptr<Box<[T]>> {
+        if let Some(array) = self.whole_array()
+            && array.with(|elems| elems.len()) == len
+        {
+            return array;
+        }
+        match self.original_alloc() {
+            Some((alloc, byte_offset)) => Ptr::view(alloc, byte_offset, len * T::byte_size(), &[]),
+            None => Ptr::null(),
+        }
+    }
+
+    // The same for an array of unknown bound, which has all the elements that
+    // follow.
+    pub fn to_unbounded_array(&self) -> Ptr<Box<[T]>> {
+        if let Some(array) = self.whole_array() {
+            return array;
+        }
+        match self.original_alloc() {
+            Some((alloc, byte_offset)) => {
+                let bytes = alloc.total_byte_len().saturating_sub(byte_offset);
+                let len = bytes / T::byte_size();
+                Ptr::view(alloc, byte_offset, len * T::byte_size(), &[])
+            }
+            None => Ptr::null(),
+        }
+    }
+
+    // The pointer to the array whose first element the pointer points to.
+    fn whole_array(&self) -> Option<Ptr<Box<[T]>>> {
         let ptr = |offset, kind| Some(Ptr { offset, kind });
-        let array = match &self.kind {
-            PtrKind::Null => return Ptr::null(),
+        match &self.kind {
             _ if self.offset != 0 => None,
             PtrKind::StackArray(weak) => ptr(0, PtrKind::StackSingle(weak.clone())),
             PtrKind::HeapArray(weak) => ptr(0, PtrKind::HeapSingle(weak.clone())),
@@ -2085,14 +2122,7 @@ impl<T: ByteRepr> Ptr<T> {
                 array.downcast().ok().map(|array| *array)
             }),
             _ => None,
-        };
-        if let Some(array) = array
-            && array.with(|elems| elems.len()) == len
-        {
-            return array;
         }
-        let (alloc, byte_offset) = self.original_alloc().unwrap();
-        Ptr::view(alloc, byte_offset, len * T::byte_size(), &[])
     }
 
     // The same for an array of arrays with the lengths `lens`.

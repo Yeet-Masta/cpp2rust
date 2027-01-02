@@ -224,7 +224,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -647,7 +647,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_monostate {}
 impl std_variant_int__A__B__std_basic_string_char___double_ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_false__int__A__B__std_basic_string_char___double_::constructor_2_1(field_ptr!(this, __base), in_place_index_0 .with(|rc| *rc.borrow()) ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -2349,7 +2349,7 @@ impl MoveAssignable for std_variant_int__A__B__std_basic_string_char___double_ {
     }
 }
 impl std_variant_std_monostate__T__std_unique_ptr_int__std_default_delete_int___ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_false__std_monostate__T__std_unique_ptr_int__std_default_delete_int___::constructor_2_1(field_ptr!(this, __base), in_place_index_0 .with(|rc| *rc.borrow()) ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -4695,7 +4695,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(
         v,
-        std_variant_int__A__B__std_basic_string_char___double_::constructor_1_1()
+        std_variant_int__A__B__std_basic_string_char___double_::construct_1()
     );
     {
         show_198(LvalueRef::bind(v.as_pointer()))
@@ -4984,7 +4984,10 @@ fn main_0() -> i32 {
             };
         }
     }
-    object!(t, std_variant_std_monostate__T__std_unique_ptr_int__std_default_delete_int___::constructor_1_1());
+    object!(
+        t,
+        std_variant_std_monostate__T__std_unique_ptr_int__std_default_delete_int___::construct_1()
+    );
     match ::libcc2rs::catch::<()>(&["i"], || {
         {
             temporary!(__tmp_24: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

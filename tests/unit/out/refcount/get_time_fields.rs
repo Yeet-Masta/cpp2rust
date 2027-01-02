@@ -1036,8 +1036,7 @@ fn main_0() -> i32 {
                                                                                         {
                                                                                             {
                                                                                                 let mut __tmp_7 = {  s.read()   };
-                                                                                                let __bytes = (__tmp_7 ).to_c_u8_bytes();
-                                                                                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                                                                                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_7 )));
                                                                                             };
                                                                                             {
                                                                                                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(   ' ' as i8    ));
@@ -1048,8 +1047,7 @@ fn main_0() -> i32 {
                                                                                             __tmp_8 = {
                                                                                                 f.read()
                                                                                             };
-                                                                                            let __bytes = (__tmp_8 ).to_c_u8_bytes();
-                                                                                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                                                                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_8 )));
                                                                                         }
                                                                                     };
                                                                                     {

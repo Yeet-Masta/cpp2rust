@@ -117,10 +117,7 @@ impl T {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"+".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"+".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).id);
@@ -143,10 +140,7 @@ impl Destructible for T {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"-".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"-".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).id);
@@ -203,10 +197,8 @@ impl Destructible for M {
                         goto!('again);
                     }
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c"m ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c"m ".as_ptr()) as *const libc::c_char);
                     };
                 }
             });
@@ -235,12 +227,8 @@ pub unsafe fn loops_2(mut n: i32) {
                                         break 'loop_;
                                     }
                                     {
-                                        (*libcc2rs::cout_unsafe()).put_str(
-                                            ::std::ffi::CStr::from_ptr(
-                                                (c"in ".as_ptr()) as *const libc::c_char,
-                                            )
-                                            .to_bytes(),
-                                        );
+                                        (*libcc2rs::cout_unsafe())
+                                            .put_c_str((c"in ".as_ptr()) as *const libc::c_char);
                                     };
                                     if (a.id) == (3) {
                                         goto!('out);
@@ -253,10 +241,8 @@ pub unsafe fn loops_2(mut n: i32) {
                             }
                         }
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char)
-                                    .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c"| ".as_ptr()) as *const libc::c_char);
                         };
                     }
                     a.id.postfix_inc();
@@ -265,10 +251,7 @@ pub unsafe fn loops_2(mut n: i32) {
         }
         'out: {
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"out\n".as_ptr()) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"out\n".as_ptr()) as *const libc::c_char);
             };
         }
     });
@@ -306,20 +289,16 @@ pub unsafe fn sw_3(mut n: i32) -> i32 {
                             goto!('two);
                         }
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr((c"no".as_ptr()) as *const libc::c_char)
-                                    .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c"no".as_ptr()) as *const libc::c_char);
                         };
                     }
                     break;
                 }
                 __v if __v == 2 => 'two: {
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c"two ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c"two ".as_ptr()) as *const libc::c_char);
                     };
                     break;
                 }
@@ -351,10 +330,7 @@ pub unsafe fn sw_3(mut n: i32) -> i32 {
         '__l0: {}
         'end: {
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"end ".as_ptr()) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"end ".as_ptr()) as *const libc::c_char);
             };
         }
         '__l1: {

@@ -2700,6 +2700,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {}
 impl std_expected_Obj_1__true___Obj_2__false__ {}
 impl std_expected_Obj_1__true___Obj_2__false__ {}
 impl std_expected_Obj_1__true___Obj_2__false__ {}
+thread_local!(
+    pub static disable_sized_range_87: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -2807,11 +2810,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -2832,7 +2831,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -2854,6 +2853,10 @@ impl std_runtime_error {
             }
         });
     }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
+    }
 }
 impl Destructible for std_runtime_error {
     fn destroy(this: LvalueRef<Self>) {
@@ -2867,7 +2870,7 @@ impl Destructible for std_runtime_error {
     }
 }
 thread_local!(
-    pub static budget_88: Value<i32> = Rc::new(RefCell::new(100));
+    pub static budget_89: Value<i32> = Rc::new(RefCell::new(100));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2888,8 +2891,9 @@ impl Obj_1__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"+")))
+                        });
                     }
                 };
                 {
@@ -2898,15 +2902,16 @@ impl Obj_1__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_1__true_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_88.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -2932,8 +2937,9 @@ impl Obj_1__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"c")))
+                        });
                     }
                 };
                 {
@@ -2942,8 +2948,9 @@ impl Obj_1__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -2960,8 +2967,9 @@ impl Obj_1__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"m")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"m")))
+                        });
                     }
                 };
                 {
@@ -2970,8 +2978,9 @@ impl Obj_1__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -2991,8 +3000,9 @@ impl CopyAssignable for Obj_1__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"=")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"=")))
+                        });
                     }
                 };
                 {
@@ -3001,8 +3011,9 @@ impl CopyAssignable for Obj_1__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3022,8 +3033,9 @@ impl MoveAssignable for Obj_1__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"<")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"<")))
+                        });
                     }
                 };
                 {
@@ -3032,8 +3044,9 @@ impl MoveAssignable for Obj_1__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3050,8 +3063,9 @@ impl Destructible for Obj_1__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"-")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"-")))
+                        });
                     }
                 };
                 {
@@ -3060,8 +3074,9 @@ impl Destructible for Obj_1__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3085,8 +3100,9 @@ impl Obj_2__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"+")))
+                        });
                     }
                 };
                 {
@@ -3095,15 +3111,16 @@ impl Obj_2__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_2__true_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_88.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3129,8 +3146,9 @@ impl Obj_2__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"c")))
+                        });
                     }
                 };
                 {
@@ -3139,8 +3157,9 @@ impl Obj_2__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3157,8 +3176,9 @@ impl Obj_2__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"m")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"m")))
+                        });
                     }
                 };
                 {
@@ -3167,8 +3187,9 @@ impl Obj_2__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3188,8 +3209,9 @@ impl CopyAssignable for Obj_2__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"=")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"=")))
+                        });
                     }
                 };
                 {
@@ -3198,8 +3220,9 @@ impl CopyAssignable for Obj_2__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3219,8 +3242,9 @@ impl MoveAssignable for Obj_2__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"<")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"<")))
+                        });
                     }
                 };
                 {
@@ -3229,8 +3253,9 @@ impl MoveAssignable for Obj_2__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3247,8 +3272,9 @@ impl Destructible for Obj_2__true_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"-")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"-")))
+                        });
                     }
                 };
                 {
@@ -3257,8 +3283,9 @@ impl Destructible for Obj_2__true_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3281,8 +3308,9 @@ impl Obj_1__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"+")))
+                        });
                     }
                 };
                 {
@@ -3291,15 +3319,16 @@ impl Obj_1__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_1__false_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_88.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3325,8 +3354,9 @@ impl Obj_1__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"c")))
+                        });
                     }
                 };
                 {
@@ -3335,15 +3365,16 @@ impl Obj_1__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Obj_1__false_>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        if (!(false)) && ((*(*budget_88.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if (!(false)) && ((*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3370,8 +3401,9 @@ impl Obj_1__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"m")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"m")))
+                        });
                     }
                 };
                 {
@@ -3380,8 +3412,9 @@ impl Obj_1__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3401,8 +3434,9 @@ impl CopyAssignable for Obj_1__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"=")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"=")))
+                        });
                     }
                 };
                 {
@@ -3411,8 +3445,9 @@ impl CopyAssignable for Obj_1__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3431,8 +3466,9 @@ impl MoveAssignable for Obj_1__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"<")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"<")))
+                        });
                     }
                 };
                 {
@@ -3441,8 +3477,9 @@ impl MoveAssignable for Obj_1__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3459,8 +3496,9 @@ impl Destructible for Obj_1__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"-")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"-")))
+                        });
                     }
                 };
                 {
@@ -3469,8 +3507,9 @@ impl Destructible for Obj_1__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3493,8 +3532,9 @@ impl Obj_2__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"+")))
+                        });
                     }
                 };
                 {
@@ -3503,15 +3543,16 @@ impl Obj_2__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_2__false_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_88.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3537,8 +3578,9 @@ impl Obj_2__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"c")))
+                        });
                     }
                 };
                 {
@@ -3547,15 +3589,16 @@ impl Obj_2__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Obj_2__false_>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        if (!(false)) && ((*(*budget_88.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if (!(false)) && ((*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3582,8 +3625,9 @@ impl Obj_2__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"m")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"m")))
+                        });
                     }
                 };
                 {
@@ -3592,8 +3636,9 @@ impl Obj_2__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
@@ -3613,8 +3658,9 @@ impl CopyAssignable for Obj_2__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"=")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"=")))
+                        });
                     }
                 };
                 {
@@ -3623,8 +3669,9 @@ impl CopyAssignable for Obj_2__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3643,8 +3690,9 @@ impl MoveAssignable for Obj_2__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"<")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"<")))
+                        });
                     }
                 };
                 {
@@ -3653,8 +3701,9 @@ impl MoveAssignable for Obj_2__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
         return LvalueRef::bind((this).clone());
@@ -3671,8 +3720,9 @@ impl Destructible for Obj_2__false_ {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(2));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"-")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"-")))
+                        });
                     }
                 };
                 {
@@ -3681,20 +3731,22 @@ impl Destructible for Obj_2__false_ {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         };
     }
 }
-pub fn show_89(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
+pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
     let x = x.const_cast();
     if { std_expected_Obj_1__true___Obj_2__true__::to_bool(LvalueRef::bind((x).clone())) } {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[v")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[v")))
+                    });
                     libcc2rs::cout()
                 },
                 {
@@ -3714,16 +3766,18 @@ pub fn show_89(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"] ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"] ")))
+                });
             }
         };
     } else {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[e")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[e")))
+                    });
                     libcc2rs::cout()
                 },
                 {
@@ -3744,20 +3798,22 @@ pub fn show_89(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"] ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"] ")))
+                });
             }
         };
     }
 }
-pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
+pub fn show_91(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
     let x = x.const_cast();
     if { std_expected_Obj_1__false___Obj_2__true__::to_bool(LvalueRef::bind((x).clone())) } {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[v")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[v")))
+                    });
                     libcc2rs::cout()
                 },
                 {
@@ -3777,16 +3833,18 @@ pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"] ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"] ")))
+                });
             }
         };
     } else {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[e")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[e")))
+                    });
                     libcc2rs::cout()
                 },
                 {
@@ -3807,20 +3865,22 @@ pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"] ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"] ")))
+                });
             }
         };
     }
 }
-pub fn show_91(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
+pub fn show_92(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
     let x = x.const_cast();
     if { std_expected_Obj_1__true___Obj_2__false__::to_bool(LvalueRef::bind((x).clone())) } {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[v")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[v")))
+                    });
                     libcc2rs::cout()
                 },
                 {
@@ -3840,16 +3900,18 @@ pub fn show_91(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"] ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"] ")))
+                });
             }
         };
     } else {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[e")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[e")))
+                    });
                     libcc2rs::cout()
                 },
                 {
@@ -3870,19 +3932,21 @@ pub fn show_91(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"] ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"] ")))
+                });
             }
         };
     }
 }
-pub fn run_92() {
+pub fn run_93() {
     {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"== ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"== ")))
+                    });
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(true));
@@ -3893,8 +3957,9 @@ pub fn run_92() {
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+            });
         }
     };
     object!(a, std_expected_Obj_1__true___Obj_2__true__, |a| {
@@ -3914,8 +3979,9 @@ pub fn run_92() {
         )
     });
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\ncopy ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\ncopy ")))
+        });
     };
     {
         object!(
@@ -3931,15 +3997,16 @@ pub fn run_92() {
             ))
         );
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_89(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nassign ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nassign ")))
+        });
     };
     {
         object!(
@@ -3950,17 +4017,18 @@ pub fn run_92() {
         );
         assign!(c = b);
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nmove ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nmove ")))
+        });
     };
     {
         object!(
@@ -3977,10 +4045,10 @@ pub fn run_92() {
         );
         assign!(c = RvalueRef(d));
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_89(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
         {
             temporary!(__tmp_39: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3998,12 +4066,13 @@ pub fn run_92() {
             }
         };
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nswap ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nswap ")))
+        });
     };
     {
         object!(
@@ -4025,10 +4094,10 @@ pub fn run_92() {
             )
         };
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_89(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
         {
             std_expected_Obj_1__true___Obj_2__true__::swap(
@@ -4037,15 +4106,16 @@ pub fn run_92() {
             )
         };
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_89(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nthrow ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nthrow ")))
+        });
     };
     {
         object!(
@@ -4054,12 +4124,13 @@ pub fn run_92() {
                 a.as_pointer()
             ))
         );
-        budget_88.with(|rc| *rc.borrow_mut() = 0);
+        budget_89.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"ok ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"ok ")))
+                });
             };
             ::libcc2rs::Flow::Next
         }) {
@@ -4071,12 +4142,13 @@ pub fn run_92() {
                         {
                             let mut __tmp_40 =
                                 { { std_exception::what_virtual(LvalueRef::bind((e).clone())) } };
-                            let __bytes = (__tmp_40).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout()
+                                .with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_40)));
                         };
                         {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                            });
                         }
                     };
                 } else {
@@ -4085,14 +4157,15 @@ pub fn run_92() {
             }
             _ => unreachable!(),
         };
-        budget_88.with(|rc| *rc.borrow_mut() = 100);
+        budget_89.with(|rc| *rc.borrow_mut() = 100);
         {
-            show_89(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nfunc ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nfunc ")))
+        });
     };
     {
         object!(r, std_expected_Obj_1__true___Obj_2__true__, |r| {
@@ -4126,7 +4199,7 @@ pub fn run_92() {
             }
         });
         {
-            show_89(LvalueRef::bind(r.as_pointer()))
+            show_90(LvalueRef::bind(r.as_pointer()))
         };
         object!(s, std_expected_Obj_1__true___Obj_2__true__, |s| {
             temporary!(__tmp_43: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4152,21 +4225,23 @@ pub fn run_92() {
             }
         });
         {
-            show_89(LvalueRef::bind(s.as_pointer()))
+            show_90(LvalueRef::bind(s.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nend ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nend ")))
+        });
     };
 }
-pub fn run_93() {
+pub fn run_94() {
     {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"== ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"== ")))
+                    });
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(false));
@@ -4177,8 +4252,9 @@ pub fn run_93() {
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+            });
         }
     };
     object!(a, std_expected_Obj_1__false___Obj_2__true__, |a| {
@@ -4198,8 +4274,9 @@ pub fn run_93() {
         )
     });
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\ncopy ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\ncopy ")))
+        });
     };
     {
         object!(
@@ -4215,15 +4292,16 @@ pub fn run_93() {
             ))
         );
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_91(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nassign ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nassign ")))
+        });
     };
     {
         object!(
@@ -4234,17 +4312,18 @@ pub fn run_93() {
         );
         assign!(c = b);
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nmove ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nmove ")))
+        });
     };
     {
         object!(
@@ -4261,10 +4340,10 @@ pub fn run_93() {
         );
         assign!(c = RvalueRef(d));
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_91(LvalueRef::bind(d.as_pointer()))
         };
         {
             temporary!(__tmp_47: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4282,12 +4361,13 @@ pub fn run_93() {
             }
         };
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nswap ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nswap ")))
+        });
     };
     {
         object!(
@@ -4309,10 +4389,10 @@ pub fn run_93() {
             )
         };
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_91(LvalueRef::bind(d.as_pointer()))
         };
         {
             std_expected_Obj_1__false___Obj_2__true__::swap(
@@ -4321,15 +4401,16 @@ pub fn run_93() {
             )
         };
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_91(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nthrow ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nthrow ")))
+        });
     };
     {
         object!(
@@ -4338,12 +4419,13 @@ pub fn run_93() {
                 a.as_pointer()
             ))
         );
-        budget_88.with(|rc| *rc.borrow_mut() = 0);
+        budget_89.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"ok ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"ok ")))
+                });
             };
             ::libcc2rs::Flow::Next
         }) {
@@ -4355,12 +4437,13 @@ pub fn run_93() {
                         {
                             let mut __tmp_48 =
                                 { { std_exception::what_virtual(LvalueRef::bind((e).clone())) } };
-                            let __bytes = (__tmp_48).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout()
+                                .with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_48)));
                         };
                         {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                            });
                         }
                     };
                 } else {
@@ -4369,14 +4452,15 @@ pub fn run_93() {
             }
             _ => unreachable!(),
         };
-        budget_88.with(|rc| *rc.borrow_mut() = 100);
+        budget_89.with(|rc| *rc.borrow_mut() = 100);
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_91(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nfunc ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nfunc ")))
+        });
     };
     {
         object!(r, std_expected_Obj_1__false___Obj_2__true__, |r| {
@@ -4410,7 +4494,7 @@ pub fn run_93() {
             }
         });
         {
-            show_90(LvalueRef::bind(r.as_pointer()))
+            show_91(LvalueRef::bind(r.as_pointer()))
         };
         object!(s, std_expected_Obj_1__false___Obj_2__true__, |s| {
             temporary!(__tmp_51: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4436,21 +4520,23 @@ pub fn run_93() {
             }
         });
         {
-            show_90(LvalueRef::bind(s.as_pointer()))
+            show_91(LvalueRef::bind(s.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nend ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nend ")))
+        });
     };
 }
-pub fn run_94() {
+pub fn run_95() {
     {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"== ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"== ")))
+                    });
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(true));
@@ -4461,8 +4547,9 @@ pub fn run_94() {
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+            });
         }
     };
     object!(a, std_expected_Obj_1__true___Obj_2__false__, |a| {
@@ -4482,8 +4569,9 @@ pub fn run_94() {
         )
     });
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\ncopy ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\ncopy ")))
+        });
     };
     {
         object!(
@@ -4499,15 +4587,16 @@ pub fn run_94() {
             ))
         );
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_92(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nassign ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nassign ")))
+        });
     };
     {
         object!(
@@ -4518,17 +4607,18 @@ pub fn run_94() {
         );
         assign!(c = b);
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nmove ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nmove ")))
+        });
     };
     {
         object!(
@@ -4545,10 +4635,10 @@ pub fn run_94() {
         );
         assign!(c = RvalueRef(d));
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_92(LvalueRef::bind(d.as_pointer()))
         };
         {
             temporary!(__tmp_55: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4566,12 +4656,13 @@ pub fn run_94() {
             }
         };
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nswap ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nswap ")))
+        });
     };
     {
         object!(
@@ -4593,10 +4684,10 @@ pub fn run_94() {
             )
         };
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_92(LvalueRef::bind(d.as_pointer()))
         };
         {
             std_expected_Obj_1__true___Obj_2__false__::swap(
@@ -4605,15 +4696,16 @@ pub fn run_94() {
             )
         };
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_92(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nthrow ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nthrow ")))
+        });
     };
     {
         object!(
@@ -4622,12 +4714,13 @@ pub fn run_94() {
                 a.as_pointer()
             ))
         );
-        budget_88.with(|rc| *rc.borrow_mut() = 0);
+        budget_89.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"ok ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"ok ")))
+                });
             };
             ::libcc2rs::Flow::Next
         }) {
@@ -4639,12 +4732,13 @@ pub fn run_94() {
                         {
                             let mut __tmp_56 =
                                 { { std_exception::what_virtual(LvalueRef::bind((e).clone())) } };
-                            let __bytes = (__tmp_56).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout()
+                                .with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_56)));
                         };
                         {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                            });
                         }
                     };
                 } else {
@@ -4653,14 +4747,15 @@ pub fn run_94() {
             }
             _ => unreachable!(),
         };
-        budget_88.with(|rc| *rc.borrow_mut() = 100);
+        budget_89.with(|rc| *rc.borrow_mut() = 100);
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_92(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nfunc ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nfunc ")))
+        });
     };
     {
         object!(r, std_expected_Obj_1__true___Obj_2__false__, |r| {
@@ -4694,7 +4789,7 @@ pub fn run_94() {
             }
         });
         {
-            show_91(LvalueRef::bind(r.as_pointer()))
+            show_92(LvalueRef::bind(r.as_pointer()))
         };
         object!(s, std_expected_Obj_1__true___Obj_2__false__, |s| {
             temporary!(__tmp_59: Value<FnPtr<fn(Ptr< Obj_2__false_ > ,LvalueRef<Const<Obj_2__false_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4720,12 +4815,13 @@ pub fn run_94() {
             }
         });
         {
-            show_91(LvalueRef::bind(s.as_pointer()))
+            show_92(LvalueRef::bind(s.as_pointer()))
         };
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\nend ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\nend ")))
+        });
     };
 }
 pub fn main() {
@@ -4734,33 +4830,34 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        run_92()
-    };
-    {
         run_93()
     };
     {
         run_94()
     };
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        run_95()
+    };
+    {
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+        });
     };
     0
 }
-pub fn raw_address_95(object: LvalueRef<Obj_1__true_>) -> AnyPtr {
+pub fn raw_address_96(object: LvalueRef<Obj_1__true_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_96(object: LvalueRef<Obj_2__true_>) -> AnyPtr {
+pub fn raw_address_97(object: LvalueRef<Obj_2__true_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_97(object: LvalueRef<Obj_1__false_>) -> AnyPtr {
+pub fn raw_address_98(object: LvalueRef<Obj_1__false_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_98(object: LvalueRef<Obj_2__false_>) -> AnyPtr {
+pub fn raw_address_99(object: LvalueRef<Obj_2__false_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
@@ -4771,7 +4868,7 @@ pub fn construct_at_3(
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_95(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__true_>();
             Obj_1__true_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4786,7 +4883,7 @@ pub fn construct_at_5(
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__true_>();
             Obj_2__true_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4801,7 +4898,7 @@ pub fn construct_at_7(
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_95(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__true_>();
             Obj_1__true_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4816,7 +4913,7 @@ pub fn construct_at_9(
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__true_>();
             Obj_2__true_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4831,7 +4928,7 @@ pub fn construct_at_11(
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_98(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__false_>();
             Obj_1__false_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4846,7 +4943,7 @@ pub fn construct_at_13(
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_98(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__false_>();
             Obj_1__false_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4861,7 +4958,7 @@ pub fn construct_at_15(
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_98(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_99(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__false_>();
             Obj_2__false_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4876,7 +4973,7 @@ pub fn construct_at_17(
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_98(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_99(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__false_>();
             Obj_2__false_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4948,5 +5045,6 @@ pub fn __cpp2rust_init_globals() {
     let _ = cpp2rust_is_trivial_in_expected_28.with(|_| ());
     let _ = cpp2rust_is_trivial_in_expected_45.with(|_| ());
     let _ = cpp2rust_is_trivial_in_expected_57.with(|_| ());
-    let _ = budget_88.with(|_| ());
+    let _ = disable_sized_range_87.with(|_| ());
+    let _ = budget_89.with(|_| ());
 }

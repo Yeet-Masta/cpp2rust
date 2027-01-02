@@ -350,7 +350,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_voi
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = std_coroutine_handle_void_;
     type Pointer = Ptr<std_coroutine_handle_void_>;
     type Reference = LvalueRef<std_coroutine_handle_void_>;
@@ -371,7 +371,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_voi
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = std_coroutine_handle_void_;
     type Pointer = Ptr<std_coroutine_handle_void_>;
     type Reference = LvalueRef<Const<std_coroutine_handle_void_>>;
@@ -1125,16 +1125,16 @@ impl IteratorTraits for std___cpp2rust_deque_iterator_std_coroutine_handle_void_
     type IteratorCategory = RandomAccessIteratorTag;
 }
 pub fn operator_eq_20(
-    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
-    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
+    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
+    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { field!(a, __position_).read() } == { field!(b, __position_).read() };
 }
 pub fn operator_eq_21(
-    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
-    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
+    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
+    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
@@ -1394,7 +1394,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
                                 std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_22 ( LvalueRef::bind((other ).clone()) , )
                             }))
                         );
-                        operator_eq_21(
+                        operator_eq_20(
                             LvalueRef::bind(position.as_pointer()),
                             LvalueRef::bind(__tmp_0.as_pointer()),
                         )
@@ -1511,7 +1511,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let mut assigned: usize = 0_usize;
         'loop_: while (assigned < field!(this, size_).read())
             && (!({
-                operator_eq_20(
+                operator_eq_21(
                     LvalueRef::bind(first.as_pointer()),
                     LvalueRef::bind(last.as_pointer()),
                 )
@@ -1578,7 +1578,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let last: Value<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_> =
             Rc::new(RefCell::new(last));
         'loop_: while !({
-            operator_eq_20(
+            operator_eq_21(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -1789,11 +1789,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1814,7 +1810,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1835,6 +1831,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -1955,11 +1955,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1980,7 +1976,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -2001,6 +1997,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_runtime_error {

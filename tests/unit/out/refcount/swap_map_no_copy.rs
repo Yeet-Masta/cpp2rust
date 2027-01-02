@@ -987,7 +987,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -1415,7 +1415,7 @@ impl Owner {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(field_ptr!(this, p));
+        std_unique_ptr_int__std_default_delete_int__::construct_1(field_ptr!(this, p));
     }
 }
 pub fn main() {

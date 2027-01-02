@@ -9,8 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn f_0() -> *mut ::libc::c_void {
     {
-        (*libcc2rs::cout_unsafe())
-            .put_str(::std::ffi::CStr::from_ptr((c"f".as_ptr()) as *const libc::c_char).to_bytes());
+        (*libcc2rs::cout_unsafe()).put_c_str((c"f".as_ptr()) as *const libc::c_char);
     };
     return std::ptr::null_mut();
 }

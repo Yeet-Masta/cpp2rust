@@ -32,6 +32,12 @@ class logic_error : public exception {
 public:
   explicit logic_error(const string &what) : __what(what) {}
   explicit logic_error(const char *what) : __what(what) {}
+#if __cplusplus >= 201103L
+  logic_error(const logic_error &) noexcept = default;
+  logic_error(logic_error &&) noexcept = default;
+  logic_error &operator=(const logic_error &) noexcept = default;
+  logic_error &operator=(logic_error &&) noexcept = default;
+#endif
   const char *what() const noexcept override { return __what.c_str(); }
 
 private:
@@ -66,6 +72,12 @@ class runtime_error : public exception {
 public:
   explicit runtime_error(const string &what) : __what(what) {}
   explicit runtime_error(const char *what) : __what(what) {}
+#if __cplusplus >= 201103L
+  runtime_error(const runtime_error &) noexcept = default;
+  runtime_error(runtime_error &&) noexcept = default;
+  runtime_error &operator=(const runtime_error &) noexcept = default;
+  runtime_error &operator=(runtime_error &&) noexcept = default;
+#endif
   const char *what() const noexcept override { return __what.c_str(); }
 
 private:

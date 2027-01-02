@@ -477,6 +477,9 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+thread_local!(
+    pub static disable_sized_range_17: Value<bool> = Rc::new(RefCell::new(false));
+);
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
     type EqualResult = bool;
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -682,4 +685,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = next_id_3.with(|_| ());
     let _ = always_equal_allocations_10.with(|_| ());
     let _ = empty_allocations_13.with(|_| ());
+    let _ = disable_sized_range_17.with(|_| ());
 }

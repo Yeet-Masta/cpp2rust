@@ -115,7 +115,7 @@ unsafe fn main_0() -> i32 {
     let mut t: Stream = Stream::from_bytes(Vec::new(), Stream::IN | Stream::OUT);
     let _dtor_t = DestroyGuard::new(&raw mut t);
     {
-        (t).put_str(::std::ffi::CStr::from_ptr((c"tt".as_ptr()) as *const libc::c_char).to_bytes());
+        (t).put_c_str((c"tt".as_ptr()) as *const libc::c_char);
     };
     ::std::mem::swap(&mut s, &mut t);
     {
@@ -141,9 +141,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        (s).put_str(
-            ::std::ffi::CStr::from_ptr((c"new".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (s).put_c_str((c"new".as_ptr()) as *const libc::c_char);
     };
     {
         temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -162,9 +160,7 @@ unsafe fn main_0() -> i32 {
     object!(b, Log::constructor_1());
     {
         {
-            (a.os).put_str(
-                ::std::ffi::CStr::from_ptr((c"abc".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (a.os).put_c_str((c"abc".as_ptr()) as *const libc::c_char);
         };
         {
             (a.os).put(1);
@@ -173,8 +169,7 @@ unsafe fn main_0() -> i32 {
     a.n = 3;
     assign!(b = RvalueRef(a));
     {
-        (b.os)
-            .put_str(::std::ffi::CStr::from_ptr((c"+".as_ptr()) as *const libc::c_char).to_bytes());
+        (b.os).put_c_str((c"+".as_ptr()) as *const libc::c_char);
     };
     {
         temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());

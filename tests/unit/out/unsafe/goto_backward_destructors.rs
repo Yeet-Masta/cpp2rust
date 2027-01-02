@@ -22,10 +22,7 @@ impl T {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"+".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"+".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).id);
@@ -43,10 +40,7 @@ impl Destructible for T {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"-".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"-".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).id);

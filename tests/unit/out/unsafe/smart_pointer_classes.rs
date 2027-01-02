@@ -310,7 +310,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_
     base_: std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_,
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false__ { type DifferenceType = isize ; type ValueType = (std_shared_ptr_int_, i32) ; type Pointer = *mut (std_shared_ptr_int_, i32) ; type Reference = LvalueRef<(std_shared_ptr_int_, i32) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false__ { type DifferenceType = i64 ; type ValueType = (std_shared_ptr_int_, i32) ; type Pointer = *mut (std_shared_ptr_int_, i32) ; type Reference = LvalueRef<(std_shared_ptr_int_, i32) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -321,7 +321,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_
     base_: std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true_,
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true__ { type DifferenceType = isize ; type ValueType = (std_shared_ptr_int_, i32) ; type Pointer = *const (std_shared_ptr_int_, i32) ; type Reference = LvalueRef<Const<(std_shared_ptr_int_, i32) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true__ { type DifferenceType = i64 ; type ValueType = (std_shared_ptr_int_, i32) ; type Pointer = *const (std_shared_ptr_int_, i32) ; type Reference = LvalueRef<Const<(std_shared_ptr_int_, i32) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
     std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
@@ -1649,11 +1649,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1671,7 +1667,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1688,6 +1684,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -1787,7 +1787,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.as_ptr() as *const std_length_error;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1798,7 +1798,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_ptr() as *mut std_length_error;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -2290,7 +2290,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_Tree__std_default_delete_Tree__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_>::default());
     }
@@ -2702,7 +2702,7 @@ impl Destructible for std_unique_ptr_const_intarrarr__std_default_delete_const_i
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -5902,14 +5902,14 @@ pub struct Tree_ {
 impl Tree_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(0_i32);
-        std_unique_ptr_Tree__std_default_delete_Tree__::constructor_1_1(&raw mut (*this).l);
+        std_unique_ptr_Tree__std_default_delete_Tree__::construct_1(&raw mut (*this).l);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).l));
             }
         });
-        std_unique_ptr_Tree__std_default_delete_Tree__::constructor_1_1(&raw mut (*this).r);
+        std_unique_ptr_Tree__std_default_delete_Tree__::construct_1(&raw mut (*this).r);
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -6434,7 +6434,7 @@ _elements.constructed(); } )  as *const std_shared_ptr_int_   , 3) )) , 0_usize 
         .as_ptr() as *mut i32)) = 6;
     object!(
         q,
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1()
+        std_unique_ptr_int__std_default_delete_int__::construct_1()
     );
     std_unique_ptr_int__std_default_delete_int__::swap(
         LvalueRef::bind(&raw mut q),

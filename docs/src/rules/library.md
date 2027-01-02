@@ -184,8 +184,15 @@ again.
 A `std::locale` has the facets of the C library for its name, which are made
 when they are used: `std::numpunct`, `std::ctype` and the others copy what they
 need while the locale of the C library is set to it. `std::messages` has no
-catalogs. `std::format` and `std::regex` accept a locale, but always use the
-classic one.
+catalogs. `std::format` uses the `std::numpunct` of a locale. `std::regex` keeps
+a locale, but always uses the classifications of the classic one.
+
+## The C++ ABI: `<cxxabi.h>`
+
+`abi::__cxa_demangle` calls `demangle` of the runtime, which is written for it
+in `libcc2rs/src/demangle.rs`, and the functions for arrays, like
+`__cxa_vec_new`, are written in C++. Those that only the code that a compiler
+generates calls, such as `__cxa_throw`, have no translation.
 
 ## Headers of libstdc++
 

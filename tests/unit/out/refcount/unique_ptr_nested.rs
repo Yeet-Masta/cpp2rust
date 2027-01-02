@@ -175,7 +175,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_Inner__std_default_delete_Inner__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_>::default());
     }
@@ -389,7 +389,7 @@ impl Outer {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_unique_ptr_Inner__std_default_delete_Inner__::constructor_1_1(field_ptr!(this, inner));
+        std_unique_ptr_Inner__std_default_delete_Inner__::construct_1(field_ptr!(this, inner));
     }
 }
 pub fn main() {

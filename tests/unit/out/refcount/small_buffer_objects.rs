@@ -99,8 +99,9 @@ impl Destructible for Shape {
         let this = this.as_pointer();
         field!(this, __vptr).write(VPtr::new(&Shape::__VTABLE_0));
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"~S ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"~S ")))
+            });
         };
     }
     fn delete_object(this: Ptr<Self>) {
@@ -336,8 +337,9 @@ impl Destructible for Named {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"~N")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"~N")))
+                    });
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {

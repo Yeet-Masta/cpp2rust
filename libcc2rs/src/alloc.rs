@@ -109,6 +109,18 @@ pub fn c_string(bytes: &[u8]) -> Ptr<i8> {
     Ptr::alloc_array(chars.collect())
 }
 
+/// Allocates a C string.
+pub fn c_string_unsafe(bytes: &[u8]) -> *mut libc::c_char {
+    unsafe {
+        let string = libc::malloc(bytes.len() + 1) as *mut u8;
+        if !string.is_null() {
+            std::ptr::copy_nonoverlapping(bytes.as_ptr(), string, bytes.len());
+            *string.add(bytes.len()) = 0;
+        }
+        string as *mut libc::c_char
+    }
+}
+
 /// # Safety
 ///
 /// Same contract as C's `malloc`.

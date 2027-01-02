@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____false__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____false__ { type DifferenceType = isize ; type ValueType = (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Pointer = *mut (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Reference = LvalueRef<(Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____false__ { type DifferenceType = i64 ; type ValueType = (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Pointer = *mut (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Reference = LvalueRef<(Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -22,7 +22,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____true__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____true__ { type DifferenceType = isize ; type ValueType = (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Pointer = *const (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Reference = LvalueRef<Const<(Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ptr__int__int____true__ { type DifferenceType = i64 ; type ValueType = (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Pointer = *const (Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) ; type Reference = LvalueRef<Const<(Vec<libc::c_char>, Option<unsafe fn(i32 ,i32 ,) -> i32 >) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

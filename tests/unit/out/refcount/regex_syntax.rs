@@ -1397,11 +1397,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1422,7 +1418,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1443,6 +1439,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -1550,7 +1550,7 @@ impl std_length_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1565,7 +1565,7 @@ impl std_length_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1673,7 +1673,7 @@ impl std_out_of_range {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1688,7 +1688,7 @@ impl std_out_of_range {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1809,11 +1809,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1834,7 +1830,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1855,6 +1851,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_runtime_error {
@@ -2440,14 +2440,17 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___
 impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {}
 pub fn make_shared_14(
     __return: Ptr<std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>,
-    args: RvalueRef<std_regex_constants_syntax_option_type>,
+    args_0: RvalueRef<std_regex_constants_syntax_option_type>,
+    args_1: LvalueRef<Const<std_regex_traits_char_>>,
 ) {
-    let args = args.as_pointer();
+    let args_0 = args_0.as_pointer();
+    let args_1 = args_1.const_cast();
     let mut p: Ptr<std___cpp2rust_regex_automaton_std_regex_traits_char__> = {
         let __p = Ptr::alloc(<std___cpp2rust_regex_automaton_std_regex_traits_char__  as ZeroInitialization>::zero_init());
         std___cpp2rust_regex_automaton_std_regex_traits_char__::constructor_1(
             __p.clone(),
-            args.read(),
+            args_0.read(),
+            LvalueRef::bind((args_1).clone()),
         );
         __p
     };
@@ -2979,7 +2982,7 @@ impl std_regex_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_regex_error>>) {
         let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
+        std_runtime_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2995,7 +2998,7 @@ impl std_regex_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_regex_error>) {
         let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -4783,7 +4786,12 @@ pub struct std___cpp2rust_regex_automaton_std_regex_traits_char__ {
     pub traits: std_regex_traits_char_,
 }
 impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
-    pub fn constructor_1(this: Ptr<Self>, mut flags: std_regex_constants_syntax_option_type) {
+    pub fn constructor_1(
+        this: Ptr<Self>,
+        mut flags: std_regex_constants_syntax_option_type,
+        traits: LvalueRef<Const<std_regex_traits_char_>>,
+    ) {
+        let traits = traits.const_cast();
         field!(this, flags).write(flags);
         field!(this, subexpressions).write(0_usize);
         CxxVector::construct(field_ptr!(this, states), ());
@@ -4800,7 +4808,7 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, matchers)));
             }
         });
-        field!(this, traits).write(<std_regex_traits_char_>::default());
+        field!(this, traits).write(traits.read());
     }
     pub fn insert(
         this: LvalueRef<Self>,
@@ -6278,8 +6286,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         this: Ptr<Self>,
         text: LvalueRef<Const<Vec<i8>>>,
         mut flags: std_regex_constants_syntax_option_type,
+        traits: LvalueRef<Const<std_regex_traits_char_>>,
     ) {
         let text = text.const_cast();
+        let traits = traits.const_cast();
         {
             temporary!(__tmp_41: Value<std_regex_constants_syntax_option_type > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
@@ -6291,6 +6301,7 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                 make_shared_14(
                     field_ptr!(this, automaton),
                     RvalueRef::bind(__tmp_41.as_pointer()),
+                    LvalueRef::bind((traits).clone()),
                 )
             }
         };
@@ -8571,6 +8582,9 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
 pub struct std_basic_regex_char__std_regex_traits_char__ {
     #[offset(0)]
     flags_: std_regex_constants_syntax_option_type,
+    #[offset(4)]
+    #[byte_size(1)]
+    traits_: std_regex_traits_char_,
     #[offset(8)]
     #[byte_size(16)]
     automaton_: std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___,
@@ -8582,6 +8596,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
         mut flags: std_regex_constants_syntax_option_type,
     ) {
         field!(this, flags_).write(<std_regex_constants_syntax_option_type>::default());
+        field!(this, traits_).write(<std_regex_traits_char_>::default());
         field!(this, automaton_).write(
             <std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>::default(),
         );
@@ -8615,6 +8630,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
     ) {
         let other = other.const_cast();
         field!(this, flags_).write(field!(other, flags_).read());
+        field!(this, traits_).write(field!(other, traits_).read());
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_9(
             field_ptr!(this, automaton_),
             LvalueRef::bind(field_ptr!(other, automaton_)),
@@ -8632,6 +8648,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
     ) {
         let other = other.as_pointer();
         field!(this, flags_).write({ (*other.upgrade().deref()).flags_ });
+        field!(this, traits_).write({ (*other.upgrade().deref()).traits_ });
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_11(
             field_ptr!(this, automaton_),
             RvalueRef::bind(field_ptr!(other, automaton_)),
@@ -8674,7 +8691,8 @@ impl std_basic_regex_char__std_regex_traits_char__ {
             compiler,
             std___cpp2rust_regex_compiler_std_regex_traits_char__::constructor_1(
                 LvalueRef::bind((s).clone()),
-                flags
+                flags,
+                LvalueRef::bind(field_ptr!(this, traits_))
             )
         );
         assign!(*field_ptr!(this, automaton_) = *field_ptr!(compiler.as_pointer(), automaton));
@@ -8690,6 +8708,9 @@ impl std_basic_regex_char__std_regex_traits_char__ {
 pub struct std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
     #[offset(0)]
     flags_: std_regex_constants_syntax_option_type,
+    #[offset(4)]
+    #[byte_size(1)]
+    traits_: std_regex_traits_wchar_t_,
     #[offset(8)]
     #[byte_size(16)]
     automaton_: std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___,
@@ -8701,6 +8722,7 @@ impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
     ) {
         let other = other.const_cast();
         field!(this, flags_).write(field!(other, flags_).read());
+        field!(this, traits_).write(field!(other, traits_).read());
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_9(
             field_ptr!(this, automaton_),
             LvalueRef::bind(field_ptr!(other, automaton_)),
@@ -8718,6 +8740,7 @@ impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
     ) {
         let other = other.as_pointer();
         field!(this, flags_).write({ (*other.upgrade().deref()).flags_ });
+        field!(this, traits_).write({ (*other.upgrade().deref()).traits_ });
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_11(
             field_ptr!(this, automaton_),
             RvalueRef::bind(field_ptr!(other, automaton_)),

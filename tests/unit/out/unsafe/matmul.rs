@@ -135,7 +135,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___t
     }
 }
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_).write(
             <std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_>::default(),
         );
@@ -224,7 +224,7 @@ pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__,
     mut size: usize,
 ) {
-    std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_3_1(__return, libcc2rs::leak_array( { let __n = (size ) as usize; let __p: &mut [std_unique_ptr_intarrarr__std_default_delete_intarrarr__] = Box::leak((0..__n).map(|_| <std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::zero_init()).collect::<Box<[std_unique_ptr_intarrarr__std_default_delete_intarrarr__]>>()); for __i in 0..__n { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(&raw mut __p[__i]) ;
+    std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__::constructor_3_1(__return, libcc2rs::leak_array( { let __n = (size ) as usize; let __p: &mut [std_unique_ptr_intarrarr__std_default_delete_intarrarr__] = Box::leak((0..__n).map(|_| <std_unique_ptr_intarrarr__std_default_delete_intarrarr__>::zero_init()).collect::<Box<[std_unique_ptr_intarrarr__std_default_delete_intarrarr__]>>()); for __i in 0..__n { std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1(&raw mut __p[__i]) ;
 } __p } ) ) ;
     return;
 }

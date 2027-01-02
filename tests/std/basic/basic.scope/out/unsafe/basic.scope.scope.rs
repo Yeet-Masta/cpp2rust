@@ -666,6 +666,8 @@ unsafe fn main_0() -> i32 {
     test_65();
     return 0;
 }
+pub static mut disable_sized_range_66: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
@@ -695,4 +697,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const value_parameter_calls_53);
     std::cell::LazyCell::force(&*&raw const version_calls_57);
     std::cell::LazyCell::force(&*&raw const revision_58);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_66);
 }

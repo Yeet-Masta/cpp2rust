@@ -851,12 +851,14 @@ unsafe fn main_0() -> i32 {
     assert!((any_cast_9(n,)).is_null());
     return 0;
 }
+pub static mut disable_sized_range_10: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 pub unsafe fn type_info_of_5(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_10 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_11);
+        let mut node: *mut Node_11 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_12);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -870,26 +872,26 @@ pub unsafe fn type_info_of_5(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_11)) = {
-        let __p: *mut Node_10 = Box::leak(Box::new(<Node_10>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)) = {
+        let __p: *mut Node_11 = Box::leak(Box::new(<Node_11>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_11));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_11))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_10 {
+pub struct Node_11 {
     pub info: std_type_info,
-    pub next: *mut Node_10,
+    pub next: *mut Node_11,
 }
-static mut first_11: std::cell::LazyCell<*mut Node_10> =
+static mut first_12: std::cell::LazyCell<*mut Node_11> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;
@@ -899,4 +901,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_2);
     std::cell::LazyCell::force(&*&raw const value_3);
     std::cell::LazyCell::force(&*&raw const value_4);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_10);
 }

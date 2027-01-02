@@ -198,7 +198,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___t
     }
 }
 impl std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_).write(
             <std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_>::default(),
         );
@@ -283,7 +283,7 @@ impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr
     }
 }
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_).write(
             <std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_>::default(),
         );
@@ -717,10 +717,10 @@ impl DisjointSet {
         (&raw mut (*this).n).write((*_a0).n);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1(
             &raw mut (*this).rank,
         );
-        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1(
             &raw mut (*this).parent,
         );
         (&raw mut (*this).n).write(0_i32);
@@ -747,7 +747,7 @@ impl Graph {
         (&raw mut (*this).E).write((*_a0).E);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::constructor_1_1(
+        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::construct_1(
             &raw mut (*this).edges,
         );
         (&raw mut (*this).V).write(0_i32);

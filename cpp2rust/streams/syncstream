@@ -9,10 +9,11 @@
 #include <bits/version.h>
 #include <mutex>
 #include <ostream>
+#include <sstream>
 #include <string>
 
 // Not a system header, even if one includes it.
-# 16 "syncstream"
+# 17 "syncstream"
 namespace std {
 // Of all buffers, instead of one for each.
 inline mutex &__cpp2rust_syncbuf_mutex() {

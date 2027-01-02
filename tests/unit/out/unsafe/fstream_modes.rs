@@ -130,10 +130,7 @@ impl std_ostream_iterator_int__char__std_char_traits_char__ {
         };
         if !(((*this).delimiter_).is_null()) {
             {
-                (*(*this).stream_).put_str(
-                    ::std::ffi::CStr::from_ptr(((*this).delimiter_) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*(*this).stream_).put_c_str(((*this).delimiter_) as *const libc::c_char);
             };
         }
         return LvalueRef::bind(&mut (*this));
@@ -175,20 +172,14 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (f).put_str(
-                        ::std::ffi::CStr::from_ptr((c"hello ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (f).put_c_str((c"hello ".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (f).put(42);
                 }
             };
             {
-                (f).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\nline two\n".as_ptr()) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (f).put_c_str((c"\nline two\n".as_ptr()) as *const libc::c_char);
             }
         };
         if (f).is_failed() {
@@ -203,10 +194,7 @@ unsafe fn main_0() -> i32 {
         let _dtor_f = DestroyGuard::new(&raw mut f);
         {
             {
-                (f).put_str(
-                    ::std::ffi::CStr::from_ptr((c"more".as_ptr()) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (f).put_c_str((c"more".as_ptr()) as *const libc::c_char);
             };
             {
                 (f).endl();
@@ -219,9 +207,7 @@ unsafe fn main_0() -> i32 {
                 (*libcc2rs::cout_unsafe()).put(__tmp_0);
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         };
     }
@@ -453,9 +439,7 @@ unsafe fn main_0() -> i32 {
             (f).seek_write(0_i64, 0);
         };
         {
-            (f).put_str(
-                ::std::ffi::CStr::from_ptr((c"J".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (f).put_c_str((c"J".as_ptr()) as *const libc::c_char);
         };
         {
             (f).seek_read(0_i64, 0);

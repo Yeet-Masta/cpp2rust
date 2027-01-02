@@ -10,19 +10,60 @@
 #define __glibcxx_want_constexpr_complex
 #include <bits/version.h>
 #include <cmath>
+#include <istream>
 #include <ostream>
 #include <sstream>
 
 // Not a system header, even if one includes it.
-# 18 "complex"
+# 19 "complex"
 namespace std {
+// The functions of C. Another type than these three is unspecified.
+#define CPP2RUST_COMPLEX_TYPES(define)                                         \
+  define(float, f) define(double, ) define(long double, l)
+
+#define CPP2RUST_COMPLEX_ARITHMETIC(type, suffix)                              \
+  _GLIBCXX20_CONSTEXPR inline void __cpp2rust_multiply(type &re, type &im,     \
+                                                       type c, type d) {       \
+    const type _Complex result =                                               \
+        __builtin_complex(re, im) * __builtin_complex(c, d);                   \
+    re = __real__ result;                                                      \
+    im = __imag__ result;                                                      \
+  }                                                                            \
+  _GLIBCXX20_CONSTEXPR inline void __cpp2rust_divide(type &re, type &im,       \
+                                                     type c, type d) {         \
+    const type _Complex result =                                               \
+        __builtin_complex(re, im) / __builtin_complex(c, d);                   \
+    re = __real__ result;                                                      \
+    im = __imag__ result;                                                      \
+  }
+CPP2RUST_COMPLEX_TYPES(CPP2RUST_COMPLEX_ARITHMETIC)
+#undef CPP2RUST_COMPLEX_ARITHMETIC
+
+template <class T>
+_GLIBCXX20_CONSTEXPR void __cpp2rust_multiply(T &re, T &im, T c, T d) {
+  const T product = re * c - im * d;
+  im = re * d + im * c;
+  re = product;
+}
+template <class T>
+_GLIBCXX20_CONSTEXPR void __cpp2rust_divide(T &re, T &im, T c, T d) {
+  const T norm = c * c + d * d;
+  const T quotient = (re * c + im * d) / norm;
+  im = (im * c - re * d) / norm;
+  re = quotient;
+}
+
 template <class T> class complex {
 public:
   typedef T value_type;
 
   constexpr complex(const T &re = T(), const T &im = T()) : re_(re), im_(im) {}
-  template <class U>
+  template <class U,
+            typename enable_if<(sizeof(U) <= sizeof(T)), int>::type = 0>
   constexpr complex(const complex<U> &other)
+      : re_(static_cast<T>(other.real())), im_(static_cast<T>(other.imag())) {}
+  template <class U, typename enable_if<(sizeof(U) > sizeof(T)), int>::type = 0>
+  explicit constexpr complex(const complex<U> &other)
       : re_(static_cast<T>(other.real())), im_(static_cast<T>(other.imag())) {}
 
   constexpr T real() const { return re_; }
@@ -73,29 +114,14 @@ public:
   }
   template <class U>
   _GLIBCXX20_CONSTEXPR complex &operator*=(const complex<U> &other) {
-    const T c = static_cast<T>(other.real());
-    const T d = static_cast<T>(other.imag());
-    const T re = re_ * c - im_ * d;
-    im_ = re_ * d + im_ * c;
-    re_ = re;
+    __cpp2rust_multiply(re_, im_, static_cast<T>(other.real()),
+                        static_cast<T>(other.imag()));
     return *this;
   }
-  // Scaled by the exponent of the divisor, like __divdc3.
   template <class U>
   _GLIBCXX20_CONSTEXPR complex &operator/=(const complex<U> &other) {
-    T c = static_cast<T>(other.real());
-    T d = static_cast<T>(other.imag());
-    int scale = 0;
-    const T exponent = std::logb(std::fmax(std::fabs(c), std::fabs(d)));
-    if (std::isfinite(exponent)) {
-      scale = static_cast<int>(exponent);
-      c = std::scalbn(c, -scale);
-      d = std::scalbn(d, -scale);
-    }
-    const T norm = c * c + d * d;
-    const T re = std::scalbn((re_ * c + im_ * d) / norm, -scale);
-    im_ = std::scalbn((im_ * c - re_ * d) / norm, -scale);
-    re_ = re;
+    __cpp2rust_divide(re_, im_, static_cast<T>(other.real()),
+                      static_cast<T>(other.imag()));
     return *this;
   }
 
@@ -211,8 +237,50 @@ template <class T> constexpr bool operator!=(const T &a, const complex<T> &b) {
 }
 #endif
 
-template <class T> ostream &operator<<(ostream &os, const complex<T> &value) {
-  ostringstream str;
+template <class T, class CharT, class Traits>
+basic_istream<CharT, Traits> &operator>>(basic_istream<CharT, Traits> &is,
+                                         complex<T> &value) {
+  CharT c;
+  if (!(is >> c)) {
+    return is;
+  }
+  T re;
+  if (!Traits::eq(c, is.widen('('))) {
+    is.putback(c);
+    if (is >> re) {
+      value = complex<T>(re);
+    }
+    return is;
+  }
+  if (!(is >> re >> c)) {
+    return is;
+  }
+  if (Traits::eq(c, is.widen(')'))) {
+    value = complex<T>(re);
+    return is;
+  }
+  if (Traits::eq(c, is.widen(','))) {
+    T im;
+    if (!(is >> im >> c)) {
+      return is;
+    }
+    if (Traits::eq(c, is.widen(')'))) {
+      value = complex<T>(re, im);
+      return is;
+    }
+  }
+  is.putback(c);
+  is.setstate(ios_base::failbit);
+  return is;
+}
+
+template <class T, class CharT, class Traits>
+basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &os,
+                                         const complex<T> &value) {
+  if (os.width() == 0) {
+    return os << '(' << value.real() << ',' << value.imag() << ')';
+  }
+  basic_ostringstream<CharT, Traits> str;
   str.flags(os.flags());
   str.precision(os.precision());
   str << '(' << value.real() << ',' << value.imag() << ')';
@@ -225,94 +293,155 @@ template <class T> constexpr T real(const complex<T> &value) {
 template <class T> constexpr T imag(const complex<T> &value) {
   return value.imag();
 }
+#define CPP2RUST_COMPLEX_FUNCTIONS(type, suffix)                               \
+  inline type __cpp2rust_abs(const complex<type> &value) {                     \
+    return __builtin_cabs##suffix(                                             \
+        __builtin_complex(value.real(), value.imag()));                        \
+  }                                                                            \
+  inline type __cpp2rust_arg(const complex<type> &value) {                     \
+    return __builtin_carg##suffix(                                             \
+        __builtin_complex(value.real(), value.imag()));                        \
+  }                                                                            \
+  inline complex<type> __cpp2rust_pow(const complex<type> &x,                  \
+                                      const complex<type> &y) {                \
+    const type _Complex result =                                               \
+        __builtin_cpow##suffix(__builtin_complex(x.real(), x.imag()),          \
+                               __builtin_complex(y.real(), y.imag()));         \
+    return complex<type>(__real__ result, __imag__ result);                    \
+  }
+CPP2RUST_COMPLEX_TYPES(CPP2RUST_COMPLEX_FUNCTIONS)
+#undef CPP2RUST_COMPLEX_FUNCTIONS
+
+#define CPP2RUST_COMPLEX_FUNCTION(name, type, suffix)                          \
+  inline complex<type> __cpp2rust_##name(const complex<type> &value) {         \
+    const type _Complex result = __builtin_c##name##suffix(                    \
+        __builtin_complex(value.real(), value.imag()));                        \
+    return complex<type>(__real__ result, __imag__ result);                    \
+  }
+#define CPP2RUST_COMPLEX_TEMPLATE(name)                                        \
+  CPP2RUST_COMPLEX_FUNCTION(name, float, f)                                    \
+  CPP2RUST_COMPLEX_FUNCTION(name, double, )                                    \
+  CPP2RUST_COMPLEX_FUNCTION(name, long double, l)                              \
+  template <class T> complex<T> name(const complex<T> &value) {                \
+    return __cpp2rust_##name(value);                                           \
+  }
+CPP2RUST_COMPLEX_TEMPLATE(exp)
+CPP2RUST_COMPLEX_TEMPLATE(log)
+CPP2RUST_COMPLEX_TEMPLATE(sqrt)
+CPP2RUST_COMPLEX_TEMPLATE(sin)
+CPP2RUST_COMPLEX_TEMPLATE(cos)
+CPP2RUST_COMPLEX_TEMPLATE(tan)
+CPP2RUST_COMPLEX_TEMPLATE(sinh)
+CPP2RUST_COMPLEX_TEMPLATE(cosh)
+CPP2RUST_COMPLEX_TEMPLATE(tanh)
+CPP2RUST_COMPLEX_TEMPLATE(asin)
+CPP2RUST_COMPLEX_TEMPLATE(acos)
+CPP2RUST_COMPLEX_TEMPLATE(atan)
+CPP2RUST_COMPLEX_TEMPLATE(asinh)
+CPP2RUST_COMPLEX_TEMPLATE(acosh)
+CPP2RUST_COMPLEX_TEMPLATE(atanh)
+CPP2RUST_COMPLEX_TEMPLATE(proj)
+#undef CPP2RUST_COMPLEX_TEMPLATE
+#undef CPP2RUST_COMPLEX_FUNCTION
+#undef CPP2RUST_COMPLEX_TYPES
+
 template <class T> T abs(const complex<T> &value) {
-  return std::hypot(value.real(), value.imag());
+  return __cpp2rust_abs(value);
 }
+template <class T> T fabs(const complex<T> &value) { return std::abs(value); }
 template <class T> T arg(const complex<T> &value) {
-  return std::atan2(value.imag(), value.real());
+  return __cpp2rust_arg(value);
 }
-template <class T> constexpr T norm(const complex<T> &value) {
-  return value.real() * value.real() + value.imag() * value.imag();
+template <class T> _GLIBCXX20_CONSTEXPR T norm(const complex<T> &value) {
+  const T re = value.real();
+  const T im = value.imag();
+  return re * re + im * im;
 }
-template <class T> constexpr complex<T> conj(const complex<T> &value) {
+template <class T>
+_GLIBCXX20_CONSTEXPR complex<T> conj(const complex<T> &value) {
   return complex<T>(value.real(), -value.imag());
 }
-template <class T> complex<T> polar(const T &rho, const T &theta = T()) {
+template <class T> complex<T> polar(const T &rho, const T &theta = 0) {
   return complex<T>(rho * std::cos(theta), rho * std::sin(theta));
-}
-template <class T> complex<T> exp(const complex<T> &value) {
-  return std::polar<T>(std::exp(value.real()), value.imag());
-}
-template <class T> complex<T> log(const complex<T> &value) {
-  return complex<T>(std::log(std::abs(value)), std::arg(value));
 }
 template <class T> complex<T> log10(const complex<T> &value) {
   return std::log(value) / std::log(T(10));
 }
-template <class T> complex<T> sqrt(const complex<T> &value) {
-  const T x = value.real();
-  const T y = value.imag();
-  if (x == T()) {
-    const T t = std::sqrt(std::fabs(y) / 2);
-    return complex<T>(t, y < T() ? -t : t);
-  }
-  const T t = std::sqrt(2 * (std::abs(value) + std::fabs(x)));
-  const T u = t / 2;
-  if (x > T()) {
-    return complex<T>(u, y / t);
-  }
-  return complex<T>(std::fabs(y) / t, y < T() ? -u : u);
-}
-template <class T> complex<T> sinh(const complex<T> &value) {
-  const T x = value.real();
-  const T y = value.imag();
-  return complex<T>(std::sinh(x) * std::cos(y), std::cosh(x) * std::sin(y));
-}
-template <class T> complex<T> cosh(const complex<T> &value) {
-  const T x = value.real();
-  const T y = value.imag();
-  return complex<T>(std::cosh(x) * std::cos(y), std::sinh(x) * std::sin(y));
-}
-template <class T> complex<T> tanh(const complex<T> &value) {
-  return std::sinh(value) / std::cosh(value);
-}
-template <class T> complex<T> sin(const complex<T> &value) {
-  const T x = value.real();
-  const T y = value.imag();
-  return complex<T>(std::sin(x) * std::cosh(y), std::cos(x) * std::sinh(y));
-}
-template <class T> complex<T> cos(const complex<T> &value) {
-  const T x = value.real();
-  const T y = value.imag();
-  return complex<T>(std::cos(x) * std::cosh(y), -std::sin(x) * std::sinh(y));
-}
-template <class T> complex<T> tan(const complex<T> &value) {
-  return std::sin(value) / std::cos(value);
-}
 template <class T> complex<T> pow(const complex<T> &x, const complex<T> &y) {
-  if (x == T()) {
-    return y == T() ? complex<T>(T(1)) : complex<T>();
-  }
-  return std::exp(y * std::log(x));
+  return __cpp2rust_pow(x, y);
 }
-template <class T, class U,
-          class = typename enable_if<is_arithmetic<U>::value>::type>
-complex<T> pow(const complex<T> &x, const U &y) {
-  if (x == T()) {
-    return y == U() ? complex<T>(T(1)) : complex<T>();
+// By repeated multiplication, as libstdc++ does.
+template <class T> complex<T> __cpp2rust_power(complex<T> x, unsigned n) {
+  complex<T> result = n % 2 != 0 ? x : complex<T>(1);
+  while ((n /= 2) != 0) {
+    x *= x;
+    if (n % 2 != 0) {
+      result *= x;
+    }
   }
+  return result;
+}
+template <class T> complex<T> pow(const complex<T> &x, int n) {
+  return n < 0 ? complex<T>(1) / __cpp2rust_power(x, -static_cast<unsigned>(n))
+               : __cpp2rust_power(x, static_cast<unsigned>(n));
+}
+template <class T> complex<T> pow(const complex<T> &x, const T &y) {
   if (x.imag() == T() && x.real() > T()) {
-    return complex<T>(std::pow(x.real(), static_cast<T>(y)));
+    return std::pow(x.real(), y);
   }
   const complex<T> t = std::log(x);
-  return std::polar<T>(std::exp(static_cast<T>(y) * t.real()),
-                       static_cast<T>(y) * t.imag());
+  return std::polar<T>(std::exp(y * t.real()), y * t.imag());
 }
 template <class T> complex<T> pow(const T &x, const complex<T> &y) {
-  if (x > T()) {
-    return std::polar<T>(std::pow(x, y.real()), y.imag() * std::log(x));
-  }
-  return std::pow(complex<T>(x), y);
+  return x > T() ? std::polar<T>(std::pow(x, y.real()), y.imag() * std::log(x))
+                 : std::pow(complex<T>(x), y);
+}
+
+// [cmplx.over]: an argument of an integer type is a double.
+template <class T, class U>
+complex<typename __gnu_cxx::__promote_2<T, U>::__type>
+pow(const complex<T> &x, const complex<U> &y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type type;
+  return std::pow(complex<type>(x), complex<type>(y));
+}
+template <class T, class U>
+complex<typename __gnu_cxx::__promote_2<T, U>::__type> pow(const complex<T> &x,
+                                                           const U &y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type type;
+  return std::pow(complex<type>(x), type(y));
+}
+template <class T, class U>
+complex<typename __gnu_cxx::__promote_2<T, U>::__type>
+pow(const T &x, const complex<U> &y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type type;
+  return std::pow(type(x), complex<type>(y));
+}
+template <class T>
+constexpr typename __gnu_cxx::__promote<T>::__type real(T value) {
+  return value;
+}
+template <class T> constexpr typename __gnu_cxx::__promote<T>::__type imag(T) {
+  return T();
+}
+template <class T> typename __gnu_cxx::__promote<T>::__type arg(T value) {
+  typedef typename __gnu_cxx::__promote<T>::__type type;
+  return std::arg(complex<type>(value));
+}
+template <class T>
+_GLIBCXX20_CONSTEXPR typename __gnu_cxx::__promote<T>::__type norm(T value) {
+  typedef typename __gnu_cxx::__promote<T>::__type type;
+  return type(value) * type(value);
+}
+template <class T>
+_GLIBCXX20_CONSTEXPR complex<typename __gnu_cxx::__promote<T>::__type>
+conj(T value) {
+  typedef typename __gnu_cxx::__promote<T>::__type type;
+  return complex<type>(value, -type());
+}
+template <class T>
+complex<typename __gnu_cxx::__promote<T>::__type> proj(T value) {
+  typedef typename __gnu_cxx::__promote<T>::__type type;
+  return std::proj(complex<type>(value));
 }
 
 #if __cplusplus >= 201402L

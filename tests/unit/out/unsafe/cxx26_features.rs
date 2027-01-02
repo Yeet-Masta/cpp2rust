@@ -16,7 +16,7 @@ pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = isize ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *mut (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<(Vec<libc::c_char>, i32) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = i64 ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *mut (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<(Vec<libc::c_char>, i32) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -24,7 +24,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = isize ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *const (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<Const<(Vec<libc::c_char>, i32) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = i64 ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *const (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<Const<(Vec<libc::c_char>, i32) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -601,9 +601,11 @@ impl std_map_std_basic_string_char__std_char_traits_char___std_allocator_char___
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___  ; std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_11(this: *mut Self, __a0: ParameterObject<CxxInitializerList<(Vec<libc::c_char>, i32)> >, ) { let __a0 =  __a0.as_ptr() as *mut CxxInitializerList<(Vec<libc::c_char>, i32)>  ; std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::constructor_7(&raw mut (*this).__base, ParameterObject::bind(__a0) ) ;
 } }
-pub static mut enable_borrowed_range_17: std::cell::LazyCell<bool> =
+pub static mut disable_sized_range_17: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut enable_borrowed_range_18: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
-pub unsafe fn first_18(mut ts_0: i32, mut ts_1: f64, mut ts_2: libc::c_char) -> i32 {
+pub unsafe fn first_19(mut ts_0: i32, mut ts_1: f64, mut ts_2: libc::c_char) -> i32 {
     return ts_0;
 }
 #[repr(C)]
@@ -616,9 +618,9 @@ pub struct triple {
     pub b: i32,
     pub c: i32,
 }
-pub unsafe fn sum_all_19(mut t: triple) -> i32 {
-    let mut __decomp_20: triple = t;
-    return (__decomp_20.a) + ((__decomp_20.b) + (__decomp_20.c));
+pub unsafe fn sum_all_20(mut t: triple) -> i32 {
+    let mut __decomp_21: triple = t;
+    return (__decomp_21.a) + ((__decomp_21.b) + (__decomp_21.c));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -629,10 +631,10 @@ pub struct point {
     pub x: i32,
     pub y: i32,
 }
-pub unsafe fn cube_21(mut n: i32) -> i32 {
+pub unsafe fn cube_22(mut n: i32) -> i32 {
     return ((n) * (n)) * (n);
 }
-pub unsafe fn checked_22(mut n: i32) -> i32 {
+pub unsafe fn checked_23(mut n: i32) -> i32 {
     const _: () = assert!(
         (::std::mem::size_of::<i32>()) == (4_usize),
         "sizeof(n) == 4"
@@ -670,32 +672,32 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %g\n".as_ptr() as *const libc::c_char,
-        first_18(3, 2.5_f64, 'x' as libc::c_char),
+        first_19(3, 2.5_f64, 'x' as libc::c_char),
         1.5_f64,
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        sum_all_19(triple { a: 1, b: 2, c: 3 }),
+        sum_all_20(triple { a: 1, b: 2, c: 3 }),
     );
-    let mut __decomp_23: point = point { x: 4, y: 5 };
-    let mut __decomp_24: point = point { x: 6, y: 7 };
+    let mut __decomp_24: point = point { x: 4, y: 5 };
+    let mut __decomp_25: point = point { x: 6, y: 7 };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        __decomp_23.x,
-        __decomp_24.y,
+        __decomp_24.x,
+        __decomp_25.y,
     );
     {
-        let mut __decomp_25: (bool, i32) = (true, 9);
-        let ok: *mut bool = &mut *(__decomp_25).get_mut::<0>();
-        let value: *mut i32 = &mut *(__decomp_25).get_mut::<1>();
+        let mut __decomp_26: (bool, i32) = (true, 9);
+        let ok: *mut bool = &mut *(__decomp_26).get_mut::<0>();
+        let value: *mut i32 = &mut *(__decomp_26).get_mut::<1>();
         if *ok {
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *value);
         }
     }
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        cube_21(3),
-        checked_22(8),
+        cube_22(3),
+        checked_23(8),
     );
     {
         temporary!(__tmp_4: any_kind = ZeroInitialization::zero_init());
@@ -709,16 +711,16 @@ unsafe fn main_0() -> i32 {
             ),
         )
     };
-    let __decomp_26: point = point { x: 10, y: 20 };
+    let __decomp_27: point = point { x: 10, y: 20 };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        __decomp_26.x,
-        __decomp_26.y,
+        __decomp_27.x,
+        __decomp_27.y,
     );
     libc::printf(
         c"%zu %c\n".as_ptr() as *const libc::c_char,
         ::std::mem::size_of::<[u8; 4]>(),
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut data_27))[(0) as usize] as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut data_28))[(0) as usize] as i32,
     );
     {
         let mut i: i32 = 0;
@@ -768,7 +770,7 @@ unsafe fn main_0() -> i32 {
     }
     0
 }
-static mut data_27: std::cell::LazyCell<[u8; 4]> =
+static mut data_28: std::cell::LazyCell<[u8; 4]> =
     std::cell::LazyCell::new(|| unsafe { [47 as u8, 47 as u8, 32 as u8, 67 as u8] });
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { unsafe fn swap ( t: LvalueRef<Self >, u: LvalueRef<Self >, ) { let t =  t.as_ptr() as *mut Self  ; let u =  u.as_ptr() as *mut Self  ; swap((t ).bind_lvalue(), (u ).bind_lvalue()) ;
 } }
@@ -784,5 +786,6 @@ impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_
 pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_17);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_17);
+    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_18);
 }

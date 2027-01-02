@@ -321,7 +321,7 @@ impl std___with_nested_std_logic_error_ {
 impl std___with_nested_std_logic_error_ {
     pub fn constructor_2(this: Ptr<Self>, object: RvalueRef<std_logic_error>) {
         let object = object.as_pointer();
-        std_logic_error::constructor_5(field_ptr!(this, __base), RvalueRef::bind((object).clone()));
+        std_logic_error::constructor_4(field_ptr!(this, __base), RvalueRef::bind((object).clone()));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -345,7 +345,7 @@ impl std___with_nested_std_logic_error_ {
         _a0: LvalueRef<Const<std___with_nested_std_logic_error_>>,
     ) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -372,7 +372,7 @@ impl std___with_nested_std_logic_error_ {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___with_nested_std_logic_error_>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -716,11 +716,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -741,7 +737,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -762,6 +758,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -869,7 +869,7 @@ impl std_domain_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_domain_error>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -884,7 +884,7 @@ impl std_domain_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_domain_error>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -992,7 +992,7 @@ impl std_length_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1007,7 +1007,7 @@ impl std_length_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1128,11 +1128,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1153,7 +1149,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1174,6 +1170,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_runtime_error {
@@ -2001,7 +2001,17 @@ fn main_0() -> i32 {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
             "std::nullptr_t",
-            [("Dn", |__p| Box::new(__p))],
+            [
+                ("Dn", |__p| Box::new(__p)),
+                ("Pi", |__p| {
+                    Box::new(Ptr::<Ptr<i32>>::alloc(Ptr::<i32>::null()))
+                }),
+                ("PFivE", |__p| {
+                    Box::new(Ptr::<FnPtr<fn() -> i32>>::alloc(
+                        FnPtr::<fn() -> i32>::null(),
+                    ))
+                }),
+            ],
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -2281,7 +2291,7 @@ pub fn make_exception_ptr_16(object: ParameterObject<std_runtime_error>) -> Exce
         ::libcc2rs::throw(
             {
                 let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
-                std_runtime_error::constructor_4(__p.clone(), LvalueRef::bind((object).clone()));
+                std_runtime_error::constructor_3(__p.clone(), LvalueRef::bind((object).clone()));
                 __p
             },
             "std::runtime_error",

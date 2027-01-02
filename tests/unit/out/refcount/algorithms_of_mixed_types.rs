@@ -592,8 +592,8 @@ pub fn fill_n_4(
 ) {
     let first = first.as_pointer();
     {
-        let mut i: i32 = 0;
-        'loop_: while i < n {
+        let mut i: i64 = n as i64;
+        'loop_: while i > 0_i64 {
             'for_body: {
                 match (
                     (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
@@ -607,7 +607,7 @@ pub fn fill_n_4(
                 };
                 PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
             }
-            i.prefix_inc();
+            i.prefix_dec();
         }
     }
     Constructor::construct(__return.clone(), (((first).clone()).bind_rvalue(),));

@@ -51,14 +51,7 @@ fn main_0() -> i32 {
                                                                         );
                                                                     };
                                                                     {
-                                                                        let __bytes = (Ptr::<i8 >::from_string_literal(b" a" ) ).to_c_u8_bytes();
-                                                                        libcc2rs::cerr().with_mut(
-                                                                            |__v: &mut Stream| {
-                                                                                __v.put_str(
-                                                                                    &__bytes,
-                                                                                )
-                                                                            },
-                                                                        );
+                                                                        libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" a" ) )));
                                                                         libcc2rs::cerr()
                                                                     }
                                                                 },
@@ -113,10 +106,11 @@ fn main_0() -> i32 {
                                             }
                                         };
                                         {
-                                            let __bytes = (Ptr::<i8>::from_string_literal(b"0x"))
-                                                .to_c_u8_bytes();
-                                            libcc2rs::cerr()
-                                                .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                            libcc2rs::cerr().with_mut(|__v: &mut Stream| {
+                                                __v.put_c_string(
+                                                    &(Ptr::<i8>::from_string_literal(b"0x")),
+                                                )
+                                            });
                                         }
                                     };
                                     {
@@ -124,11 +118,11 @@ fn main_0() -> i32 {
                                     }
                                 };
                                 {
-                                    let __bytes =
-                                        (Ptr::<i8>::from_string_literal(b" a\xc3\xa7ordas?"))
-                                            .to_c_u8_bytes();
-                                    libcc2rs::cerr()
-                                        .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                    libcc2rs::cerr().with_mut(|__v: &mut Stream| {
+                                        __v.put_c_string(
+                                            &(Ptr::<i8>::from_string_literal(b" a\xc3\xa7ordas?")),
+                                        )
+                                    });
                                 }
                             };
                             {
@@ -136,9 +130,9 @@ fn main_0() -> i32 {
                             }
                         };
                         {
-                            let __bytes =
-                                (Ptr::<i8>::from_string_literal(b"Sim, 0x")).to_c_u8_bytes();
-                            libcc2rs::cerr().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cerr().with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"Sim, 0x")))
+                            });
                         }
                     };
                     {

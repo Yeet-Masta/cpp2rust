@@ -95,7 +95,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -341,7 +341,7 @@ impl Owner {
         Constructor::construct(&raw mut (*this).data, ());
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).arr).write([0_i32; 2]);
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(&raw mut (*this).p);
+        std_unique_ptr_int__std_default_delete_int__::construct(&raw mut (*this).p);
     }
 }
 #[repr(C)]
@@ -376,7 +376,7 @@ impl Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).inner).write(Inner { x: v });
         Explicit::constructor_1(&raw mut (*this).e, v);
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(&raw mut (*this).p);
+        std_unique_ptr_int__std_default_delete_int__::construct(&raw mut (*this).p);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_ptr() as *mut Holder;

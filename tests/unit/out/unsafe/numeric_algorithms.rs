@@ -231,9 +231,7 @@ pub unsafe fn show_3(c: LvalueRef<Const<CxxVector<Vec<libc::c_char>>>>) {
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"]\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"]\n".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_4(c: LvalueRef<Const<CxxVector<i32>>>) {
@@ -261,9 +259,7 @@ pub unsafe fn show_4(c: LvalueRef<Const<CxxVector<i32>>>) {
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"]\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"]\n".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn run_5(

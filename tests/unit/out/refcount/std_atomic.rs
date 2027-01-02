@@ -78,12 +78,12 @@ impl std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__ {
         return *value.borrow();
     }
     pub fn compare_exchange_strong_8(
-        this: LvalueRef<Self>,
+        this: LvalueRef<Const<Self>>,
         expected: LvalueRef<f64>,
         desired: f64,
         mut _a2: std_memory_order,
     ) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let expected = expected.as_pointer();
         let desired: Value<f64> = Rc::new(RefCell::new(desired));
         return ::libcc2rs::atomic_compare_exchange(
@@ -141,8 +141,8 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
         }));
         return *value.borrow();
     }
-    pub fn store(this: LvalueRef<Self>, value: P, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, value: P, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         let value: Value<P> = Rc::new(RefCell::new(value));
         ::libcc2rs::atomic_store(
             {
@@ -151,8 +151,8 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
             (value.as_pointer()).read(),
         );
     }
-    pub fn exchange(this: LvalueRef<Self>, value: P, mut _a1: std_memory_order) -> P {
-        let this = this.as_pointer();
+    pub fn exchange(this: LvalueRef<Const<Self>>, value: P, mut _a1: std_memory_order) -> P {
+        let this = this.const_cast();
         let value: Value<P> = Rc::new(RefCell::new(value));
         let old: Value<P> = Rc::new(RefCell::new(*value.borrow()));
         (old.as_pointer()).write(::libcc2rs::atomic_exchange(
@@ -164,12 +164,12 @@ impl std___cpp2rust_atomic_value_P__std___cpp2rust_atomic_object_P__ {
         return *old.borrow();
     }
     pub fn compare_exchange_strong_8(
-        this: LvalueRef<Self>,
+        this: LvalueRef<Const<Self>>,
         expected: LvalueRef<P>,
         desired: P,
         mut _a2: std_memory_order,
     ) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let expected = expected.as_pointer();
         let desired: Value<P> = Rc::new(RefCell::new(desired));
         return ::libcc2rs::atomic_compare_exchange(
@@ -228,8 +228,8 @@ impl std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__ {
             )
         };
     }
-    pub fn store(this: LvalueRef<Self>, value: E, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, value: E, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         let value: Value<E> = Rc::new(RefCell::new(value));
         ::libcc2rs::atomic_store(
             {
@@ -290,8 +290,8 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
             )
         };
     }
-    pub fn store(this: LvalueRef<Self>, mut value: i32, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, mut value: i32, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         ::libcc2rs::atomic_store(
             {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -301,8 +301,12 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
             value,
         );
     }
-    pub fn exchange(this: LvalueRef<Self>, mut value: i32, mut _a1: std_memory_order) -> i32 {
-        let this = this.as_pointer();
+    pub fn exchange(
+        this: LvalueRef<Const<Self>>,
+        mut value: i32,
+        mut _a1: std_memory_order,
+    ) -> i32 {
+        let this = this.const_cast();
         return ::libcc2rs::atomic_exchange(
             {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -313,12 +317,12 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
         );
     }
     pub fn compare_exchange_strong_8(
-        this: LvalueRef<Self>,
+        this: LvalueRef<Const<Self>>,
         expected: LvalueRef<i32>,
         mut desired: i32,
         mut _a2: std_memory_order,
     ) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let expected = expected.as_pointer();
         return ::libcc2rs::atomic_compare_exchange(
             {
@@ -332,13 +336,13 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
         );
     }
     pub fn compare_exchange_weak_11(
-        this: LvalueRef<Self>,
+        this: LvalueRef<Const<Self>>,
         expected: LvalueRef<i32>,
         mut desired: i32,
         mut _a2: std_memory_order,
         mut _a3: std_memory_order,
     ) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let expected = expected.as_pointer();
         return {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::compare_exchange_strong_8 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (expected ).clone() ) , desired , memory_order_seq_cst_4 .with(|rc| *rc.borrow()) , )
@@ -393,8 +397,8 @@ impl std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
             )
         };
     }
-    pub fn store(this: LvalueRef<Self>, mut value: bool, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, mut value: bool, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         ::libcc2rs::atomic_store(
             {
                 std___cpp2rust_atomic_object_bool_::__object(LvalueRef::bind(field_ptr!(
@@ -451,8 +455,8 @@ impl std___cpp2rust_atomic_scalar_unsigned_long__std___cpp2rust_atomic_object_un
             )))
         });
     }
-    pub fn store(this: LvalueRef<Self>, mut value: u64, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, mut value: u64, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         ::libcc2rs::atomic_store(
             {
                 std___cpp2rust_atomic_object_unsigned_long_::__object(LvalueRef::bind(field_ptr!(
@@ -502,8 +506,8 @@ impl std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__ {
             std___cpp2rust_atomic_object_S_ptr_::__object(LvalueRef::bind(field_ptr!(this, __base)))
         });
     }
-    pub fn store(this: LvalueRef<Self>, mut value: Ptr<S>, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, mut value: Ptr<S>, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         ::libcc2rs::atomic_store(
             {
                 std___cpp2rust_atomic_object_S_ptr_::__object(LvalueRef::bind(field_ptr!(
@@ -565,12 +569,12 @@ impl std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr_
         };
     }
     pub fn compare_exchange_strong_8(
-        this: LvalueRef<Self>,
+        this: LvalueRef<Const<Self>>,
         expected: LvalueRef<Ptr<i32>>,
         mut desired: Ptr<i32>,
         mut _a2: std_memory_order,
     ) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let expected = expected.as_pointer();
         return ::libcc2rs::atomic_compare_exchange(
             {
@@ -617,8 +621,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn fetch_add(this: LvalueRef<Self>, mut n: i32, mut _a1: std_memory_order) -> i32 {
-        let this = this.as_pointer();
+    pub fn fetch_add(this: LvalueRef<Const<Self>>, mut n: i32, mut _a1: std_memory_order) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -630,8 +634,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_add(__a)).0
         };
     }
-    pub fn fetch_sub(this: LvalueRef<Self>, mut n: i32, mut _a1: std_memory_order) -> i32 {
-        let this = this.as_pointer();
+    pub fn fetch_sub(this: LvalueRef<Const<Self>>, mut n: i32, mut _a1: std_memory_order) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -643,8 +647,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_sub(__a)).0
         };
     }
-    pub fn fetch_or(this: LvalueRef<Self>, mut n: i32, mut _a1: std_memory_order) -> i32 {
-        let this = this.as_pointer();
+    pub fn fetch_or(this: LvalueRef<Const<Self>>, mut n: i32, mut _a1: std_memory_order) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -656,8 +660,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v | __a).0
         };
     }
-    pub fn fetch_xor(this: LvalueRef<Self>, mut n: i32, mut _a1: std_memory_order) -> i32 {
-        let this = this.as_pointer();
+    pub fn fetch_xor(this: LvalueRef<Const<Self>>, mut n: i32, mut _a1: std_memory_order) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -669,8 +673,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v ^ __a).0
         };
     }
-    pub fn operator_post_inc_8(this: LvalueRef<Self>, mut _a0: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_post_inc_8(this: LvalueRef<Const<Self>>, mut _a0: i32) -> i32 {
+        let this = this.const_cast();
         return {
             std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::fetch_add(
                 LvalueRef::bind(this.clone()),
@@ -679,8 +683,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             )
         };
     }
-    pub fn operator_post_dec_9(this: LvalueRef<Self>, mut _a0: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_post_dec_9(this: LvalueRef<Const<Self>>, mut _a0: i32) -> i32 {
+        let this = this.const_cast();
         return {
             std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::fetch_sub(
                 LvalueRef::bind(this.clone()),
@@ -689,8 +693,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             )
         };
     }
-    pub fn operator_inc_10(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_inc_10(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -702,8 +706,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_add(__a)).1
         };
     }
-    pub fn operator_dec_11(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_dec_11(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -715,8 +719,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_sub(__a)).1
         };
     }
-    pub fn operator_add_assign(this: LvalueRef<Self>, mut n: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_add_assign(this: LvalueRef<Const<Self>>, mut n: i32) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -728,8 +732,8 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             ::libcc2rs::atomic_update(__p, |__v: i32| __v.wrapping_add(__a)).1
         };
     }
-    pub fn operator_bitand_assign(this: LvalueRef<Self>, mut n: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_bitand_assign(this: LvalueRef<Const<Self>>, mut n: i32) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(
@@ -776,8 +780,8 @@ impl std___cpp2rust_atomic_integer_unsigned_long__std___cpp2rust_atomic_object_u
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn fetch_add(this: LvalueRef<Self>, mut n: u64, mut _a1: std_memory_order) -> u64 {
-        let this = this.as_pointer();
+    pub fn fetch_add(this: LvalueRef<Const<Self>>, mut n: u64, mut _a1: std_memory_order) -> u64 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_unsigned_long_::__object(LvalueRef::bind(field_ptr!(
@@ -852,8 +856,12 @@ impl std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn fetch_add(this: LvalueRef<Self>, mut n: isize, mut _a1: std_memory_order) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn fetch_add(
+        this: LvalueRef<Const<Self>>,
+        mut n: isize,
+        mut _a1: std_memory_order,
+    ) -> Ptr<i32> {
+        let this = this.const_cast();
         let value: Value<Ptr<i32>> = Rc::new(RefCell::new({
             std___cpp2rust_atomic_scalar_int_ptr__std___cpp2rust_atomic_object_int_ptr__::load(
                 LvalueRef::bind(field_ptr!(this, __base)),
@@ -865,8 +873,12 @@ impl std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr
         }) {}
         return (*value.borrow()).clone();
     }
-    pub fn fetch_sub(this: LvalueRef<Self>, mut n: isize, mut _a1: std_memory_order) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn fetch_sub(
+        this: LvalueRef<Const<Self>>,
+        mut n: isize,
+        mut _a1: std_memory_order,
+    ) -> Ptr<i32> {
+        let this = this.const_cast();
         return {
             std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__::fetch_add(
                 LvalueRef::bind(this.clone()),
@@ -875,8 +887,8 @@ impl std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr
             )
         };
     }
-    pub fn operator_post_inc_5(this: LvalueRef<Self>, mut _a0: i32) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn operator_post_inc_5(this: LvalueRef<Const<Self>>, mut _a0: i32) -> Ptr<i32> {
+        let this = this.const_cast();
         return {
             std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__::fetch_add(
                 LvalueRef::bind(this.clone()),
@@ -885,8 +897,8 @@ impl std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr
             )
         };
     }
-    pub fn operator_inc_7(this: LvalueRef<Self>) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn operator_inc_7(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+        let this = this.const_cast();
         return ( { std___cpp2rust_atomic_pointer_int_ptr__std___cpp2rust_atomic_object_int_ptr__::fetch_add ( LvalueRef::bind(this.clone()) , 1_isize , memory_order_seq_cst_4 .with(|rc| *rc.borrow()) , ) } ) . offset ( ( 1 ) as isize ) ;
     }
 }
@@ -921,8 +933,8 @@ impl std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn fetch_add(this: LvalueRef<Self>, mut n: f64, mut _a1: std_memory_order) -> f64 {
-        let this = this.as_pointer();
+    pub fn fetch_add(this: LvalueRef<Const<Self>>, mut n: f64, mut _a1: std_memory_order) -> f64 {
+        let this = this.const_cast();
         let value: Value<f64> = Rc::new(RefCell::new({
             std___cpp2rust_atomic_value_double__std___cpp2rust_atomic_object_double__::load(
                 LvalueRef::bind(field_ptr!(this, __base)),
@@ -934,8 +946,8 @@ impl std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
         }) {}
         return *value.borrow();
     }
-    pub fn fetch_sub(this: LvalueRef<Self>, mut n: f64, mut _a1: std_memory_order) -> f64 {
-        let this = this.as_pointer();
+    pub fn fetch_sub(this: LvalueRef<Const<Self>>, mut n: f64, mut _a1: std_memory_order) -> f64 {
+        let this = this.const_cast();
         return {
             std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__::fetch_add(
                 LvalueRef::bind(this.clone()),
@@ -944,8 +956,8 @@ impl std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__ {
             )
         };
     }
-    pub fn operator_add_assign(this: LvalueRef<Self>, mut n: f64) -> f64 {
-        let this = this.as_pointer();
+    pub fn operator_add_assign(this: LvalueRef<Const<Self>>, mut n: f64) -> f64 {
+        let this = this.const_cast();
         return ({
             std___cpp2rust_atomic_float_double__std___cpp2rust_atomic_object_double__::fetch_add(
                 LvalueRef::bind(this.clone()),
@@ -1206,7 +1218,7 @@ impl std_atomic_bool_ {
             LvalueRef::bind(value.as_pointer()),
         );
     }
-    pub fn operator_assign_5(this: LvalueRef<Self>, mut value: bool) -> bool {
+    pub fn operator_assign_6(this: LvalueRef<Self>, mut value: bool) -> bool {
         let this = this.as_pointer();
         {
             std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::store(
@@ -1245,7 +1257,7 @@ impl std_atomic_int_ {
             LvalueRef::bind(value.as_pointer()),
         );
     }
-    pub fn operator_assign_5(this: LvalueRef<Self>, mut value: i32) -> i32 {
+    pub fn operator_assign_6(this: LvalueRef<Self>, mut value: i32) -> i32 {
         let this = this.as_pointer();
         {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::store(
@@ -1314,7 +1326,7 @@ impl std_atomic_S_ptr_ {
             LvalueRef::bind(value.as_pointer()),
         );
     }
-    pub fn operator_assign_5(this: LvalueRef<Self>, mut value: Ptr<S>) -> Ptr<S> {
+    pub fn operator_assign_6(this: LvalueRef<Self>, mut value: Ptr<S>) -> Ptr<S> {
         let this = this.as_pointer();
         {
             std___cpp2rust_atomic_scalar_S_ptr__std___cpp2rust_atomic_object_S_ptr__::store(
@@ -1422,7 +1434,7 @@ impl std_atomic_E_ {
             LvalueRef::bind(value.as_pointer()),
         );
     }
-    pub fn operator_assign_5(this: LvalueRef<Self>, mut value: E) -> E {
+    pub fn operator_assign_6(this: LvalueRef<Self>, mut value: E) -> E {
         let this = this.as_pointer();
         {
             std___cpp2rust_atomic_value_E__std___cpp2rust_atomic_object_E__::store(
@@ -1454,8 +1466,8 @@ impl std_atomic_flag {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut _a0: i32) {
-        field!(this, value_).write(false);
+    pub fn constructor_2(this: Ptr<Self>, mut value: i32) {
+        field!(this, value_).write(value != 0);
     }
     pub fn test_and_set(this: LvalueRef<Self>, mut _a0: std_memory_order) -> bool {
         let this = this.as_pointer();
@@ -1992,7 +2004,7 @@ pub struct S {
 impl S {
     pub fn touch(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
-        std_atomic_bool_::operator_assign_5(LvalueRef::bind(field_ptr!(this, dirty)), true);
+        std_atomic_bool_::operator_assign_6(LvalueRef::bind(field_ptr!(this, dirty)), true);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         std_atomic_int_::constructor_2(field_ptr!(this, refs), 1);
@@ -2099,9 +2111,9 @@ fn main_0() -> i32 {
         LvalueRef::bind(field_ptr!(g_18.with(|v| v.as_pointer()), __base)),
         6,
     );
-    std_atomic_int_::operator_assign_5(LvalueRef::bind(g_18.with(|v| v.as_pointer())), 5);
+    std_atomic_int_::operator_assign_6(LvalueRef::bind(g_18.with(|v| v.as_pointer())), 5);
     let mut k: i32 =
-        { std_atomic_int_::operator_assign_5(LvalueRef::bind(g_18.with(|v| v.as_pointer())), 7) };
+        { std_atomic_int_::operator_assign_6(LvalueRef::bind(g_18.with(|v| v.as_pointer())), 7) };
     printf!(b"%d %d\n", k, {
         std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
             LvalueRef::bind(field_ptr!(
@@ -2168,7 +2180,7 @@ fn main_0() -> i32 {
         std_atomic_bool_::constructor_2(field_ptr!(t.clone(), dirty), false);
         std_atomic_S_ptr_::constructor_2(field_ptr!(t.clone(), next), Ptr::<S>::null());
     });
-    std_atomic_S_ptr_::operator_assign_5(
+    std_atomic_S_ptr_::operator_assign_6(
         LvalueRef::bind(field_ptr!(s.as_pointer(), next)),
         t.as_pointer(),
     );
@@ -2287,7 +2299,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , memory_order_seq_cst_4 .with(
         .y
     });
     object!(en, std_atomic_E_::constructor_2(E_A));
-    std_atomic_E_::operator_assign_5(LvalueRef::bind(en.as_pointer()), E_B);
+    std_atomic_E_::operator_assign_6(LvalueRef::bind(en.as_pointer()), E_B);
     printf!(
         b"%d\n",
         (({

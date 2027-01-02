@@ -258,6 +258,9 @@ fn main_0() -> i32 {
     assert!({ (*m2.borrow()).moves } == 1);
     return 0;
 }
+thread_local!(
+    pub static disable_sized_range_4: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(
     Clone,
     Copy,
@@ -274,4 +277,5 @@ pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
     let _ = count_3.with(|_| ());
+    let _ = disable_sized_range_4.with(|_| ());
 }

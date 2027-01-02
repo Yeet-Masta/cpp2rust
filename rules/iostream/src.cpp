@@ -487,4 +487,8 @@ bool f188(const std::streampos &a0, const std::streampos &a1) {
   return a0 == a1;
 }
 
+std::streampos &f192(std::streampos &a0, std::streamoff a1) { return a0 += a1; }
+
+std::streampos &f193(std::streampos &a0, std::streamoff a1) { return a0 -= a1; }
+
 #endif

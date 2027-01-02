@@ -42,6 +42,9 @@ type Conversions<P> = Box<[Conversion<P>]>;
 pub type Conversion<P> = (&'static str, fn(P) -> Box<dyn Any>);
 
 trait ExceptionObject {
+    // The mangled name of its type.
+    fn type_name(&self) -> Option<&'static str>;
+
     fn convert(&self, handler: &str) -> Option<Box<dyn Any>>;
 }
 
@@ -51,6 +54,10 @@ struct Object<T: Destructible + ByteRepr> {
 }
 
 impl<T: Destructible + ByteRepr> ExceptionObject for Object<T> {
+    fn type_name(&self) -> Option<&'static str> {
+        self.conversions.first().map(|(name, _)| *name)
+    }
+
     fn convert(&self, handler: &str) -> Option<Box<dyn Any>> {
         self.conversions
             .iter()
@@ -72,6 +79,10 @@ struct ObjectUnsafe<T: DestructibleUnsafe> {
 }
 
 impl<T: DestructibleUnsafe> ExceptionObject for ObjectUnsafe<T> {
+    fn type_name(&self) -> Option<&'static str> {
+        self.conversions.first().map(|(name, _)| *name)
+    }
+
     fn convert(&self, handler: &str) -> Option<Box<dyn Any>> {
         self.conversions
             .iter()
@@ -415,6 +426,11 @@ impl SwappableUnsafe for ExceptionPtr {
 
 pub fn current_exception() -> ExceptionPtr {
     ExceptionPtr(HANDLED.with_borrow(|handled| handled.last().cloned()))
+}
+
+// The mangled name of the type of the exception that is handled.
+pub fn current_exception_type() -> Option<&'static str> {
+    HANDLED.with_borrow(|handled| handled.last()?.object.type_name())
 }
 
 pub fn rethrow_exception(exception: ExceptionPtr) -> ! {

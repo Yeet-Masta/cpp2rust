@@ -6,7 +6,10 @@
 #ifndef _GLIBCXX_FSTREAM
 #define _GLIBCXX_FSTREAM 1
 
+#define __glibcxx_want_fstream_native_handle
 #include <bits/codecvt.h>
+#include <bits/version.h>
+#include <cerrno>
 #include <cstdio>
 #include <istream>
 #include <ostream>
@@ -15,7 +18,7 @@
 #include <vector>
 
 // Not a system header, even if one includes it.
-# 19 "fstream"
+# 22 "fstream"
 namespace std {
 // The mode of fopen, or null for a combination that isn't valid.
 inline const char *__cpp2rust_file_mode(ios_base::openmode mode) {
@@ -69,13 +72,23 @@ public:
   typedef typename Traits::int_type int_type;
   typedef typename Traits::pos_type pos_type;
   typedef typename Traits::off_type off_type;
-  typedef codecvt<CharT, char, mbstate_t> __codecvt_type;
+  typedef typename Traits::state_type __state_type;
+  typedef codecvt<CharT, char, __state_type> __codecvt_type;
+#if __cplusplus > 202302L
+  using native_handle_type = int;
+#endif
 
   basic_filebuf()
       : file_(nullptr), mode_(ios_base::openmode(0)), writing_(false),
-        reading_(false), state_(), read_state_(), buffer_position_(0), next_(0),
-        kept_(0) {}
-  ~basic_filebuf() override { __close(); }
+        reading_(false), state_(), read_state_(), buffer_(nullptr),
+        buffer_size_(__size), buffer_position_(0), next_(0), kept_(0),
+        put_back_(0) {}
+  ~basic_filebuf() override {
+    try {
+      __close();
+    } catch (...) {
+    }
+  }
   basic_filebuf(const basic_filebuf &) = delete;
   basic_filebuf &operator=(const basic_filebuf &) = delete;
   basic_filebuf(basic_filebuf &&other) : basic_filebuf() { swap(other); }
@@ -98,9 +111,12 @@ public:
     std::swap(reading_, other.reading_);
     std::swap(state_, other.state_);
     std::swap(read_state_, other.read_state_);
+    std::swap(buffer_, other.buffer_);
+    std::swap(buffer_size_, other.buffer_size_);
     std::swap(buffer_position_, other.buffer_position_);
     std::swap(next_, other.next_);
     std::swap(kept_, other.kept_);
+    std::swap(put_back_, other.put_back_);
     chars_.swap(other.chars_);
     bytes_.swap(other.bytes_);
     __set_pointers(other_read, other_size, other_written);
@@ -125,7 +141,7 @@ public:
     }
     writing_ = false;
     reading_ = false;
-    state_ = mbstate_t();
+    state_ = __state_type();
     if ((mode & ios_base::ate) != ios_base::openmode(0) &&
         fseek(file_, 0, SEEK_END) != 0) {
       close();
@@ -148,6 +164,9 @@ public:
     }
     return __close() ? this : nullptr;
   }
+#if __cplusplus > 202302L
+  native_handle_type native_handle() const noexcept { return fileno(file_); }
+#endif
 
 protected:
   streamsize showmanyc() override {
@@ -155,10 +174,11 @@ protected:
       return -1;
     }
     streamsize n = this->egptr() - this->gptr();
-    if (!writing_ && __codecvt().encoding() == 1) {
+    const __codecvt_type &conversion = __codecvt();
+    if (!writing_ && conversion.encoding() >= 0) {
       long position = ftell(file_);
       if (position >= 0 && fseek(file_, 0, SEEK_END) == 0) {
-        n += ftell(file_) - position;
+        n += (ftell(file_) - position) / conversion.max_length();
         fseek(file_, position, SEEK_SET);
       }
     }
@@ -178,18 +198,17 @@ protected:
     if (reading_ && this->gptr() != this->egptr()) {
       return Traits::to_int_type(*this->gptr());
     }
-    if (chars_.empty()) {
-      chars_.resize(__size);
-    }
+    __allocate();
+    CharT *data = __data();
     // A character that can be put back.
     kept_ = 0;
-    if (reading_ && this->gptr() != this->eback()) {
-      chars_[0] = this->gptr()[-1];
+    if (reading_ && this->gptr() != this->eback() && buffer_size_ > 2) {
+      data[0] = this->gptr()[-1];
       kept_ = 1;
     }
+    put_back_ = 0;
     size_t read = __read(kept_);
     reading_ = true;
-    CharT *data = chars_.data();
     this->setg(data, data + kept_, data + kept_ + read);
     return read != 0 ? Traits::to_int_type(*this->gptr()) : Traits::eof();
   }
@@ -197,6 +216,9 @@ protected:
     if (!__can(ios_base::in) || writing_) {
       return Traits::eof();
     }
+    // Only one character that differs from the one in the file is kept.
+    bool has_put_back =
+        put_back_ > static_cast<size_t>(this->gptr() - this->eback());
     if (this->eback() == this->gptr()) {
       if (Traits::eq_int_type(seekoff(-1, ios_base::cur) ==
                                       pos_type(off_type(-1))
@@ -211,26 +233,43 @@ protected:
     if (Traits::eq_int_type(c, Traits::eof())) {
       return Traits::not_eof(c);
     }
-    *this->gptr() = Traits::to_char_type(c);
+    if (!Traits::eq_int_type(c, Traits::to_int_type(*this->gptr()))) {
+      if (has_put_back) {
+        return Traits::eof();
+      }
+      *this->gptr() = Traits::to_char_type(c);
+      put_back_ = static_cast<size_t>(this->gptr() - this->eback()) + 1;
+    }
     return c;
   }
   int_type overflow(int_type c = Traits::eof()) override {
     if (!__can(ios_base::out)) {
       return Traits::eof();
     }
-    if (!writing_ && !__start_writing()) {
+    bool has_char = !Traits::eq_int_type(c, Traits::eof());
+    bool starts = !writing_;
+    if (starts && !__start_writing()) {
       return Traits::eof();
     }
-    if (this->pptr() != this->pbase() && !__write_pending()) {
-      return Traits::eof();
-    }
-    if (!Traits::eq_int_type(c, Traits::eof())) {
+    // There is room for one more than the end says.
+    if (has_char) {
       *this->pptr() = Traits::to_char_type(c);
       this->pbump(1);
     }
-    return Traits::not_eof(c);
+    bool is_buffered = starts && buffer_size_ > 1;
+    return is_buffered || __write_pending() ? Traits::not_eof(c)
+                                            : Traits::eof();
   }
-  basic_streambuf<CharT, Traits> *setbuf(CharT *, streamsize) override {
+  basic_streambuf<CharT, Traits> *setbuf(CharT *chars, streamsize n) override {
+    if (!is_open()) {
+      if (chars == nullptr && n == 0) {
+        buffer_ = nullptr;
+        buffer_size_ = 1;
+      } else if (chars != nullptr && n > 0) {
+        buffer_ = chars;
+        buffer_size_ = static_cast<size_t>(n);
+      }
+    }
     return this;
   }
   pos_type seekoff(off_type offset, ios_base::seekdir from,
@@ -242,31 +281,29 @@ protected:
     if (file_ == nullptr || (offset != 0 && width <= 0)) {
       return pos_type(off_type(-1));
     }
-    mbstate_t state = mbstate_t();
-    if (from == ios_base::cur) {
-      long position = 0;
-      if (reading_) {
-        position = __tell_read(state);
-        if (offset == 0) {
-          pos_type result = pos_type(off_type(position));
-          result.state(state);
-          return result;
-        }
-      } else {
-        if (writing_ && !__write_pending()) {
-          return pos_type(off_type(-1));
-        }
-        position = ftell(file_);
-        if (offset == 0) {
-          pos_type result = pos_type(off_type(position));
-          result.state(state_);
-          return result;
-        }
-      }
-      return __seek(position + offset * width, SEEK_SET, state);
+    __state_type state = __state_type();
+    if (from != ios_base::cur) {
+      return __seek(offset * width, from == ios_base::beg ? SEEK_SET : SEEK_END,
+                    state);
     }
-    return __seek(offset * width, from == ios_base::beg ? SEEK_SET : SEEK_END,
-                  state);
+    if (writing_) {
+      // The characters are converted, unless they are the bytes.
+      if (offset != 0 || !__codecvt().always_noconv()) {
+        return __seek(offset * width, SEEK_CUR, state);
+      }
+      long position = ftell(file_);
+      return position < 0 ? pos_type(off_type(-1))
+                          : pos_type(off_type(position +
+                                              (this->pptr() - this->pbase())));
+    }
+    long position = reading_ ? __tell_read(state) : ftell(file_);
+    if (position < 0 || offset != 0) {
+      return position < 0 ? pos_type(off_type(-1))
+                          : __seek(position + offset * width, SEEK_SET, state);
+    }
+    pos_type result = pos_type(off_type(position));
+    result.state(reading_ ? state : state_);
+    return result;
   }
   pos_type seekpos(pos_type position,
                    ios_base::openmode = ios_base::in | ios_base::out) override {
@@ -292,15 +329,22 @@ private:
   const __codecvt_type &__codecvt() const {
     return use_facet<__codecvt_type>(this->getloc());
   }
+  // The buffer of the program, or the own one.
+  CharT *__data() { return buffer_ != nullptr ? buffer_ : chars_.data(); }
+  void __allocate() {
+    if (buffer_ == nullptr && chars_.empty()) {
+      chars_.resize(buffer_size_);
+    }
+  }
   void __set_pointers(size_t read, size_t size, size_t written) {
     this->setg(nullptr, nullptr, nullptr);
     this->setp(nullptr, nullptr);
-    CharT *data = chars_.data();
+    CharT *data = __data();
     if (reading_) {
       this->setg(data, data + read, data + size);
     }
     if (writing_) {
-      this->setp(data, data + chars_.size());
+      this->setp(data, data + buffer_size_ - 1);
       this->pbump(static_cast<int>(written));
     }
   }
@@ -312,18 +356,17 @@ private:
     bytes_.clear();
     next_ = 0;
     kept_ = 0;
+    put_back_ = 0;
   }
   bool __start_writing() {
     if (reading_) {
-      mbstate_t state = mbstate_t();
+      __state_type state = __state_type();
       long position = __tell_read(state);
       if (__seek(position, SEEK_SET, state) == pos_type(off_type(-1))) {
         return false;
       }
     }
-    if (chars_.empty()) {
-      chars_.resize(__size);
-    }
+    __allocate();
     writing_ = true;
     __set_pointers(0, 0, 0);
     return true;
@@ -331,17 +374,25 @@ private:
   // Reads characters after the first ones, and returns their number.
   size_t __read(size_t begin) {
     const __codecvt_type &conversion = __codecvt();
-    CharT *to = chars_.data() + begin;
-    CharT *to_end = chars_.data() + chars_.size();
+    CharT *to = __data() + begin;
+    size_t room = (buffer_size_ > 1 ? buffer_size_ - 1 : 1) - begin;
     bytes_.erase(bytes_.begin(), bytes_.begin() + static_cast<long>(next_));
     next_ = 0;
     read_state_ = state_;
     while (true) {
       // The bytes of a character that isn't complete are the first ones.
       size_t old = bytes_.size();
-      bytes_.resize(old + __size / 2);
-      size_t n = fread(bytes_.data() + old, 1, __size / 2, file_);
+      size_t wanted =
+          room < __size / 2 && conversion.always_noconv() ? room : __size / 2;
+      bytes_.resize(old + wanted);
+      errno = 0;
+      size_t n = fread(bytes_.data() + old, 1, wanted, file_);
       bytes_.resize(old + n);
+      if (n == 0 && ferror(file_)) {
+        throw ios_base::failure(
+            "basic_filebuf::underflow error reading the file",
+            error_code(errno, system_category()));
+      }
       buffer_position_ = ftell(file_) - static_cast<long>(bytes_.size());
       if (bytes_.empty()) {
         return 0;
@@ -350,11 +401,13 @@ private:
       CharT *to_next = to;
       codecvt_base::result result =
           conversion.in(state_, bytes_.data(), bytes_.data() + bytes_.size(),
-                        next, to, to_end, to_next);
+                        next, to, to + room, to_next);
       if (result == codecvt_base::noconv) {
-        __copy_bytes(to);
-        next_ = bytes_.size();
-        return bytes_.size();
+        next_ = bytes_.size() < room ? bytes_.size() : room;
+        for (size_t i = 0; i < next_; ++i) {
+          to[i] = static_cast<CharT>(bytes_[i]);
+        }
+        return next_;
       }
       next_ = static_cast<size_t>(next - bytes_.data());
       if (to_next != to) {
@@ -370,13 +423,8 @@ private:
       }
     }
   }
-  void __copy_bytes(CharT *to) {
-    for (size_t i = 0; i < bytes_.size(); ++i) {
-      to[i] = static_cast<CharT>(bytes_[i]);
-    }
-  }
   // The position in the file of the next character to read.
-  long __tell_read(mbstate_t &state) {
+  long __tell_read(__state_type &state) {
     const __codecvt_type &conversion = __codecvt();
     long unread = this->egptr() - this->gptr();
     if (conversion.always_noconv()) {
@@ -411,15 +459,18 @@ private:
         good = fwrite(copy.data(), 1, copy.size(), file_) == copy.size();
         break;
       }
+      if (result == codecvt_base::error) {
+        throw ios_base::failure("basic_filebuf::_M_convert_to_external "
+                                "conversion error");
+      }
       size_t n = static_cast<size_t>(bytes_end - &bytes[0]);
-      good = fwrite(&bytes[0], 1, n, file_) == n &&
-             result != codecvt_base::error && (n != 0 || next != begin);
+      good = fwrite(&bytes[0], 1, n, file_) == n && (n != 0 || next != begin);
     }
-    CharT *data = chars_.data();
-    this->setp(data, data + chars_.size());
+    CharT *data = __data();
+    this->setp(data, data + buffer_size_ - 1);
     return good;
   }
-  pos_type __seek(long offset, int from, mbstate_t state) {
+  pos_type __seek(long offset, int from, __state_type state) {
     bool good = true;
     if (writing_) {
       good = __write_pending() && __unshift();
@@ -434,6 +485,9 @@ private:
     return result;
   }
   bool __unshift() {
+    if (__codecvt().always_noconv()) {
+      return true;
+    }
     char bytes[16];
     char *next = &bytes[0];
     codecvt_base::result result =
@@ -446,9 +500,18 @@ private:
     if (file_ == nullptr) {
       return true;
     }
-    bool good = !writing_ || (__write_pending() && __unshift());
+    bool good = false;
+    try {
+      good = !writing_ || (__write_pending() && __unshift());
+    } catch (...) {
+      __close_file();
+      throw;
+    }
+    return __close_file() && good;
+  }
+  bool __close_file() {
     __stop();
-    good = fclose(file_) == 0 && good;
+    bool good = fclose(file_) == 0;
     file_ = nullptr;
     mode_ = ios_base::openmode(0);
     return good;
@@ -459,8 +522,11 @@ private:
   bool writing_;
   bool reading_;
   // Of the conversion, at the end of the buffer and at its begin.
-  mbstate_t state_;
-  mbstate_t read_state_;
+  __state_type state_;
+  __state_type read_state_;
+  // The buffer that the program gave, if any, and the own one.
+  CharT *buffer_;
+  size_t buffer_size_;
   vector<CharT> chars_;
   // The bytes that were read, which start at a position of the file. The
   // characters up to next_ are converted.
@@ -469,6 +535,8 @@ private:
   size_t next_;
   // The number of characters of the previous ones, for putting them back.
   size_t kept_;
+  // The position after a character that was put back in place of another one.
+  size_t put_back_;
 };
 template <class C, class T>
 void swap(basic_filebuf<C, T> &a, basic_filebuf<C, T> &b) {
@@ -486,6 +554,17 @@ void swap(basic_filebuf<C, T> &a, basic_filebuf<C, T> &b) {
   }
 #else
 #define __CPP2RUST_FILE_STREAM_CXX17(Name, Default, Mode)
+#endif
+
+#if __cplusplus > 202302L
+#define __CPP2RUST_FILE_STREAM_CXX26                                           \
+  using native_handle_type =                                                   \
+      typename basic_filebuf<CharT, Traits>::native_handle_type;               \
+  native_handle_type native_handle() const noexcept {                          \
+    return buffer_.native_handle();                                            \
+  }
+#else
+#define __CPP2RUST_FILE_STREAM_CXX26
 #endif
 
 #define __CPP2RUST_FILE_STREAM(Name, Base, Default, Mode)                      \
@@ -545,6 +624,7 @@ void swap(basic_filebuf<C, T> &a, basic_filebuf<C, T> &b) {
       }                                                                        \
     }                                                                          \
     __CPP2RUST_FILE_STREAM_CXX17(Name, Default, Mode)                          \
+    __CPP2RUST_FILE_STREAM_CXX26                                               \
                                                                                \
   private:                                                                     \
     __filebuf_type buffer_;                                                    \
@@ -560,6 +640,7 @@ __CPP2RUST_FILE_STREAM(basic_fstream, basic_iostream,
                        ios_base::in | ios_base::out, ios_base::openmode(0))
 #undef __CPP2RUST_FILE_STREAM
 #undef __CPP2RUST_FILE_STREAM_CXX17
+#undef __CPP2RUST_FILE_STREAM_CXX26
 } // namespace std
 
 #endif

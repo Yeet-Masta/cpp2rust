@@ -761,7 +761,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (i32, i32);
     type Pointer = *mut (i32, i32);
     type Reference = LvalueRef<(i32, i32)>;
@@ -779,7 +779,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (i32, i32);
     type Pointer = *const (i32, i32);
     type Reference = LvalueRef<Const<(i32, i32)>>;
@@ -1572,11 +1572,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1594,7 +1590,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1611,6 +1607,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -1710,7 +1710,7 @@ impl std_invalid_argument {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_invalid_argument>>) {
         let _a0 = _a0.as_ptr() as *const std_invalid_argument;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1721,7 +1721,7 @@ impl std_invalid_argument {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_invalid_argument>) {
         let _a0 = _a0.as_ptr() as *mut std_invalid_argument;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -1820,7 +1820,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.as_ptr() as *const std_out_of_range;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1831,7 +1831,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_ptr() as *mut std_out_of_range;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -1948,11 +1948,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_runtime_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1970,7 +1966,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1987,6 +1983,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_runtime_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_runtime_error {
@@ -2083,7 +2083,7 @@ impl std_range_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_range_error>>) {
         let _a0 = _a0.as_ptr() as *const std_range_error;
-        std_runtime_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2094,7 +2094,7 @@ impl std_range_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_range_error>) {
         let _a0 = _a0.as_ptr() as *mut std_range_error;
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -2193,7 +2193,7 @@ impl std_overflow_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_overflow_error>>) {
         let _a0 = _a0.as_ptr() as *const std_overflow_error;
-        std_runtime_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2204,7 +2204,7 @@ impl std_overflow_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_overflow_error>) {
         let _a0 = _a0.as_ptr() as *mut std_overflow_error;
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -2860,7 +2860,7 @@ impl MyError {
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<MyError>>) {
         let _a0 = _a0.as_ptr() as *const MyError;
-        std_runtime_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2872,7 +2872,7 @@ impl MyError {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<MyError>) {
         let _a0 = _a0.as_ptr() as *mut MyError;
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );

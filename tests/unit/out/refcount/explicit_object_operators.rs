@@ -27,7 +27,10 @@ thread_local!(
         Rc::new(RefCell::new(<std_in_place_index_t_1_>::default()));
 );
 thread_local!(
-    pub static variant_npos_2: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static disable_sized_range_2: Value<bool> = Rc::new(RefCell::new(false));
+);
+thread_local!(
+    pub static variant_npos_3: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_int__Tree_ptr_ {
     pub fn constructor_4_1(this: Ptr<Self>, value: RvalueRef<i32>) {
@@ -50,19 +53,19 @@ impl std_variant_int__Tree_ptr_ {
     }
 }
 thread_local!(
-    static __trivial_3: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __trivial_4: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copies_6: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_7: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_9: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_10: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_12: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_13: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_15: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_16: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -100,11 +103,11 @@ impl std_variant_int__Tree_ptr_ {
 pub struct std___cpp2rust_unusable {}
 impl std___cpp2rust_unusable {}
 thread_local!(
-    pub static __cpp2rust_is_trivial_alternative_5: Value<bool> =
+    pub static __cpp2rust_is_trivial_alternative_6: Value<bool> =
         Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
 );
 thread_local!(
-    pub static __cpp2rust_is_trivial_alternative_4: Value<bool> =
+    pub static __cpp2rust_is_trivial_alternative_5: Value<bool> =
         Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
 );
 impl std___cpp2rust_union_true__int__Tree_ptr_ {
@@ -208,7 +211,7 @@ pub struct std___cpp2rust_union_true_ {
     __bytes: Box<[u8]>,
 }
 impl std___cpp2rust_union_true_ {}
-pub fn __cpp2rust_alternative_28(
+pub fn __cpp2rust_alternative_29(
     all: LvalueRef<Const<std___cpp2rust_union_true__int__Tree_ptr_>>,
 ) -> LvalueRef<Const<i32>> {
     let all = all.const_cast();
@@ -219,14 +222,14 @@ pub fn __cpp2rust_alternative_28(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_alternative_29(
+pub fn __cpp2rust_alternative_30(
     all: LvalueRef<Const<std___cpp2rust_union_true__int__Tree_ptr_>>,
 ) -> LvalueRef<Const<Ptr<Tree_>>> {
     let all = all.const_cast();
     {
         return LvalueRef::bind(
             ({
-                __cpp2rust_alternative_30(LvalueRef::bind(
+                __cpp2rust_alternative_31(LvalueRef::bind(
                     (std___cpp2rust_union_true__int__Tree_ptr_::rest(all.clone())).clone(),
                 ))
             })
@@ -235,7 +238,7 @@ pub fn __cpp2rust_alternative_29(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_alternative_30(
+pub fn __cpp2rust_alternative_31(
     all: LvalueRef<Const<std___cpp2rust_union_true__Tree_ptr_>>,
 ) -> LvalueRef<Const<Ptr<Tree_>>> {
     let all = all.const_cast();
@@ -289,23 +292,23 @@ pub struct std___cpp2rust_variant_storage_true__int__Tree_ptr_ {
 impl std___cpp2rust_variant_storage_true__int__Tree_ptr_ {}
 impl std_variant_int__Tree_ptr_ {}
 impl std_variant_int__Tree_ptr_ {}
-pub fn get_31(v: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> LvalueRef<Const<i32>> {
+pub fn get_32(v: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> LvalueRef<Const<i32>> {
     let v = v.const_cast();
     if ({ std_variant_int__Tree_ptr_::index(LvalueRef::bind((v).clone())) }) != (0_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        ({ __cpp2rust_alternative_28(LvalueRef::bind(field_ptr!(field_ptr!(v, __base), __all))) })
+        ({ __cpp2rust_alternative_29(LvalueRef::bind(field_ptr!(field_ptr!(v, __base), __all))) })
             .const_cast(),
     );
 }
-pub fn get_32(v: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> LvalueRef<Const<Ptr<Tree_>>> {
+pub fn get_33(v: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> LvalueRef<Const<Ptr<Tree_>>> {
     let v = v.const_cast();
     if ({ std_variant_int__Tree_ptr_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        ({ __cpp2rust_alternative_29(LvalueRef::bind(field_ptr!(field_ptr!(v, __base), __all))) })
+        ({ __cpp2rust_alternative_30(LvalueRef::bind(field_ptr!(field_ptr!(v, __base), __all))) })
             .const_cast(),
     );
 }
@@ -350,7 +353,7 @@ impl Tree_ {
         CxxVector::construct(field_ptr!(this, nodes), ());
     }
 }
-pub fn sum_33(node: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> i32 {
+pub fn sum_34(node: LvalueRef<Const<std_variant_int__Tree_ptr_>>) -> i32 {
     let node = node.const_cast();
     let visitor : Value<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ > = Rc::new(RefCell::new(overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ { __base : FnPtr::<fn(i32 ,) -> i32 >::new ( | mut leaf : i32 , | -> i32 { { return leaf ;
 } } ) , __base_1 : lambda! ( Generic , { } , | self_: LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>, mut tree : Ptr< Tree_ > , | -> i32 { let self_ = self_.const_cast(); let mut total : i32 = field!(tree , value).read() ;
@@ -366,20 +369,20 @@ let __end2 : Value<RandomAccessIterator<std_variant_int__Tree_ptr_> > = Rc::new(
 'loop_: for _ in Iterator::new( (__begin2 .as_pointer() ).bind_lvalue() , (__end2 .as_pointer() ).bind_lvalue_const() ) { let child : Ptr< std_variant_int__Tree_ptr_ > = (Indirection::indirection((__begin2 .as_pointer() ).bind_lvalue_const())).as_pointer() ;
 ;
 ;
-total += if   ( { std_variant_int__Tree_ptr_::index ( LvalueRef::bind((child ).clone()) , ) } ) == 0_usize   {   { ({ ((*self_.upgrade().deref()) . __base ).clone() }) .call (  (  { get_31 ( LvalueRef ::bind ( (child ).clone() ) , ) }   ).const_cast().read()  , ) }   } else {   { ({ ((*self_.upgrade().deref()) . __base_1 ).clone() }) .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,Ptr< Tree_ > ,) -> i32 >(0) .call ( LvalueRef ::bind ( (self_ ).clone() ) ,  (  { get_32 ( LvalueRef ::bind ( (child ).clone() ) , ) }   ).const_cast().read()  , ) }   } ;
+total += if   ( { std_variant_int__Tree_ptr_::index ( LvalueRef::bind((child ).clone()) , ) } ) == 0_usize   {   { ({ ((*self_.upgrade().deref()) . __base ).clone() }) .call (  (  { get_32 ( LvalueRef ::bind ( (child ).clone() ) , ) }   ).const_cast().read()  , ) }   } else {   { ({ ((*self_.upgrade().deref()) . __base_1 ).clone() }) .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,Ptr< Tree_ > ,) -> i32 >(0) .call ( LvalueRef ::bind ( (self_ ).clone() ) ,  (  { get_33 ( LvalueRef ::bind ( (child ).clone() ) , ) }   ).const_cast().read()  , ) }   } ;
 } } return total ;
 } ) , } )) ;
     return if ({ std_variant_int__Tree_ptr_::index(LvalueRef::bind((node).clone())) }) == 0_usize {
         {
             (*visitor.borrow()).__base.call(
-                ({ get_31(LvalueRef::bind((node).clone())) })
+                ({ get_32(LvalueRef::bind((node).clone())) })
                     .const_cast()
                     .read(),
             )
         }
     } else {
         {
-            (*visitor.borrow()) . __base_1 .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,Ptr< Tree_ > ,) -> i32 >(0) .call ( LvalueRef ::bind ( visitor .as_pointer() ) ,  (  { get_32 ( LvalueRef ::bind ( (node ).clone() ) , ) }   ).const_cast().read()  , )
+            (*visitor.borrow()) . __base_1 .spec::<fn(LvalueRef<Const<overload__lambda_at_explicit_object_operators_cpp_20_27____lambda_at_explicit_object_operators_cpp_21_27__ >>,Ptr< Tree_ > ,) -> i32 >(0) .call ( LvalueRef ::bind ( visitor .as_pointer() ) ,  (  { get_33 ( LvalueRef ::bind ( (node ).clone() ) , ) }   ).const_cast().read()  , )
         }
     };
 }
@@ -548,7 +551,7 @@ fn main_0() -> i32 {
                     ))
                 )
             );
-            sum_33(LvalueRef::bind(__tmp_6.as_pointer()))
+            sum_34(LvalueRef::bind(__tmp_6.as_pointer()))
         })
     };
     object!(s0, S, |s0| {
@@ -639,12 +642,13 @@ impl Constructor<(RvalueRef<Self>,)> for std_variant_int__Tree_ptr_ {
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
     let _ = in_place_index_1.with(|_| ());
-    let _ = variant_npos_2.with(|_| ());
-    let _ = __trivial_3.with(|_| ());
-    let _ = __copies_6.with(|_| ());
-    let _ = __moves_9.with(|_| ());
-    let _ = __copy_assigns_12.with(|_| ());
-    let _ = __move_assigns_15.with(|_| ());
+    let _ = disable_sized_range_2.with(|_| ());
+    let _ = variant_npos_3.with(|_| ());
+    let _ = __trivial_4.with(|_| ());
+    let _ = __copies_7.with(|_| ());
+    let _ = __moves_10.with(|_| ());
+    let _ = __copy_assigns_13.with(|_| ());
+    let _ = __move_assigns_16.with(|_| ());
+    let _ = __cpp2rust_is_trivial_alternative_6.with(|_| ());
     let _ = __cpp2rust_is_trivial_alternative_5.with(|_| ());
-    let _ = __cpp2rust_is_trivial_alternative_4.with(|_| ());
 }

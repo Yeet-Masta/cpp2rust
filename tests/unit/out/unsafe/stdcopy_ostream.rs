@@ -33,10 +33,7 @@ impl std_ostream_iterator_char__char__std_char_traits_char__ {
         };
         if !(((*this).delimiter_).is_null()) {
             {
-                (*(*this).stream_).put_str(
-                    ::std::ffi::CStr::from_ptr(((*this).delimiter_) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*(*this).stream_).put_c_str(((*this).delimiter_) as *const libc::c_char);
             };
         }
         return LvalueRef::bind(&mut (*this));

@@ -885,14 +885,14 @@ unsafe fn main_0() -> i32 {
                                                                                 {
                                                                                     {
                                                                                         {
-                                                                                            ( *libcc2rs::cout_unsafe()  ).put_str(::std::ffi::CStr::from_ptr((  * s   ) as *const libc::c_char).to_bytes());
+                                                                                            ( *libcc2rs::cout_unsafe()  ).put_c_str((  * s   ) as *const libc::c_char);
                                                                                         };
                                                                                         {
                                                                                             ( *libcc2rs::cout_unsafe()  ).put(   ' ' as libc::c_char    );
                                                                                         }
                                                                                     };
                                                                                     {
-                                                                                        ( *libcc2rs::cout_unsafe()  ).put_str(::std::ffi::CStr::from_ptr((  * f   ) as *const libc::c_char).to_bytes());
+                                                                                        ( *libcc2rs::cout_unsafe()  ).put_c_str((  * f   ) as *const libc::c_char);
                                                                                     }
                                                                                 };
                                                                                 {

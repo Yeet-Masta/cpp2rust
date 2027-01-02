@@ -1653,6 +1653,10 @@ unsigned GetMethodIndex(const clang::CXXMethodDecl *decl) {
 }
 
 const char *GetCopyOrMoveName(const clang::CXXMethodDecl *method) {
+  // Its constraints aren't satisfied, or those of another are stricter.
+  if (method->isIneligibleOrNotSelected()) {
+    return nullptr;
+  }
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
     if (ctor->isCopyConstructor()) {
       return "copy_from";
@@ -1755,8 +1759,11 @@ static bool HasUserCopyConstructor(
     return true;
   }
   // A library type, such as std::vector<T>, copies the objects of its type
-  // arguments.
+  // arguments, unless it only refers to them, as a std::reference_wrapper<T>.
   if (!IsUserDefinedDecl(cxx)) {
+    if (cxx->isTriviallyCopyable()) {
+      return false;
+    }
     auto *spec = clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(cxx);
     return spec && llvm::any_of(spec->getTemplateArgs().asArray(),
                                 [&](const clang::TemplateArgument &arg) {
@@ -2116,7 +2123,7 @@ static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
 bool IsConvertibleCopyAssignment(const clang::CXXMethodDecl *method) {
   auto *parent = method->getParent();
   if (!method->isCopyAssignmentOperator() || method->isUserProvided() ||
-      method->isDeleted() || !method->hasBody() ||
+      method->isDeleted() || (!method->hasBody() && !method->isTrivial()) ||
       !IsConvertibleCopyOrMoveParent(parent)) {
     return false;
   }

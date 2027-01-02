@@ -234,8 +234,9 @@ pub fn show_3(c: LvalueRef<Const<CxxVector<Vec<i8>>>>) {
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"]\n")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"]\n")))
+        });
     };
 }
 pub fn show_4(c: LvalueRef<Const<CxxVector<i32>>>) {
@@ -267,8 +268,9 @@ pub fn show_4(c: LvalueRef<Const<CxxVector<i32>>>) {
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"]\n")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"]\n")))
+        });
     };
 }
 pub fn run_5(values: LvalueRef<Const<CxxVector<Vec<i8>>>>, last: LvalueRef<Const<Vec<i8>>>) {

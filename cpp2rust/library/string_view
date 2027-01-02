@@ -73,6 +73,16 @@ public:
       : data_(first == last ? nullptr : &*first), size_(last - first) {}
 #endif
 #if __cplusplus >= 202302L
+  template <class R>
+    requires(!is_same_v<remove_cvref_t<R>, basic_string_view>) &&
+                ranges::contiguous_range<R> && ranges::sized_range<R> &&
+                is_same_v<ranges::range_value_t<R>, C> &&
+                (!is_convertible_v<R, const C *>) &&
+                (!requires(remove_cvref_t<R> &object) {
+                  object.operator basic_string_view<C, T>();
+                })
+  constexpr explicit basic_string_view(R &&range)
+      : data_(ranges::data(range)), size_(ranges::size(range)) {}
   basic_string_view(nullptr_t) = delete;
 #endif
   constexpr basic_string_view &

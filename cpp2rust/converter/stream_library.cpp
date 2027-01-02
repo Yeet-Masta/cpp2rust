@@ -100,7 +100,40 @@ public:
 
   bool VisitExpr(clang::Expr *expr) { return CheckType(expr->getType()); }
 
+  bool VisitCXXDynamicCastExpr(clang::CXXDynamicCastExpr *expr) {
+    auto *record = expr->getSubExpr()
+                       ->getType()
+                       .getNonReferenceType()
+                       ->getPointeeCXXRecordDecl();
+    if (!record) {
+      record = expr->getSubExpr()->getType()->getAsCXXRecordDecl();
+    }
+    return !record || !IsStreamClass(record) || Found();
+  }
+
+  bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
+    auto *var = clang::dyn_cast<clang::VarDecl>(expr->getDecl());
+    return !var || !var->isStaticDataMember() ||
+           !var->getName().ends_with("noreplace") ||
+           !IsStreamClass(
+               clang::cast<clang::CXXRecordDecl>(var->getDeclContext())) ||
+           Found();
+  }
+
+  // The translation of a std::streampos is a number without a state.
+  bool VisitMemberExpr(clang::MemberExpr *expr) {
+    auto *method = clang::dyn_cast<clang::CXXMethodDecl>(expr->getMemberDecl());
+    return !method || !method->getIdentifier() ||
+           method->getName() != "state" || !IsPosition(method->getParent()) ||
+           Found();
+  }
+
   bool VisitValueDecl(clang::ValueDecl *decl) {
+    // The rules only have the buffers of the streams.
+    auto *object = decl->getType()->getAsCXXRecordDecl();
+    if (object && IsStreamClass(object) && object->getName().ends_with("buf")) {
+      return Found();
+    }
     return CheckType(decl->getType());
   }
 
@@ -142,16 +175,32 @@ private:
       return CheckType(function->getReturnType()) &&
              llvm::all_of(function->param_types(), CheckType);
     }
+    if (auto *type_enum = type->getAsEnumDecl()) {
+      return !type_enum->isInStdNamespace() ||
+             type_enum->getName() != "io_errc" || Found();
+    }
     auto *record = type->getAsCXXRecordDecl();
     return !record || CheckRecord(record);
   }
 
+  static bool IsPosition(const clang::CXXRecordDecl *record) {
+    return record->isInStdNamespace() && record->getIdentifier() &&
+           record->getName() == "fpos";
+  }
+
   static bool CheckRecord(const clang::CXXRecordDecl *record) {
-    if (!record->isInStdNamespace() || !record->getIdentifier()) {
+    auto *parent = llvm::dyn_cast<clang::CXXRecordDecl>(record->getParent());
+    if (!(parent ? parent : record)->isInStdNamespace() ||
+        !record->getIdentifier()) {
       return true;
     }
+    auto *spec =
+        clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(record);
+    if (spec && IsPosition(spec) &&
+        spec->getTemplateArgs()[0].getAsType()->isBuiltinType()) {
+      return Found();
+    }
     // Those of a member of ios_base, such as failure, too.
-    auto *parent = llvm::dyn_cast<clang::CXXRecordDecl>(record->getParent());
     if (kLibraryOnly.contains(record->getName()) ||
         (IsStreamClass(record) && !IsOfChar(record)) ||
         (parent && parent->getIdentifier() &&

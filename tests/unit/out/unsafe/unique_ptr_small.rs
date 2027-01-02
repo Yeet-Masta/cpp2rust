@@ -86,7 +86,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -218,7 +218,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(
         empty,
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1()
+        std_unique_ptr_int__std_default_delete_int__::construct_1()
     );
     assert!({
         let _p: *const std_unique_ptr_int__std_default_delete_int__ = &empty;

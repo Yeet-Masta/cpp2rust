@@ -15,6 +15,7 @@ namespace {
 constexpr llvm::StringLiteral kHeaders[] = {
     "ranges",
     "ratio",
+    "bits/max_size_type.h",
     "bits/range_access.h",
     "bits/ranges_algo.h",
     "bits/ranges_algobase.h",
@@ -49,6 +50,10 @@ constexpr Part kParts[] = {
      "  /// [alg.req.ind.swap], concept `indirectly_swappable`"},
     {"bits/iterator_concepts.h", "  struct unreachable_sentinel_t",
      "  // This is the namespace for [range.access] CPOs."},
+    {"bits/stl_algobase.h",
+     "  template<typename _Tp, typename _Up>\n    _GLIBCXX14_CONSTEXPR\n    "
+     "inline int\n    __memcmp",
+     "#if __cplusplus < 201103L"},
     {"bits/stl_construct.h",
      "  template<typename _Tp, typename... _Args>\n    constexpr auto",
      "#endif // C++20"},

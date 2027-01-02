@@ -417,7 +417,7 @@ impl Less {
     }
 }
 impl Forever_Less_ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct(this: *mut Self) {
         (&raw mut (*this).storage_).write(<std_aligned_storage_8__8__type>::default());
         {
             let __p: *mut Less = ((&mut (*this).storage_ as *mut std_aligned_storage_8__8__type)
@@ -454,7 +454,7 @@ pub unsafe fn less_6() -> *const Compare_ {
 static mut s_7: std::cell::LazyCell<Box<Forever_Less_>> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Box<Forever_Less_> = Box::new(ZeroInitialization::zero_init());
-        Forever_Less_::constructor_1_1(&raw mut *__v);
+        Forever_Less_::construct(&raw mut *__v);
         __v
     }
 });

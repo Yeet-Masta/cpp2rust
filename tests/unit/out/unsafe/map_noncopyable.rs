@@ -298,7 +298,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_defaul
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
         {
             (&raw mut (*&raw mut (*this).value).0).write(*key);
-            std_unique_ptr_int__std_default_delete_int__::constructor_1_2(
+            std_unique_ptr_int__std_default_delete_int__::construct_2(
                 &raw mut (*&raw mut (*this).value).1,
             );
         };
@@ -773,7 +773,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub unsafe fn constructor_1_2(this: *mut Self) {
+    pub unsafe fn construct_2(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }

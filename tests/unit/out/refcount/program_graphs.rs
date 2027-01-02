@@ -376,7 +376,7 @@ impl std_bad_array_new_length {
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___false__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___false__ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<f64>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<f64>) > ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<f64>) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___false__ { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<f64>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<f64>) > ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<f64>) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -384,7 +384,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___true__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___true__ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<f64>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<f64>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<f64>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____double___true__ { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<f64>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<f64>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<f64>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -399,7 +399,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_tuple_int__int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_tuple_int__int__int___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = std_tuple_int__int__int_;
     type Pointer = Ptr<std_tuple_int__int__int_>;
     type Reference = LvalueRef<Const<std_tuple_int__int__int_>>;
@@ -1464,11 +1464,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1489,7 +1485,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1510,6 +1506,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -1617,7 +1617,7 @@ impl std_length_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1632,7 +1632,7 @@ impl std_length_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1740,7 +1740,7 @@ impl std_out_of_range {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1755,7 +1755,7 @@ impl std_out_of_range {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2988,7 +2988,7 @@ impl Default for std___unique_ptr_data_Add_ptr__std_default_delete_Add___true_ {
     }
 }
 impl std_unique_ptr_Add__std_default_delete_Add__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_Add_ptr__std_default_delete_Add___true_>::default());
     }
@@ -3073,7 +3073,7 @@ impl MoveAssignable for std_unique_ptr_Add__std_default_delete_Add__ {
     }
 }
 impl std_unique_ptr_Mul__std_default_delete_Mul__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_Mul_ptr__std_default_delete_Mul___true_>::default());
     }
@@ -4552,7 +4552,7 @@ impl std_bad_variant_access {
 thread_local!(
     pub static variant_npos_90: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
-impl std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ { pub  fn constructor_1_1(this: Ptr<Self>, ) { std___cpp2rust_variant_storage_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_2_1(field_ptr!(this, __base), in_place_index_0 .with(|rc| *rc.borrow()) ) ;
+impl std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ { pub  fn construct_1(this: Ptr<Self>, ) { std___cpp2rust_variant_storage_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_2_1(field_ptr!(this, __base), in_place_index_0 .with(|rc| *rc.borrow()) ) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); } }
 impl std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ { pub  fn constructor_4_2(this: Ptr<Self>, value: LvalueRef<Const<Num >>, ) { let value = value.const_cast(); std___cpp2rust_variant_storage_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_2_2(field_ptr!(this, __base), in_place_index_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((value ).clone() )) ;
@@ -5789,14 +5789,14 @@ impl Add {
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_1_1(field_ptr!(this, l)) ;
+        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_1(field_ptr!(this, l)) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, l)));
             }
         });
-        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_1_1(field_ptr!(this, r)) ;
+        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_1(field_ptr!(this, r)) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -5830,14 +5830,14 @@ impl Mul {
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_1_1(field_ptr!(this, l)) ;
+        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_1(field_ptr!(this, l)) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, l)));
             }
         });
-        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::constructor_1_1(field_ptr!(this, r)) ;
+        std_variant_Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_1(field_ptr!(this, r)) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -6445,8 +6445,9 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let __field = field_ptr!(__tmp_57.a
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<std_out_of_range>>("St12out_of_range") {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"unbound\n")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"unbound\n")))
+                    });
                 };
             } else {
                 unreachable!()
@@ -6509,109 +6510,18 @@ let _unwind = ::libcc2rs::UnwindGuard::new({ let __field = field_ptr!(__tmp_57.a
     };
     0
 }
-pub fn push_heap_74(
+pub fn heap_rise_195(
     first: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
-    last: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
+    mut hole: i64,
+    mut top: i64,
+    value: LvalueRef<(Value<i32>, Value<i32>)>,
     comp: std_greater_std_pair_int__int__,
 ) {
     let first = first.as_pointer();
-    let last = last.as_pointer();
+    let value = value.as_pointer();
     let comp: Value<std_greater_std_pair_int__int__> = Rc::new(RefCell::new(comp));
-    let mut child: isize = {
-        let __r: Value<isize> = Rc::new(RefCell::new(0));
-        Subtraction::subtraction(
-            __r.as_pointer(),
-            ((last).clone()).bind_lvalue_const(),
-            ((first).clone()).bind_lvalue_const(),
-        );
-        __r.as_pointer().read()
-    } - 1_isize;
-    'loop_: while child > 0_isize {
-        let mut parent: isize = (child - 1_isize) / 2_isize;
-        if !({
-            std_greater_std_pair_int__int__::operator_call(
-                LvalueRef::bind(comp.as_pointer()),
-                LvalueRef::bind({
-                    let __n: Value<isize> = Rc::new(RefCell::new(parent));
-                    Subscripting::subscripting(
-                        ((first).clone()).bind_lvalue_const(),
-                        __n.as_pointer().bind_lvalue_const(),
-                    )
-                    .as_pointer()
-                }),
-                LvalueRef::bind({
-                    let __n: Value<isize> = Rc::new(RefCell::new(child));
-                    Subscripting::subscripting(
-                        ((first).clone()).bind_lvalue_const(),
-                        __n.as_pointer().bind_lvalue_const(),
-                    )
-                    .as_pointer()
-                }),
-            )
-        }) {
-            return;
-        }
-        swap(
-            ({
-                let __n: Value<isize> = Rc::new(RefCell::new(parent));
-                Subscripting::subscripting(
-                    ((first).clone()).bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            })
-            .bind_lvalue(),
-            ({
-                let __n: Value<isize> = Rc::new(RefCell::new(child));
-                Subscripting::subscripting(
-                    ((first).clone()).bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            })
-            .bind_lvalue(),
-        );
-        child = parent;
-    }
-}
-pub fn sift_down_195(
-    first: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
-    mut parent: i64,
-    mut n: i64,
-    comp: std_greater_std_pair_int__int__,
-) {
-    let first = first.as_pointer();
-    let comp: Value<std_greater_std_pair_int__int__> = Rc::new(RefCell::new(comp));
-    'loop_: while true {
-        let mut child: i64 = (2_i64 * parent) + 1_i64;
-        if child >= n {
-            return;
-        }
-        if ((child + 1_i64) < n)
-            && ({
-                std_greater_std_pair_int__int__::operator_call(
-                    LvalueRef::bind(comp.as_pointer()),
-                    LvalueRef::bind({
-                        let __n: Value<isize> = Rc::new(RefCell::new(child as isize));
-                        Subscripting::subscripting(
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                        .as_pointer()
-                    }),
-                    LvalueRef::bind({
-                        let __n: Value<isize> = Rc::new(RefCell::new((child + 1_i64) as isize));
-                        Subscripting::subscripting(
-                            ((first).clone()).bind_lvalue_const(),
-                            __n.as_pointer().bind_lvalue_const(),
-                        )
-                        .as_pointer()
-                    }),
-                )
-            })
-        {
-            child.prefix_inc();
-        }
+    'loop_: while hole > top {
+        let mut parent: i64 = (hole - 1_i64) / 2_i64;
         if !({
             std_greater_std_pair_int__int__::operator_call(
                 LvalueRef::bind(comp.as_pointer()),
@@ -6623,6 +6533,66 @@ pub fn sift_down_195(
                     )
                     .as_pointer()
                 }),
+                LvalueRef::bind((value).clone()),
+            )
+        }) {
+            break;
+        }
+        match ({
+            let __n: Value<isize> = Rc::new(RefCell::new(parent as isize));
+            Subscripting::subscripting(
+                ((first).clone()).bind_lvalue_const(),
+                __n.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        },)
+        {
+            (__tmp_83,) => MoveAssignable::move_assign(
+                ({
+                    let __n: Value<isize> = Rc::new(RefCell::new(hole as isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                })
+                .bind_lvalue(),
+                ((__tmp_83).clone()).bind_rvalue(),
+            )
+            .as_pointer(),
+        };
+        hole = parent;
+    }
+    MoveAssignable::move_assign(
+        ({
+            let __n: Value<isize> = Rc::new(RefCell::new(hole as isize));
+            Subscripting::subscripting(
+                ((first).clone()).bind_lvalue_const(),
+                __n.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        })
+        .bind_lvalue(),
+        ((value).clone()).bind_rvalue(),
+    )
+    .as_pointer();
+}
+pub fn heap_adjust_196(
+    first: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
+    mut hole: i64,
+    mut n: i64,
+    value: LvalueRef<(Value<i32>, Value<i32>)>,
+    comp: std_greater_std_pair_int__int__,
+) {
+    let first = first.as_pointer();
+    let value = value.as_pointer();
+    let comp: Value<std_greater_std_pair_int__int__> = Rc::new(RefCell::new(comp));
+    let mut top: i64 = hole;
+    let mut child: i64 = (2_i64 * hole) + 2_i64;
+    'loop_: while child < n {
+        if {
+            std_greater_std_pair_int__int__::operator_call(
+                LvalueRef::bind(comp.as_pointer()),
                 LvalueRef::bind({
                     let __n: Value<isize> = Rc::new(RefCell::new(child as isize));
                     Subscripting::subscripting(
@@ -6631,31 +6601,140 @@ pub fn sift_down_195(
                     )
                     .as_pointer()
                 }),
+                LvalueRef::bind({
+                    let __n: Value<isize> = Rc::new(RefCell::new((child - 1_i64) as isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                }),
             )
-        }) {
-            return;
+        } {
+            child.prefix_dec();
         }
-        swap(
-            ({
-                let __n: Value<isize> = Rc::new(RefCell::new(parent as isize));
-                Subscripting::subscripting(
-                    ((first).clone()).bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
+        match ({
+            let __n: Value<isize> = Rc::new(RefCell::new(child as isize));
+            Subscripting::subscripting(
+                ((first).clone()).bind_lvalue_const(),
+                __n.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        },)
+        {
+            (__tmp_84,) => MoveAssignable::move_assign(
+                ({
+                    let __n: Value<isize> = Rc::new(RefCell::new(hole as isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                })
+                .bind_lvalue(),
+                ((__tmp_84).clone()).bind_rvalue(),
+            )
+            .as_pointer(),
+        };
+        hole = child;
+        child = (2_i64 * hole) + 2_i64;
+    }
+    if child == n {
+        match ({
+            let __n: Value<isize> = Rc::new(RefCell::new((child - 1_i64) as isize));
+            Subscripting::subscripting(
+                ((first).clone()).bind_lvalue_const(),
+                __n.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        },)
+        {
+            (__tmp_85,) => MoveAssignable::move_assign(
+                ({
+                    let __n: Value<isize> = Rc::new(RefCell::new(hole as isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                })
+                .bind_lvalue(),
+                ((__tmp_85).clone()).bind_rvalue(),
+            )
+            .as_pointer(),
+        };
+        hole = child - 1_i64;
+    }
+    {
+        temporary!(__tmp_86: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            temporary!(
+                __tmp_86,
+                Constructor::construct(
+                    __tmp_86.as_pointer(),
+                    (((first).clone()).bind_lvalue_const(),)
                 )
-                .as_pointer()
-            })
-            .bind_lvalue(),
-            ({
-                let __n: Value<isize> = Rc::new(RefCell::new(child as isize));
-                Subscripting::subscripting(
-                    ((first).clone()).bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            })
-            .bind_lvalue(),
+            );
+            heap_rise_195(
+                ParameterObject::bind(__tmp_86.as_pointer()),
+                hole,
+                top,
+                LvalueRef::bind((value).clone()),
+                { *comp.borrow() },
+            )
+        }
+    };
+}
+pub fn push_heap_74(
+    first: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
+    last: ParameterObject<RandomAccessIterator<(Value<i32>, Value<i32>)>>,
+    mut comp: std_greater_std_pair_int__int__,
+) {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    let mut n: isize = {
+        let __r: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __r.as_pointer(),
+            ((last).clone()).bind_lvalue_const(),
+            ((first).clone()).bind_lvalue_const(),
         );
-        parent = child;
+        __r.as_pointer().read()
+    };
+    if n > 1_isize {
+        object!(value, (Value<i32>, Value<i32>), |value| {
+            Constructor::construct(
+                value.clone(),
+                (({
+                    let __n: Value<isize> = Rc::new(RefCell::new(n - 1_isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                })
+                .bind_rvalue(),),
+            )
+        });
+        {
+            temporary!(__tmp_87: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                temporary!(
+                    __tmp_87,
+                    Constructor::construct(
+                        __tmp_87.as_pointer(),
+                        (((first).clone()).bind_lvalue_const(),)
+                    )
+                );
+                heap_rise_195(
+                    ParameterObject::bind(__tmp_87.as_pointer()),
+                    (n - 1_isize) as i64,
+                    (n - n) as i64,
+                    LvalueRef::bind(value.as_pointer()),
+                    comp,
+                )
+            }
+        };
     }
 }
 pub fn pop_heap_75(
@@ -6673,42 +6752,60 @@ pub fn pop_heap_75(
             ((first).clone()).bind_lvalue_const(),
         );
         __r.as_pointer().read()
-    } - 1_isize;
-    if n > 0_isize {
-        swap(
-            ({
-                let __n: Value<isize> = Rc::new(RefCell::new(0_isize));
-                Subscripting::subscripting(
-                    ((first).clone()).bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            })
-            .bind_lvalue(),
-            ({
-                let __n: Value<isize> = Rc::new(RefCell::new(n));
-                Subscripting::subscripting(
-                    ((first).clone()).bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            })
-            .bind_lvalue(),
-        );
+    };
+    if n > 1_isize {
+        object!(value, (Value<i32>, Value<i32>), |value| {
+            Constructor::construct(
+                value.clone(),
+                (({
+                    let __n: Value<isize> = Rc::new(RefCell::new(n - 1_isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                })
+                .bind_rvalue(),),
+            )
+        });
+        match ({
+            let __n: Value<isize> = Rc::new(RefCell::new(0_isize));
+            Subscripting::subscripting(
+                ((first).clone()).bind_lvalue_const(),
+                __n.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        },)
         {
-            temporary!(__tmp_83: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (__tmp_88,) => MoveAssignable::move_assign(
+                ({
+                    let __n: Value<isize> = Rc::new(RefCell::new(n - 1_isize));
+                    Subscripting::subscripting(
+                        ((first).clone()).bind_lvalue_const(),
+                        __n.as_pointer().bind_lvalue_const(),
+                    )
+                    .as_pointer()
+                })
+                .bind_lvalue(),
+                ((__tmp_88).clone()).bind_rvalue(),
+            )
+            .as_pointer(),
+        };
+        {
+            temporary!(__tmp_89: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_83,
+                    __tmp_89,
                     Constructor::construct(
-                        __tmp_83.as_pointer(),
+                        __tmp_89.as_pointer(),
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                sift_down_195(
-                    ParameterObject::bind(__tmp_83.as_pointer()),
+                heap_adjust_196(
+                    ParameterObject::bind(__tmp_89.as_pointer()),
                     (n - n) as i64,
-                    n as i64,
+                    (n - 1_isize) as i64,
+                    LvalueRef::bind(value.as_pointer()),
                     comp,
                 )
             }
@@ -6735,23 +6832,23 @@ pub fn iota_187(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn raw_address_196(object: LvalueRef<Num>) -> AnyPtr {
+pub fn raw_address_197(object: LvalueRef<Num>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_197(object: LvalueRef<Var>) -> AnyPtr {
+pub fn raw_address_198(object: LvalueRef<Var>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_198(object: LvalueRef<std_unique_ptr_Add__std_default_delete_Add__>) -> AnyPtr {
+pub fn raw_address_199(object: LvalueRef<std_unique_ptr_Add__std_default_delete_Add__>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_199(object: LvalueRef<std_unique_ptr_Mul__std_default_delete_Mul__>) -> AnyPtr {
+pub fn raw_address_200(object: LvalueRef<std_unique_ptr_Mul__std_default_delete_Mul__>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_200(
+pub fn raw_address_201(
     object: LvalueRef<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >,
 ) -> AnyPtr {
     let object = object.as_pointer();
@@ -6761,7 +6858,7 @@ pub fn construct_at_83(mut location: Ptr<Num>, args: RvalueRef<Num>) -> Ptr<Num>
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_196(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_197(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Num>();
             (__p.clone()).write(*args.upgrade().deref());
             __p
@@ -6773,7 +6870,7 @@ pub fn construct_at_85(mut location: Ptr<Var>, args: RvalueRef<Var>) -> Ptr<Var>
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_197(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_198(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Var>();
             Var::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -6788,7 +6885,7 @@ pub fn construct_at_87(
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_198(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_199(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<std_unique_ptr_Add__std_default_delete_Add__>();
             std_unique_ptr_Add__std_default_delete_Add__::constructor_6(
                 __p.clone(),
@@ -6806,7 +6903,7 @@ pub fn construct_at_89(
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_199(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_200(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<std_unique_ptr_Mul__std_default_delete_Mul__>();
             std_unique_ptr_Mul__std_default_delete_Mul__::constructor_6(
                 __p.clone(),
@@ -6816,52 +6913,52 @@ pub fn construct_at_89(
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn construct_at_201 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_0_ >>, args_2: RvalueRef<Num >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
+}pub fn construct_at_202 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_0_ >>, args_2: RvalueRef<Num >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
     let args_1 = args_1.const_cast();
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = (  { raw_address_200 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
+            let __p = (  { raw_address_201 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
             std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_2(__p.clone(), {  *args_1.upgrade().deref()   }, RvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn construct_at_202 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_1_ >>, args_2: RvalueRef<Var >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
+}pub fn construct_at_203 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_1_ >>, args_2: RvalueRef<Var >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
     let args_1 = args_1.const_cast();
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = (  { raw_address_200 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
+            let __p = (  { raw_address_201 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
             std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_7(__p.clone(), {  *args_1.upgrade().deref()   }, RvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn construct_at_203 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_2_ >>, args_2: RvalueRef<std_unique_ptr_Add__std_default_delete_Add__ >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
+}pub fn construct_at_204 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_2_ >>, args_2: RvalueRef<std_unique_ptr_Add__std_default_delete_Add__ >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
     let args_1 = args_1.const_cast();
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = (  { raw_address_200 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
+            let __p = (  { raw_address_201 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
             std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_5(__p.clone(), {  *args_1.upgrade().deref()   }, RvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn construct_at_204 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_3_ >>, args_2: RvalueRef<std_unique_ptr_Mul__std_default_delete_Mul__ >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
+}pub fn construct_at_205 ( mut location : Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ > , args_1: LvalueRef<Const<std_in_place_index_t_3_ >>, args_2: RvalueRef<std_unique_ptr_Mul__std_default_delete_Mul__ >, ) -> Ptr< std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >{
     let args_1 = args_1.const_cast();
     let args_2 = args_2.as_pointer();
     {
         return {
-            let __p = (  { raw_address_200 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
+            let __p = (  { raw_address_201 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___ >();
             std___cpp2rust_union_false__Num__Var__std_unique_ptr_Add__std_default_delete_Add____std_unique_ptr_Mul__std_default_delete_Mul___::construct_6(__p.clone(), {  *args_1.upgrade().deref()   }, RvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_length_error_205(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_206(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -6899,7 +6996,7 @@ pub fn throwing___throw_out_of_range_71(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_206() {
+pub fn throwing___throw_bad_alloc_207() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -6915,7 +7012,7 @@ pub fn throwing___throw_bad_alloc_206() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_207() {
+pub fn throwing___throw_bad_array_new_length_208() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -6937,12 +7034,12 @@ pub fn throwing___throw_bad_array_new_length_207() {
 pub fn checked_array_size_81(mut n: usize) -> usize {
     if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_207()
+            throwing___throw_bad_array_new_length_208()
         };
     }
     if ((n as u64).wrapping_mul(8usize as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_206()
+            throwing___throw_bad_alloc_207()
         };
     }
     return n;
@@ -6970,13 +7067,13 @@ pub fn throwing_vector_at_182(
     let self_ = self_.as_pointer();
     if { n } >= { (*self_.upgrade().deref()).size() } {
         {
-            temporary!(__tmp_85: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_86: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_84: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_91: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_92: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_90: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 throwing___throw_out_of_range_71(
                     temporary!(
-                        __tmp_84 = Rc::new(RefCell::new({
+                        __tmp_90 = Rc::new(RefCell::new({
                             let mut __tmp2 = {
                                 let mut __s = {
                                     let mut __tmp2 = {
@@ -6986,7 +7083,7 @@ pub fn throwing_vector_at_182(
                                         .to_c_bytes();
                                         __s.extend_from_slice(
                                             &(*temporary!(
-                                                __tmp_85 = Rc::new(RefCell::new(
+                                                __tmp_91 = Rc::new(RefCell::new(
                                                     u64::format_into(
                                                         n as u64,
                                                         &mut std::fmt::NumBuffer::new()
@@ -7012,7 +7109,7 @@ pub fn throwing_vector_at_182(
                                 };
                                 __s.append_chars(
                                     (*temporary!(
-                                        __tmp_86 = Rc::new(RefCell::new(
+                                        __tmp_92 = Rc::new(RefCell::new(
                                             u64::format_into(
                                                 { ((*self_.upgrade().deref()).size()) as u64 },
                                                 &mut std::fmt::NumBuffer::new()
@@ -7051,7 +7148,7 @@ pub fn throwing_vector_construct_181(
     let allocator = allocator.const_cast();
     if n > ((9223372036854775807_usize as u64).wrapping_div(24usize as u64) as usize) {
         {
-            throwing___throw_length_error_205(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_206(Ptr::<i8>::from_string_literal(
                 b"cannot create std::vector larger than max_size()",
             ))
         };
@@ -7069,7 +7166,7 @@ pub fn throwing_vector_construct_186(
         as usize)
     {
         {
-            throwing___throw_length_error_205(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_206(Ptr::<i8>::from_string_literal(
                 b"cannot create std::vector larger than max_size()",
             ))
         };
@@ -7089,7 +7186,7 @@ pub fn throwing_vector_construct_183(
         as usize)
     {
         {
-            throwing___throw_length_error_205(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_206(Ptr::<i8>::from_string_literal(
                 b"cannot create std::vector larger than max_size()",
             ))
         };

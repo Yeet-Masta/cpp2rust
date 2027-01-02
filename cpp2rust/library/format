@@ -4,7 +4,7 @@
 
 // [format]. The output is written to a string first, and the format string is
 // only checked when it is used, as the compiler has checked it already. A
-// locale is accepted, but not used.
+// locale is accepted, and used if the streams are translated too.
 #ifndef _GLIBCXX_FORMAT
 #define _GLIBCXX_FORMAT 1
 
@@ -490,6 +490,37 @@ Out __write_padded(basic_string_view<CharT> text, size_t text_width,
   return out;
 }
 
+#ifdef __CPP2RUST_LOCALE_FACETS
+// Separates the groups of digits of a number, after its prefix.
+template <class CharT>
+basic_string<CharT> __localize(const basic_string<CharT> &number, size_t prefix,
+                               const locale &loc) {
+  const numpunct<CharT> &punct = use_facet<numpunct<CharT>>(loc);
+  size_t end = prefix;
+  while (end < number.size() && number[end] != static_cast<CharT>('.') &&
+         number[end] != static_cast<CharT>('+') &&
+         number[end] != static_cast<CharT>('-')) {
+    ++end;
+  }
+  const bool has_sign =
+      end < number.size() && number[end] != static_cast<CharT>('.');
+  if (has_sign) {
+    // After the letter of an exponent.
+    --end;
+  }
+  basic_string<CharT> text = number.substr(0, prefix);
+  text += __cpp2rust_group(number.substr(prefix, end - prefix),
+                           punct.thousands_sep(),
+                           __cpp2rust_grouping(punct.grouping().c_str()));
+  if (end < number.size() && !has_sign) {
+    text.push_back(punct.decimal_point());
+    ++end;
+  }
+  text.append(number, end);
+  return text;
+}
+#endif
+
 // Writes a number of ASCII characters. The first ones are written before the
 // zeros that pad it.
 template <class Out, class CharT>
@@ -497,6 +528,11 @@ Out __write_number(string_view number, size_t prefix, bool pads_with_zeros,
                    basic_format_context<Out, CharT> &context,
                    const __spec &spec) {
   basic_string<CharT> text(number.begin(), number.end());
+#ifdef __CPP2RUST_LOCALE_FACETS
+  if (spec.localized && pads_with_zeros) {
+    text = __format::__localize(text, prefix, context.locale());
+  }
+#endif
   if (!spec.align && spec.zero && pads_with_zeros) {
     size_t width = spec._M_get_width(context);
     if (width > text.size()) {
@@ -898,6 +934,14 @@ struct formatter<bool, CharT>
     if (this->_M_spec.type != 's' && this->_M_spec.type != 0) {
       return this->_M_format_value(static_cast<unsigned>(value), context);
     }
+#ifdef __CPP2RUST_LOCALE_FACETS
+    if (this->_M_spec.localized) {
+      const locale loc = context.locale();
+      const numpunct<CharT> &punct = use_facet<numpunct<CharT>>(loc);
+      basic_string<CharT> text = value ? punct.truename() : punct.falsename();
+      return this->_M_format_text(basic_string_view<CharT>(text), context);
+    }
+#endif
     string_view name = value ? "true" : "false";
     basic_string<CharT> text(name.begin(), name.end());
     return this->_M_format_text(basic_string_view<CharT>(text), context);
@@ -1298,27 +1342,48 @@ private:
   size_t _M_size = 0;
 };
 
+namespace __format {
+#ifdef __CPP2RUST_LOCALE_FACETS
+typedef const locale *__locale_pointer;
+inline __locale_pointer __get_locale_pointer(const locale &loc) { return &loc; }
+#else
+// A null pointer, as std::locale isn't translated.
+typedef const char *__locale_pointer;
+inline __locale_pointer __get_locale_pointer(const locale &) { return nullptr; }
+#endif
+} // namespace __format
+
 template <class Out, class CharT> class basic_format_context {
 public:
   using iterator = Out;
   using char_type = CharT;
   template <class T> using formatter_type = formatter<T, CharT>;
 
-  basic_format_context(basic_format_args<basic_format_context> args, Out out)
-      : _M_args(args), _M_out(std::move(out)) {}
+  basic_format_context(basic_format_args<basic_format_context> args, Out out,
+                       __format::__locale_pointer loc = nullptr)
+      : _M_args(args), _M_out(std::move(out)), _M_locale(loc) {}
   basic_format_context(const basic_format_context &) = delete;
   void operator=(const basic_format_context &) = delete;
 
   basic_format_arg<basic_format_context> arg(size_t id) const noexcept {
     return _M_args.get(id);
   }
-  std::locale locale() { return std::locale(); }
+  // The global one if there was none.
+  std::locale locale() {
+#ifdef __CPP2RUST_LOCALE_FACETS
+    if (_M_locale != nullptr) {
+      return *_M_locale;
+    }
+#endif
+    return std::locale();
+  }
   iterator out() { return std::move(_M_out); }
   void advance_to(iterator it) { _M_out = std::move(it); }
 
 private:
   basic_format_args<basic_format_context> _M_args;
   Out _M_out;
+  __format::__locale_pointer _M_locale;
 };
 
 template <class Context = format_context, class... Args>
@@ -1352,9 +1417,10 @@ private:
 
 template <class CharT, class Context>
 void __format_to(basic_string<CharT> &out, basic_string_view<CharT> format,
-                 basic_format_args<Context> args) {
+                 basic_format_args<Context> args,
+                 __locale_pointer loc = nullptr) {
   basic_format_parse_context<CharT> parse(format);
-  Context context(args, std::back_inserter(out));
+  Context context(args, std::back_inserter(out), loc);
   while (parse.begin() != parse.end()) {
     auto it = parse.begin();
     CharT c = *it;
@@ -1448,12 +1514,16 @@ wstring vformat(wstring_view format, wformat_args args) {
   __format::__format_to(out, format, args);
   return out;
 }
-inline string vformat(const locale &, string_view format, format_args args) {
-  return std::vformat(format, args);
+inline string vformat(const locale &loc, string_view format, format_args args) {
+  string out;
+  __format::__format_to(out, format, args, __format::__get_locale_pointer(loc));
+  return out;
 }
 template <class = void>
-wstring vformat(const locale &, wstring_view format, wformat_args args) {
-  return std::vformat(format, args);
+wstring vformat(const locale &loc, wstring_view format, wformat_args args) {
+  wstring out;
+  __format::__format_to(out, format, args, __format::__get_locale_pointer(loc));
+  return out;
 }
 
 template <class... Args>
@@ -1465,12 +1535,14 @@ wstring format(wformat_string<Args...> format, Args &&...args) {
   return std::vformat(format.get(), std::make_wformat_args(args...));
 }
 template <class... Args>
-string format(const locale &, format_string<Args...> format, Args &&...args) {
-  return std::vformat(format.get(), std::make_format_args(args...));
+string format(const locale &loc, format_string<Args...> format,
+              Args &&...args) {
+  return std::vformat(loc, format.get(), std::make_format_args(args...));
 }
 template <class... Args>
-wstring format(const locale &, wformat_string<Args...> format, Args &&...args) {
-  return std::vformat(format.get(), std::make_wformat_args(args...));
+wstring format(const locale &loc, wformat_string<Args...> format,
+               Args &&...args) {
+  return std::vformat(loc, format.get(), std::make_wformat_args(args...));
 }
 
 template <class Out>
@@ -1485,14 +1557,15 @@ Out vformat_to(Out out, wstring_view format, wformat_args args) {
 }
 template <class Out>
   requires output_iterator<Out, const char &>
-Out vformat_to(Out out, const locale &, string_view format, format_args args) {
-  return __format::__copy(std::vformat(format, args), std::move(out));
+Out vformat_to(Out out, const locale &loc, string_view format,
+               format_args args) {
+  return __format::__copy(std::vformat(loc, format, args), std::move(out));
 }
 template <class Out>
   requires output_iterator<Out, const wchar_t &>
-Out vformat_to(Out out, const locale &, wstring_view format,
+Out vformat_to(Out out, const locale &loc, wstring_view format,
                wformat_args args) {
-  return __format::__copy(std::vformat(format, args), std::move(out));
+  return __format::__copy(std::vformat(loc, format, args), std::move(out));
 }
 
 template <class Out, class... Args>
@@ -1509,16 +1582,16 @@ Out format_to(Out out, wformat_string<Args...> format, Args &&...args) {
 }
 template <class Out, class... Args>
   requires output_iterator<Out, const char &>
-Out format_to(Out out, const locale &, format_string<Args...> format,
+Out format_to(Out out, const locale &loc, format_string<Args...> format,
               Args &&...args) {
-  return std::vformat_to(std::move(out), format.get(),
+  return std::vformat_to(std::move(out), loc, format.get(),
                          std::make_format_args(args...));
 }
 template <class Out, class... Args>
   requires output_iterator<Out, const wchar_t &>
-Out format_to(Out out, const locale &, wformat_string<Args...> format,
+Out format_to(Out out, const locale &loc, wformat_string<Args...> format,
               Args &&...args) {
-  return std::vformat_to(std::move(out), format.get(),
+  return std::vformat_to(std::move(out), loc, format.get(),
                          std::make_wformat_args(args...));
 }
 
@@ -1560,10 +1633,20 @@ format_to_n_result<Out> format_to_n(Out out, iter_difference_t<Out> n,
 template <class Out, class... Args>
   requires output_iterator<Out, const char &>
 format_to_n_result<Out>
-format_to_n(Out out, iter_difference_t<Out> n, const locale &,
+format_to_n(Out out, iter_difference_t<Out> n, const locale &loc,
             format_string<Args...> format, Args &&...args) {
   return __format::__copy_n(
-      std::vformat(format.get(), std::make_format_args(args...)),
+      std::vformat(loc, format.get(), std::make_format_args(args...)),
+      std::move(out), n);
+}
+
+template <class Out, class... Args>
+  requires output_iterator<Out, const wchar_t &>
+format_to_n_result<Out>
+format_to_n(Out out, iter_difference_t<Out> n, const locale &loc,
+            wformat_string<Args...> format, Args &&...args) {
+  return __format::__copy_n(
+      std::vformat(loc, format.get(), std::make_wformat_args(args...)),
       std::move(out), n);
 }
 
@@ -1576,9 +1659,15 @@ size_t formatted_size(wformat_string<Args...> format, Args &&...args) {
   return std::vformat(format.get(), std::make_wformat_args(args...)).size();
 }
 template <class... Args>
-size_t formatted_size(const locale &, format_string<Args...> format,
+size_t formatted_size(const locale &loc, format_string<Args...> format,
                       Args &&...args) {
-  return std::vformat(format.get(), std::make_format_args(args...)).size();
+  return std::vformat(loc, format.get(), std::make_format_args(args...)).size();
+}
+template <class... Args>
+size_t formatted_size(const locale &loc, wformat_string<Args...> format,
+                      Args &&...args) {
+  return std::vformat(loc, format.get(), std::make_wformat_args(args...))
+      .size();
 }
 } // namespace std
 #endif

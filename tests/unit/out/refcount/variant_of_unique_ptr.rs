@@ -119,7 +119,7 @@ impl Default for std___unique_ptr_data_M_ptr__std_default_delete_M___true_ {
     }
 }
 impl std_unique_ptr_M__std_default_delete_M__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_M_ptr__std_default_delete_M___true_>::default());
     }
@@ -230,7 +230,7 @@ thread_local!(
     pub static variant_npos_5: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_2_1(field_ptr!(this, __base), in_place_index_0 .with(|rc| *rc.borrow()) ) ;
     }
 }
@@ -910,9 +910,7 @@ impl M {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_variant_N__std_unique_ptr_M__std_default_delete_M___::constructor_1_1(field_ptr!(
-            this, l
-        ));
+        std_variant_N__std_unique_ptr_M__std_default_delete_M___::construct_1(field_ptr!(this, l));
     }
 }
 pub fn main() {

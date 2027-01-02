@@ -360,7 +360,7 @@ impl std___unique_ptr_data_MinHeap_ptr__std_default_delete_MinHeap___true_ {
     }
 }
 impl std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_).write(<std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ >::default() );
     }
 }
@@ -437,7 +437,7 @@ impl MoveAssignable
     }
 }
 impl std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_).write(<std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ >::default() );
     }
 }
@@ -861,9 +861,9 @@ i =   (     ( i ) - ( 1 )     ) / ( 2 )   ;
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).size).write(0_i32);
         (&raw mut (*this).capacity).write(0_i32);
-        std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::constructor_1_1(&raw mut (*this).arr) ;
+        std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::construct_1(&raw mut (*this).arr) ;
         (&raw mut (*this).next).write(0_i32);
-        std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::constructor_1_1(
+        std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::construct_1(
             &raw mut (*this).alloc,
         );
     }

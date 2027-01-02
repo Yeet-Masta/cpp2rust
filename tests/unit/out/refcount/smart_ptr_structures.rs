@@ -1149,7 +1149,7 @@ impl Destructible for std_unique_ptr_W_I__std_default_delete_W_I__ {
     }
 }
 impl std_unique_ptr_T__std_default_delete_T__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_T_ptr__std_default_delete_T___true_>::default());
     }
@@ -1231,7 +1231,7 @@ impl MoveAssignable for std_unique_ptr_T__std_default_delete_T__ {
     }
 }
 impl std_unique_ptr_L__std_default_delete_L__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_L_ptr__std_default_delete_L___true_>::default());
     }
@@ -2524,8 +2524,8 @@ pub struct T {
 impl T {
     pub fn constructor_1(this: Ptr<Self>, mut k: i32) {
         field!(this, k).write(k);
-        std_unique_ptr_T__std_default_delete_T__::constructor_1_1(field_ptr!(this, l));
-        std_unique_ptr_T__std_default_delete_T__::constructor_1_1(field_ptr!(this, r));
+        std_unique_ptr_T__std_default_delete_T__::construct_1(field_ptr!(this, l));
+        std_unique_ptr_T__std_default_delete_T__::construct_1(field_ptr!(this, r));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<T>) {
         let _a0 = _a0.as_pointer();
@@ -2916,7 +2916,7 @@ impl L {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(0_i32);
-        std_unique_ptr_L__std_default_delete_L__::constructor_1_1(field_ptr!(this, next));
+        std_unique_ptr_L__std_default_delete_L__::construct_1(field_ptr!(this, next));
     }
 }
 #[derive(TypeTraits)]
@@ -2977,10 +2977,7 @@ fn main_0() -> i32 {
     }
     printf!(b"\n");
     {
-        object!(
-            t,
-            std_unique_ptr_T__std_default_delete_T__::constructor_1_1()
-        );
+        object!(t, std_unique_ptr_T__std_default_delete_T__::construct_1());
         {
             temporary!(__tmp_13: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));
             temporary!(__tmp_12: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -3076,10 +3073,7 @@ fn main_0() -> i32 {
     }
     printf!(b"\n");
     {
-        object!(
-            h,
-            std_unique_ptr_L__std_default_delete_L__::constructor_1_1()
-        );
+        object!(h, std_unique_ptr_L__std_default_delete_L__::construct_1());
         {
             let mut i: i32 = 0;
             'loop_: while i < 3 {

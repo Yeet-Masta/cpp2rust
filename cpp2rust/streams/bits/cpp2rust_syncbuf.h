@@ -14,6 +14,9 @@ namespace std {
 template <class CharT, class Traits>
 class __cpp2rust_syncbuf_base : public basic_streambuf<CharT, Traits> {
 public:
+  __cpp2rust_syncbuf_base(const __cpp2rust_syncbuf_base &) = delete;
+  __cpp2rust_syncbuf_base &operator=(const __cpp2rust_syncbuf_base &) = delete;
+
   virtual bool emit() = 0;
   void set_emit_on_sync(bool emits) noexcept { emits_on_sync_ = emits; }
 

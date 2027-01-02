@@ -105,6 +105,9 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+thread_local!(
+    pub static disable_sized_range_4: Value<bool> = Rc::new(RefCell::new(false));
+);
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -134,4 +137,5 @@ impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
 pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
+    let _ = disable_sized_range_4.with(|_| ());
 }

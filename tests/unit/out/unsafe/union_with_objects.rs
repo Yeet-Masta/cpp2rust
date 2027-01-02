@@ -73,9 +73,7 @@ impl P {
         (&raw mut (*this).n).write((*n).clone());
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"P".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"P".as_ptr()) as *const libc::c_char);
             };
             {
                 (*libcc2rs::cout_unsafe()).put(x);
@@ -92,9 +90,7 @@ impl Destructible for P {
         let this = this.as_ptr() as *mut P;
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"~P".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"~P".as_ptr()) as *const libc::c_char);
             };
             {
                 (*libcc2rs::cout_unsafe()).put((*this).x);

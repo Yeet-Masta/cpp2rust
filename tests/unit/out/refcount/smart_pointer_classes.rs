@@ -341,7 +341,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_
     base_: std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_,
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false__ { type DifferenceType = isize ; type ValueType = (Value<std_shared_ptr_int_>, Value<i32>) ; type Pointer = Ptr< (Value<std_shared_ptr_int_>, Value<i32>) > ; type Reference = LvalueRef<(Value<std_shared_ptr_int_>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false__ { type DifferenceType = i64 ; type ValueType = (Value<std_shared_ptr_int_>, Value<i32>) ; type Pointer = Ptr< (Value<std_shared_ptr_int_>, Value<i32>) > ; type Reference = LvalueRef<(Value<std_shared_ptr_int_>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -354,7 +354,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_
     base_: std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true_,
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true__ { type DifferenceType = isize ; type ValueType = (Value<std_shared_ptr_int_>, Value<i32>) ; type Pointer = Ptr< (Value<std_shared_ptr_int_>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<std_shared_ptr_int_>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___true__ { type DifferenceType = i64 ; type ValueType = (Value<std_shared_ptr_int_>, Value<i32>) ; type Pointer = Ptr< (Value<std_shared_ptr_int_>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<std_shared_ptr_int_>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 thread_local!(
     pub static in_place_index_0: Value<std_in_place_index_t_0_> =
         Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
@@ -1711,11 +1711,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1736,7 +1732,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -1757,6 +1753,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -1864,7 +1864,7 @@ impl std_length_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1879,7 +1879,7 @@ impl std_length_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2358,7 +2358,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_Tree__std_default_delete_Tree__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_Tree_ptr__std_default_delete_Tree___true_>::default());
     }
@@ -2769,7 +2769,7 @@ impl Destructible for std_unique_ptr_const_intarrarr__std_default_delete_const_i
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -6150,14 +6150,14 @@ pub struct Tree_ {
 impl Tree_ {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(0_i32);
-        std_unique_ptr_Tree__std_default_delete_Tree__::constructor_1_1(field_ptr!(this, l));
+        std_unique_ptr_Tree__std_default_delete_Tree__::construct_1(field_ptr!(this, l));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, l)));
             }
         });
-        std_unique_ptr_Tree__std_default_delete_Tree__::constructor_1_1(field_ptr!(this, r));
+        std_unique_ptr_Tree__std_default_delete_Tree__::construct_1(field_ptr!(this, r));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -6746,7 +6746,7 @@ _elements.constructed(); } ).decay()  , 3) )))) , 0_usize , LvalueRef::bind(temp
     .write(6);
     object!(
         q,
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1()
+        std_unique_ptr_int__std_default_delete_int__::construct_1()
     );
     {
         std_unique_ptr_int__std_default_delete_int__::swap(

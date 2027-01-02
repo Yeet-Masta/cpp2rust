@@ -17,7 +17,7 @@ thread_local!(
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -25,7 +25,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -638,9 +638,12 @@ impl std_map_std_basic_string_char__std_char_traits_char___std_allocator_char___
 } pub  fn constructor_11(this: Ptr<Self>, __a0: ParameterObject<CxxInitializerList<(Value<Vec<i8>>, Value<i32>)> >, ) { let __a0 = __a0.as_pointer(); std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::constructor_7(field_ptr!(this, __base), ParameterObject::bind(__a0) ) ;
 } }
 thread_local!(
-    pub static enable_borrowed_range_17: Value<bool> = Rc::new(RefCell::new(true));
+    pub static disable_sized_range_17: Value<bool> = Rc::new(RefCell::new(false));
 );
-pub fn first_18(mut ts_0: i32, mut ts_1: f64, mut ts_2: i8) -> i32 {
+thread_local!(
+    pub static enable_borrowed_range_18: Value<bool> = Rc::new(RefCell::new(true));
+);
+pub fn first_19(mut ts_0: i32, mut ts_1: f64, mut ts_2: i8) -> i32 {
     return ts_0;
 }
 #[derive(TypeTraits)]
@@ -656,10 +659,10 @@ pub struct triple {
     #[offset(8)]
     pub c: i32,
 }
-pub fn sum_all_19(mut t: triple) -> i32 {
-    let __decomp_20: Value<triple> = Rc::new(RefCell::new(t));
-    return { (*__decomp_20.borrow()).a }
-        + ({ (*__decomp_20.borrow()).b } + { (*__decomp_20.borrow()).c });
+pub fn sum_all_20(mut t: triple) -> i32 {
+    let __decomp_21: Value<triple> = Rc::new(RefCell::new(t));
+    return { (*__decomp_21.borrow()).a }
+        + ({ (*__decomp_21.borrow()).b } + { (*__decomp_21.borrow()).c });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -672,10 +675,10 @@ pub struct point {
     #[offset(4)]
     pub y: i32,
 }
-pub fn cube_21(mut n: i32) -> i32 {
+pub fn cube_22(mut n: i32) -> i32 {
     return (n * n) * n;
 }
-pub fn checked_22(mut n: i32) -> i32 {
+pub fn checked_23(mut n: i32) -> i32 {
     const _: () = assert!(::std::mem::size_of::<i32>() == 4_usize, "sizeof(n) == 4");;
     return n;
 }
@@ -704,25 +707,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    printf!(b"%d %g\n", { first_18(3, 2.5_f64, 'x' as i8,) }, 1.5_f64);
-    printf!(b"%d\n", { sum_all_19(triple { a: 1, b: 2, c: 3 },) });
-    let __decomp_23: Value<point> = Rc::new(RefCell::new(point { x: 4, y: 5 }));
-    let __decomp_24: Value<point> = Rc::new(RefCell::new(point { x: 6, y: 7 }));
-    printf!(b"%d %d\n", { (*__decomp_23.borrow()).x }, {
-        (*__decomp_24.borrow()).y
+    printf!(b"%d %g\n", { first_19(3, 2.5_f64, 'x' as i8,) }, 1.5_f64);
+    printf!(b"%d\n", { sum_all_20(triple { a: 1, b: 2, c: 3 },) });
+    let __decomp_24: Value<point> = Rc::new(RefCell::new(point { x: 4, y: 5 }));
+    let __decomp_25: Value<point> = Rc::new(RefCell::new(point { x: 6, y: 7 }));
+    printf!(b"%d %d\n", { (*__decomp_24.borrow()).x }, {
+        (*__decomp_25.borrow()).y
     });
     {
-        let __decomp_25: Value<(Value<bool>, Value<i32>)> = Rc::new(RefCell::new((
+        let __decomp_26: Value<(Value<bool>, Value<i32>)> = Rc::new(RefCell::new((
             Rc::new(RefCell::new(true)),
             Rc::new(RefCell::new(9)),
         )));
-        let ok: Ptr<bool> = { (*__decomp_25.borrow()).get_value::<0>().as_pointer() };
-        let value: Ptr<i32> = { (*__decomp_25.borrow()).get_value::<1>().as_pointer() };
+        let ok: Ptr<bool> = { (*__decomp_26.borrow()).get_value::<0>().as_pointer() };
+        let value: Ptr<i32> = { (*__decomp_26.borrow()).get_value::<1>().as_pointer() };
         if ok.read() {
             printf!(b"%d\n", value.read());
         }
     }
-    printf!(b"%d %d\n", { cube_21(3,) }, { checked_22(8,) });
+    printf!(b"%d %d\n", { cube_22(3,) }, { checked_23(8,) });
     {
         temporary!(__tmp_4: Value<any_kind > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%d\n", {
@@ -736,16 +739,16 @@ fn main_0() -> i32 {
             )
         })
     };
-    let __decomp_26: Value<point> = Rc::new(RefCell::new(point { x: 10, y: 20 }));
-    printf!(b"%d %d\n", { (*__decomp_26.borrow()).x }, {
-        (*__decomp_26.borrow()).y
+    let __decomp_27: Value<point> = Rc::new(RefCell::new(point { x: 10, y: 20 }));
+    printf!(b"%d %d\n", { (*__decomp_27.borrow()).x }, {
+        (*__decomp_27.borrow()).y
     });
     printf!(
         b"%zu %c\n",
         ::std::mem::size_of::<[u8; 4]>(),
         ({
             let __idx0 = (0) as usize;
-            data_27.with(|rc| rc.borrow()[__idx0])
+            data_28.with(|rc| rc.borrow()[__idx0])
         }) as i32
     );
     {
@@ -806,7 +809,7 @@ fn main_0() -> i32 {
     0
 }
 thread_local!(
-    static data_27: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::from([
+    static data_28: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::from([
         47 as u8, 47 as u8, 32 as u8, 67 as u8,
     ])));
 );
@@ -835,5 +838,6 @@ impl Constructor<(RvalueRef<Self >,)> for std___cpp2rust_tree_iterator_std_pair_
 pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
-    let _ = enable_borrowed_range_17.with(|_| ());
+    let _ = disable_sized_range_17.with(|_| ());
+    let _ = enable_borrowed_range_18.with(|_| ());
 }

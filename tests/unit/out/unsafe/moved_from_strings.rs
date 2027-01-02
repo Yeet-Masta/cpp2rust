@@ -1011,9 +1011,7 @@ unsafe fn main_0() -> i32 {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"|".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"|".as_ptr()) as *const libc::c_char);
             }
         };
         {
@@ -1118,9 +1116,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_9,) => {
-                (*__tmp_9).put_str(
-                    ::std::ffi::CStr::from_ptr(((f).as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*__tmp_9).put_c_str(((f).as_ptr()) as *const libc::c_char);
             }
         };
         {

@@ -119,8 +119,7 @@ fn main_0() -> i32 {
     )));
     let _dtor_t = DestroyGuard::new(&t);
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"tt")).to_c_u8_bytes();
-        (*t.borrow_mut()).put_str(&__bytes);
+        (*t.borrow_mut()).put_c_string(&(Ptr::<i8>::from_string_literal(b"tt")));
     };
     ::std::mem::swap(&mut (*s.borrow_mut()), &mut (*t.borrow_mut()));
     {
@@ -147,8 +146,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"new")).to_c_u8_bytes();
-        (*s.borrow_mut()).put_str(&__bytes);
+        (*s.borrow_mut()).put_c_string(&(Ptr::<i8>::from_string_literal(b"new")));
     };
     {
         {
@@ -163,8 +161,7 @@ fn main_0() -> i32 {
     object!(b, Log::constructor_1());
     {
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_u8_bytes();
-            ((*a.borrow_mut()).os).put_str(&__bytes);
+            ((*a.borrow_mut()).os).put_c_string(&(Ptr::<i8>::from_string_literal(b"abc")));
         };
         {
             ((*a.borrow_mut()).os).put(1);
@@ -173,8 +170,7 @@ fn main_0() -> i32 {
     (*a.borrow_mut()).n = 3;
     assign!(b = RvalueRef(a));
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-        ((*b.borrow_mut()).os).put_str(&__bytes);
+        ((*b.borrow_mut()).os).put_c_string(&(Ptr::<i8>::from_string_literal(b"+")));
     };
     {
         {

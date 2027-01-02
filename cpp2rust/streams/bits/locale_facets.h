@@ -594,6 +594,9 @@ template <class C> struct __cpp2rust_facet_by_name<numpunct<C>> {
 __CPP2RUST_FACET(numeric, numpunct<char>)
 __CPP2RUST_FACET(numeric, numpunct<wchar_t>)
 
+// Of <format>, which can use the facets of a locale.
+#define __CPP2RUST_LOCALE_FACETS 1
+
 // Whether numbers have separators at all.
 inline bool __cpp2rust_has_groups(const string &grouping) {
   return !grouping.empty() && grouping[0] > 0 && grouping[0] != CHAR_MAX;

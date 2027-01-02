@@ -97,9 +97,7 @@ impl Destructible for Shape {
         let this = this.as_ptr() as *mut Shape;
         (&raw mut (*this).__vptr).write(VPtr::new(&Shape::__VTABLE_0));
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"~S ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"~S ".as_ptr()) as *const libc::c_char);
         };
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -321,10 +319,7 @@ impl Destructible for Named {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"~N".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"~N".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*this).n));

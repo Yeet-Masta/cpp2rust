@@ -693,11 +693,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -718,7 +714,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -739,6 +735,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_runtime_error {
@@ -1387,13 +1387,27 @@ impl std___cpp2rust_system_category {
         mut code: i32,
     ) -> std_error_condition {
         let this = this.const_cast();
+        let mut known: bool =
+            (code >= 0) && (code <= libc::EHWPOISON) && (code != 41) && (code != 58);
+        if known {
+            return {
+                let __v: Value<std_error_condition> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_error_condition::constructor_2(
+                    __v.as_pointer(),
+                    code,
+                    LvalueRef::bind(({ generic_category_15() }).const_cast()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
+        }
         return {
             let __v: Value<std_error_condition> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_error_condition::constructor_2(
                 __v.as_pointer(),
                 code,
-                LvalueRef::bind(({ generic_category_15() }).const_cast()),
+                LvalueRef::bind(field_ptr!(this, __base)),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -1668,7 +1682,7 @@ impl std_system_error {
     }
     pub fn constructor_8(this: Ptr<Self>, _a0: LvalueRef<Const<std_system_error>>) {
         let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
+        std_runtime_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1684,7 +1698,7 @@ impl std_system_error {
     }
     pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
         let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -3628,7 +3642,7 @@ impl MoveAssignable for std_variant_int__T_ {
     }
 }
 impl std_variant_int__Bad_ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_true__int__Bad_::constructor_2_1(
             field_ptr!(this, __base),
             in_place_index_1.with(|rc| *rc.borrow()),
@@ -3902,7 +3916,7 @@ impl std_variant_int__Bad_ {
     }
 }
 impl std_variant_int__std_basic_string_char__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_false__int__std_basic_string_char__::constructor_2_1(
             field_ptr!(this, __base),
             in_place_index_1.with(|rc| *rc.borrow()),
@@ -4763,7 +4777,7 @@ impl std_variant_std_vector_int__std_allocator_int____int_ {
     }
 }
 impl std_variant_std_monostate__std_mutex_ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_false__std_monostate__std_mutex_::constructor_2_1(
             field_ptr!(this, __base),
             in_place_index_1.with(|rc| *rc.borrow()),
@@ -7049,8 +7063,7 @@ pub fn show_235(mut w: Ptr<i8>) {
         {
             {
                 {
-                    let __bytes = (w).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(w)));
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
@@ -7188,7 +7201,7 @@ fn main_0() -> i32 {
         };
     }
     ({ show_235(Ptr::<i8>::from_string_literal(b"end")) });
-    object!(v, std_variant_int__Bad_::constructor_1_1());
+    object!(v, std_variant_int__Bad_());
     match ::libcc2rs::catch::<()>(&["i"], || {
         {
             temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -7275,8 +7288,9 @@ fn main_0() -> i32 {
                 __caught.get::<Ptr<std_bad_variant_access>>("St18bad_variant_access")
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"bad\n")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"bad\n")))
+                    });
                 };
             } else {
                 unreachable!()
@@ -7476,7 +7490,7 @@ fn main_0() -> i32 {
         {
             temporary!(
                 __tmp_46,
-                std_variant_int__std_basic_string_char__::constructor_1_1(__tmp_46.as_pointer())
+                std_variant_int__std_basic_string_char__::construct_1(__tmp_46.as_pointer())
             );
             assign!(q = RvalueRef(__tmp_46))
         }
@@ -7562,7 +7576,7 @@ _elements.constructed(); } ).decay()  , 5) )))) , 0_usize , LvalueRef::bind(temp
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    object!(m, std_variant_std_monostate__std_mutex_::constructor_1_1());
+    object!(m, std_variant_std_monostate__std_mutex_::construct_1());
     {
         std_variant_std_monostate__std_mutex_::emplace_14_class_std_mutex_0(LvalueRef::bind(
             m.as_pointer(),

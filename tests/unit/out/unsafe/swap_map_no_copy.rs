@@ -953,7 +953,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -1350,7 +1350,7 @@ impl Owner {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(&raw mut (*this).p);
+        std_unique_ptr_int__std_default_delete_int__::construct_1(&raw mut (*this).p);
     }
 }
 pub fn main() {

@@ -2203,11 +2203,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -2225,7 +2221,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -2242,6 +2238,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -2341,7 +2341,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.as_ptr() as *const std_length_error;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2352,7 +2352,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_ptr() as *mut std_length_error;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -5675,10 +5675,8 @@ __v } , RvalueRef ::bind ( & mut un ) , ) )).bind_rvalue()).as_ptr() ;
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"thrown ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c"thrown ".as_ptr()) as *const libc::c_char);
                 };
             } else {
                 unreachable!()
@@ -5804,12 +5802,8 @@ __v } , RvalueRef ::bind ( & mut un ) , ) )).bind_rvalue()).as_ptr() ;
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_length_error>("St12length_error") {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr(
-                            (c"length_error\n".as_ptr()) as *const libc::c_char,
-                        )
-                        .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c"length_error\n".as_ptr()) as *const libc::c_char);
                 };
             } else {
                 unreachable!()

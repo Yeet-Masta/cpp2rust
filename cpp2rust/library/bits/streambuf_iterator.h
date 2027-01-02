@@ -109,7 +109,7 @@ public:
   typedef basic_ostream<CharT, Traits> ostream_type;
 
 #if __cplusplus >= 202002L
-  ostreambuf_iterator() noexcept : buffer_(nullptr), failed_(false) {}
+  ostreambuf_iterator() noexcept : buffer_(nullptr), failed_(true) {}
 #endif
   ostreambuf_iterator(ostream_type &stream) noexcept
       : buffer_(stream.rdbuf()), failed_(buffer_ == nullptr) {}

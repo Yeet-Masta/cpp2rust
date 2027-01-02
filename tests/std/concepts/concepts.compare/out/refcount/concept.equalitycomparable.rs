@@ -11,7 +11,10 @@ thread_local!(
         Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
 thread_local!(
-    pub static not_equal_calls_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
+);
+thread_local!(
+    pub static not_equal_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -37,11 +40,11 @@ impl p1_3_not_equal_Meters {
     ) -> bool {
         let this = this.const_cast();
         let other = other.const_cast();
-        (*not_equal_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
+        (*not_equal_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
         return { field!(this, value).read() } != { field!(other, value).read() };
     }
 }
-pub fn test_2() {
+pub fn test_3() {
     let three: Value<p1_3_not_equal_Meters> =
         Rc::new(RefCell::new(p1_3_not_equal_Meters { value: 3 }));
     let also_three: Value<p1_3_not_equal_Meters> =
@@ -68,7 +71,7 @@ pub fn test_2() {
             LvalueRef::bind(four.as_pointer()),
         )
     });
-    assert!(not_equal_calls_1.with(|rc| *rc.borrow()) == 2);
+    assert!(not_equal_calls_2.with(|rc| *rc.borrow()) == 2);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -86,7 +89,7 @@ impl p1_2_reversed_operands_Meters {
         return { field!(this, value).read() } == { other.read() };
     }
 }
-pub fn test_3() {
+pub fn test_4() {
     let three: Value<p1_2_reversed_operands_Meters> =
         Rc::new(RefCell::new(p1_2_reversed_operands_Meters { value: 3 }));
     {
@@ -150,7 +153,7 @@ impl p1_different_types_Meters {
         return { field!(this, value).read() } == { other.read() };
     }
 }
-pub fn test_4() {
+pub fn test_5() {
     object!(
         mut lengths,
         CxxVector<p1_different_types_Meters>,
@@ -180,7 +183,7 @@ pub fn test_4() {
                 temporary!(__tmp_4 = Rc::new(RefCell::new((lengths).begin())));
                 temporary!(__tmp_5 = Rc::new(RefCell::new((lengths).end())));
                 temporary!(__tmp_6 = Rc::new(RefCell::new(2)));
-                find_5(
+                find_6(
                     found.clone(),
                     ParameterObject::bind(__tmp_4.as_pointer()),
                     ParameterObject::bind(__tmp_5.as_pointer()),
@@ -211,7 +214,7 @@ pub fn test_4() {
                 temporary!(__tmp_8 = Rc::new(RefCell::new((lengths).begin())));
                 temporary!(__tmp_9 = Rc::new(RefCell::new((lengths).end())));
                 temporary!(__tmp_10 = Rc::new(RefCell::new(7)));
-                find_5(
+                find_6(
                     __tmp_7.as_pointer(),
                     ParameterObject::bind(__tmp_8.as_pointer()),
                     ParameterObject::bind(__tmp_9.as_pointer()),
@@ -243,7 +246,7 @@ impl p1_not_equal_only_Code {
     }
 }
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
-pub fn test_6() {
+pub fn test_7() {
     let a: Value<p1_not_equal_only_Code> =
         Rc::new(RefCell::new(p1_not_equal_only_Code { value: 1 }));
     let b: Value<p1_not_equal_only_Code> =
@@ -269,20 +272,20 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_2()
-    };
-    {
         test_3()
     };
     {
         test_4()
     };
     {
-        test_6()
+        test_5()
+    };
+    {
+        test_7()
     };
     return 0;
 }
-pub fn find_5(
+pub fn find_6(
     __return: Ptr<RandomAccessIterator<p1_different_types_Meters>>,
     first: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
     last: ParameterObject<RandomAccessIterator<p1_different_types_Meters>>,
@@ -336,5 +339,6 @@ impl Constructor<(RvalueRef<Self>,)> for p1_different_types_Meters {
 pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
-    let _ = not_equal_calls_1.with(|_| ());
+    let _ = disable_sized_range_1.with(|_| ());
+    let _ = not_equal_calls_2.with(|_| ());
 }

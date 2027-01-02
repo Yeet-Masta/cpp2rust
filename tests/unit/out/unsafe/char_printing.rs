@@ -62,13 +62,11 @@ unsafe fn main_0() -> i32 {
                                                                 (*libcc2rs::cout_unsafe()).put(i);
                                                             };
                                                             {
-                                                                (*libcc2rs::cout_unsafe()).put_str(
-                                                                    ::std::ffi::CStr::from_ptr(
+                                                                (*libcc2rs::cout_unsafe())
+                                                                    .put_c_str(
                                                                         (c" a".as_ptr())
                                                                             as *const libc::c_char,
-                                                                    )
-                                                                    .to_bytes(),
-                                                                );
+                                                                    );
                                                                 &raw mut (*libcc2rs::cout_unsafe())
                                                             }
                                                         }
@@ -107,12 +105,8 @@ unsafe fn main_0() -> i32 {
                                             }
                                         };
                                         {
-                                            (*libcc2rs::cout_unsafe()).put_str(
-                                                ::std::ffi::CStr::from_ptr(
-                                                    (c"0x".as_ptr()) as *const libc::c_char,
-                                                )
-                                                .to_bytes(),
-                                            );
+                                            (*libcc2rs::cout_unsafe())
+                                                .put_c_str((c"0x".as_ptr()) as *const libc::c_char);
                                         }
                                     };
                                     {
@@ -120,11 +114,8 @@ unsafe fn main_0() -> i32 {
                                     }
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr(
-                                            (c" a\xc3\xa7ordas?".as_ptr()) as *const libc::c_char,
-                                        )
-                                        .to_bytes(),
+                                    (*libcc2rs::cout_unsafe()).put_c_str(
+                                        (c" a\xc3\xa7ordas?".as_ptr()) as *const libc::c_char,
                                     );
                                 }
                             };
@@ -133,12 +124,8 @@ unsafe fn main_0() -> i32 {
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr(
-                                    (c"Sim, 0x".as_ptr()) as *const libc::c_char,
-                                )
-                                .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c"Sim, 0x".as_ptr()) as *const libc::c_char);
                         }
                     };
                     {
@@ -282,19 +269,14 @@ unsafe fn main_0() -> i32 {
                 {
                     {
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr((bytes) as *const libc::c_char)
-                                    .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe()).put_c_str((bytes) as *const libc::c_char);
                         };
                         {
                             (*libcc2rs::cout_unsafe()).put('|' as libc::c_char);
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((ubytes) as *const libc::c_char).to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe()).put_c_str((ubytes) as *const libc::c_char);
                     }
                 };
                 {
@@ -302,10 +284,7 @@ unsafe fn main_0() -> i32 {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\xff".as_ptr()) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\xff".as_ptr()) as *const libc::c_char);
             }
         };
         {

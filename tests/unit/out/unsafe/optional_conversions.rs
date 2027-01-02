@@ -663,11 +663,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -685,7 +681,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -702,6 +698,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -801,7 +801,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.as_ptr() as *const std_length_error;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -812,7 +812,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_ptr() as *mut std_length_error;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -911,7 +911,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.as_ptr() as *const std_out_of_range;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -922,7 +922,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_ptr() as *mut std_out_of_range;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -3662,10 +3662,7 @@ impl Loud {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"ctor".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"ctor".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).v);
@@ -3682,10 +3679,7 @@ impl Loud {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"copy".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"copy".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).v);
@@ -3704,10 +3698,7 @@ impl Loud {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"move".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"move".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).v);
@@ -3745,9 +3736,7 @@ impl CopyAssignable for Loud {
         let o = o.as_ptr() as *const Loud;
         (*this).v = (*o).v;
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"copy=".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"copy=".as_ptr()) as *const libc::c_char);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -3759,9 +3748,7 @@ impl MoveAssignable for Loud {
         let o = o.as_ptr() as *mut Loud;
         (*this).v = (*o).v;
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"move=".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"move=".as_ptr()) as *const libc::c_char);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -4433,10 +4420,7 @@ unsafe fn main_0() -> i32 {
                         let mut __tmp_79 = {
                             std_bad_optional_access::what_virtual(LvalueRef::bind(&raw const (*e)))
                         };
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((__tmp_79) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe()).put_c_str((__tmp_79) as *const libc::c_char);
                     };
                     {
                         (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);

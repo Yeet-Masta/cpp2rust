@@ -18,7 +18,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ 
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_long_long__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i64;
     type Pointer = Ptr<i64>;
     type Reference = LvalueRef<i64>;
@@ -36,7 +36,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_long_long__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i64;
     type Pointer = Ptr<i64>;
     type Reference = LvalueRef<Const<i64>>;

@@ -65,20 +65,17 @@ fn f17(a0: &mut Stream, a1: i8) -> &mut Stream {
 }
 
 fn f20(a0: &mut Stream, a1: Ptr<i8>) -> &mut Stream {
-    let __bytes = a1.to_c_u8_bytes();
-    a0.put_str(&__bytes);
+    a0.put_c_string(&a1);
     a0
 }
 
 fn f21(a0: &mut Stream, a1: Ptr<i8>) -> &mut Stream {
-    let __bytes = a1.to_c_u8_bytes();
-    a0.put_str(&__bytes);
+    a0.put_c_string(&a1);
     a0
 }
 
 fn f22(a0: &mut Stream, a1: Ptr<u8>) -> &mut Stream {
-    let __bytes = a1.to_c_u8_bytes();
-    a0.put_str(&__bytes);
+    a0.put_c_string(&a1);
     a0
 }
 
@@ -136,38 +133,22 @@ fn f103(a0: &mut Stream, a1: i8) -> &mut Stream {
 }
 
 fn f105(a0: &mut Stream, a1: Ptr<i8>, a2: i64) -> &mut Stream {
-    let __line = a0.bounded_line(a2, b'\n', true);
-    for __i in 0..__line.len() {
-        a1.offset(__i).write(__line[__i] as i8);
-    }
-    a1.offset(__line.len()).write(0);
+    a0.read_line_to(&a1, a2, b'\n', true);
     a0
 }
 
 fn f106(a0: &mut Stream, a1: Ptr<i8>, a2: i64, a3: i8) -> &mut Stream {
-    let __line = a0.bounded_line(a2, a3 as u8, true);
-    for __i in 0..__line.len() {
-        a1.offset(__i).write(__line[__i] as i8);
-    }
-    a1.offset(__line.len()).write(0);
+    a0.read_line_to(&a1, a2, a3 as u8, true);
     a0
 }
 
 fn f107(a0: &mut Stream, a1: Ptr<i8>, a2: i64) -> &mut Stream {
-    let __line = a0.bounded_line(a2, b'\n', false);
-    for __i in 0..__line.len() {
-        a1.offset(__i).write(__line[__i] as i8);
-    }
-    a1.offset(__line.len()).write(0);
+    a0.read_line_to(&a1, a2, b'\n', false);
     a0
 }
 
 fn f108(a0: &mut Stream, a1: Ptr<i8>, a2: i64, a3: i8) -> &mut Stream {
-    let __line = a0.bounded_line(a2, a3 as u8, false);
-    for __i in 0..__line.len() {
-        a1.offset(__i).write(__line[__i] as i8);
-    }
-    a1.offset(__line.len()).write(0);
+    a0.read_line_to(&a1, a2, a3 as u8, false);
     a0
 }
 

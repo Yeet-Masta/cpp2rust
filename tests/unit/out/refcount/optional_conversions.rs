@@ -688,11 +688,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -713,7 +709,7 @@ impl std_logic_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -734,6 +730,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_logic_error {
@@ -841,7 +841,7 @@ impl std_length_error {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -856,7 +856,7 @@ impl std_length_error {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -964,7 +964,7 @@ impl std_out_of_range {
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.const_cast();
-        std_logic_error::constructor_4(
+        std_logic_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -979,7 +979,7 @@ impl std_out_of_range {
     }
     pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_pointer();
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -4056,8 +4056,9 @@ impl Loud {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"ctor")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"ctor")))
+                    });
                 };
                 {
                     let mut __tmp_9 = { field!(this, v).read() };
@@ -4075,8 +4076,9 @@ impl Loud {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"copy")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"copy")))
+                    });
                 };
                 {
                     let mut __tmp_10 = { field!(this, v).read() };
@@ -4096,8 +4098,9 @@ impl Loud {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"move")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"move")))
+                    });
                 };
                 {
                     let mut __tmp_11 = { field!(this, v).read() };
@@ -4138,8 +4141,9 @@ impl CopyAssignable for Loud {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"copy=")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"copy=")))
+            });
         };
         return LvalueRef::bind((this).clone());
     }
@@ -4151,8 +4155,9 @@ impl MoveAssignable for Loud {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"move=")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"move=")))
+            });
         };
         return LvalueRef::bind((this).clone());
     }
@@ -5056,8 +5061,8 @@ fn main_0() -> i32 {
                         let mut __tmp_112 = {
                             { std_bad_optional_access::what_virtual(LvalueRef::bind((e).clone())) }
                         };
-                        let __bytes = (__tmp_112).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout()
+                            .with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_112)));
                     };
                     {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));

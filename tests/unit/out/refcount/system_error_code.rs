@@ -102,7 +102,7 @@ impl
     std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false__
 {
 }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false__ { type DifferenceType = isize ; type ValueType = (Value<std_error_code>, Value<i32>) ; type Pointer = Ptr< (Value<std_error_code>, Value<i32>) > ; type Reference = LvalueRef<(Value<std_error_code>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___false__ { type DifferenceType = i64 ; type ValueType = (Value<std_error_code>, Value<i32>) ; type Pointer = Ptr< (Value<std_error_code>, Value<i32>) > ; type Reference = LvalueRef<(Value<std_error_code>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -115,7 +115,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_
     base_: std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true_,
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true__ {}
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true__ { type DifferenceType = isize ; type ValueType = (Value<std_error_code>, Value<i32>) ; type Pointer = Ptr< (Value<std_error_code>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<std_error_code>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_error_code__int___true__ { type DifferenceType = i64 ; type ValueType = (Value<std_error_code>, Value<i32>) ; type Pointer = Ptr< (Value<std_error_code>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<std_error_code>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -515,11 +515,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
-        let this = this.const_cast();
-        return field_ref!(this, __what).decay();
-    }
-    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.const_cast();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -540,7 +536,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_pointer();
         std_exception::constructor_2(
             field_ptr!(this, __base),
@@ -561,6 +557,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
             }
         });
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
     }
 }
 impl Destructible for std_runtime_error {
@@ -1332,13 +1332,27 @@ impl std___cpp2rust_system_category {
         mut code: i32,
     ) -> std_error_condition {
         let this = this.const_cast();
+        let mut known: bool =
+            (code >= 0) && (code <= libc::EHWPOISON) && (code != 41) && (code != 58);
+        if known {
+            return {
+                let __v: Value<std_error_condition> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_error_condition::constructor_2(
+                    __v.as_pointer(),
+                    code,
+                    LvalueRef::bind(({ generic_category_13() }).const_cast()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
+        }
         return {
             let __v: Value<std_error_condition> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_error_condition::constructor_2(
                 __v.as_pointer(),
                 code,
-                LvalueRef::bind(({ generic_category_13() }).const_cast()),
+                LvalueRef::bind(field_ptr!(this, __base)),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -1375,8 +1389,7 @@ pub fn operator_shl_22(
                             ))
                         }
                     };
-                    let __bytes = (__tmp_4).to_c_u8_bytes();
-                    os.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    os.with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_4)));
                 };
                 {
                     os.with_mut(|__v: &mut Stream| __v.put(':' as i8));
@@ -1648,7 +1661,7 @@ impl std_system_error {
     }
     pub fn constructor_8(this: Ptr<Self>, _a0: LvalueRef<Const<std_system_error>>) {
         let _a0 = _a0.const_cast();
-        std_runtime_error::constructor_4(
+        std_runtime_error::constructor_3(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -1664,7 +1677,7 @@ impl std_system_error {
     }
     pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
         let _a0 = _a0.as_pointer();
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             field_ptr!(this, __base),
             RvalueRef::bind(field_ptr!(_a0, __base)),
         );
@@ -2539,8 +2552,9 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_17,) => {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-            __tmp_17.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            __tmp_17.with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+            });
         }
     };
     std_error_code::operator_assign_5_enum_my(LvalueRef::bind(e.as_pointer()), my_bad);
@@ -2565,10 +2579,11 @@ fn main_0() -> i32 {
                                     .as_pointer(),)
                                     {
                                         (__tmp_28,) => {
-                                            let __bytes = (Ptr::<i8>::from_string_literal(b" "))
-                                                .to_c_u8_bytes();
-                                            __tmp_28
-                                                .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                            __tmp_28.with_mut(|__v: &mut Stream| {
+                                                __v.put_c_string(
+                                                    &(Ptr::<i8>::from_string_literal(b" ")),
+                                                )
+                                            });
                                             (__tmp_28).clone()
                                         }
                                     },
@@ -2596,9 +2611,9 @@ fn main_0() -> i32 {
                                 },
                             ) {
                                 (__tmp_26,) => {
-                                    let __bytes =
-                                        (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                                    __tmp_26.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                    __tmp_26.with_mut(|__v: &mut Stream| {
+                                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                                    });
                                     (__tmp_26).clone()
                                 }
                             },
@@ -2682,8 +2697,9 @@ fn main_0() -> i32 {
             },
         ) {
             (__tmp_21,) => {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                __tmp_21.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                __tmp_21.with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                });
             }
         }
     };
@@ -2731,15 +2747,16 @@ fn main_0() -> i32 {
                                                     )
                                                 }
                                             };
-                                            let __bytes = (__tmp_41).to_c_u8_bytes();
-                                            libcc2rs::cout()
-                                                .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                                __v.put_c_string(&(__tmp_41))
+                                            });
                                         };
                                         {
-                                            let __bytes = (Ptr::<i8>::from_string_literal(b" "))
-                                                .to_c_u8_bytes();
-                                            libcc2rs::cout()
-                                                .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                                __v.put_c_string(
+                                                    &(Ptr::<i8>::from_string_literal(b" ")),
+                                                )
+                                            });
                                             libcc2rs::cout()
                                         }
                                     }),
@@ -2752,9 +2769,9 @@ fn main_0() -> i32 {
                             .as_pointer(),)
                             {
                                 (__tmp_40,) => {
-                                    let __bytes =
-                                        (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                                    __tmp_40.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                    __tmp_40.with_mut(|__v: &mut Stream| {
+                                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                                    });
                                     (__tmp_40).clone()
                                 }
                             },
@@ -2786,8 +2803,9 @@ fn main_0() -> i32 {
                         },
                     ) {
                         (__tmp_38,) => {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                            __tmp_38.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            __tmp_38.with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                            });
                         }
                     }
                 };
@@ -2830,12 +2848,12 @@ fn main_0() -> i32 {
                     {
                         let mut __tmp_44 =
                             { { std_runtime_error::what_virtual(LvalueRef::bind((x).clone())) } };
-                        let __bytes = (__tmp_44).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_44)));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                        });
                     }
                 };
             } else {
@@ -2874,8 +2892,7 @@ fn main_0() -> i32 {
                                 ))
                             }
                         };
-                        let __bytes = (__tmp_47).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_47)));
                         libcc2rs::cout()
                     },
                     {
@@ -2929,8 +2946,9 @@ fn main_0() -> i32 {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                });
             }
         }
     };
@@ -2939,8 +2957,9 @@ fn main_0() -> i32 {
     };
     if !({ std_error_code::to_bool(LvalueRef::bind(e.as_pointer())) }) {
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"clear\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"clear\n")))
+            });
         };
     }
     object!(m, std_map_std_error_code__int__std_less_std_error_code___std_allocator_std_pair_const_std_error_code__int___::constructor_1());
@@ -2995,8 +3014,9 @@ fn main_0() -> i32 {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                });
             }
         }
     };

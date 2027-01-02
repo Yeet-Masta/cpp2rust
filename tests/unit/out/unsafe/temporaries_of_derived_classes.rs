@@ -95,9 +95,7 @@ impl Destructible for B {
         let this = this.as_ptr() as *mut B;
         (&raw mut (*this).__vptr).write(VPtr::new(&B::__VTABLE_0));
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"~B ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"~B ".as_ptr()) as *const libc::c_char);
         };
     }
     unsafe fn delete_object(this: *mut Self) {
@@ -219,9 +217,7 @@ impl Destructible for D {
         let this = this.as_ptr() as *mut D;
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&D::__VTABLE_0));
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"~D ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"~D ".as_ptr()) as *const libc::c_char);
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).s));
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
@@ -623,10 +619,7 @@ unsafe fn main_0() -> i32 {
                     ));
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
                 }
             }
         };

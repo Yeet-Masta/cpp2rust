@@ -197,9 +197,9 @@ public:
   operator string_type() const { return pathname_; }
 
   std::string string() const { return pathname_; }
-  std::string generic_string() const { return pathname_; }
+  std::string generic_string() const { return generic().pathname_; }
   std::wstring wstring() const { return __cpp2rust_decode(pathname_); }
-  std::wstring generic_wstring() const { return wstring(); }
+  std::wstring generic_wstring() const { return generic().wstring(); }
   std::u16string u16string() const {
     std::u16string result;
     for (wchar_t c : wstring()) {
@@ -213,21 +213,41 @@ public:
     }
     return result;
   }
-  std::u16string generic_u16string() const { return u16string(); }
+  std::u16string generic_u16string() const { return generic().u16string(); }
   std::u32string u32string() const {
     const std::wstring wide = wstring();
     return std::u32string(wide.begin(), wide.end());
   }
-  std::u32string generic_u32string() const { return u32string(); }
+  std::u32string generic_u32string() const { return generic().u32string(); }
 #ifdef __cpp_char8_t
   std::u8string u8string() const {
     return std::u8string(pathname_.begin(), pathname_.end());
   }
-  std::u8string generic_u8string() const { return u8string(); }
+  std::u8string generic_u8string() const { return generic().u8string(); }
 #else
   std::string u8string() const { return pathname_; }
-  std::string generic_u8string() const { return pathname_; }
+  std::string generic_u8string() const { return generic().pathname_; }
 #endif
+  // In the encoding that the characters stand for.
+  template <class C, class T = char_traits<C>, class A = allocator<C>>
+  basic_string<C, T, A> string(const A &a = A()) const {
+    if constexpr (is_same_v<C, wchar_t>) {
+      const std::wstring text = wstring();
+      return basic_string<C, T, A>(text.begin(), text.end(), a);
+    } else if constexpr (is_same_v<C, char16_t>) {
+      const std::u16string text = u16string();
+      return basic_string<C, T, A>(text.begin(), text.end(), a);
+    } else if constexpr (is_same_v<C, char32_t>) {
+      const std::u32string text = u32string();
+      return basic_string<C, T, A>(text.begin(), text.end(), a);
+    } else {
+      return basic_string<C, T, A>(pathname_.begin(), pathname_.end(), a);
+    }
+  }
+  template <class C, class T = char_traits<C>, class A = allocator<C>>
+  basic_string<C, T, A> generic_string(const A &a = A()) const {
+    return generic().template string<C, T, A>(a);
+  }
 
   int compare(const path &p) const noexcept;
   int compare(const string_type &s) const { return compare(path(s)); }
@@ -416,23 +436,16 @@ private:
     }
     return result;
   }
-  static std::wstring __cpp2rust_decode(const std::string &s) {
-    std::wstring result;
-    size_t i = 0;
-    while (i < s.size()) {
-      const unsigned first = static_cast<unsigned char>(s[i]);
-      const size_t length = first < 0x80   ? 1
-                            : first < 0xE0 ? 2
-                            : first < 0xF0 ? 3
-                                           : 4;
-      unsigned c = length == 1 ? first : first & (0xFFu >> (length + 1));
-      for (size_t j = 1; j < length && i + j < s.size(); ++j) {
-        c = (c << 6) | (static_cast<unsigned char>(s[i + j]) & 0x3Fu);
+  static std::wstring __cpp2rust_decode(const std::string &s);
+  // Without repeated separators.
+  path generic() const {
+    std::string result;
+    for (char c : pathname_) {
+      if (c != '/' || result.empty() || result.back() != '/') {
+        result.push_back(c);
       }
-      result.push_back(static_cast<wchar_t>(c));
-      i += length;
     }
-    return result;
+    return path(result);
   }
 };
 
@@ -665,26 +678,71 @@ class filesystem_error : public system_error {
 public:
   filesystem_error(const string &what, error_code ec)
       : system_error(ec, what),
-        message_(string("filesystem error: ") + system_error::what()) {}
+        state_(make_shared<__state>(path(), path(),
+                                    string("filesystem error: ") +
+                                        system_error::what())) {}
   filesystem_error(const string &what, const path &p1, error_code ec)
-      : system_error(ec, what), path1_(p1),
-        message_(string("filesystem error: ") + system_error::what() + " [" +
-                 p1.native() + "]") {}
+      : system_error(ec, what),
+        state_(make_shared<__state>(p1, path(),
+                                    string("filesystem error: ") +
+                                        system_error::what() + " [" +
+                                        p1.native() + "]")) {}
   filesystem_error(const string &what, const path &p1, const path &p2,
                    error_code ec)
-      : system_error(ec, what), path1_(p1), path2_(p2),
-        message_(string("filesystem error: ") + system_error::what() + " [" +
-                 p1.native() + "] [" + p2.native() + "]") {}
+      : system_error(ec, what),
+        state_(make_shared<__state>(
+            p1, p2,
+            string("filesystem error: ") + system_error::what() + " [" +
+                p1.native() + "] [" + p2.native() + "]")) {}
 
-  const path &path1() const noexcept { return path1_; }
-  const path &path2() const noexcept { return path2_; }
-  const char *what() const noexcept override { return message_.c_str(); }
+  filesystem_error(const filesystem_error &) = default;
+  filesystem_error &operator=(const filesystem_error &) = default;
+
+  const path &path1() const noexcept { return state_->path1; }
+  const path &path2() const noexcept { return state_->path2; }
+  const char *what() const noexcept override { return state_->what.c_str(); }
 
 private:
-  path path1_;
-  path path2_;
-  string message_;
+  // Shared, as copies of an exception must not throw.
+  struct __state {
+    __state(const path &p1, const path &p2, const string &text)
+        : path1(p1), path2(p2), what(text) {}
+    path path1;
+    path path2;
+    string what;
+  };
+  shared_ptr<const __state> state_;
 };
+
+// The text is UTF-8.
+inline std::wstring path::__cpp2rust_decode(const std::string &s) {
+  std::wstring result;
+  size_t i = 0;
+  while (i < s.size()) {
+    const unsigned first = static_cast<unsigned char>(s[i]);
+    const size_t length = first < 0x80   ? 1
+                          : first < 0xC2 ? 0
+                          : first < 0xE0 ? 2
+                          : first < 0xF0 ? 3
+                          : first < 0xF5 ? 4
+                                         : 0;
+    unsigned c = length == 1 ? first : first & (0xFFu >> (length + 1));
+    bool valid = length != 0 && i + length <= s.size();
+    for (size_t j = 1; valid && j < length; ++j) {
+      const unsigned next = static_cast<unsigned char>(s[i + j]);
+      valid = (next & 0xC0) == 0x80;
+      c = (c << 6) | (next & 0x3F);
+    }
+    if (!valid || (length == 3 && (c < 0x800 || (c >= 0xD800 && c < 0xE000))) ||
+        (length == 4 && (c < 0x10000 || c > 0x10FFFF))) {
+      throw filesystem_error("Cannot convert character sequence",
+                             std::make_error_code(errc::illegal_byte_sequence));
+    }
+    result.push_back(static_cast<wchar_t>(c));
+    i += length;
+  }
+  return result;
+}
 
 enum class file_type : signed char {
   none = 0,
@@ -1947,6 +2005,12 @@ public:
     return old;
   }
 
+#if __cplusplus >= 202002L
+  friend bool operator==(const directory_iterator &a,
+                         default_sentinel_t) noexcept {
+    return a.directory_ == nullptr;
+  }
+#endif
   friend bool operator==(const directory_iterator &a,
                          const directory_iterator &b) noexcept {
     return a.directory_ == b.directory_;
@@ -2096,6 +2160,12 @@ public:
     }
   }
 
+#if __cplusplus >= 202002L
+  friend bool operator==(const recursive_directory_iterator &a,
+                         default_sentinel_t) noexcept {
+    return a.stack_ == nullptr;
+  }
+#endif
   friend bool operator==(const recursive_directory_iterator &a,
                          const recursive_directory_iterator &b) noexcept {
     return a.stack_ == b.stack_;

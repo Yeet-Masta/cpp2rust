@@ -390,7 +390,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__std_unique_ptr_int__std_defaul
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
         {
             ((field_ptr!(this, value)).with(|__p| __p.0.as_pointer())).write(key.read());
-            std_unique_ptr_int__std_default_delete_int__::constructor_1_2(
+            std_unique_ptr_int__std_default_delete_int__::construct_2(
                 (field_ptr!(this, value)).with(|__p| __p.1.as_pointer()),
             );
         };
@@ -902,7 +902,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub fn constructor_1_2(this: Ptr<Self>) {
+    pub fn construct_2(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }

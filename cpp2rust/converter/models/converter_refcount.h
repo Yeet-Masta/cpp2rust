@@ -527,6 +527,7 @@ private:
 
   std::string ReadThrownPointer() override;
 
+  std::string AllocateThrownNull(clang::QualType type) override;
   std::string ConvertThrownPointer(clang::QualType type,
                                    const std::string &value) override;
 
@@ -571,6 +572,10 @@ private:
 
   std::string TemporaryValue(clang::Expr *init,
                              clang::QualType bound_type) override;
+
+  std::string ToUnboundedArray(std::string pointer, clang::QualType) override {
+    return pointer;
+  }
 
   std::string TemporaryReferencePointer(std::string pointer,
                                         clang::QualType type) override;
@@ -698,6 +703,9 @@ private:
   // The method that makes a pointer to an object of the given type, which is
   // one to its elements if they are what ConvertObject wants.
   std::string AsPointerMethod(clang::QualType type);
+
+  void ConvertPointerOffset(clang::Expr *base, clang::Expr *idx,
+                            bool is_addition = true) override;
 
   std::string
   ConvertFresh(clang::Expr *expr,

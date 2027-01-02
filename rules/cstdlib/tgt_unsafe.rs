@@ -290,3 +290,17 @@ unsafe fn f59(a0: *const libc::c_char, a1: *mut *mut libc::c_char, a2: i32) -> u
 unsafe fn f60(a0: *mut u16) -> *mut u16 {
     libcc2rs::c_api::seed48(a0)
 }
+
+fn f65(a0: i64, a1: i64) -> libcc2rs::DivResult<i64> {
+    libcc2rs::DivResult {
+        quot: a0 / a1,
+        rem: a0 % a1,
+    }
+}
+
+fn f66(a0: i64, a1: i64) -> libcc2rs::DivResult<i64> {
+    libcc2rs::DivResult {
+        quot: a0 / a1,
+        rem: a0 % a1,
+    }
+}

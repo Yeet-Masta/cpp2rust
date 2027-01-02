@@ -17,6 +17,7 @@
 #include "converter/stream_library.h"
 #include "converter/unused.h"
 #include "frontend_action.h"
+#include "old_standard.h"
 
 namespace cpp2rust {
 namespace {
@@ -47,8 +48,24 @@ GetLanguageFlags(const std::vector<std::string> &args) {
   if (!rtti) {
     flags.insert(flags.end(), {"-frtti", "-U__cpp_rtti", "-U__GXX_RTTI"});
   }
+  if (ReplacesOldStandard() && IsOldStandard(args)) {
+    auto standard_flags = GetNewStandardFlags(args);
+    flags.insert(flags.end(), standard_flags.begin(), standard_flags.end());
+  }
   return flags;
 }
+
+class FindLibraryHeadersFactory : public clang::tooling::FrontendActionFactory {
+public:
+  explicit FindLibraryHeadersFactory(bool &found) : found_(found) {}
+
+  std::unique_ptr<clang::FrontendAction> create() override {
+    return std::make_unique<FindLibraryHeaders>(found_);
+  }
+
+private:
+  bool &found_;
+};
 
 // Adds what depends on all files.
 std::string FinishProgram(Model model, std::string rs_code, bool omit_unused) {
@@ -72,6 +89,20 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
   tool_args.insert(tool_args.end(), cxx_flags.begin(), cxx_flags.end());
   auto end_flags = getPlatformClangEndFlags();
   tool_args.insert(tool_args.end(), end_flags.begin(), end_flags.end());
+
+  auto run_action = [&](std::unique_ptr<clang::FrontendAction> action) {
+    clang::tooling::runToolOnCodeWithArgs(
+        std::move(action), cc_code, tool_args,
+        std::filesystem::path(filename).filename().string(),
+        filename.ends_with(".c") ? CLANG_C_COMPILER : CLANG_CXX_COMPILER);
+  };
+  if (IsOldStandard(tool_args)) {
+    bool includes_library = false;
+    run_action(std::make_unique<FindLibraryHeaders>(includes_library));
+    if (includes_library) {
+      SelectNewStandard();
+    }
+  }
   auto language_flags = GetLanguageFlags(tool_args);
   tool_args.insert(tool_args.end(), language_flags.begin(),
                    language_flags.end());
@@ -81,11 +112,8 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
     tool_args.insert(tool_args.begin(), kStreamsFlag);
   }
   auto run = [&] {
-    clang::tooling::runToolOnCodeWithArgs(
-        std::make_unique<FrontendAction>(rs_code, model, /*first=*/true,
-                                         rules_dir),
-        cc_code, tool_args, std::filesystem::path(filename).filename().string(),
-        filename.ends_with(".c") ? CLANG_C_COMPILER : CLANG_CXX_COMPILER);
+    run_action(std::make_unique<FrontendAction>(rs_code, model, /*first=*/true,
+                                                rules_dir));
   };
   run();
   if (NeedsStreamLibrary()) {
@@ -106,8 +134,24 @@ std::string TranspileDir(std::string_view build_dir, Model model,
   }
 
   std::vector<std::string> files;
+  std::vector<std::string> old_files;
   for (const auto &compile_command : compile_dbase->getAllCompileCommands()) {
     files.emplace_back(compile_command.Filename);
+    if (IsOldStandard(compile_command.CommandLine)) {
+      old_files.emplace_back(compile_command.Filename);
+    }
+  }
+  if (!old_files.empty()) {
+    bool includes_library = false;
+    clang::tooling::ClangTool tool(*compile_dbase, old_files);
+    tool.appendArgumentsAdjuster(clang::tooling::getInsertArgumentAdjuster(
+        getPlatformClangBeginFlags(),
+        clang::tooling::ArgumentInsertPosition::BEGIN));
+    FindLibraryHeadersFactory factory(includes_library);
+    tool.run(&factory);
+    if (includes_library) {
+      SelectNewStandard();
+    }
   }
 
   clang::tooling::ClangTool Tool(*compile_dbase, files);

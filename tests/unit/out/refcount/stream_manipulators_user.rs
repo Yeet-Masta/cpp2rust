@@ -25,8 +25,9 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
             {
                 {
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"(")).to_c_u8_bytes();
-                        o.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        o.with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"(")))
+                        });
                     };
                     {
                         let mut __tmp_0 = { field!(p, x).read() };
@@ -34,8 +35,9 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
                     }
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b",")).to_c_u8_bytes();
-                    o.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    o.with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b",")))
+                    });
                 }
             };
             {
@@ -44,8 +46,9 @@ pub fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b")")).to_c_u8_bytes();
-            o.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            o.with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b")")))
+            });
             (o).clone()
         }
     });
@@ -66,8 +69,7 @@ pub fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream
 pub fn tab_2(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let o = o.as_pointer();
     return LvalueRef::bind({
-        let __bytes = (Ptr::<i8>::from_string_literal(b"\t")).to_c_u8_bytes();
-        o.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        o.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\t"))));
         (o).clone()
     });
 }
@@ -223,8 +225,9 @@ fn main_0() -> i32 {
     .is_failed()
     {
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"eof\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"eof\n")))
+            });
         };
     }
     let line: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
@@ -260,8 +263,9 @@ fn main_0() -> i32 {
                     .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&(*line.borrow()))));
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b";")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b";")))
+                });
             }
         };
     }
@@ -285,8 +289,9 @@ fn main_0() -> i32 {
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+            });
         }
     };
     0

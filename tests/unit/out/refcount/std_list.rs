@@ -334,7 +334,7 @@ pub fn __cpp2rust_new_node_4(
         return {
             let __p =
                 Ptr::alloc(<std___cpp2rust_list_node_int_ as ZeroInitialization>::zero_init());
-            std___cpp2rust_list_node_int_::constructor_1_3(__p.clone());
+            std___cpp2rust_list_node_int_::construct_3(__p.clone());
             __p
         };
     }
@@ -730,7 +730,7 @@ impl std___cpp2rust_list_node_int_ {
     }
 }
 impl std___cpp2rust_list_node_int_ {
-    pub fn constructor_1_3(this: Ptr<Self>) {
+    pub fn construct_3(this: Ptr<Self>) {
         field!(this, __base).write(<std___cpp2rust_list_link>::default());
         field!(this, value).write(0_i32);
     }

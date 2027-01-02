@@ -27,6 +27,10 @@ fn t10() -> RandomAccessIteratorTag {
     RandomAccessIteratorTag
 }
 
+fn t11() -> ContiguousIteratorTag {
+    ContiguousIteratorTag
+}
+
 unsafe fn f1<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<Const<T1>>) {
     Constructor::construct(ret, (a0,))
 }

@@ -3482,19 +3482,42 @@ pub unsafe fn __charconv_put_hex_135(
         };
     }
     if (true) && ((precision) >= (0)) && ((value) != (0_f32)) && ((value) < (f32::MIN_POSITIVE)) {
+        let mut bits: u32 = (libcc2rs::math::scalbnf(value, (126) + (24))) as u32;
+        if (precision) < (6) {
+            let mut unit: u32 = (1_u32) << ((4) * ((6) - (precision)));
+            let mut rest: u32 = (bits).wrapping_rem(unit);
+            bits = (bits).wrapping_sub(rest);
+            if ((rest) > ((unit).wrapping_div(2_u32)))
+                || (((rest) == ((unit).wrapping_div(2_u32)))
+                    && ((((bits).wrapping_div(unit)).wrapping_rem(2_u32)) == (1_u32)))
+            {
+                bits = (bits).wrapping_add(unit);
+            }
+        }
+        std___charconv_output::put_1(
+            LvalueRef::bind(&raw mut (*out)),
+            ((('0' as libc::c_char) as u32).wrapping_add((bits) >> (24))) as libc::c_char,
+        );
+        if (precision) > (0) {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), '.' as libc::c_char);
+        }
         {
-            let _s: *mut libc::c_char = text.as_mut_ptr();
-            let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
-            __charconv_print_125(
-                _s,
-                _n,
-                'a' as libc::c_char,
-                precision,
-                (1_f64) + (libcc2rs::math::scalbn(value as f64, 126)),
-            )
-        };
-        text[(2) as usize] = ((text[(2) as usize] as i32) - 1) as libc::c_char;
-        scale = 126;
+            let mut i: i32 = 0;
+            'loop_: while (i) < (precision) {
+                'for_body: {
+                    bits = ((bits) & (16777215_u32)) << (4);
+                    std___charconv_output::put_1(
+                        LvalueRef::bind(&raw mut (*out)),
+                        *c"0123456789abcdef"
+                            .as_ptr()
+                            .offset(((bits) >> (24)) as isize),
+                    );
+                }
+                i.prefix_inc();
+            }
+        }
+        __charconv_put_exponent_134(LvalueRef::bind(out), 'p' as libc::c_char, -126_i32, 1);
+        return;
     }
     p = (p).wrapping_add((2 as i32) as usize);
     'loop_: while ((*p) as i32) != (('p' as libc::c_char) as i32) {
@@ -3626,7 +3649,7 @@ pub unsafe fn __charconv_to_chars_138(
         (decimal.exponent) - (1)
     };
     let mut scientific: bool = (format) == (std_chars_format_scientific);
-    if plain {
+    if (plain) || ((format) == (0_i32)) {
         let mut point: i32 = ((decimal.size) > (1)) as i32;
         let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
@@ -3771,7 +3794,7 @@ pub unsafe fn __charconv_to_chars_139(
         (decimal.exponent) - (1)
     };
     let mut scientific: bool = (format) == (std_chars_format_scientific);
-    if plain {
+    if (plain) || ((format) == (0_i32)) {
         let mut point: i32 = ((decimal.size) > (1)) as i32;
         let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
@@ -3916,7 +3939,7 @@ pub unsafe fn __charconv_to_chars_140(
         (decimal.exponent) - (1)
     };
     let mut scientific: bool = (format) == (std_chars_format_scientific);
-    if plain {
+    if (plain) || ((format) == (0_i32)) {
         let mut point: i32 = ((decimal.size) > (1)) as i32;
         let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
@@ -4050,12 +4073,12 @@ pub unsafe fn __charconv_to_chars_141(
     if __charconv_put_special_131(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if (precision) < (0) {
-        precision = 6;
-    }
     if (format) == (std_chars_format_hex) {
         __charconv_put_hex_135(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
+    }
+    if (precision) < (0) {
+        precision = 6;
     };
     let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
         'e' as libc::c_char
@@ -4114,12 +4137,12 @@ pub unsafe fn __charconv_to_chars_142(
     if __charconv_put_special_132(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if (precision) < (0) {
-        precision = 6;
-    }
     if (format) == (std_chars_format_hex) {
         __charconv_put_hex_136(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
+    }
+    if (precision) < (0) {
+        precision = 6;
     };
     let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
         'e' as libc::c_char
@@ -4178,12 +4201,12 @@ pub unsafe fn __charconv_to_chars_143(
     if __charconv_put_special_133(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if (precision) < (0) {
-        precision = 6;
-    }
     if (format) == (std_chars_format_hex) {
         __charconv_put_hex_137(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
+    }
+    if (precision) < (0) {
+        precision = 6;
     };
     let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
         'e' as libc::c_char
@@ -4595,21 +4618,21 @@ impl std_runtime_error {
             .to_vec(),
         );
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_runtime_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
         (&raw mut (*this).__what).write(((*_a0).__what).clone());
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
         (&raw mut (*this).__what).write(std::mem::replace(&mut (*_a0).__what, vec![0]));
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_runtime_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_runtime_error {
@@ -4706,12 +4729,12 @@ impl std_format_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_format_error>>) {
         let _a0 = _a0.as_ptr() as *const std_format_error;
-        std_runtime_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_format_error::__VTABLE_0));
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_format_error>) {
         let _a0 = _a0.as_ptr() as *mut std_format_error;
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -5269,7 +5292,7 @@ let mut arg : std_basic_format_arg_std_basic_format_context_std_back_insert_iter
 { { { { { arg . _M_kind = if   ( ::std::mem::size_of::<u32>() ) <= ( ::std::mem::size_of::<i32>() )   { std___format___kind_unsigned_integer } else { if   ( ::std::mem::size_of::<u32>() ) <= ( ::std::mem::size_of::<i64>() )   { std___format___kind_unsigned_long_integer } else { std___format___kind_unsigned_widest_integer } } ;
 arg . _M_unsigned =   ( * value ) as u128   ;
 } } } } } return arg ;
-} pub unsafe fn _M_visit_4_class__lambda_at_format_1270_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this =  this.as_ptr() as *const std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  ; let visitor =  visitor.as_ptr() as *mut FnPtr<Generic>  ; ;
+} pub unsafe fn _M_visit_4_class__lambda_at_format_1314_23_ ( this: LvalueRef<Const<Self>> , visitor: RvalueRef<FnPtr<Generic> >, ) -> usize { let this =  this.as_ptr() as *const std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__  ; let visitor =  visitor.as_ptr() as *mut FnPtr<Generic>  ; ;
 ;
 'switch: { match { ( * this ) . _M_kind  } { __v if __v == std___format___kind_none  => { break 'switch ;
 }, __v if __v == std___format___kind_boolean  => { return ( * visitor ) .spec::<fn(bool ,) -> usize >(0) .call (   ( ( * this ) . _M_unsigned ) != ( 0_u128 )   , ) ;
@@ -5349,8 +5372,8 @@ impl std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std
 impl Default for std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { fn default() -> Self { unsafe { std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { _M_args : std::ptr::null() , _M_size : 0_usize , } } } }
 #[repr(C)]
 #[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { _M_args : std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , _M_out : std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , }
-impl std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { pub unsafe fn constructor_1(this: *mut Self, mut args: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , mut out: std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { (&raw mut (*this)._M_args).write(args ); (&raw mut (*this)._M_out).write(out ); } pub unsafe fn arg ( this: LvalueRef<Const<Self>> , mut id : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this =  this.as_ptr() as *const std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_  ; return std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::get ( LvalueRef::bind(&raw const ( * this ) . _M_args ) , id , ) ;
+pub struct std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { _M_args : std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , _M_out : std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , _M_locale : *const libc::c_char , }
+impl std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_ { pub unsafe fn constructor_1(this: *mut Self, mut args: std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ , mut out: std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , mut loc: *const libc::c_char , ) { (&raw mut (*this)._M_args).write(args ); (&raw mut (*this)._M_out).write(out ); (&raw mut (*this)._M_locale).write(loc ); } pub unsafe fn arg ( this: LvalueRef<Const<Self>> , mut id : usize , ) -> std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__ { let this =  this.as_ptr() as *const std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_  ; return std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::get ( LvalueRef::bind(&raw const ( * this ) . _M_args ) , id , ) ;
 } pub unsafe fn out ( this: LvalueRef<Self> , ) -> std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ { let this =  this.as_ptr() as *mut std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_  ; return ( * this ) . _M_out ;
 } pub unsafe fn advance_to ( this: LvalueRef<Self> , mut it : std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char___ , ) { let this =  this.as_ptr() as *mut std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_  ; ( * this ) . _M_out = it ;
 } }
@@ -5751,7 +5774,7 @@ panic!("ub: non-void function does not return a value") } , | mut value : std_mo
 { __invalid_arg_id_165 ( ) ;
 } __throw_format_error_160 ( c"format error: argument used for width or precision must be a non-negative integer" .as_ptr() , ) ;
 panic!("ub: non-void function does not return a value") } ) );
-            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1270_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_136 ) , )
+            std_basic_format_arg_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__::_M_visit_4_class__lambda_at_format_1314_23_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_136 ) , )
         }
     };
 }
@@ -7780,13 +7803,14 @@ pub unsafe fn __format_to_186(
     out: LvalueRef<Vec<libc::c_char>>,
     mut format: std_basic_string_view_char__std_char_traits_char__,
     mut args : std_basic_format_args_std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char__,
+    mut loc: *const libc::c_char,
 ) {
     let out = out.as_ptr() as *mut Vec<libc::c_char>;
     object!(
         parse,
         std_basic_format_parse_context_char_::constructor_1(format, 0_usize)
     );
-    object!(context, std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::constructor_1(args , back_inserter_118 ( LvalueRef ::bind ( out ) , ) ));
+    object!(context, std_basic_format_context_std_back_insert_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char_____char_::constructor_1(args , back_inserter_118 ( LvalueRef ::bind ( out ) , ) , loc ));
     'loop_: while (std_basic_format_parse_context_char_::begin(LvalueRef::bind(&raw const parse)))
         != (std_basic_format_parse_context_char_::end(LvalueRef::bind(&raw const parse)))
     {
@@ -8090,7 +8114,7 @@ pub unsafe fn vformat_187(
 ) {
     let mut out: Vec<libc::c_char> = vec![0];
     let _dtor_out = DestroyGuard::new(&raw mut out);
-    __format_to_186(LvalueRef::bind(&mut out), format, args);
+    __format_to_186(LvalueRef::bind(&mut out), format, args, std::ptr::null());
     __return.write(std::mem::replace(&mut out, vec![0]));
     return;
 }
@@ -8547,9 +8571,9 @@ impl std_chrono_month {
         let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
         (*this).value_ = std_chrono_month::__add(
             (*this).value_ as u32,
-            -std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
+            -((std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
                 &raw const (*n),
-            )),
+            ))) % (12_i64)),
         );
         return LvalueRef::bind(&mut (*this));
     }
@@ -8573,7 +8597,7 @@ impl std_chrono_month {
         ));
     }
     unsafe fn __add(mut value: u32, mut n: i64) -> u8 {
-        let mut month: i64 = (((value as i64) + (n)) - (1_i64)) % (12_i64);
+        let mut month: i64 = (((value as i64) + ((n) % (12_i64))) - (1_i64)) % (12_i64);
         return ((if (month) < (0_i64) {
             (month) + (12_i64)
         } else {
@@ -8926,9 +8950,9 @@ impl std_chrono_weekday {
         let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
         (*this).value_ = std_chrono_weekday::__of(
             (((*this).value_ as i64) - (4_i64))
-                + (std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
+                + ((std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                     &raw const (*n),
-                ))),
+                ))) % (7_i64)),
         );
         return LvalueRef::bind(&mut (*this));
     }
@@ -8947,9 +8971,9 @@ impl std_chrono_weekday {
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
                         &raw mut __tmp_192,
                         LvalueRef::bind(temporary!(
-                            __tmp_193 = -std_chrono_duration_long__std_ratio_86400__1__::count(
+                            __tmp_193 = -((std_chrono_duration_long__std_ratio_86400__1__::count(
                                 LvalueRef::bind(&raw const (*n)),
-                            )
+                            )) % (7_i64))
                         ))
                     )
                 );
@@ -13397,39 +13421,75 @@ pub unsafe fn operator_shl_268(
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
     let value =  value.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    object!(text, Vec<libc::c_char>, |text| __text_261(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
+        temporary!(__tmp_430: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_431: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_432: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_429: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_429,
-                    __text_261(&raw mut __tmp_429, LvalueRef::bind(value),)
-                )),
-            ));
-            &mut (*out)
-        })
-    });
-}
-pub unsafe fn operator_shl_269(
-    out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >>,
-) -> LvalueRef<Stream> {
-    let out = out.as_ptr() as *mut Stream;
-    let value =  value.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  ;
-    return LvalueRef::bind({
-        temporary!(__tmp_430: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        &mut (*{
-            (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_430,
-                    __text_262(&raw mut __tmp_430, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_429, {
+                    temporary!(__tmp_430 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_431 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_432 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_429,
+                        ParameterObject::bind(&mut __tmp_430),
+                        ParameterObject::bind(&mut __tmp_431),
+                        LvalueRef::bind(&mut __tmp_432),
+                    )
+                })),
             ));
             &mut (*out)
         })
     });
 }
 pub unsafe fn operator_shl_270(
+    out: LvalueRef<Stream>,
+    value: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >>,
+) -> LvalueRef<Stream> {
+    let out = out.as_ptr() as *mut Stream;
+    let value =  value.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  ;
+    object!(text, Vec<libc::c_char>, |text| __text_262(
+        text,
+        LvalueRef::bind(value),
+    ));
+    return LvalueRef::bind({
+        temporary!(__tmp_434: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_435: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_436: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_433: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        &mut (*{
+            (*out).put_str(&string_bytes(
+                &(*temporary!(__tmp_433, {
+                    temporary!(__tmp_434 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_435 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_436 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_433,
+                        ParameterObject::bind(&mut __tmp_434),
+                        ParameterObject::bind(&mut __tmp_435),
+                        LvalueRef::bind(&mut __tmp_436),
+                    )
+                })),
+            ));
+            &mut (*out)
+        })
+    });
+}
+pub unsafe fn operator_shl_271(
     out: LvalueRef<Stream>,
     value: LvalueRef<
         Const<
@@ -13439,33 +13499,32 @@ pub unsafe fn operator_shl_270(
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
     let value =  value.as_ptr() as *const std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___  ;
+    object!(text, Vec<libc::c_char>, |text| __text_263(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_431: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_438: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_439: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_440: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_437: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_431,
-                    __text_263(&raw mut __tmp_431, LvalueRef::bind(value),)
-                )),
-            ));
-            &mut (*out)
-        })
-    });
-}
-pub unsafe fn operator_shl_271(
-    out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
-) -> LvalueRef<Stream> {
-    let out = out.as_ptr() as *mut Stream;
-    let value =  value.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
-    return LvalueRef::bind({
-        temporary!(__tmp_432: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        &mut (*{
-            (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_432,
-                    __text_264(&raw mut __tmp_432, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_437, {
+                    temporary!(__tmp_438 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_439 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_440 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_437,
+                        ParameterObject::bind(&mut __tmp_438),
+                        ParameterObject::bind(&mut __tmp_439),
+                        LvalueRef::bind(&mut __tmp_440),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13473,18 +13532,36 @@ pub unsafe fn operator_shl_271(
 }
 pub unsafe fn operator_shl_272(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_year_month_day>>,
+    value: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_year_month_day;
+    let value =  value.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+    object!(text, Vec<libc::c_char>, |text| __text_264(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_433: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_442: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_443: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_444: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_441: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_433,
-                    __text_260(&raw mut __tmp_433, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_441, {
+                    temporary!(__tmp_442 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_443 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_444 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_441,
+                        ParameterObject::bind(&mut __tmp_442),
+                        ParameterObject::bind(&mut __tmp_443),
+                        LvalueRef::bind(&mut __tmp_444),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13492,18 +13569,36 @@ pub unsafe fn operator_shl_272(
 }
 pub unsafe fn operator_shl_273(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_year_month>>,
+    value: LvalueRef<Const<std_chrono_year_month_day>>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_year_month;
+    let value = value.as_ptr() as *const std_chrono_year_month_day;
+    object!(text, Vec<libc::c_char>, |text| __text_260(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_434: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_446: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_447: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_448: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_445: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_434,
-                    __text_259(&raw mut __tmp_434, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_445, {
+                    temporary!(__tmp_446 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_447 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_448 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_445,
+                        ParameterObject::bind(&mut __tmp_446),
+                        ParameterObject::bind(&mut __tmp_447),
+                        LvalueRef::bind(&mut __tmp_448),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13511,18 +13606,36 @@ pub unsafe fn operator_shl_273(
 }
 pub unsafe fn operator_shl_274(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_month_day>>,
+    value: LvalueRef<Const<std_chrono_year_month>>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_month_day;
+    let value = value.as_ptr() as *const std_chrono_year_month;
+    object!(text, Vec<libc::c_char>, |text| __text_259(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_435: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_450: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_451: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_452: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_449: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_435,
-                    __text_258(&raw mut __tmp_435, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_449, {
+                    temporary!(__tmp_450 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_451 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_452 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_449,
+                        ParameterObject::bind(&mut __tmp_450),
+                        ParameterObject::bind(&mut __tmp_451),
+                        LvalueRef::bind(&mut __tmp_452),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13530,18 +13643,36 @@ pub unsafe fn operator_shl_274(
 }
 pub unsafe fn operator_shl_275(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_month>>,
+    value: LvalueRef<Const<std_chrono_month_day>>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_month;
+    let value = value.as_ptr() as *const std_chrono_month_day;
+    object!(text, Vec<libc::c_char>, |text| __text_258(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_436: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_454: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_455: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_456: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_453: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_436,
-                    __text_255(&raw mut __tmp_436, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_453, {
+                    temporary!(__tmp_454 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_455 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_456 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_453,
+                        ParameterObject::bind(&mut __tmp_454),
+                        ParameterObject::bind(&mut __tmp_455),
+                        LvalueRef::bind(&mut __tmp_456),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13549,18 +13680,36 @@ pub unsafe fn operator_shl_275(
 }
 pub unsafe fn operator_shl_276(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_weekday>>,
+    value: LvalueRef<Const<std_chrono_month>>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_weekday;
+    let value = value.as_ptr() as *const std_chrono_month;
+    object!(text, Vec<libc::c_char>, |text| __text_255(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_437: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_458: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_459: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_460: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_457: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_437,
-                    __text_257(&raw mut __tmp_437, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_457, {
+                    temporary!(__tmp_458 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_459 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_460 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_457,
+                        ParameterObject::bind(&mut __tmp_458),
+                        ParameterObject::bind(&mut __tmp_459),
+                        LvalueRef::bind(&mut __tmp_460),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13568,18 +13717,36 @@ pub unsafe fn operator_shl_276(
 }
 pub unsafe fn operator_shl_277(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_year>>,
+    value: LvalueRef<Const<std_chrono_weekday>>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_year;
+    let value = value.as_ptr() as *const std_chrono_weekday;
+    object!(text, Vec<libc::c_char>, |text| __text_257(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_438: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_462: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_463: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_464: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_461: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_438,
-                    __text_256(&raw mut __tmp_438, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_461, {
+                    temporary!(__tmp_462 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_463 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_464 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_461,
+                        ParameterObject::bind(&mut __tmp_462),
+                        ParameterObject::bind(&mut __tmp_463),
+                        LvalueRef::bind(&mut __tmp_464),
+                    )
+                })),
             ));
             &mut (*out)
         })
@@ -13587,24 +13754,79 @@ pub unsafe fn operator_shl_277(
 }
 pub unsafe fn operator_shl_278(
     out: LvalueRef<Stream>,
-    value: LvalueRef<Const<std_chrono_day>>,
+    value: LvalueRef<Const<std_chrono_year>>,
 ) -> LvalueRef<Stream> {
     let out = out.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *const std_chrono_day;
+    let value = value.as_ptr() as *const std_chrono_year;
+    object!(text, Vec<libc::c_char>, |text| __text_256(
+        text,
+        LvalueRef::bind(value),
+    ));
     return LvalueRef::bind({
-        temporary!(__tmp_439: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_466: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_467: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_468: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_465: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*out).put_str(&string_bytes(
-                &(*temporary!(
-                    __tmp_439,
-                    __text_254(&raw mut __tmp_439, LvalueRef::bind(value),)
-                )),
+                &(*temporary!(__tmp_465, {
+                    temporary!(__tmp_466 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_467 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_468 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_465,
+                        ParameterObject::bind(&mut __tmp_466),
+                        ParameterObject::bind(&mut __tmp_467),
+                        LvalueRef::bind(&mut __tmp_468),
+                    )
+                })),
             ));
             &mut (*out)
         })
     });
 }
-pub static mut none_279: std::cell::LazyCell<i32> =
+pub unsafe fn operator_shl_279(
+    out: LvalueRef<Stream>,
+    value: LvalueRef<Const<std_chrono_day>>,
+) -> LvalueRef<Stream> {
+    let out = out.as_ptr() as *mut Stream;
+    let value = value.as_ptr() as *const std_chrono_day;
+    object!(text, Vec<libc::c_char>, |text| __text_254(
+        text,
+        LvalueRef::bind(value),
+    ));
+    return LvalueRef::bind({
+        temporary!(__tmp_470: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_471: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_472: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_469: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        &mut (*{
+            (*out).put_str(&string_bytes(
+                &(*temporary!(__tmp_469, {
+                    temporary!(__tmp_470 = RandomAccessIterator::Vec((text).as_ptr().cast_mut()));
+                    temporary!(
+                        __tmp_471 = RandomAccessIterator::Vec(
+                            (text).as_ptr().add((text).len() - 1).cast_mut()
+                        )
+                    );
+                    temporary!(__tmp_472 = CxxAllocator::zero_init());
+                    basic_string_construct_269(
+                        &raw mut __tmp_469,
+                        ParameterObject::bind(&mut __tmp_470),
+                        ParameterObject::bind(&mut __tmp_471),
+                        LvalueRef::bind(&mut __tmp_472),
+                    )
+                })),
+            ));
+            &mut (*out)
+        })
+    });
+}
+pub static mut none_280: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { -100000_i32 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -13724,27 +13946,27 @@ impl std_chrono___parsed {
                 (*good) = false;
                 return result;
             }
-            let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_442: std_chrono_year = ZeroInitialization::zero_init());temporary!(__tmp_441: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_440: std_chrono_year_month_day = ZeroInitialization::zero_init());std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_440 =   { temporary!(__tmp_441 =   { temporary!(__tmp_442, std_chrono_year::constructor_2(&raw mut __tmp_442, iso_year ) ); operator_div_213 ( LvalueRef ::bind ( & mut __tmp_442 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_223)) ) , ) }   ); operator_div_215 ( LvalueRef ::bind ( & mut __tmp_441 ) , 4 , ) }   ) ) ) ) , ) } ;
+            let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_475: std_chrono_year = ZeroInitialization::zero_init());temporary!(__tmp_474: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_473: std_chrono_year_month_day = ZeroInitialization::zero_init());std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_473 =   { temporary!(__tmp_474 =   { temporary!(__tmp_475, std_chrono_year::constructor_2(&raw mut __tmp_475, iso_year ) ); operator_div_213 ( LvalueRef ::bind ( & mut __tmp_475 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_223)) ) , ) }   ); operator_div_215 ( LvalueRef ::bind ( & mut __tmp_474 ) , 4 , ) }   ) ) ) ) , ) } ;
             object!(
                 start,
                 std_chrono_weekday::constructor_3(LvalueRef::bind(&first))
             );
             {
-                temporary!(__tmp_445: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-                temporary!(__tmp_444: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-                temporary!(__tmp_447: i32 = ZeroInitialization::zero_init());
-                temporary!(__tmp_446: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-                temporary!(__tmp_443: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-                temporary!(__tmp_449: std_chrono_weekday = ZeroInitialization::zero_init());
-                temporary!(__tmp_448: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                temporary!(__tmp_478: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                temporary!(__tmp_477: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+                temporary!(__tmp_480: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_479: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                temporary!(__tmp_476: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+                temporary!(__tmp_482: std_chrono_weekday = ZeroInitialization::zero_init());
+                temporary!(__tmp_481: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
                 result = {
                     temporary!(
-                        __tmp_443 = {
+                        __tmp_476 = {
                             temporary!(
-                                __tmp_444 = {
+                                __tmp_477 = {
                                     let _t: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & first ;
                                     temporary!(
-                                        __tmp_445 = {
+                                        __tmp_478 = {
                                             let _a: *const std_chrono_weekday = &start;
                                             operator_sub_196(
                                                 LvalueRef::bind(_a),
@@ -13758,36 +13980,36 @@ impl std_chrono___parsed {
                                     );
                                     operator_sub_113(
                                         LvalueRef::bind(_t),
-                                        LvalueRef::bind(&mut __tmp_445),
+                                        LvalueRef::bind(&mut __tmp_478),
                                     )
                                 }
                             );
                             temporary!(
-                                __tmp_446,
+                                __tmp_479,
                                 std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                                    &raw mut __tmp_446,
+                                    &raw mut __tmp_479,
                                     LvalueRef::bind(temporary!(
-                                        __tmp_447 = (((*this).week) - (1)) * (7)
+                                        __tmp_480 = (((*this).week) - (1)) * (7)
                                     ))
                                 )
                             );
                             operator_add_110(
-                                LvalueRef::bind(&mut __tmp_444),
-                                LvalueRef::bind(&mut __tmp_446),
+                                LvalueRef::bind(&mut __tmp_477),
+                                LvalueRef::bind(&mut __tmp_479),
                             )
                         }
                     );
                     temporary!(
-                        __tmp_448 = {
+                        __tmp_481 = {
                             temporary!(
-                                __tmp_449,
+                                __tmp_482,
                                 std_chrono_weekday::constructor_2(
-                                    &raw mut __tmp_449,
+                                    &raw mut __tmp_482,
                                     (*this).weekday as u32
                                 )
                             );
                             operator_sub_196(
-                                LvalueRef::bind(&mut __tmp_449),
+                                LvalueRef::bind(&mut __tmp_482),
                                 LvalueRef::bind(
                                     &(*std::cell::LazyCell::force_mut(&mut *&raw mut Monday_225)),
                                 ),
@@ -13795,8 +14017,8 @@ impl std_chrono___parsed {
                         }
                     );
                     operator_add_110(
-                        LvalueRef::bind(&mut __tmp_443),
-                        LvalueRef::bind(&mut __tmp_448),
+                        LvalueRef::bind(&mut __tmp_476),
+                        LvalueRef::bind(&mut __tmp_481),
                     )
                 }
             };
@@ -13809,18 +14031,18 @@ impl std_chrono___parsed {
         }
         if (((*this).month) != (-100000 as i32)) && (((*this).day) != (-100000 as i32)) {
             object!(ymd, std_chrono_year_month_day, |ymd| {
-                temporary!(__tmp_450: std_chrono_month = ZeroInitialization::zero_init());
-                temporary!(__tmp_451: std_chrono_day = ZeroInitialization::zero_init());
+                temporary!(__tmp_483: std_chrono_month = ZeroInitialization::zero_init());
+                temporary!(__tmp_484: std_chrono_day = ZeroInitialization::zero_init());
                 std_chrono_year_month_day::constructor_2(
                     ymd,
                     LvalueRef::bind(&y),
                     LvalueRef::bind(temporary!(
-                        __tmp_450,
-                        std_chrono_month::constructor_2(&raw mut __tmp_450, (*this).month as u32)
+                        __tmp_483,
+                        std_chrono_month::constructor_2(&raw mut __tmp_483, (*this).month as u32)
                     )),
                     LvalueRef::bind(temporary!(
-                        __tmp_451,
-                        std_chrono_day::constructor_2(&raw mut __tmp_451, (*this).day as u32)
+                        __tmp_484,
+                        std_chrono_day::constructor_2(&raw mut __tmp_484, (*this).day as u32)
                     )),
                 )
             });
@@ -13842,23 +14064,23 @@ impl std_chrono___parsed {
                 return result;
             }
             {
-                temporary!(__tmp_454: std_chrono_year_month = ZeroInitialization::zero_init());
-                temporary!(__tmp_453: std_chrono_year_month_day = ZeroInitialization::zero_init());
-                temporary!(__tmp_452: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-                temporary!(__tmp_456: i32 = ZeroInitialization::zero_init());
-                temporary!(__tmp_455: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                temporary!(__tmp_487: std_chrono_year_month = ZeroInitialization::zero_init());
+                temporary!(__tmp_486: std_chrono_year_month_day = ZeroInitialization::zero_init());
+                temporary!(__tmp_485: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+                temporary!(__tmp_489: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_488: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
                 result = {
-                    temporary!(__tmp_452 = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_453 =   { temporary!(__tmp_454 =   { let _a: *const std_chrono_year  = & y ; operator_div_213 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_223)) ) , ) }   ); operator_div_215 ( LvalueRef ::bind ( & mut __tmp_454 ) , 1 , ) }   ) ) ) ) , ) );
+                    temporary!(__tmp_485 = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_486 =   { temporary!(__tmp_487 =   { let _a: *const std_chrono_year  = & y ; operator_div_213 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_223)) ) , ) }   ); operator_div_215 ( LvalueRef ::bind ( & mut __tmp_487 ) , 1 , ) }   ) ) ) ) , ) );
                     temporary!(
-                        __tmp_455,
+                        __tmp_488,
                         std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                            &raw mut __tmp_455,
-                            LvalueRef::bind(temporary!(__tmp_456 = ((*this).day_of_year) - (1)))
+                            &raw mut __tmp_488,
+                            LvalueRef::bind(temporary!(__tmp_489 = ((*this).day_of_year) - (1)))
                         )
                     );
                     operator_add_110(
-                        LvalueRef::bind(&mut __tmp_452),
-                        LvalueRef::bind(&mut __tmp_455),
+                        LvalueRef::bind(&mut __tmp_485),
+                        LvalueRef::bind(&mut __tmp_488),
                     )
                 }
             };
@@ -13872,23 +14094,23 @@ impl std_chrono___parsed {
             } else {
                 *std::cell::LazyCell::force_mut(&mut *&raw mut Monday_225)
             };
-            let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_458: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_459: std_chrono_weekday_indexed = ZeroInitialization::zero_init());temporary!(__tmp_457: std_chrono_year_month_weekday = ZeroInitialization::zero_init());std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_457 =   { temporary!(__tmp_458 =   { let _a: *const std_chrono_year  = & y ; operator_div_213 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_223)) ) , ) }   ); temporary!(__tmp_459 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const start ) , 1_u32 , ) ); operator_div_216 ( LvalueRef ::bind ( & mut __tmp_458 ) , LvalueRef ::bind ( & mut __tmp_459 ) , ) }   ) ) ) ) , ) } ;
+            let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_491: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_492: std_chrono_weekday_indexed = ZeroInitialization::zero_init());temporary!(__tmp_490: std_chrono_year_month_weekday = ZeroInitialization::zero_init());std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_490 =   { temporary!(__tmp_491 =   { let _a: *const std_chrono_year  = & y ; operator_div_213 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_223)) ) , ) }   ); temporary!(__tmp_492 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const start ) , 1_u32 , ) ); operator_div_216 ( LvalueRef ::bind ( & mut __tmp_491 ) , LvalueRef ::bind ( & mut __tmp_492 ) , ) }   ) ) ) ) , ) } ;
             {
-                temporary!(__tmp_462: i32 = ZeroInitialization::zero_init());
-                temporary!(__tmp_461: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-                temporary!(__tmp_460: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-                temporary!(__tmp_464: std_chrono_weekday = ZeroInitialization::zero_init());
-                temporary!(__tmp_463: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                temporary!(__tmp_495: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_494: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                temporary!(__tmp_493: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+                temporary!(__tmp_497: std_chrono_weekday = ZeroInitialization::zero_init());
+                temporary!(__tmp_496: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
                 result = {
                     temporary!(
-                        __tmp_460 = {
+                        __tmp_493 = {
                             let _t: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & first ;
                             temporary!(
-                                __tmp_461,
+                                __tmp_494,
                                 std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
-                                    &raw mut __tmp_461,
+                                    &raw mut __tmp_494,
                                     LvalueRef::bind(temporary!(
-                                        __tmp_462 = ((if sunday {
+                                        __tmp_495 = ((if sunday {
                                             (*this).week_from_sunday
                                         } else {
                                             (*this).week_from_monday
@@ -13897,41 +14119,41 @@ impl std_chrono___parsed {
                                     ))
                                 )
                             );
-                            operator_add_110(LvalueRef::bind(_t), LvalueRef::bind(&mut __tmp_461))
+                            operator_add_110(LvalueRef::bind(_t), LvalueRef::bind(&mut __tmp_494))
                         }
                     );
                     temporary!(
-                        __tmp_463 = {
+                        __tmp_496 = {
                             temporary!(
-                                __tmp_464,
+                                __tmp_497,
                                 std_chrono_weekday::constructor_2(
-                                    &raw mut __tmp_464,
+                                    &raw mut __tmp_497,
                                     (*this).weekday as u32
                                 )
                             );
                             operator_sub_196(
-                                LvalueRef::bind(&mut __tmp_464),
+                                LvalueRef::bind(&mut __tmp_497),
                                 LvalueRef::bind(&start),
                             )
                         }
                     );
                     operator_add_110(
-                        LvalueRef::bind(&mut __tmp_460),
-                        LvalueRef::bind(&mut __tmp_463),
+                        LvalueRef::bind(&mut __tmp_493),
+                        LvalueRef::bind(&mut __tmp_496),
                     )
                 }
             };
             if {
-                temporary!(__tmp_466: std_chrono_year_month_day = ZeroInitialization::zero_init());
-                temporary!(__tmp_465: std_chrono_year = ZeroInitialization::zero_init());
+                temporary!(__tmp_499: std_chrono_year_month_day = ZeroInitialization::zero_init());
+                temporary!(__tmp_498: std_chrono_year = ZeroInitialization::zero_init());
                 !(std_chrono_year::operator_eq(
                     LvalueRef::bind(
                         &(*(temporary!(
-                            __tmp_465 = std_chrono_year_month_day::year(LvalueRef::bind(
+                            __tmp_498 = std_chrono_year_month_day::year(LvalueRef::bind(
                                 &(*(temporary!(
-                                    __tmp_466,
+                                    __tmp_499,
                                     std_chrono_year_month_day::constructor_3(
-                                        &raw mut __tmp_466,
+                                        &raw mut __tmp_499,
                                         LvalueRef::bind(&result)
                                     )
                                 )))
@@ -14069,15 +14291,15 @@ impl std_chrono___time_reader_char__std_char_traits_char__ {
     unsafe fn at_end(this: LvalueRef<Self>) -> bool {
         let this = this.as_ptr() as *mut std_chrono___time_reader_char__std_char_traits_char__;
         return {
-            temporary!(__tmp_467: i32 = ZeroInitialization::zero_init());
-            temporary!(__tmp_468: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_500: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_501: i32 = ZeroInitialization::zero_init());
             (!((*(*this).in__).is_good()))
                 || ({
-                    temporary!(__tmp_467 = (*(*this).in__).peek());
-                    temporary!(__tmp_468 = char_traits_eof_280());
-                    char_traits_eq_int_type_281(
-                        LvalueRef::bind(&mut __tmp_467),
-                        LvalueRef::bind(&mut __tmp_468),
+                    temporary!(__tmp_500 = (*(*this).in__).peek());
+                    temporary!(__tmp_501 = char_traits_eof_281());
+                    char_traits_eq_int_type_282(
+                        LvalueRef::bind(&mut __tmp_500),
+                        LvalueRef::bind(&mut __tmp_501),
                     )
                 })
         };
@@ -14085,10 +14307,10 @@ impl std_chrono___time_reader_char__std_char_traits_char__ {
     unsafe fn peek(this: LvalueRef<Self>) -> libc::c_char {
         let this = this.as_ptr() as *mut std_chrono___time_reader_char__std_char_traits_char__;
         return {
-            temporary!(__tmp_469: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_502: i32 = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_469 = (*(*this).in__).peek());
-                char_traits_to_char_type_282(LvalueRef::bind(&mut __tmp_469))
+                temporary!(__tmp_502 = (*(*this).in__).peek());
+                char_traits_to_char_type_283(LvalueRef::bind(&mut __tmp_502))
             }
         };
     }
@@ -14304,7 +14526,7 @@ impl std_chrono___time_reader_char__std_char_traits_char__ {
     unsafe fn seconds(this: LvalueRef<Self>, mut width: i32, mut modifier: libc::c_char) {
         let this = this.as_ptr() as *mut std_chrono___time_reader_char__std_char_traits_char__;
         {
-            temporary!(__tmp_470: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_503: i32 = ZeroInitialization::zero_init());
             {
                 let __object = this;
                 let _to: *mut i32 = &mut (*(*this).parsed_).second;
@@ -14313,10 +14535,10 @@ impl std_chrono___time_reader_char__std_char_traits_char__ {
                     LvalueRef::bind(_to),
                     if width != 0 {
                         {
-                            temporary!(__tmp_470 = 2);
+                            temporary!(__tmp_503 = 2);
                             *{
                                 let __a: *const _ = &mut width;
-                                let __b: *const _ = &mut __tmp_470;
+                                let __b: *const _ = &mut __tmp_503;
                                 if LessThanComparable::is_less(
                                     __b.bind_lvalue_const(),
                                     __a.bind_lvalue_const(),
@@ -14849,12 +15071,12 @@ impl std_chrono___time_reader_char__std_char_traits_char__ {
                             == (('-' as libc::c_char) as i32)))
                 {
                     {
-                        let mut __tmp_471 = {
+                        let mut __tmp_504 = {
                             std_chrono___time_reader_char__std_char_traits_char__::peek(
                                 LvalueRef::bind(this),
                             )
                         };
-                        (*(*this).name_).append_chars(&[__tmp_471]);
+                        (*(*this).name_).append_chars(&[__tmp_504]);
                     };
                     (*(*this).in__).get();
                 }
@@ -14889,14 +15111,14 @@ impl std_chrono___time_reader_char__std_char_traits_char__ {
             ))))
         {
             {
-                let mut __tmp_472 = {
+                let mut __tmp_505 = {
                     std_chrono___time_reader_char__std_char_traits_char__::lower(
                         std_chrono___time_reader_char__std_char_traits_char__::peek(
                             LvalueRef::bind(this),
                         ),
                     )
                 };
-                (read).append_chars(&[__tmp_472]);
+                (read).append_chars(&[__tmp_505]);
             };
             (*(*this).in__).get();
         }
@@ -14965,14 +15187,14 @@ return ;
             ))))
         {
             {
-                let mut __tmp_473 = {
+                let mut __tmp_506 = {
                     std_chrono___time_reader_char__std_char_traits_char__::lower(
                         std_chrono___time_reader_char__std_char_traits_char__::peek(
                             LvalueRef::bind(this),
                         ),
                     )
                 };
-                (read).append_chars(&[__tmp_473]);
+                (read).append_chars(&[__tmp_506]);
             };
             (*(*this).in__).get();
         }
@@ -15025,7 +15247,7 @@ return ;
         (*this).good_ = false;
     }
 }
-pub unsafe fn __make_283(
+pub unsafe fn __make_284(
     d: LvalueRef<std_chrono_day>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15038,7 +15260,7 @@ pub unsafe fn __make_283(
     };
     return ((*p).day) != (-100000 as i32);
 }
-pub unsafe fn __make_284(
+pub unsafe fn __make_285(
     m: LvalueRef<std_chrono_month>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15051,7 +15273,7 @@ pub unsafe fn __make_284(
     };
     return ((*p).month) != (-100000 as i32);
 }
-pub unsafe fn __make_285(
+pub unsafe fn __make_286(
     y: LvalueRef<std_chrono_year>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15062,7 +15284,7 @@ pub unsafe fn __make_285(
         std_chrono___parsed::get_year(LvalueRef::bind(&raw const (*p)), LvalueRef::bind(&mut good));
     return good;
 }
-pub unsafe fn __make_286(
+pub unsafe fn __make_287(
     d: LvalueRef<std_chrono_weekday>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15075,7 +15297,7 @@ pub unsafe fn __make_286(
     };
     return ((*p).weekday) != (-100000 as i32);
 }
-pub unsafe fn __make_287(
+pub unsafe fn __make_288(
     d: LvalueRef<std_chrono_month_day>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15083,37 +15305,37 @@ pub unsafe fn __make_287(
     let p = p.as_ptr() as *const std_chrono___parsed;
     let mut m: std_chrono_month = <std_chrono_month>::default();
     let mut in_: std_chrono_day = <std_chrono_day>::default();
-    let good: bool = (__make_284(LvalueRef::bind(&mut m), LvalueRef::bind(p)))
-        && (__make_283(LvalueRef::bind(&mut in_), LvalueRef::bind(p)));
+    let good: bool = (__make_285(LvalueRef::bind(&mut m), LvalueRef::bind(p)))
+        && (__make_284(LvalueRef::bind(&mut in_), LvalueRef::bind(p)));
     (*d) = {
         let _a: *const std_chrono_month = &m;
         operator_div_214(LvalueRef::bind(_a), LvalueRef::bind(&in_))
     };
     return (good) && (std_chrono_month_day::ok(LvalueRef::bind(&raw const (*d))));
 }
-pub unsafe fn __make_288(
+pub unsafe fn __make_289(
     d: LvalueRef<std_chrono_year_month>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
     let d = d.as_ptr() as *mut std_chrono_year_month;
     let p = p.as_ptr() as *const std_chrono___parsed;
     let mut m: std_chrono_month = <std_chrono_month>::default();
-    let mut good: bool = __make_284(LvalueRef::bind(&mut m), LvalueRef::bind(p));
+    let mut good: bool = __make_285(LvalueRef::bind(&mut m), LvalueRef::bind(p));
     {
-        temporary!(__tmp_474: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_507: std_chrono_year = ZeroInitialization::zero_init());
         (*d) = {
             temporary!(
-                __tmp_474 = std_chrono___parsed::get_year(
+                __tmp_507 = std_chrono___parsed::get_year(
                     LvalueRef::bind(&raw const (*p)),
                     LvalueRef::bind(&mut good),
                 )
             );
-            operator_div_213(LvalueRef::bind(&mut __tmp_474), LvalueRef::bind(&m))
+            operator_div_213(LvalueRef::bind(&mut __tmp_507), LvalueRef::bind(&m))
         }
     };
     return good;
 }
-pub unsafe fn __make_289(
+pub unsafe fn __make_290(
     d: LvalueRef<std_chrono_year_month_day>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15121,13 +15343,13 @@ pub unsafe fn __make_289(
     let p = p.as_ptr() as *const std_chrono___parsed;
     let mut good: bool = true;
     {
-        temporary!(__tmp_475: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_508: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
         (*d) = {
             let mut __v: std_chrono_year_month_day = ZeroInitialization::zero_init();
             std_chrono_year_month_day::constructor_3(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_475 = std_chrono___parsed::date(
+                    __tmp_508 = std_chrono___parsed::date(
                         LvalueRef::bind(&raw const (*p)),
                         LvalueRef::bind(&mut good),
                     )
@@ -15138,29 +15360,29 @@ pub unsafe fn __make_289(
     };
     return good;
 }
-pub unsafe fn __time_of_290(
+pub unsafe fn __time_of_291(
     p: LvalueRef<Const<std_chrono___parsed>>,
     good: LvalueRef<bool>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
     let p = p.as_ptr() as *const std_chrono___parsed;
     let good = good.as_ptr() as *mut bool;
     return {
-        temporary!(__tmp_478: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_477: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_476: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_480: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_479: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_511: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_510: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_509: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_513: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_512: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_476,
+                __tmp_509,
                 std_chrono_duration_long__std_ratio_1__1000__::constructor_4_3(
-                    &raw mut __tmp_476,
+                    &raw mut __tmp_509,
                     LvalueRef::bind(temporary!(
-                        __tmp_477,
+                        __tmp_510,
                         std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                            &raw mut __tmp_477,
+                            &raw mut __tmp_510,
                             LvalueRef::bind(temporary!(
-                                __tmp_478 = std_chrono___parsed::time(
+                                __tmp_511 = std_chrono___parsed::time(
                                     LvalueRef::bind(&raw const (*p)),
                                     LvalueRef::bind(good),
                                 )
@@ -15170,53 +15392,15 @@ pub unsafe fn __time_of_290(
                 )
             );
             temporary!(
-                __tmp_479,
+                __tmp_512,
                 std_chrono_duration_long__std_ratio_1__1000__::constructor_3_1(
-                    &raw mut __tmp_479,
-                    LvalueRef::bind(temporary!(__tmp_480 = (*p).fraction as i64))
+                    &raw mut __tmp_512,
+                    LvalueRef::bind(temporary!(__tmp_513 = (*p).fraction as i64))
                 )
             );
             operator_add_85(
-                LvalueRef::bind(&mut __tmp_476),
-                LvalueRef::bind(&mut __tmp_479),
-            )
-        }
-    };
-}
-pub unsafe fn __time_of_291(
-    p: LvalueRef<Const<std_chrono___parsed>>,
-    good: LvalueRef<bool>,
-) -> std_chrono_duration_long__std_ratio_1__1__ {
-    let p = p.as_ptr() as *const std_chrono___parsed;
-    let good = good.as_ptr() as *mut bool;
-    return {
-        temporary!(__tmp_482: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_481: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_484: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_483: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        {
-            temporary!(
-                __tmp_481,
-                std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_481,
-                    LvalueRef::bind(temporary!(
-                        __tmp_482 = std_chrono___parsed::time(
-                            LvalueRef::bind(&raw const (*p)),
-                            LvalueRef::bind(good),
-                        )
-                    ))
-                )
-            );
-            temporary!(
-                __tmp_483,
-                std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_483,
-                    LvalueRef::bind(temporary!(__tmp_484 = (*p).fraction as i64))
-                )
-            );
-            operator_add_83(
-                LvalueRef::bind(&mut __tmp_481),
-                LvalueRef::bind(&mut __tmp_483),
+                LvalueRef::bind(&mut __tmp_509),
+                LvalueRef::bind(&mut __tmp_512),
             )
         }
     };
@@ -15228,17 +15412,17 @@ pub unsafe fn __time_of_292(
     let p = p.as_ptr() as *const std_chrono___parsed;
     let good = good.as_ptr() as *mut bool;
     return {
-        temporary!(__tmp_486: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_485: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_488: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_487: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_515: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_514: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_517: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_516: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_485,
+                __tmp_514,
                 std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_485,
+                    &raw mut __tmp_514,
                     LvalueRef::bind(temporary!(
-                        __tmp_486 = std_chrono___parsed::time(
+                        __tmp_515 = std_chrono___parsed::time(
                             LvalueRef::bind(&raw const (*p)),
                             LvalueRef::bind(good),
                         )
@@ -15246,15 +15430,15 @@ pub unsafe fn __time_of_292(
                 )
             );
             temporary!(
-                __tmp_487,
+                __tmp_516,
                 std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_487,
-                    LvalueRef::bind(temporary!(__tmp_488 = (*p).fraction as i64))
+                    &raw mut __tmp_516,
+                    LvalueRef::bind(temporary!(__tmp_517 = (*p).fraction as i64))
                 )
             );
             operator_add_83(
-                LvalueRef::bind(&mut __tmp_485),
-                LvalueRef::bind(&mut __tmp_487),
+                LvalueRef::bind(&mut __tmp_514),
+                LvalueRef::bind(&mut __tmp_516),
             )
         }
     };
@@ -15266,17 +15450,17 @@ pub unsafe fn __time_of_293(
     let p = p.as_ptr() as *const std_chrono___parsed;
     let good = good.as_ptr() as *mut bool;
     return {
-        temporary!(__tmp_490: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_489: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_492: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_491: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_519: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_518: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_521: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_520: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_489,
+                __tmp_518,
                 std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_489,
+                    &raw mut __tmp_518,
                     LvalueRef::bind(temporary!(
-                        __tmp_490 = std_chrono___parsed::time(
+                        __tmp_519 = std_chrono___parsed::time(
                             LvalueRef::bind(&raw const (*p)),
                             LvalueRef::bind(good),
                         )
@@ -15284,20 +15468,58 @@ pub unsafe fn __time_of_293(
                 )
             );
             temporary!(
-                __tmp_491,
+                __tmp_520,
                 std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_491,
-                    LvalueRef::bind(temporary!(__tmp_492 = (*p).fraction as i64))
+                    &raw mut __tmp_520,
+                    LvalueRef::bind(temporary!(__tmp_521 = (*p).fraction as i64))
                 )
             );
             operator_add_83(
-                LvalueRef::bind(&mut __tmp_489),
-                LvalueRef::bind(&mut __tmp_491),
+                LvalueRef::bind(&mut __tmp_518),
+                LvalueRef::bind(&mut __tmp_520),
             )
         }
     };
 }
-pub unsafe fn __make_294(
+pub unsafe fn __time_of_294(
+    p: LvalueRef<Const<std_chrono___parsed>>,
+    good: LvalueRef<bool>,
+) -> std_chrono_duration_long__std_ratio_1__1__ {
+    let p = p.as_ptr() as *const std_chrono___parsed;
+    let good = good.as_ptr() as *mut bool;
+    return {
+        temporary!(__tmp_523: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_522: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_525: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_524: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_522,
+                std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                    &raw mut __tmp_522,
+                    LvalueRef::bind(temporary!(
+                        __tmp_523 = std_chrono___parsed::time(
+                            LvalueRef::bind(&raw const (*p)),
+                            LvalueRef::bind(good),
+                        )
+                    ))
+                )
+            );
+            temporary!(
+                __tmp_524,
+                std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                    &raw mut __tmp_524,
+                    LvalueRef::bind(temporary!(__tmp_525 = (*p).fraction as i64))
+                )
+            );
+            operator_add_83(
+                LvalueRef::bind(&mut __tmp_522),
+                LvalueRef::bind(&mut __tmp_524),
+            )
+        }
+    };
+}
+pub unsafe fn __make_295(
     d: LvalueRef<std_chrono_duration_long__std_ratio_60__1__>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15306,20 +15528,20 @@ pub unsafe fn __make_294(
     let mut good: bool = (std_chrono___parsed::has_time(LvalueRef::bind(&raw const (*p))))
         || (((*p).days) != ((-100000 as i32) as i64));
     let mut time: std_chrono_duration_long__std_ratio_1__1__ =
-        __time_of_293(LvalueRef::bind(p), LvalueRef::bind(&mut good));
+        __time_of_294(LvalueRef::bind(p), LvalueRef::bind(&mut good));
     if ((*p).days) != ((-100000 as i32) as i64) {
         {
-            temporary!(__tmp_494: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_493: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_527: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_526: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_493,
+                    __tmp_526,
                     std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(
-                        &raw mut __tmp_493,
+                        &raw mut __tmp_526,
                         LvalueRef::bind(temporary!(
-                            __tmp_494,
+                            __tmp_527,
                             std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
-                                &raw mut __tmp_494,
+                                &raw mut __tmp_527,
                                 LvalueRef::bind(&(*p).days)
                             )
                         ))
@@ -15327,7 +15549,7 @@ pub unsafe fn __make_294(
                 );
                 std_chrono_duration_long__std_ratio_1__1__::operator_add_assign(
                     LvalueRef::bind(&raw mut time),
-                    LvalueRef::bind(&mut __tmp_493),
+                    LvalueRef::bind(&mut __tmp_526),
                 )
             }
         };
@@ -15335,7 +15557,7 @@ pub unsafe fn __make_294(
     (*d) = duration_cast_72(LvalueRef::bind(&time));
     return good;
 }
-pub unsafe fn __make_295(
+pub unsafe fn __make_296(
     d: LvalueRef<std_chrono_duration_long__std_ratio_1__1__>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15344,20 +15566,20 @@ pub unsafe fn __make_295(
     let mut good: bool = (std_chrono___parsed::has_time(LvalueRef::bind(&raw const (*p))))
         || (((*p).days) != ((-100000 as i32) as i64));
     let mut time: std_chrono_duration_long__std_ratio_1__1__ =
-        __time_of_291(LvalueRef::bind(p), LvalueRef::bind(&mut good));
+        __time_of_292(LvalueRef::bind(p), LvalueRef::bind(&mut good));
     if ((*p).days) != ((-100000 as i32) as i64) {
         {
-            temporary!(__tmp_496: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_495: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_529: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_528: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_495,
+                    __tmp_528,
                     std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(
-                        &raw mut __tmp_495,
+                        &raw mut __tmp_528,
                         LvalueRef::bind(temporary!(
-                            __tmp_496,
+                            __tmp_529,
                             std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
-                                &raw mut __tmp_496,
+                                &raw mut __tmp_529,
                                 LvalueRef::bind(&(*p).days)
                             )
                         ))
@@ -15365,7 +15587,7 @@ pub unsafe fn __make_295(
                 );
                 std_chrono_duration_long__std_ratio_1__1__::operator_add_assign(
                     LvalueRef::bind(&raw mut time),
-                    LvalueRef::bind(&mut __tmp_495),
+                    LvalueRef::bind(&mut __tmp_528),
                 )
             }
         };
@@ -15373,7 +15595,7 @@ pub unsafe fn __make_295(
     (*d) = duration_cast_74(LvalueRef::bind(&time));
     return good;
 }
-pub unsafe fn __make_296(
+pub unsafe fn __make_297(
     d: LvalueRef<std_chrono_duration_long__std_ratio_1__1000__>,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
@@ -15382,20 +15604,20 @@ pub unsafe fn __make_296(
     let mut good: bool = (std_chrono___parsed::has_time(LvalueRef::bind(&raw const (*p))))
         || (((*p).days) != ((-100000 as i32) as i64));
     let mut time: std_chrono_duration_long__std_ratio_1__1000__ =
-        __time_of_290(LvalueRef::bind(p), LvalueRef::bind(&mut good));
+        __time_of_291(LvalueRef::bind(p), LvalueRef::bind(&mut good));
     if ((*p).days) != ((-100000 as i32) as i64) {
         {
-            temporary!(__tmp_498: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_497: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_531: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_530: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_497,
+                    __tmp_530,
                     std_chrono_duration_long__std_ratio_1__1000__::constructor_4_2(
-                        &raw mut __tmp_497,
+                        &raw mut __tmp_530,
                         LvalueRef::bind(temporary!(
-                            __tmp_498,
+                            __tmp_531,
                             std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
-                                &raw mut __tmp_498,
+                                &raw mut __tmp_531,
                                 LvalueRef::bind(&(*p).days)
                             )
                         ))
@@ -15403,7 +15625,7 @@ pub unsafe fn __make_296(
                 );
                 std_chrono_duration_long__std_ratio_1__1000__::operator_add_assign(
                     LvalueRef::bind(&raw mut time),
-                    LvalueRef::bind(&mut __tmp_497),
+                    LvalueRef::bind(&mut __tmp_530),
                 )
             }
         };
@@ -15411,7 +15633,7 @@ pub unsafe fn __make_296(
     (*d) = duration_cast_75(LvalueRef::bind(&time));
     return good;
 }
-pub unsafe fn __make_297(
+pub unsafe fn __make_298(
     t: LvalueRef<
         std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___,
     >,
@@ -15422,27 +15644,27 @@ pub unsafe fn __make_297(
     let mut good: bool = true;
     let date : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = std_chrono___parsed::date ( LvalueRef::bind(&raw const ( * p ) ) , LvalueRef ::bind ( & mut good ) , ) ;
     let time: std_chrono_duration_long__std_ratio_1__1000__ =
-        __time_of_290(LvalueRef::bind(p), LvalueRef::bind(&mut good));
+        __time_of_291(LvalueRef::bind(p), LvalueRef::bind(&mut good));
     if ((*p).second) == (60) {
         good = false;
     }
     {
-        temporary!(__tmp_501: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_500: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-        temporary!(__tmp_499: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_534: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_533: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_532: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___ = ZeroInitialization::zero_init());
         (*t) = {
             temporary!(
-                __tmp_499 = {
-                    temporary!(__tmp_500, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __tmp_500, LvalueRef::bind(temporary!(__tmp_501 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const date ) , ) ) )) );
-                    operator_add_111(LvalueRef::bind(&mut __tmp_500), LvalueRef::bind(&time))
+                __tmp_532 = {
+                    temporary!(__tmp_533, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __tmp_533, LvalueRef::bind(temporary!(__tmp_534 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const date ) , ) ) )) );
+                    operator_add_111(LvalueRef::bind(&mut __tmp_533), LvalueRef::bind(&time))
                 }
             );
-            time_point_cast_107(LvalueRef::bind(&mut __tmp_499))
+            time_point_cast_107(LvalueRef::bind(&mut __tmp_532))
         }
     };
     return good;
 }
-pub unsafe fn __make_298(
+pub unsafe fn __make_299(
     t: LvalueRef<
         std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___,
     >,
@@ -15453,27 +15675,27 @@ pub unsafe fn __make_298(
     let mut good: bool = true;
     let date : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = std_chrono___parsed::date ( LvalueRef::bind(&raw const ( * p ) ) , LvalueRef ::bind ( & mut good ) , ) ;
     let time: std_chrono_duration_long__std_ratio_1__1__ =
-        __time_of_291(LvalueRef::bind(p), LvalueRef::bind(&mut good));
+        __time_of_292(LvalueRef::bind(p), LvalueRef::bind(&mut good));
     if ((*p).second) == (60) {
         good = false;
     }
     {
-        temporary!(__tmp_504: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_503: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-        temporary!(__tmp_502: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_537: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_536: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_535: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
         (*t) = {
             temporary!(
-                __tmp_502 = {
-                    temporary!(__tmp_503, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __tmp_503, LvalueRef::bind(temporary!(__tmp_504 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const date ) , ) ) )) );
-                    operator_add_112(LvalueRef::bind(&mut __tmp_503), LvalueRef::bind(&time))
+                __tmp_535 = {
+                    temporary!(__tmp_536, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __tmp_536, LvalueRef::bind(temporary!(__tmp_537 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const date ) , ) ) )) );
+                    operator_add_112(LvalueRef::bind(&mut __tmp_536), LvalueRef::bind(&time))
                 }
             );
-            time_point_cast_108(LvalueRef::bind(&mut __tmp_502))
+            time_point_cast_108(LvalueRef::bind(&mut __tmp_535))
         }
     };
     return good;
 }
-pub unsafe fn __make_299(
+pub unsafe fn __make_300(
     t: LvalueRef<
         std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___,
     >,
@@ -15484,27 +15706,27 @@ pub unsafe fn __make_299(
     let mut good: bool = true;
     let date : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = std_chrono___parsed::date ( LvalueRef::bind(&raw const ( * p ) ) , LvalueRef ::bind ( & mut good ) , ) ;
     let time: std_chrono_duration_long__std_ratio_1__1__ =
-        __time_of_292(LvalueRef::bind(p), LvalueRef::bind(&mut good));
+        __time_of_293(LvalueRef::bind(p), LvalueRef::bind(&mut good));
     if ((*p).second) == (60) {
         good = false;
     }
     {
-        temporary!(__tmp_507: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_506: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
-        temporary!(__tmp_505: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_540: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_539: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_538: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
         (*t) = {
             temporary!(
-                __tmp_505 = {
-                    temporary!(__tmp_506, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __tmp_506, LvalueRef::bind(temporary!(__tmp_507 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const date ) , ) ) )) );
-                    operator_add_112(LvalueRef::bind(&mut __tmp_506), LvalueRef::bind(&time))
+                __tmp_538 = {
+                    temporary!(__tmp_539, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __tmp_539, LvalueRef::bind(temporary!(__tmp_540 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const date ) , ) ) )) );
+                    operator_add_112(LvalueRef::bind(&mut __tmp_539), LvalueRef::bind(&time))
                 }
             );
-            time_point_cast_109(LvalueRef::bind(&mut __tmp_505))
+            time_point_cast_109(LvalueRef::bind(&mut __tmp_538))
         }
     };
     return good;
 }
-pub unsafe fn __make_300(
+pub unsafe fn __make_301(
     t: LvalueRef<
         std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___,
     >,
@@ -15513,123 +15735,123 @@ pub unsafe fn __make_300(
     let t =  t.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
     let p = p.as_ptr() as *const std_chrono___parsed;
     object!(local, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___::constructor_1());
-    if !(__make_298(LvalueRef::bind(&mut local), LvalueRef::bind(p))) {
+    if !(__make_299(LvalueRef::bind(&mut local), LvalueRef::bind(p))) {
         return false;
     }
     {
-        temporary!(__tmp_508: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_541: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
         (*t) = {
             let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_508 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const local ) , ) ) )) ;
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_541 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const local ) , ) ) )) ;
             __v
         }
     };
     if ((*p).offset) != (-100000 as i32) {
         {
-            temporary!(__tmp_510: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_509: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_543: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_542: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_509 = {
+                    __tmp_542 = {
                         temporary!(
-                            __tmp_510,
+                            __tmp_543,
                             std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                                &raw mut __tmp_510,
+                                &raw mut __tmp_543,
                                 LvalueRef::bind(&(*p).offset)
                             )
                         );
-                        duration_cast_66(LvalueRef::bind(&mut __tmp_510))
+                        duration_cast_66(LvalueRef::bind(&mut __tmp_543))
                     }
                 );
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ :: operator_sub_assign ( LvalueRef::bind(&raw mut ( * t ) ) , LvalueRef ::bind ( & mut __tmp_509 ) , )
-            }
-        };
-    }
-    return true;
-}
-pub unsafe fn __make_301(
-    t: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >,
-    p: LvalueRef<Const<std_chrono___parsed>>,
-) -> bool {
-    let t =  t.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  ;
-    let p = p.as_ptr() as *const std_chrono___parsed;
-    object!(local, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___::constructor_1());
-    if !(__make_297(LvalueRef::bind(&mut local), LvalueRef::bind(p))) {
-        return false;
-    }
-    {
-        temporary!(__tmp_511: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
-        (*t) = {
-            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_511 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___::time_since_epoch ( LvalueRef::bind(&raw const local ) , ) ) )) ;
-            __v
-        }
-    };
-    if ((*p).offset) != (-100000 as i32) {
-        {
-            temporary!(__tmp_513: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_512: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
-            {
-                temporary!(
-                    __tmp_512 = {
-                        temporary!(
-                            __tmp_513,
-                            std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                                &raw mut __tmp_513,
-                                LvalueRef::bind(&(*p).offset)
-                            )
-                        );
-                        duration_cast_65(LvalueRef::bind(&mut __tmp_513))
-                    }
-                );
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ :: operator_sub_assign ( LvalueRef::bind(&raw mut ( * t ) ) , LvalueRef ::bind ( & mut __tmp_512 ) , )
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ :: operator_sub_assign ( LvalueRef::bind(&raw mut ( * t ) ) , LvalueRef ::bind ( & mut __tmp_542 ) , )
             }
         };
     }
     return true;
 }
 pub unsafe fn __make_302(
+    t: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >,
+    p: LvalueRef<Const<std_chrono___parsed>>,
+) -> bool {
+    let t =  t.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  ;
+    let p = p.as_ptr() as *const std_chrono___parsed;
+    object!(local, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___::constructor_1());
+    if !(__make_298(LvalueRef::bind(&mut local), LvalueRef::bind(p))) {
+        return false;
+    }
+    {
+        temporary!(__tmp_544: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
+        (*t) = {
+            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_544 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1000___::time_since_epoch ( LvalueRef::bind(&raw const local ) , ) ) )) ;
+            __v
+        }
+    };
+    if ((*p).offset) != (-100000 as i32) {
+        {
+            temporary!(__tmp_546: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_545: std_chrono_duration_long__std_ratio_1__1000__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_545 = {
+                        temporary!(
+                            __tmp_546,
+                            std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
+                                &raw mut __tmp_546,
+                                LvalueRef::bind(&(*p).offset)
+                            )
+                        );
+                        duration_cast_65(LvalueRef::bind(&mut __tmp_546))
+                    }
+                );
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ :: operator_sub_assign ( LvalueRef::bind(&raw mut ( * t ) ) , LvalueRef ::bind ( & mut __tmp_545 ) , )
+            }
+        };
+    }
+    return true;
+}
+pub unsafe fn __make_303(
     t: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >,
     p: LvalueRef<Const<std_chrono___parsed>>,
 ) -> bool {
     let t =  t.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
     let p = p.as_ptr() as *const std_chrono___parsed;
     object!(local, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_1());
-    if !(__make_299(LvalueRef::bind(&mut local), LvalueRef::bind(p))) {
+    if !(__make_300(LvalueRef::bind(&mut local), LvalueRef::bind(p))) {
         return false;
     }
     {
-        temporary!(__tmp_514: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_547: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
         (*t) = {
             let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_514 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const local ) , ) ) )) ;
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_547 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const local ) , ) ) )) ;
             __v
         }
     };
     if ((*p).offset) != (-100000 as i32) {
         {
-            temporary!(__tmp_516: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_515: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_549: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_548: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_515 = {
+                    __tmp_548 = {
                         temporary!(
-                            __tmp_516,
+                            __tmp_549,
                             std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                                &raw mut __tmp_516,
+                                &raw mut __tmp_549,
                                 LvalueRef::bind(&(*p).offset)
                             )
                         );
-                        duration_cast_80(LvalueRef::bind(&mut __tmp_516))
+                        duration_cast_80(LvalueRef::bind(&mut __tmp_549))
                     }
                 );
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ :: operator_sub_assign ( LvalueRef::bind(&raw mut ( * t ) ) , LvalueRef ::bind ( & mut __tmp_515 ) , )
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ :: operator_sub_assign ( LvalueRef::bind(&raw mut ( * t ) ) , LvalueRef ::bind ( & mut __tmp_548 ) , )
             }
         };
     }
     return true;
 }
-pub static mut value_303: std::cell::LazyCell<u32> =
+pub static mut value_304: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 3 as u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -15639,7 +15861,7 @@ pub static mut value_303: std::cell::LazyCell<u32> =
 pub struct std_chrono___fraction_width_std_chrono_duration_long__std_ratio_1__1000___ {
     __empty: EmptyObject,
 }
-pub static mut value_304: std::cell::LazyCell<u32> =
+pub static mut value_305: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 0 as u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -15649,7 +15871,7 @@ pub static mut value_304: std::cell::LazyCell<u32> =
 pub struct std_chrono___fraction_width_std_chrono_duration_long__std_ratio_1__1___ {
     __empty: EmptyObject,
 }
-pub static mut value_305: std::cell::LazyCell<u32> =
+pub static mut value_306: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 0 as u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -15659,7 +15881,7 @@ pub static mut value_305: std::cell::LazyCell<u32> =
 pub struct std_chrono___fraction_width_std_chrono_duration_long__std_ratio_86400__1___ {
     __empty: EmptyObject,
 }
-pub static mut value_306: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_307: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15668,7 +15890,7 @@ pub static mut value_306: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_year_month_day_ {
     __empty: EmptyObject,
 }
-pub static mut value_307: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_308: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15677,7 +15899,7 @@ pub static mut value_307: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_year_month_ {
     __empty: EmptyObject,
 }
-pub static mut value_308: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_309: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15686,7 +15908,7 @@ pub static mut value_308: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_month_day_ {
     __empty: EmptyObject,
 }
-pub static mut value_309: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_310: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15695,7 +15917,7 @@ pub static mut value_309: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_month_ {
     __empty: EmptyObject,
 }
-pub static mut value_310: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_311: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15704,7 +15926,7 @@ pub static mut value_310: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_weekday_ {
     __empty: EmptyObject,
 }
-pub static mut value_311: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_312: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15713,7 +15935,7 @@ pub static mut value_311: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_year_ {
     __empty: EmptyObject,
 }
-pub static mut value_312: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut value_313: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -15722,7 +15944,7 @@ pub static mut value_312: std::cell::LazyCell<u32> = std::cell::LazyCell::new(||
 pub struct std_chrono___fraction_width_std_chrono_day_ {
     __empty: EmptyObject,
 }
-pub static mut value_313: std::cell::LazyCell<u32> =
+pub static mut value_314: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 0 as u32 });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -15732,7 +15954,7 @@ pub static mut value_313: std::cell::LazyCell<u32> =
 pub struct std_chrono___fraction_width_std_chrono_duration_long__std_ratio_60__1___ {
     __empty: EmptyObject,
 }
-pub unsafe fn from_stream_314(
+pub unsafe fn from_stream_315(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_duration_long__std_ratio_60__1__>,
@@ -15761,7 +15983,7 @@ pub unsafe fn from_stream_314(
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
-        )) && (__make_294(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        )) && (__make_295(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
         {
             (*value) = result;
             if !(name).is_null() {
@@ -15786,7 +16008,7 @@ pub unsafe fn from_stream_314(
     }
     return LvalueRef::bind(in_);
 }
-pub unsafe fn from_stream_315(
+pub unsafe fn from_stream_316(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >,
@@ -15814,7 +16036,7 @@ pub unsafe fn from_stream_315(
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
-        )) && (__make_301(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        )) && (__make_302(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
         {
             (*value) = result;
             if !(name).is_null() {
@@ -15839,7 +16061,7 @@ pub unsafe fn from_stream_315(
     }
     return LvalueRef::bind(in_);
 }
-pub unsafe fn from_stream_316(
+pub unsafe fn from_stream_317(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
     value: LvalueRef<
@@ -15869,60 +16091,7 @@ pub unsafe fn from_stream_316(
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
-        )) && (__make_298(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
-        {
-            (*value) = result;
-            if !(name).is_null() {
-                {
-                    (*name) = (zone).clone();
-                };
-            }
-            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
-                (*offset) = {
-                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
-                        ZeroInitialization::zero_init();
-                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                        &raw mut __v,
-                        LvalueRef::bind(&parsed.offset),
-                    );
-                    __v
-                };
-            }
-        } else {
-            (*in_).set_state(Stream::FAIL);
-        }
-    }
-    return LvalueRef::bind(in_);
-}
-pub unsafe fn from_stream_317(
-    in_: LvalueRef<Stream>,
-    mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >,
-    mut name: *mut Vec<libc::c_char>,
-    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
-) -> LvalueRef<Stream> {
-    let in_ = in_.as_ptr() as *mut Stream;
-    let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
-    if !((*in_).is_good()) {
-        (*in_).set_state(Stream::FAIL);
-    } else {
-        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
-        let mut zone: Vec<libc::c_char> = vec![0];
-        let _dtor_zone = DestroyGuard::new(&raw mut zone);
-        object!(
-            reader,
-            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
-                LvalueRef::bind(in_),
-                LvalueRef::bind(&mut parsed),
-                LvalueRef::bind(&mut zone),
-                0 as u32
-            )
-        );
-        object!(result, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_1());
-        if (std_chrono___time_reader_char__std_char_traits_char__::read(
-            LvalueRef::bind(&raw mut reader),
-            format,
-        )) && (__make_302(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        )) && (__make_299(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
         {
             (*value) = result;
             if !(name).is_null() {
@@ -15950,6 +16119,59 @@ pub unsafe fn from_stream_317(
 pub unsafe fn from_stream_318(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
+    value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >,
+    mut name: *mut Vec<libc::c_char>,
+    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
+) -> LvalueRef<Stream> {
+    let in_ = in_.as_ptr() as *mut Stream;
+    let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+    if !((*in_).is_good()) {
+        (*in_).set_state(Stream::FAIL);
+    } else {
+        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
+        let mut zone: Vec<libc::c_char> = vec![0];
+        let _dtor_zone = DestroyGuard::new(&raw mut zone);
+        object!(
+            reader,
+            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
+                LvalueRef::bind(in_),
+                LvalueRef::bind(&mut parsed),
+                LvalueRef::bind(&mut zone),
+                0 as u32
+            )
+        );
+        object!(result, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_1());
+        if (std_chrono___time_reader_char__std_char_traits_char__::read(
+            LvalueRef::bind(&raw mut reader),
+            format,
+        )) && (__make_303(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        {
+            (*value) = result;
+            if !(name).is_null() {
+                {
+                    (*name) = (zone).clone();
+                };
+            }
+            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
+                (*offset) = {
+                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
+                        ZeroInitialization::zero_init();
+                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
+                        &raw mut __v,
+                        LvalueRef::bind(&parsed.offset),
+                    );
+                    __v
+                };
+            }
+        } else {
+            (*in_).set_state(Stream::FAIL);
+        }
+    }
+    return LvalueRef::bind(in_);
+}
+pub unsafe fn from_stream_319(
+    in_: LvalueRef<Stream>,
+    mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_year_month_day>,
     mut name: *mut Vec<libc::c_char>,
     mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
@@ -15972,6 +16194,59 @@ pub unsafe fn from_stream_318(
             )
         );
         let mut result: std_chrono_year_month_day = <std_chrono_year_month_day>::default();
+        if (std_chrono___time_reader_char__std_char_traits_char__::read(
+            LvalueRef::bind(&raw mut reader),
+            format,
+        )) && (__make_290(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        {
+            (*value) = result;
+            if !(name).is_null() {
+                {
+                    (*name) = (zone).clone();
+                };
+            }
+            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
+                (*offset) = {
+                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
+                        ZeroInitialization::zero_init();
+                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
+                        &raw mut __v,
+                        LvalueRef::bind(&parsed.offset),
+                    );
+                    __v
+                };
+            }
+        } else {
+            (*in_).set_state(Stream::FAIL);
+        }
+    }
+    return LvalueRef::bind(in_);
+}
+pub unsafe fn from_stream_320(
+    in_: LvalueRef<Stream>,
+    mut format: *const libc::c_char,
+    value: LvalueRef<std_chrono_year_month>,
+    mut name: *mut Vec<libc::c_char>,
+    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
+) -> LvalueRef<Stream> {
+    let in_ = in_.as_ptr() as *mut Stream;
+    let value = value.as_ptr() as *mut std_chrono_year_month;
+    if !((*in_).is_good()) {
+        (*in_).set_state(Stream::FAIL);
+    } else {
+        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
+        let mut zone: Vec<libc::c_char> = vec![0];
+        let _dtor_zone = DestroyGuard::new(&raw mut zone);
+        object!(
+            reader,
+            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
+                LvalueRef::bind(in_),
+                LvalueRef::bind(&mut parsed),
+                LvalueRef::bind(&mut zone),
+                0 as u32
+            )
+        );
+        let mut result: std_chrono_year_month = <std_chrono_year_month>::default();
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
@@ -16000,15 +16275,15 @@ pub unsafe fn from_stream_318(
     }
     return LvalueRef::bind(in_);
 }
-pub unsafe fn from_stream_319(
+pub unsafe fn from_stream_321(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_year_month>,
+    value: LvalueRef<std_chrono_month_day>,
     mut name: *mut Vec<libc::c_char>,
     mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_year_month;
+    let value = value.as_ptr() as *mut std_chrono_month_day;
     if !((*in_).is_good()) {
         (*in_).set_state(Stream::FAIL);
     } else {
@@ -16024,7 +16299,7 @@ pub unsafe fn from_stream_319(
                 0 as u32
             )
         );
-        let mut result: std_chrono_year_month = <std_chrono_year_month>::default();
+        let mut result: std_chrono_month_day = <std_chrono_month_day>::default();
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
@@ -16053,60 +16328,7 @@ pub unsafe fn from_stream_319(
     }
     return LvalueRef::bind(in_);
 }
-pub unsafe fn from_stream_320(
-    in_: LvalueRef<Stream>,
-    mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_month_day>,
-    mut name: *mut Vec<libc::c_char>,
-    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
-) -> LvalueRef<Stream> {
-    let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_month_day;
-    if !((*in_).is_good()) {
-        (*in_).set_state(Stream::FAIL);
-    } else {
-        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
-        let mut zone: Vec<libc::c_char> = vec![0];
-        let _dtor_zone = DestroyGuard::new(&raw mut zone);
-        object!(
-            reader,
-            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
-                LvalueRef::bind(in_),
-                LvalueRef::bind(&mut parsed),
-                LvalueRef::bind(&mut zone),
-                0 as u32
-            )
-        );
-        let mut result: std_chrono_month_day = <std_chrono_month_day>::default();
-        if (std_chrono___time_reader_char__std_char_traits_char__::read(
-            LvalueRef::bind(&raw mut reader),
-            format,
-        )) && (__make_287(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
-        {
-            (*value) = result;
-            if !(name).is_null() {
-                {
-                    (*name) = (zone).clone();
-                };
-            }
-            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
-                (*offset) = {
-                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
-                        ZeroInitialization::zero_init();
-                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                        &raw mut __v,
-                        LvalueRef::bind(&parsed.offset),
-                    );
-                    __v
-                };
-            }
-        } else {
-            (*in_).set_state(Stream::FAIL);
-        }
-    }
-    return LvalueRef::bind(in_);
-}
-pub unsafe fn from_stream_321(
+pub unsafe fn from_stream_322(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_month>,
@@ -16131,112 +16353,6 @@ pub unsafe fn from_stream_321(
             )
         );
         let mut result: std_chrono_month = <std_chrono_month>::default();
-        if (std_chrono___time_reader_char__std_char_traits_char__::read(
-            LvalueRef::bind(&raw mut reader),
-            format,
-        )) && (__make_284(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
-        {
-            (*value) = result;
-            if !(name).is_null() {
-                {
-                    (*name) = (zone).clone();
-                };
-            }
-            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
-                (*offset) = {
-                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
-                        ZeroInitialization::zero_init();
-                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                        &raw mut __v,
-                        LvalueRef::bind(&parsed.offset),
-                    );
-                    __v
-                };
-            }
-        } else {
-            (*in_).set_state(Stream::FAIL);
-        }
-    }
-    return LvalueRef::bind(in_);
-}
-pub unsafe fn from_stream_322(
-    in_: LvalueRef<Stream>,
-    mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_weekday>,
-    mut name: *mut Vec<libc::c_char>,
-    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
-) -> LvalueRef<Stream> {
-    let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_weekday;
-    if !((*in_).is_good()) {
-        (*in_).set_state(Stream::FAIL);
-    } else {
-        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
-        let mut zone: Vec<libc::c_char> = vec![0];
-        let _dtor_zone = DestroyGuard::new(&raw mut zone);
-        object!(
-            reader,
-            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
-                LvalueRef::bind(in_),
-                LvalueRef::bind(&mut parsed),
-                LvalueRef::bind(&mut zone),
-                0 as u32
-            )
-        );
-        let mut result: std_chrono_weekday = <std_chrono_weekday>::default();
-        if (std_chrono___time_reader_char__std_char_traits_char__::read(
-            LvalueRef::bind(&raw mut reader),
-            format,
-        )) && (__make_286(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
-        {
-            (*value) = result;
-            if !(name).is_null() {
-                {
-                    (*name) = (zone).clone();
-                };
-            }
-            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
-                (*offset) = {
-                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
-                        ZeroInitialization::zero_init();
-                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                        &raw mut __v,
-                        LvalueRef::bind(&parsed.offset),
-                    );
-                    __v
-                };
-            }
-        } else {
-            (*in_).set_state(Stream::FAIL);
-        }
-    }
-    return LvalueRef::bind(in_);
-}
-pub unsafe fn from_stream_323(
-    in_: LvalueRef<Stream>,
-    mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_year>,
-    mut name: *mut Vec<libc::c_char>,
-    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
-) -> LvalueRef<Stream> {
-    let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_year;
-    if !((*in_).is_good()) {
-        (*in_).set_state(Stream::FAIL);
-    } else {
-        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
-        let mut zone: Vec<libc::c_char> = vec![0];
-        let _dtor_zone = DestroyGuard::new(&raw mut zone);
-        object!(
-            reader,
-            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
-                LvalueRef::bind(in_),
-                LvalueRef::bind(&mut parsed),
-                LvalueRef::bind(&mut zone),
-                0 as u32
-            )
-        );
-        let mut result: std_chrono_year = <std_chrono_year>::default();
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
@@ -16265,15 +16381,15 @@ pub unsafe fn from_stream_323(
     }
     return LvalueRef::bind(in_);
 }
-pub unsafe fn from_stream_324(
+pub unsafe fn from_stream_323(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_day>,
+    value: LvalueRef<std_chrono_weekday>,
     mut name: *mut Vec<libc::c_char>,
     mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_day;
+    let value = value.as_ptr() as *mut std_chrono_weekday;
     if !((*in_).is_good()) {
         (*in_).set_state(Stream::FAIL);
     } else {
@@ -16289,11 +16405,64 @@ pub unsafe fn from_stream_324(
                 0 as u32
             )
         );
-        let mut result: std_chrono_day = <std_chrono_day>::default();
+        let mut result: std_chrono_weekday = <std_chrono_weekday>::default();
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
-        )) && (__make_283(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        )) && (__make_287(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        {
+            (*value) = result;
+            if !(name).is_null() {
+                {
+                    (*name) = (zone).clone();
+                };
+            }
+            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
+                (*offset) = {
+                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
+                        ZeroInitialization::zero_init();
+                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
+                        &raw mut __v,
+                        LvalueRef::bind(&parsed.offset),
+                    );
+                    __v
+                };
+            }
+        } else {
+            (*in_).set_state(Stream::FAIL);
+        }
+    }
+    return LvalueRef::bind(in_);
+}
+pub unsafe fn from_stream_324(
+    in_: LvalueRef<Stream>,
+    mut format: *const libc::c_char,
+    value: LvalueRef<std_chrono_year>,
+    mut name: *mut Vec<libc::c_char>,
+    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
+) -> LvalueRef<Stream> {
+    let in_ = in_.as_ptr() as *mut Stream;
+    let value = value.as_ptr() as *mut std_chrono_year;
+    if !((*in_).is_good()) {
+        (*in_).set_state(Stream::FAIL);
+    } else {
+        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
+        let mut zone: Vec<libc::c_char> = vec![0];
+        let _dtor_zone = DestroyGuard::new(&raw mut zone);
+        object!(
+            reader,
+            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
+                LvalueRef::bind(in_),
+                LvalueRef::bind(&mut parsed),
+                LvalueRef::bind(&mut zone),
+                0 as u32
+            )
+        );
+        let mut result: std_chrono_year = <std_chrono_year>::default();
+        if (std_chrono___time_reader_char__std_char_traits_char__::read(
+            LvalueRef::bind(&raw mut reader),
+            format,
+        )) && (__make_286(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
         {
             (*value) = result;
             if !(name).is_null() {
@@ -16321,12 +16490,12 @@ pub unsafe fn from_stream_324(
 pub unsafe fn from_stream_325(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_duration_long__std_ratio_1__1__>,
+    value: LvalueRef<std_chrono_day>,
     mut name: *mut Vec<libc::c_char>,
     mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_1__1__;
+    let value = value.as_ptr() as *mut std_chrono_day;
     if !((*in_).is_good()) {
         (*in_).set_state(Stream::FAIL);
     } else {
@@ -16342,12 +16511,11 @@ pub unsafe fn from_stream_325(
                 0 as u32
             )
         );
-        let mut result: std_chrono_duration_long__std_ratio_1__1__ =
-            <std_chrono_duration_long__std_ratio_1__1__>::default();
+        let mut result: std_chrono_day = <std_chrono_day>::default();
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
-        )) && (__make_295(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        )) && (__make_284(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
         {
             (*value) = result;
             if !(name).is_null() {
@@ -16375,12 +16543,12 @@ pub unsafe fn from_stream_325(
 pub unsafe fn from_stream_326(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
-    value: LvalueRef<std_chrono_duration_long__std_ratio_1__1000__>,
+    value: LvalueRef<std_chrono_duration_long__std_ratio_1__1__>,
     mut name: *mut Vec<libc::c_char>,
     mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
-    let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_1__1000__;
+    let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_1__1__;
     if !((*in_).is_good()) {
         (*in_).set_state(Stream::FAIL);
     } else {
@@ -16393,11 +16561,11 @@ pub unsafe fn from_stream_326(
                 LvalueRef::bind(in_),
                 LvalueRef::bind(&mut parsed),
                 LvalueRef::bind(&mut zone),
-                3 as u32
+                0 as u32
             )
         );
-        let mut result: std_chrono_duration_long__std_ratio_1__1000__ =
-            <std_chrono_duration_long__std_ratio_1__1000__>::default();
+        let mut result: std_chrono_duration_long__std_ratio_1__1__ =
+            <std_chrono_duration_long__std_ratio_1__1__>::default();
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
@@ -16429,6 +16597,60 @@ pub unsafe fn from_stream_326(
 pub unsafe fn from_stream_327(
     in_: LvalueRef<Stream>,
     mut format: *const libc::c_char,
+    value: LvalueRef<std_chrono_duration_long__std_ratio_1__1000__>,
+    mut name: *mut Vec<libc::c_char>,
+    mut offset: *mut std_chrono_duration_long__std_ratio_60__1__,
+) -> LvalueRef<Stream> {
+    let in_ = in_.as_ptr() as *mut Stream;
+    let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_1__1000__;
+    if !((*in_).is_good()) {
+        (*in_).set_state(Stream::FAIL);
+    } else {
+        let mut parsed: std_chrono___parsed = <std_chrono___parsed>::default();
+        let mut zone: Vec<libc::c_char> = vec![0];
+        let _dtor_zone = DestroyGuard::new(&raw mut zone);
+        object!(
+            reader,
+            std_chrono___time_reader_char__std_char_traits_char__::constructor_1(
+                LvalueRef::bind(in_),
+                LvalueRef::bind(&mut parsed),
+                LvalueRef::bind(&mut zone),
+                3 as u32
+            )
+        );
+        let mut result: std_chrono_duration_long__std_ratio_1__1000__ =
+            <std_chrono_duration_long__std_ratio_1__1000__>::default();
+        if (std_chrono___time_reader_char__std_char_traits_char__::read(
+            LvalueRef::bind(&raw mut reader),
+            format,
+        )) && (__make_297(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        {
+            (*value) = result;
+            if !(name).is_null() {
+                {
+                    (*name) = (zone).clone();
+                };
+            }
+            if (!(offset).is_null()) && ((parsed.offset) != (-100000 as i32)) {
+                (*offset) = {
+                    let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
+                        ZeroInitialization::zero_init();
+                    std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
+                        &raw mut __v,
+                        LvalueRef::bind(&parsed.offset),
+                    );
+                    __v
+                };
+            }
+        } else {
+            (*in_).set_state(Stream::FAIL);
+        }
+    }
+    return LvalueRef::bind(in_);
+}
+pub unsafe fn from_stream_328(
+    in_: LvalueRef<Stream>,
+    mut format: *const libc::c_char,
     value: LvalueRef<
         std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___,
     >,
@@ -16456,7 +16678,7 @@ pub unsafe fn from_stream_327(
         if (std_chrono___time_reader_char__std_char_traits_char__::read(
             LvalueRef::bind(&raw mut reader),
             format,
-        )) && (__make_300(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
+        )) && (__make_301(LvalueRef::bind(&mut result), LvalueRef::bind(&parsed)))
         {
             (*value) = result;
             if !(name).is_null() {
@@ -16481,13 +16703,13 @@ pub unsafe fn from_stream_327(
     }
     return LvalueRef::bind(in_);
 }
-pub unsafe fn operator_shr_328(
+pub unsafe fn operator_shr_329(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ >>,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
     let parser =  parser.as_ptr() as *const std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____  ;
-    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_327 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
+    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_328 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -16495,7 +16717,7 @@ pub unsafe fn operator_shr_328(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ { pub format : *const libc::c_char , pub value : *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ , pub name : *mut Vec<libc::c_char> , pub offset : *mut std_chrono_duration_long__std_ratio_60__1__ , }
-pub unsafe fn operator_shr_329(
+pub unsafe fn operator_shr_330(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ >>,
 ) -> LvalueRef<Stream> {
@@ -16507,7 +16729,7 @@ pub unsafe fn operator_shr_329(
             let _value: *mut std_chrono_duration_long__std_ratio_60__1__ = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_314(
+            from_stream_315(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16530,13 +16752,13 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_dura
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_330(
+pub unsafe fn operator_shr_331(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____ >>,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
     let parser =  parser.as_ptr() as *const std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____  ;
-    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_315 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
+    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_316 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -16544,13 +16766,13 @@ pub unsafe fn operator_shr_330(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____ { pub format : *const libc::c_char , pub value : *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ , pub name : *mut Vec<libc::c_char> , pub offset : *mut std_chrono_duration_long__std_ratio_60__1__ , }
-pub unsafe fn operator_shr_331(
+pub unsafe fn operator_shr_332(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____ >>,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
     let parser =  parser.as_ptr() as *const std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____  ;
-    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_316 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
+    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_317 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -16565,13 +16787,13 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_time
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_332(
+pub unsafe fn operator_shr_333(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____ >>,
 ) -> LvalueRef<Stream> {
     let in_ = in_.as_ptr() as *mut Stream;
     let parser =  parser.as_ptr() as *const std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____  ;
-    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_317 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
+    return LvalueRef ::bind (  (  { let _format: *const libc::c_char  = ( * parser ) . format ; let _value: *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & mut ( * ( * parser ) . value ) ; let _name: *mut Vec<libc::c_char>  = ( * parser ) . name ; let _offset: *mut std_chrono_duration_long__std_ratio_60__1__  = ( * parser ) . offset ; from_stream_318 ( LvalueRef ::bind ( in_ ) , _format , LvalueRef ::bind ( _value ) , _name , _offset , ) }   ).as_ptr() as *mut Stream   ) ;
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -16579,7 +16801,7 @@ pub unsafe fn operator_shr_332(
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____ { pub format : *const libc::c_char , pub value : *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ , pub name : *mut Vec<libc::c_char> , pub offset : *mut std_chrono_duration_long__std_ratio_60__1__ , }
-pub unsafe fn operator_shr_333(
+pub unsafe fn operator_shr_334(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<
         Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_day_>,
@@ -16594,7 +16816,7 @@ pub unsafe fn operator_shr_333(
             let _value: *mut std_chrono_year_month_day = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_318(
+            from_stream_319(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16616,7 +16838,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_year
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_334(
+pub unsafe fn operator_shr_335(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<
         Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_>,
@@ -16631,7 +16853,7 @@ pub unsafe fn operator_shr_334(
             let _value: *mut std_chrono_year_month = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_319(
+            from_stream_320(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16653,7 +16875,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_year
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_335(
+pub unsafe fn operator_shr_336(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<
         Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_day_>,
@@ -16668,7 +16890,7 @@ pub unsafe fn operator_shr_335(
             let _value: *mut std_chrono_month_day = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_320(
+            from_stream_321(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16690,7 +16912,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_mont
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_336(
+pub unsafe fn operator_shr_337(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<
         Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_>,
@@ -16705,7 +16927,7 @@ pub unsafe fn operator_shr_336(
             let _value: *mut std_chrono_month = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_321(
+            from_stream_322(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16727,7 +16949,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_mont
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_337(
+pub unsafe fn operator_shr_338(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<
         Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_weekday_>,
@@ -16742,7 +16964,7 @@ pub unsafe fn operator_shr_337(
             let _value: *mut std_chrono_weekday = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_322(
+            from_stream_323(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16764,7 +16986,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_week
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_338(
+pub unsafe fn operator_shr_339(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<
         Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_>,
@@ -16779,7 +17001,7 @@ pub unsafe fn operator_shr_338(
             let _value: *mut std_chrono_year = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_323(
+            from_stream_324(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16801,7 +17023,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_year
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_339(
+pub unsafe fn operator_shr_340(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_day_>>,
 ) -> LvalueRef<Stream> {
@@ -16814,7 +17036,7 @@ pub unsafe fn operator_shr_339(
             let _value: *mut std_chrono_day = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_324(
+            from_stream_325(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16836,7 +17058,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_day_
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_340(
+pub unsafe fn operator_shr_341(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1___ >>,
 ) -> LvalueRef<Stream> {
@@ -16848,7 +17070,7 @@ pub unsafe fn operator_shr_340(
             let _value: *mut std_chrono_duration_long__std_ratio_1__1__ = &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_325(
+            from_stream_326(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16871,7 +17093,7 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_dura
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
 }
-pub unsafe fn operator_shr_341(
+pub unsafe fn operator_shr_342(
     in_: LvalueRef<Stream>,
     parser: LvalueRef<Const<std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1000___ >>,
 ) -> LvalueRef<Stream> {
@@ -16884,7 +17106,7 @@ pub unsafe fn operator_shr_341(
                 &mut (*(*parser).value);
             let _name: *mut Vec<libc::c_char> = (*parser).name;
             let _offset: *mut std_chrono_duration_long__std_ratio_60__1__ = (*parser).offset;
-            from_stream_326(
+            from_stream_327(
                 LvalueRef::bind(in_),
                 _format,
                 LvalueRef::bind(_value),
@@ -16906,23 +17128,23 @@ pub struct std_chrono___time_parser_char__std_char_traits_char___std_chrono_dura
     pub value: *mut std_chrono_duration_long__std_ratio_1__1000__,
     pub name: *mut Vec<libc::c_char>,
     pub offset: *mut std_chrono_duration_long__std_ratio_60__1__,
-}pub unsafe fn parse_342 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_duration_long__std_ratio_60__1__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___{
+}pub unsafe fn parse_343 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_duration_long__std_ratio_60__1__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___{
     let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_60__1__;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_343 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____{
+}pub unsafe fn parse_344 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____{
     let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_344 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____{
+}pub unsafe fn parse_345 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____{
     let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___  ;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_345 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____{
+}pub unsafe fn parse_346 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____{
     let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___  ;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_346 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____{
+}pub unsafe fn parse_347 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____{
     let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
 }
-pub unsafe fn parse_347(
+pub unsafe fn parse_348(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_year_month_day>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_day_ {
@@ -16934,7 +17156,7 @@ pub unsafe fn parse_347(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_348(
+pub unsafe fn parse_349(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_year_month>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_ {
@@ -16946,7 +17168,7 @@ pub unsafe fn parse_348(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_349(
+pub unsafe fn parse_350(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_month_day>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_day_ {
@@ -16958,7 +17180,7 @@ pub unsafe fn parse_349(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_350(
+pub unsafe fn parse_351(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_month>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_ {
@@ -16970,7 +17192,7 @@ pub unsafe fn parse_350(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_351(
+pub unsafe fn parse_352(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_weekday>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_weekday_ {
@@ -16982,7 +17204,7 @@ pub unsafe fn parse_351(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_352(
+pub unsafe fn parse_353(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_year>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_ {
@@ -16994,7 +17216,7 @@ pub unsafe fn parse_352(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_353(
+pub unsafe fn parse_354(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_day>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_day_ {
@@ -17006,819 +17228,27 @@ pub unsafe fn parse_353(
         offset: std::ptr::null_mut(),
     };
 }
-pub unsafe fn parse_354(
+pub unsafe fn parse_355(
     mut format: *const libc::c_char,
     value: LvalueRef<std_chrono_duration_long__std_ratio_1__1__>,
 ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1___
 {
     let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_1__1__;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1___ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_355 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_duration_long__std_ratio_1__1000__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1000___{
+}pub unsafe fn parse_356 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_duration_long__std_ratio_1__1000__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1000___{
     let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_1__1000__;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1000___ { format : format , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_356 ( format: LvalueRef<Const<Vec<libc::c_char> >>, value: LvalueRef<std_chrono_duration_long__std_ratio_60__1__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___{
+}pub unsafe fn parse_357 ( format: LvalueRef<Const<Vec<libc::c_char> >>, value: LvalueRef<std_chrono_duration_long__std_ratio_60__1__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___{
     let format = format.as_ptr() as *const Vec<libc::c_char>;
     let value = value.as_ptr() as *mut std_chrono_duration_long__std_ratio_60__1__;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ { format : (  * format   ).as_ptr() , value : ( value ) , name : std::ptr::null_mut() , offset : std::ptr::null_mut() , } ;
-}pub unsafe fn parse_357 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >, name: LvalueRef<Vec<libc::c_char> >, offset: LvalueRef<std_chrono_duration_long__std_ratio_60__1__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____{
+}pub unsafe fn parse_358 ( mut format : *const libc::c_char , value: LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >, name: LvalueRef<Vec<libc::c_char> >, offset: LvalueRef<std_chrono_duration_long__std_ratio_60__1__ >, ) -> std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____{
     let value =  value.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
     let name = name.as_ptr() as *mut Vec<libc::c_char>;
     let offset = offset.as_ptr() as *mut std_chrono_duration_long__std_ratio_60__1__;
     return std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ { format : format , value : ( value ) , name : ( name ) , offset : ( offset ) , } ;
 }
-pub unsafe fn read_358(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_517: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_517 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    object!(value, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_1());
-    {
-        temporary!(__tmp_518: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_518 = parse_343(format, LvalueRef::bind(&mut value),));
-            operator_shr_328(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_518))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_268(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_519,) => {
-                (*__tmp_519).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
 pub unsafe fn read_359(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_520: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_520 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    object!(value, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___::constructor_1());
-    {
-        temporary!(__tmp_521: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_521 = parse_344(format, LvalueRef::bind(&mut value),));
-            operator_shr_330(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_521))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_269(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_522,) => {
-                (*__tmp_522).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_360(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_523: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_523 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    object!(value, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___::constructor_1());
-    {
-        temporary!(__tmp_524: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_524 = parse_345(format, LvalueRef::bind(&mut value),));
-            operator_shr_331(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_524))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_270(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_525,) => {
-                (*__tmp_525).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_361(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_526: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_526 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    object!(value, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_1());
-    {
-        temporary!(__tmp_527: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_527 = parse_346(format, LvalueRef::bind(&mut value),));
-            operator_shr_332(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_527))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_271(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_528,) => {
-                (*__tmp_528).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_362(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_529: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_529 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_year_month_day = <std_chrono_year_month_day>::default();
-    {
-        temporary!(__tmp_530: std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_day_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_530 = parse_347(format, LvalueRef::bind(&mut value),));
-            operator_shr_333(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_530))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_272(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_531,) => {
-                (*__tmp_531).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_363(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_532: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_532 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_year_month = <std_chrono_year_month>::default();
-    {
-        temporary!(__tmp_533: std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_533 = parse_348(format, LvalueRef::bind(&mut value),));
-            operator_shr_334(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_533))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_273(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_534,) => {
-                (*__tmp_534).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_364(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_535: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_535 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_month_day = <std_chrono_month_day>::default();
-    {
-        temporary!(__tmp_536: std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_day_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_536 = parse_349(format, LvalueRef::bind(&mut value),));
-            operator_shr_335(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_536))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_274(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_537,) => {
-                (*__tmp_537).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_365(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_538: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_538 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_month = <std_chrono_month>::default();
-    {
-        temporary!(__tmp_539: std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_539 = parse_350(format, LvalueRef::bind(&mut value),));
-            operator_shr_336(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_539))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_275(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_540,) => {
-                (*__tmp_540).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_366(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_541: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_541 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_weekday = <std_chrono_weekday>::default();
-    {
-        temporary!(__tmp_542: std_chrono___time_parser_char__std_char_traits_char___std_chrono_weekday_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_542 = parse_351(format, LvalueRef::bind(&mut value),));
-            operator_shr_337(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_542))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_276(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_543,) => {
-                (*__tmp_543).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_367(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_544: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_544 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_year = <std_chrono_year>::default();
-    {
-        temporary!(__tmp_545: std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_545 = parse_352(format, LvalueRef::bind(&mut value),));
-            operator_shr_338(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_545))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_277(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_546,) => {
-                (*__tmp_546).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_368(mut format: *const libc::c_char, mut text: *const libc::c_char) {
-    let mut in_: Stream = {
-        temporary!(__tmp_547: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        Stream::from_bytes(
-            string_bytes(&std::mem::replace(
-                &mut (*(temporary!(
-                    __tmp_547 = std::slice::from_raw_parts(
-                        text,
-                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                ))),
-                vec![0],
-            )),
-            (Stream::IN) | Stream::IN,
-        )
-    };
-    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_day = <std_chrono_day>::default();
-    {
-        temporary!(__tmp_548: std_chrono___time_parser_char__std_char_traits_char___std_chrono_day_ = ZeroInitialization::zero_init());
-        {
-            let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_548 = parse_353(format, LvalueRef::bind(&mut value),));
-            operator_shr_339(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_548))
-        }
-    };
-    {
-        {
-            {
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
-                };
-                {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
-                }
-            };
-            {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
-            }
-        };
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        }
-    };
-    if (in_).is_failed() {
-        {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
-        };
-    } else {
-        match ((({
-            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_278(LvalueRef::bind(_out), LvalueRef::bind(&value))
-        })
-        .as_ptr() as *mut Stream) as *mut Stream,)
-        {
-            (__tmp_549,) => {
-                (*__tmp_549).put('\n' as libc::c_char);
-            }
-        };
-    }
-}
-pub unsafe fn read_369(mut format: *const libc::c_char, mut text: *const libc::c_char) {
     let mut in_: Stream = {
         temporary!(__tmp_550: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
@@ -17836,52 +17266,42 @@ pub unsafe fn read_369(mut format: *const libc::c_char, mut text: *const libc::c
         )
     };
     let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_duration_long__std_ratio_1__1__ =
-        <std_chrono_duration_long__std_ratio_1__1__>::default();
+    object!(value, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_1());
     {
-        temporary!(__tmp_551: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_551: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ = ZeroInitialization::zero_init());
         {
             let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_551 = parse_354(format, LvalueRef::bind(&mut value),));
-            operator_shr_340(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_551))
+            temporary!(__tmp_551 = parse_344(format, LvalueRef::bind(&mut value),));
+            operator_shr_329(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_551))
         }
     };
     {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
         }
     };
     if (in_).is_failed() {
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
         };
     } else {
         match ((({
             let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_266(LvalueRef::bind(_out), LvalueRef::bind(&value))
+            operator_shl_268(LvalueRef::bind(_out), LvalueRef::bind(&value))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
@@ -17891,7 +17311,7 @@ pub unsafe fn read_369(mut format: *const libc::c_char, mut text: *const libc::c
         };
     }
 }
-pub unsafe fn read_370(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+pub unsafe fn read_360(mut format: *const libc::c_char, mut text: *const libc::c_char) {
     let mut in_: Stream = {
         temporary!(__tmp_553: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
@@ -17909,52 +17329,42 @@ pub unsafe fn read_370(mut format: *const libc::c_char, mut text: *const libc::c
         )
     };
     let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_duration_long__std_ratio_60__1__ =
-        <std_chrono_duration_long__std_ratio_60__1__>::default();
+    object!(value, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000___::constructor_1());
     {
-        temporary!(__tmp_554: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_554: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000____ = ZeroInitialization::zero_init());
         {
             let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_554 = parse_342(format, LvalueRef::bind(&mut value),));
-            operator_shr_329(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_554))
+            temporary!(__tmp_554 = parse_345(format, LvalueRef::bind(&mut value),));
+            operator_shr_331(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_554))
         }
     };
     {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
         }
     };
     if (in_).is_failed() {
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
         };
     } else {
         match ((({
             let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            operator_shl_265(LvalueRef::bind(_out), LvalueRef::bind(&value))
+            operator_shl_270(LvalueRef::bind(_out), LvalueRef::bind(&value))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
@@ -17964,7 +17374,7 @@ pub unsafe fn read_370(mut format: *const libc::c_char, mut text: *const libc::c
         };
     }
 }
-pub unsafe fn read_371(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+pub unsafe fn read_361(mut format: *const libc::c_char, mut text: *const libc::c_char) {
     let mut in_: Stream = {
         temporary!(__tmp_556: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
@@ -17982,47 +17392,733 @@ pub unsafe fn read_371(mut format: *const libc::c_char, mut text: *const libc::c
         )
     };
     let _dtor_in_ = DestroyGuard::new(&raw mut in_);
-    let mut value: std_chrono_duration_long__std_ratio_1__1000__ =
-        <std_chrono_duration_long__std_ratio_1__1000__>::default();
+    object!(value, std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1___::constructor_1());
     {
-        temporary!(__tmp_557: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1000___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_557: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_1__1____ = ZeroInitialization::zero_init());
         {
             let _in_: *mut Stream = &mut in_;
-            temporary!(__tmp_557 = parse_355(format, LvalueRef::bind(&mut value),));
-            operator_shr_341(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_557))
+            temporary!(__tmp_557 = parse_346(format, LvalueRef::bind(&mut value),));
+            operator_shr_332(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_557))
         }
     };
     {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((format) as *const libc::c_char).to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" of \'".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
                 }
             };
             {
-                (*libcc2rs::cout_unsafe())
-                    .put_str(::std::ffi::CStr::from_ptr((text) as *const libc::c_char).to_bytes());
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\': ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
         }
     };
     if (in_).is_failed() {
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"fail\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_271(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_558,) => {
+                (*__tmp_558).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_362(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_559: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_559 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    object!(value, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_1());
+    {
+        temporary!(__tmp_560: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_560 = parse_347(format, LvalueRef::bind(&mut value),));
+            operator_shr_333(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_560))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_272(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_561,) => {
+                (*__tmp_561).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_363(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_562: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_562 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_year_month_day = <std_chrono_year_month_day>::default();
+    {
+        temporary!(__tmp_563: std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_day_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_563 = parse_348(format, LvalueRef::bind(&mut value),));
+            operator_shr_334(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_563))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_273(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_564,) => {
+                (*__tmp_564).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_364(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_565: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_565 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_year_month = <std_chrono_year_month>::default();
+    {
+        temporary!(__tmp_566: std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_month_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_566 = parse_349(format, LvalueRef::bind(&mut value),));
+            operator_shr_335(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_566))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_274(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_567,) => {
+                (*__tmp_567).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_365(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_568: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_568 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_month_day = <std_chrono_month_day>::default();
+    {
+        temporary!(__tmp_569: std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_day_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_569 = parse_350(format, LvalueRef::bind(&mut value),));
+            operator_shr_336(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_569))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_275(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_570,) => {
+                (*__tmp_570).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_366(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_571: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_571 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_month = <std_chrono_month>::default();
+    {
+        temporary!(__tmp_572: std_chrono___time_parser_char__std_char_traits_char___std_chrono_month_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_572 = parse_351(format, LvalueRef::bind(&mut value),));
+            operator_shr_337(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_572))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_276(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_573,) => {
+                (*__tmp_573).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_367(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_574: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_574 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_weekday = <std_chrono_weekday>::default();
+    {
+        temporary!(__tmp_575: std_chrono___time_parser_char__std_char_traits_char___std_chrono_weekday_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_575 = parse_352(format, LvalueRef::bind(&mut value),));
+            operator_shr_338(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_575))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_277(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_576,) => {
+                (*__tmp_576).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_368(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_577: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_577 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_year = <std_chrono_year>::default();
+    {
+        temporary!(__tmp_578: std_chrono___time_parser_char__std_char_traits_char___std_chrono_year_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_578 = parse_353(format, LvalueRef::bind(&mut value),));
+            operator_shr_339(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_578))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_278(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_579,) => {
+                (*__tmp_579).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_369(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_580: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_580 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_day = <std_chrono_day>::default();
+    {
+        temporary!(__tmp_581: std_chrono___time_parser_char__std_char_traits_char___std_chrono_day_ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_581 = parse_354(format, LvalueRef::bind(&mut value),));
+            operator_shr_340(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_581))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_279(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_582,) => {
+                (*__tmp_582).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_370(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_583: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_583 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_duration_long__std_ratio_1__1__ =
+        <std_chrono_duration_long__std_ratio_1__1__>::default();
+    {
+        temporary!(__tmp_584: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_584 = parse_355(format, LvalueRef::bind(&mut value),));
+            operator_shr_341(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_584))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_266(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_585,) => {
+                (*__tmp_585).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_371(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_586: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_586 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_duration_long__std_ratio_60__1__ =
+        <std_chrono_duration_long__std_ratio_60__1__>::default();
+    {
+        temporary!(__tmp_587: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_587 = parse_343(format, LvalueRef::bind(&mut value),));
+            operator_shr_330(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_587))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
+        };
+    } else {
+        match ((({
+            let _out: *mut Stream = &mut (*libcc2rs::cout_unsafe());
+            operator_shl_265(LvalueRef::bind(_out), LvalueRef::bind(&value))
+        })
+        .as_ptr() as *mut Stream) as *mut Stream,)
+        {
+            (__tmp_588,) => {
+                (*__tmp_588).put('\n' as libc::c_char);
+            }
+        };
+    }
+}
+pub unsafe fn read_372(mut format: *const libc::c_char, mut text: *const libc::c_char) {
+    let mut in_: Stream = {
+        temporary!(__tmp_589: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        Stream::from_bytes(
+            string_bytes(&std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_589 = std::slice::from_raw_parts(
+                        text,
+                        (0..).take_while(|&i| *(text).add(i) != 0).count() + 1
+                    )
+                    .to_vec()
+                ))),
+                vec![0],
+            )),
+            (Stream::IN) | Stream::IN,
+        )
+    };
+    let _dtor_in_ = DestroyGuard::new(&raw mut in_);
+    let mut value: std_chrono_duration_long__std_ratio_1__1000__ =
+        <std_chrono_duration_long__std_ratio_1__1000__>::default();
+    {
+        temporary!(__tmp_590: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_1__1000___ = ZeroInitialization::zero_init());
+        {
+            let _in_: *mut Stream = &mut in_;
+            temporary!(__tmp_590 = parse_356(format, LvalueRef::bind(&mut value),));
+            operator_shr_342(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_590))
+        }
+    };
+    {
+        {
+            {
+                {
+                    (*libcc2rs::cout_unsafe()).put_c_str((format) as *const libc::c_char);
+                };
+                {
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c" of \'".as_ptr()) as *const libc::c_char);
+                }
+            };
+            {
+                (*libcc2rs::cout_unsafe()).put_c_str((text) as *const libc::c_char);
+            }
+        };
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\': ".as_ptr()) as *const libc::c_char);
+        }
+    };
+    if (in_).is_failed() {
+        {
+            (*libcc2rs::cout_unsafe()).put_c_str((c"fail\n".as_ptr()) as *const libc::c_char);
         };
     } else {
         match ((({
@@ -18031,8 +18127,8 @@ pub unsafe fn read_371(mut format: *const libc::c_char, mut text: *const libc::c
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_558,) => {
-                (*__tmp_558).put('\n' as libc::c_char);
+            (__tmp_591,) => {
+                (*__tmp_591).put('\n' as libc::c_char);
             }
         };
     }
@@ -18044,43 +18140,43 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    read_358(c"%F %T".as_ptr(), c"2024-02-29 13:14:15".as_ptr());
-    read_358(c"%F %T %z".as_ptr(), c"2024-02-29 13:14:15 +0530".as_ptr());
-    read_358(c"%F".as_ptr(), c"2024-01-01".as_ptr());
-    read_359(
+    read_359(c"%F %T".as_ptr(), c"2024-02-29 13:14:15".as_ptr());
+    read_359(c"%F %T %z".as_ptr(), c"2024-02-29 13:14:15 +0530".as_ptr());
+    read_359(c"%F".as_ptr(), c"2024-01-01".as_ptr());
+    read_360(
         c"%Y/%m/%d %H:%M:%S".as_ptr(),
         c"2024/02/29 13:14:15.678".as_ptr(),
     );
-    read_360(c"%F %R".as_ptr(), c"2024-02-29 13:14".as_ptr());
-    read_361(c"%d %b %Y".as_ptr(), c"7 Mar 1999".as_ptr());
-    read_361(
+    read_361(c"%F %R".as_ptr(), c"2024-02-29 13:14".as_ptr());
+    read_362(c"%d %b %Y".as_ptr(), c"7 Mar 1999".as_ptr());
+    read_362(
         c"%A, %B %d, %Y".as_ptr(),
         c"Monday, march 08, 1999".as_ptr(),
     );
-    read_361(c"%F".as_ptr(), c"2023-02-29".as_ptr());
-    read_362(c"%D".as_ptr(), c"12/31/99".as_ptr());
-    read_362(c"%Y-%j".as_ptr(), c"2024-060".as_ptr());
-    read_362(c"%G-W%V-%u".as_ptr(), c"2020-W53-7".as_ptr());
-    read_362(c"%F".as_ptr(), c"2024-13-01".as_ptr());
-    read_362(c"%F".as_ptr(), c"2024-1-1".as_ptr());
-    read_363(c"%Y %b".as_ptr(), c"2024 feb".as_ptr());
-    read_364(c"%m-%d".as_ptr(), c"02-29".as_ptr());
-    read_365(c"%B".as_ptr(), c"september".as_ptr());
-    read_366(c"%a".as_ptr(), c"wed".as_ptr());
-    read_367(c"%y".as_ptr(), c"70".as_ptr());
-    read_368(c"%d".as_ptr(), c"31".as_ptr());
-    read_369(c"%H:%M:%S".as_ptr(), c"01:02:03".as_ptr());
-    read_370(c"%H:%M".as_ptr(), c"100:02".as_ptr());
-    read_371(c"%S".as_ptr(), c"5.25".as_ptr());
-    read_369(c"%I:%M:%S %p".as_ptr(), c"12:00:01 AM".as_ptr());
-    read_369(c"%I:%M %p".as_ptr(), c"11:59 pm".as_ptr());
+    read_362(c"%F".as_ptr(), c"2023-02-29".as_ptr());
+    read_363(c"%D".as_ptr(), c"12/31/99".as_ptr());
+    read_363(c"%Y-%j".as_ptr(), c"2024-060".as_ptr());
+    read_363(c"%G-W%V-%u".as_ptr(), c"2020-W53-7".as_ptr());
+    read_363(c"%F".as_ptr(), c"2024-13-01".as_ptr());
+    read_363(c"%F".as_ptr(), c"2024-1-1".as_ptr());
+    read_364(c"%Y %b".as_ptr(), c"2024 feb".as_ptr());
+    read_365(c"%m-%d".as_ptr(), c"02-29".as_ptr());
+    read_366(c"%B".as_ptr(), c"september".as_ptr());
+    read_367(c"%a".as_ptr(), c"wed".as_ptr());
+    read_368(c"%y".as_ptr(), c"70".as_ptr());
+    read_369(c"%d".as_ptr(), c"31".as_ptr());
+    read_370(c"%H:%M:%S".as_ptr(), c"01:02:03".as_ptr());
+    read_371(c"%H:%M".as_ptr(), c"100:02".as_ptr());
+    read_372(c"%S".as_ptr(), c"5.25".as_ptr());
+    read_370(c"%I:%M:%S %p".as_ptr(), c"12:00:01 AM".as_ptr());
+    read_370(c"%I:%M %p".as_ptr(), c"11:59 pm".as_ptr());
     {
         let mut in_: Stream = {
-            temporary!(__tmp_559: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_592: Vec<libc::c_char> = ZeroInitialization::zero_init());
             Stream::from_bytes(
                 string_bytes(&std::mem::replace(
                     &mut (*(temporary!(
-                        __tmp_559 = std::slice::from_raw_parts(
+                        __tmp_592 = std::slice::from_raw_parts(
                             c"2024-01-02T03:04:05 +02:30 EET rest".as_ptr(),
                             (0..)
                                 .take_while(|&i| *(c"2024-01-02T03:04:05 +02:30 EET rest".as_ptr())
@@ -18105,23 +18201,23 @@ unsafe fn main_0() -> i32 {
         let mut offset: std_chrono_duration_long__std_ratio_60__1__ =
             <std_chrono_duration_long__std_ratio_60__1__>::default();
         {
-            temporary!(__tmp_561: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ = ZeroInitialization::zero_init());
+            temporary!(__tmp_594: std_chrono___time_parser_char__std_char_traits_char___std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1____ = ZeroInitialization::zero_init());
             match ((({
                 let _in_: *mut Stream = &mut in_;
                 temporary!(
-                    __tmp_561 = parse_357(
+                    __tmp_594 = parse_358(
                         c"%FT%T %Ez %Z".as_ptr(),
                         LvalueRef::bind(&mut time),
                         LvalueRef::bind(&mut zone),
                         LvalueRef::bind(&mut offset),
                     )
                 );
-                operator_shr_328(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_561))
+                operator_shr_329(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_594))
             })
             .as_ptr() as *mut Stream) as *mut Stream,)
             {
-                (__tmp_560,) => {
-                    (*__tmp_560).extract_string(&mut rest);
+                (__tmp_593,) => {
+                    (*__tmp_593).extract_string(&mut rest);
                 }
             }
         };
@@ -18134,51 +18230,51 @@ unsafe fn main_0() -> i32 {
                 as *mut Stream)
                 as *mut Stream,)
             {
-                (__tmp_567,) => {
-                    (*__tmp_567).put(' ' as libc::c_char);
-                    &raw mut (*__tmp_567)
+                (__tmp_600,) => {
+                    (*__tmp_600).put(' ' as libc::c_char);
+                    &raw mut (*__tmp_600)
                 }
             } as *mut Stream,)
             {
-                (__tmp_566,) => {
-                    (*__tmp_566).put_str(&string_bytes(&zone));
-                    &raw mut (*__tmp_566)
+                (__tmp_599,) => {
+                    (*__tmp_599).put_str(&string_bytes(&zone));
+                    &raw mut (*__tmp_599)
                 }
             } as *mut Stream,)
             {
-                (__tmp_565,) => {
-                    (*__tmp_565).put(' ' as libc::c_char);
-                    &mut (*__tmp_565)
+                (__tmp_598,) => {
+                    (*__tmp_598).put(' ' as libc::c_char);
+                    &mut (*__tmp_598)
                 }
             });
             operator_shl_265(LvalueRef::bind(_out), LvalueRef::bind(&offset))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_564,) => {
-                (*__tmp_564).put(' ' as libc::c_char);
-                &raw mut (*__tmp_564)
+            (__tmp_597,) => {
+                (*__tmp_597).put(' ' as libc::c_char);
+                &raw mut (*__tmp_597)
             }
         } as *mut Stream,)
         {
-            (__tmp_563,) => {
-                (*__tmp_563).put_str(&string_bytes(&rest));
-                &raw mut (*__tmp_563)
+            (__tmp_596,) => {
+                (*__tmp_596).put_str(&string_bytes(&rest));
+                &raw mut (*__tmp_596)
             }
         } as *mut Stream,)
         {
-            (__tmp_562,) => {
-                (*__tmp_562).put('\n' as libc::c_char);
+            (__tmp_595,) => {
+                (*__tmp_595).put('\n' as libc::c_char);
             }
         };
     }
     {
         let mut in_: Stream = {
-            temporary!(__tmp_568: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_601: Vec<libc::c_char> = ZeroInitialization::zero_init());
             Stream::from_bytes(
                 string_bytes(&std::mem::replace(
                     &mut (*(temporary!(
-                        __tmp_568 = std::slice::from_raw_parts(
+                        __tmp_601 = std::slice::from_raw_parts(
                             c"10:20,11:30;".as_ptr(),
                             (0..)
                                 .take_while(|&i| *(c"10:20,11:30;".as_ptr()).add(i) != 0)
@@ -18199,27 +18295,27 @@ unsafe fn main_0() -> i32 {
             <std_chrono_duration_long__std_ratio_60__1__>::default();
         let mut comma: libc::c_char = 0 as libc::c_char;
         {
-            temporary!(__tmp_570: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ = ZeroInitialization::zero_init());
-            temporary!(__tmp_572: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_571: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_603: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_605: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_604: std_chrono___time_parser_char__std_char_traits_char___std_chrono_duration_long__std_ratio_60__1___ = ZeroInitialization::zero_init());
             {
                 let _in_: *mut Stream = &mut (*match ((({
                     let _in_: *mut Stream = &mut in_;
-                    temporary!(__tmp_570 = parse_342(c"%H:%M".as_ptr(), LvalueRef::bind(&mut a),));
-                    operator_shr_329(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_570))
+                    temporary!(__tmp_603 = parse_343(c"%H:%M".as_ptr(), LvalueRef::bind(&mut a),));
+                    operator_shr_330(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_603))
                 })
                 .as_ptr() as *mut Stream)
                     as *mut Stream,)
                 {
-                    (__tmp_569,) => {
-                        (*__tmp_569).extract(&mut comma);
-                        &mut (*__tmp_569)
+                    (__tmp_602,) => {
+                        (*__tmp_602).extract(&mut comma);
+                        &mut (*__tmp_602)
                     }
                 });
                 temporary!(
-                    __tmp_571 = {
+                    __tmp_604 = {
                         temporary!(
-                            __tmp_572 = std::slice::from_raw_parts(
+                            __tmp_605 = std::slice::from_raw_parts(
                                 c"%H:%M".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"%H:%M".as_ptr()).add(i) != 0)
@@ -18228,10 +18324,10 @@ unsafe fn main_0() -> i32 {
                             )
                             .to_vec()
                         );
-                        parse_356(LvalueRef::bind(&mut __tmp_572), LvalueRef::bind(&mut b))
+                        parse_357(LvalueRef::bind(&mut __tmp_605), LvalueRef::bind(&mut b))
                     }
                 );
-                operator_shr_329(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_571))
+                operator_shr_330(LvalueRef::bind(_in_), LvalueRef::bind(&mut __tmp_604))
             }
         };
         match (match (match ((({
@@ -18242,32 +18338,32 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut Stream)
                 as *mut Stream,)
             {
-                (__tmp_576,) => {
-                    (*__tmp_576).put(comma);
-                    &mut (*__tmp_576)
+                (__tmp_609,) => {
+                    (*__tmp_609).put(comma);
+                    &mut (*__tmp_609)
                 }
             });
             operator_shl_265(LvalueRef::bind(_out), LvalueRef::bind(&b))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_575,) => {
-                (*__tmp_575).put(' ' as libc::c_char);
-                &raw mut (*__tmp_575)
+            (__tmp_608,) => {
+                (*__tmp_608).put(' ' as libc::c_char);
+                &raw mut (*__tmp_608)
             }
         } as *mut Stream,)
         {
-            (__tmp_574,) => {
-                (*__tmp_574).put((in_).is_good());
-                &raw mut (*__tmp_574)
+            (__tmp_607,) => {
+                (*__tmp_607).put((in_).is_good());
+                &raw mut (*__tmp_607)
             }
         } as *mut Stream,)
         {
-            (__tmp_573,) => {
-                (*__tmp_573).put('\n' as libc::c_char);
+            (__tmp_606,) => {
+                (*__tmp_606).put('\n' as libc::c_char);
             }
         };
-        from_stream_314(
+        from_stream_315(
             LvalueRef::bind(&mut in_),
             c"!%M".as_ptr(),
             LvalueRef::bind(&mut a),
@@ -18275,13 +18371,13 @@ unsafe fn main_0() -> i32 {
             std::ptr::null_mut(),
         );
         {
-            temporary!(__tmp_577: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_610: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
             assert!(
                 ((in_).is_failed())
                     && ({
                         let _a: *const std_chrono_duration_long__std_ratio_60__1__ = &a;
-                        temporary!(__tmp_577 = operator_literal_min_117(620_u64,));
-                        operator_eq_96(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_577))
+                        temporary!(__tmp_610 = operator_literal_min_117(620_u64,));
+                        operator_eq_96(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_610))
                     })
             )
         };
@@ -18300,9 +18396,9 @@ pub unsafe fn basic_string_construct_161(
     'loop_: while (first) != (last) {
         'for_body: {
             {
-                let mut __tmp_578 = { *first };
+                let mut __tmp_611 = { *first };
                 (string).pop();
-                (string).push(__tmp_578);
+                (string).push(__tmp_611);
                 (string).push(0)
             };
         }
@@ -18311,7 +18407,7 @@ pub unsafe fn basic_string_construct_161(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_construct_372(
+pub unsafe fn basic_string_construct_269(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
@@ -18328,12 +18424,43 @@ pub unsafe fn basic_string_construct_372(
     ) {
         'for_body: {
             {
-                let mut __tmp_579 = {
+                let mut __tmp_612 = {
+                    *((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
+                        as *const libc::c_char)
+                };
+                (string).pop();
+                (string).push(__tmp_612);
+                (string).push(0)
+            };
+        }
+        PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
+    }
+    __return.write(std::mem::replace(&mut string, vec![0]));
+    return;
+}
+pub unsafe fn basic_string_construct_373(
+    __return: *mut Vec<libc::c_char>,
+    first: ParameterObject<RandomAccessIterator<libc::c_char>>,
+    last: ParameterObject<RandomAccessIterator<libc::c_char>>,
+    _a2: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
+) {
+    let first = first.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
+    let _a2 = _a2.as_ptr() as *const CxxAllocator<libc::c_char>;
+    let mut string: Vec<libc::c_char> = vec![0];
+    let _dtor_string = DestroyGuard::new(&raw mut string);
+    'loop_: while NotEqualComparable::is_not_equal(
+        (first).bind_lvalue_const(),
+        (last).bind_lvalue_const(),
+    ) {
+        'for_body: {
+            {
+                let mut __tmp_613 = {
                     *((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
                         as *mut libc::c_char)
                 };
                 (string).pop();
-                (string).push(__tmp_579);
+                (string).push(__tmp_613);
                 (string).push(0)
             };
         }
@@ -18351,27 +18478,27 @@ pub unsafe fn basic_string_append_243(
     let last = last.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     return LvalueRef::bind({
-        temporary!(__tmp_581: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_582: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_583: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_580: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_615: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_616: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_617: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_614: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*self_).append_chars(
-                (*temporary!(__tmp_580, {
+                (*temporary!(__tmp_614, {
                     temporary!(
-                        __tmp_581,
-                        Constructor::construct(&raw mut __tmp_581, ((first).bind_lvalue_const(),))
+                        __tmp_615,
+                        Constructor::construct(&raw mut __tmp_615, ((first).bind_lvalue_const(),))
                     );
                     temporary!(
-                        __tmp_582,
-                        Constructor::construct(&raw mut __tmp_582, ((last).bind_lvalue_const(),))
+                        __tmp_616,
+                        Constructor::construct(&raw mut __tmp_616, ((last).bind_lvalue_const(),))
                     );
-                    temporary!(__tmp_583 = CxxAllocator::zero_init());
-                    basic_string_construct_372(
-                        &raw mut __tmp_580,
-                        ParameterObject::bind(&mut __tmp_581),
-                        ParameterObject::bind(&mut __tmp_582),
-                        LvalueRef::bind(&mut __tmp_583),
+                    temporary!(__tmp_617 = CxxAllocator::zero_init());
+                    basic_string_construct_373(
+                        &raw mut __tmp_614,
+                        ParameterObject::bind(&mut __tmp_615),
+                        ParameterObject::bind(&mut __tmp_616),
+                        LvalueRef::bind(&mut __tmp_617),
                     )
                 }))
                 .chars(),
@@ -18388,12 +18515,12 @@ pub unsafe fn basic_string_insert_178(
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     return LvalueRef::bind({
-        temporary!(__tmp_584: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_618: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*self_).insert_chars(
                 pos,
                 (*temporary!(
-                    __tmp_584 = vec![c; (n) as usize]
+                    __tmp_618 = vec![c; (n) as usize]
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
@@ -18414,29 +18541,29 @@ pub unsafe fn basic_string_insert_179(
     let position = position.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let mut pos: usize = {
-        temporary!(__tmp_586: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_620: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         (match (
-            temporary!(__tmp_586 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
+            temporary!(__tmp_620 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
                 as *const RandomAccessIterator<libc::c_char>,
         ) {
-            (__tmp_585,) => {
+            (__tmp_619,) => {
                 let mut __r: isize = 0;
                 Subtraction::subtraction(
                     &raw mut __r,
                     (position).bind_lvalue_const(),
-                    (__tmp_585).bind_lvalue_const(),
+                    (__tmp_619).bind_lvalue_const(),
                 );
                 __r
             }
         }) as usize
     };
     {
-        temporary!(__tmp_587: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_621: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             (*self_).insert_chars(
                 pos,
                 (*temporary!(
-                    __tmp_587 = vec![c; (1_usize) as usize]
+                    __tmp_621 = vec![c; (1_usize) as usize]
                         .iter()
                         .cloned()
                         .chain(std::iter::once(0))
@@ -18475,19 +18602,19 @@ pub unsafe fn basic_string_operator_PlusEqual_241(
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let view = view.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
     return LvalueRef::bind({
-        let mut __tmp_588 = {
+        let mut __tmp_622 = {
             std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                 &raw const (*view),
             ))
         };
-        let mut __tmp_589 = {
+        let mut __tmp_623 = {
             std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                 &raw const (*view),
             ))
         };
         {
             (*self_).splice((*self_).len().saturating_sub(1)..(*self_).len(), {
-                let mut v = ::std::slice::from_raw_parts(__tmp_588, __tmp_589).to_vec();
+                let mut v = ::std::slice::from_raw_parts(__tmp_622, __tmp_623).to_vec();
                 v.push(0);
                 v
             });
@@ -18502,19 +18629,19 @@ pub unsafe fn basic_string_append_177(
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let view = view.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
     return LvalueRef::bind({
-        let mut __tmp_590 = {
+        let mut __tmp_624 = {
             std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                 &raw const (*view),
             ))
         };
-        let mut __tmp_591 = {
+        let mut __tmp_625 = {
             std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                 &raw const (*view),
             ))
         };
         {
             (*self_).splice((*self_).len().saturating_sub(1)..(*self_).len(), {
-                let mut v = ::std::slice::from_raw_parts(__tmp_590, __tmp_591).to_vec();
+                let mut v = ::std::slice::from_raw_parts(__tmp_624, __tmp_625).to_vec();
                 v.push(0);
                 v
             });
@@ -18541,14 +18668,14 @@ pub unsafe fn char_traits_lt_154(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn char_traits_eof_280() -> i32 {
+pub unsafe fn char_traits_eof_281() -> i32 {
     return -1_i32 as i32;
 }
-pub unsafe fn char_traits_to_char_type_282(c: LvalueRef<Const<i32>>) -> libc::c_char {
+pub unsafe fn char_traits_to_char_type_283(c: LvalueRef<Const<i32>>) -> libc::c_char {
     let c = c.as_ptr() as *const i32;
     return (*c) as libc::c_char;
 }
-pub unsafe fn char_traits_eq_int_type_281(
+pub unsafe fn char_traits_eq_int_type_282(
     a: LvalueRef<Const<i32>>,
     b: LvalueRef<Const<i32>>,
 ) -> bool {
@@ -18628,8 +18755,7 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const __chrono_date_231);
     std::cell::LazyCell::force(&*&raw const __chrono_date_time_232);
     std::cell::LazyCell::force(&*&raw const __chrono_all_233);
-    std::cell::LazyCell::force(&*&raw const none_279);
-    std::cell::LazyCell::force(&*&raw const value_303);
+    std::cell::LazyCell::force(&*&raw const none_280);
     std::cell::LazyCell::force(&*&raw const value_304);
     std::cell::LazyCell::force(&*&raw const value_305);
     std::cell::LazyCell::force(&*&raw const value_306);
@@ -18640,4 +18766,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const value_311);
     std::cell::LazyCell::force(&*&raw const value_312);
     std::cell::LazyCell::force(&*&raw const value_313);
+    std::cell::LazyCell::force(&*&raw const value_314);
 }

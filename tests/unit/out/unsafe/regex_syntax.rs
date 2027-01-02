@@ -1341,11 +1341,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1363,7 +1359,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1380,6 +1376,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -1479,7 +1479,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.as_ptr() as *const std_length_error;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1490,7 +1490,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_ptr() as *mut std_length_error;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -1589,7 +1589,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.as_ptr() as *const std_out_of_range;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1600,7 +1600,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_ptr() as *mut std_out_of_range;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -1717,11 +1717,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_runtime_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1739,7 +1735,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1756,6 +1752,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_runtime_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_runtime_error {
@@ -2369,14 +2369,20 @@ impl std___pointer_block_std___cpp2rust_regex_automaton_std_regex_traits_char___
 impl std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ {}
 pub unsafe fn make_shared_14(
     __return: *mut std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___,
-    args: RvalueRef<std_regex_constants_syntax_option_type>,
+    args_0: RvalueRef<std_regex_constants_syntax_option_type>,
+    args_1: LvalueRef<Const<std_regex_traits_char_>>,
 ) {
-    let args = args.as_ptr() as *mut std_regex_constants_syntax_option_type;
+    let args_0 = args_0.as_ptr() as *mut std_regex_constants_syntax_option_type;
+    let args_1 = args_1.as_ptr() as *const std_regex_traits_char_;
     let mut p: *mut std___cpp2rust_regex_automaton_std_regex_traits_char__ = {
         let __p: *mut std___cpp2rust_regex_automaton_std_regex_traits_char__ = Box::leak(Box::new(
             <std___cpp2rust_regex_automaton_std_regex_traits_char__>::zero_init(),
         ));
-        std___cpp2rust_regex_automaton_std_regex_traits_char__::constructor_1(__p, *args);
+        std___cpp2rust_regex_automaton_std_regex_traits_char__::constructor_1(
+            __p,
+            *args_0,
+            LvalueRef::bind(args_1),
+        );
         __p
     };
     std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_3_1(
@@ -2806,7 +2812,7 @@ impl std_regex_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_regex_error>>) {
         let _a0 = _a0.as_ptr() as *const std_regex_error;
-        std_runtime_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2818,7 +2824,7 @@ impl std_regex_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_regex_error>) {
         let _a0 = _a0.as_ptr() as *mut std_regex_error;
-        std_runtime_error::constructor_5(
+        std_runtime_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -4460,7 +4466,9 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
     pub unsafe fn constructor_1(
         this: *mut Self,
         mut flags: std_regex_constants_syntax_option_type,
+        traits: LvalueRef<Const<std_regex_traits_char_>>,
     ) {
+        let traits = traits.as_ptr() as *const std_regex_traits_char_;
         (&raw mut (*this).flags).write(flags);
         (&raw mut (*this).subexpressions).write(0_usize);
         Constructor::construct(&raw mut (*this).states, ());
@@ -4477,7 +4485,7 @@ impl std___cpp2rust_regex_automaton_std_regex_traits_char__ {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).matchers));
             }
         });
-        (&raw mut (*this).traits).write(<std_regex_traits_char_>::default());
+        (&raw mut (*this).traits).write(*traits);
     }
     pub unsafe fn insert(
         this: LvalueRef<Self>,
@@ -5667,8 +5675,10 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         this: *mut Self,
         text: LvalueRef<Const<Vec<libc::c_char>>>,
         mut flags: std_regex_constants_syntax_option_type,
+        traits: LvalueRef<Const<std_regex_traits_char_>>,
     ) {
         let text = text.as_ptr() as *const Vec<libc::c_char>;
+        let traits = traits.as_ptr() as *const std_regex_traits_char_;
         {
             temporary!(__tmp_47: std_regex_constants_syntax_option_type = ZeroInitialization::zero_init());
             {
@@ -5676,7 +5686,11 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
                     __tmp_47 =
                         std___cpp2rust_regex_compiler_std_regex_traits_char__::validate(flags,)
                 );
-                make_shared_14(&raw mut (*this).automaton, RvalueRef::bind(&mut __tmp_47))
+                make_shared_14(
+                    &raw mut (*this).automaton,
+                    RvalueRef::bind(&mut __tmp_47),
+                    LvalueRef::bind(traits),
+                )
             }
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -7494,6 +7508,7 @@ __p } , "regex_error", [("St11regex_error", |__p| Box::new(__p)), ("St13runtime_
 #[memberwise(copy_assign, move_assign)]
 pub struct std_basic_regex_char__std_regex_traits_char__ {
     flags_: std_regex_constants_syntax_option_type,
+    traits_: std_regex_traits_char_,
     automaton_: std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___,
 }
 impl std_basic_regex_char__std_regex_traits_char__ {
@@ -7503,6 +7518,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
         mut flags: std_regex_constants_syntax_option_type,
     ) {
         (&raw mut (*this).flags_).write(0_u32);
+        (&raw mut (*this).traits_).write(<std_regex_traits_char_>::default());
         (&raw mut (*this).automaton_).write(
             <std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___>::default(),
         );
@@ -7536,6 +7552,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
     ) {
         let other = other.as_ptr() as *const std_basic_regex_char__std_regex_traits_char__;
         (&raw mut (*this).flags_).write((*other).flags_);
+        (&raw mut (*this).traits_).write((*other).traits_);
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_9(
             &raw mut (*this).automaton_,
             LvalueRef::bind(&(*other).automaton_),
@@ -7553,6 +7570,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
     ) {
         let other = other.as_ptr() as *mut std_basic_regex_char__std_regex_traits_char__;
         (&raw mut (*this).flags_).write((*other).flags_);
+        (&raw mut (*this).traits_).write((*other).traits_);
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___::constructor_11(
             &raw mut (*this).automaton_,
             RvalueRef::bind(&mut (*other).automaton_),
@@ -7594,7 +7612,8 @@ impl std_basic_regex_char__std_regex_traits_char__ {
             compiler,
             std___cpp2rust_regex_compiler_std_regex_traits_char__::constructor_1(
                 LvalueRef::bind(s),
-                flags
+                flags,
+                LvalueRef::bind(&(*this).traits_)
             )
         );
         assign!((*this).automaton_ = compiler.automaton);
@@ -7609,6 +7628,7 @@ impl std_basic_regex_char__std_regex_traits_char__ {
 #[memberwise(copy_assign, move_assign)]
 pub struct std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
     flags_: std_regex_constants_syntax_option_type,
+    traits_: std_regex_traits_wchar_t_,
     automaton_: std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___,
 }
 impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
@@ -7618,6 +7638,7 @@ impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
     ) {
         let other = other.as_ptr() as *const std_basic_regex_wchar_t__std_regex_traits_wchar_t__;
         (&raw mut (*this).flags_).write((*other).flags_);
+        (&raw mut (*this).traits_).write((*other).traits_);
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_9(
             &raw mut (*this).automaton_,
             LvalueRef::bind(&(*other).automaton_),
@@ -7635,6 +7656,7 @@ impl std_basic_regex_wchar_t__std_regex_traits_wchar_t__ {
     ) {
         let other = other.as_ptr() as *mut std_basic_regex_wchar_t__std_regex_traits_wchar_t__;
         (&raw mut (*this).flags_).write((*other).flags_);
+        (&raw mut (*this).traits_).write((*other).traits_);
         std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_wchar_t___::constructor_11(
             &raw mut (*this).automaton_,
             RvalueRef::bind(&mut (*other).automaton_),

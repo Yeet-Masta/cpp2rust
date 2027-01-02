@@ -90,7 +90,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -376,7 +376,7 @@ impl Owner {
         CxxVector::construct(field_ptr!(this, data), ());
         field!(this, n).write(0_i32);
         field!(this, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(field_ptr!(this, p));
+        std_unique_ptr_int__std_default_delete_int__::construct(field_ptr!(this, p));
     }
 }
 #[derive(TypeTraits)]
@@ -422,7 +422,7 @@ impl Holder {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, inner).write(Inner { x: v });
         Explicit::constructor_1(field_ptr!(this, e), v);
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(field_ptr!(this, p));
+        std_unique_ptr_int__std_default_delete_int__::construct(field_ptr!(this, p));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();

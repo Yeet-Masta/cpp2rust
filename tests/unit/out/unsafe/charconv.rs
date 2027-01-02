@@ -976,19 +976,42 @@ pub unsafe fn __charconv_put_hex_22(
         };
     }
     if (true) && ((precision) >= (0)) && ((value) != (0_f32)) && ((value) < (f32::MIN_POSITIVE)) {
+        let mut bits: u32 = (libcc2rs::math::scalbnf(value, (126) + (24))) as u32;
+        if (precision) < (6) {
+            let mut unit: u32 = (1_u32) << ((4) * ((6) - (precision)));
+            let mut rest: u32 = (bits).wrapping_rem(unit);
+            bits = (bits).wrapping_sub(rest);
+            if ((rest) > ((unit).wrapping_div(2_u32)))
+                || (((rest) == ((unit).wrapping_div(2_u32)))
+                    && ((((bits).wrapping_div(unit)).wrapping_rem(2_u32)) == (1_u32)))
+            {
+                bits = (bits).wrapping_add(unit);
+            }
+        }
+        std___charconv_output::put_1(
+            LvalueRef::bind(&raw mut (*out)),
+            ((('0' as libc::c_char) as u32).wrapping_add((bits) >> (24))) as libc::c_char,
+        );
+        if (precision) > (0) {
+            std___charconv_output::put_1(LvalueRef::bind(&raw mut (*out)), '.' as libc::c_char);
+        }
         {
-            let _s: *mut libc::c_char = text.as_mut_ptr();
-            let _n: usize = ::std::mem::size_of::<[libc::c_char; 64]>();
-            __charconv_print_15(
-                _s,
-                _n,
-                'a' as libc::c_char,
-                precision,
-                (1_f64) + (libcc2rs::math::scalbn(value as f64, 126)),
-            )
-        };
-        text[(2) as usize] = ((text[(2) as usize] as i32) - 1) as libc::c_char;
-        scale = 126;
+            let mut i: i32 = 0;
+            'loop_: while (i) < (precision) {
+                'for_body: {
+                    bits = ((bits) & (16777215_u32)) << (4);
+                    std___charconv_output::put_1(
+                        LvalueRef::bind(&raw mut (*out)),
+                        *c"0123456789abcdef"
+                            .as_ptr()
+                            .offset(((bits) >> (24)) as isize),
+                    );
+                }
+                i.prefix_inc();
+            }
+        }
+        __charconv_put_exponent_21(LvalueRef::bind(out), 'p' as libc::c_char, -126_i32, 1);
+        return;
     }
     p = (p).wrapping_add((2 as i32) as usize);
     'loop_: while ((*p) as i32) != (('p' as libc::c_char) as i32) {
@@ -1073,7 +1096,7 @@ pub unsafe fn __charconv_to_chars_24(
         (decimal.exponent) - (1)
     };
     let mut scientific: bool = (format) == (std_chars_format_scientific);
-    if plain {
+    if (plain) || ((format) == (0_i32)) {
         let mut point: i32 = ((decimal.size) > (1)) as i32;
         let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
@@ -1218,7 +1241,7 @@ pub unsafe fn __charconv_to_chars_25(
         (decimal.exponent) - (1)
     };
     let mut scientific: bool = (format) == (std_chars_format_scientific);
-    if plain {
+    if (plain) || ((format) == (0_i32)) {
         let mut point: i32 = ((decimal.size) > (1)) as i32;
         let mut with_exponent: i32 = ((decimal.size) + (point))
             + (if ((exponent) >= (100)) || ((exponent) <= (-100_i32)) {
@@ -1352,12 +1375,12 @@ pub unsafe fn __charconv_to_chars_26(
     if __charconv_put_special_19(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if (precision) < (0) {
-        precision = 6;
-    }
     if (format) == (std_chars_format_hex) {
         __charconv_put_hex_22(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
+    }
+    if (precision) < (0) {
+        precision = 6;
     };
     let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
         'e' as libc::c_char
@@ -1416,12 +1439,12 @@ pub unsafe fn __charconv_to_chars_27(
     if __charconv_put_special_20(LvalueRef::bind(&mut out), LvalueRef::bind(&mut value)) {
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
     }
-    if (precision) < (0) {
-        precision = 6;
-    }
     if (format) == (std_chars_format_hex) {
         __charconv_put_hex_23(LvalueRef::bind(&mut out), value, precision);
         return std___charconv_output::result(LvalueRef::bind(&raw const out));
+    }
+    if (precision) < (0) {
+        precision = 6;
     };
     let mut letter: libc::c_char = if (format) == (std_chars_format_scientific) {
         'e' as libc::c_char
@@ -1669,7 +1692,14 @@ pub unsafe fn __charconv_from_chars_36(
     (*text.offset((size) as isize)) = '\0' as libc::c_char;
     let mut saved: i32 = *libcc2rs::cpp2rust_errno_unsafe();
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
+    let mut rounding: i32 = libcc2rs::fegetround();
+    if (rounding) != (0) {
+        libcc2rs::fesetround(0);
+    }
     let mut result: f64 = __charconv_parse_14((text).cast_const(), std::ptr::null_mut(), 0_f64);
+    if (rounding) != (0) {
+        libcc2rs::fesetround(rounding);
+    }
     let mut out_of_range: bool = ((*libcc2rs::cpp2rust_errno_unsafe()) == (libc::ERANGE))
         && (((result).is_infinite()) || ((result) == (0_f64)));
     (*libcc2rs::cpp2rust_errno_unsafe()) = saved;

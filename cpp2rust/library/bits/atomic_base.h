@@ -53,7 +53,8 @@ template <class T> T kill_dependency(T value) noexcept { return value; }
 
 // All the operations are sequentially consistent.
 //
-// Storage has the object, or a pointer to it.
+// Storage has the object, or a pointer to it. The operations are const, as
+// those of an atomic_ref are, and volatile, as an atomic may be.
 template <class T, class Storage>
 class __cpp2rust_atomic_value : protected Storage {
 public:
@@ -67,43 +68,47 @@ public:
   static constexpr bool is_always_lock_free =
       __atomic_always_lock_free(sizeof(T), 0);
 #endif
-  bool is_lock_free() const noexcept {
+  bool is_lock_free() const volatile noexcept {
     return __atomic_always_lock_free(sizeof(T), 0);
   }
 
   // The objects that a value is copied to may have no default constructor.
-  T load(memory_order = memory_order_seq_cst) const noexcept {
+  T load(memory_order = memory_order_seq_cst) const volatile noexcept {
     T value(*this->__object());
     __atomic_load(this->__object(), &value, __ATOMIC_SEQ_CST);
     return value;
   }
-  operator T() const noexcept { return load(); }
+  operator T() const volatile noexcept { return load(); }
 
-  void store(T value, memory_order = memory_order_seq_cst) noexcept {
+  void store(T value, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     __atomic_store(this->__object(), &value, __ATOMIC_SEQ_CST);
   }
 
-  T exchange(T value, memory_order = memory_order_seq_cst) noexcept {
+  T exchange(T value, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     T old(value);
     __atomic_exchange(this->__object(), &value, &old, __ATOMIC_SEQ_CST);
     return old;
   }
 
   bool compare_exchange_strong(T &expected, T desired,
-                               memory_order = memory_order_seq_cst) noexcept {
+                               memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_compare_exchange(this->__object(), &expected, &desired,
                                      false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
   }
   bool compare_exchange_strong(T &expected, T desired, memory_order,
-                               memory_order) noexcept {
+                               memory_order) const volatile noexcept {
     return compare_exchange_strong(expected, desired);
   }
   bool compare_exchange_weak(T &expected, T desired,
-                             memory_order = memory_order_seq_cst) noexcept {
+                             memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return compare_exchange_strong(expected, desired);
   }
   bool compare_exchange_weak(T &expected, T desired, memory_order,
-                             memory_order) noexcept {
+                             memory_order) const volatile noexcept {
     return compare_exchange_strong(expected, desired);
   }
 };
@@ -121,39 +126,43 @@ public:
   static constexpr bool is_always_lock_free =
       __atomic_always_lock_free(sizeof(T), 0);
 #endif
-  bool is_lock_free() const noexcept {
+  bool is_lock_free() const volatile noexcept {
     return __atomic_always_lock_free(sizeof(T), 0);
   }
 
-  T load(memory_order = memory_order_seq_cst) const noexcept {
+  T load(memory_order = memory_order_seq_cst) const volatile noexcept {
     return __atomic_load_n(this->__object(), __ATOMIC_SEQ_CST);
   }
-  operator T() const noexcept { return load(); }
+  operator T() const volatile noexcept { return load(); }
 
-  void store(T value, memory_order = memory_order_seq_cst) noexcept {
+  void store(T value, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     __atomic_store_n(this->__object(), value, __ATOMIC_SEQ_CST);
   }
 
-  T exchange(T value, memory_order = memory_order_seq_cst) noexcept {
+  T exchange(T value, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_exchange_n(this->__object(), value, __ATOMIC_SEQ_CST);
   }
 
   bool compare_exchange_strong(T &expected, T desired,
-                               memory_order = memory_order_seq_cst) noexcept {
+                               memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_compare_exchange_n(this->__object(), &expected, desired,
                                        false, __ATOMIC_SEQ_CST,
                                        __ATOMIC_SEQ_CST);
   }
   bool compare_exchange_strong(T &expected, T desired, memory_order,
-                               memory_order) noexcept {
+                               memory_order) const volatile noexcept {
     return compare_exchange_strong(expected, desired);
   }
   bool compare_exchange_weak(T &expected, T desired,
-                             memory_order = memory_order_seq_cst) noexcept {
+                             memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return compare_exchange_strong(expected, desired);
   }
   bool compare_exchange_weak(T &expected, T desired, memory_order,
-                             memory_order) noexcept {
+                             memory_order) const volatile noexcept {
     return compare_exchange_strong(expected, desired);
   }
 };
@@ -168,43 +177,47 @@ public:
   constexpr explicit __cpp2rust_atomic_integer(U &value)
       : __cpp2rust_atomic_scalar<T, Storage>(value) {}
 
-  T fetch_add(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_add(T n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_fetch_add(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T fetch_sub(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_sub(T n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_fetch_sub(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T fetch_and(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_and(T n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_fetch_and(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T fetch_or(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_or(T n, memory_order = memory_order_seq_cst) const volatile noexcept {
     return __atomic_fetch_or(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T fetch_xor(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_xor(T n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return __atomic_fetch_xor(this->__object(), n, __ATOMIC_SEQ_CST);
   }
 
-  T operator++(int) noexcept { return fetch_add(1); }
-  T operator--(int) noexcept { return fetch_sub(1); }
-  T operator++() noexcept {
+  T operator++(int) const volatile noexcept { return fetch_add(1); }
+  T operator--(int) const volatile noexcept { return fetch_sub(1); }
+  T operator++() const volatile noexcept {
     return __atomic_add_fetch(this->__object(), 1, __ATOMIC_SEQ_CST);
   }
-  T operator--() noexcept {
+  T operator--() const volatile noexcept {
     return __atomic_sub_fetch(this->__object(), 1, __ATOMIC_SEQ_CST);
   }
-  T operator+=(T n) noexcept {
+  T operator+=(T n) const volatile noexcept {
     return __atomic_add_fetch(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T operator-=(T n) noexcept {
+  T operator-=(T n) const volatile noexcept {
     return __atomic_sub_fetch(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T operator&=(T n) noexcept {
+  T operator&=(T n) const volatile noexcept {
     return __atomic_and_fetch(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T operator|=(T n) noexcept {
+  T operator|=(T n) const volatile noexcept {
     return __atomic_or_fetch(this->__object(), n, __ATOMIC_SEQ_CST);
   }
-  T operator^=(T n) noexcept {
+  T operator^=(T n) const volatile noexcept {
     return __atomic_xor_fetch(this->__object(), n, __ATOMIC_SEQ_CST);
   }
 };
@@ -219,22 +232,24 @@ public:
   constexpr explicit __cpp2rust_atomic_pointer(U &value)
       : __cpp2rust_atomic_scalar<T, Storage>(value) {}
 
-  T fetch_add(ptrdiff_t n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_add(ptrdiff_t n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     T value = this->load();
     while (!this->compare_exchange_strong(value, value + n)) {
     }
     return value;
   }
-  T fetch_sub(ptrdiff_t n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_sub(ptrdiff_t n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return fetch_add(-n);
   }
 
-  T operator++(int) noexcept { return fetch_add(1); }
-  T operator--(int) noexcept { return fetch_sub(1); }
-  T operator++() noexcept { return fetch_add(1) + 1; }
-  T operator--() noexcept { return fetch_sub(1) - 1; }
-  T operator+=(ptrdiff_t n) noexcept { return fetch_add(n) + n; }
-  T operator-=(ptrdiff_t n) noexcept { return fetch_sub(n) - n; }
+  T operator++(int) const volatile noexcept { return fetch_add(1); }
+  T operator--(int) const volatile noexcept { return fetch_sub(1); }
+  T operator++() const volatile noexcept { return fetch_add(1) + 1; }
+  T operator--() const volatile noexcept { return fetch_sub(1) - 1; }
+  T operator+=(ptrdiff_t n) const volatile noexcept { return fetch_add(n) + n; }
+  T operator-=(ptrdiff_t n) const volatile noexcept { return fetch_sub(n) - n; }
 };
 
 template <class T, class Storage>
@@ -247,51 +262,68 @@ public:
   constexpr explicit __cpp2rust_atomic_float(U &value)
       : __cpp2rust_atomic_value<T, Storage>(value) {}
 
-  T fetch_add(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_add(T n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     T value = this->load();
     while (!this->compare_exchange_strong(value, value + n)) {
     }
     return value;
   }
-  T fetch_sub(T n, memory_order = memory_order_seq_cst) noexcept {
+  T fetch_sub(T n, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     return fetch_add(-n);
   }
 
-  T operator+=(T n) noexcept { return fetch_add(n) + n; }
-  T operator-=(T n) noexcept { return fetch_sub(n) - n; }
+  T operator+=(T n) const volatile noexcept { return fetch_add(n) + n; }
+  T operator-=(T n) const volatile noexcept { return fetch_sub(n) - n; }
 };
 
 template <class T, class Storage> struct __cpp2rust_atomic_type {
   typedef typename remove_cv<T>::type V;
   typedef typename conditional<
-      is_floating_point<V>::value, __cpp2rust_atomic_float<T, Storage>,
+      is_floating_point<V>::value, __cpp2rust_atomic_float<V, Storage>,
       typename conditional<
           is_integral<V>::value && !is_same<V, bool>::value,
-          __cpp2rust_atomic_integer<T, Storage>,
+          __cpp2rust_atomic_integer<V, Storage>,
           typename conditional<
               is_same<V, bool>::value ||
                   (is_pointer<V>::value &&
                    !is_object<typename remove_pointer<V>::type>::value),
-              __cpp2rust_atomic_scalar<T, Storage>,
+              __cpp2rust_atomic_scalar<V, Storage>,
               typename conditional<
-                  is_pointer<V>::value, __cpp2rust_atomic_pointer<T, Storage>,
-                  __cpp2rust_atomic_value<T, Storage>>::type>::type>::type>::
+                  is_pointer<V>::value, __cpp2rust_atomic_pointer<V, Storage>,
+                  __cpp2rust_atomic_value<V, Storage>>::type>::type>::type>::
       type type;
 };
 
 template <class T> class __cpp2rust_atomic_object {
 protected:
 #if __cplusplus > 201703L
-  constexpr __cpp2rust_atomic_object() : value_() {}
+  constexpr __cpp2rust_atomic_object() noexcept(
+      is_nothrow_default_constructible<T>::value)
+      : value_() {}
 #else
   __cpp2rust_atomic_object() = default;
 #endif
   constexpr explicit __cpp2rust_atomic_object(T &value) : value_(value) {}
-  T *__object() const noexcept { return &value_; }
+  T *__object() const volatile noexcept { return const_cast<T *>(&value_); }
 
 private:
   mutable T value_;
 };
+
+#if __cplusplus > 201703L
+template <class T, class Atomic>
+void __cpp2rust_atomic_wait(const Atomic &object, const T &old) noexcept {
+  while (true) {
+    T value = object.load();
+    if (__builtin_memcmp(&value, &old, sizeof(T)) != 0) {
+      return;
+    }
+    sched_yield();
+  }
+}
+#endif
 
 template <class T>
 struct atomic : __cpp2rust_atomic_type<T, __cpp2rust_atomic_object<T>>::type {
@@ -303,22 +335,23 @@ struct atomic : __cpp2rust_atomic_type<T, __cpp2rust_atomic_object<T>>::type {
   atomic(const atomic &) = delete;
   atomic &operator=(const atomic &) = delete;
 
+  atomic &operator=(const atomic &) volatile = delete;
+
   T operator=(T value) noexcept {
     this->store(value);
     return value;
   }
-#if __cplusplus > 201703L
-  void wait(T old, memory_order = memory_order_seq_cst) const noexcept {
-    while (true) {
-      T value = this->load();
-      if (__builtin_memcmp(&value, &old, sizeof(T)) != 0) {
-        return;
-      }
-      sched_yield();
-    }
+  T operator=(T value) volatile noexcept {
+    this->store(value);
+    return value;
   }
-  void notify_one() noexcept {}
-  void notify_all() noexcept {}
+#if __cplusplus > 201703L
+  void wait(T old, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
+    __cpp2rust_atomic_wait(*this, old);
+  }
+  void notify_one() volatile noexcept {}
+  void notify_all() volatile noexcept {}
 #endif
 };
 
@@ -326,7 +359,7 @@ struct atomic : __cpp2rust_atomic_type<T, __cpp2rust_atomic_object<T>>::type {
 template <class T> class __cpp2rust_atomic_reference {
 protected:
   explicit __cpp2rust_atomic_reference(T &object) : object_(&object) {}
-  T *__object() const noexcept { return object_; }
+  T *__object() const volatile noexcept { return object_; }
 
 private:
   T *object_;
@@ -344,37 +377,46 @@ struct atomic_ref
   atomic_ref(const atomic_ref &) = default;
   atomic_ref &operator=(const atomic_ref &) = delete;
 
-  T operator=(T value) noexcept {
+  typename Base::value_type
+  operator=(typename Base::value_type value) const noexcept {
     this->store(value);
     return value;
   }
+  void wait(typename Base::value_type old,
+            memory_order = memory_order_seq_cst) const noexcept {
+    __cpp2rust_atomic_wait(*this, old);
+  }
+  void notify_one() const noexcept {}
+  void notify_all() const noexcept {}
 };
 #endif
 
 struct atomic_flag {
   constexpr atomic_flag() noexcept : value_(false) {}
   // Of ATOMIC_FLAG_INIT.
-  constexpr atomic_flag(int) noexcept : value_(false) {}
+  constexpr atomic_flag(int value) noexcept : value_(value != 0) {}
   atomic_flag(const atomic_flag &) = delete;
   atomic_flag &operator=(const atomic_flag &) = delete;
+  atomic_flag &operator=(const atomic_flag &) volatile = delete;
 
-  bool test_and_set(memory_order = memory_order_seq_cst) noexcept {
+  bool test_and_set(memory_order = memory_order_seq_cst) volatile noexcept {
     return __atomic_exchange_n(&value_, true, __ATOMIC_SEQ_CST);
   }
-  void clear(memory_order = memory_order_seq_cst) noexcept {
+  void clear(memory_order = memory_order_seq_cst) volatile noexcept {
     __atomic_store_n(&value_, false, __ATOMIC_SEQ_CST);
   }
 #if __cplusplus > 201703L
-  bool test(memory_order = memory_order_seq_cst) const noexcept {
+  bool test(memory_order = memory_order_seq_cst) const volatile noexcept {
     return __atomic_load_n(&value_, __ATOMIC_SEQ_CST);
   }
-  void wait(bool old, memory_order = memory_order_seq_cst) const noexcept {
+  void wait(bool old, memory_order = memory_order_seq_cst) const
+      volatile noexcept {
     while (test() == old) {
       sched_yield();
     }
   }
-  void notify_one() noexcept {}
-  void notify_all() noexcept {}
+  void notify_one() volatile noexcept {}
+  void notify_all() volatile noexcept {}
 #endif
 
 private:
@@ -438,65 +480,70 @@ template <class T> struct __cpp2rust_atomic_argument {
   typedef ptrdiff_t difference;
 };
 
-template <class T> bool atomic_is_lock_free(const atomic<T> *a) noexcept {
+template <class T>
+bool atomic_is_lock_free(const volatile atomic<T> *a) noexcept {
   return a->is_lock_free();
 }
 template <class T>
-void atomic_init(atomic<T> *a,
+void atomic_init(volatile atomic<T> *a,
                  typename __cpp2rust_atomic_argument<T>::type value) noexcept {
   a->store(value);
 }
 template <class T>
-void atomic_store(atomic<T> *a,
+void atomic_store(volatile atomic<T> *a,
                   typename __cpp2rust_atomic_argument<T>::type value) noexcept {
   a->store(value);
 }
 template <class T>
-void atomic_store_explicit(atomic<T> *a,
+void atomic_store_explicit(volatile atomic<T> *a,
                            typename __cpp2rust_atomic_argument<T>::type value,
                            memory_order) noexcept {
   a->store(value);
 }
-template <class T> T atomic_load(const atomic<T> *a) noexcept {
+template <class T> T atomic_load(const volatile atomic<T> *a) noexcept {
   return a->load();
 }
 template <class T>
-T atomic_load_explicit(const atomic<T> *a, memory_order) noexcept {
+T atomic_load_explicit(const volatile atomic<T> *a, memory_order) noexcept {
   return a->load();
 }
 template <class T>
-T atomic_exchange(atomic<T> *a,
+T atomic_exchange(volatile atomic<T> *a,
                   typename __cpp2rust_atomic_argument<T>::type value) noexcept {
   return a->exchange(value);
 }
 template <class T>
-T atomic_exchange_explicit(atomic<T> *a,
+T atomic_exchange_explicit(volatile atomic<T> *a,
                            typename __cpp2rust_atomic_argument<T>::type value,
                            memory_order) noexcept {
   return a->exchange(value);
 }
 template <class T>
 bool atomic_compare_exchange_weak(
-    atomic<T> *a, typename __cpp2rust_atomic_argument<T>::type *expected,
+    volatile atomic<T> *a,
+    typename __cpp2rust_atomic_argument<T>::type *expected,
     typename __cpp2rust_atomic_argument<T>::type desired) noexcept {
   return a->compare_exchange_strong(*expected, desired);
 }
 template <class T>
 bool atomic_compare_exchange_strong(
-    atomic<T> *a, typename __cpp2rust_atomic_argument<T>::type *expected,
+    volatile atomic<T> *a,
+    typename __cpp2rust_atomic_argument<T>::type *expected,
     typename __cpp2rust_atomic_argument<T>::type desired) noexcept {
   return a->compare_exchange_strong(*expected, desired);
 }
 template <class T>
 bool atomic_compare_exchange_weak_explicit(
-    atomic<T> *a, typename __cpp2rust_atomic_argument<T>::type *expected,
+    volatile atomic<T> *a,
+    typename __cpp2rust_atomic_argument<T>::type *expected,
     typename __cpp2rust_atomic_argument<T>::type desired, memory_order,
     memory_order) noexcept {
   return a->compare_exchange_strong(*expected, desired);
 }
 template <class T>
 bool atomic_compare_exchange_strong_explicit(
-    atomic<T> *a, typename __cpp2rust_atomic_argument<T>::type *expected,
+    volatile atomic<T> *a,
+    typename __cpp2rust_atomic_argument<T>::type *expected,
     typename __cpp2rust_atomic_argument<T>::type desired, memory_order,
     memory_order) noexcept {
   return a->compare_exchange_strong(*expected, desired);
@@ -509,12 +556,12 @@ template <class T> struct __cpp2rust_atomic_argument<T *> {
 
 #define __CPP2RUST_ATOMIC_FETCH(name)                                          \
   template <class T>                                                           \
-  T atomic_fetch_##name(atomic<T> *a,                                          \
+  T atomic_fetch_##name(volatile atomic<T> *a,                                 \
                         typename atomic<T>::difference_type n) noexcept {      \
     return a->fetch_##name(n);                                                 \
   }                                                                            \
   template <class T>                                                           \
-  T atomic_fetch_##name##_explicit(atomic<T> *a,                               \
+  T atomic_fetch_##name##_explicit(volatile atomic<T> *a,                      \
                                    typename atomic<T>::difference_type n,      \
                                    memory_order) noexcept {                    \
     return a->fetch_##name(n);                                                 \
@@ -526,44 +573,47 @@ __CPP2RUST_ATOMIC_FETCH(or)
 __CPP2RUST_ATOMIC_FETCH(xor)
 #undef __CPP2RUST_ATOMIC_FETCH
 
-inline bool atomic_flag_test_and_set(atomic_flag *flag) noexcept {
+inline bool atomic_flag_test_and_set(volatile atomic_flag *flag) noexcept {
   return flag->test_and_set();
 }
-inline bool atomic_flag_test_and_set_explicit(atomic_flag *flag,
+inline bool atomic_flag_test_and_set_explicit(volatile atomic_flag *flag,
                                               memory_order) noexcept {
   return flag->test_and_set();
 }
-inline void atomic_flag_clear(atomic_flag *flag) noexcept { flag->clear(); }
-inline void atomic_flag_clear_explicit(atomic_flag *flag,
+inline void atomic_flag_clear(volatile atomic_flag *flag) noexcept {
+  flag->clear();
+}
+inline void atomic_flag_clear_explicit(volatile atomic_flag *flag,
                                        memory_order) noexcept {
   flag->clear();
 }
 #if __cplusplus > 201703L
-inline bool atomic_flag_test(const atomic_flag *flag) noexcept {
+inline bool atomic_flag_test(const volatile atomic_flag *flag) noexcept {
   return flag->test();
 }
-inline bool atomic_flag_test_explicit(const atomic_flag *flag,
+inline bool atomic_flag_test_explicit(const volatile atomic_flag *flag,
                                       memory_order) noexcept {
   return flag->test();
 }
-inline void atomic_flag_wait(const atomic_flag *flag, bool old) noexcept {
+inline void atomic_flag_wait(const volatile atomic_flag *flag,
+                             bool old) noexcept {
   flag->wait(old);
 }
-inline void atomic_flag_notify_one(atomic_flag *flag) noexcept {
+inline void atomic_flag_notify_one(volatile atomic_flag *flag) noexcept {
   flag->notify_one();
 }
-inline void atomic_flag_notify_all(atomic_flag *flag) noexcept {
+inline void atomic_flag_notify_all(volatile atomic_flag *flag) noexcept {
   flag->notify_all();
 }
 template <class T>
-void atomic_wait(const atomic<T> *a,
+void atomic_wait(const volatile atomic<T> *a,
                  typename __cpp2rust_atomic_argument<T>::type old) noexcept {
   a->wait(old);
 }
-template <class T> void atomic_notify_one(atomic<T> *a) noexcept {
+template <class T> void atomic_notify_one(volatile atomic<T> *a) noexcept {
   a->notify_one();
 }
-template <class T> void atomic_notify_all(atomic<T> *a) noexcept {
+template <class T> void atomic_notify_all(volatile atomic<T> *a) noexcept {
   a->notify_all();
 }
 #endif

@@ -167,7 +167,8 @@ It for_each_n(It first, Size n, Function f) {
 // That of a value of the type of the elements has a translation rule.
 template <class It, class T>
 typename std::enable_if<
-    !std::is_same<typename std::iterator_traits<It>::value_type, T>::value,
+    !std::is_same<typename std::iterator_traits<It>::value_type, T>::value ||
+        std::is_arithmetic<typename std::iterator_traits<It>::reference>::value,
     It>::type
 find(It first, It last, const T &value) {
   while (first != last && !(*first == value)) {
@@ -570,12 +571,13 @@ It search(It first, It last, const Searcher &searcher) {
 }
 
 // [alg.copy], [alg.move]
-// Those between elements of the same type have a translation rule. An output
-// iterator has none.
+// Those between elements of the same type have a translation rule, unless an
+// iterator gives values instead of references. An output iterator has none.
 template <class It, class Out>
 typename std::enable_if<
     !std::is_same<typename std::iterator_traits<It>::value_type,
-                  typename std::iterator_traits<Out>::value_type>::value,
+                  typename std::iterator_traits<Out>::value_type>::value ||
+        std::is_arithmetic<typename std::iterator_traits<It>::reference>::value,
     Out>::type
 copy(It first, It last, Out out) {
   for (; first != last; ++first) {
@@ -596,14 +598,34 @@ Out copy_if(It first, It last, Out out, Pred pred) {
   return out;
 }
 
+// Not in the standard: whether It is a std::istreambuf_iterator.
+template <class It> struct is_streambuf_iterator {
+  static const bool value = false;
+};
+template <class CharT, class Traits>
+struct is_streambuf_iterator<std::istreambuf_iterator<CharT, Traits>> {
+  static const bool value = true;
+};
+
 template <class It, class Size, class Out>
 Out copy_n(It first, Size n, Out out) {
-  for (Size i = 0; i < n; ++i) {
+  long long count = static_cast<long long>(n);
+  if (count <= 0) {
+    return out;
+  }
+  // A std::istream_iterator reads the next element when it is incremented. As
+  // libstdc++ does, the characters of a buffer are all consumed.
+  for (;;) {
     *out = *first;
     ++out;
+    if (--count == 0) {
+      if constexpr (is_streambuf_iterator<It>::value) {
+        ++first;
+      }
+      return out;
+    }
     ++first;
   }
-  return out;
 }
 
 template <class It1, class It2>
@@ -724,7 +746,7 @@ fill(It first, It last, const T &value) {
 
 template <class Out, class Size, class T>
 Out fill_n(Out first, Size n, const T &value) {
-  for (Size i = 0; i < n; ++i) {
+  for (long long i = static_cast<long long>(n); i > 0; --i) {
     *first = value;
     ++first;
   }
@@ -740,7 +762,7 @@ void generate(It first, It last, Generator gen) {
 
 template <class Out, class Size, class Generator>
 Out generate_n(Out first, Size n, Generator gen) {
-  for (Size i = 0; i < n; ++i) {
+  for (long long i = static_cast<long long>(n); i > 0; --i) {
     *first = gen();
     ++first;
   }
@@ -908,8 +930,20 @@ template <class It> It rotate(It first, It middle, It last) {
     std::iter_swap(write, read);
     ++write;
   }
-  cpp2rust_library::rotate(write, next_read, last);
-  return write;
+  // What remains is rotated too, in a loop, as the ranges may be long.
+  const It result = write;
+  while (write != next_read) {
+    const It next_middle = next_read;
+    next_read = write;
+    for (It read = next_middle; read != last; ++read) {
+      if (write == next_read) {
+        next_read = read;
+      }
+      std::iter_swap(write, read);
+      ++write;
+    }
+  }
+  return result;
 }
 
 template <class It, class Out>
@@ -931,7 +965,10 @@ bool is_partitioned(It first, It last, Pred pred) {
   while (first != last && pred(*first)) {
     ++first;
   }
-  for (; first != last; ++first) {
+  if (first == last) {
+    return true;
+  }
+  for (++first; first != last; ++first) {
     if (pred(*first)) {
       return false;
     }
@@ -956,24 +993,26 @@ template <class It, class Pred> It partition(It first, It last, Pred pred) {
   return first;
 }
 
+// Partitions the halves, and swaps what is between the partition points.
+template <class It, class Pred, class Distance>
+It partition_halves(It first, It last, Pred &pred, Distance n) {
+  if (n == 1) {
+    return pred(*first) ? last : first;
+  }
+  It middle = first;
+  std::advance(middle, n / 2);
+  It begin = cpp2rust_library::partition_halves(first, middle, pred, n / 2);
+  It end = cpp2rust_library::partition_halves(middle, last, pred, n - n / 2);
+  return cpp2rust_library::rotate(begin, middle, end);
+}
+
 template <class It, class Pred>
 It stable_partition(It first, It last, Pred pred) {
-  while (first != last && pred(*first)) {
-    ++first;
-  }
   if (first == last) {
     return first;
   }
-  It it = first;
-  for (++it; it != last; ++it) {
-    if (pred(*it)) {
-      It next = it;
-      ++next;
-      cpp2rust_library::rotate(first, it, next);
-      ++first;
-    }
-  }
-  return first;
+  return cpp2rust_library::partition_halves(
+      first, last, pred, cpp2rust_library::distance(first, last));
 }
 
 template <class It, class Out1, class Out2, class Pred>
@@ -1425,100 +1464,140 @@ Out set_symmetric_difference(It1 first1, It1 last1, It2 first2, It2 last2,
   return out;
 }
 
-// [alg.heap.operations]
+// [alg.heap.operations]. The elements are moved as by libstdc++, whose order of
+// equal elements a program may show.
+
+// Not in the standard: moves `value` up from `hole`, at most to `top`.
+template <class It, class Distance, class T, class Compare>
+void heap_rise(It first, Distance hole, Distance top, T &value, Compare comp) {
+  while (hole > top) {
+    Distance parent = (hole - 1) / 2;
+    if (!(comp(first[parent], value))) {
+      break;
+    }
+    first[hole] = std::move(first[parent]);
+    hole = parent;
+  }
+  first[hole] = std::move(value);
+}
+
+template <class It, class Distance, class T>
+void heap_rise(It first, Distance hole, Distance top, T &value) {
+  while (hole > top) {
+    Distance parent = (hole - 1) / 2;
+    if (!(first[parent] < value)) {
+      break;
+    }
+    first[hole] = std::move(first[parent]);
+    hole = parent;
+  }
+  first[hole] = std::move(value);
+}
+
+// Not in the standard: moves the hole down a heap of n, and `value` up from
+// there.
+template <class It, class Distance, class T, class Compare>
+void heap_adjust(It first, Distance hole, Distance n, T &value, Compare comp) {
+  Distance top = hole;
+  Distance child = 2 * hole + 2;
+  while (child < n) {
+    if (comp(first[child], first[child - 1])) {
+      --child;
+    }
+    first[hole] = std::move(first[child]);
+    hole = child;
+    child = 2 * hole + 2;
+  }
+  if (child == n) {
+    first[hole] = std::move(first[child - 1]);
+    hole = child - 1;
+  }
+  cpp2rust_library::heap_rise(first, hole, top, value, comp);
+}
+
+template <class It, class Distance, class T>
+void heap_adjust(It first, Distance hole, Distance n, T &value) {
+  Distance top = hole;
+  Distance child = 2 * hole + 2;
+  while (child < n) {
+    if (first[child] < first[child - 1]) {
+      --child;
+    }
+    first[hole] = std::move(first[child]);
+    hole = child;
+    child = 2 * hole + 2;
+  }
+  if (child == n) {
+    first[hole] = std::move(first[child - 1]);
+    hole = child - 1;
+  }
+  cpp2rust_library::heap_rise(first, hole, top, value);
+}
+
 template <class It, class Compare>
 void push_heap(It first, It last, Compare comp) {
-  typename std::iterator_traits<It>::difference_type child = last - first - 1;
-  while (child > 0) {
-    typename std::iterator_traits<It>::difference_type parent = (child - 1) / 2;
-    if (!comp(first[parent], first[child])) {
-      return;
-    }
-    std::swap(first[parent], first[child]);
-    child = parent;
+  typedef typename std::iterator_traits<It>::difference_type Distance;
+  typedef typename std::iterator_traits<It>::value_type T;
+  Distance n = last - first;
+  if (n > 1) {
+    T value = std::move(first[n - 1]);
+    cpp2rust_library::heap_rise(first, n - 1, n - n, value, comp);
   }
 }
 
 template <class It> void push_heap(It first, It last) {
-  typename std::iterator_traits<It>::difference_type child = last - first - 1;
-  while (child > 0) {
-    typename std::iterator_traits<It>::difference_type parent = (child - 1) / 2;
-    if (!(first[parent] < first[child])) {
-      return;
-    }
-    std::swap(first[parent], first[child]);
-    child = parent;
-  }
-}
-
-// Not in the standard: moves the element at `parent` down a heap of n.
-template <class It, class Distance, class Compare>
-void sift_down(It first, Distance parent, Distance n, Compare comp) {
-  for (;;) {
-    Distance child = 2 * parent + 1;
-    if (child >= n) {
-      return;
-    }
-    if (child + 1 < n && comp(first[child], first[child + 1])) {
-      ++child;
-    }
-    if (!comp(first[parent], first[child])) {
-      return;
-    }
-    std::swap(first[parent], first[child]);
-    parent = child;
-  }
-}
-
-template <class It, class Distance>
-void sift_down(It first, Distance parent, Distance n) {
-  for (;;) {
-    Distance child = 2 * parent + 1;
-    if (child >= n) {
-      return;
-    }
-    if (child + 1 < n && first[child] < first[child + 1]) {
-      ++child;
-    }
-    if (!(first[parent] < first[child])) {
-      return;
-    }
-    std::swap(first[parent], first[child]);
-    parent = child;
+  typedef typename std::iterator_traits<It>::difference_type Distance;
+  typedef typename std::iterator_traits<It>::value_type T;
+  Distance n = last - first;
+  if (n > 1) {
+    T value = std::move(first[n - 1]);
+    cpp2rust_library::heap_rise(first, n - 1, n - n, value);
   }
 }
 
 template <class It, class Compare>
 void pop_heap(It first, It last, Compare comp) {
-  typename std::iterator_traits<It>::difference_type n = last - first - 1;
-  if (n > 0) {
-    std::swap(first[0], first[n]);
-    cpp2rust_library::sift_down(first, n - n, n, comp);
+  typedef typename std::iterator_traits<It>::difference_type Distance;
+  typedef typename std::iterator_traits<It>::value_type T;
+  Distance n = last - first;
+  if (n > 1) {
+    T value = std::move(first[n - 1]);
+    first[n - 1] = std::move(first[0]);
+    cpp2rust_library::heap_adjust(first, n - n, n - 1, value, comp);
   }
 }
 
 template <class It> void pop_heap(It first, It last) {
-  typename std::iterator_traits<It>::difference_type n = last - first - 1;
-  if (n > 0) {
-    std::swap(first[0], first[n]);
-    cpp2rust_library::sift_down(first, n - n, n);
+  typedef typename std::iterator_traits<It>::difference_type Distance;
+  typedef typename std::iterator_traits<It>::value_type T;
+  Distance n = last - first;
+  if (n > 1) {
+    T value = std::move(first[n - 1]);
+    first[n - 1] = std::move(first[0]);
+    cpp2rust_library::heap_adjust(first, n - n, n - 1, value);
   }
 }
 
 template <class It, class Compare>
 void make_heap(It first, It last, Compare comp) {
-  typename std::iterator_traits<It>::difference_type n = last - first;
-  for (typename std::iterator_traits<It>::difference_type i = n / 2; i > 0;) {
+  typedef typename std::iterator_traits<It>::difference_type Distance;
+  typedef typename std::iterator_traits<It>::value_type T;
+  Distance n = last - first;
+  for (Distance i = n / 2; i > 0;) {
     --i;
-    cpp2rust_library::sift_down(first, i, n, comp);
+    T value = std::move(first[i]);
+    cpp2rust_library::heap_adjust(first, i, n, value, comp);
   }
 }
 
 template <class It> void make_heap(It first, It last) {
-  typename std::iterator_traits<It>::difference_type n = last - first;
-  for (typename std::iterator_traits<It>::difference_type i = n / 2; i > 0;) {
+  typedef typename std::iterator_traits<It>::difference_type Distance;
+  typedef typename std::iterator_traits<It>::value_type T;
+  Distance n = last - first;
+  for (Distance i = n / 2; i > 0;) {
     --i;
-    cpp2rust_library::sift_down(first, i, n);
+    T value = std::move(first[i]);
+    cpp2rust_library::heap_adjust(first, i, n, value);
   }
 }
 
@@ -1583,11 +1662,14 @@ template <class It> void stable_sort(It first, It last) {
 }
 
 template <class It> void partial_sort(It first, It middle, It last) {
+  typedef typename std::iterator_traits<It>::value_type T;
   cpp2rust_library::make_heap(first, middle);
   for (It it = middle; it != last; ++it) {
     if (*it < *first) {
-      std::iter_swap(it, first);
-      cpp2rust_library::sift_down(first, middle - middle, middle - first);
+      T value = std::move(*it);
+      *it = std::move(*first);
+      cpp2rust_library::heap_adjust(first, middle - middle, middle - first,
+                                    value);
     }
   }
   cpp2rust_library::sort_heap(first, middle);
@@ -1595,11 +1677,14 @@ template <class It> void partial_sort(It first, It middle, It last) {
 
 template <class It, class Compare>
 void partial_sort(It first, It middle, It last, Compare comp) {
+  typedef typename std::iterator_traits<It>::value_type T;
   cpp2rust_library::make_heap(first, middle, comp);
   for (It it = middle; it != last; ++it) {
     if (comp(*it, *first)) {
-      std::iter_swap(it, first);
-      cpp2rust_library::sift_down(first, middle - middle, middle - first, comp);
+      T value = std::move(*it);
+      *it = std::move(*first);
+      cpp2rust_library::heap_adjust(first, middle - middle, middle - first,
+                                    value, comp);
     }
   }
   cpp2rust_library::sort_heap(first, middle, comp);
@@ -1615,11 +1700,12 @@ Out partial_sort_copy(It first, It last, Out out, Out out_last) {
   if (middle == out) {
     return middle;
   }
+  typedef typename std::iterator_traits<Out>::value_type T;
   cpp2rust_library::make_heap(out, middle);
   for (; first != last; ++first) {
     if (*first < *out) {
-      *out = *first;
-      cpp2rust_library::sift_down(out, middle - middle, middle - out);
+      T value = *first;
+      cpp2rust_library::heap_adjust(out, middle - middle, middle - out, value);
     }
   }
   cpp2rust_library::sort_heap(out, middle);
@@ -1636,11 +1722,13 @@ Out partial_sort_copy(It first, It last, Out out, Out out_last, Compare comp) {
   if (middle == out) {
     return middle;
   }
+  typedef typename std::iterator_traits<Out>::value_type T;
   cpp2rust_library::make_heap(out, middle, comp);
   for (; first != last; ++first) {
     if (comp(*first, *out)) {
-      *out = *first;
-      cpp2rust_library::sift_down(out, middle - middle, middle - out, comp);
+      T value = *first;
+      cpp2rust_library::heap_adjust(out, middle - middle, middle - out, value,
+                                    comp);
     }
   }
   cpp2rust_library::sort_heap(out, middle, comp);
@@ -1726,33 +1814,17 @@ std::pair<const T &, const T &> minmax(const T &a, const T &b, Compare comp) {
   return std::pair<const T &, const T &>(a, b);
 }
 
-template <class T> std::pair<T, T> minmax(std::initializer_list<T> list) {
-  const T *low = list.begin();
-  const T *high = list.begin();
-  for (const T *it = list.begin(); it != list.end(); ++it) {
-    if (*it < *low) {
-      low = it;
-    }
-    if (!(*it < *high)) {
-      high = it;
-    }
-  }
-  return std::pair<T, T>(*low, *high);
-}
-
 template <class T, class Compare>
 std::pair<T, T> minmax(std::initializer_list<T> list, Compare comp) {
-  const T *low = list.begin();
-  const T *high = list.begin();
-  for (const T *it = list.begin(); it != list.end(); ++it) {
-    if (comp(*it, *low)) {
-      low = it;
-    }
-    if (!comp(*it, *high)) {
-      high = it;
-    }
-  }
-  return std::pair<T, T>(*low, *high);
+  std::pair<const T *, const T *> result =
+      std::minmax_element(list.begin(), list.end(), comp);
+  return std::pair<T, T>(*result.first, *result.second);
+}
+
+template <class T> std::pair<T, T> minmax(std::initializer_list<T> list) {
+  std::pair<const T *, const T *> result =
+      std::minmax_element(list.begin(), list.end());
+  return std::pair<T, T>(*result.first, *result.second);
 }
 
 template <class T> const T &clamp(const T &value, const T &low, const T &high) {
@@ -1805,31 +1877,97 @@ It max_element(It first, It last, Compare comp) {
   return result;
 }
 
-template <class It> std::pair<It, It> minmax_element(It first, It last) {
-  It low = first;
-  It high = first;
-  for (It it = first; it != last; ++it) {
-    if (*it < *low) {
-      low = it;
-    }
-    if (!(*it < *high)) {
-      high = it;
-    }
-  }
-  return std::pair<It, It>(low, high);
-}
-
 template <class It, class Compare>
 std::pair<It, It> minmax_element(It first, It last, Compare comp) {
   It low = first;
   It high = first;
-  for (It it = first; it != last; ++it) {
-    if (comp(*it, *low)) {
-      low = it;
+  if (first == last) {
+    return std::pair<It, It>(low, high);
+  }
+  ++first;
+  if (first == last) {
+    return std::pair<It, It>(low, high);
+  }
+  if (comp(*first, *low)) {
+    low = first;
+  } else {
+    high = first;
+  }
+  for (++first; first != last; ++first) {
+    It next = first;
+    ++next;
+    if (next == last) {
+      if (comp(*first, *low)) {
+        low = first;
+      } else if (!(comp(*first, *high))) {
+        high = first;
+      }
+      break;
     }
-    if (!(comp(*it, *high))) {
-      high = it;
+    // At most three comparisons for two elements.
+    if (comp(*next, *first)) {
+      if (comp(*next, *low)) {
+        low = next;
+      }
+      if (!(comp(*first, *high))) {
+        high = first;
+      }
+    } else {
+      if (comp(*first, *low)) {
+        low = first;
+      }
+      if (!(comp(*next, *high))) {
+        high = next;
+      }
     }
+    first = next;
+  }
+  return std::pair<It, It>(low, high);
+}
+
+template <class It> std::pair<It, It> minmax_element(It first, It last) {
+  It low = first;
+  It high = first;
+  if (first == last) {
+    return std::pair<It, It>(low, high);
+  }
+  ++first;
+  if (first == last) {
+    return std::pair<It, It>(low, high);
+  }
+  if (*first < *low) {
+    low = first;
+  } else {
+    high = first;
+  }
+  for (++first; first != last; ++first) {
+    It next = first;
+    ++next;
+    if (next == last) {
+      if (*first < *low) {
+        low = first;
+      } else if (!(*first < *high)) {
+        high = first;
+      }
+      break;
+    }
+    // At most three comparisons for two elements.
+    if (*next < *first) {
+      if (*next < *low) {
+        low = next;
+      }
+      if (!(*first < *high)) {
+        high = first;
+      }
+    } else {
+      if (*first < *low) {
+        low = first;
+      }
+      if (!(*next < *high)) {
+        high = next;
+      }
+    }
+    first = next;
   }
   return std::pair<It, It>(low, high);
 }

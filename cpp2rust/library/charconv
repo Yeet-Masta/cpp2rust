@@ -15,6 +15,7 @@
 #include <bits/charconv.h>
 #include <bits/error_constants.h>
 #include <cerrno>
+#include <cfenv>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -36,7 +37,7 @@ constexpr unsigned char __from_chars_alnum_to_val(unsigned char c) {
 } // namespace std::__detail
 
 // Not a system header, even if one includes it.
-# 40 "charconv"
+# 41 "charconv"
 namespace std {
 struct to_chars_result {
   char *ptr;
@@ -332,11 +333,27 @@ void __charconv_put_hex(__charconv_output &out, T value, int precision) {
   }
   if (is_same<T, float>::value && precision >= 0 && value != 0 &&
       value < numeric_limits<T>::min()) {
-    // The exponent of a double can be lower than that of a float.
-    std::__charconv_print(text, sizeof(text), 'a', precision,
-                          1 + std::ldexp(static_cast<double>(value), 126));
-    text[2] -= 1;
-    scale = 126;
+    // The exponent of a double can be lower than that of a float, which has six
+    // digits after the point.
+    auto bits = static_cast<unsigned>(std::ldexp(value, 126 + 24));
+    if (precision < 6) {
+      unsigned unit = 1U << (4 * (6 - precision));
+      unsigned rest = bits % unit;
+      bits -= rest;
+      if (rest > unit / 2 || (rest == unit / 2 && bits / unit % 2 == 1)) {
+        bits += unit;
+      }
+    }
+    out.put(static_cast<char>('0' + (bits >> 24)));
+    if (precision > 0) {
+      out.put('.');
+    }
+    for (int i = 0; i < precision; ++i) {
+      bits = (bits & 0xffffff) << 4;
+      out.put("0123456789abcdef"[bits >> 24]);
+    }
+    std::__charconv_put_exponent(out, 'p', -126, 1);
+    return;
   }
   for (p += 2; *p != 'p'; ++p) {
     out.put(*p);
@@ -359,7 +376,7 @@ to_chars_result __charconv_to_chars(char *first, char *last, T value,
   auto decimal = std::__charconv_shortest(value);
   int exponent = value == 0 ? 0 : decimal.exponent - 1;
   bool scientific = format == chars_format::scientific;
-  if (plain) {
+  if (plain || format == chars_format()) {
     // The shorter one, or else without an exponent.
     int point = decimal.size > 1;
     int with_exponent =
@@ -416,12 +433,12 @@ to_chars_result __charconv_to_chars(char *first, char *last, T value,
   if (std::__charconv_put_special(out, value)) {
     return out.result();
   }
-  if (precision < 0) {
-    precision = 6;
-  }
   if (format == chars_format::hex) {
     std::__charconv_put_hex(out, value, precision);
     return out.result();
+  }
+  if (precision < 0) {
+    precision = 6;
   }
   using Printed = __conditional_t<is_same<T, float>::value, double, T>;
   char letter = format == chars_format::scientific ? 'e'
@@ -561,7 +578,16 @@ from_chars_result __charconv_from_chars(const char *first, const char *last,
   text[size] = '\0';
   int saved = errno;
   errno = 0;
+  // The result is the nearest number, whatever the current direction of
+  // rounding.
+  int rounding = std::fegetround();
+  if (rounding != FE_TONEAREST) {
+    std::fesetround(FE_TONEAREST);
+  }
   T result = std::__charconv_parse(text, nullptr, T());
+  if (rounding != FE_TONEAREST) {
+    std::fesetround(rounding);
+  }
   bool out_of_range = errno == ERANGE && (std::isinf(result) || result == 0);
   errno = saved;
   delete[] text;

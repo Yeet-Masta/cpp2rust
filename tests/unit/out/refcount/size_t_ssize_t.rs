@@ -1007,7 +1007,7 @@ impl Destructible for std_unique_ptr_unsigned_longarrarr__std_default_delete_uns
     }
 }
 impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct(this: Ptr<Self>) {
         field!(this, data_).write(<std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ >::default() );
     }
 }
@@ -1212,7 +1212,7 @@ pub fn size_t_in_rules_23() {
     assert!(   ((  { std_unique_ptr_unsigned_longarrarr__std_default_delete_unsigned_longarrarr__ :: operator_index ( LvalueRef::bind(ua .as_pointer() ) , 1_usize , ) }   ).as_pointer().read()) == 4_u64    );
     object!(
         u,
-        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_1_1()
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__()
     );
     {
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(

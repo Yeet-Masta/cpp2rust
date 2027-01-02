@@ -56,7 +56,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
     type Reference = LvalueRef<i32>;
@@ -74,7 +74,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
     type Reference = LvalueRef<Const<i32>>;
@@ -94,7 +94,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (Value<i32>, Value<i32>);
     type Pointer = Ptr<(Value<i32>, Value<i32>)>;
     type Reference = LvalueRef<(Value<i32>, Value<i32>)>;
@@ -114,7 +114,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__int___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (Value<i32>, Value<i32>);
     type Pointer = Ptr<(Value<i32>, Value<i32>)>;
     type Reference = LvalueRef<Const<(Value<i32>, Value<i32>)>>;

@@ -12,12 +12,15 @@
 #include <locale>
 #include <ostream>
 #include <string>
+#if __cplusplus >= 201402L
+#include <sstream>
+#endif
 #if __cplusplus >= 201703L
 #include <string_view>
 #endif
 
 // Not a system header, even if one includes it.
-# 21 "iomanip"
+# 24 "iomanip"
 namespace std {
 // [std.manip]. A manipulator is an object with a function that applies it.
 #define __CPP2RUST_MANIPULATOR(Name, Stream, Operator)                         \
@@ -75,6 +78,13 @@ basic_ostream<C, T> &operator<<(basic_ostream<C, T> &out,
                                 const __cpp2rust_set_fill<C> &value) {
   out.fill(value.fill);
   return out;
+}
+// An extension of libstdc++.
+template <class C, class T>
+basic_istream<C, T> &operator>>(basic_istream<C, T> &in,
+                                const __cpp2rust_set_fill<C> &value) {
+  in.fill(value.fill);
+  return in;
 }
 template <class C> __cpp2rust_set_fill<C> setfill(C fill) { return {fill}; }
 

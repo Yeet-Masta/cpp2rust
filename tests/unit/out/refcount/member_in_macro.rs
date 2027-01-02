@@ -10,6 +10,9 @@ thread_local!(
     pub static in_place_index_0: Value<std_in_place_index_t_0_> =
         Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
+thread_local!(
+    pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -212,4 +215,5 @@ fn main_0() -> i32 {
 pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
+    let _ = disable_sized_range_1.with(|_| ());
 }

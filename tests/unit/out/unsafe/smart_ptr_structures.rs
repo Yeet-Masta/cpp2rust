@@ -1092,7 +1092,7 @@ impl Destructible for std_unique_ptr_W_I__std_default_delete_W_I__ {
     }
 }
 impl std_unique_ptr_T__std_default_delete_T__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_T_ptr__std_default_delete_T___true_>::default());
     }
@@ -1179,7 +1179,7 @@ impl MoveAssignable for std_unique_ptr_T__std_default_delete_T__ {
     }
 }
 impl std_unique_ptr_L__std_default_delete_L__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_L_ptr__std_default_delete_L___true_>::default());
     }
@@ -2413,8 +2413,8 @@ pub struct T {
 impl T {
     pub unsafe fn constructor_1(this: *mut Self, mut k: i32) {
         (&raw mut (*this).k).write(k);
-        std_unique_ptr_T__std_default_delete_T__::constructor_1_1(&raw mut (*this).l);
-        std_unique_ptr_T__std_default_delete_T__::constructor_1_1(&raw mut (*this).r);
+        std_unique_ptr_T__std_default_delete_T__::construct_1(&raw mut (*this).l);
+        std_unique_ptr_T__std_default_delete_T__::construct_1(&raw mut (*this).r);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<T>) {
         let _a0 = _a0.as_ptr() as *mut T;
@@ -2751,7 +2751,7 @@ impl L {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(0_i32);
-        std_unique_ptr_L__std_default_delete_L__::constructor_1_1(&raw mut (*this).next);
+        std_unique_ptr_L__std_default_delete_L__::construct_1(&raw mut (*this).next);
     }
 }
 #[repr(C)]
@@ -2813,10 +2813,7 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        object!(
-            t,
-            std_unique_ptr_T__std_default_delete_T__::constructor_1_1()
-        );
+        object!(t, std_unique_ptr_T__std_default_delete_T__::construct_1());
         {
             temporary!(__tmp_14: [ i32 ; 5] = ZeroInitialization::zero_init());
             temporary!(__tmp_13: CxxInitializerList<i32> = ZeroInitialization::zero_init());
@@ -2901,10 +2898,7 @@ unsafe fn main_0() -> i32 {
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     {
-        object!(
-            h,
-            std_unique_ptr_L__std_default_delete_L__::constructor_1_1()
-        );
+        object!(h, std_unique_ptr_L__std_default_delete_L__::construct_1());
         {
             let mut i: i32 = 0;
             'loop_: while (i) < (3) {

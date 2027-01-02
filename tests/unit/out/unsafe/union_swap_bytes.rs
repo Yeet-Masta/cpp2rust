@@ -97,22 +97,35 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+pub static mut value_2: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct cpp2rust_library_is_streambuf_iterator_char_ptr_ {
+    __empty: EmptyObject,
+}
 pub unsafe fn copy_n_1(
     mut first: *mut libc::c_char,
     mut n: u64,
     mut out: *mut libc::c_char,
 ) -> *mut libc::c_char {
-    {
-        let mut i: u64 = 0_u64;
-        'loop_: while (i) < (n) {
-            'for_body: {
-                (*out) = *first;
-                out.prefix_inc();
-                first.prefix_inc();
-            }
-            i.prefix_inc();
-        }
+    let mut count: i64 = n as i64;
+    if (count) <= (0_i64) {
+        return out;
     }
-    return out;
+    'loop_: while true {
+        (*out) = *first;
+        out.prefix_inc();
+        if (*count.prefix_dec()) == (0_i64) {
+            {}
+            return out;
+        }
+        first.prefix_inc();
+    }
+    panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const value_2);
+}

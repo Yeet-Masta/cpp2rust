@@ -38,7 +38,7 @@ return old ;
 } pub fn operator_dec_10 ( this: LvalueRef<Self> , ) -> LvalueRef<std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ > { let this = this.as_pointer(); std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_inc_6 ( LvalueRef::bind(field_ptr!(this , base_) ) , ) ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { type DifferenceType = isize ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -46,7 +46,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_ba
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { type DifferenceType = isize ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Const<Vec<i8> >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Const<Vec<i8> >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -55,7 +55,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_std_ba
 #[byte_size(24)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ , }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { type DifferenceType = isize ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = RandomAccessIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false__ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = RandomAccessIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -64,7 +64,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_b
 #[byte_size(24)]
 pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { #[offset(0)] #[byte_size(24)] base_ : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { type DifferenceType = isize ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Const<Vec<i8> >>; type IteratorCategory = RandomAccessIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true__ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = Ptr< Vec<i8> > ; type Reference = LvalueRef<Const<Vec<i8> >>; type IteratorCategory = RandomAccessIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -140,7 +140,7 @@ impl std_reverse_iterator_std___cpp2rust_list_iterator_std_array_int__2___false_
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_list_iterator_std_array_int__2___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = Box<[i32]>;
     type Pointer = Ptr<Box<[i32]>>;
     type Reference = LvalueRef<Box<[i32]>>;
@@ -160,7 +160,7 @@ impl std_reverse_iterator_std___cpp2rust_list_iterator_std_array_int__2___true__
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_list_iterator_std_array_int__2___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = Box<[i32]>;
     type Pointer = Ptr<Box<[i32]>>;
     type Reference = LvalueRef<Const<Box<[i32]>>>;
@@ -181,7 +181,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_array_int__2___false
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_deque_iterator_std_array_int__2___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = Box<[i32]>;
     type Pointer = Ptr<Box<[i32]>>;
     type Reference = LvalueRef<Box<[i32]>>;
@@ -202,7 +202,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_array_int__2___true_
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_deque_iterator_std_array_int__2___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = Box<[i32]>;
     type Pointer = Ptr<Box<[i32]>>;
     type Reference = LvalueRef<Const<Box<[i32]>>>;
@@ -274,7 +274,7 @@ impl std_reverse_iterator_std___cpp2rust_list_iterator_P__false__ {
     }
 }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_P__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = P;
     type Pointer = Ptr<P>;
     type Reference = LvalueRef<P>;
@@ -292,7 +292,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_P__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_P__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_P__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = P;
     type Pointer = Ptr<P>;
     type Reference = LvalueRef<Const<P>>;
@@ -311,7 +311,7 @@ pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_P__false__ {
 }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_P__false__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_P__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = P;
     type Pointer = Ptr<P>;
     type Reference = LvalueRef<P>;
@@ -330,7 +330,7 @@ pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_P__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_P__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_P__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = P;
     type Pointer = Ptr<P>;
     type Reference = LvalueRef<Const<P>>;

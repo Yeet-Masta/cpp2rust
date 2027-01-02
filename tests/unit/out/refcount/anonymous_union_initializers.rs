@@ -395,8 +395,7 @@ fn main_0() -> i32 {
             };
             {
                 let mut __tmp_2 = { anon_0::s(field_ptr!(c.as_pointer(), anon_0)).read() };
-                let __bytes = (__tmp_2).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_2)));
             }
         };
         {

@@ -78,9 +78,7 @@ pub unsafe fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef
 }
 pub unsafe fn side_2() -> i32 {
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"[side]".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"[side]".as_ptr()) as *const libc::c_char);
     };
     return 3;
 }
@@ -123,11 +121,8 @@ unsafe fn main_0() -> i32 {
                                     {
                                         {
                                             {
-                                                (*libcc2rs::cout_unsafe()).put_str(
-                                                    ::std::ffi::CStr::from_ptr(
-                                                        (c"a ".as_ptr()) as *const libc::c_char,
-                                                    )
-                                                    .to_bytes(),
+                                                (*libcc2rs::cout_unsafe()).put_c_str(
+                                                    (c"a ".as_ptr()) as *const libc::c_char,
                                                 );
                                             };
                                             {
@@ -241,10 +236,7 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"|".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"|".as_ptr()) as *const libc::c_char);
                 }
             };
             {
@@ -252,9 +244,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     {
@@ -311,9 +301,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     {
@@ -381,9 +369,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     let mut p: P = P { x: 1, y: 2.5_f64 };
@@ -407,9 +393,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_9,) => {
-                (*__tmp_9).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*__tmp_9).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         }
     };
@@ -437,9 +421,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_o = DestroyGuard::new(&raw mut o);
     {
         let _o: *mut Stream = &mut (*match ({
-            (o).put_str(
-                ::std::ffi::CStr::from_ptr((c"n=".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (o).put_c_str((c"n=".as_ptr()) as *const libc::c_char);
             &raw mut (o)
         } as *mut Stream,)
         {
@@ -479,7 +461,7 @@ unsafe fn main_0() -> i32 {
         ))
     };
     {
-        (o).put_str(::std::ffi::CStr::from_ptr((c"z".as_ptr()) as *const libc::c_char).to_bytes());
+        (o).put_c_str((c"z".as_ptr()) as *const libc::c_char);
     };
     {
         temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -516,9 +498,7 @@ unsafe fn main_0() -> i32 {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         }
     };
@@ -610,9 +590,7 @@ unsafe fn main_0() -> i32 {
     } as *mut Stream,)
     {
         (__tmp_25,) => {
-            (*__tmp_25).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*__tmp_25).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     let mut z: i32 = 1;
@@ -625,10 +603,8 @@ unsafe fn main_0() -> i32 {
         {
             {
                 match (match ({
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"fail ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c"fail ".as_ptr()) as *const libc::c_char);
                     &raw mut (*libcc2rs::cout_unsafe())
                 } as *mut Stream,)
                 {
@@ -647,19 +623,14 @@ unsafe fn main_0() -> i32 {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         };
     }
     let mut ss: Stream = Stream::from_bytes(Vec::new(), Stream::IN | Stream::OUT);
     let _dtor_ss = DestroyGuard::new(&raw mut ss);
     {
-        (ss).put_str(
-            ::std::ffi::CStr::from_ptr((c"l1\nl2 a,b,c\n\nend".as_ptr()) as *const libc::c_char)
-                .to_bytes(),
-        );
+        (ss).put_c_str((c"l1\nl2 a,b,c\n\nend".as_ptr()) as *const libc::c_char);
     };
     let mut line: Vec<libc::c_char> = vec![0];
     let _dtor_line = DestroyGuard::new(&raw mut line);
@@ -813,9 +784,7 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&w));
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     let os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
@@ -824,10 +793,7 @@ unsafe fn main_0() -> i32 {
         {
             match ({
                 match ({
-                    (*os).put_str(
-                        ::std::ffi::CStr::from_ptr((c"ref ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*os).put_c_str((c"ref ".as_ptr()) as *const libc::c_char);
                     &raw mut (*os)
                 } as *mut Stream,)
                 {
@@ -844,19 +810,13 @@ unsafe fn main_0() -> i32 {
                     }
                 };
                 {
-                    (*os).put_str(
-                        ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*os).put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     &raw mut (*os)
                 }
             } as *mut Stream,)
             {
                 (__tmp_36,) => {
-                    (*__tmp_36).put_str(
-                        ::std::ffi::CStr::from_ptr(((w).as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*__tmp_36).put_c_str(((w).as_ptr()) as *const libc::c_char);
                 }
             };
             {
@@ -868,37 +828,28 @@ unsafe fn main_0() -> i32 {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"ok".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"ok".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).flush();
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         };
     }
     {
         {
             {
-                (*libcc2rs::cerr_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"err".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cerr_unsafe()).put_c_str((c"err".as_ptr()) as *const libc::c_char);
             };
             {
                 (*libcc2rs::cerr_unsafe()).put(1);
             }
         };
         {
-            (*libcc2rs::cerr_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cerr_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     {
@@ -926,9 +877,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     let mut f: i32 = (*libcc2rs::cout_unsafe()).flags();
@@ -951,9 +900,7 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put(16);
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     (*libcc2rs::cout_unsafe()).set_flags(Stream::FIXED, Stream::FLOATFIELD);
@@ -963,9 +910,7 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put(2.25_f64);
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     let mut np: *const ::libc::c_void = std::ptr::null();
@@ -974,9 +919,7 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put_address((np) as usize);
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     let mut big: i64 = -9000000000_i64;
@@ -996,9 +939,7 @@ unsafe fn main_0() -> i32 {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
     0

@@ -58,7 +58,7 @@ pub fn __cpp2rust_new_node_2(
         return {
             let __p =
                 Ptr::alloc(<std___cpp2rust_forward_node_int_ as ZeroInitialization>::zero_init());
-            std___cpp2rust_forward_node_int_::constructor_1_3(__p.clone());
+            std___cpp2rust_forward_node_int_::construct_3(__p.clone());
             __p
         };
     }
@@ -513,7 +513,7 @@ impl std___cpp2rust_forward_node_int_ {
     }
 }
 impl std___cpp2rust_forward_node_int_ {
-    pub fn constructor_1_3(this: Ptr<Self>) {
+    pub fn construct_3(this: Ptr<Self>) {
         field!(this, __base).write(<std___cpp2rust_forward_link>::default());
         field!(this, value).write(0_i32);
     }
@@ -2479,8 +2479,9 @@ pub fn show_28(l: LvalueRef<Const<std_forward_list_int__std_allocator_int__>>) {
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"|\n")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"|\n")))
+        });
     };
 }
 pub fn show_29(
@@ -2513,8 +2514,9 @@ pub fn show_29(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"|\n")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"|\n")))
+        });
     };
 }
 #[derive(TypeTraits)]

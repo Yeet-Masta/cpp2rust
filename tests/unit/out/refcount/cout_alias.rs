@@ -18,8 +18,9 @@ fn main_0() -> i32 {
         libcc2rs::cerr()
     };
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"hello\n")).to_c_u8_bytes();
-        os1.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        os1.with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"hello\n")))
+        });
     };
     let os2: Ptr<Stream> = if cond {
         libcc2rs::cout()
@@ -27,8 +28,9 @@ fn main_0() -> i32 {
         libcc2rs::cerr()
     };
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"hello\n")).to_c_u8_bytes();
-        os2.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        os2.with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"hello\n")))
+        });
     };
     let is: Ptr<Stream> = libcc2rs::cin();
     assert!(is.with_mut(|__v: &mut Stream| __v.get()) == -1_i32);

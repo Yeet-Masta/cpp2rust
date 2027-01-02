@@ -284,7 +284,7 @@ pub struct std_experimental_propagate_const_std_unique_ptr_S__std_default_delete
 }
 impl std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        std_unique_ptr_S__std_default_delete_S__::constructor_1_1(&raw mut (*this)._M_t);
+        std_unique_ptr_S__std_default_delete_S__::construct_1(&raw mut (*this)._M_t);
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
@@ -446,7 +446,7 @@ impl Default for std___unique_ptr_data_S_ptr__std_default_delete_S___true_ {
     }
 }
 impl std_unique_ptr_S__std_default_delete_S__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_S_ptr__std_default_delete_S___true_>::default());
     }
@@ -715,14 +715,12 @@ unsafe fn main_0() -> i32 {
             std_experimental_scope_exit__lambda_at_experimental_fundamentals_cpp_34_37__,
             |e| {
                 temporary!(__tmp_23: FnPtr<fn()> = ZeroInitialization::zero_init());
-                std_experimental_scope_exit__lambda_at_experimental_fundamentals_cpp_34_37__::constructor_2_1(e, RvalueRef::bind(temporary!(__tmp_23 = FnPtr::<fn()>::new ( | | { unsafe { {( *libcc2rs::cout_unsafe()  ).put_str(::std::ffi::CStr::from_ptr((c"exit\n" .as_ptr() ) as *const libc::c_char).to_bytes());} ;
+                std_experimental_scope_exit__lambda_at_experimental_fundamentals_cpp_34_37__::constructor_2_1(e, RvalueRef::bind(temporary!(__tmp_23 = FnPtr::<fn()>::new ( | | { unsafe { {( *libcc2rs::cout_unsafe()  ).put_c_str((c"exit\n" .as_ptr() ) as *const libc::c_char);} ;
 } } ) ) ))
             }
         );
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"body\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"body\n".as_ptr()) as *const libc::c_char);
         };
     }
     0

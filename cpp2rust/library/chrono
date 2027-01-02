@@ -108,7 +108,7 @@ public:
     return *this;
   }
   constexpr month &operator-=(const months &n) noexcept {
-    value_ = __add(value_, -n.count());
+    value_ = __add(value_, -(n.count() % 12));
     return *this;
   }
   constexpr bool operator==(const month &other) const noexcept {
@@ -120,7 +120,7 @@ public:
 
 private:
   static constexpr unsigned char __add(unsigned value, int64_t n) noexcept {
-    int64_t month = (static_cast<int64_t>(value) + n - 1) % 12;
+    int64_t month = (static_cast<int64_t>(value) + n % 12 - 1) % 12;
     return static_cast<unsigned char>((month < 0 ? month + 12 : month) + 1);
   }
   unsigned char value_;
@@ -235,11 +235,11 @@ public:
     return old;
   }
   constexpr weekday &operator+=(const days &n) noexcept {
-    value_ = __of(static_cast<int64_t>(value_) - 4 + n.count());
+    value_ = __of(static_cast<int64_t>(value_) - 4 + n.count() % 7);
     return *this;
   }
   constexpr weekday &operator-=(const days &n) noexcept {
-    return *this += days(-n.count());
+    return *this += days(-(n.count() % 7));
   }
   constexpr weekday_indexed operator[](unsigned index) const noexcept;
   constexpr weekday_last operator[](last_spec) const noexcept;
@@ -252,14 +252,15 @@ private:
   unsigned char value_;
 };
 constexpr weekday operator+(const weekday &a, const days &n) noexcept {
-  const int64_t day = (static_cast<int64_t>(a.c_encoding()) + n.count()) % 7;
+  const int64_t day =
+      (static_cast<int64_t>(a.c_encoding()) + n.count() % 7) % 7;
   return weekday(static_cast<unsigned>(day < 0 ? day + 7 : day));
 }
 constexpr weekday operator+(const days &n, const weekday &a) noexcept {
   return a + n;
 }
 constexpr weekday operator-(const weekday &a, const days &n) noexcept {
-  return a + days(-n.count());
+  return a + days(-(n.count() % 7));
 }
 constexpr days operator-(const weekday &a, const weekday &b) noexcept {
   return days((a.c_encoding() + 7 - b.c_encoding()) % 7);

@@ -29,14 +29,14 @@ pub unsafe fn fmod_1(mut x: i32, mut y: i32) -> f64 {
 pub unsafe fn atan2_5(mut x: i32, mut y: f64) -> f64 {
     return (x as f64).atan2(y as f64);
 }
-pub unsafe fn hypot_2(mut x: i32, mut y: i32) -> f64 {
-    return (x as f64).hypot(y as f64);
-}
 pub unsafe fn pow_3(mut x: i32, mut y: f64) -> f64 {
     return (x as f64).powf(y as f64);
 }
 pub unsafe fn pow_4(mut x: f32, mut y: i32) -> f64 {
     return (x as f64).powf(y as f64);
+}
+pub unsafe fn hypot_2(mut x: i32, mut y: i32) -> f64 {
+    return (x as f64).hypot(y as f64);
 }
 pub unsafe fn fmax_6(mut x: i32, mut y: f64) -> f64 {
     return (x as f64).max(y as f64);

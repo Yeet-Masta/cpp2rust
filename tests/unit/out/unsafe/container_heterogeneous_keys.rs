@@ -307,7 +307,7 @@ impl std_bad_array_new_length {
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false__ { type DifferenceType = isize ; type ValueType = (i32, Vec<libc::c_char>) ; type Pointer = *mut (i32, Vec<libc::c_char>) ; type Reference = LvalueRef<(i32, Vec<libc::c_char>) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false__ { type DifferenceType = i64 ; type ValueType = (i32, Vec<libc::c_char>) ; type Pointer = *mut (i32, Vec<libc::c_char>) ; type Reference = LvalueRef<(i32, Vec<libc::c_char>) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -315,7 +315,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true__ { type DifferenceType = isize ; type ValueType = (i32, Vec<libc::c_char>) ; type Pointer = *const (i32, Vec<libc::c_char>) ; type Reference = LvalueRef<Const<(i32, Vec<libc::c_char>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true__ { type DifferenceType = i64 ; type ValueType = (i32, Vec<libc::c_char>) ; type Pointer = *const (i32, Vec<libc::c_char>) ; type Reference = LvalueRef<Const<(i32, Vec<libc::c_char>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -326,7 +326,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *mut i32;
     type Reference = LvalueRef<i32>;
@@ -342,7 +342,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;
@@ -371,7 +371,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     }
 }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *mut i32;
     type Reference = LvalueRef<i32>;
@@ -400,7 +400,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
     }
 }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;
@@ -416,7 +416,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;
@@ -1532,20 +1532,20 @@ pub unsafe fn operator_sub_49(
     let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_int__true_;
     return (((*a).__position_).wrapping_sub((*b).__position_)) as isize;
 }
-pub unsafe fn operator_eq_50(
-    a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
-    b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
-) -> bool {
-    let a = a.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_;
-    let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_;
-    return ((*a).__position_) == ((*b).__position_);
-}
 pub unsafe fn operator_eq_44(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__true_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__true_>>,
 ) -> bool {
     let a = a.as_ptr() as *const std___cpp2rust_deque_iterator_int__true_;
     let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_int__true_;
+    return ((*a).__position_) == ((*b).__position_);
+}
+pub unsafe fn operator_eq_50(
+    a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
+    b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
+) -> bool {
+    let a = a.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_;
+    let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_int__false_;
     return ((*a).__position_) == ((*b).__position_);
 }
 pub unsafe fn operator_cmp_1(
@@ -2277,11 +2277,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -2299,7 +2295,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -2316,6 +2312,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -2415,7 +2415,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_length_error>>) {
         let _a0 = _a0.as_ptr() as *const std_length_error;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -2426,7 +2426,7 @@ impl std_length_error {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_length_error>) {
         let _a0 = _a0.as_ptr() as *mut std_length_error;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -5526,10 +5526,8 @@ __v } , RvalueRef ::bind ( & mut un ) , ) )).bind_rvalue()).as_ptr() ;
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut i32>("i") {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"thrown ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c"thrown ".as_ptr()) as *const libc::c_char);
                 };
             } else {
                 unreachable!()
@@ -5655,12 +5653,8 @@ __v } , RvalueRef ::bind ( & mut un ) , ) )).bind_rvalue()).as_ptr() ;
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_length_error>("St12length_error") {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr(
-                            (c"length_error\n".as_ptr()) as *const libc::c_char,
-                        )
-                        .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c"length_error\n".as_ptr()) as *const libc::c_char);
                 };
             } else {
                 unreachable!()
@@ -5727,9 +5721,7 @@ __v } , RvalueRef ::bind ( & mut un ) , ) )).bind_rvalue()).as_ptr() ;
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         }
     };

@@ -229,7 +229,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -636,7 +636,7 @@ pub struct std_monostate {
     __empty: EmptyObject,
 }
 impl std_variant_int__A__B__std_basic_string_char___double_ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         std___cpp2rust_variant_storage_false__int__A__B__std_basic_string_char___double_::constructor_2_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0)  ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -1911,7 +1911,7 @@ impl MoveAssignable for std_variant_int__A__B__std_basic_string_char___double_ {
     }
 }
 impl std_variant_std_monostate__T__std_unique_ptr_int__std_default_delete_int___ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         std___cpp2rust_variant_storage_false__std_monostate__T__std_unique_ptr_int__std_default_delete_int___::constructor_2_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0)  ) ;
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -3905,7 +3905,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(
         v,
-        std_variant_int__A__B__std_basic_string_char___double_::constructor_1_1()
+        std_variant_int__A__B__std_basic_string_char___double_::construct_1()
     );
     show_198(LvalueRef::bind(&v));
     {
@@ -4153,7 +4153,10 @@ unsafe fn main_0() -> i32 {
             show_198(LvalueRef::bind(x));
         }
     }
-    object!(t, std_variant_std_monostate__T__std_unique_ptr_int__std_default_delete_int___::constructor_1_1());
+    object!(
+        t,
+        std_variant_std_monostate__T__std_unique_ptr_int__std_default_delete_int___::construct_1()
+    );
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         {
             temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());

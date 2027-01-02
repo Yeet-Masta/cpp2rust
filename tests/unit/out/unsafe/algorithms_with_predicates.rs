@@ -752,19 +752,96 @@ pub unsafe fn minmax_element_13(
     object!(high, RandomAccessIterator<i32>, |high| {
         Constructor::construct(high, ((first).bind_lvalue_const(),))
     });
-    {
-        object!(it, RandomAccessIterator<i32>, |it| Constructor::construct(
-            it,
-            ((first).bind_lvalue_const(),)
-        ));
-        'loop_: while NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
-            (last).bind_lvalue_const(),
-        ) {
-            'for_body: {
+    if Cpp17EqualityComparable::is_equal((first).bind_lvalue_const(), (last).bind_lvalue_const()) {
+        __return.write(((low).clone(), (high).clone()));
+        return;
+    }
+    PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
+    if Cpp17EqualityComparable::is_equal((first).bind_lvalue_const(), (last).bind_lvalue_const()) {
+        __return.write(((low).clone(), (high).clone()));
+        return;
+    }
+    if {
+        let _a: *const i32 =
+            &(*((Indirection::indirection((first).bind_lvalue_const())).as_ptr() as *mut i32));
+        let _b: *const i32 =
+            &(*((Indirection::indirection((&mut low).bind_lvalue_const())).as_ptr() as *mut i32));
+        std_less_int_::operator_call(
+            LvalueRef::bind(&raw const comp),
+            LvalueRef::bind(_a),
+            LvalueRef::bind(_b),
+        )
+    } {
+        CopyAssignable::copy_assign((&mut low).bind_lvalue(), (first).bind_lvalue_const()).as_ptr();
+    } else {
+        CopyAssignable::copy_assign((&mut high).bind_lvalue(), (first).bind_lvalue_const())
+            .as_ptr();
+    }
+    PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
+    'loop_: while NotEqualComparable::is_not_equal(
+        (first).bind_lvalue_const(),
+        (last).bind_lvalue_const(),
+    ) {
+        'for_body: {
+            object!(next, RandomAccessIterator<i32>, |next| {
+                Constructor::construct(next, ((first).bind_lvalue_const(),))
+            });
+            PrefixIncrement::prefix_increment((&mut next).bind_lvalue()).as_ptr();
+            if Cpp17EqualityComparable::is_equal(
+                (&mut next).bind_lvalue_const(),
+                (last).bind_lvalue_const(),
+            ) {
+                if {
+                    let _a: *const i32 = &(*((Indirection::indirection((first).bind_lvalue_const()))
+                        .as_ptr() as *mut i32));
+                    let _b: *const i32 =
+                        &(*((Indirection::indirection((&mut low).bind_lvalue_const())).as_ptr()
+                            as *mut i32));
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(&raw const comp),
+                        LvalueRef::bind(_a),
+                        LvalueRef::bind(_b),
+                    )
+                } {
+                    CopyAssignable::copy_assign(
+                        (&mut low).bind_lvalue(),
+                        (first).bind_lvalue_const(),
+                    )
+                    .as_ptr();
+                } else if !({
+                    let _a: *const i32 = &(*((Indirection::indirection((first).bind_lvalue_const()))
+                        .as_ptr() as *mut i32));
+                    let _b: *const i32 =
+                        &(*((Indirection::indirection((&mut high).bind_lvalue_const())).as_ptr()
+                            as *mut i32));
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(&raw const comp),
+                        LvalueRef::bind(_a),
+                        LvalueRef::bind(_b),
+                    )
+                }) {
+                    CopyAssignable::copy_assign(
+                        (&mut high).bind_lvalue(),
+                        (first).bind_lvalue_const(),
+                    )
+                    .as_ptr();
+                }
+                break 'loop_;
+            }
+            if {
+                let _a: *const i32 = &(*((Indirection::indirection((&mut next).bind_lvalue_const()))
+                    .as_ptr() as *mut i32));
+                let _b: *const i32 = &(*((Indirection::indirection((first).bind_lvalue_const()))
+                    .as_ptr() as *mut i32));
+                std_less_int_::operator_call(
+                    LvalueRef::bind(&raw const comp),
+                    LvalueRef::bind(_a),
+                    LvalueRef::bind(_b),
+                )
+            } {
                 if {
                     let _a: *const i32 =
-                        &(*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                        &(*((Indirection::indirection((&mut next).bind_lvalue_const())).as_ptr()
                             as *mut i32));
                     let _b: *const i32 =
                         &(*((Indirection::indirection((&mut low).bind_lvalue_const())).as_ptr()
@@ -777,13 +854,50 @@ pub unsafe fn minmax_element_13(
                 } {
                     CopyAssignable::copy_assign(
                         (&mut low).bind_lvalue(),
-                        (&mut it).bind_lvalue_const(),
+                        (&mut next).bind_lvalue_const(),
+                    )
+                    .as_ptr();
+                }
+                if !({
+                    let _a: *const i32 = &(*((Indirection::indirection((first).bind_lvalue_const()))
+                        .as_ptr() as *mut i32));
+                    let _b: *const i32 =
+                        &(*((Indirection::indirection((&mut high).bind_lvalue_const())).as_ptr()
+                            as *mut i32));
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(&raw const comp),
+                        LvalueRef::bind(_a),
+                        LvalueRef::bind(_b),
+                    )
+                }) {
+                    CopyAssignable::copy_assign(
+                        (&mut high).bind_lvalue(),
+                        (first).bind_lvalue_const(),
+                    )
+                    .as_ptr();
+                }
+            } else {
+                if {
+                    let _a: *const i32 = &(*((Indirection::indirection((first).bind_lvalue_const()))
+                        .as_ptr() as *mut i32));
+                    let _b: *const i32 =
+                        &(*((Indirection::indirection((&mut low).bind_lvalue_const())).as_ptr()
+                            as *mut i32));
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(&raw const comp),
+                        LvalueRef::bind(_a),
+                        LvalueRef::bind(_b),
+                    )
+                } {
+                    CopyAssignable::copy_assign(
+                        (&mut low).bind_lvalue(),
+                        (first).bind_lvalue_const(),
                     )
                     .as_ptr();
                 }
                 if !({
                     let _a: *const i32 =
-                        &(*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                        &(*((Indirection::indirection((&mut next).bind_lvalue_const())).as_ptr()
                             as *mut i32));
                     let _b: *const i32 =
                         &(*((Indirection::indirection((&mut high).bind_lvalue_const())).as_ptr()
@@ -796,13 +910,15 @@ pub unsafe fn minmax_element_13(
                 }) {
                     CopyAssignable::copy_assign(
                         (&mut high).bind_lvalue(),
-                        (&mut it).bind_lvalue_const(),
+                        (&mut next).bind_lvalue_const(),
                     )
                     .as_ptr();
                 }
             }
-            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
+            CopyAssignable::copy_assign((first).bind_lvalue(), (&mut next).bind_lvalue_const())
+                .as_ptr();
         }
+        PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
     __return.write(((low).clone(), (high).clone()));
     return;

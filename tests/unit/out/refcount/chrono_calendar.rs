@@ -2829,11 +2829,11 @@ impl std_chrono_month {
         let __rhs = {
             std_chrono_month::__add(
                 field!(this, value_).read() as u32,
-                -({
+                -(({
                     std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
                         (n).clone(),
                     ))
-                }),
+                }) % 12_i64),
             )
         };
         field!(this, value_).write(__rhs);
@@ -2859,7 +2859,7 @@ impl std_chrono_month {
         ));
     }
     fn __add(mut value: u32, mut n: i64) -> u8 {
-        let mut month: i64 = (((value as i64) + n) - 1_i64) % 12_i64;
+        let mut month: i64 = (((value as i64) + (n % 12_i64)) - 1_i64) % 12_i64;
         return ((if month < 0_i64 { month + 12_i64 } else { month }) + 1_i64) as u8;
     }
 }
@@ -3225,11 +3225,11 @@ impl std_chrono_weekday {
         let __rhs = {
             std_chrono_weekday::__of(
                 { (field!(this, value_).read() as i64) - 4_i64 } + {
-                    {
+                    ({
                         std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                             (n).clone(),
                         ))
-                    }
+                    }) % 7_i64
                 },
             )
         };
@@ -3252,11 +3252,11 @@ impl std_chrono_weekday {
                         __tmp_129.as_pointer(),
                         LvalueRef::bind(temporary!(
                             __tmp_130 = Rc::new(RefCell::new(
-                                -({
+                                -(({
                                     std_chrono_duration_long__std_ratio_86400__1__::count(
                                         LvalueRef::bind((n).clone()),
                                     )
-                                })
+                                }) % 7_i64)
                             ))
                         ))
                     )

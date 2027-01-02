@@ -19,6 +19,7 @@
 #include "converter/evaluated_operands.h"
 #include "converter/exception_specifications.h"
 #include "converter/exceptions.h"
+#include "converter/expansion_statements.h"
 #include "converter/foreign_records.h"
 #include "converter/jumps.h"
 #include "converter/member_calls.h"
@@ -29,6 +30,7 @@
 #include "converter/threads.h"
 #include "converter/unprototyped_calls.h"
 #include "converter/variable_arrays.h"
+#include "old_standard.h"
 
 namespace cpp2rust {
 namespace {
@@ -57,9 +59,13 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
     llvm::report_fatal_error(
         "the translation unit and its loaded rules do not compile");
   }
+  UnrollExpansionStatements(ctx);
   RewriteMemberPointerCalls(ctx);
   ConvertUnprototypedArguments(ctx);
   NameCompoundLiterals(ctx);
+  if (ReplacesOldStandard()) {
+    AllowThrowingDestructors(CI_.getSema());
+  }
   CheckExceptionSpecifications(CI_.getSema());
   PrepareExceptions(ctx);
   PrepareCoroutines(ctx);
@@ -90,6 +96,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
 }
 
 void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
+  UnrollExpansionStatements(ctx);
   CollectAllocationFunctions(ctx);
   CollectHierarchies(ctx);
   CollectCatches(ctx);

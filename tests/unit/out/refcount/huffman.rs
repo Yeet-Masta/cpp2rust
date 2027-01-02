@@ -328,7 +328,7 @@ impl std___unique_ptr_data_MinHeap_ptr__std_default_delete_MinHeap___true_ {
     }
 }
 impl std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_).write(<std___unique_ptr_data_MinHeapNode_ptrptr__std_default_delete_MinHeapNode_ptrarrarr___true_ >::default() );
     }
 }
@@ -407,7 +407,7 @@ impl MoveAssignable
     }
 }
 impl std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_).write(<std___unique_ptr_data_MinHeapNode_ptr__std_default_delete_MinHeapNodearrarr___true_ >::default() );
     }
 }
@@ -855,9 +855,9 @@ impl MinHeap {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, size).write(0_i32);
         field!(this, capacity).write(0_i32);
-        std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::constructor_1_1(field_ptr!(this, arr)) ;
+        std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__::construct_1(field_ptr!(this, arr)) ;
         field!(this, next).write(0_i32);
-        std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::constructor_1_1(
+        std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__::construct_1(
             field_ptr!(this, alloc),
         );
     }

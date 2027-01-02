@@ -67,7 +67,7 @@ impl Default for std___unique_ptr_data_unsigned_long_ptr__std_default_delete_uns
     }
 }
 impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_).write(<std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ >::default() );
     }
 }
@@ -568,7 +568,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(
         u,
-        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_1_1()
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::construct_1()
     );
     {
         std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(

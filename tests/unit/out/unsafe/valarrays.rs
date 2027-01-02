@@ -2710,8 +2710,7 @@ pub unsafe fn swap_25(a: LvalueRef<std_valarray_double_>, b: LvalueRef<std_valar
 pub unsafe fn show_26(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_double_>>) {
     let v = v.as_ptr() as *const std_valarray_double_;
     {
-        (*libcc2rs::cout_unsafe())
-            .put_str(::std::ffi::CStr::from_ptr((n) as *const libc::c_char).to_bytes());
+        (*libcc2rs::cout_unsafe()).put_c_str((n) as *const libc::c_char);
     };
     {
         let mut __begin0: *const f64 = begin_3(LvalueRef::bind(v));
@@ -2738,8 +2737,7 @@ pub unsafe fn show_26(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarra
 pub unsafe fn show_27(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_int_>>) {
     let v = v.as_ptr() as *const std_valarray_int_;
     {
-        (*libcc2rs::cout_unsafe())
-            .put_str(::std::ffi::CStr::from_ptr((n) as *const libc::c_char).to_bytes());
+        (*libcc2rs::cout_unsafe()).put_c_str((n) as *const libc::c_char);
     };
     {
         let mut __begin0: *const i32 = begin_4(LvalueRef::bind(v));
@@ -2766,8 +2764,7 @@ pub unsafe fn show_27(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarra
 pub unsafe fn show_28(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_bool_>>) {
     let v = v.as_ptr() as *const std_valarray_bool_;
     {
-        (*libcc2rs::cout_unsafe())
-            .put_str(::std::ffi::CStr::from_ptr((n) as *const libc::c_char).to_bytes());
+        (*libcc2rs::cout_unsafe()).put_c_str((n) as *const libc::c_char);
     };
     {
         let mut __begin0: *const bool = begin_5(LvalueRef::bind(v));

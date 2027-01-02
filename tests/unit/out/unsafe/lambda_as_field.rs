@@ -220,9 +220,12 @@ unsafe fn main_0() -> i32 {
     assert!((m2.moves) == (1));
     return 0;
 }
+pub static mut disable_sized_range_4: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
     std::cell::LazyCell::force(&*&raw const count_3);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_4);
 }

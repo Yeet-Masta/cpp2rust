@@ -155,10 +155,9 @@ impl std_ostream_iterator_int__char__std_char_traits_char__ {
         if !((field!(this, delimiter_).cloned()).is_null()) {
             {
                 let mut __tmp_1 = { field!(this, delimiter_).cloned() };
-                let __bytes = (__tmp_1).to_c_u8_bytes();
                 field!(this, stream_)
                     .cloned()
-                    .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    .with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_1)));
             };
         }
         return LvalueRef::bind((this).clone());
@@ -198,16 +197,14 @@ fn main_0() -> i32 {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"hello ")).to_c_u8_bytes();
-                    (*f.borrow_mut()).put_str(&__bytes);
+                    (*f.borrow_mut()).put_c_string(&(Ptr::<i8>::from_string_literal(b"hello ")));
                 };
                 {
                     (*f.borrow_mut()).put(42);
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\nline two\n")).to_c_u8_bytes();
-                (*f.borrow_mut()).put_str(&__bytes);
+                (*f.borrow_mut()).put_c_string(&(Ptr::<i8>::from_string_literal(b"\nline two\n")));
             }
         };
         if (*f.borrow()).is_failed() {
@@ -222,8 +219,7 @@ fn main_0() -> i32 {
         let _dtor_f = DestroyGuard::new(&f);
         {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"more")).to_c_u8_bytes();
-                (*f.borrow_mut()).put_str(&__bytes);
+                (*f.borrow_mut()).put_c_string(&(Ptr::<i8>::from_string_literal(b"more")));
             };
             {
                 (*f.borrow_mut()).endl();
@@ -236,8 +232,9 @@ fn main_0() -> i32 {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                });
             }
         };
     }
@@ -490,8 +487,7 @@ fn main_0() -> i32 {
             (*f.borrow_mut()).seek_write(__tmp_25, 0);
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"J")).to_c_u8_bytes();
-            (*f.borrow_mut()).put_str(&__bytes);
+            (*f.borrow_mut()).put_c_string(&(Ptr::<i8>::from_string_literal(b"J")));
         };
         {
             let mut __tmp_26 = { 0_i64 };

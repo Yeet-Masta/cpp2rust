@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn f_0() -> AnyPtr {
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"f")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout()
+            .with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"f"))));
     };
     return Ptr::<()>::null().to_any();
 }

@@ -321,7 +321,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_voi
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = std_coroutine_handle_void_;
     type Pointer = *mut std_coroutine_handle_void_;
     type Reference = LvalueRef<std_coroutine_handle_void_>;
@@ -340,7 +340,7 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_voi
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_deque_iterator_std_coroutine_handle_void___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = std_coroutine_handle_void_;
     type Pointer = *const std_coroutine_handle_void_;
     type Reference = LvalueRef<Const<std_coroutine_handle_void_>>;
@@ -1078,19 +1078,19 @@ impl IteratorTraits for std___cpp2rust_deque_iterator_std_coroutine_handle_void_
     type IteratorCategory = RandomAccessIteratorTag;
 }
 pub unsafe fn operator_eq_20(
-    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
-    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
-) -> bool {
-    let a = a.as_ptr() as *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_;
-    let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_;
-    return ((*a).__position_) == ((*b).__position_);
-}
-pub unsafe fn operator_eq_21(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_>>,
 ) -> bool {
     let a = a.as_ptr() as *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_;
     let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_;
+    return ((*a).__position_) == ((*b).__position_);
+}
+pub unsafe fn operator_eq_21(
+    a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
+    b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_>>,
+) -> bool {
+    let a = a.as_ptr() as *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_;
+    let b = b.as_ptr() as *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_;
     return ((*a).__position_) == ((*b).__position_);
 }
 #[repr(C)]
@@ -1328,7 +1328,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
                     !({
                         let _a: *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___false_  = & position ;
                         temporary!(__tmp_0 = std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::end_22 ( LvalueRef::bind(&raw mut ( * other ) ) , ) );
-                        operator_eq_21(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_0))
+                        operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_0))
                     })
                 } {
                     'for_body: {
@@ -1439,7 +1439,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
             && (!({
                 let _a: *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ =
                     &first;
-                operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&last))
+                operator_eq_21(LvalueRef::bind(_a), LvalueRef::bind(&last))
             }))
         {
             ( * ((std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut std_coroutine_handle_void_ ) ) =   * ((std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const std_coroutine_handle_void_ )   ;
@@ -1483,7 +1483,7 @@ impl std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_vo
         let this =  this.as_ptr() as *mut std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___  ;
         'loop_: while !({
             let _a: *const std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ = &first;
-            operator_eq_20(LvalueRef::bind(_a), LvalueRef::bind(&last))
+            operator_eq_21(LvalueRef::bind(_a), LvalueRef::bind(&last))
         }) {
             std_deque_std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::push_back_45 ( LvalueRef::bind(this ) , LvalueRef ::bind ( & ( * ((std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const std_coroutine_handle_void_ ) ) ) , ) ;
             std___cpp2rust_deque_iterator_std_coroutine_handle_void___true_::operator_inc_7(
@@ -1692,11 +1692,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1714,7 +1710,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1731,6 +1727,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -1848,11 +1848,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_runtime_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_runtime_error>>) {
         let _a0 = _a0.as_ptr() as *const std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1870,7 +1866,7 @@ impl std_runtime_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_runtime_error>) {
         let _a0 = _a0.as_ptr() as *mut std_runtime_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1887,6 +1883,10 @@ impl std_runtime_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_runtime_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_runtime_error {

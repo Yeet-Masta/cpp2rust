@@ -25,7 +25,9 @@ pub unsafe fn cmp_equal_1(mut t_: i32, mut u_: i32) -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut dynamic_extent_2: std::cell::LazyCell<usize> =
+pub static mut disable_sized_range_2: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut dynamic_extent_3: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_extents_unsigned_long__18446744073709551615__18446744073709551615_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut sizes_0: i32, mut sizes_1: i32) {
@@ -300,7 +302,7 @@ impl std_extents_int__18446744073709551615__18446744073709551615_ {
         }
     }
 }
-pub unsafe fn operator_eq_3(
+pub unsafe fn operator_eq_4(
     a: LvalueRef<Const<std_extents_int__18446744073709551615__18446744073709551615_>>,
     b: LvalueRef<Const<std_extents_int__3__18446744073709551615_>>,
 ) -> bool {
@@ -730,7 +732,7 @@ impl std_extents_int__2__18446744073709551615_ {
         }
     }
 }
-pub unsafe fn operator_eq_4(
+pub unsafe fn operator_eq_5(
     a: LvalueRef<Const<std_extents_int__2__7_>>,
     b: LvalueRef<Const<std_extents_int__2__18446744073709551615_>>,
 ) -> bool {
@@ -883,7 +885,7 @@ impl Default for std_extents_int_ {
         unsafe { std_extents_int_ { dynamic_: [0; 1] } }
     }
 }
-pub static mut __cpp2rust_static_size_5: std::cell::LazyCell<usize> =
+pub static mut __cpp2rust_static_size_6: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 18446744073709551615 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1803,7 +1805,7 @@ impl std_mdspan_int__std_extents_int___std_layout_right__std_default_accessor_in
         );
     }
 }
-pub unsafe fn show_6(
+pub unsafe fn show_7(
     mut name: *const libc::c_char,
     m: LvalueRef<Const<std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_int__ >>,
 ) {
@@ -1816,18 +1818,12 @@ pub unsafe fn show_6(
                         match ({
                             match ({
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr((name) as *const libc::c_char)
-                                            .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((name) as *const libc::c_char);
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr(
-                                            (c": ".as_ptr()) as *const libc::c_char,
-                                        )
-                                        .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((c": ".as_ptr()) as *const libc::c_char);
                                     &raw mut (*libcc2rs::cout_unsafe())
                                 }
                             } as *mut Stream,)
@@ -1847,12 +1843,8 @@ pub unsafe fn show_6(
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr(
-                                    (c" size ".as_ptr()) as *const libc::c_char,
-                                )
-                                .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c" size ".as_ptr()) as *const libc::c_char);
                             &raw mut (*libcc2rs::cout_unsafe())
                         }
                     } as *mut Stream,)
@@ -1862,12 +1854,8 @@ pub unsafe fn show_6(
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr(
-                                (c" strides ".as_ptr()) as *const libc::c_char,
-                            )
-                            .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" strides ".as_ptr()) as *const libc::c_char);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 } as *mut Stream,)
@@ -1913,7 +1901,7 @@ pub unsafe fn show_6(
 }
     }
 }
-pub unsafe fn show_7(
+pub unsafe fn show_8(
     mut name: *const libc::c_char,
     m: LvalueRef<Const<std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__ >>,
 ) {
@@ -1926,18 +1914,12 @@ pub unsafe fn show_7(
                         match ({
                             match ({
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr((name) as *const libc::c_char)
-                                            .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((name) as *const libc::c_char);
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr(
-                                            (c": ".as_ptr()) as *const libc::c_char,
-                                        )
-                                        .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((c": ".as_ptr()) as *const libc::c_char);
                                     &raw mut (*libcc2rs::cout_unsafe())
                                 }
                             } as *mut Stream,)
@@ -1957,12 +1939,8 @@ pub unsafe fn show_7(
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr(
-                                    (c" size ".as_ptr()) as *const libc::c_char,
-                                )
-                                .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c" size ".as_ptr()) as *const libc::c_char);
                             &raw mut (*libcc2rs::cout_unsafe())
                         }
                     } as *mut Stream,)
@@ -1972,12 +1950,8 @@ pub unsafe fn show_7(
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr(
-                                (c" strides ".as_ptr()) as *const libc::c_char,
-                            )
-                            .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" strides ".as_ptr()) as *const libc::c_char);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 } as *mut Stream,)
@@ -2023,7 +1997,7 @@ pub unsafe fn show_7(
 }
     }
 }
-pub unsafe fn show_8(
+pub unsafe fn show_9(
     mut name: *const libc::c_char,
     m: LvalueRef<Const<std_mdspan_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_left__std_default_accessor_int__ >>,
 ) {
@@ -2036,18 +2010,12 @@ pub unsafe fn show_8(
                         match ({
                             match ({
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr((name) as *const libc::c_char)
-                                            .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((name) as *const libc::c_char);
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr(
-                                            (c": ".as_ptr()) as *const libc::c_char,
-                                        )
-                                        .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((c": ".as_ptr()) as *const libc::c_char);
                                     &raw mut (*libcc2rs::cout_unsafe())
                                 }
                             } as *mut Stream,)
@@ -2067,12 +2035,8 @@ pub unsafe fn show_8(
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr(
-                                    (c" size ".as_ptr()) as *const libc::c_char,
-                                )
-                                .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c" size ".as_ptr()) as *const libc::c_char);
                             &raw mut (*libcc2rs::cout_unsafe())
                         }
                     } as *mut Stream,)
@@ -2082,12 +2046,8 @@ pub unsafe fn show_8(
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr(
-                                (c" strides ".as_ptr()) as *const libc::c_char,
-                            )
-                            .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" strides ".as_ptr()) as *const libc::c_char);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 } as *mut Stream,)
@@ -2133,7 +2093,7 @@ pub unsafe fn show_8(
 }
     }
 }
-pub unsafe fn show_9(
+pub unsafe fn show_10(
     mut name: *const libc::c_char,
     m: LvalueRef<Const<std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_stride__std_default_accessor_int__ >>,
 ) {
@@ -2146,18 +2106,12 @@ pub unsafe fn show_9(
                         match ({
                             match ({
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr((name) as *const libc::c_char)
-                                            .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((name) as *const libc::c_char);
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr(
-                                            (c": ".as_ptr()) as *const libc::c_char,
-                                        )
-                                        .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((c": ".as_ptr()) as *const libc::c_char);
                                     &raw mut (*libcc2rs::cout_unsafe())
                                 }
                             } as *mut Stream,)
@@ -2177,12 +2131,8 @@ pub unsafe fn show_9(
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr(
-                                    (c" size ".as_ptr()) as *const libc::c_char,
-                                )
-                                .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c" size ".as_ptr()) as *const libc::c_char);
                             &raw mut (*libcc2rs::cout_unsafe())
                         }
                     } as *mut Stream,)
@@ -2192,12 +2142,8 @@ pub unsafe fn show_9(
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr(
-                                (c" strides ".as_ptr()) as *const libc::c_char,
-                            )
-                            .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" strides ".as_ptr()) as *const libc::c_char);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 } as *mut Stream,)
@@ -2243,7 +2189,7 @@ pub unsafe fn show_9(
 }
     }
 }
-pub unsafe fn show_10(
+pub unsafe fn show_11(
     mut name: *const libc::c_char,
     m: LvalueRef<Const<std_mdspan_const_int__std_extents_int__2__2___std_layout_left__Doubled_>>,
 ) {
@@ -2257,18 +2203,12 @@ pub unsafe fn show_10(
                         match ({
                             match ({
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr((name) as *const libc::c_char)
-                                            .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((name) as *const libc::c_char);
                                 };
                                 {
-                                    (*libcc2rs::cout_unsafe()).put_str(
-                                        ::std::ffi::CStr::from_ptr(
-                                            (c": ".as_ptr()) as *const libc::c_char,
-                                        )
-                                        .to_bytes(),
-                                    );
+                                    (*libcc2rs::cout_unsafe())
+                                        .put_c_str((c": ".as_ptr()) as *const libc::c_char);
                                     &raw mut (*libcc2rs::cout_unsafe())
                                 }
                             } as *mut Stream,)
@@ -2288,12 +2228,8 @@ pub unsafe fn show_10(
                             }
                         };
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr(
-                                    (c" size ".as_ptr()) as *const libc::c_char,
-                                )
-                                .to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe())
+                                .put_c_str((c" size ".as_ptr()) as *const libc::c_char);
                             &raw mut (*libcc2rs::cout_unsafe())
                         }
                     } as *mut Stream,)
@@ -2303,12 +2239,8 @@ pub unsafe fn show_10(
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr(
-                                (c" strides ".as_ptr()) as *const libc::c_char,
-                            )
-                            .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" strides ".as_ptr()) as *const libc::c_char);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 } as *mut Stream,)
@@ -2408,7 +2340,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(a, std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_int__::constructor_2_1((v ).data() , 4 , 6 ));
-    show_6(c"right".as_ptr(), LvalueRef::bind(&a));
+    show_7(c"right".as_ptr(), LvalueRef::bind(&a));
     ( * ((std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_int__ :: operator_index_13_int_int ( LvalueRef::bind(&raw const a ) , 1 , 2 , ) ).as_ptr() as *mut i32 ) ) = 100 ;
     {
         {
@@ -2420,7 +2352,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(b, std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__::constructor_2_1((v ).data() , 8 ));
-    show_7(c"mixed".as_ptr(), LvalueRef::bind(&b));
+    show_8(c"mixed".as_ptr(), LvalueRef::bind(&b));
     {
         {
             match ({
@@ -2446,10 +2378,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(c, std_mdspan_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_left__std_default_accessor_int__::constructor_2_1((v ).data() , 3 , 4 ));
-    show_8(c"left".as_ptr(), LvalueRef::bind(&c));
+    show_9(c"left".as_ptr(), LvalueRef::bind(&c));
     object!(map,  std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__18446744073709551615__  , |map| { temporary!(__tmp_44: std_extents_unsigned_long__18446744073709551615__18446744073709551615_ = ZeroInitialization::zero_init());temporary!(__tmp_45: [u64; 2] = ZeroInitialization::zero_init());std_layout_stride_mapping_std_extents_unsigned_long__18446744073709551615__18446744073709551615__::constructor_2_1(map, LvalueRef::bind(temporary!(__tmp_44, std_extents_unsigned_long__18446744073709551615__18446744073709551615_::constructor_2_1(&raw mut __tmp_44, 2 , 3 ) ) ), LvalueRef::bind(temporary!(__tmp_45 =  [ 12_u64 , 2_u64 , ]   ) ))  });
     object!(d, std_mdspan_int__std_extents_unsigned_long__18446744073709551615__18446744073709551615___std_layout_stride__std_default_accessor_int__::constructor_6((v ).data() , LvalueRef::bind(& map )));
-    show_9(c"stride".as_ptr(), LvalueRef::bind(&d));
+    show_10(c"stride".as_ptr(), LvalueRef::bind(&d));
     {
         {
             let mut __tmp_46 = {
@@ -2477,7 +2409,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     );
-    show_10(c"doubled".as_ptr(), LvalueRef::bind(&e));
+    show_11(c"doubled".as_ptr(), LvalueRef::bind(&e));
     let mut raw_: [i32; 5] = [5, 4, 3, 2, 1];
     object!(f, std_mdspan_int__std_extents_unsigned_long__5___std_layout_right__std_default_accessor_int__::constructor_2_1(raw_ .as_mut_ptr() ));
     {
@@ -2520,7 +2452,7 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_52,) => {
-                    (  * __tmp_52   ).put(     { let _a: *const std_extents_int__18446744073709551615__18446744073709551615_  =  (std_mdspan_const_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_const_int__::extents ( LvalueRef::bind(&raw const g ) , ) ).as_ptr() as *const std_extents_int__18446744073709551615__18446744073709551615_   ; operator_eq_3 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind (  (std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__::extents ( LvalueRef::bind(&raw const b ) , ) ).as_ptr() as *const std_extents_int__3__18446744073709551615_   ) , ) }      );
+                    (  * __tmp_52   ).put(     { let _a: *const std_extents_int__18446744073709551615__18446744073709551615_  =  (std_mdspan_const_int__std_extents_int__18446744073709551615__18446744073709551615___std_layout_right__std_default_accessor_const_int__::extents ( LvalueRef::bind(&raw const g ) , ) ).as_ptr() as *const std_extents_int__18446744073709551615__18446744073709551615_   ; operator_eq_4 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind (  (std_mdspan_int__std_extents_int__3__18446744073709551615___std_layout_right__std_default_accessor_int__::extents ( LvalueRef::bind(&raw const b ) , ) ).as_ptr() as *const std_extents_int__3__18446744073709551615_   ) , ) }      );
                 }
             };
             {
@@ -2598,7 +2530,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_59,) => {
                     (*__tmp_59).put({
                         temporary!(__tmp_62 = <std_extents_int__2__7_>::default());
-                        operator_eq_4(LvalueRef::bind(&mut __tmp_62), LvalueRef::bind(&x))
+                        operator_eq_5(LvalueRef::bind(&mut __tmp_62), LvalueRef::bind(&x))
                     });
                 }
             };
@@ -2653,6 +2585,7 @@ unsafe fn main_0() -> i32 {
 pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const dynamic_extent_2);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_static_size_5);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_2);
+    std::cell::LazyCell::force(&*&raw const dynamic_extent_3);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_static_size_6);
 }

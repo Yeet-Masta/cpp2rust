@@ -114,7 +114,7 @@ impl Default for std___unique_ptr_data_M_ptr__std_default_delete_M___true_ {
     }
 }
 impl std_unique_ptr_M__std_default_delete_M__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_M_ptr__std_default_delete_M___true_>::default());
     }
@@ -229,7 +229,7 @@ pub unsafe fn __cpp2rust_construct_4(
 pub static mut variant_npos_5: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         std___cpp2rust_variant_storage_false__N__std_unique_ptr_M__std_default_delete_M___::constructor_2_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0)  ) ;
     }
 }
@@ -798,9 +798,7 @@ impl M {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        std_variant_N__std_unique_ptr_M__std_default_delete_M___::constructor_1_1(
-            &raw mut (*this).l,
-        );
+        std_variant_N__std_unique_ptr_M__std_default_delete_M___::construct_1(&raw mut (*this).l);
     }
 }
 pub fn main() {

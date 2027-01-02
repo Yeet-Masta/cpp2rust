@@ -607,7 +607,7 @@ impl std___unique_ptr_data_DestroyCounter_ptr__std_default_delete_DestroyCounter
     }
 }
 impl std_unique_ptr_int__std_default_delete_int__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_int_ptr__std_default_delete_int___true_>::default());
     }
@@ -783,7 +783,7 @@ impl Destructible for std_unique_ptr_Pair__std_default_delete_Pair__ {
     }
 }
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_).write(
             <std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_>::default(),
         );
@@ -1459,7 +1459,7 @@ impl SafePointer {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_unique_ptr_int__std_default_delete_int__::constructor_1_1(field_ptr!(this, ptr));
+        std_unique_ptr_int__std_default_delete_int__::construct_1(field_ptr!(this, ptr));
     }
 }
 #[derive(TypeTraits)]
@@ -1701,7 +1701,7 @@ pub fn Consume_22(
 pub fn RndStuff_23() {
     object!(
         x1,
-        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1()
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1()
     );
     object!(
         x2,

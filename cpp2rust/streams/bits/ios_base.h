@@ -140,6 +140,8 @@ public:
   static constexpr openmode trunc = _S_trunc;
 #if __cplusplus >= 202100L
   static constexpr openmode noreplace = _S_noreplace;
+#else
+  static constexpr openmode __noreplace = _S_noreplace;
 #endif
 
   typedef _Ios_Seekdir seekdir;
@@ -212,8 +214,16 @@ public:
     static int next = 0;
     return next++;
   }
-  long &iword(int index) { return __word(index).number; }
-  void *&pword(int index) { return __word(index).pointer; }
+  long &iword(int index) {
+    __cpp2rust_stream_word &word = __word(index);
+    __check_word(index);
+    return word.number;
+  }
+  void *&pword(int index) {
+    __cpp2rust_stream_word &word = __word(index);
+    __check_word(index);
+    return word.pointer;
+  }
 
   void register_callback(event_callback function, int index) {
     callbacks_ = new __callback{function, index, callbacks_};
@@ -245,6 +255,18 @@ protected:
       __cpp2rust_stream_word *next = words_->next;
       delete words_;
       words_ = next;
+    }
+  }
+  // No word has a negative index, or can be so many away from the first.
+  void __check_word(int index) {
+    if (index < 0 || index == __INT_MAX__) {
+      __cpp2rust_stream_word &word = __word(index);
+      word.number = 0;
+      word.pointer = nullptr;
+      state_ |= badbit;
+      if (exceptions_ & badbit) {
+        throw failure("ios_base::iword", error_code(io_errc::stream));
+      }
     }
   }
   __cpp2rust_stream_word &__word(int index) {

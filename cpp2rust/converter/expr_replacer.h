@@ -45,6 +45,16 @@ public:
     return true;
   }
 
+  bool VisitBindingDecl(clang::BindingDecl *binding) {
+    if (auto *expr = binding->getBinding()) {
+      if (auto *replacement = Replace(expr); replacement != expr) {
+        binding->setBinding(binding->getType(),
+                            llvm::cast<clang::Expr>(replacement));
+      }
+    }
+    return true;
+  }
+
 private:
   clang::Stmt *Replace(clang::Stmt *stmt) {
     return static_cast<Derived *>(this)->Replace(stmt);

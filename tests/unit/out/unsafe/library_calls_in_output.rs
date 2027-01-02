@@ -14,12 +14,9 @@ pub unsafe fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Strea
     let os = os.as_ptr() as *mut Stream;
     return LvalueRef::bind(
         &mut (*{
-            (*os).put_str(
-                ::std::ffi::CStr::from_ptr(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_1))[(o as i32) as usize])
-                        as *const libc::c_char,
-                )
-                .to_bytes(),
+            (*os).put_c_str(
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_1))[(o as i32) as usize])
+                    as *const libc::c_char,
             );
             &mut (*os)
         }),

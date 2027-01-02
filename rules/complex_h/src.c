@@ -1,10 +1,14 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-#ifndef __cplusplus
+#ifdef __cplusplus
+// <complex.h> is <complex>, whose functions call the built-in functions.
+#include <bits/cpp2rust_c_complex.h>
+#else
 #undef _GNU_SOURCE
 #define _GNU_SOURCE
 #include <complex.h>
+#endif
 
 double f1(double _Complex a0) { return cabs(a0); }
 
@@ -150,5 +154,4 @@ double _Complex f67(double _Complex a0) { return clog10(a0); }
 float _Complex f68(float _Complex a0) { return clog10f(a0); }
 
 long double _Complex f69(long double _Complex a0) { return clog10l(a0); }
-#endif
 #endif

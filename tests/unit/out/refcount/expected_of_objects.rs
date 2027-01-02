@@ -444,6 +444,9 @@ pub fn swap_36(
         )
     };
 }
+thread_local!(
+    pub static disable_sized_range_37: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -476,7 +479,7 @@ impl Destructible for N {
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, n)));
     }
 }
-pub fn make_37(
+pub fn make_38(
     __return: Ptr<
         std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     >,
@@ -509,7 +512,7 @@ fn main_0() -> i32 {
         object!(
             a,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |a| ({ make_37(a.clone(), 1,) })
+            |a| ({ make_38(a.clone(), 1,) })
         );
         {
             temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -546,12 +549,12 @@ fn main_0() -> i32 {
         object!(
             a,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |a| ({ make_37(a.clone(), -1_i32,) })
+            |a| ({ make_38(a.clone(), -1_i32,) })
         );
         object!(
             b,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |b| ({ make_37(b.clone(), 1,) })
+            |b| ({ make_38(b.clone(), 1,) })
         );
         assign!(a = b);
         {
@@ -589,12 +592,12 @@ fn main_0() -> i32 {
         object!(
             a,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |a| ({ make_37(a.clone(), 1,) })
+            |a| ({ make_38(a.clone(), 1,) })
         );
         object!(
             b,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |b| ({ make_37(b.clone(), -1_i32,) })
+            |b| ({ make_38(b.clone(), -1_i32,) })
         );
         {
             swap_36(
@@ -675,11 +678,11 @@ fn main_0() -> i32 {
     }
     0
 }
-pub fn raw_address_38(object: LvalueRef<N>) -> AnyPtr {
+pub fn raw_address_39(object: LvalueRef<N>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_39(object: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn raw_address_40(object: LvalueRef<Vec<i8>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
@@ -688,7 +691,7 @@ pub fn construct_at_3(mut location: Ptr<N>, args: RvalueRef<N>) -> Ptr<N> {
     {
         return {
             let __p =
-                ({ raw_address_38(LvalueRef::bind((location).clone())) }).reinterpret_cast::<N>();
+                ({ raw_address_39(LvalueRef::bind((location).clone())) }).reinterpret_cast::<N>();
             N::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
         };
@@ -699,7 +702,7 @@ pub fn construct_at_5(mut location: Ptr<Vec<i8>>, args: RvalueRef<Vec<i8>>) -> P
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_39(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_40(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write(args.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
             __p
@@ -747,4 +750,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = unexpect_6.with(|_| ());
     let _ = cpp2rust_is_trivial_in_expected_10.with(|_| ());
     let _ = cpp2rust_is_trivial_in_expected_11.with(|_| ());
+    let _ = disable_sized_range_37.with(|_| ());
 }

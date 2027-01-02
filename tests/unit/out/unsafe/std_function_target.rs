@@ -1324,13 +1324,13 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
         let f = f.as_ptr() as *const *mut std_function_int__int__;
         std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_::__VTABLE_0));
-        (&raw mut (*this).f_).write(unsafe { copy_constructed(f) });
+        (&raw mut (*this).f_).write(*f);
     }
     pub unsafe fn constructor_2(this: *mut Self, f: RvalueRef<*mut std_function_int__int__>) {
         let f = f.as_ptr() as *mut *mut std_function_int__int__;
         std___cpp2rust_callable_base_int__int_::constructor_1(&raw mut (*this).__base);
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_::__VTABLE_0));
-        (&raw mut (*this).f_).write(unsafe { copy_constructed(f) });
+        (&raw mut (*this).f_).write(*f);
     }
     pub unsafe fn call(this: LvalueRef<Self>, mut args: i32) -> i32 {
         let this =  this.as_ptr() as *mut std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_  ;
@@ -1376,7 +1376,7 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
             LvalueRef::bind(&(*_a0).__base),
         );
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_::__VTABLE_0));
-        (&raw mut (*this).f_).write(unsafe { copy_constructed(&(*_a0).f_) });
+        (&raw mut (*this).f_).write((*_a0).f_);
     }
     pub unsafe fn constructor_5(
         this: *mut Self,
@@ -1390,7 +1390,7 @@ impl std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int
             LvalueRef::bind(&mut (*_a0).__base),
         );
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std_reference_wrapper_std_function_int__int_____int__int_::__VTABLE_0));
-        (&raw mut (*this).f_).write(unsafe { copy_constructed(&mut (*_a0).f_) });
+        (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
 #[repr(C)]

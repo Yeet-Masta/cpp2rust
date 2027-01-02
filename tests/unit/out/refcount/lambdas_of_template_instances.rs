@@ -1956,8 +1956,8 @@ pub fn add_4(t: Ptr<i8>) {
                 || {
                     {
                         {
-                            let __bytes = (*t.borrow()).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout()
+                                .with_mut(|__v: &mut Stream| __v.put_c_string(&(*t.borrow())));
                         };
                         {
                             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));

@@ -28,6 +28,79 @@ pub struct std_ranges___swap__Swap {
     __empty: EmptyObject,
 }
 impl std_ranges___swap__Swap {
+    unsafe fn _S_noexcept_1_wchar_t_ptrref_wchar_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_const_wchar_t_ptrref_const_wchar_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_char16_t_ptrref_char16_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_const_char16_t_ptrref_const_char16_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_char32_t_ptrref_char32_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_const_char32_t_ptrref_const_char32_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_char8_t_ptrref_char8_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_const_char8_t_ptrref_const_char8_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_char_ptrref_char_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_const_char_ptrref_const_char_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_struct_std__Bit_iterator_ref_struct_std__Bit_iterator_ref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_struct_std__Bit_const_iterator_ref_struct_std__Bit_const_iterator_ref()
+    -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
     unsafe fn _S_noexcept_1_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____ref_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____ref()
     -> bool {
         {
@@ -199,12 +272,6 @@ impl std_ranges___swap__Swap {
         }
         panic!("ub: non-void function does not return a value")
     }
-    unsafe fn _S_noexcept_1_char_ptrref_char_ptrref() -> bool {
-        {
-            return (true) && (true);
-        }
-        panic!("ub: non-void function does not return a value")
-    }
     unsafe fn _S_noexcept_1_class_std_ranges_ref_view_class_std_basic_string_char____ref_class_std_ranges_ref_view_class_std_basic_string_char____ref()
     -> bool {
         {
@@ -214,12 +281,6 @@ impl std_ranges___swap__Swap {
     }
     unsafe fn _S_noexcept_1_class_std_ranges_single_view_char__ref_class_std_ranges_single_view_char__ref()
     -> bool {
-        {
-            return (true) && (true);
-        }
-        panic!("ub: non-void function does not return a value")
-    }
-    unsafe fn _S_noexcept_1_const_char_ptrref_const_char_ptrref() -> bool {
         {
             return (true) && (true);
         }
@@ -465,6 +526,20 @@ impl std_ranges___swap__Swap {
         panic!("ub: non-void function does not return a value")
     }
     unsafe fn _S_noexcept_1_class_std_ranges_take_view_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33_____ref_class_std_ranges_take_view_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33_____ref()
+    -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_class_std___cpp2rust_deque_iterator_int__true__ref_class_std___cpp2rust_deque_iterator_int__true__ref()
+    -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    unsafe fn _S_noexcept_1_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___true__ref_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___true__ref()
     -> bool {
         {
             return (true) && (true);
@@ -727,6 +802,198 @@ pub static mut default_sentinel_3: std::cell::LazyCell<std_default_sentinel_t> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_wchar_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_wchar_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_wchar_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_wchar_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char16_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char16_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char16_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char16_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char32_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char32_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char32_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char32_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char8_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char8_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char8_t_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char8_t_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_char_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char_ptrref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_char_ptrconst_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_std__Bit_iterator_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_std__Bit_iterator_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_std__Bit_const_iterator_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_std__Bit_const_iterator_ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___imove__IterMove___result___gnu_cxx___normal_iterator_P_ptr__std_vector_P__std_allocator_P____ref_
 {
     __empty: EmptyObject,
@@ -975,22 +1242,6 @@ pub struct std_ranges___imove__IterMove___result_const___gnu_cxx___normal_iterat
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std_ranges___imove__IterMove___result_char_ptrref_ {
-    __empty: EmptyObject,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std_ranges___imove__IterMove___result_char_ptrconst_ref_ {
-    __empty: EmptyObject,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___imove__IterMove___result_std___detail___projected___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_identity____type_ref_
 {
     __empty: EmptyObject,
@@ -1020,22 +1271,6 @@ pub struct std_ranges___imove__IterMove___result_std___detail___projected_char_p
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___imove__IterMove___result_const_std___detail___projected_char_ptr__std_identity____type_ref_
 {
-    __empty: EmptyObject,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std_ranges___imove__IterMove___result_const_char_ptrref_ {
-    __empty: EmptyObject,
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std_ranges___imove__IterMove___result_const_char_ptrconst_ref_ {
     __empty: EmptyObject,
 }
 #[repr(C)]
@@ -1284,6 +1519,41 @@ pub struct std_ranges___imove__IterMove___result_std___detail___projected_const_
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_ranges___imove__IterMove___result_const_std___detail___projected_const_int_ptr__std_identity____type_ref_
+{
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_std___cpp2rust_deque_iterator_int__true__ref_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_std___cpp2rust_deque_iterator_int__true__ref_
+{
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ref_
+{
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ranges___imove__IterMove___result_const_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ref_
 {
     __empty: EmptyObject,
 }
@@ -1556,19 +1826,19 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     }
     pub unsafe fn operator_add_assign(
         this: LvalueRef<Self>,
-        mut n: isize,
+        mut n: i64,
     ) -> LvalueRef<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> {
         let this =
             this.as_ptr() as *mut std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
         std___cpp2rust_deque_iterator_int__false_::operator_sub_assign(
             LvalueRef::bind(&raw mut (*this).base_),
-            n,
+            n as isize,
         );
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *mut i32;
     type Reference = LvalueRef<i32>;
@@ -1585,7 +1855,7 @@ pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;
@@ -1598,7 +1868,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = isize ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *mut (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<(Vec<libc::c_char>, i32) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = i64 ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *mut (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<(Vec<libc::c_char>, i32) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1606,7 +1876,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = isize ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *const (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<Const<(Vec<libc::c_char>, i32) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = i64 ; type ValueType = (Vec<libc::c_char>, i32) ; type Pointer = *const (Vec<libc::c_char>, i32) ; type Reference = LvalueRef<Const<(Vec<libc::c_char>, i32) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1651,7 +1921,7 @@ pub unsafe fn operator_eq_8(
 pub unsafe fn operator_sub_10(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
-) -> isize {
+) -> i64 {
     let a = a.as_ptr() as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
     let b = b.as_ptr() as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
     return {
@@ -1670,7 +1940,7 @@ pub unsafe fn operator_sub_10(
             );
             operator_sub_11(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
         }
-    };
+    } as i64;
 }
 pub unsafe fn make_reverse_iterator_12(
     mut it: std___cpp2rust_deque_iterator_int__false_,
@@ -4578,7 +4848,7 @@ impl std_ranges___advance_fn {
         {
             std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::operator_add_assign(
                 LvalueRef::bind(&raw mut (*it_)),
-                n_ as isize,
+                n_,
             );
         }
     }
@@ -4642,20 +4912,20 @@ impl std_ranges___advance_fn {
         let it_ =
             it_.as_ptr() as *mut std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
         {
-            let diff_: isize = {
+            let diff_: i64 = {
                 let _a: *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ =
                     &bound_;
                 operator_sub_10(LvalueRef::bind(_a), LvalueRef::bind(it_))
             };
-            if (diff_) == (0_isize) {
+            if (diff_) == (0_i64) {
                 return n_;
-            } else if if (diff_) > (0_isize) {
-                (n_ as isize) >= (diff_)
+            } else if if (diff_) > (0_i64) {
+                (n_) >= (diff_)
             } else {
-                (n_ as isize) <= (diff_)
+                (n_) <= (diff_)
             } {
                 std_ranges___advance_fn :: operator_call_2_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind(&raw const (   * this   ) ) , LvalueRef ::bind ( it_ ) , bound_ , ) ;
-                return ((n_ as isize) - (diff_)) as i64;
+                return (n_) - (diff_);
             } else if (n_) != (0_i64) {
                 let mut __do_while = true;
                 'loop_: while __do_while || (false) {
@@ -13638,10 +13908,8 @@ pub unsafe fn show_292(
                         (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*e)));
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13649,9 +13917,7 @@ pub unsafe fn show_292(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_293(
@@ -13672,10 +13938,8 @@ pub unsafe fn show_293(
                         (*libcc2rs::cout_unsafe()).put(*e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13683,9 +13947,7 @@ pub unsafe fn show_293(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_294(
@@ -13707,10 +13969,8 @@ pub unsafe fn show_294(
                         (*libcc2rs::cout_unsafe()).put(*e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13718,9 +13978,7 @@ pub unsafe fn show_294(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_295(x: RvalueRef<std_ranges_single_view_int_>) {
@@ -13740,18 +13998,13 @@ pub unsafe fn show_295(x: RvalueRef<std_ranges_single_view_int_>) {
                     (*libcc2rs::cout_unsafe()).put(*e);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
                 }
             };
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_296(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
@@ -13769,18 +14022,13 @@ pub unsafe fn show_296(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
                     (*libcc2rs::cout_unsafe()).put(*e);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
                 }
             };
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_297(
@@ -13806,10 +14054,8 @@ pub unsafe fn show_297(
                         (*libcc2rs::cout_unsafe()).put(*e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13817,9 +14063,7 @@ pub unsafe fn show_297(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_298(
@@ -13845,18 +14089,13 @@ pub unsafe fn show_298(
                     (*libcc2rs::cout_unsafe()).put(*e);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
                 }
             };
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_299(
@@ -13878,10 +14117,8 @@ pub unsafe fn show_299(
                         (*libcc2rs::cout_unsafe()).put(*e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13891,9 +14128,7 @@ pub unsafe fn show_299(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_300(
@@ -13914,10 +14149,8 @@ pub unsafe fn show_300(
                         (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*e)));
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13925,9 +14158,7 @@ pub unsafe fn show_300(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_301(
@@ -13948,10 +14179,8 @@ pub unsafe fn show_301(
                         (*libcc2rs::cout_unsafe()).put(*e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13959,9 +14188,7 @@ pub unsafe fn show_301(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_302(
@@ -13982,10 +14209,8 @@ pub unsafe fn show_302(
                         (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*e)));
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -13993,9 +14218,7 @@ pub unsafe fn show_302(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_303(x: RvalueRef<std_span_int__18446744073709551615_>) {
@@ -14015,18 +14238,13 @@ pub unsafe fn show_303(x: RvalueRef<std_span_int__18446744073709551615_>) {
                     (*libcc2rs::cout_unsafe()).put(*e);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
                 }
             };
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_304(x: LvalueRef<CxxVector<i32>>) {
@@ -14046,18 +14264,13 @@ pub unsafe fn show_304(x: LvalueRef<CxxVector<i32>>) {
                     (*libcc2rs::cout_unsafe()).put(*e);
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
                 }
             };
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn show_305(
@@ -14079,10 +14292,8 @@ pub unsafe fn show_305(
                         (*libcc2rs::cout_unsafe()).put(*e);
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put_str(
-                            ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*libcc2rs::cout_unsafe())
+                            .put_c_str((c" ".as_ptr()) as *const libc::c_char);
                     }
                 };
             }
@@ -14090,9 +14301,7 @@ pub unsafe fn show_305(
         }
     }
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"| ".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"| ".as_ptr()) as *const libc::c_char);
     };
 }
 pub unsafe fn test_c_1_306() {
@@ -14182,9 +14391,7 @@ pub unsafe fn test_c_1_306() {
                 .put((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).age);
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
         }
     };
     {
@@ -14194,9 +14401,7 @@ pub unsafe fn test_c_1_306() {
                 ( *libcc2rs::cout_unsafe()  ).put_str(&string_bytes( &( * Indirection::indirection((temporary!(__tmp_153, std_ranges___max_element_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_struct_std_ranges_less ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut max_element_130)) ) , &raw mut __tmp_153 , LvalueRef ::bind ( & mut p ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(::std::mem::offset_of!(P, age) as isize) , ) )).bind_lvalue_const()).as_ptr() ) . name  ));
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
             }
         }
     };
@@ -14237,9 +14442,7 @@ pub unsafe fn test_c_1_306() {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
         }
     };
 }
@@ -14397,8 +14600,8 @@ pub unsafe fn test_c_2_308() {
                 {
                     temporary!(__tmp_173: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
                     temporary!(__tmp_174: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-                    match ( ((  { let _out: *mut Stream  = & mut (*{( *libcc2rs::cout_unsafe()  ).put_str(::std::ffi::CStr::from_ptr((c"[" .as_ptr() ) as *const libc::c_char).to_bytes());&mut ( *libcc2rs::cout_unsafe()  )}) ; operator_shl_144 ( LvalueRef ::bind ( _out ) , { let mut __v: std_basic_string_view_char__std_char_traits_char__  = ZeroInitialization::zero_init(); std_basic_string_view_char__std_char_traits_char__::constructor_5_1(&raw mut __v, ParameterObject::bind(temporary!(__tmp_173, std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const w ) , &raw mut __tmp_173 , ) )) , ParameterObject::bind(temporary!(__tmp_174, std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(&raw const w ) , &raw mut __tmp_174 , ) )) ) ;
-__v } , ) }   ).as_ptr() as *mut Stream )  as *mut Stream  ,) { (__tmp_172,) => { {(  * __tmp_172   ).put_str(::std::ffi::CStr::from_ptr((c"]" .as_ptr() ) as *const libc::c_char).to_bytes());} } }
+                    match ( ((  { let _out: *mut Stream  = & mut (*{( *libcc2rs::cout_unsafe()  ).put_c_str((c"[" .as_ptr() ) as *const libc::c_char);&mut ( *libcc2rs::cout_unsafe()  )}) ; operator_shl_144 ( LvalueRef ::bind ( _out ) , { let mut __v: std_basic_string_view_char__std_char_traits_char__  = ZeroInitialization::zero_init(); std_basic_string_view_char__std_char_traits_char__::constructor_5_1(&raw mut __v, ParameterObject::bind(temporary!(__tmp_173, std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(&raw const w ) , &raw mut __tmp_173 , ) )) , ParameterObject::bind(temporary!(__tmp_174, std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(&raw const w ) , &raw mut __tmp_174 , ) )) ) ;
+__v } , ) }   ).as_ptr() as *mut Stream )  as *mut Stream  ,) { (__tmp_172,) => { {(  * __tmp_172   ).put_c_str((c"]" .as_ptr() ) as *const libc::c_char);} } }
                 };
             }
             std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator :: operator_inc_5 ( LvalueRef::bind(&raw mut __begin1 ) , ) ;
@@ -14773,9 +14976,7 @@ pub unsafe fn test_c_4_312() {
             (*libcc2rs::cout_unsafe()).put(__tmp_210);
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
         }
     };
     {
@@ -14819,9 +15020,7 @@ pub unsafe fn test_c_4_312() {
             }
         };
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c" ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c" ".as_ptr()) as *const libc::c_char);
         }
     };
     {
@@ -15019,9 +15218,7 @@ pub unsafe fn test_c_4_312() {
                 }
             };
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
             }
         }
     };

@@ -97,8 +97,9 @@ impl Destructible for B {
         let this = this.as_pointer();
         field!(this, __vptr).write(VPtr::new(&B::__VTABLE_0));
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"~B ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"~B ")))
+            });
         };
     }
     fn delete_object(this: Ptr<Self>) {
@@ -228,8 +229,9 @@ impl Destructible for D {
         let this = this.as_pointer();
         field!(field!(this, __base), __vptr).write(VPtr::new(&D::__VTABLE_0));
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"~D ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"~D ")))
+            });
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
@@ -710,8 +712,9 @@ fn main_0() -> i32 {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_36)));
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                });
             }
         };
     }

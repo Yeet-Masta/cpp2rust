@@ -47,10 +47,17 @@ template <class CharT> inline _Setfill<CharT> setfill(CharT c) { return {c}; }
 template <class CharT, class Traits>
 basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &stream,
                                          _Setfill<CharT> fill);
+// An extension of libstdc++.
+template <class CharT, class Traits>
+basic_istream<CharT, Traits> &operator>>(basic_istream<CharT, Traits> &stream,
+                                         _Setfill<CharT> fill) {
+  stream.fill(fill._M_c);
+  return stream;
+}
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 54 "iomanip"
+# 61 "iomanip"
 namespace std {
 struct __cpp2rust_change_flags {
   ios_base::fmtflags flags;

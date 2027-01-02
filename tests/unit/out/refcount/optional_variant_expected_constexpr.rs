@@ -1630,7 +1630,10 @@ impl std_optional_unsigned_long_ {}
 impl std_optional_unsigned_long_ {}
 impl std_optional_unsigned_long_ {}
 thread_local!(
-    pub static variant_npos_73: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static disable_sized_range_73: Value<bool> = Rc::new(RefCell::new(false));
+);
+thread_local!(
+    pub static variant_npos_74: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_variant_int__double_ {
     pub fn constructor_4_1(this: Ptr<Self>, value: RvalueRef<f64>) {
@@ -1643,19 +1646,19 @@ impl std_variant_int__double_ {
     }
 }
 thread_local!(
-    static __trivial_74: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __trivial_75: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copies_77: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __copies_78: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __moves_79: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static __moves_80: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static __copy_assigns_81: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __copy_assigns_82: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 thread_local!(
-    static __move_assigns_83: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
+    static __move_assigns_84: Value<bool> = Rc::new(RefCell::new((true) && ((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1685,13 +1688,13 @@ impl std_variant_int__double_ {
         };
     }
 }
-pub fn __cpp2rust_index_among_85() -> usize {
+pub fn __cpp2rust_index_among_86() -> usize {
     {
-        return (1_usize).wrapping_add(({ __cpp2rust_index_among_86() }) as usize);
+        return (1_usize).wrapping_add(({ __cpp2rust_index_among_87() }) as usize);
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_index_among_86() -> usize {
+pub fn __cpp2rust_index_among_87() -> usize {
     {
         return 0_usize;
     }
@@ -1705,11 +1708,11 @@ pub fn __cpp2rust_index_among_86() -> usize {
 pub struct std___cpp2rust_unusable {}
 impl std___cpp2rust_unusable {}
 thread_local!(
-    pub static __cpp2rust_is_trivial_alternative_76: Value<bool> =
+    pub static __cpp2rust_is_trivial_alternative_77: Value<bool> =
         Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
 );
 thread_local!(
-    pub static __cpp2rust_is_trivial_alternative_75: Value<bool> =
+    pub static __cpp2rust_is_trivial_alternative_76: Value<bool> =
         Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
 );
 impl std___cpp2rust_union_true__int__double_ {
@@ -1793,14 +1796,14 @@ pub struct std___cpp2rust_union_true_ {
     __bytes: Box<[u8]>,
 }
 impl std___cpp2rust_union_true_ {}
-pub fn __cpp2rust_alternative_92(
+pub fn __cpp2rust_alternative_93(
     all: LvalueRef<Const<std___cpp2rust_union_true__int__double_>>,
 ) -> LvalueRef<Const<f64>> {
     let all = all.const_cast();
     {
         return LvalueRef::bind(
             ({
-                __cpp2rust_alternative_93(LvalueRef::bind(
+                __cpp2rust_alternative_94(LvalueRef::bind(
                     (std___cpp2rust_union_true__int__double_::rest(all.clone())).clone(),
                 ))
             })
@@ -1809,7 +1812,7 @@ pub fn __cpp2rust_alternative_92(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_alternative_93(
+pub fn __cpp2rust_alternative_94(
     all: LvalueRef<Const<std___cpp2rust_union_true__double_>>,
 ) -> LvalueRef<Const<f64>> {
     let all = all.const_cast();
@@ -1847,21 +1850,21 @@ pub struct std___cpp2rust_variant_storage_true__int__double_ {
 }
 impl std___cpp2rust_variant_storage_true__int__double_ {}
 impl std_variant_int__double_ {}
-pub fn get_94(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
+pub fn get_95(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
     let v = v.const_cast();
     if ({ std_variant_int__double_::index(LvalueRef::bind((v).clone())) }) != (1_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(
-        ({ __cpp2rust_alternative_92(LvalueRef::bind(field_ptr!(field_ptr!(v, __base), __all))) })
+        ({ __cpp2rust_alternative_93(LvalueRef::bind(field_ptr!(field_ptr!(v, __base), __all))) })
             .const_cast(),
     );
 }
-pub fn get_95(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
+pub fn get_96(v: LvalueRef<Const<std_variant_int__double_>>) -> LvalueRef<Const<f64>> {
     let v = v.const_cast();
-    return LvalueRef::bind(({ get_94(LvalueRef::bind((v).clone())) }).const_cast());
+    return LvalueRef::bind(({ get_95(LvalueRef::bind((v).clone())) }).const_cast());
 }
-pub fn constant_optional_96() {
+pub fn constant_optional_97() {
     object!(o, std_optional_int_, |o| {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_optional_int_::constructor_6_1(
@@ -1879,7 +1882,7 @@ pub fn constant_optional_96() {
             .read()
     );
 }
-pub fn constant_variant_97() {
+pub fn constant_variant_98() {
     object!(v, std_variant_int__double_, |v| {
         temporary!(__tmp_3: Value<f64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_variant_int__double_::constructor_4_1(
@@ -1890,12 +1893,12 @@ pub fn constant_variant_97() {
     const _: () = assert!(true, "std::get<1>(v) == 2.5 && v.index() == 1");;
     printf!(
         b"%g\n",
-        ({ get_95(LvalueRef::bind(v.as_pointer()),) })
+        ({ get_96(LvalueRef::bind(v.as_pointer()),) })
             .const_cast()
             .read()
     );
 }
-pub fn constant_expected_98() {
+pub fn constant_expected_99() {
     object!(e, std_expected_int__int_, |e| {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_expected_int__int_::constructor_7_1(
@@ -1926,7 +1929,7 @@ pub fn constant_expected_98() {
             .read()
     );
 }
-pub fn assigned_expected_99() {
+pub fn assigned_expected_100() {
     object!(
         e,
         std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___,
@@ -1986,7 +1989,7 @@ return  (  { std_expected_int__int_::error_38 ( LvalueRef::bind(e .as_pointer() 
 } ) ))); std_expected_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::transform_error_48_class__lambda_at_optional_variant_expected_constexpr_cpp_51_28_ ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_15.as_pointer() ) , ) }   )))) , ) }   ).as_pointer().read()) == 2_u64   ) as i32   )
     };
 }
-pub fn monadic_optional_100() {
+pub fn monadic_optional_101() {
     object!(o, std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_6_1(Ptr::<i8 >::from_string_literal(b"ab" ) ));
     let r: Value<std_optional_unsigned_long_> = Rc::new(RefCell::new({
         temporary!(__tmp_18: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2080,27 +2083,27 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        constant_optional_96()
+        constant_optional_97()
     };
     {
-        constant_variant_97()
+        constant_variant_98()
     };
     {
-        constant_expected_98()
+        constant_expected_99()
     };
     {
-        assigned_expected_99()
+        assigned_expected_100()
     };
     {
-        monadic_optional_100()
+        monadic_optional_101()
     };
     0
 }
-pub fn raw_address_101(object: LvalueRef<i32>) -> AnyPtr {
+pub fn raw_address_102(object: LvalueRef<i32>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_102(object: LvalueRef<Vec<i8>>) -> AnyPtr {
+pub fn raw_address_103(object: LvalueRef<Vec<i8>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
@@ -2108,7 +2111,7 @@ pub fn construct_at_4(mut location: Ptr<i32>, args: RvalueRef<i32>) -> Ptr<i32> 
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_101(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_102(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<i32>();
             (__p.clone()).write(args.read());
             __p
@@ -2120,7 +2123,7 @@ pub fn construct_at_6(mut location: Ptr<Vec<i8>>, args: RvalueRef<Vec<i8>>) -> P
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_102(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_103(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Vec<i8>>();
             (__p.clone()).write(args.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
             __p
@@ -2193,12 +2196,13 @@ pub fn __cpp2rust_init_globals() {
     let _ = cpp2rust_is_trivial_optional_66.with(|_| ());
     let _ = cpp2rust_is_trivial_optional_69.with(|_| ());
     let _ = cpp2rust_is_trivial_optional_72.with(|_| ());
-    let _ = variant_npos_73.with(|_| ());
-    let _ = __trivial_74.with(|_| ());
-    let _ = __copies_77.with(|_| ());
-    let _ = __moves_79.with(|_| ());
-    let _ = __copy_assigns_81.with(|_| ());
-    let _ = __move_assigns_83.with(|_| ());
+    let _ = disable_sized_range_73.with(|_| ());
+    let _ = variant_npos_74.with(|_| ());
+    let _ = __trivial_75.with(|_| ());
+    let _ = __copies_78.with(|_| ());
+    let _ = __moves_80.with(|_| ());
+    let _ = __copy_assigns_82.with(|_| ());
+    let _ = __move_assigns_84.with(|_| ());
+    let _ = __cpp2rust_is_trivial_alternative_77.with(|_| ());
     let _ = __cpp2rust_is_trivial_alternative_76.with(|_| ());
-    let _ = __cpp2rust_is_trivial_alternative_75.with(|_| ());
 }

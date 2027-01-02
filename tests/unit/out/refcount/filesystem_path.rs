@@ -76,6 +76,169 @@ impl std_less_std_filesystem_path_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(8)]
+pub struct std_exception {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std_exception_VTable>,
+}
+pub struct std_exception_VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(Ptr<std_exception>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std_exception>),
+    pub __destroy: fn(Ptr<std_exception>),
+    pub what: fn(LvalueRef<Const<std_exception>>) -> Ptr<i8>,
+}
+impl std_exception {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_exception>(c"St9exception"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = __this;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| std_exception::what(LvalueRef::bind(__this.const_cast())),
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_exception>>) -> Ptr<i8> {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().what;
+        __f(this)
+    }
+}
+impl std_exception {
+    fn delete_virtual(__p: Ptr<std_exception>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_exception {
+    fn destroy_virtual(this: LvalueRef<std_exception>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_exception {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_exception>>) {
+        let _a0 = _a0.const_cast();
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"std::exception");
+    }
+}
+impl Destructible for std_exception {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&std_exception::__VTABLE_0));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(8)]
+pub struct std_type_info {
+    #[offset(0)]
+    #[byte_size(8)]
+    name_: Ptr<i8>,
+}
+impl std_type_info {
+    pub fn constructor_1(this: Ptr<Self>, mut name: Ptr<i8>) {
+        field!(this, name_).write((name).clone());
+    }
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field!(this, name_).cloned();
+    }
+    pub fn before(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return ({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) < 0;
+    }
+    pub fn hash_code(this: LvalueRef<Const<Self>>) -> usize {
+        let this = this.const_cast();
+        let mut hash: usize = 14695981039346656037_u64 as usize;
+        {
+            let mut c: Ptr<i8> = field!(this, name_).cloned();
+            'loop_: while ((c.read()) as i32) != 0 {
+                'for_body: {
+                    hash = (({ hash } ^ { ((c.read()) as u8) as usize }) as u64)
+                        .wrapping_mul(1099511628211_u64 as u64) as usize;
+                }
+                c.prefix_inc();
+            }
+        }
+        return hash;
+    }
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return ({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) == 0;
+    }
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_type_info>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return ({
+            std_type_info::__compare(
+                LvalueRef::bind(this.clone()),
+                LvalueRef::bind((other).clone()),
+            )
+        }) != 0;
+    }
+    fn __compare(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<std_type_info>>) -> i32 {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        let mut a: Ptr<i8> = field!(this, name_).cloned();
+        let mut b: Ptr<i8> = field!(other, name_).cloned();
+        'loop_: while (((a.read()) as i32) != 0) && ({ (a.read()) as i32 } == { (b.read()) as i32 })
+        {
+            a.prefix_inc();
+            b.prefix_inc();
+        }
+        return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_reverse_iterator_const_char_ptr_ {
@@ -2473,14 +2636,1691 @@ impl Destructible
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
+pub type std_errc = i32;
+pub const std_errc_address_family_not_supported: std_errc = 97;
+pub const std_errc_address_in_use: std_errc = 98;
+pub const std_errc_address_not_available: std_errc = 99;
+pub const std_errc_already_connected: std_errc = 106;
+pub const std_errc_argument_list_too_long: std_errc = 7;
+pub const std_errc_argument_out_of_domain: std_errc = 33;
+pub const std_errc_bad_address: std_errc = 14;
+pub const std_errc_bad_file_descriptor: std_errc = 9;
+pub const std_errc_bad_message: std_errc = 74;
+pub const std_errc_broken_pipe: std_errc = 32;
+pub const std_errc_connection_aborted: std_errc = 103;
+pub const std_errc_connection_already_in_progress: std_errc = 114;
+pub const std_errc_connection_refused: std_errc = 111;
+pub const std_errc_connection_reset: std_errc = 104;
+pub const std_errc_cross_device_link: std_errc = 18;
+pub const std_errc_destination_address_required: std_errc = 89;
+pub const std_errc_device_or_resource_busy: std_errc = 16;
+pub const std_errc_directory_not_empty: std_errc = 39;
+pub const std_errc_executable_format_error: std_errc = 8;
+pub const std_errc_file_exists: std_errc = 17;
+pub const std_errc_file_too_large: std_errc = 27;
+pub const std_errc_filename_too_long: std_errc = 36;
+pub const std_errc_function_not_supported: std_errc = 38;
+pub const std_errc_host_unreachable: std_errc = 113;
+pub const std_errc_identifier_removed: std_errc = 43;
+pub const std_errc_illegal_byte_sequence: std_errc = 84;
+pub const std_errc_inappropriate_io_control_operation: std_errc = 25;
+pub const std_errc_interrupted: std_errc = 4;
+pub const std_errc_invalid_argument: std_errc = 22;
+pub const std_errc_invalid_seek: std_errc = 29;
+pub const std_errc_io_error: std_errc = 5;
+pub const std_errc_is_a_directory: std_errc = 21;
+pub const std_errc_message_size: std_errc = 90;
+pub const std_errc_network_down: std_errc = 100;
+pub const std_errc_network_reset: std_errc = 102;
+pub const std_errc_network_unreachable: std_errc = 101;
+pub const std_errc_no_buffer_space: std_errc = 105;
+pub const std_errc_no_child_process: std_errc = 10;
+pub const std_errc_no_link: std_errc = 67;
+pub const std_errc_no_lock_available: std_errc = 37;
+pub const std_errc_no_message_available: std_errc = 61;
+pub const std_errc_no_message: std_errc = 42;
+pub const std_errc_no_protocol_option: std_errc = 92;
+pub const std_errc_no_space_on_device: std_errc = 28;
+pub const std_errc_no_stream_resources: std_errc = 63;
+pub const std_errc_no_such_device_or_address: std_errc = 6;
+pub const std_errc_no_such_device: std_errc = 19;
+pub const std_errc_no_such_file_or_directory: std_errc = 2;
+pub const std_errc_no_such_process: std_errc = 3;
+pub const std_errc_not_a_directory: std_errc = 20;
+pub const std_errc_not_a_socket: std_errc = 88;
+pub const std_errc_not_a_stream: std_errc = 60;
+pub const std_errc_not_connected: std_errc = 107;
+pub const std_errc_not_enough_memory: std_errc = 12;
+pub const std_errc_not_supported: std_errc = 95;
+pub const std_errc_operation_canceled: std_errc = 125;
+pub const std_errc_operation_in_progress: std_errc = 115;
+pub const std_errc_operation_not_permitted: std_errc = 1;
+pub const std_errc_operation_not_supported: std_errc = 95;
+pub const std_errc_operation_would_block: std_errc = 11;
+pub const std_errc_owner_dead: std_errc = 130;
+pub const std_errc_permission_denied: std_errc = 13;
+pub const std_errc_protocol_error: std_errc = 71;
+pub const std_errc_protocol_not_supported: std_errc = 93;
+pub const std_errc_read_only_file_system: std_errc = 30;
+pub const std_errc_resource_deadlock_would_occur: std_errc = 35;
+pub const std_errc_resource_unavailable_try_again: std_errc = 11;
+pub const std_errc_result_out_of_range: std_errc = 34;
+pub const std_errc_state_not_recoverable: std_errc = 131;
+pub const std_errc_stream_timeout: std_errc = 62;
+pub const std_errc_text_file_busy: std_errc = 26;
+pub const std_errc_timed_out: std_errc = 110;
+pub const std_errc_too_many_files_open_in_system: std_errc = 23;
+pub const std_errc_too_many_files_open: std_errc = 24;
+pub const std_errc_too_many_links: std_errc = 31;
+pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
+pub const std_errc_value_too_large: std_errc = 75;
+pub const std_errc_wrong_protocol_type: std_errc = 91;
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(40)]
+pub struct std_runtime_error {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_exception,
+    #[offset(8)]
+    #[byte_size(32)]
+    __what: Vec<i8>,
+}
+impl std_runtime_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_runtime_error>(c"St13runtime_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_runtime_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_runtime_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl std_runtime_error {
+    fn delete_virtual(__p: Ptr<std_runtime_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    fn destroy_virtual(this: LvalueRef<std_runtime_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_runtime_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        std_exception::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write((*what.upgrade().deref()).clone());
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut what: Ptr<i8>) {
+        std_exception::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write({
+            let mut __bytes = (what).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std_runtime_error>>) {
+        let _a0 = _a0.const_cast();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what).write(((*_a0.upgrade().deref()).__what).clone());
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_runtime_error>) {
+        let _a0 = _a0.as_pointer();
+        std_exception::constructor_2(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        field!(this, __what)
+            .write(field!(_a0, __what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(this, __what).decay();
+    }
+}
+impl Destructible for std_runtime_error {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(field!(this, __base), __vptr).write(VPtr::new(&std_runtime_error::__VTABLE_0));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __what)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits, CppRecord, Destructible)]
+#[virtual_delete]
+#[byte_size(8)]
+pub struct std_error_category {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std_error_category_VTable>,
+}
+pub struct std_error_category_VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(Ptr<std_error_category>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std_error_category>),
+    pub __destroy: fn(Ptr<std_error_category>),
+    pub name: fn(LvalueRef<Const<std_error_category>>) -> Ptr<i8>,
+    pub message: fn(LvalueRef<Const<std_error_category>>, Ptr<Vec<i8>>, i32),
+    pub default_error_condition:
+        fn(LvalueRef<Const<std_error_category>>, i32) -> std_error_condition,
+    pub equivalent_8: fn(
+        LvalueRef<Const<std_error_category>>,
+        i32,
+        LvalueRef<Const<std_error_condition>>,
+    ) -> bool,
+    pub equivalent_9:
+        fn(LvalueRef<Const<std_error_category>>, LvalueRef<Const<std_error_code>>, i32) -> bool,
+}
+impl std_error_category {
+    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
+        __type: TypeInfo::of::<std_error_category>(c"St14error_category"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            None
+        },
+        __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
+        name: |__this| pure_virtual_call(),
+        message: |__this, __a0, __a1| pure_virtual_call(),
+        default_error_condition: |__this, __a0| {
+            std_error_category::default_error_condition(LvalueRef::bind(__this.const_cast()), __a0)
+        },
+        equivalent_8: |__this, __a0, __a1| {
+            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+        equivalent_9: |__this, __a0, __a1| {
+            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+    };
+    pub fn name_virtual(this: LvalueRef<Const<std_error_category>>) -> Ptr<i8> {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().name;
+        __f(this)
+    }
+    pub fn message_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: Ptr<Vec<i8>>,
+        __a1: i32,
+    ) {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().message;
+        __f(this, __a0, __a1)
+    }
+    pub fn default_error_condition_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: i32,
+    ) -> std_error_condition {
+        let __f = this
+            .const_cast()
+            .with(|__s| __s.__vptr)
+            .get()
+            .default_error_condition;
+        __f(this, __a0)
+    }
+    pub fn equivalent_8_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: i32,
+        __a1: LvalueRef<Const<std_error_condition>>,
+    ) -> bool {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().equivalent_8;
+        __f(this, __a0, __a1)
+    }
+    pub fn equivalent_9_virtual(
+        this: LvalueRef<Const<std_error_category>>,
+        __a0: LvalueRef<Const<std_error_code>>,
+        __a1: i32,
+    ) -> bool {
+        let __f = this.const_cast().with(|__s| __s.__vptr).get().equivalent_9;
+        __f(this, __a0, __a1)
+    }
+}
+impl std_error_category {
+    fn delete_virtual(__p: Ptr<std_error_category>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_error_category {
+    fn destroy_virtual(this: LvalueRef<std_error_category>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_error_category {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std_error_category::__VTABLE_0));
+    }
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_error_category>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return this == (other);
+    }
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_error_category>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return this != (other);
+    }
+    pub fn operator_lt(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_error_category>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let other = other.const_cast();
+        return this < (other);
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std_error_condition {
+    #[offset(0)]
+    value_: i32,
+    #[offset(8)]
+    #[byte_size(8)]
+    category_: Ptr<std_error_category>,
+}
+impl std_error_condition {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn assign(
+        this: LvalueRef<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let this = this.as_pointer();
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn clear(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            std_error_condition::assign(
+                LvalueRef::bind(this.clone()),
+                0,
+                LvalueRef::bind(({ generic_category_38() }).const_cast()),
+            )
+        };
+    }
+    pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
+        return field!(this, value_).read();
+    }
+    pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(field!(this, category_).cloned());
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
+        let this = this.const_cast();
+        {
+            std_error_category::message_virtual(
+                LvalueRef::bind(field!(this, category_).cloned()),
+                __return.clone(),
+                field!(this, value_).read(),
+            )
+        };
+        return;
+    }
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return field!(this, value_).read() != 0;
+    }
+}
+impl Default for std_error_condition {
+    fn default() -> Self {
+        {
+            std_error_condition {
+                value_: 0,
+                category_: (({ generic_category_38() }).const_cast()),
+            }
+        }
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
+#[byte_size(16)]
+pub struct std_error_code {
+    #[offset(0)]
+    value_: i32,
+    #[offset(8)]
+    #[byte_size(8)]
+    category_: Ptr<std_error_category>,
+}
+impl std_error_code {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn assign(
+        this: LvalueRef<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let this = this.as_pointer();
+        let category = category.const_cast();
+        field!(this, value_).write(value);
+        field!(this, category_).write((category).clone());
+    }
+    pub fn clear(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            std_error_code::assign(
+                LvalueRef::bind(this.clone()),
+                0,
+                LvalueRef::bind(({ system_category_39() }).const_cast()),
+            )
+        };
+    }
+    pub fn value(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
+        return field!(this, value_).read();
+    }
+    pub fn category(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_category>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(field!(this, category_).cloned());
+    }
+    pub fn default_error_condition(this: LvalueRef<Const<Self>>) -> std_error_condition {
+        let this = this.const_cast();
+        return {
+            std_error_category::default_error_condition_virtual(
+                LvalueRef::bind(field!(this, category_).cloned()),
+                field!(this, value_).read(),
+            )
+        };
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
+        let this = this.const_cast();
+        {
+            std_error_category::message_virtual(
+                LvalueRef::bind(field!(this, category_).cloned()),
+                __return.clone(),
+                field!(this, value_).read(),
+            )
+        };
+        return;
+    }
+    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.const_cast();
+        return field!(this, value_).read() != 0;
+    }
+}
+impl Default for std_error_code {
+    fn default() -> Self {
+        {
+            std_error_code {
+                value_: 0,
+                category_: (({ system_category_39() }).const_cast()),
+            }
+        }
+    }
+}
+pub fn make_error_code_40(mut e: std_errc) -> std_error_code {
+    return {
+        let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        std_error_code::constructor_2(
+            __v.as_pointer(),
+            e as i32,
+            LvalueRef::bind(({ generic_category_38() }).const_cast()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+}
+pub fn operator_eq_41(
+    a: LvalueRef<Const<std_error_condition>>,
+    b: LvalueRef<Const<std_error_condition>>,
+) -> bool {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({
+        std_error_category::operator_eq(
+            LvalueRef::bind(
+                ({ std_error_condition::category(LvalueRef::bind((a).clone())) }).const_cast(),
+            ),
+            LvalueRef::bind(
+                ({ std_error_condition::category(LvalueRef::bind((b).clone())) }).const_cast(),
+            ),
+        )
+    }) && ({ { std_error_condition::value(LvalueRef::bind((a).clone())) } } == {
+        { std_error_condition::value(LvalueRef::bind((b).clone())) }
+    });
+}
+impl std_error_category {
+    pub fn default_error_condition(
+        this: LvalueRef<Const<Self>>,
+        mut code: i32,
+    ) -> std_error_condition {
+        let this = this.const_cast();
+        return {
+            let __v: Value<std_error_condition> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_error_condition::constructor_2(
+                __v.as_pointer(),
+                code,
+                LvalueRef::bind((this).clone()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+    }
+}
+impl std_error_category {
+    pub fn equivalent_8(
+        this: LvalueRef<Const<Self>>,
+        mut code: i32,
+        condition: LvalueRef<Const<std_error_condition>>,
+    ) -> bool {
+        let this = this.const_cast();
+        let condition = condition.const_cast();
+        return {
+            temporary!(__tmp_5: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                temporary!(
+                    __tmp_5 = Rc::new(RefCell::new({
+                        std_error_category::default_error_condition_virtual(
+                            LvalueRef::bind(this.clone()),
+                            code,
+                        )
+                    }))
+                );
+                operator_eq_41(
+                    LvalueRef::bind(__tmp_5.as_pointer()),
+                    LvalueRef::bind((condition).clone()),
+                )
+            }
+        };
+    }
+}
+impl std_error_category {
+    pub fn equivalent_9(
+        this: LvalueRef<Const<Self>>,
+        code: LvalueRef<Const<std_error_code>>,
+        mut condition: i32,
+    ) -> bool {
+        let this = this.const_cast();
+        let code = code.const_cast();
+        return ({
+            std_error_category::operator_eq(
+                LvalueRef::bind((this).clone()),
+                LvalueRef::bind(
+                    ({ std_error_code::category(LvalueRef::bind((code).clone())) }).const_cast(),
+                ),
+            )
+        }) && ({ { std_error_code::value(LvalueRef::bind((code).clone())) } } == {
+            condition
+        });
+    }
+}
+#[derive(TypeTraits, CppRecord, Destructible)]
+#[virtual_delete]
+#[byte_size(8)]
+pub struct std___cpp2rust_generic_category {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_error_category,
+}
+impl std___cpp2rust_generic_category {
+    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
+        __type: TypeInfo::of::<std___cpp2rust_generic_category>(c"St27__cpp2rust_generic_category"),
+        __cast: |__this, __type| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___cpp2rust_generic_category>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_generic_category>(offset_of_field!(
+                std___cpp2rust_generic_category,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        name: |__this| {
+            std___cpp2rust_generic_category::name(LvalueRef::bind(
+                (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
+                    offset_of_field!(std___cpp2rust_generic_category, __base),
+                ),
+            ))
+        },
+        message: |__this, __a0, __a1| {
+            std___cpp2rust_generic_category::message(
+                LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_generic_category>(
+                        offset_of_field!(std___cpp2rust_generic_category, __base),
+                    ),
+                ),
+                __a0,
+                __a1,
+            )
+        },
+        default_error_condition: |__this, __a0| {
+            std_error_category::default_error_condition(LvalueRef::bind(__this.const_cast()), __a0)
+        },
+        equivalent_8: |__this, __a0, __a1| {
+            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+        equivalent_9: |__this, __a0, __a1| {
+            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+    };
+    pub fn name_virtual(this: LvalueRef<Const<std___cpp2rust_generic_category>>) -> Ptr<i8> {
+        std_error_category::name_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+    pub fn message_virtual(
+        this: LvalueRef<Const<std___cpp2rust_generic_category>>,
+        __a0: Ptr<Vec<i8>>,
+        __a1: i32,
+    ) {
+        std_error_category::message_virtual(
+            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+            __a1,
+        )
+    }
+}
+impl std___cpp2rust_generic_category {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_generic_category>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_generic_category {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_generic_category>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_generic_category {
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"generic");
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut code: i32) {
+        let this = this.const_cast();
+        __return.write({
+            let mut __bytes = (libcc2rs::c_strerror(code)).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        return;
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_error_category::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr)
+            .write(VPtr::new(&std___cpp2rust_generic_category::__VTABLE_0));
+    }
+}
+#[derive(TypeTraits, CppRecord, Destructible)]
+#[virtual_delete]
+#[byte_size(8)]
+pub struct std___cpp2rust_system_category {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __base: std_error_category,
+}
+impl std___cpp2rust_system_category {
+    const __VTABLE_0: std_error_category_VTable = std_error_category_VTable {
+        __type: TypeInfo::of::<std___cpp2rust_system_category>(c"St26__cpp2rust_system_category"),
+        __cast: |__this, __type| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std___cpp2rust_system_category>() {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this).derived_ptr::<std___cpp2rust_system_category>(offset_of_field!(
+                std___cpp2rust_system_category,
+                __base
+            ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        name: |__this| {
+            std___cpp2rust_system_category::name(LvalueRef::bind(
+                (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
+                    offset_of_field!(std___cpp2rust_system_category, __base),
+                ),
+            ))
+        },
+        message: |__this, __a0, __a1| {
+            std___cpp2rust_system_category::message(
+                LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
+                        offset_of_field!(std___cpp2rust_system_category, __base),
+                    ),
+                ),
+                __a0,
+                __a1,
+            )
+        },
+        default_error_condition: |__this, __a0| {
+            std___cpp2rust_system_category::default_error_condition(
+                LvalueRef::bind(
+                    (__this.const_cast()).derived_ptr::<std___cpp2rust_system_category>(
+                        offset_of_field!(std___cpp2rust_system_category, __base),
+                    ),
+                ),
+                __a0,
+            )
+        },
+        equivalent_8: |__this, __a0, __a1| {
+            std_error_category::equivalent_8(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+        equivalent_9: |__this, __a0, __a1| {
+            std_error_category::equivalent_9(LvalueRef::bind(__this.const_cast()), __a0, __a1)
+        },
+    };
+    pub fn name_virtual(this: LvalueRef<Const<std___cpp2rust_system_category>>) -> Ptr<i8> {
+        std_error_category::name_virtual(LvalueRef::bind(
+            (this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+    pub fn message_virtual(
+        this: LvalueRef<Const<std___cpp2rust_system_category>>,
+        __a0: Ptr<Vec<i8>>,
+        __a1: i32,
+    ) {
+        std_error_category::message_virtual(
+            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+            __a1,
+        )
+    }
+    pub fn default_error_condition_virtual(
+        this: LvalueRef<Const<std___cpp2rust_system_category>>,
+        __a0: i32,
+    ) -> std_error_condition {
+        std_error_category::default_error_condition_virtual(
+            LvalueRef::bind((this.const_cast()).map_non_null(|__p| field_ptr!(__p, __base))),
+            __a0,
+        )
+    }
+}
+impl std___cpp2rust_system_category {
+    fn delete_virtual(__p: Ptr<std___cpp2rust_system_category>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_system_category {
+    fn destroy_virtual(this: LvalueRef<std___cpp2rust_system_category>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std___cpp2rust_system_category {
+    pub fn name(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return Ptr::<i8>::from_string_literal(b"system");
+    }
+    pub fn message(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>, mut code: i32) {
+        let this = this.const_cast();
+        __return.write({
+            let mut __bytes = (libcc2rs::c_strerror(code)).to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        return;
+    }
+    pub fn default_error_condition(
+        this: LvalueRef<Const<Self>>,
+        mut code: i32,
+    ) -> std_error_condition {
+        let this = this.const_cast();
+        let mut known: bool =
+            (code >= 0) && (code <= libc::EHWPOISON) && (code != 41) && (code != 58);
+        if known {
+            return {
+                let __v: Value<std_error_condition> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_error_condition::constructor_2(
+                    __v.as_pointer(),
+                    code,
+                    LvalueRef::bind(({ generic_category_38() }).const_cast()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
+        }
+        return {
+            let __v: Value<std_error_condition> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_error_condition::constructor_2(
+                __v.as_pointer(),
+                code,
+                LvalueRef::bind(field_ptr!(this, __base)),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        std_error_category::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr)
+            .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
+    }
+}
+pub fn generic_category_38() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_42.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_42.with(|v| v.as_pointer()), __base));
+}
+pub fn system_category_39() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_43.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_43.with(|v| v.as_pointer()), __base));
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(56)]
+pub struct std_system_error {
+    #[offset(0)]
+    #[byte_size(40)]
+    pub __base: std_runtime_error,
+    #[offset(40)]
+    #[byte_size(16)]
+    code_: std_error_code,
+}
+impl std_system_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_system_error>(c"St12system_error"),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_system_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_runtime_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base)),
+            ))
+        },
+    };
+}
+impl std_system_error {
+    fn delete_virtual(__p: Ptr<std_system_error>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_system_error {
+    fn destroy_virtual(this: LvalueRef<std_system_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_system_error {
+    pub fn constructor_1(this: Ptr<Self>, code: std_error_code) {
+        let code: Value<std_error_code> = Rc::new(RefCell::new(code));
+        {
+            temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_runtime_error::constructor_1(
+                field_ptr!(this, __base),
+                LvalueRef::bind(temporary!(__tmp_6, {
+                    std_error_code::message(
+                        LvalueRef::bind(code.as_pointer()),
+                        __tmp_6.as_pointer(),
+                    )
+                })),
+            )
+        };
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write((*code.borrow()).clone());
+    }
+    pub fn constructor_2(this: Ptr<Self>, code: std_error_code, what: LvalueRef<Const<Vec<i8>>>) {
+        let what = what.const_cast();
+        let code: Value<std_error_code> = Rc::new(RefCell::new(code));
+        {
+            temporary!(__tmp_8: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_runtime_error::constructor_1(
+                field_ptr!(this, __base),
+                LvalueRef::bind(temporary!(
+                    __tmp_7 = Rc::new(RefCell::new({
+                        let mut __s = {
+                            let mut r = { (*what.upgrade().deref()).clone() };
+                            r.pop();
+                            (Ptr::<i8>::from_string_literal(b": "))
+                                .with_c_str(|__s| r.extend_from_slice(__s));
+                            r.push(0);
+                            r
+                        };
+                        __s.append_chars(
+                            (*temporary!(__tmp_8, {
+                                std_error_code::message(
+                                    LvalueRef::bind(code.as_pointer()),
+                                    __tmp_8.as_pointer(),
+                                )
+                            })
+                            .upgrade()
+                            .deref())
+                            .chars(),
+                        );
+                        __s
+                    }))
+                )),
+            )
+        };
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write((*code.borrow()).clone());
+    }
+    pub fn constructor_3(this: Ptr<Self>, mut code: std_error_code, mut what: Ptr<i8>) {
+        {
+            temporary!(__tmp_9: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_system_error::constructor_2(
+                this.clone(),
+                (code).clone(),
+                LvalueRef::bind(temporary!(
+                    __tmp_9 = Rc::new(RefCell::new({
+                        let mut __bytes = (what).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )),
+            )
+        };
+    }
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+    ) {
+        let category = category.const_cast();
+        std_system_error::constructor_1(this.clone(), {
+            let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std_error_code::constructor_2(
+                __v.as_pointer(),
+                value,
+                LvalueRef::bind((category).clone()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
+    pub fn constructor_5(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+        what: LvalueRef<Const<Vec<i8>>>,
+    ) {
+        let category = category.const_cast();
+        let what = what.const_cast();
+        std_system_error::constructor_2(
+            this.clone(),
+            {
+                let __v: Value<std_error_code> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std_error_code::constructor_2(
+                    __v.as_pointer(),
+                    value,
+                    LvalueRef::bind((category).clone()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            LvalueRef::bind((what).clone()),
+        );
+    }
+    pub fn constructor_6(
+        this: Ptr<Self>,
+        mut value: i32,
+        category: LvalueRef<Const<std_error_category>>,
+        mut what: Ptr<i8>,
+    ) {
+        let category = category.const_cast();
+        {
+            temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_system_error::constructor_2(
+                this.clone(),
+                {
+                    let __v: Value<std_error_code> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    std_error_code::constructor_2(
+                        __v.as_pointer(),
+                        value,
+                        LvalueRef::bind((category).clone()),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                },
+                LvalueRef::bind(temporary!(
+                    __tmp_10 = Rc::new(RefCell::new({
+                        let mut __bytes = (what).to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }))
+                )),
+            )
+        };
+    }
+    pub fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(field_ptr!(this, code_));
+    }
+    pub fn constructor_8(this: Ptr<Self>, _a0: LvalueRef<Const<std_system_error>>) {
+        let _a0 = _a0.const_cast();
+        std_runtime_error::constructor_3(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write(field!(_a0, code_).cloned());
+    }
+    pub fn constructor_9(this: Ptr<Self>, _a0: RvalueRef<std_system_error>) {
+        let _a0 = _a0.as_pointer();
+        std_runtime_error::constructor_4(
+            field_ptr!(this, __base),
+            RvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(field!(this, __base), __base), __vptr)
+            .write(VPtr::new(&std_system_error::__VTABLE_0));
+        field!(this, code_).write({ (*_a0.upgrade().deref()).code_.clone() });
+    }
+}
 thread_local!(
-    pub static preferred_separator_38: Value<i8> = Rc::new(RefCell::new('/' as i8));
+    static category_42: Value<std___cpp2rust_generic_category> = {
+        let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
+            let __v: Value<std___cpp2rust_generic_category> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std___cpp2rust_generic_category::constructor_1(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                category_42.with(Value::clone).as_pointer(),
+            ))
+        });
+        __static
+    };
+);
+thread_local!(
+    static category_43: Value<std___cpp2rust_system_category> = {
+        let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
+            let __v: Value<std___cpp2rust_system_category> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            std___cpp2rust_system_category::constructor_1(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                category_43.with(Value::clone).as_pointer(),
+            ))
+        });
+        __static
+    };
+);
+impl std_shared_ptr_const_std_filesystem_filesystem_error___state_ {
+    pub fn constructor_12_1(
+        this: Ptr<Self>,
+        other: RvalueRef<std_shared_ptr_std_filesystem_filesystem_error___state_>,
+    ) {
+        let other = other.as_pointer();
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        field!(other, pointer_).write(Ptr::<std_filesystem_filesystem_error___state>::null());
+        field!(other, block_).write(Ptr::<std___control_block>::null());
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord)]
+#[byte_size(16)]
+pub struct std_shared_ptr_const_std_filesystem_filesystem_error___state_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pointer_: Ptr<std_filesystem_filesystem_error___state>,
+    #[offset(8)]
+    #[byte_size(8)]
+    block_: Ptr<std___control_block>,
+}
+impl std_shared_ptr_const_std_filesystem_filesystem_error___state_ {
+    pub fn constructor_9(
+        this: Ptr<Self>,
+        other: LvalueRef<Const<std_shared_ptr_const_std_filesystem_filesystem_error___state_>>,
+    ) {
+        let other = other.const_cast();
+        field!(this, pointer_).write(field!(other, pointer_).cloned());
+        field!(this, block_).write(field!(other, block_).cloned());
+        {
+            std___control_block::acquire(field!(this, block_).cloned())
+        };
+    }
+    pub fn swap(
+        this: LvalueRef<Self>,
+        other: LvalueRef<std_shared_ptr_const_std_filesystem_filesystem_error___state_>,
+    ) {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        swap(
+            (field_ptr!(this, pointer_)).bind_lvalue(),
+            (field_ptr!(other, pointer_)).bind_lvalue(),
+        );
+        swap(
+            (field_ptr!(this, block_)).bind_lvalue(),
+            (field_ptr!(other, block_)).bind_lvalue(),
+        );
+    }
+    pub fn operator_arrow(
+        this: LvalueRef<Const<Self>>,
+    ) -> Ptr<std_filesystem_filesystem_error___state> {
+        let this = this.const_cast();
+        return field!(this, pointer_).cloned();
+    }
+}
+impl Destructible for std_shared_ptr_const_std_filesystem_filesystem_error___state_ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            std___control_block::release(field!(this, block_).cloned())
+        };
+    }
+}
+impl CopyAssignable for std_shared_ptr_const_std_filesystem_filesystem_error___state_ {
+    fn copy_assign(
+        this: LvalueRef<Self>,
+        other: LvalueRef<Const<std_shared_ptr_const_std_filesystem_filesystem_error___state_>>,
+    ) -> LvalueRef<std_shared_ptr_const_std_filesystem_filesystem_error___state_> {
+        let this = this.as_pointer();
+        let other = other.const_cast();
+        {
+            temporary!(__tmp_11: Value<std_shared_ptr_const_std_filesystem_filesystem_error___state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                std_shared_ptr_const_std_filesystem_filesystem_error___state_::swap ( LvalueRef::bind(temporary!(__tmp_11, std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_9(__tmp_11.as_pointer(), LvalueRef::bind((other ).clone() )) )) , LvalueRef ::bind ( (this ).clone() ) , )
+            }
+        };
+        return LvalueRef::bind((this).clone());
+    }
+}
+impl std_shared_ptr_std_filesystem_filesystem_error___state_ {
+    pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<std_filesystem_filesystem_error___state>) {
+        field!(this, pointer_).write((p).clone());
+        field!(this, block_).write(  { std_shared_ptr_std_filesystem_filesystem_error___state_::__new_block_39_struct_std_filesystem_filesystem_error___state ( (p ).clone() , FalseType , ) }   );
+        {
+            std_shared_ptr_std_filesystem_filesystem_error___state_::__share_this_43_struct_std_filesystem_filesystem_error___state ( LvalueRef::bind(this.clone()) , (p ).clone() , )
+        };
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord)]
+#[byte_size(16)]
+pub struct std_shared_ptr_std_filesystem_filesystem_error___state_ {
+    #[offset(0)]
+    #[byte_size(8)]
+    pointer_: Ptr<std_filesystem_filesystem_error___state>,
+    #[offset(8)]
+    #[byte_size(8)]
+    block_: Ptr<std___control_block>,
+}
+impl std_shared_ptr_std_filesystem_filesystem_error___state_ {
+    fn __new_block_39_struct_std_filesystem_filesystem_error___state(
+        mut p: Ptr<std_filesystem_filesystem_error___state>,
+        _a1: FalseType,
+    ) -> Ptr<std___control_block> {
+        let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
+        const _: () = assert!(true, "!is_void<U>::value");;
+        const _: () = assert!(96usize > 0_usize, "sizeof(U) > 0");;
+        match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
+            return ::libcc2rs::Flow::Return ( ({ let __p = Ptr::alloc(<std___pointer_block_std_filesystem_filesystem_error___state_  as ZeroInitialization>::zero_init()); std___pointer_block_std_filesystem_filesystem_error___state_::constructor_1(__p.clone(), (p ).clone() ) ;
+__p } ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
+            ::libcc2rs::Flow::Next
+        }) {
+            Ok(::libcc2rs::Flow::Next) => {}
+            Ok(::libcc2rs::Flow::Return(__value)) => {
+                return __value;
+            }
+            Err(__caught) => {
+                {
+                    let __p = (p).clone();
+                    if !__p.is_null() {
+                        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                        __p.delete();
+                    }
+                };
+                ::libcc2rs::rethrow();
+            }
+            _ => unreachable!(),
+        };
+        panic!("ub: non-void function does not return a value")
+    }
+    fn __share_42_struct_std_filesystem_filesystem_error___state_struct_std_integral_constant__Bool__false_(
+        this: LvalueRef<Self>,
+        mut _a0: Ptr<std_filesystem_filesystem_error___state>,
+        _a1: FalseType,
+        mut _a2: i64,
+    ) {
+        let this = this.as_pointer();
+        let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
+    }
+    fn __share_this_43_struct_std_filesystem_filesystem_error___state(
+        this: LvalueRef<Self>,
+        mut p: Ptr<std_filesystem_filesystem_error___state>,
+    ) {
+        let this = this.as_pointer();
+        {
+            std_shared_ptr_std_filesystem_filesystem_error___state_::__share_42_struct_std_filesystem_filesystem_error___state_struct_std_integral_constant__Bool__false_ ( LvalueRef::bind(this.clone()) , (p ).clone() , FalseType , 0_i64 , )
+        };
+    }
+}
+impl Destructible for std_shared_ptr_std_filesystem_filesystem_error___state_ {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            std___control_block::release(field!(this, block_).cloned())
+        };
+    }
+}
+#[derive(TypeTraits, CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+#[byte_size(24)]
+pub struct std___control_block {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<std___control_block_VTable>,
+    #[offset(8)]
+    pub uses: i64,
+    #[offset(16)]
+    pub weak_uses: i64,
+}
+pub struct std___control_block_VTable {
+    pub __type: TypeInfo,
+    pub __cast:
+        fn(Ptr<std___control_block>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub __delete: fn(Ptr<std___control_block>),
+    pub __destroy: fn(Ptr<std___control_block>),
+    pub dispose: fn(LvalueRef<std___control_block>),
+    pub deleter: fn(LvalueRef<std___control_block>, LvalueRef<Const<std_type_info>>) -> AnyPtr,
+}
+impl std___control_block {
+    const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
+        __type: TypeInfo::of::<std___control_block>(c"St15__control_block"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            None
+        },
+        __delete: |_| pure_virtual_call(),
+        __destroy: |_| pure_virtual_call(),
+        dispose: |__this| pure_virtual_call(),
+        deleter: |__this, __a0| {
+            std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
+        },
+    };
+    pub fn dispose_virtual(this: LvalueRef<std___control_block>) {
+        let __f = this.as_pointer().with(|__s| __s.__vptr).get().dispose;
+        __f(this)
+    }
+    pub fn deleter_virtual(
+        this: LvalueRef<std___control_block>,
+        __a0: LvalueRef<Const<std_type_info>>,
+    ) -> AnyPtr {
+        let __f = this.as_pointer().with(|__s| __s.__vptr).get().deleter;
+        __f(this, __a0)
+    }
+}
+impl std___control_block {
+    fn delete_virtual(__p: Ptr<std___control_block>) {
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    fn destroy_virtual(this: LvalueRef<std___control_block>) {
+        let __p = this.as_pointer();
+        let __p = __p.clone();
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std___control_block {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
+        field!(this, uses).write(1_i64);
+        field!(this, weak_uses).write(1_i64);
+    }
+    pub fn deleter(this: LvalueRef<Self>, _a0: LvalueRef<Const<std_type_info>>) -> AnyPtr {
+        let this = this.as_pointer();
+        let _a0 = _a0.const_cast();
+        return AnyPtr::default();
+    }
+    pub fn acquire(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, uses).write(field!(block, uses).read() + 1_i64);
+        }
+    }
+    pub fn release(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, uses).write(field!(block, uses).read() - 1_i64);
+            if field!(block, uses).read() == 0_i64 {
+                {
+                    std___control_block::dispose_virtual(LvalueRef::bind((block).clone()))
+                };
+                {
+                    std___control_block::release_weak((block).clone())
+                };
+            }
+        }
+    }
+    pub fn acquire_weak(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, weak_uses).write(field!(block, weak_uses).read() + 1_i64);
+        }
+    }
+    pub fn release_weak(mut block: Ptr<std___control_block>) {
+        if !((block).is_null()) {
+            field!(block, weak_uses).write(field!(block, weak_uses).read() - 1_i64);
+            if field!(block, weak_uses).read() == 0_i64 {
+                {
+                    let __p = (block).clone();
+                    if !__p.is_null() {
+                        let __p = __p.clone();
+                        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+                        __f(__p);
+                    }
+                };
+            }
+        }
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___control_block>>) {
+        let _a0 = _a0.const_cast();
+        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
+        field!(this, uses).write(field!(_a0, uses).read());
+        field!(this, weak_uses).write(field!(_a0, weak_uses).read());
+    }
+}
+impl Destructible for std___control_block {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, __vptr).write(VPtr::new(&std___control_block::__VTABLE_0));
+    }
+    fn delete_object(this: Ptr<Self>) {
+        Self::delete_virtual(this)
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(32)]
+pub struct std___pointer_block_std_filesystem_filesystem_error___state_ {
+    #[offset(0)]
+    #[byte_size(24)]
+    pub __base: std___control_block,
+    #[offset(24)]
+    #[byte_size(8)]
+    pointer_: Ptr<std_filesystem_filesystem_error___state>,
+}
+impl std___pointer_block_std_filesystem_filesystem_error___state_ {
+    const __VTABLE_0: std___control_block_VTable = std___control_block_VTable {
+        __type: TypeInfo::of::<std___pointer_block_std_filesystem_filesystem_error___state_>(
+            c"St15__pointer_blockINSt10filesystem16filesystem_error7__stateEE",
+        ),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std___pointer_block_std_filesystem_filesystem_error___state_>(
+                    offset_of_field!(
+                        std___pointer_block_std_filesystem_filesystem_error___state_,
+                        __base
+                    ),
+                );
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type
+                == ::std::any::TypeId::of::<
+                    std___pointer_block_std_filesystem_filesystem_error___state_,
+                >()
+            {
+                return Some(Box::new(__p.clone()));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std___pointer_block_std_filesystem_filesystem_error___state_>(
+                    offset_of_field!(
+                        std___pointer_block_std_filesystem_filesystem_error___state_,
+                        __base
+                    ),
+                );
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std___pointer_block_std_filesystem_filesystem_error___state_>(
+                    offset_of_field!(
+                        std___pointer_block_std_filesystem_filesystem_error___state_,
+                        __base
+                    ),
+                );
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        dispose: |__this| {
+            std___pointer_block_std_filesystem_filesystem_error___state_::dispose(LvalueRef::bind(
+                (__this.as_pointer())
+                    .derived_ptr::<std___pointer_block_std_filesystem_filesystem_error___state_>(
+                        offset_of_field!(
+                            std___pointer_block_std_filesystem_filesystem_error___state_,
+                            __base
+                        ),
+                    ),
+            ))
+        },
+        deleter: |__this, __a0| {
+            std___control_block::deleter(LvalueRef::bind(__this.as_pointer()), __a0)
+        },
+    };
+    pub fn dispose_virtual(
+        this: LvalueRef<std___pointer_block_std_filesystem_filesystem_error___state_>,
+    ) {
+        std___control_block::dispose_virtual(LvalueRef::bind(
+            (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base)),
+        ))
+    }
+}
+impl std___pointer_block_std_filesystem_filesystem_error___state_ {
+    fn delete_virtual(__p: Ptr<std___pointer_block_std_filesystem_filesystem_error___state_>) {
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std___pointer_block_std_filesystem_filesystem_error___state_ {
+    fn destroy_virtual(
+        this: LvalueRef<std___pointer_block_std_filesystem_filesystem_error___state_>,
+    ) {
+        let __p = this.as_pointer();
+        let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std___pointer_block_std_filesystem_filesystem_error___state_ {
+    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<std_filesystem_filesystem_error___state>) {
+        std___control_block::constructor_1(field_ptr!(this, __base));
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___pointer_block_std_filesystem_filesystem_error___state_::__VTABLE_0,
+        ));
+        field!(this, pointer_).write((p).clone());
+    }
+    pub fn dispose(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            let __p = field!(this, pointer_).cloned();
+            if !__p.is_null() {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+                __p.delete();
+            }
+        };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<std___pointer_block_std_filesystem_filesystem_error___state_>>,
+    ) {
+        let _a0 = _a0.const_cast();
+        std___control_block::constructor_3(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___pointer_block_std_filesystem_filesystem_error___state_::__VTABLE_0,
+        ));
+        field!(this, pointer_).write(field!(_a0, pointer_).cloned());
+    }
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        _a0: RvalueRef<std___pointer_block_std_filesystem_filesystem_error___state_>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        std___control_block::constructor_3(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(this, __base), __vptr).write(VPtr::new(
+            &std___pointer_block_std_filesystem_filesystem_error___state_::__VTABLE_0,
+        ));
+        field!(this, pointer_).write({ (*_a0.upgrade().deref()).pointer_.clone() });
+    }
+}
+impl std_shared_ptr_const_std_filesystem_filesystem_error___state_ {}
+impl std_shared_ptr_std_filesystem_filesystem_error___state_ {}
+pub fn make_shared_44(
+    __return: Ptr<std_shared_ptr_std_filesystem_filesystem_error___state_>,
+    args_0: RvalueRef<std_filesystem_path>,
+    args_1: RvalueRef<std_filesystem_path>,
+    args_2: RvalueRef<Vec<i8>>,
+) {
+    let args_0 = args_0.as_pointer();
+    let args_1 = args_1.as_pointer();
+    let args_2 = args_2.as_pointer();
+    let mut p: Ptr<std_filesystem_filesystem_error___state> = {
+        let __p = Ptr::alloc(
+            <std_filesystem_filesystem_error___state as ZeroInitialization>::zero_init(),
+        );
+        std_filesystem_filesystem_error___state::constructor_1(
+            __p.clone(),
+            LvalueRef::bind((args_0).clone()),
+            LvalueRef::bind((args_1).clone()),
+            LvalueRef::bind((args_2).clone()),
+        );
+        __p
+    };
+    std_shared_ptr_std_filesystem_filesystem_error___state_::constructor_3_1(
+        __return.clone(),
+        (p).clone(),
+    );
+    return;
+}
+pub fn make_shared_45(
+    __return: Ptr<std_shared_ptr_std_filesystem_filesystem_error___state_>,
+    args_0: LvalueRef<Const<std_filesystem_path>>,
+    args_1: RvalueRef<std_filesystem_path>,
+    args_2: RvalueRef<Vec<i8>>,
+) {
+    let args_0 = args_0.const_cast();
+    let args_1 = args_1.as_pointer();
+    let args_2 = args_2.as_pointer();
+    let mut p: Ptr<std_filesystem_filesystem_error___state> = {
+        let __p = Ptr::alloc(
+            <std_filesystem_filesystem_error___state as ZeroInitialization>::zero_init(),
+        );
+        std_filesystem_filesystem_error___state::constructor_1(
+            __p.clone(),
+            LvalueRef::bind((args_0).clone()),
+            LvalueRef::bind((args_1).clone()),
+            LvalueRef::bind((args_2).clone()),
+        );
+        __p
+    };
+    std_shared_ptr_std_filesystem_filesystem_error___state_::constructor_3_1(
+        __return.clone(),
+        (p).clone(),
+    );
+    return;
+}
+pub fn make_shared_46(
+    __return: Ptr<std_shared_ptr_std_filesystem_filesystem_error___state_>,
+    args_0: LvalueRef<Const<std_filesystem_path>>,
+    args_1: LvalueRef<Const<std_filesystem_path>>,
+    args_2: RvalueRef<Vec<i8>>,
+) {
+    let args_0 = args_0.const_cast();
+    let args_1 = args_1.const_cast();
+    let args_2 = args_2.as_pointer();
+    let mut p: Ptr<std_filesystem_filesystem_error___state> = {
+        let __p = Ptr::alloc(
+            <std_filesystem_filesystem_error___state as ZeroInitialization>::zero_init(),
+        );
+        std_filesystem_filesystem_error___state::constructor_1(
+            __p.clone(),
+            LvalueRef::bind((args_0).clone()),
+            LvalueRef::bind((args_1).clone()),
+            LvalueRef::bind((args_2).clone()),
+        );
+        __p
+    };
+    std_shared_ptr_std_filesystem_filesystem_error___state_::constructor_3_1(
+        __return.clone(),
+        (p).clone(),
+    );
+    return;
+}
+thread_local!(
+    pub static preferred_separator_47: Value<i8> = Rc::new(RefCell::new('/' as i8));
 );
 pub type std_filesystem_path_format = u8;
 pub const std_filesystem_path_format_native_format: std_filesystem_path_format = 0;
 pub const std_filesystem_path_format_generic_format: std_filesystem_path_format = 1;
 pub const std_filesystem_path_format_auto_format: std_filesystem_path_format = 2;
-pub fn operator_div_39(
+pub fn operator_div_48(
     __return: Ptr<std_filesystem_path>,
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
@@ -2509,17 +4349,17 @@ pub fn operator_eq_4(
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        std_filesystem_path::compare_56(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        std_filesystem_path::compare_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     }) == 0;
 }
-pub fn operator_ne_40(
+pub fn operator_ne_49(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        std_filesystem_path::compare_56(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        std_filesystem_path::compare_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     }) != 0;
 }
 pub fn operator_lt_5(
@@ -2529,47 +4369,47 @@ pub fn operator_lt_5(
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        std_filesystem_path::compare_56(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        std_filesystem_path::compare_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     }) < 0;
 }
-pub fn operator_le_41(
+pub fn operator_le_50(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        std_filesystem_path::compare_56(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        std_filesystem_path::compare_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     }) <= 0;
 }
-pub fn operator_gt_42(
+pub fn operator_gt_51(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        std_filesystem_path::compare_56(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        std_filesystem_path::compare_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     }) > 0;
 }
-pub fn operator_ge_43(
+pub fn operator_ge_52(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({
-        std_filesystem_path::compare_56(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        std_filesystem_path::compare_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     }) >= 0;
 }
-pub fn operator_shl_44(
+pub fn operator_shl_53(
     os: LvalueRef<Stream>,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) -> LvalueRef<Stream> {
     let os = os.as_pointer();
     let p = p.const_cast();
     return LvalueRef::bind({
-        let mut __tmp_5 = {
+        let mut __tmp_12 = {
             {
                 let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
@@ -2581,11 +4421,11 @@ pub fn operator_shl_44(
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        os.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_5)));
+        os.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_12)));
         (os).clone()
     });
 }
-pub fn operator_shr_45(
+pub fn operator_shr_54(
     is: LvalueRef<Stream>,
     p: LvalueRef<std_filesystem_path>,
 ) -> LvalueRef<Stream> {
@@ -2640,17 +4480,17 @@ pub fn operator_shr_45(
         };
     }
     {
-        temporary!(__tmp_6: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_6,
+                __tmp_13,
                 std_filesystem_path::constructor_5(
-                    __tmp_6.as_pointer(),
+                    __tmp_13.as_pointer(),
                     LvalueRef::bind(text.as_pointer()),
                     std_filesystem_path_format_auto_format
                 )
             );
-            assign!(p = RvalueRef(__tmp_6))
+            assign!(p = RvalueRef(__tmp_13))
         }
     };
     return LvalueRef::bind((is).clone());
@@ -2702,13 +4542,13 @@ impl std_filesystem_path {
     ) {
         let s: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(s));
         {
-            temporary!(__tmp_7: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_14: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_7 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_46(
+                temporary!(__tmp_14 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+                basic_string_construct_55(
                     field_ptr!(this, pathname_),
                     LvalueRef::bind(s.as_pointer()),
-                    LvalueRef::bind(__tmp_7.as_pointer()),
+                    LvalueRef::bind(__tmp_14.as_pointer()),
                 )
             }
         };
@@ -2722,13 +4562,13 @@ impl std_filesystem_path {
     }
     pub fn constructor_8(this: Ptr<Self>, mut s: Ptr<i32>, mut _a1: std_filesystem_path_format) {
         {
-            temporary!(__tmp_9: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_8: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_16: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_15: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_8, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_8.as_pointer(), (s ).clone() , LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
+                temporary!(__tmp_15, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(__tmp_15.as_pointer(), (s ).clone() , LvalueRef::bind(temporary!(__tmp_16 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
                 std_filesystem_path::__cpp2rust_encode(
                     field_ptr!(this, pathname_),
-                    LvalueRef::bind(__tmp_8.as_pointer()),
+                    LvalueRef::bind(__tmp_15.as_pointer()),
                 )
             }
         };
@@ -2756,13 +4596,13 @@ impl std_filesystem_path {
         let s: Value<std_basic_string_view_wchar_t__std_char_traits_wchar_t__> =
             Rc::new(RefCell::new(s));
         {
-            temporary!(__tmp_11: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_10: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_18: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_17: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_10, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_14_3(__tmp_10.as_pointer(), LvalueRef::bind(s .as_pointer() ), LvalueRef::bind(temporary!(__tmp_11 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
+                temporary!(__tmp_17, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_14_3(__tmp_17.as_pointer(), LvalueRef::bind(s .as_pointer() ), LvalueRef::bind(temporary!(__tmp_18 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
                 std_filesystem_path::__cpp2rust_encode(
                     field_ptr!(this, pathname_),
-                    LvalueRef::bind(__tmp_10.as_pointer()),
+                    LvalueRef::bind(__tmp_17.as_pointer()),
                 )
             }
         };
@@ -2844,12 +4684,12 @@ impl std_filesystem_path {
             }
         }
         {
-            temporary!(__tmp_12: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_19: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 field!(this, pathname_).write(
-                    (temporary!(__tmp_12, {
+                    (temporary!(__tmp_19, {
                         std_filesystem_path::__cpp2rust_encode(
-                            __tmp_12.as_pointer(),
+                            __tmp_19.as_pointer(),
                             LvalueRef::bind(wide.as_pointer()),
                         )
                     }))
@@ -2897,13 +4737,13 @@ impl std_filesystem_path {
         let s: Value<std_basic_string_view_char32_t__std_char_traits_char32_t__> =
             Rc::new(RefCell::new(s));
         {
-            temporary!(__tmp_14: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_13: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_21: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_20: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_13, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(__tmp_13.as_pointer(),   { std_basic_string_view_char32_t__std_char_traits_char32_t__::begin ( LvalueRef::bind(s .as_pointer() ) , ) }   ,   { std_basic_string_view_char32_t__std_char_traits_char32_t__::end ( LvalueRef::bind(s .as_pointer() ) , ) }   , LvalueRef::bind(temporary!(__tmp_14 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
+                temporary!(__tmp_20, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(__tmp_20.as_pointer(),   { std_basic_string_view_char32_t__std_char_traits_char32_t__::begin ( LvalueRef::bind(s .as_pointer() ) , ) }   ,   { std_basic_string_view_char32_t__std_char_traits_char32_t__::end ( LvalueRef::bind(s .as_pointer() ) , ) }   , LvalueRef::bind(temporary!(__tmp_21 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) )) );
                 std_filesystem_path::__cpp2rust_encode(
                     field_ptr!(this, pathname_),
-                    LvalueRef::bind(__tmp_13.as_pointer()),
+                    LvalueRef::bind(__tmp_20.as_pointer()),
                 )
             }
         };
@@ -3000,9 +4840,9 @@ impl std_filesystem_path {
             });
         }
         {
-            let mut __tmp_15 = { field!(p, pathname_).cloned() };
+            let mut __tmp_22 = { field!(p, pathname_).cloned() };
             field!(this, pathname_)
-                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_15).chars()));
+                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_22).chars()));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -3029,9 +4869,9 @@ impl std_filesystem_path {
         let this = this.as_pointer();
         let p = p.const_cast();
         {
-            let mut __tmp_16 = { field!(p, pathname_).cloned() };
+            let mut __tmp_23 = { field!(p, pathname_).cloned() };
             field!(this, pathname_)
-                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_16).chars()));
+                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_23).chars()));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -3042,9 +4882,9 @@ impl std_filesystem_path {
         let this = this.as_pointer();
         let s = s.const_cast();
         {
-            let mut __tmp_17 = { (*s.upgrade().deref()).clone() };
+            let mut __tmp_24 = { (*s.upgrade().deref()).clone() };
             field!(this, pathname_)
-                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_17).chars()));
+                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_24).chars()));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -3055,7 +4895,7 @@ impl std_filesystem_path {
         let this = this.as_pointer();
         let s: Value<std_basic_string_view_char__std_char_traits_char__> = Rc::new(RefCell::new(s));
         {
-            basic_string_operator_PlusEqual_47(
+            basic_string_operator_PlusEqual_56(
                 LvalueRef::bind(field_ref!(this, pathname_).as_pointer()),
                 LvalueRef::bind(s.as_pointer()),
             )
@@ -3079,10 +4919,10 @@ impl std_filesystem_path {
     ) -> LvalueRef<std_filesystem_path> {
         let this = this.as_pointer();
         {
-            let mut __tmp_18 = { c };
+            let mut __tmp_25 = { c };
             field!(this, pathname_).with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).push(__tmp_18);
+                (*__b0).push(__tmp_25);
                 (*__b0).push(0)
             })
         };
@@ -3118,10 +4958,10 @@ impl std_filesystem_path {
     pub fn remove_filename(this: LvalueRef<Self>) -> LvalueRef<std_filesystem_path> {
         let this = this.as_pointer();
         {
-            let mut __tmp_19 =
+            let mut __tmp_26 =
                 { { std_filesystem_path::filename_position(LvalueRef::bind(this.clone())) } };
             field!(this, pathname_)
-                .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(__tmp_19, usize::MAX, &[]));
+                .with_mut(|__v: &mut Vec<i8>| __v.replace_chars(__tmp_26, usize::MAX, &[]));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -3169,9 +5009,9 @@ impl std_filesystem_path {
             });
         }
         {
-            let mut __tmp_20 = { field!(replacement, pathname_).cloned() };
+            let mut __tmp_27 = { field!(replacement, pathname_).cloned() };
             field!(this, pathname_)
-                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_20).chars()));
+                .with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_27).chars()));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -3179,7 +5019,7 @@ impl std_filesystem_path {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            basic_string_swap_48(
+            basic_string_swap_57(
                 LvalueRef::bind(field_ref!(this, pathname_).as_pointer()),
                 LvalueRef::bind(field_ref!(other, pathname_).as_pointer()),
             )
@@ -3205,7 +5045,7 @@ impl std_filesystem_path {
     }
     pub fn generic_string(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
-        __return.write(((*this.upgrade().deref()).pathname_).clone());
+        __return .write ( { temporary!(__tmp_28: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));field!( temporary!(__tmp_28,   { std_filesystem_path::generic ( LvalueRef::bind(this.clone()) , __tmp_28.as_pointer() , ) }   )  , pathname_).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) } ) ;
         return;
     }
     pub fn wstring(
@@ -3227,7 +5067,18 @@ impl std_filesystem_path {
     ) {
         let this = this.const_cast();
         {
-            std_filesystem_path::wstring(LvalueRef::bind(this.clone()), __return.clone())
+            temporary!(__tmp_29: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                std_filesystem_path::wstring(
+                    LvalueRef::bind(temporary!(__tmp_29, {
+                        std_filesystem_path::generic(
+                            LvalueRef::bind(this.clone()),
+                            __tmp_29.as_pointer(),
+                        )
+                    })),
+                    __return.clone(),
+                )
+            }
         };
         return;
     }
@@ -3249,11 +5100,11 @@ impl std_filesystem_path {
             }
         });
         {
-            temporary!(__tmp_21: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_30: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             let __range2: Ptr<
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-            > = temporary!(__tmp_21, {
-                std_filesystem_path::wstring(LvalueRef::bind(this.clone()), __tmp_21.as_pointer())
+            > = temporary!(__tmp_30, {
+                std_filesystem_path::wstring(LvalueRef::bind(this.clone()), __tmp_30.as_pointer())
             });
             let __begin2: Value<Ptr<i32>> = Rc::new(RefCell::new({
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind((__range2 ).clone()) , )
@@ -3292,7 +5143,18 @@ impl std_filesystem_path {
     ) {
         let this = this.const_cast();
         {
-            std_filesystem_path::u16string(LvalueRef::bind(this.clone()), __return.clone())
+            temporary!(__tmp_31: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                std_filesystem_path::u16string(
+                    LvalueRef::bind(temporary!(__tmp_31, {
+                        std_filesystem_path::generic(
+                            LvalueRef::bind(this.clone()),
+                            __tmp_31.as_pointer(),
+                        )
+                    })),
+                    __return.clone(),
+                )
+            }
         };
         return;
     }
@@ -3309,8 +5171,8 @@ impl std_filesystem_path {
             |wide| ({ std_filesystem_path::wstring(LvalueRef::bind(this.clone()), wide.clone(),) })
         );
         {
-            temporary!(__tmp_22: Value<CxxAllocator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_12_1(__return.clone(),   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(wide .as_pointer() ) , ) }   ,   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(wide .as_pointer() ) , ) }   , LvalueRef::bind(temporary!(__tmp_22 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
+            temporary!(__tmp_32: Value<CxxAllocator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_12_1(__return.clone(),   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(wide .as_pointer() ) , ) }   ,   { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(wide .as_pointer() ) , ) }   , LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))
         };
         return;
     }
@@ -3322,7 +5184,18 @@ impl std_filesystem_path {
     ) {
         let this = this.const_cast();
         {
-            std_filesystem_path::u32string(LvalueRef::bind(this.clone()), __return.clone())
+            temporary!(__tmp_33: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                std_filesystem_path::u32string(
+                    LvalueRef::bind(temporary!(__tmp_33, {
+                        std_filesystem_path::generic(
+                            LvalueRef::bind(this.clone()),
+                            __tmp_33.as_pointer(),
+                        )
+                    })),
+                    __return.clone(),
+                )
+            }
         };
         return;
     }
@@ -3333,72 +5206,72 @@ impl std_filesystem_path {
     }
     pub fn generic_u8string(this: LvalueRef<Const<Self>>, __return: Ptr<Vec<i8>>) {
         let this = this.const_cast();
-        __return.write(((*this.upgrade().deref()).pathname_).clone());
+        __return .write ( { temporary!(__tmp_34: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));field!( temporary!(__tmp_34,   { std_filesystem_path::generic ( LvalueRef::bind(this.clone()) , __tmp_34.as_pointer() , ) }   )  , pathname_).with_mut(|__v: &mut Vec<i8>| __v.take_chars()) } ) ;
         return;
     }
-    pub fn compare_57(this: LvalueRef<Const<Self>>, s: LvalueRef<Const<Vec<i8>>>) -> i32 {
+    pub fn compare_59(this: LvalueRef<Const<Self>>, s: LvalueRef<Const<Vec<i8>>>) -> i32 {
         let this = this.const_cast();
         let s = s.const_cast();
         return {
-            temporary!(__tmp_23: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_35: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = this.clone();
                 temporary!(
-                    __tmp_23,
+                    __tmp_35,
                     std_filesystem_path::constructor_5(
-                        __tmp_23.as_pointer(),
+                        __tmp_35.as_pointer(),
                         LvalueRef::bind((s).clone()),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                std_filesystem_path::compare_56(
+                std_filesystem_path::compare_58(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_23.as_pointer()),
+                    LvalueRef::bind(__tmp_35.as_pointer()),
                 )
             }
         };
     }
-    pub fn compare_58(
+    pub fn compare_60(
         this: LvalueRef<Const<Self>>,
         mut s: std_basic_string_view_char__std_char_traits_char__,
     ) -> i32 {
         let this = this.const_cast();
         return {
-            temporary!(__tmp_24: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_36: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = this.clone();
                 temporary!(
-                    __tmp_24,
+                    __tmp_36,
                     std_filesystem_path::constructor_6(
-                        __tmp_24.as_pointer(),
+                        __tmp_36.as_pointer(),
                         (s).clone(),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                std_filesystem_path::compare_56(
+                std_filesystem_path::compare_58(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_24.as_pointer()),
+                    LvalueRef::bind(__tmp_36.as_pointer()),
                 )
             }
         };
     }
-    pub fn compare_59(this: LvalueRef<Const<Self>>, mut s: Ptr<i8>) -> i32 {
+    pub fn compare_61(this: LvalueRef<Const<Self>>, mut s: Ptr<i8>) -> i32 {
         let this = this.const_cast();
         return {
-            temporary!(__tmp_25: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_37: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = this.clone();
                 temporary!(
-                    __tmp_25,
+                    __tmp_37,
                     std_filesystem_path::constructor_7(
-                        __tmp_25.as_pointer(),
+                        __tmp_37.as_pointer(),
                         (s).clone(),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                std_filesystem_path::compare_56(
+                std_filesystem_path::compare_58(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(__tmp_25.as_pointer()),
+                    LvalueRef::bind(__tmp_37.as_pointer()),
                 )
             }
         };
@@ -3431,21 +5304,21 @@ impl std_filesystem_path {
     pub fn relative_path(this: LvalueRef<Const<Self>>, __return: Ptr<std_filesystem_path>) {
         let this = this.const_cast();
         {
-            temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_38: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_filesystem_path::constructor_4(
                 __return.clone(),
                 RvalueRef::bind(temporary!(
-                    __tmp_26 = Rc::new(RefCell::new({
-                        let mut __tmp_27 = {
+                    __tmp_38 = Rc::new(RefCell::new({
+                        let mut __tmp_39 = {
                             {
                                 std_filesystem_path::relative_position(LvalueRef::bind(
                                     this.clone(),
                                 ))
                             }
                         };
-                        let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(__tmp_27)
+                        let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(__tmp_39)
                             ..::std::cmp::min(
-                                (__tmp_27).saturating_add(usize::MAX),
+                                (__tmp_39).saturating_add(usize::MAX),
                                 ((*this.upgrade().deref()).pathname_)
                                     .len()
                                     .saturating_sub(1),
@@ -3475,7 +5348,7 @@ impl std_filesystem_path {
             end.prefix_dec();
         }
         {
-            temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_40: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             if (end == 0_usize)
                 && ({ std_filesystem_path::has_root_directory(LvalueRef::bind(this.clone())) })
             {
@@ -3488,7 +5361,7 @@ impl std_filesystem_path {
                 std_filesystem_path::constructor_4(
                     __return.clone(),
                     RvalueRef::bind(temporary!(
-                        __tmp_28 = Rc::new(RefCell::new({
+                        __tmp_40 = Rc::new(RefCell::new({
                             let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(0_usize)
                                 ..::std::cmp::min(
                                     (0_usize).saturating_add(end),
@@ -3510,21 +5383,21 @@ impl std_filesystem_path {
     pub fn filename(this: LvalueRef<Const<Self>>, __return: Ptr<std_filesystem_path>) {
         let this = this.const_cast();
         {
-            temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_filesystem_path::constructor_4(
                 __return.clone(),
                 RvalueRef::bind(temporary!(
-                    __tmp_29 = Rc::new(RefCell::new({
-                        let mut __tmp_30 = {
+                    __tmp_41 = Rc::new(RefCell::new({
+                        let mut __tmp_42 = {
                             {
                                 std_filesystem_path::filename_position(LvalueRef::bind(
                                     this.clone(),
                                 ))
                             }
                         };
-                        let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(__tmp_30)
+                        let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(__tmp_42)
                             ..::std::cmp::min(
-                                (__tmp_30).saturating_add(usize::MAX),
+                                (__tmp_42).saturating_add(usize::MAX),
                                 ((*this.upgrade().deref()).pathname_)
                                     .len()
                                     .saturating_sub(1),
@@ -3546,11 +5419,11 @@ impl std_filesystem_path {
         let mut end: usize =
             { std_filesystem_path::extension_position(LvalueRef::bind(this.clone())) };
         {
-            temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_43: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             std_filesystem_path::constructor_4(
                 __return.clone(),
                 RvalueRef::bind(temporary!(
-                    __tmp_31 = Rc::new(RefCell::new(if end == usize::MAX {
+                    __tmp_43 = Rc::new(RefCell::new(if end == usize::MAX {
                         {
                             let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(start)
                                 ..::std::cmp::min(
@@ -3588,14 +5461,14 @@ impl std_filesystem_path {
         let mut start: usize =
             { std_filesystem_path::extension_position(LvalueRef::bind(this.clone())) };
         {
-            temporary!(__tmp_32: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_44: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             if start == usize::MAX {
                 std_filesystem_path::constructor_1(__return.clone());
             } else {
                 std_filesystem_path::constructor_4(
                     __return.clone(),
                     RvalueRef::bind(temporary!(
-                        __tmp_32 = Rc::new(RefCell::new({
+                        __tmp_44 = Rc::new(RefCell::new({
                             let mut __tmp1 = ((*this.upgrade().deref()).pathname_)[(start)
                                 ..::std::cmp::min(
                                     (start).saturating_add(usize::MAX),
@@ -3639,12 +5512,12 @@ impl std_filesystem_path {
     pub fn has_parent_path(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return {
-            temporary!(__tmp_33: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_45: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             !({
-                std_filesystem_path::empty(LvalueRef::bind(temporary!(__tmp_33, {
+                std_filesystem_path::empty(LvalueRef::bind(temporary!(__tmp_45, {
                     std_filesystem_path::parent_path(
                         LvalueRef::bind(this.clone()),
-                        __tmp_33.as_pointer(),
+                        __tmp_45.as_pointer(),
                     )
                 })))
             })
@@ -3720,10 +5593,10 @@ impl std_filesystem_path {
                         });
                     }
                     {
-                        let mut __tmp_34 = { vec_elem!(this, pathname_, i).read() };
+                        let mut __tmp_46 = { vec_elem!(this, pathname_, i).read() };
                         result.with_mut(|__b0| {
                             (*__b0).pop();
-                            (*__b0).push(__tmp_34);
+                            (*__b0).push(__tmp_46);
                             (*__b0).push(0)
                         })
                     };
@@ -3847,59 +5720,47 @@ impl std_filesystem_path {
         __return.write((*result.borrow_mut()).take_chars());
         return;
     }
-    fn __cpp2rust_decode(
-        __return: Ptr<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
-        s: LvalueRef<Const<Vec<i8>>>,
-    ) {
-        let s = s.const_cast();
-        let result: Ptr<
-            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
-        > = __return.clone();
-        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
-            __return.clone(),
-        );
-        let _returned_result = ::libcc2rs::ReturnGuard::new({
-            let __object = __return.clone();
-            move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
-            }
-        });
-        let mut i: usize = 0_usize;
-        'loop_: while { i } < { (*s.upgrade().deref()).len() - 1 } {
-            let mut first: u32 = ((index!(s, i).read()) as u8) as u32;
-            let mut length: usize = if first < 128_u32 {
-                1
-            } else {
-                if first < 224_u32 {
-                    2
-                } else {
-                    if first < 240_u32 { 3 } else { 4 }
-                }
-            } as usize;
-            let mut c: u32 = if length == 1_usize {
-                first
-            } else {
-                first & (255_u32 >> ((length).wrapping_add(1_usize)))
-            };
-            {
-                let mut j: usize = 1_usize;
-                'loop_: while (j < length)
-                    && ({ (i).wrapping_add(j) } < { (*s.upgrade().deref()).len() - 1 })
-                {
-                    'for_body: {
-                        c = { c << 6 } | {
-                            (((index!(s, (i).wrapping_add(j)).read()) as u8) as u32) & 63_u32
-                        };
+    fn generic(this: LvalueRef<Const<Self>>, __return: Ptr<std_filesystem_path>) {
+        let this = this.const_cast();
+        let result: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+        let _dtor_result = DestroyGuard::new(&result);
+        {
+            let __begin2: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
+                RandomAccessIterator::Vec(field_ref!(this, pathname_).decay()),
+            ));
+            let __end2: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(
+                RandomAccessIterator::Vec((field_ref!(this, pathname_).decay()).to_last()),
+            ));
+            'loop_: for _ in Iterator::new(
+                (__begin2.as_pointer()).bind_lvalue(),
+                (__end2.as_pointer()).bind_lvalue_const(),
+            ) {
+                let mut c: i8 =
+                    (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
+                        .const_cast()
+                        .read();
+                if ((c as i32) != (('/' as i8) as i32))
+                    || ((*result.borrow()).len() <= 1)
+                    || ((({
+                        let __n = (*result.borrow()).len() - 2;
+                        result.decay().offset((__n) as isize)
                     }
-                    j.prefix_inc();
+                    .read()) as i32)
+                        != (('/' as i8) as i32))
+                {
+                    result.with_mut(|__b0| {
+                        (*__b0).pop();
+                        (*__b0).push(c);
+                        (*__b0).push(0)
+                    });
                 }
             }
-            ({
-                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind((result ).clone()) ,   c as i32   , )
-            });
-            i = { (i).wrapping_add(length) };
         }
-        _returned_result.release();
+        std_filesystem_path::constructor_5(
+            __return.clone(),
+            LvalueRef::bind(result.as_pointer()),
+            std_filesystem_path_format_auto_format,
+        );
         return;
     }
 }
@@ -3923,7 +5784,7 @@ impl MoveAssignable for std_filesystem_path {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_eq_49(
+pub fn operator_eq_58(
     a: LvalueRef<Const<std_filesystem_path_iterator>>,
     b: LvalueRef<Const<std_filesystem_path_iterator>>,
 ) -> bool {
@@ -3932,13 +5793,13 @@ pub fn operator_eq_49(
     return ({ field!(a, path_).cloned() } == { field!(b, path_).cloned() })
         && ({ field!(a, position_).read() } == { field!(b, position_).read() });
 }
-pub fn operator_ne_50(
+pub fn operator_ne_59(
     a: LvalueRef<Const<std_filesystem_path_iterator>>,
     b: LvalueRef<Const<std_filesystem_path_iterator>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return !({ operator_eq_49(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+    return !({ operator_eq_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4124,14 +5985,14 @@ impl std_filesystem_path_iterator {
                 end = (*s.upgrade().deref()).len() - 1;
             }
             {
-                temporary!(__tmp_35: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_47: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(
-                        __tmp_35 = Rc::new(RefCell::new({
-                            let mut __tmp_36 = { field!(this, position_).read() };
-                            let mut __tmp1 = (*s.upgrade().deref())[(__tmp_36)
+                        __tmp_47 = Rc::new(RefCell::new({
+                            let mut __tmp_48 = { field!(this, position_).read() };
+                            let mut __tmp1 = (*s.upgrade().deref())[(__tmp_48)
                                 ..::std::cmp::min(
-                                    (__tmp_36).saturating_add(
+                                    (__tmp_48).saturating_add(
                                         (end).wrapping_sub(field!(this, position_).read()),
                                     ),
                                     (*s.upgrade().deref()).len().saturating_sub(1),
@@ -4143,7 +6004,7 @@ impl std_filesystem_path_iterator {
                     );
                     std_filesystem_path::operator_assign_20(
                         LvalueRef::bind(field_ptr!(this, element_)),
-                        RvalueRef::bind(__tmp_35.as_pointer()),
+                        RvalueRef::bind(__tmp_47.as_pointer()),
                     )
                 }
             };
@@ -4191,7 +6052,7 @@ impl std_filesystem_path {
     }
 }
 impl std_filesystem_path {
-    pub fn compare_56(
+    pub fn compare_58(
         this: LvalueRef<Const<Self>>,
         p: LvalueRef<Const<std_filesystem_path>>,
     ) -> i32 {
@@ -4221,12 +6082,12 @@ impl std_filesystem_path {
             std_filesystem_path::end(LvalueRef::bind((p).clone()), b_end.clone())
         }));
         'loop_: while ({
-            operator_ne_50(
+            operator_ne_59(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(a_end.as_pointer()),
             )
         }) && ({
-            operator_ne_50(
+            operator_ne_59(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(b_end.as_pointer()),
             )
@@ -4259,7 +6120,7 @@ impl std_filesystem_path {
             std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(b.as_pointer()));
         }
         return if {
-            operator_ne_50(
+            operator_ne_59(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(a_end.as_pointer()),
             )
@@ -4267,7 +6128,7 @@ impl std_filesystem_path {
             1
         } else {
             if {
-                operator_ne_50(
+                operator_ne_59(
                     LvalueRef::bind(b.as_pointer()),
                     LvalueRef::bind(b_end.as_pointer()),
                 )
@@ -4298,17 +6159,17 @@ impl std_filesystem_path {
                 std_filesystem_path::begin(LvalueRef::bind(this.clone()), it.clone())
             }));
             'loop_: while {
-                temporary!(__tmp_37: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_49: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    temporary!(__tmp_37, {
+                    temporary!(__tmp_49, {
                         std_filesystem_path::end(
                             LvalueRef::bind(this.clone()),
-                            __tmp_37.as_pointer(),
+                            __tmp_49.as_pointer(),
                         )
                     });
-                    operator_ne_50(
+                    operator_ne_59(
                         LvalueRef::bind(it.as_pointer()),
-                        LvalueRef::bind(__tmp_37.as_pointer()),
+                        LvalueRef::bind(__tmp_49.as_pointer()),
                     )
                 }
             } {
@@ -4345,10 +6206,10 @@ impl std_filesystem_path {
                         is_directory = false;
                     } else if (!((names).empty()))
                         && (match ((names).back(),) {
-                            (__tmp_38,) => {
+                            (__tmp_50,) => {
                                 (Ptr::<i8>::from_string_literal(b"..")).with_c_str(|__s| {
-                                    (*__tmp_38.upgrade().deref())
-                                        [..(*__tmp_38.upgrade().deref()).len().saturating_sub(1)]
+                                    (*__tmp_50.upgrade().deref())
+                                        [..(*__tmp_50.upgrade().deref()).len().saturating_sub(1)]
                                         != *__s
                                 })
                             }
@@ -4387,8 +6248,8 @@ impl std_filesystem_path {
                         });
                     }
                     {
-                        let mut __tmp_39 = { (*(names).element(i).upgrade().deref()).clone() };
-                        (*result.borrow_mut()).append_chars((__tmp_39).chars());
+                        let mut __tmp_51 = { (*(names).element(i).upgrade().deref()).clone() };
+                        (*result.borrow_mut()).append_chars((__tmp_51).chars());
                     };
                 }
                 i.prefix_inc();
@@ -4397,9 +6258,9 @@ impl std_filesystem_path {
         if (is_directory)
             && (!((names).empty()))
             && (match ((names).back(),) {
-                (__tmp_40,) => (Ptr::<i8>::from_string_literal(b"..")).with_c_str(|__s| {
-                    (*__tmp_40.upgrade().deref())
-                        [..(*__tmp_40.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_52,) => (Ptr::<i8>::from_string_literal(b"..")).with_c_str(|__s| {
+                    (*__tmp_52.upgrade().deref())
+                        [..(*__tmp_52.upgrade().deref()).len().saturating_sub(1)]
                         != *__s
                 }),
             })
@@ -4453,12 +6314,12 @@ impl std_filesystem_path {
             std_filesystem_path::end(LvalueRef::bind((base).clone()), b_end.clone())
         }));
         'loop_: while ({
-            operator_ne_50(
+            operator_ne_59(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(a_end.as_pointer()),
             )
         }) && ({
-            operator_ne_50(
+            operator_ne_59(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(b_end.as_pointer()),
             )
@@ -4486,12 +6347,12 @@ impl std_filesystem_path {
             std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(b.as_pointer()));
         }
         if ({
-            operator_eq_49(
+            operator_eq_58(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(a_end.as_pointer()),
             )
         }) && ({
-            operator_eq_49(
+            operator_eq_58(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(b_end.as_pointer()),
             )
@@ -4505,7 +6366,7 @@ impl std_filesystem_path {
         }
         let mut depth: i32 = 0;
         'loop_: while {
-            operator_ne_50(
+            operator_ne_59(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(b_end.as_pointer()),
             )
@@ -4520,9 +6381,9 @@ impl std_filesystem_path {
                 })
                 .const_cast(),)
                 {
-                    (__tmp_41,) => (Ptr::<i8>::from_string_literal(b"..")).with_c_str(|__s| {
-                        (*__tmp_41.upgrade().deref())
-                            [..(*__tmp_41.upgrade().deref()).len().saturating_sub(1)]
+                    (__tmp_53,) => (Ptr::<i8>::from_string_literal(b"..")).with_c_str(|__s| {
+                        (*__tmp_53.upgrade().deref())
+                            [..(*__tmp_53.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     }),
                 } {
@@ -4542,9 +6403,9 @@ impl std_filesystem_path {
                 })
                 .const_cast(),)
                 {
-                    (__tmp_42,) => (Ptr::<i8>::from_string_literal(b".")).with_c_str(|__s| {
-                        (*__tmp_42.upgrade().deref())
-                            [..(*__tmp_42.upgrade().deref()).len().saturating_sub(1)]
+                    (__tmp_54,) => (Ptr::<i8>::from_string_literal(b".")).with_c_str(|__s| {
+                        (*__tmp_54.upgrade().deref())
+                            [..(*__tmp_54.upgrade().deref()).len().saturating_sub(1)]
                             != *__s
                     }),
                 }) {
@@ -4555,7 +6416,7 @@ impl std_filesystem_path {
         }
         if (depth == 0)
             && (({
-                operator_eq_49(
+                operator_eq_58(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(a_end.as_pointer()),
                 )
@@ -4584,19 +6445,19 @@ impl std_filesystem_path {
             'loop_: while depth > 0 {
                 'for_body: {
                     {
-                        temporary!(__tmp_43: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_55: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         {
                             temporary!(
-                                __tmp_43,
+                                __tmp_55,
                                 std_filesystem_path::constructor_7(
-                                    __tmp_43.as_pointer(),
+                                    __tmp_55.as_pointer(),
                                     Ptr::<i8>::from_string_literal(b".."),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
                             std_filesystem_path::operator_div_assign(
                                 LvalueRef::bind((result).clone()),
-                                LvalueRef::bind(__tmp_43.as_pointer()),
+                                LvalueRef::bind(__tmp_55.as_pointer()),
                             )
                         }
                     };
@@ -4604,7 +6465,7 @@ impl std_filesystem_path {
                 depth.prefix_dec();
             }
             'loop_: while {
-                operator_ne_50(
+                operator_ne_59(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(a_end.as_pointer()),
                 )
@@ -4629,7 +6490,7 @@ impl std_filesystem_path {
         return;
     }
 }
-pub fn swap_51(a: LvalueRef<std_filesystem_path>, b: LvalueRef<std_filesystem_path>) {
+pub fn swap_60(a: LvalueRef<std_filesystem_path>, b: LvalueRef<std_filesystem_path>) {
     let a = a.as_pointer();
     let b = b.as_pointer();
     {
@@ -4644,14 +6505,14 @@ pub fn hash_value_3(p: LvalueRef<Const<std_filesystem_path>>) -> usize {
             std_filesystem_path::begin(LvalueRef::bind((p).clone()), it.clone())
         }));
         'loop_: while {
-            temporary!(__tmp_44: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_56: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_44, {
-                    std_filesystem_path::end(LvalueRef::bind((p).clone()), __tmp_44.as_pointer())
+                temporary!(__tmp_56, {
+                    std_filesystem_path::end(LvalueRef::bind((p).clone()), __tmp_56.as_pointer())
                 });
-                operator_ne_50(
+                operator_ne_59(
                     LvalueRef::bind(it.as_pointer()),
-                    LvalueRef::bind(__tmp_44.as_pointer()),
+                    LvalueRef::bind(__tmp_56.as_pointer()),
                 )
             }
         } {
@@ -4676,6 +6537,562 @@ pub fn hash_value_3(p: LvalueRef<Const<std_filesystem_path>>) -> usize {
         }
     }
     return seed;
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+#[byte_size(96)]
+pub struct std_filesystem_filesystem_error___state {
+    #[offset(0)]
+    #[byte_size(32)]
+    pub path1: std_filesystem_path,
+    #[offset(32)]
+    #[byte_size(32)]
+    pub path2: std_filesystem_path,
+    #[offset(64)]
+    #[byte_size(32)]
+    pub what: Vec<i8>,
+}
+impl std_filesystem_filesystem_error___state {
+    pub fn constructor_1(
+        this: Ptr<Self>,
+        p1: LvalueRef<Const<std_filesystem_path>>,
+        p2: LvalueRef<Const<std_filesystem_path>>,
+        text: LvalueRef<Const<Vec<i8>>>,
+    ) {
+        let p1 = p1.const_cast();
+        let p2 = p2.const_cast();
+        let text = text.const_cast();
+        field!(this, path1).write((*p1.upgrade().deref()).clone());
+        field!(this, path2).write((*p2.upgrade().deref()).clone());
+        field!(this, what).write((*text.upgrade().deref()).clone());
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std_filesystem_filesystem_error___state>) {
+        let _a0 = _a0.as_pointer();
+        std_filesystem_path::constructor_3(
+            field_ptr!(this, path1),
+            RvalueRef::bind(field_ptr!(_a0, path1)),
+        );
+        std_filesystem_path::constructor_3(
+            field_ptr!(this, path2),
+            RvalueRef::bind(field_ptr!(_a0, path2)),
+        );
+        field!(this, what).write(field!(_a0, what).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise, MoveAssignable)]
+#[virtual_delete]
+#[memberwise(copy_assign)]
+#[byte_size(72)]
+pub struct std_filesystem_filesystem_error {
+    #[offset(0)]
+    #[byte_size(56)]
+    pub __base: std_system_error,
+    #[offset(56)]
+    #[byte_size(16)]
+    state_: std_shared_ptr_const_std_filesystem_filesystem_error___state_,
+}
+impl std_filesystem_filesystem_error {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_filesystem_filesystem_error>(
+            c"NSt10filesystem16filesystem_errorE",
+        ),
+        __cast: |__this, __type| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
+                .derived_ptr::<std_filesystem_filesystem_error>(offset_of_field!(
+                    std_filesystem_filesystem_error,
+                    __base
+                ));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_filesystem_filesystem_error>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<std_system_error>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return Some(Box::new(
+                    (__p)
+                        .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base))
+                        .clone(),
+                ));
+            }
+            None
+        },
+        __delete: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
+                .derived_ptr::<std_filesystem_filesystem_error>(offset_of_field!(
+                    std_filesystem_filesystem_error,
+                    __base
+                ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
+            __p.delete();
+        },
+        __destroy: |__this| {
+            let __p = (__this)
+                .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
+                .derived_ptr::<std_filesystem_filesystem_error>(offset_of_field!(
+                    std_filesystem_filesystem_error,
+                    __base
+                ));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| {
+            std_filesystem_filesystem_error::what(LvalueRef::bind(
+                (__this.const_cast())
+                    .derived_ptr::<std_runtime_error>(offset_of_field!(std_runtime_error, __base))
+                    .derived_ptr::<std_system_error>(offset_of_field!(std_system_error, __base))
+                    .derived_ptr::<std_filesystem_filesystem_error>(offset_of_field!(
+                        std_filesystem_filesystem_error,
+                        __base
+                    )),
+            ))
+        },
+    };
+    pub fn what_virtual(this: LvalueRef<Const<std_filesystem_filesystem_error>>) -> Ptr<i8> {
+        std_exception::what_virtual(LvalueRef::bind((this.const_cast()).map_non_null(|__p| {
+            field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+        })))
+    }
+}
+impl std_filesystem_filesystem_error {
+    fn delete_virtual(__p: Ptr<std_filesystem_filesystem_error>) {
+        let __p = (__p)
+            .map_non_null(|__p| field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__delete;
+        __f(__p);
+    }
+}
+impl std_filesystem_filesystem_error {
+    fn destroy_virtual(this: LvalueRef<std_filesystem_filesystem_error>) {
+        let __p = this.as_pointer();
+        let __p = (__p)
+            .map_non_null(|__p| field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base));
+        let __f = __p.with(|__s| __s.__vptr).get().__destroy;
+        __f(__p);
+    }
+}
+impl std_filesystem_filesystem_error {
+    pub fn constructor_1(this: Ptr<Self>, what: LvalueRef<Const<Vec<i8>>>, mut ec: std_error_code) {
+        let what = what.const_cast();
+        std_system_error::constructor_2(
+            field_ptr!(this, __base),
+            (ec).clone(),
+            LvalueRef::bind((what).clone()),
+        );
+        field!(field!(field!(field!(this, __base), __base), __base), __vptr)
+            .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
+        {
+            temporary!(__tmp_58: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_59: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_60: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_57: Value<std_shared_ptr_std_filesystem_filesystem_error___state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_12_1(
+                field_ptr!(this, state_),
+                RvalueRef::bind(temporary!(__tmp_57, {
+                    temporary!(
+                        __tmp_58,
+                        std_filesystem_path::constructor_1(__tmp_58.as_pointer())
+                    );
+                    temporary!(
+                        __tmp_59,
+                        std_filesystem_path::constructor_1(__tmp_59.as_pointer())
+                    );
+                    temporary!(
+                        __tmp_60 = Rc::new(RefCell::new({
+                            let mut __tmp2 = {
+                                let mut __bytes =
+                                    (Ptr::<i8>::from_string_literal(b"filesystem error: "))
+                                        .to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            };
+                            __tmp2.pop();
+                            ({
+                                std_runtime_error::what(LvalueRef::bind(field_ptr!(
+                                    field_ptr!(this, __base),
+                                    __base
+                                )))
+                            })
+                            .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                            __tmp2.push(0);
+                            __tmp2
+                        }))
+                    );
+                    make_shared_44(
+                        __tmp_57.as_pointer(),
+                        RvalueRef::bind(__tmp_58.as_pointer()),
+                        RvalueRef::bind(__tmp_59.as_pointer()),
+                        RvalueRef::bind(__tmp_60.as_pointer()),
+                    )
+                })),
+            )
+        };
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        what: LvalueRef<Const<Vec<i8>>>,
+        p1: LvalueRef<Const<std_filesystem_path>>,
+        mut ec: std_error_code,
+    ) {
+        let what = what.const_cast();
+        let p1 = p1.const_cast();
+        std_system_error::constructor_2(
+            field_ptr!(this, __base),
+            (ec).clone(),
+            LvalueRef::bind((what).clone()),
+        );
+        field!(field!(field!(field!(this, __base), __base), __base), __vptr)
+            .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
+        {
+            temporary!(__tmp_62: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_63: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_61: Value<std_shared_ptr_std_filesystem_filesystem_error___state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_12_1(
+                field_ptr!(this, state_),
+                RvalueRef::bind(temporary!(__tmp_61, {
+                    temporary!(
+                        __tmp_62,
+                        std_filesystem_path::constructor_1(__tmp_62.as_pointer())
+                    );
+                    temporary!(
+                        __tmp_63 = Rc::new(RefCell::new({
+                            let mut __tmp2 = {
+                                let mut __s = {
+                                    let mut __tmp2 = {
+                                        let mut __tmp2 = {
+                                            let mut __bytes = (Ptr::<i8>::from_string_literal(
+                                                b"filesystem error: ",
+                                            ))
+                                            .to_c_bytes();
+                                            __bytes.push(0);
+                                            __bytes
+                                        };
+                                        __tmp2.pop();
+                                        ({
+                                            std_runtime_error::what(LvalueRef::bind(field_ptr!(
+                                                field_ptr!(this, __base),
+                                                __base
+                                            )))
+                                        })
+                                        .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                        __tmp2.push(0);
+                                        __tmp2
+                                    };
+                                    __tmp2.pop();
+                                    (Ptr::<i8>::from_string_literal(b" ["))
+                                        .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                    __tmp2.push(0);
+                                    __tmp2
+                                };
+                                __s.append_chars(
+                                    (*({
+                                        std_filesystem_path::native(LvalueRef::bind((p1).clone()))
+                                    })
+                                    .const_cast()
+                                    .upgrade()
+                                    .deref())
+                                    .chars(),
+                                );
+                                __s
+                            };
+                            __tmp2.pop();
+                            (Ptr::<i8>::from_string_literal(b"]"))
+                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                            __tmp2.push(0);
+                            __tmp2
+                        }))
+                    );
+                    make_shared_45(
+                        __tmp_61.as_pointer(),
+                        LvalueRef::bind((p1).clone()),
+                        RvalueRef::bind(__tmp_62.as_pointer()),
+                        RvalueRef::bind(__tmp_63.as_pointer()),
+                    )
+                })),
+            )
+        };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        what: LvalueRef<Const<Vec<i8>>>,
+        p1: LvalueRef<Const<std_filesystem_path>>,
+        p2: LvalueRef<Const<std_filesystem_path>>,
+        mut ec: std_error_code,
+    ) {
+        let what = what.const_cast();
+        let p1 = p1.const_cast();
+        let p2 = p2.const_cast();
+        std_system_error::constructor_2(
+            field_ptr!(this, __base),
+            (ec).clone(),
+            LvalueRef::bind((what).clone()),
+        );
+        field!(field!(field!(field!(this, __base), __base), __base), __vptr)
+            .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
+        {
+            temporary!(__tmp_65: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_64: Value<std_shared_ptr_std_filesystem_filesystem_error___state_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_12_1(
+                field_ptr!(this, state_),
+                RvalueRef::bind(temporary!(__tmp_64, {
+                    temporary!(
+                        __tmp_65 = Rc::new(RefCell::new({
+                            let mut __tmp2 = {
+                                let mut __s = {
+                                    let mut __tmp2 = {
+                                        let mut __s = {
+                                            let mut __tmp2 = {
+                                                let mut __tmp2 = {
+                                                    let mut __bytes =
+                                                        (Ptr::<i8>::from_string_literal(
+                                                            b"filesystem error: ",
+                                                        ))
+                                                        .to_c_bytes();
+                                                    __bytes.push(0);
+                                                    __bytes
+                                                };
+                                                __tmp2.pop();
+                                                ({
+                                                    std_runtime_error::what(LvalueRef::bind(
+                                                        field_ptr!(
+                                                            field_ptr!(this, __base),
+                                                            __base
+                                                        ),
+                                                    ))
+                                                })
+                                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                                __tmp2.push(0);
+                                                __tmp2
+                                            };
+                                            __tmp2.pop();
+                                            (Ptr::<i8>::from_string_literal(b" ["))
+                                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                            __tmp2.push(0);
+                                            __tmp2
+                                        };
+                                        __s.append_chars(
+                                            (*({
+                                                std_filesystem_path::native(LvalueRef::bind(
+                                                    (p1).clone(),
+                                                ))
+                                            })
+                                            .const_cast()
+                                            .upgrade()
+                                            .deref())
+                                            .chars(),
+                                        );
+                                        __s
+                                    };
+                                    __tmp2.pop();
+                                    (Ptr::<i8>::from_string_literal(b"] ["))
+                                        .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                                    __tmp2.push(0);
+                                    __tmp2
+                                };
+                                __s.append_chars(
+                                    (*({
+                                        std_filesystem_path::native(LvalueRef::bind((p2).clone()))
+                                    })
+                                    .const_cast()
+                                    .upgrade()
+                                    .deref())
+                                    .chars(),
+                                );
+                                __s
+                            };
+                            __tmp2.pop();
+                            (Ptr::<i8>::from_string_literal(b"]"))
+                                .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                            __tmp2.push(0);
+                            __tmp2
+                        }))
+                    );
+                    make_shared_46(
+                        __tmp_64.as_pointer(),
+                        LvalueRef::bind((p1).clone()),
+                        LvalueRef::bind((p2).clone()),
+                        RvalueRef::bind(__tmp_65.as_pointer()),
+                    )
+                })),
+            )
+        };
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_filesystem_filesystem_error>>) {
+        let _a0 = _a0.const_cast();
+        std_system_error::constructor_8(
+            field_ptr!(this, __base),
+            LvalueRef::bind(field_ptr!(_a0, __base)),
+        );
+        field!(field!(field!(field!(this, __base), __base), __base), __vptr)
+            .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
+        std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_9(
+            field_ptr!(this, state_),
+            LvalueRef::bind(field_ptr!(_a0, state_)),
+        );
+    }
+    pub fn path1(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_filesystem_path>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(field_ptr!(
+            {
+                std_shared_ptr_const_std_filesystem_filesystem_error___state_::operator_arrow(
+                    LvalueRef::bind(field_ptr!(this, state_)),
+                )
+            },
+            path1
+        ));
+    }
+    pub fn path2(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_filesystem_path>> {
+        let this = this.const_cast();
+        return LvalueRef::bind(field_ptr!(
+            {
+                std_shared_ptr_const_std_filesystem_filesystem_error___state_::operator_arrow(
+                    LvalueRef::bind(field_ptr!(this, state_)),
+                )
+            },
+            path2
+        ));
+    }
+    pub fn what(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
+        let this = this.const_cast();
+        return field_ref!(
+            {
+                std_shared_ptr_const_std_filesystem_filesystem_error___state_::operator_arrow(
+                    LvalueRef::bind(field_ptr!(this, state_)),
+                )
+            },
+            what
+        )
+        .decay();
+    }
+}
+impl std_filesystem_path {
+    fn __cpp2rust_decode(
+        __return: Ptr<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
+        s: LvalueRef<Const<Vec<i8>>>,
+    ) {
+        let s = s.const_cast();
+        let result: Ptr<
+            std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__,
+        > = __return.clone();
+        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_1(
+            __return.clone(),
+        );
+        let _returned_result = ::libcc2rs::ReturnGuard::new({
+            let __object = __return.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.offset(0)));
+            }
+        });
+        let mut i: usize = 0_usize;
+        'loop_: while { i } < { (*s.upgrade().deref()).len() - 1 } {
+            let mut first: u32 = ((index!(s, i).read()) as u8) as u32;
+            let mut length: usize = if first < 128_u32 {
+                1
+            } else {
+                if first < 194_u32 {
+                    0
+                } else {
+                    if first < 224_u32 {
+                        2
+                    } else {
+                        if first < 240_u32 {
+                            3
+                        } else {
+                            if first < 245_u32 { 4 } else { 0 }
+                        }
+                    }
+                }
+            } as usize;
+            let mut c: u32 = if length == 1_usize {
+                first
+            } else {
+                first & (255_u32 >> ((length).wrapping_add(1_usize)))
+            };
+            let mut valid: bool = (length != 0_usize)
+                && ({ (i).wrapping_add(length) } <= { (*s.upgrade().deref()).len() - 1 });
+            {
+                let mut j: usize = 1_usize;
+                'loop_: while (valid) && (j < length) {
+                    'for_body: {
+                        let mut next: u32 = ((index!(s, (i).wrapping_add(j)).read()) as u8) as u32;
+                        valid = (next & 192_u32) == 128_u32;
+                        c = (c << 6) | (next & 63_u32);
+                    }
+                    j.prefix_inc();
+                }
+            }
+            if (!(valid))
+                || ((length == 3_usize)
+                    && ((c < 2048_u32) || ((c >= 55296_u32) && (c < 57344_u32))))
+                || ((length == 4_usize) && ((c < 65536_u32) || (c > 1114111_u32)))
+            {
+                {
+                    temporary!(__tmp_66: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    ::libcc2rs::throw(
+                        {
+                            let __p = Ptr::alloc(
+                                <std_filesystem_filesystem_error as ZeroInitialization>::zero_init(
+                                ),
+                            );
+                            std_filesystem_filesystem_error::constructor_1(
+                                __p.clone(),
+                                LvalueRef::bind(temporary!(
+                                    __tmp_66 = Rc::new(RefCell::new({
+                                        let mut __bytes = (Ptr::<i8>::from_string_literal(
+                                            b"Cannot convert character sequence",
+                                        ))
+                                        .to_c_bytes();
+                                        __bytes.push(0);
+                                        __bytes
+                                    }))
+                                )),
+                                { make_error_code_40(std_errc_illegal_byte_sequence) },
+                            );
+                            __p
+                        },
+                        "filesystem_error",
+                        [
+                            ("NSt10filesystem16filesystem_errorE", |__p| Box::new(__p)),
+                            ("St12system_error", |__p| {
+                                Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                            }),
+                            ("St13runtime_error", |__p| {
+                                Box::new((__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(__p, __base), __base)
+                                }))
+                            }),
+                            ("St9exception", |__p| {
+                                Box::new((__p).map_non_null(|__p| {
+                                    field_ptr!(field_ptr!(field_ptr!(__p, __base), __base), __base)
+                                }))
+                            }),
+                        ],
+                    )
+                };
+            }
+            ({
+                std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::push_back ( LvalueRef::bind((result ).clone()) ,   c as i32   , )
+            });
+            i = { (i).wrapping_add(length) };
+        }
+        _returned_result.release();
+        return;
+    }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4756,7 +7173,7 @@ impl std___cpp2rust_tree_node_std_filesystem_path_ {
         );
     }
 }
-pub fn __cpp2rust_tree_next_52(
+pub fn __cpp2rust_tree_next_61(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if !((field!(link, right).cloned()).is_null()) {
@@ -4777,7 +7194,7 @@ pub fn __cpp2rust_tree_next_52(
         (link).clone()
     };
 }
-pub fn __cpp2rust_tree_previous_53(
+pub fn __cpp2rust_tree_previous_62(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if (field!(link, red).read())
@@ -4800,7 +7217,7 @@ pub fn __cpp2rust_tree_previous_53(
     }
     return parent;
 }
-pub fn __cpp2rust_tree_replace_54(
+pub fn __cpp2rust_tree_replace_63(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut from: Ptr<std___cpp2rust_tree_link>,
     mut to: Ptr<std___cpp2rust_tree_link>,
@@ -4817,7 +7234,7 @@ pub fn __cpp2rust_tree_replace_54(
         field!(to, parent).write((parent).clone());
     }
 }
-pub fn __cpp2rust_tree_rotate_left_55(
+pub fn __cpp2rust_tree_rotate_left_64(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -4826,11 +7243,11 @@ pub fn __cpp2rust_tree_rotate_left_55(
     if !((field!(up, left).cloned()).is_null()) {
         field!(field!(up, left).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_54((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_63((header).clone(), (link).clone(), (up).clone()) });
     field!(up, left).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_rotate_right_56(
+pub fn __cpp2rust_tree_rotate_right_65(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -4839,11 +7256,11 @@ pub fn __cpp2rust_tree_rotate_right_56(
     if !((field!(up, right).cloned()).is_null()) {
         field!(field!(up, right).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_54((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_63((header).clone(), (link).clone(), (up).clone()) });
     field!(up, right).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_insert_57(
+pub fn __cpp2rust_tree_insert_66(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut parent: Ptr<std___cpp2rust_tree_link>,
     mut left: bool,
@@ -4889,7 +7306,7 @@ pub fn __cpp2rust_tree_insert_57(
         if parent_left {
             if { (link).clone() } == { field!(parent, right).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_left_55((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_left_64((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -4897,12 +7314,12 @@ pub fn __cpp2rust_tree_insert_57(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_right_56((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_right_65((header).clone(), (grandparent).clone())
             };
         } else {
             if { (link).clone() } == { field!(parent, left).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_right_56((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_right_65((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -4910,7 +7327,7 @@ pub fn __cpp2rust_tree_insert_57(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_left_55((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_left_64((header).clone(), (grandparent).clone())
             };
         }
     }
@@ -4949,7 +7366,7 @@ impl std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
         this: LvalueRef<Self>,
     ) -> LvalueRef<std___cpp2rust_tree_iterator_std_filesystem_path__true_> {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_next_52(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_61(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -4960,7 +7377,7 @@ impl std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
         let this = this.as_pointer();
         let mut old: std___cpp2rust_tree_iterator_std_filesystem_path__true_ =
             (*this.upgrade().deref()).clone();
-        let __rhs = { __cpp2rust_tree_next_52(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_61(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -4981,7 +7398,7 @@ impl Default for std___cpp2rust_tree_iterator_std_filesystem_path__true_ {
         }
     }
 }
-pub fn operator_ne_58(
+pub fn operator_ne_67(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_filesystem_path__true_>>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_filesystem_path__true_>>,
 ) -> bool {
@@ -5032,7 +7449,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_45: Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_45 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_58 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_45.as_pointer() ) , ) }   } { 'for_body: {   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_hint ( LvalueRef::bind(this.clone()) ,   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ,   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__new_77_class_std_filesystem_path ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_filesystem_path__true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).const_cast() ) , ) }   , ) }   ;
+'loop_: while { temporary!(__tmp_67: Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_67 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_67 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_67.as_pointer() ) , ) }   } { 'for_body: {   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_hint ( LvalueRef::bind(this.clone()) ,   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ,   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__new_77_class_std_filesystem_path ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_filesystem_path__true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).const_cast() ) , ) }   , ) }   ;
 } std___cpp2rust_tree_iterator_std_filesystem_path__true_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
 } fn __key ( mut link : Ptr< std___cpp2rust_tree_link > , ) -> LvalueRef<Const<std_filesystem_path >> { return LvalueRef ::bind ( (  { std___cpp2rust_key_of_set_std_filesystem_path_::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_filesystem_path_>(offset_of_field!(std___cpp2rust_tree_node_std_filesystem_path_, __base))) , value) ) , ) }   ).const_cast() ) ;
@@ -5052,12 +7469,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return parent ;
-} previous =   { __cpp2rust_tree_previous_53 ( (parent ).clone() , ) }   ;
+} previous =   { __cpp2rust_tree_previous_62 ( (parent ).clone() , ) }   ;
 } return if   { std_less_std_filesystem_path_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_filesystem_path_ > , ) -> std___cpp2rust_tree_iterator_std_filesystem_path__true_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_std_filesystem_path_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_set_std_filesystem_path_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-  { __cpp2rust_tree_insert_57 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
+  { __cpp2rust_tree_insert_66 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_filesystem_path__true_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -5074,7 +7491,7 @@ return ;
 } __return .write ( (Rc::new(RefCell::new(   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__attach ( LvalueRef::bind(this.clone()) , (parent ).clone() , (node ).clone() , ) }    )), Rc::new(RefCell::new( true  ))) ) ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } fn __insert_hint ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_filesystem_path__true_ , mut node : Ptr< std___cpp2rust_tree_node_std_filesystem_path_ > , ) -> std___cpp2rust_tree_iterator_std_filesystem_path__true_ { let this = this.as_pointer(); { return { temporary!(__tmp_46: Value<(Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( *( *temporary!(__tmp_46,   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_node ( LvalueRef::bind(this.clone()) , __tmp_46.as_pointer() , node , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone() } ;
+} panic!("ub: non-void function does not return a value") } fn __insert_hint ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_filesystem_path__true_ , mut node : Ptr< std___cpp2rust_tree_node_std_filesystem_path_ > , ) -> std___cpp2rust_tree_iterator_std_filesystem_path__true_ { let this = this.as_pointer(); { return { temporary!(__tmp_68: Value<(Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( *( *temporary!(__tmp_68,   { std___cpp2rust_tree_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_less_std_filesystem_path___std_allocator_std_filesystem_path___true_::__insert_node ( LvalueRef::bind(this.clone()) , __tmp_68.as_pointer() , node , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone() } ;
 } panic!("ub: non-void function does not return a value") } fn __reset ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); field!(field!(this , header_).cloned() , parent) .write( Ptr::<std___cpp2rust_tree_link>::null() ) ;
 field!(field!(this , header_).cloned() , left) .write( field!(this , header_).cloned() ) ;
 field!(field!(this , header_).cloned() , right) .write( field!(this , header_).cloned() ) ;
@@ -5190,12 +7607,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        temporary!(__tmp_48: Value<Box<[ Ptr< i8 > ]> > = Rc::new(RefCell::new((0..32).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_47: Value<CxxInitializerList<Ptr< i8 >> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_70: Value<Box<[ Ptr< i8 > ]> > = Rc::new(RefCell::new((0..32).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_69: Value<CxxInitializerList<Ptr< i8 >> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<CxxInitializerList<Ptr<i8>>> = temporary!(
-            __tmp_47 = Rc::new(RefCell::new(CxxInitializerList::new(
+            __tmp_69 = Rc::new(RefCell::new(CxxInitializerList::new(
                 temporary!(
-                    __tmp_48 = Rc::new(RefCell::new(Box::<[_]>::from([
+                    __tmp_70 = Rc::new(RefCell::new(Box::<[_]>::from([
                         Ptr::<i8>::from_string_literal(b""),
                         Ptr::<i8>::from_string_literal(b"/"),
                         Ptr::<i8>::from_string_literal(b"a"),
@@ -5251,16 +7668,16 @@ fn main_0() -> i32 {
                 )
             );
             {
-                temporary!(__tmp_64: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_65: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_66: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_67: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_68: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_69: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_70: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_86: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_87: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_88: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_89: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_90: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_91: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_92: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 match (match (match (match (match (match (match (match (match ((  { let _os: Ptr<Stream>  = match ((  { let _os: Ptr<Stream>  = match ((  { let _os: Ptr<Stream>  = match ((  { let _os: Ptr<Stream>  = match ((  { let _os: Ptr<Stream>  = match ((  { let _os: Ptr<Stream>  = match ((  { let _os: Ptr<Stream>  = { { {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(   '[' as i8    ));} ;
- {let __bytes = (s ).to_c_u8_bytes(); libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));} } ;
- {let __bytes = (Ptr::<i8 >::from_string_literal(b"] root=" ) ).to_c_u8_bytes(); libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));libcc2rs::cout() } } ; temporary!(__tmp_64,   { std_filesystem_path::root_path ( LvalueRef::bind(p .as_pointer() ) , __tmp_64.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_64.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_63,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" rel=" ) ).to_c_u8_bytes(); __tmp_63.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));(__tmp_63 ).clone()} } } ; temporary!(__tmp_65,   { std_filesystem_path::relative_path ( LvalueRef::bind(p .as_pointer() ) , __tmp_65.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_65.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_62,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" parent=" ) ).to_c_u8_bytes(); __tmp_62.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));(__tmp_62 ).clone()} } } ; temporary!(__tmp_66,   { std_filesystem_path::parent_path ( LvalueRef::bind(p .as_pointer() ) , __tmp_66.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_66.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_61,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" name=" ) ).to_c_u8_bytes(); __tmp_61.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));(__tmp_61 ).clone()} } } ; temporary!(__tmp_67,   { std_filesystem_path::filename ( LvalueRef::bind(p .as_pointer() ) , __tmp_67.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_67.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_60,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" stem=" ) ).to_c_u8_bytes(); __tmp_60.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));(__tmp_60 ).clone()} } } ; temporary!(__tmp_68,   { std_filesystem_path::stem ( LvalueRef::bind(p .as_pointer() ) , __tmp_68.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_68.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_59,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" ext=" ) ).to_c_u8_bytes(); __tmp_59.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));(__tmp_59 ).clone()} } } ; temporary!(__tmp_69,   { std_filesystem_path::extension ( LvalueRef::bind(p .as_pointer() ) , __tmp_69.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_69.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_58,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" norm=" ) ).to_c_u8_bytes(); __tmp_58.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));(__tmp_58 ).clone()} } } ; temporary!(__tmp_70,   { std_filesystem_path::lexically_normal ( LvalueRef::bind(p .as_pointer() ) , __tmp_70.as_pointer() , ) }   ); operator_shl_44 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_70.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_57,) => { {__tmp_57.with_mut(|__v: &mut Stream| __v.put(   ' ' as i8    ));(__tmp_57 ).clone()} } } , {   { std_filesystem_path::is_absolute ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_56, mut __tmp_71,) => { {__tmp_56.with_mut(|__v: &mut Stream| __v.put( __tmp_71  ));(__tmp_56 ).clone()} } } , {   { std_filesystem_path::has_root_directory ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_55, mut __tmp_72,) => { {__tmp_55.with_mut(|__v: &mut Stream| __v.put( __tmp_72  ));(__tmp_55 ).clone()} } } , {   { std_filesystem_path::has_relative_path ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_54, mut __tmp_73,) => { {__tmp_54.with_mut(|__v: &mut Stream| __v.put( __tmp_73  ));(__tmp_54 ).clone()} } } , {   { std_filesystem_path::has_parent_path ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_53, mut __tmp_74,) => { {__tmp_53.with_mut(|__v: &mut Stream| __v.put( __tmp_74  ));(__tmp_53 ).clone()} } } , {   { std_filesystem_path::has_filename ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_52, mut __tmp_75,) => { {__tmp_52.with_mut(|__v: &mut Stream| __v.put( __tmp_75  ));(__tmp_52 ).clone()} } } , {   { std_filesystem_path::has_stem ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_51, mut __tmp_76,) => { {__tmp_51.with_mut(|__v: &mut Stream| __v.put( __tmp_76  ));(__tmp_51 ).clone()} } } , {   { std_filesystem_path::has_extension ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_50, mut __tmp_77,) => { {__tmp_50.with_mut(|__v: &mut Stream| __v.put( __tmp_77  ));(__tmp_50 ).clone()} } } ,) { (__tmp_49,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b" {" ) ).to_c_u8_bytes(); __tmp_49.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));} } }
+ {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(s )));} } ;
+ {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"] root=" ) )));libcc2rs::cout() } } ; temporary!(__tmp_86,   { std_filesystem_path::root_path ( LvalueRef::bind(p .as_pointer() ) , __tmp_86.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_86.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_85,) => { {__tmp_85.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" rel=" ) )));(__tmp_85 ).clone()} } } ; temporary!(__tmp_87,   { std_filesystem_path::relative_path ( LvalueRef::bind(p .as_pointer() ) , __tmp_87.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_87.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_84,) => { {__tmp_84.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" parent=" ) )));(__tmp_84 ).clone()} } } ; temporary!(__tmp_88,   { std_filesystem_path::parent_path ( LvalueRef::bind(p .as_pointer() ) , __tmp_88.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_88.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_83,) => { {__tmp_83.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" name=" ) )));(__tmp_83 ).clone()} } } ; temporary!(__tmp_89,   { std_filesystem_path::filename ( LvalueRef::bind(p .as_pointer() ) , __tmp_89.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_89.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_82,) => { {__tmp_82.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" stem=" ) )));(__tmp_82 ).clone()} } } ; temporary!(__tmp_90,   { std_filesystem_path::stem ( LvalueRef::bind(p .as_pointer() ) , __tmp_90.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_90.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_81,) => { {__tmp_81.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" ext=" ) )));(__tmp_81 ).clone()} } } ; temporary!(__tmp_91,   { std_filesystem_path::extension ( LvalueRef::bind(p .as_pointer() ) , __tmp_91.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_91.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_80,) => { {__tmp_80.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" norm=" ) )));(__tmp_80 ).clone()} } } ; temporary!(__tmp_92,   { std_filesystem_path::lexically_normal ( LvalueRef::bind(p .as_pointer() ) , __tmp_92.as_pointer() , ) }   ); operator_shl_53 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( __tmp_92.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_79,) => { {__tmp_79.with_mut(|__v: &mut Stream| __v.put(   ' ' as i8    ));(__tmp_79 ).clone()} } } , {   { std_filesystem_path::is_absolute ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_78, mut __tmp_93,) => { {__tmp_78.with_mut(|__v: &mut Stream| __v.put( __tmp_93  ));(__tmp_78 ).clone()} } } , {   { std_filesystem_path::has_root_directory ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_77, mut __tmp_94,) => { {__tmp_77.with_mut(|__v: &mut Stream| __v.put( __tmp_94  ));(__tmp_77 ).clone()} } } , {   { std_filesystem_path::has_relative_path ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_76, mut __tmp_95,) => { {__tmp_76.with_mut(|__v: &mut Stream| __v.put( __tmp_95  ));(__tmp_76 ).clone()} } } , {   { std_filesystem_path::has_parent_path ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_75, mut __tmp_96,) => { {__tmp_75.with_mut(|__v: &mut Stream| __v.put( __tmp_96  ));(__tmp_75 ).clone()} } } , {   { std_filesystem_path::has_filename ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_74, mut __tmp_97,) => { {__tmp_74.with_mut(|__v: &mut Stream| __v.put( __tmp_97  ));(__tmp_74 ).clone()} } } , {   { std_filesystem_path::has_stem ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_73, mut __tmp_98,) => { {__tmp_73.with_mut(|__v: &mut Stream| __v.put( __tmp_98  ));(__tmp_73 ).clone()} } } , {   { std_filesystem_path::has_extension ( LvalueRef::bind(p .as_pointer() ) , ) }    },) { (__tmp_72, mut __tmp_99,) => { {__tmp_72.with_mut(|__v: &mut Stream| __v.put( __tmp_99  ));(__tmp_72 ).clone()} } } ,) { (__tmp_71,) => { {__tmp_71.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b" {" ) )));} } }
             };
             {
                 object!(__begin2, std_filesystem_path_iterator, |__begin2| ({
@@ -5270,7 +7687,7 @@ fn main_0() -> i32 {
                     std_filesystem_path::end(LvalueRef::bind(p.as_pointer()), __end2.clone())
                 }));
                 'loop_: while {
-                    operator_ne_50(
+                    operator_ne_59(
                         LvalueRef::bind(__begin2.as_pointer()),
                         LvalueRef::bind(__end2.as_pointer()),
                     )
@@ -5284,7 +7701,7 @@ fn main_0() -> i32 {
                         .const_cast();
                         {
                             {
-                                let mut __tmp_78 = {
+                                let mut __tmp_100 = {
                                     {
                                         let __v: Value<Vec<i8>> =
                                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -5298,7 +7715,7 @@ fn main_0() -> i32 {
                                     }
                                 };
                                 libcc2rs::cout().with_mut(|__v: &mut Stream| {
-                                    __v.put_str(&string_bytes(&__tmp_78))
+                                    __v.put_str(&string_bytes(&__tmp_100))
                                 });
                             };
                             {
@@ -5312,24 +7729,25 @@ fn main_0() -> i32 {
                 }
             }
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"}")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"}")))
+                });
             };
             object!(it, std_filesystem_path_iterator, |it| ({
                 std_filesystem_path::end(LvalueRef::bind(p.as_pointer()), it.clone())
             }));
             'loop_: while {
-                temporary!(__tmp_79: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_101: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
-                    temporary!(__tmp_79, {
+                    temporary!(__tmp_101, {
                         std_filesystem_path::begin(
                             LvalueRef::bind(p.as_pointer()),
-                            __tmp_79.as_pointer(),
+                            __tmp_101.as_pointer(),
                         )
                     });
-                    operator_ne_50(
+                    operator_ne_59(
                         LvalueRef::bind(it.as_pointer()),
-                        LvalueRef::bind(__tmp_79.as_pointer()),
+                        LvalueRef::bind(__tmp_101.as_pointer()),
                     )
                 }
             } {
@@ -5404,9 +7822,9 @@ fn main_0() -> i32 {
                         )
                     );
                     {
-                        temporary!(__tmp_84: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        temporary!(__tmp_88: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        temporary!(__tmp_89: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_106: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_110: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_111: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         match (({
                             let _os: Ptr<Stream> = ({
                                 let _os: Ptr<Stream> = match (
@@ -5414,32 +7832,33 @@ fn main_0() -> i32 {
                                         match (
                                             ({
                                                 temporary!(
-                                                    __tmp_84,
-                                                    operator_div_39(
-                                                        __tmp_84.as_pointer(),
+                                                    __tmp_106,
+                                                    operator_div_48(
+                                                        __tmp_106.as_pointer(),
                                                         LvalueRef::bind(x.as_pointer()),
                                                         LvalueRef::bind(y.as_pointer()),
                                                     )
                                                 );
-                                                operator_shl_44(
+                                                operator_shl_53(
                                                     LvalueRef::bind(libcc2rs::cout()),
-                                                    LvalueRef::bind(__tmp_84.as_pointer()),
+                                                    LvalueRef::bind(__tmp_106.as_pointer()),
                                                 )
                                             })
                                             .as_pointer(),
                                             {
                                                 ({
-                                                    std_filesystem_path::compare_56(
+                                                    std_filesystem_path::compare_58(
                                                         LvalueRef::bind(x.as_pointer()),
                                                         LvalueRef::bind(y.as_pointer()),
                                                     )
                                                 }) < 0
                                             },
                                         ) {
-                                            (__tmp_83, mut __tmp_85) => {
-                                                __tmp_83
-                                                    .with_mut(|__v: &mut Stream| __v.put(__tmp_85));
-                                                (__tmp_83).clone()
+                                            (__tmp_105, mut __tmp_107) => {
+                                                __tmp_105.with_mut(|__v: &mut Stream| {
+                                                    __v.put(__tmp_107)
+                                                });
+                                                (__tmp_105).clone()
                                             }
                                         },
                                         {
@@ -5451,9 +7870,10 @@ fn main_0() -> i32 {
                                             }
                                         },
                                     ) {
-                                        (__tmp_82, mut __tmp_86) => {
-                                            __tmp_82.with_mut(|__v: &mut Stream| __v.put(__tmp_86));
-                                            (__tmp_82).clone()
+                                        (__tmp_104, mut __tmp_108) => {
+                                            __tmp_104
+                                                .with_mut(|__v: &mut Stream| __v.put(__tmp_108));
+                                            (__tmp_104).clone()
                                         }
                                     },
                                     {
@@ -5465,40 +7885,40 @@ fn main_0() -> i32 {
                                         }
                                     },
                                 ) {
-                                    (__tmp_81, mut __tmp_87) => {
-                                        __tmp_81.with_mut(|__v: &mut Stream| __v.put(__tmp_87));
-                                        (__tmp_81).clone()
+                                    (__tmp_103, mut __tmp_109) => {
+                                        __tmp_103.with_mut(|__v: &mut Stream| __v.put(__tmp_109));
+                                        (__tmp_103).clone()
                                     }
                                 };
-                                temporary!(__tmp_88, {
+                                temporary!(__tmp_110, {
                                     std_filesystem_path::lexically_relative(
                                         LvalueRef::bind(x.as_pointer()),
-                                        __tmp_88.as_pointer(),
+                                        __tmp_110.as_pointer(),
                                         LvalueRef::bind(y.as_pointer()),
                                     )
                                 });
-                                operator_shl_44(
+                                operator_shl_53(
                                     LvalueRef::bind(_os),
-                                    LvalueRef::bind(__tmp_88.as_pointer()),
+                                    LvalueRef::bind(__tmp_110.as_pointer()),
                                 )
                             })
                             .as_pointer();
-                            temporary!(__tmp_89, {
+                            temporary!(__tmp_111, {
                                 std_filesystem_path::lexically_proximate(
                                     LvalueRef::bind(x.as_pointer()),
-                                    __tmp_89.as_pointer(),
+                                    __tmp_111.as_pointer(),
                                     LvalueRef::bind(y.as_pointer()),
                                 )
                             });
-                            operator_shl_44(
+                            operator_shl_53(
                                 LvalueRef::bind(_os),
-                                LvalueRef::bind(__tmp_89.as_pointer()),
+                                LvalueRef::bind(__tmp_111.as_pointer()),
                             )
                         })
                         .as_pointer(),)
                         {
-                            (__tmp_80,) => {
-                                __tmp_80.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
+                            (__tmp_102,) => {
+                                __tmp_102.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                             }
                         }
                     };
@@ -5517,46 +7937,46 @@ fn main_0() -> i32 {
         )
     );
     {
-        temporary!(__tmp_91: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_92: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_93: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_94: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_95: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ((  { operator_shl_44 ( LvalueRef ::bind ( (  { operator_shl_44 ( LvalueRef ::bind ( (  { operator_shl_44 ( LvalueRef ::bind ( (  { operator_shl_44 ( LvalueRef ::bind ( (  { operator_shl_44 ( LvalueRef ::bind ( (  { operator_shl_44 ( LvalueRef ::bind ( libcc2rs::cout() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_91, std_filesystem_path::constructor_7(__tmp_91.as_pointer(), Ptr::<i8 >::from_string_literal(b".xz" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_extension ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_91.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_92, std_filesystem_path::constructor_7(__tmp_92.as_pointer(), Ptr::<i8 >::from_string_literal(b"zip" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_extension ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_92.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { temporary!(__tmp_93, std_filesystem_path::constructor_1(__tmp_93.as_pointer()) ); std_filesystem_path::replace_extension ( LvalueRef::bind(p .as_pointer() ) , LvalueRef ::bind ( __tmp_93.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_94, std_filesystem_path::constructor_7(__tmp_94.as_pointer(), Ptr::<i8 >::from_string_literal(b"bar" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_filename ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_94.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { std_filesystem_path::remove_filename ( LvalueRef::bind(p .as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_95, std_filesystem_path::constructor_7(__tmp_95.as_pointer(), Ptr::<i8 >::from_string_literal(b"z" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_filename ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_95.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_90,) => { {__tmp_90.with_mut(|__v: &mut Stream| __v.put(   '\n' as i8    ));} } }
+        temporary!(__tmp_113: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_114: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_115: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_116: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_117: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match ((  { operator_shl_53 ( LvalueRef ::bind ( (  { operator_shl_53 ( LvalueRef ::bind ( (  { operator_shl_53 ( LvalueRef ::bind ( (  { operator_shl_53 ( LvalueRef ::bind ( (  { operator_shl_53 ( LvalueRef ::bind ( (  { operator_shl_53 ( LvalueRef ::bind ( libcc2rs::cout() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_113, std_filesystem_path::constructor_7(__tmp_113.as_pointer(), Ptr::<i8 >::from_string_literal(b".xz" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_extension ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_113.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_114, std_filesystem_path::constructor_7(__tmp_114.as_pointer(), Ptr::<i8 >::from_string_literal(b"zip" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_extension ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_114.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { temporary!(__tmp_115, std_filesystem_path::constructor_1(__tmp_115.as_pointer()) ); std_filesystem_path::replace_extension ( LvalueRef::bind(p .as_pointer() ) , LvalueRef ::bind ( __tmp_115.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_116, std_filesystem_path::constructor_7(__tmp_116.as_pointer(), Ptr::<i8 >::from_string_literal(b"bar" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_filename ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_116.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { std_filesystem_path::remove_filename ( LvalueRef::bind(p .as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { let __object = p .as_pointer() ; temporary!(__tmp_117, std_filesystem_path::constructor_7(__tmp_117.as_pointer(), Ptr::<i8 >::from_string_literal(b"z" ) , std_filesystem_path_format_auto_format ) ); std_filesystem_path::replace_filename ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_117.as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_112,) => { {__tmp_112.with_mut(|__v: &mut Stream| __v.put(   '\n' as i8    ));} } }
     };
     {
-        temporary!(__tmp_96: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_97: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_118: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_119: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_filesystem_path::operator_add_assign_34(
             LvalueRef::bind(
                 ({
                     let __object = ({
                         let __object = p.as_pointer();
                         temporary!(
-                            __tmp_96,
+                            __tmp_118,
                             std_filesystem_path::constructor_7(
-                                __tmp_96.as_pointer(),
+                                __tmp_118.as_pointer(),
                                 Ptr::<i8>::from_string_literal(b"x"),
                                 std_filesystem_path_format_auto_format
                             )
                         );
                         std_filesystem_path::append(
                             LvalueRef::bind(__object),
-                            LvalueRef::bind(__tmp_96.as_pointer()),
+                            LvalueRef::bind(__tmp_118.as_pointer()),
                         )
                     })
                     .as_pointer();
                     temporary!(
-                        __tmp_97,
+                        __tmp_119,
                         std_filesystem_path::constructor_7(
-                            __tmp_97.as_pointer(),
+                            __tmp_119.as_pointer(),
                             Ptr::<i8>::from_string_literal(b".c"),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     std_filesystem_path::concat(
                         LvalueRef::bind(__object),
-                        LvalueRef::bind(__tmp_97.as_pointer()),
+                        LvalueRef::bind(__tmp_119.as_pointer()),
                     )
                 })
                 .as_pointer(),
@@ -5565,15 +7985,15 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_99: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_98: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_121: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_120: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_98,
+                __tmp_120,
                 std_filesystem_path::constructor_4(
-                    __tmp_98.as_pointer(),
+                    __tmp_120.as_pointer(),
                     RvalueRef::bind(temporary!(
-                        __tmp_99 = Rc::new(RefCell::new({
+                        __tmp_121 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"y")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
@@ -5584,7 +8004,7 @@ fn main_0() -> i32 {
             );
             std_filesystem_path::operator_div_assign(
                 LvalueRef::bind(p.as_pointer()),
-                LvalueRef::bind(__tmp_98.as_pointer()),
+                LvalueRef::bind(__tmp_120.as_pointer()),
             )
         }
     };
@@ -5598,21 +8018,21 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     });
     {
-        temporary!(__tmp_103: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_125: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             match (
                 ({
-                    operator_shl_44(
+                    operator_shl_53(
                         LvalueRef::bind(libcc2rs::cout()),
                         LvalueRef::bind(p.as_pointer()),
                     )
                 })
                 .as_pointer(),
                 {
-                    ((*temporary!(__tmp_103, {
+                    ((*temporary!(__tmp_125, {
                         std_filesystem_path::string(
                             LvalueRef::bind(p.as_pointer()),
-                            __tmp_103.as_pointer(),
+                            __tmp_125.as_pointer(),
                         )
                     })
                     .upgrade()
@@ -5621,61 +8041,61 @@ fn main_0() -> i32 {
                         - 1) as u64
                 },
             ) {
-                (__tmp_101, mut __tmp_102) => {
-                    __tmp_101.with_mut(|__v: &mut Stream| __v.put(__tmp_102));
-                    (__tmp_101).clone()
+                (__tmp_123, mut __tmp_124) => {
+                    __tmp_123.with_mut(|__v: &mut Stream| __v.put(__tmp_124));
+                    (__tmp_123).clone()
                 }
             },
         ) {
-            (__tmp_100,) => {
-                __tmp_100.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
+            (__tmp_122,) => {
+                __tmp_122.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
     {
-        temporary!(__tmp_105: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_106: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_127: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_128: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (({
             let _os: Ptr<Stream> = ({
                 temporary!(
-                    __tmp_105,
+                    __tmp_127,
                     std_filesystem_path::constructor_7(
-                        __tmp_105.as_pointer(),
+                        __tmp_127.as_pointer(),
                         Ptr::<i8>::from_string_literal(b"a\"b\\c"),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                operator_shl_44(
+                operator_shl_53(
                     LvalueRef::bind(libcc2rs::cout()),
-                    LvalueRef::bind(__tmp_105.as_pointer()),
+                    LvalueRef::bind(__tmp_127.as_pointer()),
                 )
             })
             .as_pointer();
             temporary!(
-                __tmp_106,
+                __tmp_128,
                 std_filesystem_path::constructor_7(
-                    __tmp_106.as_pointer(),
+                    __tmp_128.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"sp ace"),
                     std_filesystem_path_format_auto_format
                 )
             );
-            operator_shl_44(
+            operator_shl_53(
                 LvalueRef::bind(_os),
-                LvalueRef::bind(__tmp_106.as_pointer()),
+                LvalueRef::bind(__tmp_128.as_pointer()),
             )
         })
         .as_pointer(),)
         {
-            (__tmp_104,) => {
-                __tmp_104.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
+            (__tmp_126,) => {
+                __tmp_126.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
             }
         }
     };
-    object!(set,  std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__  , |set| { temporary!(__tmp_108: Value<Box<[ std_filesystem_path ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_107: Value<CxxInitializerList<std_filesystem_path> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__::constructor_11(set.clone(), ParameterObject::bind(temporary!(__tmp_107 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_108, { std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(0), Ptr::<i8 >::from_string_literal(b"b" ) , std_filesystem_path_format_auto_format ) ;
-std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(1), Ptr::<i8 >::from_string_literal(b"a/b" ) , std_filesystem_path_format_auto_format ) ;
-std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(2), Ptr::<i8 >::from_string_literal(b"a" ) , std_filesystem_path_format_auto_format ) ;
-std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(3), Ptr::<i8 >::from_string_literal(b"/a" ) , std_filesystem_path_format_auto_format ) ;
-std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(4), Ptr::<i8 >::from_string_literal(b"a/b/" ) , std_filesystem_path_format_auto_format ) ;
+    object!(set,  std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__  , |set| { temporary!(__tmp_130: Value<Box<[ std_filesystem_path ]> > = Rc::new(RefCell::new((0..5).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_129: Value<CxxInitializerList<std_filesystem_path> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_set_std_filesystem_path__std_less_std_filesystem_path___std_allocator_std_filesystem_path__::constructor_11(set.clone(), ParameterObject::bind(temporary!(__tmp_129 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_130, { std_filesystem_path::constructor_7(__tmp_130.as_pointer().decay().offset(0), Ptr::<i8 >::from_string_literal(b"b" ) , std_filesystem_path_format_auto_format ) ;
+std_filesystem_path::constructor_7(__tmp_130.as_pointer().decay().offset(1), Ptr::<i8 >::from_string_literal(b"a/b" ) , std_filesystem_path_format_auto_format ) ;
+std_filesystem_path::constructor_7(__tmp_130.as_pointer().decay().offset(2), Ptr::<i8 >::from_string_literal(b"a" ) , std_filesystem_path_format_auto_format ) ;
+std_filesystem_path::constructor_7(__tmp_130.as_pointer().decay().offset(3), Ptr::<i8 >::from_string_literal(b"/a" ) , std_filesystem_path_format_auto_format ) ;
+std_filesystem_path::constructor_7(__tmp_130.as_pointer().decay().offset(4), Ptr::<i8 >::from_string_literal(b"a/b/" ) , std_filesystem_path_format_auto_format ) ;
 } ).decay()  , 5) )))) )  });
     {
         let __begin1: Value<std___cpp2rust_tree_iterator_std_filesystem_path__true_> = Rc::new(
@@ -5689,7 +8109,7 @@ std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(4), Ptr
             }),
         );
         'loop_: while {
-            operator_ne_58(
+            operator_ne_67(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -5702,15 +8122,15 @@ std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(4), Ptr
                 })
                 .const_cast();
                 match (({
-                    operator_shl_44(
+                    operator_shl_53(
                         LvalueRef::bind(libcc2rs::cout()),
                         LvalueRef::bind((q).clone()),
                     )
                 })
                 .as_pointer(),)
                 {
-                    (__tmp_109,) => {
-                        __tmp_109.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
+                    (__tmp_131,) => {
+                        __tmp_131.with_mut(|__v: &mut Stream| __v.put(' ' as i8));
                     }
                 };
             }
@@ -5722,80 +8142,80 @@ std_filesystem_path::constructor_7(__tmp_108.as_pointer().decay().offset(4), Ptr
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
     };
-    object!(us,  std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__  , |us| { temporary!(__tmp_111: Value<Box<[ std_filesystem_path ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_110: Value<CxxInitializerList<std_filesystem_path> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_112: Value<std_hash_std_filesystem_path_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_113: Value<std_equal_to_std_filesystem_path_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_114: Value<CxxAllocator<std_filesystem_path> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__::constructor_13(us.clone(), ParameterObject::bind(temporary!(__tmp_110 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_111, { std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(0), Ptr::<i8 >::from_string_literal(b"x" ) , std_filesystem_path_format_auto_format ) ;
-std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(1), Ptr::<i8 >::from_string_literal(b"y" ) , std_filesystem_path_format_auto_format ) ;
-std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr::<i8 >::from_string_literal(b"x" ) , std_filesystem_path_format_auto_format ) ;
-} ).decay()  , 3) )))) , 0_usize , LvalueRef::bind(temporary!(__tmp_112 = Rc::new(RefCell::new(<std_hash_std_filesystem_path_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_113 = Rc::new(RefCell::new(<std_equal_to_std_filesystem_path_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_114 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))  });
+    object!(us,  std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__  , |us| { temporary!(__tmp_133: Value<Box<[ std_filesystem_path ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));temporary!(__tmp_132: Value<CxxInitializerList<std_filesystem_path> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_134: Value<std_hash_std_filesystem_path_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_135: Value<std_equal_to_std_filesystem_path_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_136: Value<CxxAllocator<std_filesystem_path> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_unordered_set_std_filesystem_path__std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path__::constructor_13(us.clone(), ParameterObject::bind(temporary!(__tmp_132 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_133, { std_filesystem_path::constructor_7(__tmp_133.as_pointer().decay().offset(0), Ptr::<i8 >::from_string_literal(b"x" ) , std_filesystem_path_format_auto_format ) ;
+std_filesystem_path::constructor_7(__tmp_133.as_pointer().decay().offset(1), Ptr::<i8 >::from_string_literal(b"y" ) , std_filesystem_path_format_auto_format ) ;
+std_filesystem_path::constructor_7(__tmp_133.as_pointer().decay().offset(2), Ptr::<i8 >::from_string_literal(b"x" ) , std_filesystem_path_format_auto_format ) ;
+} ).decay()  , 3) )))) , 0_usize , LvalueRef::bind(temporary!(__tmp_134 = Rc::new(RefCell::new(<std_hash_std_filesystem_path_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_135 = Rc::new(RefCell::new(<std_equal_to_std_filesystem_path_ >::default() ))) ), LvalueRef::bind(temporary!(__tmp_136 = Rc::new(RefCell::new(CxxAllocator::zero_init() ))) ))  });
     {
-        temporary!(__tmp_119: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_121: Value<std_hash_std_filesystem_path_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_122: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_123: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_141: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_143: Value<std_hash_std_filesystem_path_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_144: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_145: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match (
                 match (
                     {
-                        let mut __tmp_117 = {
+                        let mut __tmp_139 = {
                             ({
                                 std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::size ( LvalueRef::bind(field_ptr!(us .as_pointer() , __base) ) , )
                             }) as u64
                         };
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_117));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_139));
                         libcc2rs::cout()
                     },
                     {
                         ({
                             let __object = field_ptr!(us.as_pointer(), __base);
                             temporary!(
-                                __tmp_119,
+                                __tmp_141,
                                 std_filesystem_path::constructor_7(
-                                    __tmp_119.as_pointer(),
+                                    __tmp_141.as_pointer(),
                                     Ptr::<i8>::from_string_literal(b"y"),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::count ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_119.as_pointer() ) , )
+                            std___cpp2rust_hash_table_std_filesystem_path__std_filesystem_path__std___cpp2rust_key_of_set_std_filesystem_path___std_hash_std_filesystem_path___std_equal_to_std_filesystem_path___std_allocator_std_filesystem_path___true_::count ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_141.as_pointer() ) , )
                         }) as u64
                     },
                 ) {
-                    (__tmp_116, mut __tmp_118) => {
-                        __tmp_116.with_mut(|__v: &mut Stream| __v.put(__tmp_118));
-                        (__tmp_116).clone()
+                    (__tmp_138, mut __tmp_140) => {
+                        __tmp_138.with_mut(|__v: &mut Stream| __v.put(__tmp_140));
+                        (__tmp_138).clone()
                     }
                 },
                 {
                     ({
                         let __object = temporary!(
-                            __tmp_121 =
+                            __tmp_143 =
                                 Rc::new(RefCell::new(<std_hash_std_filesystem_path_>::default()))
                         );
                         temporary!(
-                            __tmp_122,
+                            __tmp_144,
                             std_filesystem_path::constructor_7(
-                                __tmp_122.as_pointer(),
+                                __tmp_144.as_pointer(),
                                 Ptr::<i8>::from_string_literal(b"a//b"),
                                 std_filesystem_path_format_auto_format
                             )
                         );
                         std_hash_std_filesystem_path_::operator_call(
                             LvalueRef::bind(__object),
-                            LvalueRef::bind(__tmp_122.as_pointer()),
+                            LvalueRef::bind(__tmp_144.as_pointer()),
                         )
                     }) == ({
                         temporary!(
-                            __tmp_123,
+                            __tmp_145,
                             std_filesystem_path::constructor_7(
-                                __tmp_123.as_pointer(),
+                                __tmp_145.as_pointer(),
                                 Ptr::<i8>::from_string_literal(b"a/b"),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        hash_value_3(LvalueRef::bind(__tmp_123.as_pointer()))
+                        hash_value_3(LvalueRef::bind(__tmp_145.as_pointer()))
                     })
                 },
             ) {
-                (__tmp_115, mut __tmp_120) => {
-                    __tmp_115.with_mut(|__v: &mut Stream| __v.put(__tmp_120));
+                (__tmp_137, mut __tmp_142) => {
+                    __tmp_137.with_mut(|__v: &mut Stream| __v.put(__tmp_142));
                 }
             };
             {
@@ -5814,8 +8234,7 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
                     .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&(*str.borrow()))));
             };
             {
-                let __bytes = (cs).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(cs)));
             }
         };
         {
@@ -5827,11 +8246,11 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
         std_filesystem_path::constructor_3(RvalueRef::bind(p.as_pointer()))
     );
     match (({
-        operator_shl_44(
+        operator_shl_53(
             LvalueRef::bind({
-                let mut __tmp_125 =
+                let mut __tmp_147 =
                     { { std_filesystem_path::empty(LvalueRef::bind(p.as_pointer())) } };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_125));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_147));
                 libcc2rs::cout()
             }),
             LvalueRef::bind(q.as_pointer()),
@@ -5839,21 +8258,21 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
     })
     .as_pointer(),)
     {
-        (__tmp_124,) => {
-            __tmp_124.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
+        (__tmp_146,) => {
+            __tmp_146.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     {
-        swap_51(
+        swap_60(
             LvalueRef::bind(p.as_pointer()),
             LvalueRef::bind(q.as_pointer()),
         )
     };
     match (({
-        operator_shl_44(
+        operator_shl_53(
             LvalueRef::bind(
                 ({
-                    operator_shl_44(
+                    operator_shl_53(
                         LvalueRef::bind(libcc2rs::cout()),
                         LvalueRef::bind(p.as_pointer()),
                     )
@@ -5865,16 +8284,16 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
     })
     .as_pointer(),)
     {
-        (__tmp_126,) => {
-            __tmp_126.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
+        (__tmp_148,) => {
+            __tmp_148.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     let is: Value<Stream> = Rc::new(RefCell::new({
-        temporary!(__tmp_127: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_149: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Stream::from_bytes(
             string_bytes(
                 &(*temporary!(
-                    __tmp_127 = Rc::new(RefCell::new({
+                    __tmp_149 = Rc::new(RefCell::new({
                         let mut __bytes =
                             (Ptr::<i8>::from_string_literal(b"\"quoted \\\" name\" plain"))
                                 .to_c_bytes();
@@ -5891,10 +8310,10 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
     let _dtor_is = DestroyGuard::new(&is);
     object!(r1, std_filesystem_path::constructor_1());
     object!(r2, std_filesystem_path::constructor_1());
-    operator_shr_45(
+    operator_shr_54(
         LvalueRef::bind(
             ({
-                operator_shr_45(
+                operator_shr_54(
                     LvalueRef::bind(is.as_pointer()),
                     LvalueRef::bind(r1.as_pointer()),
                 )
@@ -5904,10 +8323,10 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
         LvalueRef::bind(r2.as_pointer()),
     );
     match (({
-        operator_shl_44(
+        operator_shl_53(
             LvalueRef::bind(
                 ({
-                    operator_shl_44(
+                    operator_shl_53(
                         LvalueRef::bind(libcc2rs::cout()),
                         LvalueRef::bind(r1.as_pointer()),
                     )
@@ -5919,59 +8338,59 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
     })
     .as_pointer(),)
     {
-        (__tmp_128,) => {
-            __tmp_128.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
+        (__tmp_150,) => {
+            __tmp_150.with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
     object!(mut parts, CxxVector<std_filesystem_path>, |parts| {
-        temporary!(__tmp_129: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_130: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_151: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_152: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::construct_range(
             parts,
-            (temporary!(__tmp_129, {
-                std_filesystem_path::begin(LvalueRef::bind(p.as_pointer()), __tmp_129.as_pointer())
+            (temporary!(__tmp_151, {
+                std_filesystem_path::begin(LvalueRef::bind(p.as_pointer()), __tmp_151.as_pointer())
             }))
             .bind_parameter_object(),
-            (temporary!(__tmp_130, {
-                std_filesystem_path::end(LvalueRef::bind(p.as_pointer()), __tmp_130.as_pointer())
+            (temporary!(__tmp_152, {
+                std_filesystem_path::end(LvalueRef::bind(p.as_pointer()), __tmp_152.as_pointer())
             }))
             .bind_parameter_object(),
             (),
         )
     });
     {
-        temporary!(__tmp_134: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_135: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_156: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_157: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match (
                 {
-                    let mut __tmp_132 = { ((parts).size()) as u64 };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_132));
+                    let mut __tmp_154 = { ((parts).size()) as u64 };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_154));
                     libcc2rs::cout()
                 },
                 {
                     ({
-                        temporary!(__tmp_134, {
+                        temporary!(__tmp_156, {
                             std_filesystem_path::begin(
                                 LvalueRef::bind(p.as_pointer()),
-                                __tmp_134.as_pointer(),
+                                __tmp_156.as_pointer(),
                             )
                         });
-                        temporary!(__tmp_135, {
+                        temporary!(__tmp_157, {
                             std_filesystem_path::end(
                                 LvalueRef::bind(p.as_pointer()),
-                                __tmp_135.as_pointer(),
+                                __tmp_157.as_pointer(),
                             )
                         });
-                        distance_59(
-                            ParameterObject::bind(__tmp_134.as_pointer()),
-                            ParameterObject::bind(__tmp_135.as_pointer()),
+                        distance_68(
+                            ParameterObject::bind(__tmp_156.as_pointer()),
+                            ParameterObject::bind(__tmp_157.as_pointer()),
                         )
                     }) as i64
                 },
             ) {
-                (__tmp_131, mut __tmp_133) => {
-                    __tmp_131.with_mut(|__v: &mut Stream| __v.put(__tmp_133));
+                (__tmp_153, mut __tmp_155) => {
+                    __tmp_153.with_mut(|__v: &mut Stream| __v.put(__tmp_155));
                 }
             };
             {
@@ -5980,19 +8399,19 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
         }
     };
     {
-        temporary!(__tmp_138: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_139: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_142: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_141: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_160: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_161: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_164: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_163: Value<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match (
                 {
-                    let mut __tmp_137 = {
+                    let mut __tmp_159 = {
                         {
                             temporary!(
-                                __tmp_138,
+                                __tmp_160,
                                 std_filesystem_path::constructor_8(
-                                    __tmp_138.as_pointer(),
+                                    __tmp_160.as_pointer(),
                                     Ptr::<i32>::from_string_literal(&[
                                         119 as i32, 233 as i32, 0 as i32,
                                     ]),
@@ -6000,30 +8419,30 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
                                 )
                             );
                             temporary!(
-                                __tmp_139,
+                                __tmp_161,
                                 std_filesystem_path::constructor_7(
-                                    __tmp_139.as_pointer(),
+                                    __tmp_161.as_pointer(),
                                     Ptr::<i8>::from_string_literal(b"w\xc3\xa9"),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
                             operator_eq_4(
-                                LvalueRef::bind(__tmp_138.as_pointer()),
-                                LvalueRef::bind(__tmp_139.as_pointer()),
+                                LvalueRef::bind(__tmp_160.as_pointer()),
+                                LvalueRef::bind(__tmp_161.as_pointer()),
                             )
                         }
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_137));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_159));
                     libcc2rs::cout()
                 },
                 {
                     ({
-                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(temporary!(__tmp_141,   { std_filesystem_path::wstring ( LvalueRef::bind(temporary!(__tmp_142, std_filesystem_path::constructor_7(__tmp_142.as_pointer(), Ptr::<i8 >::from_string_literal(b"w\xc3\xa9" ) , std_filesystem_path_format_auto_format ) )) , __tmp_141.as_pointer() , ) }   )) , )
+                        std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(temporary!(__tmp_163,   { std_filesystem_path::wstring ( LvalueRef::bind(temporary!(__tmp_164, std_filesystem_path::constructor_7(__tmp_164.as_pointer(), Ptr::<i8 >::from_string_literal(b"w\xc3\xa9" ) , std_filesystem_path_format_auto_format ) )) , __tmp_163.as_pointer() , ) }   )) , )
                     }) as u64
                 },
             ) {
-                (__tmp_136, mut __tmp_140) => {
-                    __tmp_136.with_mut(|__v: &mut Stream| __v.put(__tmp_140));
+                (__tmp_158, mut __tmp_162) => {
+                    __tmp_158.with_mut(|__v: &mut Stream| __v.put(__tmp_162));
                 }
             };
             {
@@ -6032,20 +8451,20 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
         }
     };
     if {
-        temporary!(__tmp_143: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_165: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({ std_filesystem_path::has_extension(LvalueRef::bind(p.as_pointer())) })
             && ({
                 temporary!(
-                    __tmp_143,
+                    __tmp_165,
                     std_filesystem_path::constructor_7(
-                        __tmp_143.as_pointer(),
+                        __tmp_165.as_pointer(),
                         Ptr::<i8>::from_string_literal(b"foo"),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                operator_ne_40(
+                operator_ne_49(
                     LvalueRef::bind(p.as_pointer()),
-                    LvalueRef::bind(__tmp_143.as_pointer()),
+                    LvalueRef::bind(__tmp_165.as_pointer()),
                 )
             })
     } {
@@ -6060,7 +8479,7 @@ std_filesystem_path::constructor_7(__tmp_111.as_pointer().decay().offset(2), Ptr
     }
     0
 }
-pub fn distance_between_60(
+pub fn distance_between_69(
     first: ParameterObject<std_filesystem_path_iterator>,
     last: ParameterObject<std_filesystem_path_iterator>,
     _a2: InputIteratorTag,
@@ -6070,7 +8489,7 @@ pub fn distance_between_60(
     let _a2: Value<InputIteratorTag> = Rc::new(RefCell::new(_a2));
     let mut n: isize = 0_isize;
     'loop_: while {
-        operator_ne_50(
+        operator_ne_59(
             LvalueRef::bind((first).clone()),
             LvalueRef::bind((last).clone()),
         )
@@ -6082,27 +8501,27 @@ pub fn distance_between_60(
     }
     return n;
 }
-pub fn distance_59(
+pub fn distance_68(
     first: ParameterObject<std_filesystem_path_iterator>,
     last: ParameterObject<std_filesystem_path_iterator>,
 ) -> isize {
     let first = first.as_pointer();
     let last = last.as_pointer();
     return {
-        temporary!(__tmp_144: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_145: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_166: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_167: Value<std_filesystem_path_iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_144 = Rc::new(RefCell::new((*first.upgrade().deref()).clone())));
-            temporary!(__tmp_145 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
-            distance_between_60(
-                ParameterObject::bind(__tmp_144.as_pointer()),
-                ParameterObject::bind(__tmp_145.as_pointer()),
+            temporary!(__tmp_166 = Rc::new(RefCell::new((*first.upgrade().deref()).clone())));
+            temporary!(__tmp_167 = Rc::new(RefCell::new((*last.upgrade().deref()).clone())));
+            distance_between_69(
+                ParameterObject::bind(__tmp_166.as_pointer()),
+                ParameterObject::bind(__tmp_167.as_pointer()),
                 InputIteratorTag,
             )
         }
     };
 }
-pub fn basic_string_swap_48(self_: LvalueRef<Vec<i8>>, other: LvalueRef<Vec<i8>>) {
+pub fn basic_string_swap_57(self_: LvalueRef<Vec<i8>>, other: LvalueRef<Vec<i8>>) {
     let self_ = self_.as_pointer();
     let other = other.as_pointer();
     swap(
@@ -6110,7 +8529,7 @@ pub fn basic_string_swap_48(self_: LvalueRef<Vec<i8>>, other: LvalueRef<Vec<i8>>
         ((other).clone()).bind_lvalue(),
     );
 }
-pub fn basic_string_construct_46(
+pub fn basic_string_construct_55(
     __return: Ptr<Vec<i8>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -6118,49 +8537,49 @@ pub fn basic_string_construct_46(
     let view = view.const_cast();
     let _a1 = _a1.const_cast();
     __return.write({
-        let mut __tmp_146 = {
+        let mut __tmp_168 = {
             {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     (view).clone(),
                 ))
             }
         };
-        let mut __tmp_147 = {
+        let mut __tmp_169 = {
             {
                 std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                     (view).clone(),
                 ))
             }
         };
-        let mut __v = Vec::with_capacity((__tmp_147) + 1);
-        (__tmp_146).with_slice(__tmp_147, |__s| __v.extend_from_slice(__s));
+        let mut __v = Vec::with_capacity((__tmp_169) + 1);
+        (__tmp_168).with_slice(__tmp_169, |__s| __v.extend_from_slice(__s));
         __v.push(0);
         __v
     });
     return;
 }
-pub fn basic_string_operator_PlusEqual_47(
+pub fn basic_string_operator_PlusEqual_56(
     self_: LvalueRef<Vec<i8>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     let view = view.const_cast();
     return LvalueRef::bind({
-        let mut __tmp_148 = {
+        let mut __tmp_170 = {
             {
                 std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                     (view).clone(),
                 ))
             }
         };
-        let mut __tmp_149 = {
+        let mut __tmp_171 = {
             {
                 std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                     (view).clone(),
                 ))
             }
         };
-        let __s = (__tmp_148).with_slice(__tmp_149, |__s| __s.to_vec());
+        let __s = (__tmp_170).with_slice(__tmp_171, |__s| __s.to_vec());
         self_.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
         (self_).clone()
     });
@@ -6348,7 +8767,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_eq_49(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_eq_58(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -6359,7 +8778,7 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_ne_50(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_ne_59(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for std_filesystem_path_iterator {
@@ -6372,6 +8791,13 @@ impl Constructor<(RvalueRef<Self>,)> for std_filesystem_path_iterator {
         );
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_is_array_std_filesystem_filesystem_error___state_ {}
+libcc2rs::foreign_struct!(std_is_array_std_filesystem_filesystem_error___state_);
 #[derive(
     Clone,
     Copy,
@@ -6439,6 +8865,27 @@ impl MoveAssignable
         )
     }
 }
+impl MoveAssignable for std_shared_ptr_const_std_filesystem_filesystem_error___state_ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_shared_ptr_const_std_filesystem_filesystem_error___state_::move_assign is never defined"
+        )
+    }
+}
+impl CopyAssignable for std_shared_ptr_std_filesystem_filesystem_error___state_ {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_shared_ptr_std_filesystem_filesystem_error___state_::copy_assign is never defined"
+        )
+    }
+}
+impl MoveAssignable for std_shared_ptr_std_filesystem_filesystem_error___state_ {
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        unreachable!(
+            "std_shared_ptr_std_filesystem_filesystem_error___state_::move_assign is never defined"
+        )
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = __is_ratio_v_0.with(|_| ());
     let _ = __is_ratio_v_1.with(|_| ());
@@ -6447,5 +8894,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = npos_31.with(|_| ());
     let _ = npos_34.with(|_| ());
     let _ = npos_36.with(|_| ());
-    let _ = preferred_separator_38.with(|_| ());
+    let _ = preferred_separator_47.with(|_| ());
 }

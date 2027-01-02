@@ -76,7 +76,7 @@ return LvalueRef ::bind ( & mut ( * ((Indirection::indirection((& mut position )
 } pub unsafe fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____ > { let this =  this.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  ; PrefixDecrement::prefix_decrement((& mut ( * this ) . base_ ).bind_lvalue()).as_ptr() ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____ { type DifferenceType = isize ; type ValueType = libc::c_char ; type Pointer = *mut libc::c_char ; type Reference = LvalueRef<libc::c_char >; type IteratorCategory = RandomAccessIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____ { type DifferenceType = i64 ; type ValueType = libc::c_char ; type Pointer = *mut libc::c_char ; type Reference = LvalueRef<libc::c_char >; type IteratorCategory = RandomAccessIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -87,7 +87,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;
@@ -139,7 +139,7 @@ impl std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
     }
 }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *mut i32;
     type Reference = LvalueRef<i32>;
@@ -155,7 +155,7 @@ pub struct std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;
@@ -2551,10 +2551,7 @@ impl std_ostream_iterator_int__char__std_char_traits_char__ {
         };
         if !(((*this).delimiter_).is_null()) {
             {
-                (*(*this).stream_).put_str(
-                    ::std::ffi::CStr::from_ptr(((*this).delimiter_) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*(*this).stream_).put_c_str(((*this).delimiter_) as *const libc::c_char);
             };
         }
         return LvalueRef::bind(&mut (*this));

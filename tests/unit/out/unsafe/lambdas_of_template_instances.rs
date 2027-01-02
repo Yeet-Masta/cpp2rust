@@ -1945,9 +1945,7 @@ pub unsafe fn add_4(mut t: *const libc::c_char) {
                 || {
                     {
                         {
-                            (*libcc2rs::cout_unsafe()).put_str(
-                                ::std::ffi::CStr::from_ptr((t) as *const libc::c_char).to_bytes(),
-                            );
+                            (*libcc2rs::cout_unsafe()).put_c_str((t) as *const libc::c_char);
                         };
                         {
                             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);

@@ -22,10 +22,7 @@ impl T {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"+".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"+".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).id);
@@ -43,10 +40,7 @@ impl Destructible for T {
         {
             {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"-".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"-".as_ptr()) as *const libc::c_char);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put((*this).id);
@@ -77,9 +71,7 @@ impl Destructible for B {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut B;
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"B ".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"B ".as_ptr()) as *const libc::c_char);
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).b));
     }
@@ -113,17 +105,12 @@ impl Destructible for M {
             if ((*this).n) == (2) {
                 object!(k, T::constructor_1(7));
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"x ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"x ".as_ptr()) as *const libc::c_char);
                 };
                 break '__body;
             }
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"m ".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"m ".as_ptr()) as *const libc::c_char);
             };
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).t));
@@ -200,9 +187,7 @@ impl Destructible for V {
         '__body: {
             object!(l, T::constructor_1(2));
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"V ".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"V ".as_ptr()) as *const libc::c_char);
             };
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).t));

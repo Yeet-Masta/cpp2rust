@@ -101,7 +101,7 @@ pub struct std_reverse_iterator___gnu_cxx___normal_iterator_const_std_stacktrace
     base_: RandomAccessIterator<std_stacktrace_entry>,
 }
 impl std_reverse_iterator___gnu_cxx___normal_iterator_const_std_stacktrace_entry_ptr__std_vector_std_stacktrace_entry__std_allocator_std_stacktrace_entry____ { }
-impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_const_std_stacktrace_entry_ptr__std_vector_std_stacktrace_entry__std_allocator_std_stacktrace_entry____ { type DifferenceType = isize ; type ValueType = std_stacktrace_entry ; type Pointer = *const std_stacktrace_entry ; type Reference = LvalueRef<Const<std_stacktrace_entry >>; type IteratorCategory = RandomAccessIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_const_std_stacktrace_entry_ptr__std_vector_std_stacktrace_entry__std_allocator_std_stacktrace_entry____ { type DifferenceType = i64 ; type ValueType = std_stacktrace_entry ; type Pointer = *const std_stacktrace_entry ; type Reference = LvalueRef<Const<std_stacktrace_entry >>; type IteratorCategory = RandomAccessIteratorTag ; }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -139,6 +139,8 @@ impl std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ {
         return value;
     }
 }
+pub static mut disable_sized_range_1: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -243,11 +245,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
-        let this = this.as_ptr() as *const std_logic_error;
-        return ((*this).__what).as_ptr();
-    }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_logic_error>>) {
         let _a0 = _a0.as_ptr() as *const std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -265,7 +263,7 @@ impl std_logic_error {
             }
         });
     }
-    pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_logic_error>) {
         let _a0 = _a0.as_ptr() as *mut std_logic_error;
         std_exception::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&mut (*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -282,6 +280,10 @@ impl std_logic_error {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__what));
             }
         });
+    }
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_logic_error;
+        return ((*this).__what).as_ptr();
     }
 }
 impl Destructible for std_logic_error {
@@ -381,7 +383,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std_out_of_range>>) {
         let _a0 = _a0.as_ptr() as *const std_out_of_range;
-        std_logic_error::constructor_4(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        std_logic_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -392,7 +394,7 @@ impl std_out_of_range {
     }
     pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std_out_of_range>) {
         let _a0 = _a0.as_ptr() as *mut std_out_of_range;
-        std_logic_error::constructor_5(
+        std_logic_error::constructor_4(
             &raw mut (*this).__base,
             RvalueRef::bind(&mut (*_a0).__base),
         );
@@ -405,8 +407,6 @@ impl std_out_of_range {
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-pub static mut __is_ratio_v_2: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
 pub static mut __is_ratio_v_3: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
 pub static mut __is_ratio_v_4: std::cell::LazyCell<bool> =
@@ -415,7 +415,9 @@ pub static mut __is_ratio_v_5: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
 pub static mut __is_ratio_v_6: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
-pub unsafe fn operator_eq_7(
+pub static mut __is_ratio_v_7: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { true });
+pub unsafe fn operator_eq_8(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> bool {
@@ -423,7 +425,7 @@ pub unsafe fn operator_eq_7(
     let b = b.as_ptr() as *const std_stacktrace_entry;
     return ((*a).handle_) == ((*b).handle_);
 }
-pub unsafe fn operator_cmp_8(
+pub unsafe fn operator_cmp_9(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> libcc2rs::StrongOrdering {
@@ -472,7 +474,7 @@ impl Default for std_stacktrace_entry {
         unsafe { std_stacktrace_entry { handle_: 0_usize } }
     }
 }
-pub unsafe fn operator_eq_9(
+pub unsafe fn operator_eq_10(
     a: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
     b: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) -> bool {
@@ -497,7 +499,7 @@ pub unsafe fn operator_eq_9(
                 if !({
                     let _a: *const std_stacktrace_entry  = & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * a ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ;
                     let _b: *const std_stacktrace_entry  = & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * b ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ;
-                    operator_eq_7(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                    operator_eq_8(LvalueRef::bind(_a), LvalueRef::bind(_b))
                 }) {
                     return false;
                 }
@@ -652,7 +654,7 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
         });
     }
 }
-pub unsafe fn to_string_10(
+pub unsafe fn to_string_11(
     __return: *mut Vec<libc::c_char>,
     entry: LvalueRef<Const<std_stacktrace_entry>>,
 ) {
@@ -660,7 +662,7 @@ pub unsafe fn to_string_10(
     std_stacktrace_entry::description(LvalueRef::bind(&raw const (*entry)), __return);
     return;
 }
-pub unsafe fn to_string_11(
+pub unsafe fn to_string_12(
     __return: *mut Vec<libc::c_char>,
     trace: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) {
@@ -678,7 +680,7 @@ pub unsafe fn to_string_11(
                 {
                     temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     {
-                        (text ).append_chars(( *temporary!(__tmp_0 = {let mut __s =  { let mut __v: Vec<libc::c_char>  = ZeroInitialization::zero_init(); to_string_10 ( &raw mut __v , LvalueRef ::bind ( & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * trace ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ) , ) ;
+                        (text ).append_chars(( *temporary!(__tmp_0 = {let mut __s =  { let mut __v: Vec<libc::c_char>  = ZeroInitialization::zero_init(); to_string_11 ( &raw mut __v , LvalueRef ::bind ( & ( * ((std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind(&raw const ( * trace ) ) , i , ) ).as_ptr() as *const std_stacktrace_entry ) ) ) , ) ;
 __v }  ; __s.append_chars(&[   '\n' as libc::c_char    ]); __s} )   ).chars());
                     }
                 };
@@ -689,7 +691,7 @@ __v }  ; __s.append_chars(&[   '\n' as libc::c_char    ]); __s} )   ).chars());
     __return.write(std::mem::replace(&mut text, vec![0]));
     return;
 }
-pub unsafe fn operator_shl_12(
+pub unsafe fn operator_shl_13(
     os: LvalueRef<Stream>,
     entry: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> LvalueRef<Stream> {
@@ -701,14 +703,14 @@ pub unsafe fn operator_shl_12(
             (*os).put_str(&string_bytes(
                 &(*temporary!(
                     __tmp_1,
-                    to_string_10(&raw mut __tmp_1, LvalueRef::bind(entry),)
+                    to_string_11(&raw mut __tmp_1, LvalueRef::bind(entry),)
                 )),
             ));
             &mut (*os)
         })
     });
 }
-pub unsafe fn where_13(__return: *mut Vec<libc::c_char>) {
+pub unsafe fn where_14(__return: *mut Vec<libc::c_char>) {
     object!(text, Vec<libc::c_char>, |text| {
         temporary!(__tmp_3: CxxAllocator<std_stacktrace_entry> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: std_basic_stacktrace_std_allocator_std_stacktrace_entry__ = ZeroInitialization::zero_init());
@@ -720,7 +722,7 @@ pub unsafe fn where_13(__return: *mut Vec<libc::c_char>) {
                     LvalueRef::bind(&mut __tmp_3),
                 )
             });
-            to_string_11(text, LvalueRef::bind(&mut __tmp_2))
+            to_string_12(text, LvalueRef::bind(&mut __tmp_2))
         }
     });
     __return.write({
@@ -793,14 +795,14 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_7,) => {
-                    (  * __tmp_7   ).put(     { let _a: *const std_basic_stacktrace_std_allocator_std_stacktrace_entry__  = & trace ; temporary!(__tmp_10, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(&raw mut __tmp_10) ); operator_eq_9 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_10 ) , ) }      );
+                    (  * __tmp_7   ).put(     { let _a: *const std_basic_stacktrace_std_allocator_std_stacktrace_entry__  = & trace ; temporary!(__tmp_10, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(&raw mut __tmp_10) ); operator_eq_10 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_10 ) , ) }      );
                     &raw mut (*__tmp_7)
                 }
             } as *mut Stream,)
             {
                 (__tmp_6,) => {
                     (*__tmp_6).put_str(&string_bytes(
-                        &(*temporary!(__tmp_11, where_13(&raw mut __tmp_11,))),
+                        &(*temporary!(__tmp_11, where_14(&raw mut __tmp_11,))),
                     ));
                 }
             };
@@ -835,7 +837,7 @@ unsafe fn main_0() -> i32 {
                     as *const std_stacktrace_entry));
             match ((({
                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                operator_shl_12(LvalueRef::bind(_os), LvalueRef::bind(entry))
+                operator_shl_13(LvalueRef::bind(_os), LvalueRef::bind(entry))
             })
             .as_ptr() as *mut Stream) as *mut Stream,)
             {
@@ -856,10 +858,8 @@ unsafe fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut std_out_of_range>("St12out_of_range") {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"out\n".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe())
+                        .put_c_str((c"out\n".as_ptr()) as *const libc::c_char);
                 };
             } else {
                 unreachable!()
@@ -923,9 +923,10 @@ impl Constructor<(RvalueRef<Self>,)> for std_stacktrace_entry {
 pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_2);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_1);
     std::cell::LazyCell::force(&*&raw const __is_ratio_v_3);
     std::cell::LazyCell::force(&*&raw const __is_ratio_v_4);
     std::cell::LazyCell::force(&*&raw const __is_ratio_v_5);
     std::cell::LazyCell::force(&*&raw const __is_ratio_v_6);
+    std::cell::LazyCell::force(&*&raw const __is_ratio_v_7);
 }

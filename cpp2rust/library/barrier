@@ -31,9 +31,31 @@ public:
   barrier(const barrier &) = delete;
   barrier &operator=(const barrier &) = delete;
 
-  void arrive(ptrdiff_t n = 1) {
+  // That of libstdc++, for the phase in which the threads arrive.
+  class arrival_token {
+  public:
+    arrival_token() = default;
+    arrival_token(arrival_token &&) = default;
+    arrival_token &operator=(arrival_token &&) = default;
+    ~arrival_token() = default;
+
+  private:
+    friend class barrier;
+    explicit arrival_token(size_t phase) : phase_(phase) {}
+    size_t phase_ = 0;
+  };
+
+  arrival_token arrive(ptrdiff_t n = 1) {
     lock_guard<mutex> lock(mutex_);
+    const size_t phase = phase_;
     arrive_locked(n);
+    return arrival_token(phase);
+  }
+  void wait(arrival_token &&token) const {
+    unique_lock<mutex> lock(mutex_);
+    while (phase_ == token.phase_) {
+      cond_.wait(lock);
+    }
   }
   void arrive_and_wait() {
     unique_lock<mutex> lock(mutex_);

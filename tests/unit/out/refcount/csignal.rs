@@ -60,8 +60,8 @@ pub struct std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__
     pub __base: std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__,
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
-    pub fn operator_inc_10(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_inc_10(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_object_int_::__object(LvalueRef::bind(field_ptr!(

@@ -270,8 +270,9 @@ impl Q {
         let b = b.const_cast();
         {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"B")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"B")))
+                });
             };
             {
                 let mut __tmp_0 = { field!(b, y).read() };
@@ -282,8 +283,9 @@ impl Q {
     pub fn visit_2(this: LvalueRef<Self>, mut _a0: i32) {
         let this = this.as_pointer();
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"int")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"int")))
+            });
         };
     }
     pub fn visit_3(this: LvalueRef<Self>, a: LvalueRef<Const<A>>) {
@@ -291,8 +293,9 @@ impl Q {
         let a = a.const_cast();
         {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"A")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"A")))
+                });
             };
             {
                 let mut __tmp_1 = { field!(a, x).read() };

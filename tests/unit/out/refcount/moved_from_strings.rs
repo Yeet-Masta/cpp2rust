@@ -1061,8 +1061,9 @@ fn main_0() -> i32 {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"|")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"|")))
+                });
             }
         };
         {
@@ -1176,8 +1177,7 @@ fn main_0() -> i32 {
             { f.decay() },
         ) {
             (__tmp_18, mut __tmp_22) => {
-                let __bytes = (__tmp_22).to_c_u8_bytes();
-                __tmp_18.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                __tmp_18.with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_22)));
             }
         };
         {

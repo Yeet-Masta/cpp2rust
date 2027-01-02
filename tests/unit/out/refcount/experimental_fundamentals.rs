@@ -307,7 +307,7 @@ pub struct std_experimental_propagate_const_std_unique_ptr_S__std_default_delete
 impl std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___ {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, __base).write(<std_experimental___propagate_const_conversions_std_unique_ptr_S__std_default_delete_S___ >::default() );
-        std_unique_ptr_S__std_default_delete_S__::constructor_1_1(field_ptr!(this, _M_t));
+        std_unique_ptr_S__std_default_delete_S__::construct_1(field_ptr!(this, _M_t));
     }
     pub fn constructor_3(
         this: Ptr<Self>,
@@ -477,7 +477,7 @@ impl Default for std___unique_ptr_data_S_ptr__std_default_delete_S___true_ {
     }
 }
 impl std_unique_ptr_S__std_default_delete_S__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_)
             .write(<std___unique_ptr_data_S_ptr__std_default_delete_S___true_>::default());
     }
@@ -779,13 +779,14 @@ fn main_0() -> i32 {
             std_experimental_scope_exit__lambda_at_experimental_fundamentals_cpp_34_37__,
             |e| {
                 temporary!(__tmp_27: Value<FnPtr<fn()> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                std_experimental_scope_exit__lambda_at_experimental_fundamentals_cpp_34_37__::constructor_2_1(e.clone(), RvalueRef::bind(temporary!(__tmp_27 = Rc::new(RefCell::new(FnPtr::<fn()>::new ( | | { { {let __bytes = (Ptr::<i8 >::from_string_literal(b"exit\n" ) ).to_c_u8_bytes(); libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));} ;
+                std_experimental_scope_exit__lambda_at_experimental_fundamentals_cpp_34_37__::constructor_2_1(e.clone(), RvalueRef::bind(temporary!(__tmp_27 = Rc::new(RefCell::new(FnPtr::<fn()>::new ( | | { { {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"exit\n" ) )));} ;
 } } ) ))) ))
             }
         );
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"body\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"body\n")))
+            });
         };
     }
     0

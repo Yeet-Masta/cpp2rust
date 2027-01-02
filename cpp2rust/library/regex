@@ -475,6 +475,26 @@ public:
     }
     return digit < radix ? digit : -1;
   }
+
+  // The classifications are those of the classic locale.
+  locale_type imbue(locale_type loc) {
+#ifdef __CPP2RUST_LOCALE_FACETS
+    std::swap(loc, locale_);
+#endif
+    return loc;
+  }
+  locale_type getloc() const {
+#ifdef __CPP2RUST_LOCALE_FACETS
+    return locale_;
+#else
+    return locale_type();
+#endif
+  }
+
+#ifdef __CPP2RUST_LOCALE_FACETS
+private:
+  locale locale_;
+#endif
 };
 
 enum class __cpp2rust_regex_opcode {
@@ -684,8 +704,9 @@ template <class Traits> struct __cpp2rust_regex_automaton {
   vector<__cpp2rust_regex_matcher<Traits>> matchers;
   Traits traits;
 
-  explicit __cpp2rust_regex_automaton(regex_constants::syntax_option_type flags)
-      : flags(flags), subexpressions(0) {}
+  __cpp2rust_regex_automaton(regex_constants::syntax_option_type flags,
+                             const Traits &traits)
+      : flags(flags), subexpressions(0), traits(traits) {}
 
   long insert(__cpp2rust_regex_opcode opcode, long next = -1, long alt = -1,
               size_t index = 0, bool negated = false) {
@@ -1129,8 +1150,9 @@ public:
   shared_ptr<automaton_type> automaton;
 
   __cpp2rust_regex_compiler(const basic_string<char_type> &text,
-                            regex_constants::syntax_option_type flags)
-      : automaton(make_shared<automaton_type>(validate(flags))),
+                            regex_constants::syntax_option_type flags,
+                            const Traits &traits)
+      : automaton(make_shared<automaton_type>(validate(flags), traits)),
         flags_(validate(flags)), scanner_(text, validate(flags)) {
     sequence all(automaton->insert(__cpp2rust_regex_opcode::subexpr_begin, -1,
                                    -1, begin_subexpression()));
@@ -1701,8 +1723,16 @@ public:
   }
   flag_type flags() const noexcept { return flags_; }
 
+  // A regular expression whose locale changes matches nothing.
+  locale_type imbue(locale_type loc) {
+    automaton_.reset();
+    return traits_.imbue(loc);
+  }
+  locale_type getloc() const { return traits_.getloc(); }
+
   void swap(basic_regex &other) noexcept {
     std::swap(flags_, other.flags_);
+    std::swap(traits_, other.traits_);
     automaton_.swap(other.automaton_);
   }
 
@@ -1713,11 +1743,12 @@ public:
 
 private:
   flag_type flags_;
+  Traits traits_;
   // Not modified after it is compiled, and shared by the copies.
   shared_ptr<__cpp2rust_regex_automaton<Traits>> automaton_;
 
   void compile(const basic_string<CharT> &s, flag_type flags) {
-    __cpp2rust_regex_compiler<Traits> compiler(s, flags);
+    __cpp2rust_regex_compiler<Traits> compiler(s, flags, traits_);
     automaton_ = compiler.automaton;
     flags_ = flags;
   }
@@ -1799,7 +1830,8 @@ public:
   int compare(const string_type &s) const { return str().compare(s); }
   int compare(const value_type *s) const { return str().compare(s); }
 
-  void swap(sub_match &other) noexcept {
+  void swap(sub_match &other) noexcept(is_nothrow_move_constructible_v<It> &&
+                                       is_nothrow_move_assignable_v<It>) {
     std::swap(first, other.first);
     std::swap(second, other.second);
     std::swap(matched, other.matched);
@@ -2797,6 +2829,11 @@ public:
                  regex_constants::match_flag_type =
                      regex_constants::match_default) = delete;
 
+#if __cplusplus >= 202002L
+  bool operator==(default_sentinel_t) const noexcept {
+    return regex_ == nullptr;
+  }
+#endif
   bool operator==(const regex_iterator &other) const noexcept {
     if (regex_ == nullptr && other.regex_ == nullptr) {
       return true;
@@ -2924,6 +2961,9 @@ public:
                        regex_constants::match_flag_type =
                            regex_constants::match_default) = delete;
 
+#if __cplusplus >= 202002L
+  bool operator==(default_sentinel_t) const noexcept { return at_end_; }
+#endif
   bool operator==(const regex_token_iterator &other) const {
     if (at_end_ || other.at_end_) {
       return at_end_ == other.at_end_;

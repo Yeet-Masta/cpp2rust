@@ -436,6 +436,23 @@ std::string ConverterRefCount::AsPointerMethod(clang::QualType type) {
   return ".as_pointer()";
 }
 
+void ConverterRefCount::ConvertPointerOffset(clang::Expr *base,
+                                             clang::Expr *idx,
+                                             bool is_addition) {
+  // The offset counts arrays or containers, not their elements.
+  auto type = base->getType();
+  if (isObject() && object_shape_ == ObjectShape::Element &&
+      type->isPointerType() &&
+      (type->getPointeeType()->isArrayType() ||
+       IsBoxedType(type->getPointeeType()))) {
+    object_shape_ = ObjectShape::Whole;
+    Converter::ConvertPointerOffset(base, idx, is_addition);
+    object_shape_ = ObjectShape::Element;
+    return;
+  }
+  Converter::ConvertPointerOffset(base, idx, is_addition);
+}
+
 std::string ConverterRefCount::ConvertPointerReceiver(
     clang::Expr *arg, std::string_view,
     std::optional<clang::QualType> implicit_convert_to) {
@@ -542,7 +559,7 @@ std::string ConverterRefCount::ConvertPointeeCast(std::string str,
     return std::format("({}).cast::<{}>()", str,
                        GetMemberFunctionTypeAsString(member));
   }
-  if (to->isFunctionPointerType()) {
+  if (to->isFunctionPointerType() || to->isFunctionReferenceType()) {
     MarkFresh();
     return std::format(
         "({}).cast::<{}>()", str,
@@ -701,6 +718,22 @@ bool ConverterRefCount::ReadInArrayThroughPointer(clang::Expr *expr) {
 bool ConverterRefCount::VisitArraySubscriptExpr(
     clang::ArraySubscriptExpr *expr) {
   auto *base = expr->getBase();
+  // An array that the variables of a structured binding are copied from, which
+  // a reference refers to.
+  if (auto *opaque =
+          clang::dyn_cast<clang::OpaqueValueExpr>(base->IgnoreImpCasts());
+      opaque && opaque->getType()->isArrayType() && opaque->getSourceExpr() &&
+      clang::isa<clang::DeclRefExpr>(opaque->getSourceExpr()) &&
+      IsReferenceType(opaque->getSourceExpr())) {
+    expr = new (ctx_) clang::ArraySubscriptExpr(
+        clang::ImplicitCastExpr::Create(
+            ctx_, base->getType(), clang::CK_ArrayToPointerDecay,
+            opaque->getSourceExpr(), nullptr, clang::VK_PRValue,
+            clang::FPOptionsOverride()),
+        expr->getIdx(), expr->getType(), expr->getValueKind(),
+        expr->getObjectKind(), expr->getRBracketLoc());
+    base = expr->getBase();
+  }
   if (ReadInArrayThroughPointer(expr)) {
     return false;
   }
@@ -2149,8 +2182,11 @@ void ConverterRefCount::InitializeReturnSlot(clang::QualType type,
 
 bool ConverterRefCount::VisitReturnStmt(clang::ReturnStmt *stmt) {
   auto *value = stmt->getRetValue();
-  ScopedValue moved_reads(moved_reads_, value ? FindMovableReads(ctx_, value)
-                                              : decltype(moved_reads_){});
+  // The handlers of a try block may read the variables, too.
+  bool in_try = try_body_ && try_body_->function == curr_function_;
+  ScopedValue moved_reads(moved_reads_, value && !in_try
+                                            ? FindMovableReads(ctx_, value)
+                                            : decltype(moved_reads_){});
   Converter::VisitReturnStmt(stmt);
   return false;
 }
@@ -2635,7 +2671,7 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
             expr->getInitializer())) {
       StrCat("Ptr::alloc_array(");
       PushConversionKind push(*this, ConversionKind::FullRefCount);
-      Convert(init);
+      StrCat(ConvertFreshRValue(init));
       StrCat(')');
     } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr);
                construct &&
@@ -2718,6 +2754,12 @@ std::string ConverterRefCount::GetReinterpretCast(clang::QualType pointee,
     }
     return std::format(".reinterpret_cast::<{}>().to_nested_array::<{}>(&[{}])",
                        ToString(element.getUnqualifiedType()), type, lengths);
+  }
+  if (auto *array = ctx_.getAsIncompleteArrayType(pointee);
+      array && !array->getElementType()->isArrayType()) {
+    PushConversionKind push(*this, ConversionKind::Unboxed);
+    return std::format(".reinterpret_cast::<{}>().to_unbounded_array()",
+                       ToString(array->getElementType().getUnqualifiedType()));
   }
   return std::format(".reinterpret_cast::<{}>()", type);
 }
@@ -3879,6 +3921,10 @@ void ConverterRefCount::ConvertAddrOf(clang::Expr *expr,
                           array_type->getSize().getZExtValue()));
     return;
   }
+  if (ctx_.getAsIncompleteArrayType(expr->getType()) && IsReferenceType(expr)) {
+    EmitFresh(std::format("{}.to_unbounded_array()", ConvertElementPtr(expr)));
+    return;
+  }
   StrCat(ConvertPointer(expr));
 }
 
@@ -4039,8 +4085,8 @@ bool ConverterRefCount::IsReferenceType(const clang::Expr *expr) const {
   if (Converter::IsReferenceType(expr)) {
     return true;
   }
-  if (auto *call =
-          clang::dyn_cast<clang::CXXOperatorCallExpr>(expr->IgnoreCasts())) {
+  if (auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(
+          expr->IgnoreParenCasts())) {
     return GetReturnTypeOfFunction(call)->isReferenceType();
   }
   return false;
@@ -4554,6 +4600,12 @@ std::string ConverterRefCount::DestroyObject() {
 }
 
 std::string ConverterRefCount::ReadThrownPointer() { return "__p.read()"; }
+
+std::string ConverterRefCount::AllocateThrownNull(clang::QualType type) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return std::format("Ptr::<{}>::alloc({})", GetUnboxedTypeAsString(type),
+                     GetDefaultAsString(type));
+}
 
 std::string ConverterRefCount::ConvertThrownPointer(clang::QualType type,
                                                     const std::string &value) {

@@ -27,6 +27,79 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___swap__Swap {}
 impl std_ranges___swap__Swap {
+    fn _S_noexcept_1_wchar_t_ptrref_wchar_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_const_wchar_t_ptrref_const_wchar_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_char16_t_ptrref_char16_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_const_char16_t_ptrref_const_char16_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_char32_t_ptrref_char32_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_const_char32_t_ptrref_const_char32_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_char8_t_ptrref_char8_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_const_char8_t_ptrref_const_char8_t_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_char_ptrref_char_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_const_char_ptrref_const_char_ptrref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_struct_std__Bit_iterator_ref_struct_std__Bit_iterator_ref() -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_struct_std__Bit_const_iterator_ref_struct_std__Bit_const_iterator_ref() -> bool
+    {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
     fn _S_noexcept_1_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____ref_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____ref()
     -> bool {
         {
@@ -196,12 +269,6 @@ impl std_ranges___swap__Swap {
         }
         panic!("ub: non-void function does not return a value")
     }
-    fn _S_noexcept_1_char_ptrref_char_ptrref() -> bool {
-        {
-            return (true) && (true);
-        }
-        panic!("ub: non-void function does not return a value")
-    }
     fn _S_noexcept_1_class_std_ranges_ref_view_class_std_basic_string_char____ref_class_std_ranges_ref_view_class_std_basic_string_char____ref()
     -> bool {
         {
@@ -211,12 +278,6 @@ impl std_ranges___swap__Swap {
     }
     fn _S_noexcept_1_class_std_ranges_single_view_char__ref_class_std_ranges_single_view_char__ref()
     -> bool {
-        {
-            return (true) && (true);
-        }
-        panic!("ub: non-void function does not return a value")
-    }
-    fn _S_noexcept_1_const_char_ptrref_const_char_ptrref() -> bool {
         {
             return (true) && (true);
         }
@@ -462,6 +523,20 @@ impl std_ranges___swap__Swap {
         panic!("ub: non-void function does not return a value")
     }
     fn _S_noexcept_1_class_std_ranges_take_view_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33_____ref_class_std_ranges_take_view_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33_____ref()
+    -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_class_std___cpp2rust_deque_iterator_int__true__ref_class_std___cpp2rust_deque_iterator_int__true__ref()
+    -> bool {
+        {
+            return (true) && (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+    fn _S_noexcept_1_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___true__ref_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___true__ref()
     -> bool {
         {
             return (true) && (true);
@@ -721,6 +796,150 @@ thread_local!(
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_wchar_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_wchar_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_wchar_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_wchar_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char16_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char16_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char16_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char16_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char32_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char32_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char32_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char32_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char8_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char8_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char8_t_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char8_t_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_char_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char_ptrref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_char_ptrconst_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_std__Bit_iterator_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_std__Bit_iterator_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_std__Bit_const_iterator_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_std__Bit_const_iterator_ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
 pub struct std_ranges___imove__IterMove___result___gnu_cxx___normal_iterator_P_ptr__std_vector_P__std_allocator_P____ref_
 {}
 #[derive(TypeTraits)]
@@ -913,18 +1132,6 @@ pub struct std_ranges___imove__IterMove___result_const___gnu_cxx___normal_iterat
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-pub struct std_ranges___imove__IterMove___result_char_ptrref_ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_ranges___imove__IterMove___result_char_ptrconst_ref_ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
 pub struct std_ranges___imove__IterMove___result_std___detail___projected___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_identity____type_ref_
 {}
 #[derive(TypeTraits)]
@@ -948,18 +1155,6 @@ pub struct std_ranges___imove__IterMove___result_std___detail___projected_char_p
 #[byte_size(1)]
 pub struct std_ranges___imove__IterMove___result_const_std___detail___projected_char_ptr__std_identity____type_ref_
 {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_ranges___imove__IterMove___result_const_char_ptrref_ {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(1)]
-pub struct std_ranges___imove__IterMove___result_const_char_ptrconst_ref_ {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1152,6 +1347,33 @@ pub struct std_ranges___imove__IterMove___result_std___detail___projected_const_
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges___imove__IterMove___result_const_std___detail___projected_const_int_ptr__std_identity____type_ref_
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_std___cpp2rust_deque_iterator_int__true__ref_ {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_std___cpp2rust_deque_iterator_int__true__ref_
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ref_
+{}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct std_ranges___imove__IterMove___result_const_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ref_
 {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1412,18 +1634,18 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     }
     pub fn operator_add_assign(
         this: LvalueRef<Self>,
-        mut n: isize,
+        mut n: i64,
     ) -> LvalueRef<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> {
         let this = this.as_pointer();
         std___cpp2rust_deque_iterator_int__false_::operator_sub_assign(
             LvalueRef::bind(field_ptr!(this, base_)),
-            n,
+            n as isize,
         );
         return LvalueRef::bind((this).clone());
     }
 }
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
     type Reference = LvalueRef<i32>;
@@ -1442,7 +1664,7 @@ pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
     type Reference = LvalueRef<Const<i32>>;
@@ -1455,7 +1677,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1463,7 +1685,7 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pa
 #[byte_size(8)]
 pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { #[offset(0)] #[byte_size(8)] base_ : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ , }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { }
-impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
+impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true__ { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1517,7 +1739,7 @@ pub fn operator_eq_8(
 pub fn operator_sub_10(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
-) -> isize {
+) -> i64 {
     let a = a.const_cast();
     let b = b.const_cast();
     return {
@@ -1543,7 +1765,7 @@ pub fn operator_sub_10(
                 LvalueRef::bind(__tmp_3.as_pointer()),
             )
         }
-    };
+    } as i64;
 }
 pub fn make_reverse_iterator_12(
     mut it: std___cpp2rust_deque_iterator_int__false_,
@@ -4562,7 +4784,7 @@ impl std_ranges___advance_fn {
         {
             std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__::operator_add_assign(
                 LvalueRef::bind((it_).clone()),
-                n_ as isize,
+                n_,
             );
         }
     }
@@ -4642,21 +4864,21 @@ impl std_ranges___advance_fn {
         let bound_: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> =
             Rc::new(RefCell::new(bound_));
         {
-            let mut diff_: isize = {
+            let mut diff_: i64 = {
                 operator_sub_10(
                     LvalueRef::bind(bound_.as_pointer()),
                     LvalueRef::bind((it_).clone()),
                 )
             };
-            if diff_ == 0_isize {
+            if diff_ == 0_i64 {
                 return n_;
-            } else if if diff_ > 0_isize {
-                (n_ as isize) >= diff_
+            } else if if diff_ > 0_i64 {
+                n_ >= diff_
             } else {
-                (n_ as isize) <= diff_
+                n_ <= diff_
             } {
                 std_ranges___advance_fn :: operator_call_2_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind((  this   ).clone()) , LvalueRef ::bind ( (it_ ).clone() ) , { ( *bound_.borrow()  ).clone()  } , ) ;
-                return ((n_ as isize) - diff_) as i64;
+                return n_ - diff_;
             } else if n_ != 0_i64 {
                 let mut __do_while = true;
                 'loop_: while __do_while || (false) {
@@ -14355,8 +14577,9 @@ pub fn show_292(
                         });
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14364,8 +14587,9 @@ pub fn show_292(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_293(
@@ -14397,8 +14621,9 @@ pub fn show_293(
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_146));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14406,8 +14631,9 @@ pub fn show_293(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_294(
@@ -14436,8 +14662,9 @@ pub fn show_294(
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_148));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14445,8 +14672,9 @@ pub fn show_294(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_295(x: RvalueRef<std_ranges_single_view_int_>) {
@@ -14469,15 +14697,17 @@ pub fn show_295(x: RvalueRef<std_ranges_single_view_int_>) {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_149));
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                    });
                 }
             };
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_296(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
@@ -14497,15 +14727,17 @@ pub fn show_296(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_150));
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                    });
                 }
             };
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_297(
@@ -14533,8 +14765,9 @@ pub fn show_297(
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_151));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14542,8 +14775,9 @@ pub fn show_297(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_298(
@@ -14570,15 +14804,17 @@ pub fn show_298(
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_152));
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                    });
                 }
             };
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_299(
@@ -14613,8 +14849,9 @@ pub fn show_299(
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_153));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14624,8 +14861,9 @@ pub fn show_299(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_300(
@@ -14650,8 +14888,9 @@ pub fn show_300(
                         });
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14659,8 +14898,9 @@ pub fn show_300(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_301(
@@ -14684,8 +14924,9 @@ pub fn show_301(
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_154));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14693,8 +14934,9 @@ pub fn show_301(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_302(
@@ -14719,8 +14961,9 @@ pub fn show_302(
                         });
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14728,8 +14971,9 @@ pub fn show_302(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_303(x: RvalueRef<std_span_int__18446744073709551615_>) {
@@ -14752,15 +14996,17 @@ pub fn show_303(x: RvalueRef<std_span_int__18446744073709551615_>) {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_155));
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                    });
                 }
             };
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_304(x: LvalueRef<CxxVector<i32>>) {
@@ -14783,15 +15029,17 @@ pub fn show_304(x: LvalueRef<CxxVector<i32>>) {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_156));
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                    });
                 }
             };
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn show_305(
@@ -14820,8 +15068,9 @@ pub fn show_305(
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_158));
                     };
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                        });
                     }
                 };
             }
@@ -14829,8 +15078,9 @@ pub fn show_305(
         }
     }
     {
-        let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+        });
     };
 }
 pub fn test_c_1_306() {
@@ -14932,8 +15182,9 @@ pub fn test_c_1_306() {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_163));
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+            });
         }
     };
     {
@@ -14947,8 +15198,9 @@ pub fn test_c_1_306() {
                     .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_164)));
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+                });
             }
         }
     };
@@ -15011,8 +15263,9 @@ pub fn test_c_1_306() {
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+            });
         }
     };
 }
@@ -15170,8 +15423,8 @@ pub fn test_c_2_308() {
                 {
                     temporary!(__tmp_187: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_188: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match ((  { operator_shl_144 ( LvalueRef ::bind ( {let __bytes = (Ptr::<i8 >::from_string_literal(b"[" ) ).to_c_u8_bytes(); libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));libcc2rs::cout() } ) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_5_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_187,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(w .as_pointer() ) , __tmp_187.as_pointer() , ) }   )) , ParameterObject::bind(temporary!(__tmp_188,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(w .as_pointer() ) , __tmp_188.as_pointer() , ) }   )) ) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ).as_pointer() ,) { (__tmp_186,) => { {let __bytes = (Ptr::<i8 >::from_string_literal(b"]" ) ).to_c_u8_bytes(); __tmp_186.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));} } }
+                    match ((  { operator_shl_144 ( LvalueRef ::bind ( {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"[" ) )));libcc2rs::cout() } ) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_5_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_187,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(w .as_pointer() ) , __tmp_187.as_pointer() , ) }   )) , ParameterObject::bind(temporary!(__tmp_188,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(w .as_pointer() ) , __tmp_188.as_pointer() , ) }   )) ) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ).as_pointer() ,) { (__tmp_186,) => { {__tmp_186.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"]" ) )));} } }
                 };
             }
             std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator :: operator_inc_5 ( LvalueRef::bind(__begin1 .as_pointer() ) , ) ;
@@ -15576,8 +15829,9 @@ pub fn test_c_4_312() {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_227));
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+            });
         }
     };
     {
@@ -15624,8 +15878,9 @@ pub fn test_c_4_312() {
             }
         };
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b" ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b" ")))
+            });
         }
     };
     {
@@ -15860,8 +16115,9 @@ pub fn test_c_4_312() {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\n")))
+                });
             }
         }
     };

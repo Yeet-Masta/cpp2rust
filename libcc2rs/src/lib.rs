@@ -76,12 +76,14 @@ pub use member_ptr::{DataMemberPointer, MemberFunctionPointer};
 mod exception;
 pub use exception::{
     Caught, Conversion, ElementsGuard, ExceptionPtr, Flow, NoExcept, ReturnGuard, ScopeGuard,
-    TerminateFunction, UnwindGuard, catch, current_exception, get_terminate, get_unexpected,
-    rethrow, rethrow_exception, set_terminate, set_unexpected, terminate, throw, throw_unsafe,
-    uncaught_exceptions, unexpected,
+    TerminateFunction, UnwindGuard, catch, current_exception, current_exception_type,
+    get_terminate, get_unexpected, rethrow, rethrow_exception, set_terminate, set_unexpected,
+    terminate, throw, throw_unsafe, uncaught_exceptions, unexpected,
 };
 
 pub mod coroutine;
+mod demangle;
+pub use demangle::demangle;
 
 mod tag;
 pub use tag::Tag;

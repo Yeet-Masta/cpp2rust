@@ -34,10 +34,7 @@ pub unsafe fn operator_shl_0(
                     }
                 };
                 {
-                    (*out).put_str(
-                        ::std::ffi::CStr::from_ptr((c", ".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*out).put_c_str((c", ".as_ptr()) as *const libc::c_char);
                 }
             };
             {
@@ -81,10 +78,7 @@ pub unsafe fn operator_shl_1(
                     as *mut Stream,)
                 {
                     (__tmp_2,) => {
-                        (*__tmp_2).put_str(
-                            ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*__tmp_2).put_c_str((c"->".as_ptr()) as *const libc::c_char);
                         &mut (*__tmp_2)
                     }
                 });
@@ -95,10 +89,7 @@ pub unsafe fn operator_shl_1(
                 as *mut Stream,)
             {
                 (__tmp_1,) => {
-                    (*__tmp_1).put_str(
-                        ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*__tmp_1).put_c_str((c"->".as_ptr()) as *const libc::c_char);
                     &mut (*__tmp_1)
                 }
             });
@@ -110,10 +101,7 @@ pub unsafe fn operator_shl_1(
             let _out: *mut Stream = &mut (*match ((({
                 let _out: *mut Stream = &mut (*match ((({
                     let _out: *mut Stream = &mut (*{
-                        (*__chain0).put_str(
-                            ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*__chain0).put_c_str((c"->".as_ptr()) as *const libc::c_char);
                         &mut (*__chain0)
                     });
                     operator_shl_0(
@@ -125,10 +113,7 @@ pub unsafe fn operator_shl_1(
                     as *mut Stream,)
                 {
                     (__tmp_4,) => {
-                        (*__tmp_4).put_str(
-                            ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
-                                .to_bytes(),
-                        );
+                        (*__tmp_4).put_c_str((c"->".as_ptr()) as *const libc::c_char);
                         &mut (*__tmp_4)
                     }
                 });
@@ -139,10 +124,7 @@ pub unsafe fn operator_shl_1(
                 as *mut Stream,)
             {
                 (__tmp_3,) => {
-                    (*__tmp_3).put_str(
-                        ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*__tmp_3).put_c_str((c"->".as_ptr()) as *const libc::c_char);
                     &mut (*__tmp_3)
                 }
             });
@@ -153,10 +135,7 @@ pub unsafe fn operator_shl_1(
         return LvalueRef::bind(
             &mut (*(({
                 let _out: *mut Stream = &mut (*{
-                    (*__chain1).put_str(
-                        ::std::ffi::CStr::from_ptr((c"->".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*__chain1).put_c_str((c"->".as_ptr()) as *const libc::c_char);
                     &mut (*__chain1)
                 });
                 operator_shl_0(
@@ -250,9 +229,7 @@ impl Logger {
     ) -> LvalueRef<Logger> {
         let this = this.as_ptr() as *mut Logger;
         {
-            ((*this).text_).put_str(
-                ::std::ffi::CStr::from_ptr(((*value).as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            ((*this).text_).put_c_str(((*value).as_ptr()) as *const libc::c_char);
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -275,10 +252,7 @@ impl Destructible for Logger {
             temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 match ({
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"[".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"[".as_ptr()) as *const libc::c_char);
                     &raw mut (*libcc2rs::cout_unsafe())
                 } as *mut Stream,)
                 {
@@ -291,10 +265,7 @@ impl Destructible for Logger {
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"]\n".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"]\n".as_ptr()) as *const libc::c_char);
                 }
             }
         };

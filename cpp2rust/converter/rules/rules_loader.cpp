@@ -2368,18 +2368,25 @@ bool PragmaHandler::EnterLibraryFiles(clang::Preprocessor &PP,
   return true;
 }
 
-// Checks the concepts that are attributes of the translated classes. This
-// instantiates their comparisons, whose code needs rules, too.
-class ComparisonInstantiator : public ProgramVisitor<ComparisonInstantiator> {
+// Checks the traits and concepts that are attributes of the translated classes.
+// This instantiates the functions that they use, whose code needs rules, too.
+class TraitInstantiator : public ProgramVisitor<TraitInstantiator> {
 public:
-  explicit ComparisonInstantiator(clang::Sema &sema)
+  explicit TraitInstantiator(clang::Sema &sema)
       : sema_(sema), uses_(sema.getASTContext()) {}
 
   void Run() {
-    TraverseDecl(sema_.getASTContext().getTranslationUnitDecl());
+    auto &ctx = sema_.getASTContext();
+    TraverseDecl(ctx.getTranslationUnitDecl());
     for (auto *record : records_) {
-      SatisfiesStdConcept(sema_, "three_way_comparable",
-                          {sema_.getASTContext().getCanonicalTagType(record)});
+      auto type = ctx.getCanonicalTagType(record);
+      if (!CopyInstantiatesClass(record)) {
+        EvaluateTypeTrait(sema_, clang::TT_IsNothrowConstructible,
+                          {type, ctx.getRValueReferenceType(type)});
+        EvaluateTypeTrait(sema_, clang::TT_IsConstructible,
+                          {type, ctx.getLValueReferenceType(type.withConst())});
+      }
+      SatisfiesStdConcept(sema_, "three_way_comparable", {type});
     }
     sema_.PerformPendingInstantiations();
   }
@@ -2404,6 +2411,39 @@ public:
 private:
   bool IsInSystemHeader(const clang::Decl *decl) const {
     return sema_.getSourceManager().isInSystemHeader(decl->getLocation());
+  }
+
+  // Whether the choice of the constructor that copies an object instantiates a
+  // class that the program doesn't, which may not compile. Those of std do.
+  static bool CopyInstantiatesClass(const clang::CXXRecordDecl *record) {
+    if (!record || !record->hasDefinition()) {
+      return false;
+    }
+    for (auto *ctor : record->ctors()) {
+      if (ctor->getNumParams() == 0 || ctor->getMinRequiredArguments() > 1) {
+        continue;
+      }
+      auto *param = ctor->getParamDecl(0)
+                        ->getType()
+                        .getNonReferenceType()
+                        ->getAsCXXRecordDecl();
+      if (clang::isa_and_nonnull<clang::ClassTemplateSpecializationDecl>(
+              param) &&
+          !param->isInStdNamespace() && !param->hasDefinition()) {
+        return true;
+      }
+    }
+    auto instantiates = [](clang::QualType type) {
+      return CopyInstantiatesClass(
+          type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl());
+    };
+    return llvm::any_of(record->bases(),
+                        [&](const clang::CXXBaseSpecifier &base) {
+                          return instantiates(base.getType());
+                        }) ||
+           llvm::any_of(record->fields(), [&](const clang::FieldDecl *field) {
+             return instantiates(field->getType());
+           });
   }
 
   clang::Sema &sema_;
@@ -2782,7 +2822,12 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
     auto include = [&](bool is_c) {
       for (const auto &header : builtins.NeededHeaders()) {
         if (header.ends_with(".h") == is_c) {
-          includes += std::format("#include <{}>\n", header);
+          // <complex.h> doesn't declare them in C++.
+          includes +=
+              std::format("#include <{}>\n",
+                          header == "complex.h" && ctx.getLangOpts().CPlusPlus
+                              ? "bits/cpp2rust_c_complex.h"
+                              : header);
         }
       }
     };
@@ -2800,8 +2845,8 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
         nullptr, tok.getLocation());
     return;
   }
-  if (ctx.getLangOpts().CPlusPlus20) {
-    ComparisonInstantiator(sema).Run();
+  if (ctx.getLangOpts().CPlusPlus14) {
+    TraitInstantiator(sema).Run();
   }
   ResolveFunctionAliases(ctx);
 

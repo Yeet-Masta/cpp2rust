@@ -871,12 +871,15 @@ fn main_0() -> i32 {
     assert!(({ any_cast_9((n).clone(),) }).is_null());
     return 0;
 }
+thread_local!(
+    pub static disable_sized_range_10: Value<bool> = Rc::new(RefCell::new(false));
+);
 pub fn type_info_of_5(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_10> = (*first_11.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_11> = (*first_12.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -904,31 +907,31 @@ pub fn type_info_of_5(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_10 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_11 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_11.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_12.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_11.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_11.with(Value::clone).borrow(), info));
+    first_12.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_12.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_10 {
+pub struct Node_11 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_10>,
+    pub next: Ptr<Node_11>,
 }
 thread_local!(
-    static first_11: Value<Ptr<Node_10>> = Rc::new(RefCell::new(Ptr::<Node_10>::null()));
+    static first_12: Value<Ptr<Node_11>> = Rc::new(RefCell::new(Ptr::<Node_11>::null()));
 );
 #[derive(
     Clone,
@@ -949,4 +952,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_2.with(|_| ());
     let _ = value_3.with(|_| ());
     let _ = value_4.with(|_| ());
+    let _ = disable_sized_range_10.with(|_| ());
 }

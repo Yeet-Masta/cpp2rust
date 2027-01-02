@@ -121,8 +121,9 @@ impl T {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"+")))
+                    });
                 };
                 {
                     let mut __tmp_0 = { field!(this, id).read() };
@@ -146,8 +147,9 @@ impl Destructible for T {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"-")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"-")))
+                    });
                 };
                 {
                     let mut __tmp_1 = { field!(this, id).read() };
@@ -207,8 +209,9 @@ impl Destructible for M {
                         goto!('again);
                     }
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"m ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"m ")))
+                        });
                     };
                 }
             });
@@ -237,10 +240,11 @@ pub fn loops_2(mut n: i32) {
                                         break 'loop_;
                                     }
                                     {
-                                        let __bytes = (Ptr::<i8>::from_string_literal(b"in "))
-                                            .to_c_u8_bytes();
-                                        libcc2rs::cout()
-                                            .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                            __v.put_c_string(
+                                                &(Ptr::<i8>::from_string_literal(b"in ")),
+                                            )
+                                        });
                                     };
                                     if { (*a.borrow()).id } == 3 {
                                         goto!('out);
@@ -253,8 +257,9 @@ pub fn loops_2(mut n: i32) {
                             }
                         }
                         {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b"| ")).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"| ")))
+                            });
                         };
                     }
                     (*a.borrow_mut()).id.postfix_inc();
@@ -263,8 +268,9 @@ pub fn loops_2(mut n: i32) {
         }
         'out: {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"out\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"out\n")))
+                });
             };
         }
     });
@@ -308,16 +314,18 @@ pub fn sw_3(mut n: i32) -> i32 {
                             goto!('two);
                         }
                         {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b"no")).to_c_u8_bytes();
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"no")))
+                            });
                         };
                     }
                     break;
                 }
                 __v if __v == 2 => 'two: {
                     {
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"two ")).to_c_u8_bytes();
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"two ")))
+                        });
                     };
                     break;
                 }
@@ -352,8 +360,9 @@ pub fn sw_3(mut n: i32) -> i32 {
         '__l0: {}
         'end: {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"end ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"end ")))
+                });
             };
         }
         '__l1: {

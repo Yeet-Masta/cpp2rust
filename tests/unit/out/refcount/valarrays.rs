@@ -2816,8 +2816,7 @@ pub fn swap_25(a: LvalueRef<std_valarray_double_>, b: LvalueRef<std_valarray_dou
 pub fn show_26(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_double_>>) {
     let v = v.const_cast();
     {
-        let __bytes = (n).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(n)));
     };
     {
         let __begin0: Value<Ptr<f64>> =
@@ -2846,8 +2845,7 @@ pub fn show_26(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_double_>>) {
 pub fn show_27(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_int_>>) {
     let v = v.const_cast();
     {
-        let __bytes = (n).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(n)));
     };
     {
         let __begin0: Value<Ptr<i32>> =
@@ -2876,8 +2874,7 @@ pub fn show_27(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_int_>>) {
 pub fn show_28(mut n: Ptr<i8>, v: LvalueRef<Const<std_valarray_bool_>>) {
     let v = v.const_cast();
     {
-        let __bytes = (n).to_c_u8_bytes();
-        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(n)));
     };
     {
         let __begin0: Value<Ptr<bool>> =

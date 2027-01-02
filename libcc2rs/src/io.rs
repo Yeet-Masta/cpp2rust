@@ -28,6 +28,16 @@ fn flush_unsafe(stream: *mut libc::FILE) {
     unsafe { libc::fflush(stream) };
 }
 
+fn seek_unsafe(stream: *mut libc::FILE, offset: i64, whence: i32) -> i64 {
+    unsafe {
+        if libc::fseek(stream, offset, whence) == 0 {
+            libc::ftell(stream)
+        } else {
+            -1
+        }
+    }
+}
+
 const STDIN: StandardStream = StandardStream {
     get: || {
         // std::cin is tied to std::cout.
@@ -36,24 +46,32 @@ const STDIN: StandardStream = StandardStream {
         }
         get(c_stdin())
     },
+    unget: |byte| {
+        c_stdin().with_mut(|file| file.ungetc(byte as i32));
+    },
     write: |_| false,
     flush: || {},
+    seek: |offset, whence| c_stdin().with_mut(|file| file.seek(offset, whence)),
 };
 const STDOUT: StandardStream = StandardStream {
     get: || None,
+    unget: |_| {},
     write: |bytes| put(c_stdout(), bytes),
     flush: || {
         crate::c_fflush(c_stdout());
     },
+    seek: |offset, whence| c_stdout().with_mut(|file| file.seek(offset, whence)),
 };
 const STDERR: StandardStream = StandardStream {
     get: || None,
+    unget: |_| {},
     write: |bytes| {
         // So is std::cerr.
         crate::c_fflush(c_stdout());
         put(c_stderr(), bytes)
     },
     flush: || {},
+    seek: |offset, whence| c_stderr().with_mut(|file| file.seek(offset, whence)),
 };
 const STDIN_UNSAFE: StandardStream = StandardStream {
     get: || {
@@ -61,18 +79,26 @@ const STDIN_UNSAFE: StandardStream = StandardStream {
         flush_unsafe(unsafe { LIBC_STDOUT });
         get_unsafe(unsafe { LIBC_STDIN })
     },
+    unget: |byte| {
+        unsafe { libc::ungetc(byte as i32, LIBC_STDIN) };
+    },
     write: |_| false,
     flush: || {},
+    seek: |offset, whence| seek_unsafe(unsafe { LIBC_STDIN }, offset, whence),
 };
 const STDOUT_UNSAFE: StandardStream = StandardStream {
     get: || None,
+    unget: |_| {},
     write: |bytes| put_unsafe(unsafe { LIBC_STDOUT }, bytes),
     flush: || flush_unsafe(unsafe { LIBC_STDOUT }),
+    seek: |offset, whence| seek_unsafe(unsafe { LIBC_STDOUT }, offset, whence),
 };
 const STDERR_UNSAFE: StandardStream = StandardStream {
     get: || None,
+    unget: |_| {},
     write: |bytes| put_unsafe(unsafe { LIBC_STDERR }, bytes),
     flush: || flush_unsafe(unsafe { LIBC_STDERR }),
+    seek: |offset, whence| seek_unsafe(unsafe { LIBC_STDERR }, offset, whence),
 };
 
 fn shared(stream: StandardStream) -> Value<Stream> {
@@ -82,7 +108,7 @@ fn shared(stream: StandardStream) -> Value<Stream> {
 crate::thread::runtime_static! {
     static CIN: Value<Stream> = shared(STDIN);
     static COUT: Value<Stream> = shared(STDOUT);
-    static CERR: Value<Stream> = shared(STDERR);
+    static CERR: Value<Stream> = Rc::new(RefCell::new(Stream::standard_error(STDERR)));
     static CLOG: Value<Stream> = shared(STDERR);
 }
 
@@ -94,14 +120,14 @@ unsafe impl Sync for UnsafeStream {}
 
 macro_rules! unsafe_stream {
     ($stream:expr) => {
-        UnsafeStream(LazyLock::new(|| UnsafeCell::new(Stream::standard($stream))))
+        UnsafeStream(LazyLock::new(|| UnsafeCell::new($stream)))
     };
 }
 
-static CIN_UNSAFE: UnsafeStream = unsafe_stream!(STDIN_UNSAFE);
-static COUT_UNSAFE: UnsafeStream = unsafe_stream!(STDOUT_UNSAFE);
-static CERR_UNSAFE: UnsafeStream = unsafe_stream!(STDERR_UNSAFE);
-static CLOG_UNSAFE: UnsafeStream = unsafe_stream!(STDERR_UNSAFE);
+static CIN_UNSAFE: UnsafeStream = unsafe_stream!(Stream::standard(STDIN_UNSAFE));
+static COUT_UNSAFE: UnsafeStream = unsafe_stream!(Stream::standard(STDOUT_UNSAFE));
+static CERR_UNSAFE: UnsafeStream = unsafe_stream!(Stream::standard_error(STDERR_UNSAFE));
+static CLOG_UNSAFE: UnsafeStream = unsafe_stream!(Stream::standard(STDERR_UNSAFE));
 
 crate::thread::runtime_static! {
     static C_STDIN: Value<CFile> = Rc::new(RefCell::new(CFile::new(0)));

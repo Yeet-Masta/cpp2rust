@@ -19,7 +19,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_K__int___f
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_K__int___false__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (K, i32);
     type Pointer = *mut (K, i32);
     type Reference = LvalueRef<(K, i32)>;
@@ -37,7 +37,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_K__int___t
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_const_K__int___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (K, i32);
     type Pointer = *const (K, i32);
     type Reference = LvalueRef<Const<(K, i32)>>;

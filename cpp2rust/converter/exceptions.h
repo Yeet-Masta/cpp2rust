@@ -4,6 +4,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 #include <clang/AST/ASTContext.h>
+#include <llvm/ADT/ArrayRef.h>
 
 #include <string>
 
@@ -15,6 +16,10 @@ inline constexpr const char kThrownObject[] = "__thrown";
 // of the exceptions, and initializes the variables of the handlers from
 // kThrownObject.
 void PrepareExceptions(clang::ASTContext &ctx);
+
+// The types of pointers that the handlers of the translation unit catch, each
+// of which catches a nullptr too.
+llvm::ArrayRef<clang::QualType> GetCaughtPointers();
 
 // Finds whether the code of the translation unit catches exceptions.
 void CollectCatches(clang::ASTContext &ctx);

@@ -17,44 +17,9 @@ typename __gnu_cxx::__promote_2<T, U>::__type atan2(T x, U y) {
   return std::atan2(static_cast<R>(x), static_cast<R>(y));
 }
 template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type hypot(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::hypot(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
 typename __gnu_cxx::__promote_2<T, U>::__type pow(T x, U y) {
   typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
   return std::pow(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type fmax(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::fmax(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type fmin(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::fmin(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type fdim(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::fdim(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type copysign(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::copysign(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type remainder(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::remainder(static_cast<R>(x), static_cast<R>(y));
-}
-template <class T, class U>
-typename __gnu_cxx::__promote_2<T, U>::__type nextafter(T x, U y) {
-  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
-  return std::nextafter(static_cast<R>(x), static_cast<R>(y));
 }
 template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
@@ -103,6 +68,78 @@ tanh(T x) {
 }
 template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+exp(T x) {
+  return std::exp(static_cast<double>(x));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+log(T x) {
+  return std::log(static_cast<double>(x));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+log10(T x) {
+  return std::log10(static_cast<double>(x));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+fabs(T x) {
+  return std::fabs(static_cast<double>(x));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+ceil(T x) {
+  return std::ceil(static_cast<double>(x));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+floor(T x) {
+  return std::floor(static_cast<double>(x));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
+ldexp(T x, int n) {
+  return std::ldexp(static_cast<double>(x), n);
+}
+
+#if __cplusplus >= 201103L
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type hypot(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::hypot(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type fmax(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::fmax(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type fmin(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::fmin(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type fdim(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::fdim(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type copysign(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::copysign(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type remainder(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::remainder(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T, class U>
+typename __gnu_cxx::__promote_2<T, U>::__type nextafter(T x, U y) {
+  typedef typename __gnu_cxx::__promote_2<T, U>::__type R;
+  return std::nextafter(static_cast<R>(x), static_cast<R>(y));
+}
+template <class T>
+typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
 asinh(T x) {
   return std::asinh(static_cast<double>(x));
 }
@@ -118,11 +155,6 @@ atanh(T x) {
 }
 template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-exp(T x) {
-  return std::exp(static_cast<double>(x));
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
 exp2(T x) {
   return std::exp2(static_cast<double>(x));
 }
@@ -130,16 +162,6 @@ template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
 expm1(T x) {
   return std::expm1(static_cast<double>(x));
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-log(T x) {
-  return std::log(static_cast<double>(x));
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-log10(T x) {
-  return std::log10(static_cast<double>(x));
 }
 template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
@@ -173,21 +195,6 @@ lgamma(T x) {
 }
 template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-fabs(T x) {
-  return std::fabs(static_cast<double>(x));
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-ceil(T x) {
-  return std::ceil(static_cast<double>(x));
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-floor(T x) {
-  return std::floor(static_cast<double>(x));
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
 trunc(T x) {
   return std::trunc(static_cast<double>(x));
 }
@@ -215,11 +222,6 @@ template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
 scalbn(T x, int n) {
   return std::scalbn(static_cast<double>(x), n);
-}
-template <class T>
-typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, double>::__type
-ldexp(T x, int n) {
-  return std::ldexp(static_cast<double>(x), n);
 }
 template <class T>
 typename __gnu_cxx::__enable_if<std::__is_integer<T>::__value, int>::__type
@@ -1277,3 +1279,47 @@ typename __gnu_cxx::__promote_3<T, U, V>::__type lerp(T a, U b, V t) {
   return linear_interpolation(static_cast<R>(a), static_cast<R>(b),
                               static_cast<R>(t));
 }
+
+#if __cplusplus >= 201703L
+// [c.math.hypot3], scaled by the largest operand.
+template <class = void> float hypot(float x, float y, float z) {
+  const float a = std::fabs(x);
+  const float b = std::fabs(y);
+  const float c = std::fabs(z);
+  const float scale = a < b ? (b < c ? c : b) : (a < c ? c : a);
+  if (scale == 0) {
+    return 0;
+  }
+  return scale * std::sqrt(a / scale * (a / scale) + b / scale * (b / scale) +
+                           c / scale * (c / scale));
+}
+template <class = void> double hypot(double x, double y, double z) {
+  const double a = std::fabs(x);
+  const double b = std::fabs(y);
+  const double c = std::fabs(z);
+  const double scale = a < b ? (b < c ? c : b) : (a < c ? c : a);
+  if (scale == 0) {
+    return 0;
+  }
+  return scale * std::sqrt(a / scale * (a / scale) + b / scale * (b / scale) +
+                           c / scale * (c / scale));
+}
+template <class = void>
+long double hypot(long double x, long double y, long double z) {
+  const long double a = std::fabs(x);
+  const long double b = std::fabs(y);
+  const long double c = std::fabs(z);
+  const long double scale = a < b ? (b < c ? c : b) : (a < c ? c : a);
+  if (scale == 0) {
+    return 0;
+  }
+  return scale * std::sqrt(a / scale * (a / scale) + b / scale * (b / scale) +
+                           c / scale * (c / scale));
+}
+template <class T, class U, class V>
+typename __gnu_cxx::__promote_3<T, U, V>::__type hypot(T x, U y, V z) {
+  typedef typename __gnu_cxx::__promote_3<T, U, V>::__type R;
+  return std::hypot(static_cast<R>(x), static_cast<R>(y), static_cast<R>(z));
+}
+#endif
+#endif

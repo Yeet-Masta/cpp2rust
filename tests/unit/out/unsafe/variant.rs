@@ -345,7 +345,7 @@ impl std_variant_Circle__Sq_ {
     }
 }
 impl std_variant_int__std_basic_string_char___double_ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct(this: *mut Self) {
         std___cpp2rust_variant_storage_false__int__std_basic_string_char___double_::constructor_2_1(
             &raw mut (*this).__base,
             *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0),
@@ -937,7 +937,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     }
 }
 impl std_variant_std_monostate__int_ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         std___cpp2rust_variant_storage_true__std_monostate__int_::constructor_2_1(
             &raw mut (*this).__base,
             *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_index_0),
@@ -2650,10 +2650,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(
-        v,
-        std_variant_int__std_basic_string_char___double_::constructor_1_1()
-    );
+    object!(v, std_variant_int__std_basic_string_char___double_());
     libc::printf(
         c"%zu %d\n".as_ptr() as *const libc::c_char,
         std_variant_int__std_basic_string_char___double_::index(LvalueRef::bind(&raw const v)),
@@ -2892,7 +2889,7 @@ libc:: printf ( c"%s\n" .as_ptr() as *const libc::c_char ,   (  * s   ).as_ptr()
         }
     };
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, k);
-    object!(m, std_variant_std_monostate__int_::constructor_1_1());
+    object!(m, std_variant_std_monostate__int_::construct_1());
     libc::printf(
         c"%zu\n".as_ptr() as *const libc::c_char,
         std_variant_std_monostate__int_::index(LvalueRef::bind(&raw const m)),

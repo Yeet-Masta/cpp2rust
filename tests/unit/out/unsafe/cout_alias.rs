@@ -21,9 +21,7 @@ unsafe fn main_0() -> i32 {
         &raw mut (*libcc2rs::cerr_unsafe()) as *mut Stream
     };
     {
-        (*os1).put_str(
-            ::std::ffi::CStr::from_ptr((c"hello\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*os1).put_c_str((c"hello\n".as_ptr()) as *const libc::c_char);
     };
     let os2: *mut Stream = if cond {
         &raw mut (*libcc2rs::cout_unsafe()) as *mut Stream
@@ -31,9 +29,7 @@ unsafe fn main_0() -> i32 {
         &raw mut (*libcc2rs::cerr_unsafe()) as *mut Stream
     };
     {
-        (*os2).put_str(
-            ::std::ffi::CStr::from_ptr((c"hello\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*os2).put_c_str((c"hello\n".as_ptr()) as *const libc::c_char);
     };
     let is: *mut Stream = &mut (*libcc2rs::cin_unsafe());
     assert!(((*is).get()) == (-1_i32));

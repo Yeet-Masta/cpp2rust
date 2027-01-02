@@ -183,7 +183,7 @@ impl Default for std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___t
     }
 }
 impl std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_).write(
             <std___unique_ptr_data_Edge_ptr__std_default_delete_Edgearrarr___true_>::default(),
         );
@@ -266,7 +266,7 @@ impl MoveAssignable for std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr
     }
 }
 impl std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         field!(this, data_).write(
             <std___unique_ptr_data_int_ptr__std_default_delete_intarrarr___true_>::default(),
         );
@@ -837,10 +837,10 @@ impl DisjointSet {
         field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(field_ptr!(
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1(field_ptr!(
             this, rank
         ));
-        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::constructor_1_1(field_ptr!(
+        std_unique_ptr_intarrarr__std_default_delete_intarrarr__::construct_1(field_ptr!(
             this, parent
         ));
         field!(this, n).write(0_i32);
@@ -871,7 +871,7 @@ impl Graph {
         field!(this, E).write({ (*_a0.upgrade().deref()).E });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::constructor_1_1(field_ptr!(
+        std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::construct_1(field_ptr!(
             this, edges
         ));
         field!(this, V).write(0_i32);

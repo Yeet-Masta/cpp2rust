@@ -46,8 +46,8 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__ {
             )))
         });
     }
-    pub fn store(this: LvalueRef<Self>, mut value: i32, mut _a1: std_memory_order) {
-        let this = this.as_pointer();
+    pub fn store(this: LvalueRef<Const<Self>>, mut value: i32, mut _a1: std_memory_order) {
+        let this = this.const_cast();
         ::libcc2rs::atomic_store(
             {
                 std___cpp2rust_atomic_reference_int_::__object(LvalueRef::bind(field_ptr!(
@@ -110,8 +110,8 @@ pub struct std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_reference_in
     pub __base: std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_reference_int__,
 }
 impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_reference_int__ {
-    pub fn operator_add_assign(this: LvalueRef<Self>, mut n: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_add_assign(this: LvalueRef<Const<Self>>, mut n: i32) -> i32 {
+        let this = this.const_cast();
         return {
             let __p = {
                 std___cpp2rust_atomic_reference_int_::__object(LvalueRef::bind(field_ptr!(
@@ -174,6 +174,30 @@ impl Default for std___cpp2rust_atomic_object_int_ {
         { std___cpp2rust_atomic_object_int_ { value_: 0_i32 } }
     }
 }
+pub fn __cpp2rust_atomic_wait_3(
+    object: LvalueRef<Const<Volatile<std_atomic_int_>>>,
+    old: LvalueRef<Const<i32>>,
+) {
+    let object = object.const_cast();
+    let old = old.const_cast();
+    'loop_: while true {
+        let value: Value<i32> = Rc::new(RefCell::new({
+            std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
+                LvalueRef::bind(field_ptr!(field_ptr!(object, __base), __base)),
+                memory_order_seq_cst_0.with(|rc| *rc.borrow()),
+            )
+        }));
+        if ((value.as_pointer()).to_any()).memcmp(&((old).to_any()), ::std::mem::size_of::<i32>())
+            != 0
+        {
+            return;
+        }
+        {
+            libcc2rs::yield_turn();
+            0
+        };
+    }
+}
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
@@ -190,24 +214,12 @@ impl std_atomic_int_ {
     pub fn wait(this: LvalueRef<Const<Self>>, old: i32, mut _a1: std_memory_order) {
         let this = this.const_cast();
         let old: Value<i32> = Rc::new(RefCell::new(old));
-        'loop_: while true {
-            let value: Value<i32> = Rc::new(RefCell::new({
-                std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
-                    LvalueRef::bind(field_ptr!(field_ptr!(this, __base), __base)),
-                    memory_order_seq_cst_0.with(|rc| *rc.borrow()),
-                )
-            }));
-            if ((value.as_pointer()).to_any())
-                .memcmp(&((old.as_pointer()).to_any()), ::std::mem::size_of::<i32>())
-                != 0
-            {
-                return;
-            }
-            {
-                libcc2rs::yield_turn();
-                0
-            };
-        }
+        {
+            __cpp2rust_atomic_wait_3(
+                LvalueRef::bind((this).clone()),
+                LvalueRef::bind(old.as_pointer()),
+            )
+        };
     }
     pub fn notify_all(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -241,7 +253,7 @@ impl std___cpp2rust_atomic_reference_int_ {
     }
     fn __object(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return field!(this, object_).cloned();
+        return ::libcc2rs::VolatileAccess::new().get({ field!(this, object_).cloned() });
     }
 }
 #[derive(TypeTraits)]
@@ -274,8 +286,8 @@ impl std_atomic_flag {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut _a0: i32) {
-        field!(this, value_).write(false);
+    pub fn constructor_2(this: Ptr<Self>, mut value: i32) {
+        field!(this, value_).write(value != 0);
     }
     pub fn test_and_set(this: LvalueRef<Self>, mut _a0: std_memory_order) -> bool {
         let this = this.as_pointer();

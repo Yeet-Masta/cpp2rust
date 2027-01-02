@@ -185,7 +185,7 @@ impl std___unique_ptr_data_int_ptr__std_default_delete_int___true_ {
     }
 }
 impl std_unique_ptr_Inner__std_default_delete_Inner__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_)
             .write(<std___unique_ptr_data_Inner_ptr__std_default_delete_Inner___true_>::default());
     }
@@ -397,7 +397,7 @@ impl Outer {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        std_unique_ptr_Inner__std_default_delete_Inner__::constructor_1_1(&raw mut (*this).inner);
+        std_unique_ptr_Inner__std_default_delete_Inner__::construct_1(&raw mut (*this).inner);
     }
 }
 pub fn main() {

@@ -362,6 +362,8 @@ unsafe fn main_0() -> i32 {
     test_16();
     return 0;
 }
+pub static mut disable_sized_range_17: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
     type EqualResult = bool;
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -566,4 +568,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const next_id_3);
     std::cell::LazyCell::force(&*&raw const always_equal_allocations_10);
     std::cell::LazyCell::force(&*&raw const empty_allocations_13);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_17);
 }

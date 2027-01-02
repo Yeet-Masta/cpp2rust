@@ -33,8 +33,9 @@ pub fn operator_shl_0(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> Lva
                     }
                 };
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b", ")).to_c_u8_bytes();
-                    out.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    out.with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b", ")))
+                    });
                 }
             };
             {
@@ -80,9 +81,11 @@ pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
                                 .as_pointer(),)
                                 {
                                     (__tmp_3,) => {
-                                        let __bytes =
-                                            (Ptr::<i8>::from_string_literal(b"->")).to_c_u8_bytes();
-                                        __tmp_3.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                        __tmp_3.with_mut(|__v: &mut Stream| {
+                                            __v.put_c_string(
+                                                &(Ptr::<i8>::from_string_literal(b"->")),
+                                            )
+                                        });
                                         (__tmp_3).clone()
                                     }
                                 },
@@ -93,8 +96,9 @@ pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
                     .as_pointer(),)
                     {
                         (__tmp_2,) => {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b"->")).to_c_u8_bytes();
-                            __tmp_2.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            __tmp_2.with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"->")))
+                            });
                             (__tmp_2).clone()
                         }
                     },
@@ -112,10 +116,11 @@ pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
                                 match (({
                                     operator_shl_0(
                                         LvalueRef::bind({
-                                            let __bytes = (Ptr::<i8>::from_string_literal(b"->"))
-                                                .to_c_u8_bytes();
-                                            __chain0
-                                                .with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                            __chain0.with_mut(|__v: &mut Stream| {
+                                                __v.put_c_string(
+                                                    &(Ptr::<i8>::from_string_literal(b"->")),
+                                                )
+                                            });
                                             (__chain0).clone()
                                         }),
                                         LvalueRef::bind(
@@ -126,9 +131,11 @@ pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
                                 .as_pointer(),)
                                 {
                                     (__tmp_5,) => {
-                                        let __bytes =
-                                            (Ptr::<i8>::from_string_literal(b"->")).to_c_u8_bytes();
-                                        __tmp_5.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                                        __tmp_5.with_mut(|__v: &mut Stream| {
+                                            __v.put_c_string(
+                                                &(Ptr::<i8>::from_string_literal(b"->")),
+                                            )
+                                        });
                                         (__tmp_5).clone()
                                     }
                                 },
@@ -139,8 +146,9 @@ pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
                     .as_pointer(),)
                     {
                         (__tmp_4,) => {
-                            let __bytes = (Ptr::<i8>::from_string_literal(b"->")).to_c_u8_bytes();
-                            __tmp_4.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                            __tmp_4.with_mut(|__v: &mut Stream| {
+                                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"->")))
+                            });
                             (__tmp_4).clone()
                         }
                     },
@@ -153,8 +161,9 @@ pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
             ({
                 operator_shl_0(
                     LvalueRef::bind({
-                        let __bytes = (Ptr::<i8>::from_string_literal(b"->")).to_c_u8_bytes();
-                        __chain1.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                        __chain1.with_mut(|__v: &mut Stream| {
+                            __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"->")))
+                        });
                         (__chain1).clone()
                     }),
                     LvalueRef::bind(array_field_ptr!(line, points).offset((6) as isize)),
@@ -250,8 +259,7 @@ impl Logger {
         let this = this.as_pointer();
         {
             let mut __tmp_9 = { (value).clone() };
-            let __bytes = (__tmp_9).to_c_u8_bytes();
-            field!(this, text_).with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            field!(this, text_).with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_9)));
         };
         return LvalueRef::bind((this).clone());
     }
@@ -274,8 +282,9 @@ impl Destructible for Logger {
         {
             match (
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"[")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"[")))
+                    });
                     libcc2rs::cout()
                 },
                 { bytes_to_string(((*this.upgrade().deref()).text_).contents().to_vec()) },
@@ -285,8 +294,9 @@ impl Destructible for Logger {
                 }
             };
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"]\n")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"]\n")))
+                });
             }
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, text_)));

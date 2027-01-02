@@ -97,8 +97,9 @@ impl P {
         field!(this, n).write((*n.upgrade().deref()).clone());
         {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"P")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"P")))
+                });
             };
             {
                 libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(x));
@@ -116,8 +117,9 @@ impl Destructible for P {
         let this = this.as_pointer();
         {
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"~P")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"~P")))
+                });
             };
             {
                 let mut __tmp_0 = { field!(this, x).read() };

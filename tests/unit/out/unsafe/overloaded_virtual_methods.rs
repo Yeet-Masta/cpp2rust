@@ -232,9 +232,7 @@ impl Q {
         let b = b.as_ptr() as *const B;
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"B".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"B".as_ptr()) as *const libc::c_char);
             };
             {
                 (*libcc2rs::cout_unsafe()).put((*b).y);
@@ -244,9 +242,7 @@ impl Q {
     pub unsafe fn visit_2(this: LvalueRef<Self>, mut _a0: i32) {
         let this = this.as_ptr() as *mut Q;
         {
-            (*libcc2rs::cout_unsafe()).put_str(
-                ::std::ffi::CStr::from_ptr((c"int".as_ptr()) as *const libc::c_char).to_bytes(),
-            );
+            (*libcc2rs::cout_unsafe()).put_c_str((c"int".as_ptr()) as *const libc::c_char);
         };
     }
     pub unsafe fn visit_3(this: LvalueRef<Self>, a: LvalueRef<Const<A>>) {
@@ -254,9 +250,7 @@ impl Q {
         let a = a.as_ptr() as *const A;
         {
             {
-                (*libcc2rs::cout_unsafe()).put_str(
-                    ::std::ffi::CStr::from_ptr((c"A".as_ptr()) as *const libc::c_char).to_bytes(),
-                );
+                (*libcc2rs::cout_unsafe()).put_c_str((c"A".as_ptr()) as *const libc::c_char);
             };
             {
                 (*libcc2rs::cout_unsafe()).put((*a).x);

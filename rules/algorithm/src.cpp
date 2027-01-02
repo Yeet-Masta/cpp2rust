@@ -15,17 +15,23 @@ template <typename T1> void f1(T1 first, T1 last) {
 
 // Values of different types are converted, compared and assigned by the
 // functions of library.h, as C++ selects.
-template <typename T1, typename T2,
-          typename = typename std::enable_if<std::is_same<
-              typename std::iterator_traits<T1>::value_type,
-              typename std::iterator_traits<T2>::value_type>::value>::type>
+template <
+    typename T1, typename T2,
+    typename = typename std::enable_if<
+        std::is_same<typename std::iterator_traits<T1>::value_type,
+                     typename std::iterator_traits<T2>::value_type>::value &&
+        !std::is_arithmetic<
+            typename std::iterator_traits<T1>::reference>::value>::type>
 T2 f2(T1 first, T1 last, T2 d_first) {
   return std::copy(first, last, d_first);
 }
 
 template <class T1, class T2,
-          typename = typename std::enable_if<std::is_same<
-              typename std::iterator_traits<T1>::value_type, T2>::value>::type>
+          typename = typename std::enable_if<
+              std::is_same<typename std::iterator_traits<T1>::value_type,
+                           T2>::value &&
+              !std::is_arithmetic<
+                  typename std::iterator_traits<T1>::reference>::value>::type>
 T1 f3(T1 first, T1 last, const T2 &value) {
   return std::find(first, last, value);
 }

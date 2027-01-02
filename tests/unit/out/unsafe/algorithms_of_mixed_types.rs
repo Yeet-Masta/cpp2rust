@@ -547,8 +547,8 @@ pub unsafe fn fill_n_4(
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<Vec<libc::c_char>>;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i) < (n) {
+        let mut i: i64 = n as i64;
+        'loop_: while (i) > (0_i64) {
             'for_body: {
                 match (
                     ((Indirection::indirection((first).bind_lvalue_const())).as_ptr()
@@ -564,7 +564,7 @@ pub unsafe fn fill_n_4(
                 };
                 PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
             }
-            i.prefix_inc();
+            i.prefix_dec();
         }
     }
     Constructor::construct(__return, ((first).bind_rvalue(),));

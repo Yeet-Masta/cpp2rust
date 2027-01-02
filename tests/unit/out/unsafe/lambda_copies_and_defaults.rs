@@ -17,7 +17,7 @@ pub struct std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_tree_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;

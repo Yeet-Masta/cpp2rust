@@ -22,8 +22,9 @@ impl T {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"+")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"+")))
+                    });
                 };
                 {
                     let mut __tmp_0 = { field!(this, id).read() };
@@ -42,8 +43,9 @@ impl Destructible for T {
         {
             {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"-")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"-")))
+                    });
                 };
                 {
                     let mut __tmp_1 = { field!(this, id).read() };
@@ -77,8 +79,9 @@ impl Destructible for B {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            let __bytes = (Ptr::<i8>::from_string_literal(b"B ")).to_c_u8_bytes();
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"B ")))
+            });
         };
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, b)));
     }
@@ -117,14 +120,16 @@ impl Destructible for M {
             if field!(this, n).read() == 2 {
                 object!(k, T::constructor_1(7));
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"x ")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"x ")))
+                    });
                 };
                 break '__body;
             }
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"m ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"m ")))
+                });
             };
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, t)));
@@ -205,8 +210,9 @@ impl Destructible for V {
         '__body: {
             object!(l, T::constructor_1(2));
             {
-                let __bytes = (Ptr::<i8>::from_string_literal(b"V ")).to_c_u8_bytes();
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                    __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"V ")))
+                });
             };
         }
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, t)));

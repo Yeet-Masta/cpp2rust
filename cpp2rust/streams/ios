@@ -6,10 +6,12 @@
 #ifndef _GLIBCXX_IOS
 #define _GLIBCXX_IOS 1
 
+#define __glibcxx_want_ios_noreplace
 #include <bits/basic_ios.h>
 #include <bits/char_traits.h>
 #include <bits/ios_base.h>
 #include <bits/localefwd.h>
+#include <bits/version.h>
 #include <exception>
 #include <iosfwd>
 #include <streambuf>

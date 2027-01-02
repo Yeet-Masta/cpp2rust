@@ -1436,10 +1436,7 @@ impl std_ostream_iterator_int__char__std_char_traits_char__ {
         };
         if !(((*this).delimiter_).is_null()) {
             {
-                (*(*this).stream_).put_str(
-                    ::std::ffi::CStr::from_ptr(((*this).delimiter_) as *const libc::c_char)
-                        .to_bytes(),
-                );
+                (*(*this).stream_).put_c_str(((*this).delimiter_) as *const libc::c_char);
             };
         }
         return LvalueRef::bind(&mut (*this));
@@ -2407,9 +2404,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        (*libcc2rs::cout_unsafe()).put_str(
-            ::std::ffi::CStr::from_ptr((c"\n".as_ptr()) as *const libc::c_char).to_bytes(),
-        );
+        (*libcc2rs::cout_unsafe()).put_c_str((c"\n".as_ptr()) as *const libc::c_char);
     };
     let mut in_: Stream = {
         temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -2825,25 +2820,45 @@ pub unsafe fn copy_if_44(
     }
     return out;
 }
+pub static mut value_47: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct cpp2rust_library_is_streambuf_iterator_const_char_ptr_ {
+    __empty: EmptyObject,
+}
 pub unsafe fn copy_n_46(
     mut first: *const libc::c_char,
     mut n: i32,
     mut out: std_back_insert_iterator_std_basic_string_char__,
 ) -> std_back_insert_iterator_std_basic_string_char__ {
-    {
-        let mut i: i32 = 0;
-        'loop_: while (i) < (n) {
-            'for_body: {
-                std_back_insert_iterator_std_basic_string_char__ :: operator_assign_2 ( LvalueRef::bind(&raw mut ( * ((std_back_insert_iterator_std_basic_string_char__ :: operator_deref ( LvalueRef::bind(&raw mut out ) , ) ).as_ptr() as *mut std_back_insert_iterator_std_basic_string_char__ ) ) ) , LvalueRef ::bind ( & ( * first ) ) , ) ;
-                std_back_insert_iterator_std_basic_string_char__::operator_inc_5(LvalueRef::bind(
-                    &raw mut out,
-                ));
-                first.prefix_inc();
-            }
-            i.prefix_inc();
-        }
+    let mut count: i64 = n as i64;
+    if (count) <= (0_i64) {
+        return out;
     }
-    return out;
+    'loop_: while true {
+        std_back_insert_iterator_std_basic_string_char__::operator_assign_2(
+            LvalueRef::bind(
+                &raw mut (*((std_back_insert_iterator_std_basic_string_char__::operator_deref(
+                    LvalueRef::bind(&raw mut out),
+                ))
+                .as_ptr()
+                    as *mut std_back_insert_iterator_std_basic_string_char__)),
+            ),
+            LvalueRef::bind(&(*first)),
+        );
+        std_back_insert_iterator_std_basic_string_char__::operator_inc_5(LvalueRef::bind(
+            &raw mut out,
+        ));
+        if (*count.prefix_dec()) == (0_i64) {
+            {}
+            return out;
+        }
+        first.prefix_inc();
+    }
+    panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn transform_43(
     first: ParameterObject<RandomAccessIterator<i32>>,
@@ -3087,4 +3102,6 @@ impl MoveAssignable for std_list_int__std_allocator_int__ {
         unreachable!("std_list_int__std_allocator_int__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const value_47);
+}

@@ -20,6 +20,8 @@ public:
   typedef typename Traits::int_type int_type;
   typedef typename Traits::pos_type pos_type;
   typedef typename Traits::off_type off_type;
+  typedef num_put<CharT, ostreambuf_iterator<CharT, Traits>> __num_put_type;
+  typedef num_get<CharT, istreambuf_iterator<CharT, Traits>> __num_get_type;
 
   explicit basic_ios(basic_streambuf<CharT, Traits> *buffer)
       : buffer_(nullptr), tie_(nullptr), fill_(), has_fill_(false) {

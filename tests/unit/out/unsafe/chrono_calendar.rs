@@ -2459,9 +2459,9 @@ impl std_chrono_month {
         let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
         (*this).value_ = std_chrono_month::__add(
             (*this).value_ as u32,
-            -std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
+            -((std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
                 &raw const (*n),
-            )),
+            ))) % (12_i64)),
         );
         return LvalueRef::bind(&mut (*this));
     }
@@ -2485,7 +2485,7 @@ impl std_chrono_month {
         ));
     }
     unsafe fn __add(mut value: u32, mut n: i64) -> u8 {
-        let mut month: i64 = (((value as i64) + (n)) - (1_i64)) % (12_i64);
+        let mut month: i64 = (((value as i64) + ((n) % (12_i64))) - (1_i64)) % (12_i64);
         return ((if (month) < (0_i64) {
             (month) + (12_i64)
         } else {
@@ -2838,9 +2838,9 @@ impl std_chrono_weekday {
         let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
         (*this).value_ = std_chrono_weekday::__of(
             (((*this).value_ as i64) - (4_i64))
-                + (std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
+                + ((std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                     &raw const (*n),
-                ))),
+                ))) % (7_i64)),
         );
         return LvalueRef::bind(&mut (*this));
     }
@@ -2859,9 +2859,9 @@ impl std_chrono_weekday {
                     std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
                         &raw mut __tmp_128,
                         LvalueRef::bind(temporary!(
-                            __tmp_129 = -std_chrono_duration_long__std_ratio_86400__1__::count(
+                            __tmp_129 = -((std_chrono_duration_long__std_ratio_86400__1__::count(
                                 LvalueRef::bind(&raw const (*n)),
-                            )
+                            )) % (7_i64))
                         ))
                     )
                 );

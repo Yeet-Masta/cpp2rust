@@ -133,6 +133,12 @@ public:
     }
     claimed_ = true;
   }
+  void check_unclaimed() {
+    lock_guard<mutex> lock(mutex_);
+    if (claimed_) {
+      throw future_error(future_errc::promise_already_satisfied);
+    }
+  }
   void unclaim() {
     lock_guard<mutex> lock(mutex_);
     claimed_ = false;
@@ -519,11 +525,13 @@ public:
   }
   void operator()(Args... args) {
     check();
+    state_->check_unclaimed();
     task_->run(*state_, std::forward<Args>(args)...);
     state_->finish();
   }
   void make_ready_at_thread_exit(Args... args) {
     check();
+    state_->check_unclaimed();
     task_->run(*state_, std::forward<Args>(args)...);
     shared_ptr<__cpp2rust_future_state<R>> state = state_;
     __cpp2rust_at_thread_exit([state] { state->finish(); });
@@ -633,13 +641,22 @@ async(launch policy, F &&f, Args &&...args) {
   typedef __cpp2rust_async_call<R, typename decay<F>::type,
                                 typename decay<Args>::type...>
       Call;
-  Call call(true_type(), std::forward<F>(f), std::forward<Args>(args)...);
   shared_ptr<__cpp2rust_future_state<R>> state;
   if ((policy & launch::async) == launch::async) {
-    state.reset(new __cpp2rust_async_state<R, Call>(std::move(call)));
-  } else {
-    state.reset(new __cpp2rust_deferred_state<R, Call>(std::move(call)));
+    try {
+      Call call(true_type(), std::forward<F>(f), std::forward<Args>(args)...);
+      state.reset(new __cpp2rust_async_state<R, Call>(std::move(call)));
+      return future<R>(std::move(state));
+    } catch (const system_error &error) {
+      // There may be no thread for it.
+      if (error.code() != errc::resource_unavailable_try_again ||
+          (policy & launch::deferred) != launch::deferred) {
+        throw;
+      }
+    }
   }
+  Call call(true_type(), std::forward<F>(f), std::forward<Args>(args)...);
+  state.reset(new __cpp2rust_deferred_state<R, Call>(std::move(call)));
   return future<R>(std::move(state));
 }
 template <class F, class... Args,

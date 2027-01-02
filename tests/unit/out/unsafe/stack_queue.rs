@@ -3167,186 +3167,147 @@ libc:: printf ( c"%d-%d " .as_ptr() as *const libc::c_char ,     * a     ,     *
     );
     return 0;
 }
-pub unsafe fn push_heap_35(
+pub unsafe fn heap_rise_44(
     first: ParameterObject<RandomAccessIterator<i32>>,
-    last: ParameterObject<RandomAccessIterator<i32>>,
+    mut hole: i64,
+    mut top: i64,
+    value: LvalueRef<i32>,
     mut comp: std_less_int_,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
-    let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
-    let mut child: isize = ({
-        let mut __r: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __r,
-            (last).bind_lvalue_const(),
-            (first).bind_lvalue_const(),
-        );
-        __r
-    }) - (1_isize);
-    'loop_: while (child) > (0_isize) {
-        let mut parent: isize = ((child) - (1_isize)) / (2_isize);
-        if !({
-            let _a: *const i32 = &(*Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
-            )
-            .as_ptr());
-            let _b: *const i32 = &(*Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
-            )
-            .as_ptr());
-            std_less_int_::operator_call(
-                LvalueRef::bind(&raw const comp),
-                LvalueRef::bind(_a),
-                LvalueRef::bind(_b),
-            )
-        }) {
-            return;
+    let value = value.as_ptr() as *mut i32;
+    'loop_: while (hole) > (top) {
+        let mut parent: i64 = ((hole) - (1_i64)) / (2_i64);
+        if !(std_less_int_::operator_call(
+            LvalueRef::bind(&raw const comp),
+            LvalueRef::bind(
+                &(*Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(parent as isize)).bind_lvalue_const(),
+                )
+                .as_ptr()),
+            ),
+            LvalueRef::bind(value),
+        )) {
+            break;
         }
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-        );
-        child = parent;
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(parent as isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
+        hole = parent;
     }
+    (*Subscripting::subscripting(
+        (first).bind_lvalue_const(),
+        (&(hole as isize)).bind_lvalue_const(),
+    )
+    .as_ptr()) = *value;
 }
-pub unsafe fn push_heap_37(
+pub unsafe fn heap_rise_45(
     first: ParameterObject<RandomAccessIterator<i32>>,
-    last: ParameterObject<RandomAccessIterator<i32>>,
+    mut hole: i64,
+    mut top: i64,
+    value: LvalueRef<i32>,
     mut comp: std_greater_int_,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
-    let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
-    let mut child: isize = ({
-        let mut __r: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __r,
-            (last).bind_lvalue_const(),
-            (first).bind_lvalue_const(),
-        );
-        __r
-    }) - (1_isize);
-    'loop_: while (child) > (0_isize) {
-        let mut parent: isize = ((child) - (1_isize)) / (2_isize);
-        if !({
-            let _a: *const i32 = &(*Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
-            )
-            .as_ptr());
-            let _b: *const i32 = &(*Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
-            )
-            .as_ptr());
-            std_greater_int_::operator_call(
-                LvalueRef::bind(&raw const comp),
-                LvalueRef::bind(_a),
-                LvalueRef::bind(_b),
-            )
-        }) {
-            return;
+    let value = value.as_ptr() as *mut i32;
+    'loop_: while (hole) > (top) {
+        let mut parent: i64 = ((hole) - (1_i64)) / (2_i64);
+        if !(std_greater_int_::operator_call(
+            LvalueRef::bind(&raw const comp),
+            LvalueRef::bind(
+                &(*Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(parent as isize)).bind_lvalue_const(),
+                )
+                .as_ptr()),
+            ),
+            LvalueRef::bind(value),
+        )) {
+            break;
         }
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-        );
-        child = parent;
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(parent as isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
+        hole = parent;
     }
+    (*Subscripting::subscripting(
+        (first).bind_lvalue_const(),
+        (&(hole as isize)).bind_lvalue_const(),
+    )
+    .as_ptr()) = *value;
 }
-pub unsafe fn push_heap_39(
+pub unsafe fn heap_rise_46(
     first: ParameterObject<RandomAccessIterator<N>>,
-    last: ParameterObject<RandomAccessIterator<N>>,
+    mut hole: i64,
+    mut top: i64,
+    value: LvalueRef<N>,
     mut comp: std_less_N_,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<N>;
-    let last = last.as_ptr() as *mut RandomAccessIterator<N>;
-    let mut child: isize = ({
-        let mut __r: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __r,
-            (last).bind_lvalue_const(),
-            (first).bind_lvalue_const(),
-        );
-        __r
-    }) - (1_isize);
-    'loop_: while (child) > (0_isize) {
-        let mut parent: isize = ((child) - (1_isize)) / (2_isize);
-        if !({
-            let _a: *const N = &(*Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
-            )
-            .as_ptr());
-            let _b: *const N = &(*Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
-            )
-            .as_ptr());
-            std_less_N_::operator_call(
-                LvalueRef::bind(&raw const comp),
-                LvalueRef::bind(_a),
-                LvalueRef::bind(_b),
-            )
-        }) {
-            return;
+    let value = value.as_ptr() as *mut N;
+    'loop_: while (hole) > (top) {
+        let mut parent: i64 = ((hole) - (1_i64)) / (2_i64);
+        if !(std_less_N_::operator_call(
+            LvalueRef::bind(&raw const comp),
+            LvalueRef::bind(
+                &(*Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(parent as isize)).bind_lvalue_const(),
+                )
+                .as_ptr()),
+            ),
+            LvalueRef::bind(value),
+        )) {
+            break;
         }
-        swap(
-            (Subscripting::subscripting(
+        ({
+            let _arg0: *mut N = &mut (*Subscripting::subscripting(
                 (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
+                (&(parent as isize)).bind_lvalue_const(),
             )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
+            .as_ptr());
+            assign!(
+                (*Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(hole as isize)).bind_lvalue_const()
+                )
+                .as_ptr()) = RvalueRef(*_arg0)
             )
-            .as_ptr())
-            .bind_lvalue(),
-        );
-        child = parent;
+        });
+        hole = parent;
     }
+    assign!(
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const()
+        )
+        .as_ptr()) = RvalueRef(*value)
+    );
 }
-pub unsafe fn push_heap_40(
+pub unsafe fn heap_rise_47(
     first: ParameterObject<RandomAccessIterator<(i32, i32)>>,
-    last: ParameterObject<RandomAccessIterator<(i32, i32)>>,
+    mut hole: i64,
+    mut top: i64,
+    value: LvalueRef<(i32, i32)>,
     mut comp: FnPtr<fn(ParameterObject<(i32, i32)>, ParameterObject<(i32, i32)>) -> bool>,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
-    let last = last.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
-    let mut child: isize = ({
-        let mut __r: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __r,
-            (last).bind_lvalue_const(),
-            (first).bind_lvalue_const(),
-        );
-        __r
-    }) - (1_isize);
-    'loop_: while (child) > (0_isize) {
-        let mut parent: isize = ((child) - (1_isize)) / (2_isize);
+    let value = value.as_ptr() as *mut (i32, i32);
+    'loop_: while (hole) > (top) {
+        let mut parent: i64 = ((hole) - (1_i64)) / (2_i64);
         if {
             temporary!(__tmp_45: (i32, i32) = ZeroInitialization::zero_init());
             temporary!(__tmp_46: (i32, i32) = ZeroInitialization::zero_init());
@@ -3357,7 +3318,7 @@ pub unsafe fn push_heap_40(
                         &raw mut __tmp_45,
                         ((Subscripting::subscripting(
                             (first).bind_lvalue_const(),
-                            (&(parent)).bind_lvalue_const()
+                            (&(parent as isize)).bind_lvalue_const()
                         )
                         .as_ptr())
                         .bind_lvalue_const(),)
@@ -3365,15 +3326,7 @@ pub unsafe fn push_heap_40(
                 );
                 temporary!(
                     __tmp_46,
-                    Constructor::construct(
-                        &raw mut __tmp_46,
-                        ((Subscripting::subscripting(
-                            (first).bind_lvalue_const(),
-                            (&(child)).bind_lvalue_const()
-                        )
-                        .as_ptr())
-                        .bind_lvalue_const(),)
-                    )
+                    Constructor::construct(&raw mut __tmp_46, ((value).bind_lvalue_const(),))
                 );
                 comp.call(
                     ParameterObject::bind(&mut __tmp_45),
@@ -3381,67 +3334,59 @@ pub unsafe fn push_heap_40(
                 )
             })
         } {
-            return;
+            break;
         }
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent)).bind_lvalue_const(),
+        match (Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(parent as isize)).bind_lvalue_const(),
+        )
+        .as_ptr() as *mut (i32, i32),)
+        {
+            (__tmp_47,) => MoveAssignable::move_assign(
+                (Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(hole as isize)).bind_lvalue_const(),
+                )
+                .as_ptr())
+                .bind_lvalue(),
+                (__tmp_47).bind_rvalue(),
             )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-        );
-        child = parent;
+            .as_ptr(),
+        };
+        hole = parent;
     }
+    MoveAssignable::move_assign(
+        (Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr())
+        .bind_lvalue(),
+        (value).bind_rvalue(),
+    )
+    .as_ptr();
 }
-pub unsafe fn sift_down_44(
+pub unsafe fn heap_adjust_48(
     first: ParameterObject<RandomAccessIterator<i32>>,
-    mut parent: i64,
+    mut hole: i64,
     mut n: i64,
+    value: LvalueRef<i32>,
     mut comp: std_less_int_,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
-    'loop_: while true {
-        let mut child: i64 = ((2_i64) * (parent)) + (1_i64);
-        if (child) >= (n) {
-            return;
-        }
-        if (((child) + (1_i64)) < (n))
-            && ({
-                let _a: *const i32 = &(*Subscripting::subscripting(
-                    (first).bind_lvalue_const(),
-                    (&(child as isize)).bind_lvalue_const(),
-                )
-                .as_ptr());
-                let _b: *const i32 = &(*Subscripting::subscripting(
-                    (first).bind_lvalue_const(),
-                    (&(((child) + (1_i64)) as isize)).bind_lvalue_const(),
-                )
-                .as_ptr());
-                std_less_int_::operator_call(
-                    LvalueRef::bind(&raw const comp),
-                    LvalueRef::bind(_a),
-                    LvalueRef::bind(_b),
-                )
-            })
-        {
-            child.prefix_inc();
-        }
-        if !({
+    let value = value.as_ptr() as *mut i32;
+    let mut top: i64 = hole;
+    let mut child: i64 = ((2_i64) * (hole)) + (2_i64);
+    'loop_: while (child) < (n) {
+        if {
             let _a: *const i32 = &(*Subscripting::subscripting(
                 (first).bind_lvalue_const(),
-                (&(parent as isize)).bind_lvalue_const(),
+                (&(child as isize)).bind_lvalue_const(),
             )
             .as_ptr());
             let _b: *const i32 = &(*Subscripting::subscripting(
                 (first).bind_lvalue_const(),
-                (&(child as isize)).bind_lvalue_const(),
+                (&(((child) - (1_i64)) as isize)).bind_lvalue_const(),
             )
             .as_ptr());
             std_less_int_::operator_call(
@@ -3449,68 +3394,71 @@ pub unsafe fn sift_down_44(
                 LvalueRef::bind(_a),
                 LvalueRef::bind(_b),
             )
-        }) {
-            return;
+        } {
+            child.prefix_dec();
         }
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent as isize)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child as isize)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-        );
-        parent = child;
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(child as isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
+        hole = child;
+        child = ((2_i64) * (hole)) + (2_i64);
     }
+    if (child) == (n) {
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(((child) - (1_i64)) as isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
+        hole = (child) - (1_i64);
+    }
+    {
+        temporary!(__tmp_48: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_48,
+                Constructor::construct(&raw mut __tmp_48, ((first).bind_lvalue_const(),))
+            );
+            heap_rise_44(
+                ParameterObject::bind(&mut __tmp_48),
+                hole,
+                top,
+                LvalueRef::bind(value),
+                comp,
+            )
+        }
+    };
 }
-pub unsafe fn sift_down_45(
+pub unsafe fn heap_adjust_49(
     first: ParameterObject<RandomAccessIterator<i32>>,
-    mut parent: i64,
+    mut hole: i64,
     mut n: i64,
+    value: LvalueRef<i32>,
     mut comp: std_greater_int_,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
-    'loop_: while true {
-        let mut child: i64 = ((2_i64) * (parent)) + (1_i64);
-        if (child) >= (n) {
-            return;
-        }
-        if (((child) + (1_i64)) < (n))
-            && ({
-                let _a: *const i32 = &(*Subscripting::subscripting(
-                    (first).bind_lvalue_const(),
-                    (&(child as isize)).bind_lvalue_const(),
-                )
-                .as_ptr());
-                let _b: *const i32 = &(*Subscripting::subscripting(
-                    (first).bind_lvalue_const(),
-                    (&(((child) + (1_i64)) as isize)).bind_lvalue_const(),
-                )
-                .as_ptr());
-                std_greater_int_::operator_call(
-                    LvalueRef::bind(&raw const comp),
-                    LvalueRef::bind(_a),
-                    LvalueRef::bind(_b),
-                )
-            })
-        {
-            child.prefix_inc();
-        }
-        if !({
+    let value = value.as_ptr() as *mut i32;
+    let mut top: i64 = hole;
+    let mut child: i64 = ((2_i64) * (hole)) + (2_i64);
+    'loop_: while (child) < (n) {
+        if {
             let _a: *const i32 = &(*Subscripting::subscripting(
                 (first).bind_lvalue_const(),
-                (&(parent as isize)).bind_lvalue_const(),
+                (&(child as isize)).bind_lvalue_const(),
             )
             .as_ptr());
             let _b: *const i32 = &(*Subscripting::subscripting(
                 (first).bind_lvalue_const(),
-                (&(child as isize)).bind_lvalue_const(),
+                (&(((child) - (1_i64)) as isize)).bind_lvalue_const(),
             )
             .as_ptr());
             std_greater_int_::operator_call(
@@ -3518,91 +3466,66 @@ pub unsafe fn sift_down_45(
                 LvalueRef::bind(_a),
                 LvalueRef::bind(_b),
             )
-        }) {
-            return;
+        } {
+            child.prefix_dec();
         }
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent as isize)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child as isize)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-        );
-        parent = child;
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(child as isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
+        hole = child;
+        child = ((2_i64) * (hole)) + (2_i64);
     }
+    if (child) == (n) {
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(hole as isize)).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(((child) - (1_i64)) as isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
+        hole = (child) - (1_i64);
+    }
+    {
+        temporary!(__tmp_49: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_49,
+                Constructor::construct(&raw mut __tmp_49, ((first).bind_lvalue_const(),))
+            );
+            heap_rise_45(
+                ParameterObject::bind(&mut __tmp_49),
+                hole,
+                top,
+                LvalueRef::bind(value),
+                comp,
+            )
+        }
+    };
 }
-pub unsafe fn sift_down_46(
+pub unsafe fn heap_adjust_50(
     first: ParameterObject<RandomAccessIterator<(i32, i32)>>,
-    mut parent: i64,
+    mut hole: i64,
     mut n: i64,
+    value: LvalueRef<(i32, i32)>,
     mut comp: FnPtr<fn(ParameterObject<(i32, i32)>, ParameterObject<(i32, i32)>) -> bool>,
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
-    'loop_: while true {
-        let mut child: i64 = ((2_i64) * (parent)) + (1_i64);
-        if (child) >= (n) {
-            return;
-        }
+    let value = value.as_ptr() as *mut (i32, i32);
+    let mut top: i64 = hole;
+    let mut child: i64 = ((2_i64) * (hole)) + (2_i64);
+    'loop_: while (child) < (n) {
         if {
-            temporary!(__tmp_47: (i32, i32) = ZeroInitialization::zero_init());
-            temporary!(__tmp_48: (i32, i32) = ZeroInitialization::zero_init());
-            (((child) + (1_i64)) < (n))
-                && ({
-                    temporary!(
-                        __tmp_47,
-                        Constructor::construct(
-                            &raw mut __tmp_47,
-                            ((Subscripting::subscripting(
-                                (first).bind_lvalue_const(),
-                                (&(child as isize)).bind_lvalue_const()
-                            )
-                            .as_ptr())
-                            .bind_lvalue_const(),)
-                        )
-                    );
-                    temporary!(
-                        __tmp_48,
-                        Constructor::construct(
-                            &raw mut __tmp_48,
-                            ((Subscripting::subscripting(
-                                (first).bind_lvalue_const(),
-                                (&(((child) + (1_i64)) as isize)).bind_lvalue_const()
-                            )
-                            .as_ptr())
-                            .bind_lvalue_const(),)
-                        )
-                    );
-                    comp.call(
-                        ParameterObject::bind(&mut __tmp_47),
-                        ParameterObject::bind(&mut __tmp_48),
-                    )
-                })
-        } {
-            child.prefix_inc();
-        }
-        if {
-            temporary!(__tmp_49: (i32, i32) = ZeroInitialization::zero_init());
             temporary!(__tmp_50: (i32, i32) = ZeroInitialization::zero_init());
-            !({
-                temporary!(
-                    __tmp_49,
-                    Constructor::construct(
-                        &raw mut __tmp_49,
-                        ((Subscripting::subscripting(
-                            (first).bind_lvalue_const(),
-                            (&(parent as isize)).bind_lvalue_const()
-                        )
-                        .as_ptr())
-                        .bind_lvalue_const(),)
-                    )
-                );
+            temporary!(__tmp_51: (i32, i32) = ZeroInitialization::zero_init());
+            {
                 temporary!(
                     __tmp_50,
                     Constructor::construct(
@@ -3615,29 +3538,258 @@ pub unsafe fn sift_down_46(
                         .bind_lvalue_const(),)
                     )
                 );
+                temporary!(
+                    __tmp_51,
+                    Constructor::construct(
+                        &raw mut __tmp_51,
+                        ((Subscripting::subscripting(
+                            (first).bind_lvalue_const(),
+                            (&(((child) - (1_i64)) as isize)).bind_lvalue_const()
+                        )
+                        .as_ptr())
+                        .bind_lvalue_const(),)
+                    )
+                );
                 comp.call(
-                    ParameterObject::bind(&mut __tmp_49),
                     ParameterObject::bind(&mut __tmp_50),
+                    ParameterObject::bind(&mut __tmp_51),
                 )
-            })
+            }
         } {
-            return;
+            child.prefix_dec();
         }
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(parent as isize)).bind_lvalue_const(),
+        match (Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(child as isize)).bind_lvalue_const(),
+        )
+        .as_ptr() as *mut (i32, i32),)
+        {
+            (__tmp_52,) => MoveAssignable::move_assign(
+                (Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(hole as isize)).bind_lvalue_const(),
+                )
+                .as_ptr())
+                .bind_lvalue(),
+                (__tmp_52).bind_rvalue(),
             )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(child as isize)).bind_lvalue_const(),
+            .as_ptr(),
+        };
+        hole = child;
+        child = ((2_i64) * (hole)) + (2_i64);
+    }
+    if (child) == (n) {
+        match (Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(((child) - (1_i64)) as isize)).bind_lvalue_const(),
+        )
+        .as_ptr() as *mut (i32, i32),)
+        {
+            (__tmp_53,) => MoveAssignable::move_assign(
+                (Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&(hole as isize)).bind_lvalue_const(),
+                )
+                .as_ptr())
+                .bind_lvalue(),
+                (__tmp_53).bind_rvalue(),
             )
-            .as_ptr())
-            .bind_lvalue(),
+            .as_ptr(),
+        };
+        hole = (child) - (1_i64);
+    }
+    {
+        temporary!(__tmp_54: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_54,
+                Constructor::construct(&raw mut __tmp_54, ((first).bind_lvalue_const(),))
+            );
+            heap_rise_47(
+                ParameterObject::bind(&mut __tmp_54),
+                hole,
+                top,
+                LvalueRef::bind(value),
+                comp.copy_from(),
+            )
+        }
+    };
+}
+pub unsafe fn push_heap_35(
+    first: ParameterObject<RandomAccessIterator<i32>>,
+    last: ParameterObject<RandomAccessIterator<i32>>,
+    mut comp: std_less_int_,
+) {
+    let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
+    let mut n: isize = {
+        let mut __r: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __r,
+            (last).bind_lvalue_const(),
+            (first).bind_lvalue_const(),
         );
-        parent = child;
+        __r
+    };
+    if (n) > (1_isize) {
+        let mut value: i32 = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&((n) - (1_isize))).bind_lvalue_const(),
+        )
+        .as_ptr();
+        {
+            temporary!(__tmp_55: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_55,
+                    Constructor::construct(&raw mut __tmp_55, ((first).bind_lvalue_const(),))
+                );
+                let _hole: i64 = ((n) - (1_isize)) as i64;
+                let _top: i64 = ((n) - (n)) as i64;
+                heap_rise_44(
+                    ParameterObject::bind(&mut __tmp_55),
+                    _hole,
+                    _top,
+                    LvalueRef::bind(&mut value),
+                    comp,
+                )
+            }
+        };
+    }
+}
+pub unsafe fn push_heap_37(
+    first: ParameterObject<RandomAccessIterator<i32>>,
+    last: ParameterObject<RandomAccessIterator<i32>>,
+    mut comp: std_greater_int_,
+) {
+    let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
+    let mut n: isize = {
+        let mut __r: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __r,
+            (last).bind_lvalue_const(),
+            (first).bind_lvalue_const(),
+        );
+        __r
+    };
+    if (n) > (1_isize) {
+        let mut value: i32 = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&((n) - (1_isize))).bind_lvalue_const(),
+        )
+        .as_ptr();
+        {
+            temporary!(__tmp_56: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_56,
+                    Constructor::construct(&raw mut __tmp_56, ((first).bind_lvalue_const(),))
+                );
+                let _hole: i64 = ((n) - (1_isize)) as i64;
+                let _top: i64 = ((n) - (n)) as i64;
+                heap_rise_45(
+                    ParameterObject::bind(&mut __tmp_56),
+                    _hole,
+                    _top,
+                    LvalueRef::bind(&mut value),
+                    comp,
+                )
+            }
+        };
+    }
+}
+pub unsafe fn push_heap_39(
+    first: ParameterObject<RandomAccessIterator<N>>,
+    last: ParameterObject<RandomAccessIterator<N>>,
+    mut comp: std_less_N_,
+) {
+    let first = first.as_ptr() as *mut RandomAccessIterator<N>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<N>;
+    let mut n: isize = {
+        let mut __r: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __r,
+            (last).bind_lvalue_const(),
+            (first).bind_lvalue_const(),
+        );
+        __r
+    };
+    if (n) > (1_isize) {
+        object!(
+            value,
+            N::constructor_3(RvalueRef::bind(
+                &mut (*Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&((n) - (1_isize))).bind_lvalue_const()
+                )
+                .as_ptr())
+            ))
+        );
+        {
+            temporary!(__tmp_57: RandomAccessIterator<N> = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_57,
+                    Constructor::construct(&raw mut __tmp_57, ((first).bind_lvalue_const(),))
+                );
+                let _hole: i64 = ((n) - (1_isize)) as i64;
+                let _top: i64 = ((n) - (n)) as i64;
+                heap_rise_46(
+                    ParameterObject::bind(&mut __tmp_57),
+                    _hole,
+                    _top,
+                    LvalueRef::bind(&mut value),
+                    comp,
+                )
+            }
+        };
+    }
+}
+pub unsafe fn push_heap_40(
+    first: ParameterObject<RandomAccessIterator<(i32, i32)>>,
+    last: ParameterObject<RandomAccessIterator<(i32, i32)>>,
+    mut comp: FnPtr<fn(ParameterObject<(i32, i32)>, ParameterObject<(i32, i32)>) -> bool>,
+) {
+    let first = first.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
+    let mut n: isize = {
+        let mut __r: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __r,
+            (last).bind_lvalue_const(),
+            (first).bind_lvalue_const(),
+        );
+        __r
+    };
+    if (n) > (1_isize) {
+        object!(value, (i32, i32), |value| Constructor::construct(
+            value,
+            ((Subscripting::subscripting(
+                (first).bind_lvalue_const(),
+                (&((n) - (1_isize))).bind_lvalue_const()
+            )
+            .as_ptr())
+            .bind_rvalue(),)
+        ));
+        {
+            temporary!(__tmp_58: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_58,
+                    Constructor::construct(&raw mut __tmp_58, ((first).bind_lvalue_const(),))
+                );
+                let _hole: i64 = ((n) - (1_isize)) as i64;
+                let _top: i64 = ((n) - (n)) as i64;
+                heap_rise_47(
+                    ParameterObject::bind(&mut __tmp_58),
+                    _hole,
+                    _top,
+                    LvalueRef::bind(&mut value),
+                    comp.copy_from(),
+                )
+            }
+        };
     }
 }
 pub unsafe fn pop_heap_36(
@@ -3647,7 +3799,7 @@ pub unsafe fn pop_heap_36(
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
     let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
-    let mut n: isize = ({
+    let mut n: isize = {
         let mut __r: isize = 0;
         Subtraction::subtraction(
             &raw mut __r,
@@ -3655,29 +3807,38 @@ pub unsafe fn pop_heap_36(
             (first).bind_lvalue_const(),
         );
         __r
-    }) - (1_isize);
-    if (n) > (0_isize) {
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(0_isize)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting((first).bind_lvalue_const(), (&(n)).bind_lvalue_const())
-                .as_ptr())
-            .bind_lvalue(),
-        );
+    };
+    if (n) > (1_isize) {
+        let mut value: i32 = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&((n) - (1_isize))).bind_lvalue_const(),
+        )
+        .as_ptr();
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&((n) - (1_isize))).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(0_isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
         {
-            temporary!(__tmp_51: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_59: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_51,
-                    Constructor::construct(&raw mut __tmp_51, ((first).bind_lvalue_const(),))
+                    __tmp_59,
+                    Constructor::construct(&raw mut __tmp_59, ((first).bind_lvalue_const(),))
                 );
-                let _parent: i64 = ((n) - (n)) as i64;
-                let _n: i64 = n as i64;
-                sift_down_44(ParameterObject::bind(&mut __tmp_51), _parent, _n, comp)
+                let _hole: i64 = ((n) - (n)) as i64;
+                let _n: i64 = ((n) - (1_isize)) as i64;
+                heap_adjust_48(
+                    ParameterObject::bind(&mut __tmp_59),
+                    _hole,
+                    _n,
+                    LvalueRef::bind(&mut value),
+                    comp,
+                )
             }
         };
     }
@@ -3689,7 +3850,7 @@ pub unsafe fn pop_heap_38(
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<i32>;
     let last = last.as_ptr() as *mut RandomAccessIterator<i32>;
-    let mut n: isize = ({
+    let mut n: isize = {
         let mut __r: isize = 0;
         Subtraction::subtraction(
             &raw mut __r,
@@ -3697,29 +3858,38 @@ pub unsafe fn pop_heap_38(
             (first).bind_lvalue_const(),
         );
         __r
-    }) - (1_isize);
-    if (n) > (0_isize) {
-        swap(
-            (Subscripting::subscripting(
-                (first).bind_lvalue_const(),
-                (&(0_isize)).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting((first).bind_lvalue_const(), (&(n)).bind_lvalue_const())
-                .as_ptr())
-            .bind_lvalue(),
-        );
+    };
+    if (n) > (1_isize) {
+        let mut value: i32 = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&((n) - (1_isize))).bind_lvalue_const(),
+        )
+        .as_ptr();
+        (*Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&((n) - (1_isize))).bind_lvalue_const(),
+        )
+        .as_ptr()) = *Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(0_isize)).bind_lvalue_const(),
+        )
+        .as_ptr();
         {
-            temporary!(__tmp_52: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_60: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_52,
-                    Constructor::construct(&raw mut __tmp_52, ((first).bind_lvalue_const(),))
+                    __tmp_60,
+                    Constructor::construct(&raw mut __tmp_60, ((first).bind_lvalue_const(),))
                 );
-                let _parent: i64 = ((n) - (n)) as i64;
-                let _n: i64 = n as i64;
-                sift_down_45(ParameterObject::bind(&mut __tmp_52), _parent, _n, comp)
+                let _hole: i64 = ((n) - (n)) as i64;
+                let _n: i64 = ((n) - (1_isize)) as i64;
+                heap_adjust_49(
+                    ParameterObject::bind(&mut __tmp_60),
+                    _hole,
+                    _n,
+                    LvalueRef::bind(&mut value),
+                    comp,
+                )
             }
         };
     }
@@ -3731,7 +3901,7 @@ pub unsafe fn pop_heap_41(
 ) {
     let first = first.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
     let last = last.as_ptr() as *mut RandomAccessIterator<(i32, i32)>;
-    let mut n: isize = ({
+    let mut n: isize = {
         let mut __r: isize = 0;
         Subtraction::subtraction(
             &raw mut __r,
@@ -3739,32 +3909,48 @@ pub unsafe fn pop_heap_41(
             (first).bind_lvalue_const(),
         );
         __r
-    }) - (1_isize);
-    if (n) > (0_isize) {
-        swap(
-            (Subscripting::subscripting(
+    };
+    if (n) > (1_isize) {
+        object!(value, (i32, i32), |value| Constructor::construct(
+            value,
+            ((Subscripting::subscripting(
                 (first).bind_lvalue_const(),
-                (&(0_isize)).bind_lvalue_const(),
+                (&((n) - (1_isize))).bind_lvalue_const()
             )
             .as_ptr())
-            .bind_lvalue(),
-            (Subscripting::subscripting((first).bind_lvalue_const(), (&(n)).bind_lvalue_const())
-                .as_ptr())
-            .bind_lvalue(),
-        );
+            .bind_rvalue(),)
+        ));
+        match (Subscripting::subscripting(
+            (first).bind_lvalue_const(),
+            (&(0_isize)).bind_lvalue_const(),
+        )
+        .as_ptr() as *mut (i32, i32),)
         {
-            temporary!(__tmp_53: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());
+            (__tmp_61,) => MoveAssignable::move_assign(
+                (Subscripting::subscripting(
+                    (first).bind_lvalue_const(),
+                    (&((n) - (1_isize))).bind_lvalue_const(),
+                )
+                .as_ptr())
+                .bind_lvalue(),
+                (__tmp_61).bind_rvalue(),
+            )
+            .as_ptr(),
+        };
+        {
+            temporary!(__tmp_62: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_53,
-                    Constructor::construct(&raw mut __tmp_53, ((first).bind_lvalue_const(),))
+                    __tmp_62,
+                    Constructor::construct(&raw mut __tmp_62, ((first).bind_lvalue_const(),))
                 );
-                let _parent: i64 = ((n) - (n)) as i64;
-                let _n: i64 = n as i64;
-                sift_down_46(
-                    ParameterObject::bind(&mut __tmp_53),
-                    _parent,
+                let _hole: i64 = ((n) - (n)) as i64;
+                let _n: i64 = ((n) - (1_isize)) as i64;
+                heap_adjust_50(
+                    ParameterObject::bind(&mut __tmp_62),
+                    _hole,
                     _n,
+                    LvalueRef::bind(&mut value),
                     comp.copy_from(),
                 )
             }
@@ -3827,18 +4013,18 @@ impl PostfixIncrement<LvalueRef<Self>> for std___cpp2rust_list_iterator_int__tru
         __return.write(Self::operator_post_inc_7(LvalueRef::bind(&raw mut (*a)), 0));
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for N {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_ptr() as *mut Self;
-        N::constructor_3(__return, RvalueRef::bind(args));
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for std___cpp2rust_list_iterator_int__true_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_ptr() as *const Self;
         __return.write(*args);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for N {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *mut Self;
+        N::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for N {

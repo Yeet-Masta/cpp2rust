@@ -18,8 +18,7 @@ pub fn operator_shl_0(os: LvalueRef<Stream>, mut o: O) -> LvalueRef<Stream> {
                 n_1.with(|rc| rc.borrow()[__idx0].clone())
             }
         };
-        let __bytes = (__tmp_0).to_c_u8_bytes();
-        os.with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+        os.with_mut(|__v: &mut Stream| __v.put_c_string(&(__tmp_0)));
         (os).clone()
     });
 }

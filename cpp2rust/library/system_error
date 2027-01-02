@@ -215,7 +215,12 @@ public:
   const char *name() const noexcept override { return "system"; }
   string message(int code) const override { return ::strerror(code); }
   error_condition default_error_condition(int code) const noexcept override {
-    return error_condition(code, generic_category());
+    // Those that errno has are generic.
+    bool known = code >= 0 && code <= EHWPOISON && code != 41 && code != 58;
+    if (known) {
+      return error_condition(code, generic_category());
+    }
+    return error_condition(code, *this);
   }
 };
 inline const error_category &generic_category() noexcept {

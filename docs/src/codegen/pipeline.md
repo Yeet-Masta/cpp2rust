@@ -43,6 +43,12 @@ flowchart TD
   [compat headers](../rules/compat.md) ahead of the system headers and set
   `-D_FORTIFY_SOURCE=0`, so macro-heavy libc APIs reach the converter as plain
   function calls.
+- The headers of `cpp2rust/library` need C++11. A program in C++98 or C++03 that
+  includes a header of the C++ library is parsed as C++11, without the errors
+  for what was valid before (`cpp2rust/old_standard.cpp`). One that only
+  includes C headers keeps its standard.
+- `UnrollExpansionStatements` (`cpp2rust/converter/expansion_statements.cpp`)
+  replaces each `template for` of C++26 by its instances before the conversion.
 - In `--dir` mode `__FILE__` is redefined to the file's basename, so the
   generated code does not embed the absolute paths of the build machine.
 - Rules are loaded once per process, and the file preamble is emitted once, by

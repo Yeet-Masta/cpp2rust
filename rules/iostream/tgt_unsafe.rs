@@ -180,17 +180,17 @@ fn f19(a0: &mut Stream, a1: u8) -> &mut Stream {
 }
 
 unsafe fn f20(a0: &mut Stream, a1: *const libc::c_char) -> &mut Stream {
-    a0.put_str(::std::ffi::CStr::from_ptr(a1 as *const libc::c_char).to_bytes());
+    a0.put_c_str(a1 as *const libc::c_char);
     a0
 }
 
 unsafe fn f21(a0: &mut Stream, a1: *const i8) -> &mut Stream {
-    a0.put_str(::std::ffi::CStr::from_ptr(a1 as *const libc::c_char).to_bytes());
+    a0.put_c_str(a1 as *const libc::c_char);
     a0
 }
 
 unsafe fn f22(a0: &mut Stream, a1: *const u8) -> &mut Stream {
-    a0.put_str(::std::ffi::CStr::from_ptr(a1 as *const libc::c_char).to_bytes());
+    a0.put_c_str(a1 as *const libc::c_char);
     a0
 }
 
@@ -613,30 +613,22 @@ fn f190(a0: &mut Stream, a1: i64) -> &mut Stream {
 }
 
 unsafe fn f105(a0: &mut Stream, a1: *mut libc::c_char, a2: i64) -> &mut Stream {
-    let __line = a0.bounded_line(a2, b'\n', true);
-    ::std::ptr::copy_nonoverlapping(__line.as_ptr() as *const libc::c_char, a1, __line.len());
-    *a1.add(__line.len()) = 0;
+    a0.read_line(a1, a2, b'\n', true);
     a0
 }
 
 unsafe fn f106(a0: &mut Stream, a1: *mut libc::c_char, a2: i64, a3: libc::c_char) -> &mut Stream {
-    let __line = a0.bounded_line(a2, a3 as u8, true);
-    ::std::ptr::copy_nonoverlapping(__line.as_ptr() as *const libc::c_char, a1, __line.len());
-    *a1.add(__line.len()) = 0;
+    a0.read_line(a1, a2, a3 as u8, true);
     a0
 }
 
 unsafe fn f107(a0: &mut Stream, a1: *mut libc::c_char, a2: i64) -> &mut Stream {
-    let __line = a0.bounded_line(a2, b'\n', false);
-    ::std::ptr::copy_nonoverlapping(__line.as_ptr() as *const libc::c_char, a1, __line.len());
-    *a1.add(__line.len()) = 0;
+    a0.read_line(a1, a2, b'\n', false);
     a0
 }
 
 unsafe fn f108(a0: &mut Stream, a1: *mut libc::c_char, a2: i64, a3: libc::c_char) -> &mut Stream {
-    let __line = a0.bounded_line(a2, a3 as u8, false);
-    ::std::ptr::copy_nonoverlapping(__line.as_ptr() as *const libc::c_char, a1, __line.len());
-    *a1.add(__line.len()) = 0;
+    a0.read_line(a1, a2, a3 as u8, false);
     a0
 }
 
@@ -1031,4 +1023,20 @@ fn f187(a0: i64, a1: i64) -> i64 {
 #[cfg(target_os = "linux")]
 fn f188(a0: i64, a1: i64) -> bool {
     a0 == a1
+}
+
+fn f191(a0: i64, a1: i64) -> bool {
+    a0 != a1
+}
+
+#[cfg(target_os = "linux")]
+fn f192(a0: &mut i64, a1: i64) -> &mut i64 {
+    *a0 += a1;
+    a0
+}
+
+#[cfg(target_os = "linux")]
+fn f193(a0: &mut i64, a1: i64) -> &mut i64 {
+    *a0 -= a1;
+    a0
 }

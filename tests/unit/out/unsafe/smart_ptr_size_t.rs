@@ -68,7 +68,7 @@ impl Default for std___unique_ptr_data_unsigned_long_ptr__std_default_delete_uns
     }
 }
 impl std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__ {
-    pub unsafe fn constructor_1_1(this: *mut Self) {
+    pub unsafe fn construct_1(this: *mut Self) {
         (&raw mut (*this).data_).write(<std___unique_ptr_data_unsigned_long_ptr__std_default_delete_unsigned_long___true_ >::default() );
     }
 }
@@ -563,7 +563,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(
         u,
-        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::constructor_1_1()
+        std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::construct_1()
     );
     std_unique_ptr_unsigned_long__std_default_delete_unsigned_long__::reset(
         LvalueRef::bind(&raw mut u),

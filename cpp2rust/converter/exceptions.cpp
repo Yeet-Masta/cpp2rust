@@ -16,6 +16,9 @@
 
 namespace cpp2rust {
 namespace {
+// The types of pointers that the handlers of the translation unit catch.
+std::vector<clang::QualType> caught_pointers;
+
 class ExceptionVisitor : public ProgramVisitor<ExceptionVisitor> {
 public:
   explicit ExceptionVisitor(clang::ASTContext &ctx) : ctx_(ctx) {}
@@ -53,6 +56,12 @@ public:
     }
     auto type = var->getType();
     auto object = type.getNonReferenceType().getUnqualifiedType();
+    if (object->isPointerType() || object->isMemberPointerType()) {
+      auto pointer = object.getCanonicalType();
+      if (!llvm::is_contained(caught_pointers, pointer)) {
+        caught_pointers.push_back(pointer);
+      }
+    }
     auto *thrown = clang::VarDecl::Create(
         ctx_, var->getDeclContext(), var->getLocation(), var->getLocation(),
         &ctx_.Idents.get(kThrownObject), ctx_.getLValueReferenceType(object),
@@ -176,10 +185,13 @@ bool replaces_unexpected = false;
 } // namespace
 
 void PrepareExceptions(clang::ASTContext &ctx) {
+  caught_pointers.clear();
   if (ctx.getLangOpts().CPlusPlus) {
     ExceptionVisitor(ctx).TraverseDecl(ctx.getTranslationUnitDecl());
   }
 }
+
+llvm::ArrayRef<clang::QualType> GetCaughtPointers() { return caught_pointers; }
 
 void CollectCatches(clang::ASTContext &ctx) {
   UnexpectedVisitor unexpected;

@@ -854,21 +854,69 @@ pub fn minmax_element_13(
     object!(high, RandomAccessIterator<i32>, |high| {
         Constructor::construct(high.clone(), (((first).clone()).bind_lvalue_const(),))
     });
-    {
-        object!(it, RandomAccessIterator<i32>, |it| Constructor::construct(
-            it.clone(),
-            (((first).clone()).bind_lvalue_const(),)
+    if Cpp17EqualityComparable::is_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    ) {
+        __return.write((
+            Rc::new(RefCell::new({ (*low.borrow()).clone() })),
+            Rc::new(RefCell::new({ (*high.borrow()).clone() })),
         ));
-        'loop_: while NotEqualComparable::is_not_equal(
-            (it.as_pointer()).bind_lvalue_const(),
-            ((last).clone()).bind_lvalue_const(),
-        ) {
-            'for_body: {
+        return;
+    }
+    PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
+    if Cpp17EqualityComparable::is_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    ) {
+        __return.write((
+            Rc::new(RefCell::new({ (*low.borrow()).clone() })),
+            Rc::new(RefCell::new({ (*high.borrow()).clone() })),
+        ));
+        return;
+    }
+    if {
+        std_less_int_::operator_call(
+            LvalueRef::bind(comp.as_pointer()),
+            LvalueRef::bind(
+                (Indirection::indirection(((first).clone()).bind_lvalue_const())).as_pointer(),
+            ),
+            LvalueRef::bind(
+                (Indirection::indirection((low.as_pointer()).bind_lvalue_const())).as_pointer(),
+            ),
+        )
+    } {
+        CopyAssignable::copy_assign(
+            (low.as_pointer()).bind_lvalue(),
+            ((first).clone()).bind_lvalue_const(),
+        )
+        .as_pointer();
+    } else {
+        CopyAssignable::copy_assign(
+            (high.as_pointer()).bind_lvalue(),
+            ((first).clone()).bind_lvalue_const(),
+        )
+        .as_pointer();
+    }
+    PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
+    'loop_: while NotEqualComparable::is_not_equal(
+        ((first).clone()).bind_lvalue_const(),
+        ((last).clone()).bind_lvalue_const(),
+    ) {
+        'for_body: {
+            object!(next, RandomAccessIterator<i32>, |next| {
+                Constructor::construct(next.clone(), (((first).clone()).bind_lvalue_const(),))
+            });
+            PrefixIncrement::prefix_increment((next.as_pointer()).bind_lvalue()).as_pointer();
+            if Cpp17EqualityComparable::is_equal(
+                (next.as_pointer()).bind_lvalue_const(),
+                ((last).clone()).bind_lvalue_const(),
+            ) {
                 if {
                     std_less_int_::operator_call(
                         LvalueRef::bind(comp.as_pointer()),
                         LvalueRef::bind(
-                            (Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+                            (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                 .as_pointer(),
                         ),
                         LvalueRef::bind(
@@ -879,15 +927,14 @@ pub fn minmax_element_13(
                 } {
                     CopyAssignable::copy_assign(
                         (low.as_pointer()).bind_lvalue(),
-                        (it.as_pointer()).bind_lvalue_const(),
+                        ((first).clone()).bind_lvalue_const(),
                     )
                     .as_pointer();
-                }
-                if !({
+                } else if !({
                     std_less_int_::operator_call(
                         LvalueRef::bind(comp.as_pointer()),
                         LvalueRef::bind(
-                            (Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
+                            (Indirection::indirection(((first).clone()).bind_lvalue_const()))
                                 .as_pointer(),
                         ),
                         LvalueRef::bind(
@@ -898,13 +945,110 @@ pub fn minmax_element_13(
                 }) {
                     CopyAssignable::copy_assign(
                         (high.as_pointer()).bind_lvalue(),
-                        (it.as_pointer()).bind_lvalue_const(),
+                        ((first).clone()).bind_lvalue_const(),
+                    )
+                    .as_pointer();
+                }
+                break 'loop_;
+            }
+            if {
+                std_less_int_::operator_call(
+                    LvalueRef::bind(comp.as_pointer()),
+                    LvalueRef::bind(
+                        (Indirection::indirection((next.as_pointer()).bind_lvalue_const()))
+                            .as_pointer(),
+                    ),
+                    LvalueRef::bind(
+                        (Indirection::indirection(((first).clone()).bind_lvalue_const()))
+                            .as_pointer(),
+                    ),
+                )
+            } {
+                if {
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(comp.as_pointer()),
+                        LvalueRef::bind(
+                            (Indirection::indirection((next.as_pointer()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                        LvalueRef::bind(
+                            (Indirection::indirection((low.as_pointer()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                    )
+                } {
+                    CopyAssignable::copy_assign(
+                        (low.as_pointer()).bind_lvalue(),
+                        (next.as_pointer()).bind_lvalue_const(),
+                    )
+                    .as_pointer();
+                }
+                if !({
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(comp.as_pointer()),
+                        LvalueRef::bind(
+                            (Indirection::indirection(((first).clone()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                        LvalueRef::bind(
+                            (Indirection::indirection((high.as_pointer()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                    )
+                }) {
+                    CopyAssignable::copy_assign(
+                        (high.as_pointer()).bind_lvalue(),
+                        ((first).clone()).bind_lvalue_const(),
+                    )
+                    .as_pointer();
+                }
+            } else {
+                if {
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(comp.as_pointer()),
+                        LvalueRef::bind(
+                            (Indirection::indirection(((first).clone()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                        LvalueRef::bind(
+                            (Indirection::indirection((low.as_pointer()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                    )
+                } {
+                    CopyAssignable::copy_assign(
+                        (low.as_pointer()).bind_lvalue(),
+                        ((first).clone()).bind_lvalue_const(),
+                    )
+                    .as_pointer();
+                }
+                if !({
+                    std_less_int_::operator_call(
+                        LvalueRef::bind(comp.as_pointer()),
+                        LvalueRef::bind(
+                            (Indirection::indirection((next.as_pointer()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                        LvalueRef::bind(
+                            (Indirection::indirection((high.as_pointer()).bind_lvalue_const()))
+                                .as_pointer(),
+                        ),
+                    )
+                }) {
+                    CopyAssignable::copy_assign(
+                        (high.as_pointer()).bind_lvalue(),
+                        (next.as_pointer()).bind_lvalue_const(),
                     )
                     .as_pointer();
                 }
             }
-            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
+            CopyAssignable::copy_assign(
+                ((first).clone()).bind_lvalue(),
+                (next.as_pointer()).bind_lvalue_const(),
+            )
+            .as_pointer();
         }
+        PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
     __return.write((
         Rc::new(RefCell::new({ (*low.borrow()).clone() })),

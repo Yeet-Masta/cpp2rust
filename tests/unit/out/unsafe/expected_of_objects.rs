@@ -331,6 +331,8 @@ pub unsafe fn swap_36(
         LvalueRef::bind(b),
     );
 }
+pub static mut disable_sized_range_37: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -364,7 +366,7 @@ impl Destructible for N {
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).n));
     }
 }
-pub unsafe fn make_37(
+pub unsafe fn make_38(
     __return: *mut std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
     mut i: i32,
 ) {
@@ -390,7 +392,7 @@ unsafe fn main_0() -> i32 {
         object!(
             a,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |a| make_37(a, 1,)
+            |a| make_38(a, 1,)
         );
         {
             temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -422,12 +424,12 @@ unsafe fn main_0() -> i32 {
         object!(
             a,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |a| make_37(a, -1_i32,)
+            |a| make_38(a, -1_i32,)
         );
         object!(
             b,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |b| make_37(b, 1,)
+            |b| make_38(b, 1,)
         );
         assign!(a = b);
         {
@@ -460,12 +462,12 @@ unsafe fn main_0() -> i32 {
         object!(
             a,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |a| make_37(a, 1,)
+            |a| make_38(a, 1,)
         );
         object!(
             b,
             std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___,
-            |b| make_37(b, -1_i32,)
+            |b| make_38(b, -1_i32,)
         );
         swap_36(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b));
         libc:: printf ( c"%s\n" .as_ptr() as *const libc::c_char ,   (( * std_expected_N__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_arrow_26 ( LvalueRef::bind(&raw mut b ) , ) ) . n ).as_ptr()   , ) ;
@@ -536,11 +538,11 @@ unsafe fn main_0() -> i32 {
     }
     0
 }
-pub unsafe fn raw_address_38(object: LvalueRef<N>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_39(object: LvalueRef<N>) -> *mut ::libc::c_void {
     let object = object.as_ptr() as *mut N;
     return ((object) as *const ::libc::c_void).cast_mut();
 }
-pub unsafe fn raw_address_39(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_40(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
     let object = object.as_ptr() as *mut Vec<libc::c_char>;
     return ((object) as *const ::libc::c_void).cast_mut();
 }
@@ -548,7 +550,7 @@ pub unsafe fn construct_at_3(mut location: *mut N, args: RvalueRef<N>) -> *mut N
     let args = args.as_ptr() as *mut N;
     {
         return {
-            let __p: *mut N = (raw_address_38(LvalueRef::bind(&mut (*location)))).cast();
+            let __p: *mut N = (raw_address_39(LvalueRef::bind(&mut (*location)))).cast();
             N::constructor_3(__p, RvalueRef::bind(args));
             __p
         };
@@ -563,7 +565,7 @@ pub unsafe fn construct_at_5(
     {
         return {
             let __p: *mut Vec<libc::c_char> =
-                (raw_address_39(LvalueRef::bind(&mut (*location)))).cast();
+                (raw_address_40(LvalueRef::bind(&mut (*location)))).cast();
             (__p).write(std::mem::replace(&mut (*args), vec![0]));
             __p
         };
@@ -599,4 +601,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const unexpect_6);
     std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_in_expected_10);
     std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_in_expected_11);
+    std::cell::LazyCell::force(&*&raw const disable_sized_range_37);
 }

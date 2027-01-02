@@ -414,11 +414,14 @@ basic_ostream<C, T> &flush(basic_ostream<C, T> &out) {
   return out.flush();
 }
 
-// Whether Stream is a class derived from ios_base that isn't a reference.
+// Whether Stream is a class publicly derived from ios_base that isn't a
+// reference.
 template <class Stream>
-using __cpp2rust_is_stream =
-    integral_constant<bool, !is_lvalue_reference<Stream>::value &&
-                                is_base_of<ios_base, Stream>::value>;
+using __cpp2rust_is_stream = integral_constant<
+    bool, !is_lvalue_reference<Stream>::value &&
+              !is_same<typename remove_cv<Stream>::type, ios_base>::value &&
+              is_convertible<typename remove_reference<Stream>::type *,
+                             const volatile ios_base *>::value>;
 
 // [ostream.rvalue].
 template <class Stream, class T,
@@ -433,6 +436,9 @@ Stream &&operator<<(Stream &&out, const T &value) {
 
 #if __cplusplus >= 202002L
 #include <bits/cpp2rust_syncbuf.h>
+#endif
+#if __cplusplus > 202002L
+#include <bits/cpp2rust_ostream_print.h>
 #endif
 
 #endif

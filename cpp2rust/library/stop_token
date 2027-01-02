@@ -203,6 +203,14 @@ public:
       run();
     }
   }
+  // The token is left as it is if the callback is called at once.
+  template <class C>
+  explicit stop_callback(stop_token &&token, C &&callback)
+      : stop_callback(token, std::forward<C>(callback)) {
+    if (state_ != nullptr && !state_->is_requested()) {
+      token.state_.reset();
+    }
+  }
   ~stop_callback() {
     if (state_ != nullptr) {
       state_->erase(this);

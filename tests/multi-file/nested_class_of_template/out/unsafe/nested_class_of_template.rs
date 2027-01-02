@@ -19,7 +19,7 @@ impl std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_int__unsigned_lo
 impl IteratorTraits
     for std_reverse_iterator_std___cpp2rust_tree_iterator_std_pair_int__unsigned_long___true__
 {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = (i32, u64);
     type Pointer = *const (i32, u64);
     type Reference = LvalueRef<Const<(i32, u64)>>;

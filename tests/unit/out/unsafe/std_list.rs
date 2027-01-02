@@ -317,7 +317,7 @@ pub unsafe fn __cpp2rust_new_node_4(
         return {
             let __p: *mut std___cpp2rust_list_node_int_ =
                 Box::leak(Box::new(<std___cpp2rust_list_node_int_>::zero_init()));
-            std___cpp2rust_list_node_int_::constructor_1_3(__p);
+            std___cpp2rust_list_node_int_::construct_3(__p);
             __p
         };
     }
@@ -671,7 +671,7 @@ impl std___cpp2rust_list_node_int_ {
     }
 }
 impl std___cpp2rust_list_node_int_ {
-    pub unsafe fn constructor_1_3(this: *mut Self) {
+    pub unsafe fn construct_3(this: *mut Self) {
         (&raw mut (*this).__base).write(<std___cpp2rust_list_link>::default());
         (&raw mut (*this).value).write(0_i32);
     }

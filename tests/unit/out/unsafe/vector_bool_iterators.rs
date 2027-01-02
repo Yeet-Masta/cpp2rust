@@ -18,7 +18,7 @@ pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
 }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *mut i32;
     type Reference = LvalueRef<i32>;
@@ -35,7 +35,7 @@ pub struct std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
 }
 impl std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {}
 impl IteratorTraits for std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ {
-    type DifferenceType = isize;
+    type DifferenceType = i64;
     type ValueType = i32;
     type Pointer = *const i32;
     type Reference = LvalueRef<Const<i32>>;

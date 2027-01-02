@@ -98,6 +98,9 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+thread_local!(
+    pub static disable_sized_range_8: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(
     Clone,
     Copy,
@@ -113,4 +116,5 @@ fn main_0() -> i32 {
 pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
+    let _ = disable_sized_range_8.with(|_| ());
 }

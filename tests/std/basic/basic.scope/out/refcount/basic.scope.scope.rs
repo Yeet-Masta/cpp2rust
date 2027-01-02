@@ -814,6 +814,9 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+thread_local!(
+    pub static disable_sized_range_66: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(
     Clone,
     Copy,
@@ -854,4 +857,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = value_parameter_calls_53.with(|_| ());
     let _ = version_calls_57.with(|_| ());
     let _ = revision_58.with(|_| ());
+    let _ = disable_sized_range_66.with(|_| ());
 }

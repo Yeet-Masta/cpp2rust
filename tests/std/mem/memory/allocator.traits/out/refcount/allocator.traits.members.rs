@@ -10,6 +10,9 @@ thread_local!(
     pub static in_place_index_0: Value<std_in_place_index_t_0_> =
         Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
 );
+thread_local!(
+    pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -67,16 +70,16 @@ impl Default for Alloc_int_ {
     }
 }
 thread_local!(
-    pub static defaults_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static defaults_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static copies_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copies_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static destroyed_4: Value<i32> = Rc::new(RefCell::new(0));
+    pub static destroyed_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -90,55 +93,55 @@ pub struct Counted {
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(7);
-        (*defaults_1.with(Value::clone).borrow_mut()).prefix_inc();
+        (*defaults_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.const_cast();
         field!(this, v).write(field!(other, v).read());
-        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Counted>) {
         let other = other.as_pointer();
         field!(this, v).write(field!(other, v).read());
         field!(other, v).write(0);
-        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
+        (*moves_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for Counted {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (*destroyed_4.with(Value::clone).borrow_mut()).prefix_inc();
+        (*destroyed_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn reset_5() {
-    defaults_1.with(|rc| {
+pub fn reset_6() {
+    defaults_2.with(|rc| {
         *rc.borrow_mut() = {
-            copies_2.with(|rc| {
+            copies_3.with(|rc| {
                 *rc.borrow_mut() = {
-                    moves_3.with(|rc| {
+                    moves_4.with(|rc| {
                         *rc.borrow_mut() = {
-                            destroyed_4.with(|rc| *rc.borrow_mut() = 0);
-                            destroyed_4.with(|rc| *rc.borrow())
+                            destroyed_5.with(|rc| *rc.borrow_mut() = 0);
+                            destroyed_5.with(|rc| *rc.borrow())
                         }
                     });
-                    moves_3.with(|rc| *rc.borrow())
+                    moves_4.with(|rc| *rc.borrow())
                 }
             });
-            copies_2.with(|rc| *rc.borrow())
+            copies_3.with(|rc| *rc.borrow())
         }
     });
 }
-pub fn test_6() {
+pub fn test_7() {
     {
-        reset_5()
+        reset_6()
     };
     object!(mut v, (CxxVector<Counted, Alloc_Counted_>), |v| {
         CxxVector::construct(v, (2_usize,))
     });
     assert!(
-        (defaults_1.with(|rc| *rc.borrow()) == 2)
-            && (copies_2.with(|rc| *rc.borrow()) == 0)
-            && (moves_3.with(|rc| *rc.borrow()) == 0)
+        (defaults_2.with(|rc| *rc.borrow()) == 2)
+            && (copies_3.with(|rc| *rc.borrow()) == 0)
+            && (moves_4.with(|rc| *rc.borrow()) == 0)
     );
     assert!(
         (field!((v).element(0_usize), v).read() == 7)
@@ -146,56 +149,56 @@ pub fn test_6() {
     );
     CxxVector::reserve(&mut v, 8_usize);
     {
-        reset_5()
+        reset_6()
     };
     CxxVector::resize(&mut v, 3_usize);
     assert!(
-        (defaults_1.with(|rc| *rc.borrow()) == 1)
-            && (copies_2.with(|rc| *rc.borrow()) == 0)
-            && (moves_3.with(|rc| *rc.borrow()) == 0)
+        (defaults_2.with(|rc| *rc.borrow()) == 1)
+            && (copies_3.with(|rc| *rc.borrow()) == 0)
+            && (moves_4.with(|rc| *rc.borrow()) == 0)
     );
     object!(c, Counted::constructor_1());
     (*c.borrow_mut()).v = 5;
     {
-        reset_5()
+        reset_6()
     };
     CxxVector::push_back(&mut v, (c.as_pointer()).bind_lvalue_const());
     assert!(
-        (defaults_1.with(|rc| *rc.borrow()) == 0)
-            && (copies_2.with(|rc| *rc.borrow()) == 1)
-            && (moves_3.with(|rc| *rc.borrow()) == 0)
+        (defaults_2.with(|rc| *rc.borrow()) == 0)
+            && (copies_3.with(|rc| *rc.borrow()) == 1)
+            && (moves_4.with(|rc| *rc.borrow()) == 0)
     );
     assert!((field!((v).element(3_usize), v).read() == 5) && ({ (*c.borrow()).v } == 5));
     CxxVector::push_back(&mut v, (c.as_pointer()).bind_rvalue());
     assert!(
-        (defaults_1.with(|rc| *rc.borrow()) == 0)
-            && (copies_2.with(|rc| *rc.borrow()) == 1)
-            && (moves_3.with(|rc| *rc.borrow()) == 1)
+        (defaults_2.with(|rc| *rc.borrow()) == 0)
+            && (copies_3.with(|rc| *rc.borrow()) == 1)
+            && (moves_4.with(|rc| *rc.borrow()) == 1)
     );
     assert!((field!((v).element(4_usize), v).read() == 5) && ({ (*c.borrow()).v } == 0));
 }
-pub fn test_7() {
+pub fn test_8() {
     {
         object!(mut v, (CxxVector<Counted, Alloc_Counted_>), |v| {
             CxxVector::construct(v, (3_usize,))
         });
         {
-            reset_5()
+            reset_6()
         };
         CxxVector::pop_back(&mut v);
-        assert!(destroyed_4.with(|rc| *rc.borrow()) == 1);
+        assert!(destroyed_5.with(|rc| *rc.borrow()) == 1);
         CxxVector::resize(&mut v, 1_usize);
-        assert!(destroyed_4.with(|rc| *rc.borrow()) == 2);
+        assert!(destroyed_5.with(|rc| *rc.borrow()) == 2);
     }
-    assert!(destroyed_4.with(|rc| *rc.borrow()) == 3);
+    assert!(destroyed_5.with(|rc| *rc.borrow()) == 3);
 }
-pub fn test_8() {
+pub fn test_9() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     assert!(
         <Alloc_int_ as AllocatorTraits>::max_size((a.as_pointer()).bind_lvalue_const()) > 100_usize
     );
 }
-pub fn test_9() {
+pub fn test_10() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     (*a.borrow_mut()).id = 3;
     object!(b, Alloc_int_, |b| {
@@ -236,10 +239,10 @@ pub fn test_9() {
     });
 }
 thread_local!(
-    pub static allocator_constructed_10: Value<i32> = Rc::new(RefCell::new(0));
+    pub static allocator_constructed_11: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static allocator_destroyed_11: Value<i32> = Rc::new(RefCell::new(0));
+    pub static allocator_destroyed_12: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -262,12 +265,12 @@ impl FullAlloc_int_ {
     pub fn construct(this: LvalueRef<Self>, mut p: Ptr<i32>, value: LvalueRef<Const<i32>>) {
         let this = this.as_pointer();
         let value = value.const_cast();
-        (*allocator_constructed_10.with(Value::clone).borrow_mut()).prefix_inc();
+        (*allocator_constructed_11.with(Value::clone).borrow_mut()).prefix_inc();
         p.write(value.read());
     }
     pub fn destroy(this: LvalueRef<Self>, mut p: Ptr<i32>) {
         let this = this.as_pointer();
-        (*allocator_destroyed_11.with(Value::clone).borrow_mut()).prefix_inc();
+        (*allocator_destroyed_12.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
@@ -342,22 +345,22 @@ impl IteratorTraits for p6_construct_member_Input {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
-pub fn test_12() {
+pub fn test_13() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
         CxxVector::construct(v, ())
     });
     CxxVector::reserve(&mut v, 2_usize);
-    allocator_constructed_10.with(|rc| *rc.borrow_mut() = 0);
+    allocator_constructed_11.with(|rc| *rc.borrow_mut() = 0);
     let x: Value<i32> = Rc::new(RefCell::new(5));
     CxxVector::push_back(&mut v, (x.as_pointer()).bind_lvalue_const());
     assert!(((v).element(0_usize).read()) == 5);
-    assert!(allocator_constructed_10.with(|rc| *rc.borrow()) == 1);
+    assert!(allocator_constructed_11.with(|rc| *rc.borrow()) == 1);
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     object!(w, (CxxVector<i32, FullAlloc_int_>), |w| {
         CxxVector::construct(w.clone(), ())
     });
     CxxVector::reserve((w.as_pointer()).bind_lvalue(), 8_usize);
-    allocator_constructed_10.with(|rc| *rc.borrow_mut() = 0);
+    allocator_constructed_11.with(|rc| *rc.borrow_mut() = 0);
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::insert_iterators(
@@ -387,7 +390,7 @@ pub fn test_12() {
             && ((({ (*w.borrow()).element(0_usize) }).read()) == 1)
             && ((({ (*w.borrow()).element(2_usize) }).read()) == 3)
     });
-    assert!(allocator_constructed_10.with(|rc| *rc.borrow()) == 3);
+    assert!(allocator_constructed_11.with(|rc| *rc.borrow()) == 3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -426,7 +429,7 @@ impl p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_co
         p.delete();
     }
 }
-pub fn test_13() {
+pub fn test_14() {
     const _: () = assert!(true, "!std::is_constructible<Point, int &>::value");;
     object!(mut v, (CxxVector<p6_construct_member_not_constructible_Point, p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_> ), |v| CxxVector::construct( v , ()) );
     let p: Value<p6_construct_member_not_constructible_Point> = Rc::new(RefCell::new(
@@ -436,23 +439,23 @@ pub fn test_13() {
     CxxVector::push_back(&mut v, (p.as_pointer()).bind_lvalue_const());
     assert!(((v).size() == 1_usize) && (field!((v).element(0_usize), x).read() == 4));
 }
-pub fn test_14() {
+pub fn test_15() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
         CxxVector::construct(v, ())
     });
     let x: Value<i32> = Rc::new(RefCell::new(5));
     CxxVector::push_back(&mut v, (x.as_pointer()).bind_lvalue_const());
-    allocator_destroyed_11.with(|rc| *rc.borrow_mut() = 0);
+    allocator_destroyed_12.with(|rc| *rc.borrow_mut() = 0);
     CxxVector::pop_back(&mut v);
-    assert!(allocator_destroyed_11.with(|rc| *rc.borrow()) == 1);
+    assert!(allocator_destroyed_12.with(|rc| *rc.borrow()) == 1);
 }
-pub fn test_15() {
+pub fn test_16() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
         CxxVector::construct(v, ())
     });
     assert!((v).max_size() == 100_usize);
 }
-pub fn test_16() {
+pub fn test_17() {
     object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
         CxxVector::construct(v.clone(), ())
     });
@@ -480,9 +483,6 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_6()
-    };
-    {
         test_7()
     };
     {
@@ -492,7 +492,7 @@ fn main_0() -> i32 {
         test_9()
     };
     {
-        test_12()
+        test_10()
     };
     {
         test_13()
@@ -505,6 +505,9 @@ fn main_0() -> i32 {
     };
     {
         test_16()
+    };
+    {
+        test_17()
     };
     return 0;
 }
@@ -861,10 +864,11 @@ impl Constructor<(RvalueRef<Self>,)> for p6_construct_member_Input {
 pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_index_0.with(|_| ());
-    let _ = defaults_1.with(|_| ());
-    let _ = copies_2.with(|_| ());
-    let _ = moves_3.with(|_| ());
-    let _ = destroyed_4.with(|_| ());
-    let _ = allocator_constructed_10.with(|_| ());
-    let _ = allocator_destroyed_11.with(|_| ());
+    let _ = disable_sized_range_1.with(|_| ());
+    let _ = defaults_2.with(|_| ());
+    let _ = copies_3.with(|_| ());
+    let _ = moves_4.with(|_| ());
+    let _ = destroyed_5.with(|_| ());
+    let _ = allocator_constructed_11.with(|_| ());
+    let _ = allocator_destroyed_12.with(|_| ());
 }

@@ -1674,10 +1674,7 @@ unsafe fn main_0() -> i32 {
         let mut del: FnPtr<fn(*mut Noisy)> =
             FnPtr::<fn(*mut Noisy)>::new(|mut n: *mut Noisy| unsafe {
                 {
-                    (*libcc2rs::cout_unsafe()).put_str(
-                        ::std::ffi::CStr::from_ptr((c"del".as_ptr()) as *const libc::c_char)
-                            .to_bytes(),
-                    );
+                    (*libcc2rs::cout_unsafe()).put_c_str((c"del".as_ptr()) as *const libc::c_char);
                 };
                 {
                     let __p = n;

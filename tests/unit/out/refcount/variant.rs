@@ -391,7 +391,7 @@ impl std_variant_Circle__Sq_ {
     }
 }
 impl std_variant_int__std_basic_string_char___double_ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_false__int__std_basic_string_char___double_::constructor_2_1(
             field_ptr!(this, __base),
             in_place_index_0.with(|rc| *rc.borrow()),
@@ -1174,7 +1174,7 @@ impl std_variant_int__std_basic_string_char___double_ {
     }
 }
 impl std_variant_std_monostate__int_ {
-    pub fn constructor_1_1(this: Ptr<Self>) {
+    pub fn construct_1(this: Ptr<Self>) {
         std___cpp2rust_variant_storage_true__std_monostate__int_::constructor_2_1(
             field_ptr!(this, __base),
             in_place_index_0.with(|rc| *rc.borrow()),
@@ -3290,10 +3290,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(
-        v,
-        std_variant_int__std_basic_string_char___double_::constructor_1_1()
-    );
+    object!(v, std_variant_int__std_basic_string_char___double_());
     printf!(
         b"%zu %d\n",
         {
@@ -3549,7 +3546,7 @@ printf!( b"%s\n" ,  s .decay()  ) ;
         }
     };
     printf!(b"%d\n", k);
-    object!(m, std_variant_std_monostate__int_::constructor_1_1());
+    object!(m, std_variant_std_monostate__int_::construct_1());
     printf!(b"%zu\n", {
         std_variant_std_monostate__int_::index(LvalueRef::bind(m.as_pointer()))
     });

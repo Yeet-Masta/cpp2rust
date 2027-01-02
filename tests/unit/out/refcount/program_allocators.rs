@@ -1765,8 +1765,9 @@ fn main_0() -> i32 {
         let del: Value<FnPtr<fn(Ptr<Noisy>)>> = Rc::new(RefCell::new(
             FnPtr::<fn(Ptr<Noisy>)>::new(|mut n: Ptr<Noisy>| {
                 {
-                    let __bytes = (Ptr::<i8>::from_string_literal(b"del")).to_c_u8_bytes();
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&__bytes));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| {
+                        __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"del")))
+                    });
                 };
                 {
                     let __p = (n).clone();

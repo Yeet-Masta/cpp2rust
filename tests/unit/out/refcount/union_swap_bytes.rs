@@ -117,18 +117,31 @@ fn main_0() -> i32 {
     };
     0
 }
+thread_local!(
+    pub static value_2: Value<bool> = Rc::new(RefCell::new(false));
+);
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(1)]
+pub struct cpp2rust_library_is_streambuf_iterator_char_ptr_ {}
 pub fn copy_n_1(mut first: Ptr<i8>, mut n: u64, mut out: Ptr<i8>) -> Ptr<i8> {
-    {
-        let mut i: u64 = 0_u64;
-        'loop_: while i < n {
-            'for_body: {
-                out.write(first.read());
-                out.prefix_inc();
-                first.prefix_inc();
-            }
-            i.prefix_inc();
-        }
+    let mut count: i64 = n as i64;
+    if count <= 0_i64 {
+        return out;
     }
-    return out;
+    'loop_: while true {
+        out.write(first.read());
+        out.prefix_inc();
+        if (*count.prefix_dec()) == 0_i64 {
+            {}
+            return out;
+        }
+        first.prefix_inc();
+    }
+    panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = value_2.with(|_| ());
+}

@@ -831,6 +831,12 @@ template <class Duration> string __time_text(const Duration &time) {
   return chrono::__text(local_time<Duration>(time));
 }
 
+// Whether a type is a duration of floating-point numbers.
+template <class T> constexpr bool __has_fraction = false;
+template <class Rep, class Period>
+constexpr bool __has_fraction<duration<Rep, Period>> =
+    treat_as_floating_point_v<Rep>;
+
 // Whether a type is one that can be written.
 template <class T>
 concept __has_fields = requires(const T &value) { chrono::__fields(value); };
@@ -848,7 +854,8 @@ basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &out,
 template <class CharT, class Traits, __has_fields T>
 basic_ostream<CharT, Traits> &operator<<(basic_ostream<CharT, Traits> &out,
                                          const T &value) {
-  return out << chrono::__text(value);
+  const string text = chrono::__text(value);
+  return out << basic_string<CharT, Traits>(text.begin(), text.end());
 }
 } // namespace chrono
 
@@ -866,6 +873,9 @@ struct formatter<T, CharT> {
       ++parser.first;
     }
     _M_conversions = basic_string_view<CharT>(first, parser.first);
+    if (_M_spec.has_precision && !chrono::__has_fraction<T>) {
+      std::__throw_format_error("format error: invalid precision for duration");
+    }
     return parser.first;
   }
   template <class Out>

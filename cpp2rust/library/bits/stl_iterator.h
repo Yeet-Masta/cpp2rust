@@ -163,11 +163,25 @@ insert_iterator<Container> inserter(Container &container,
 template <class It> class reverse_iterator {
 public:
   typedef It iterator_type;
+  typedef typename iterator_traits<It>::pointer pointer;
+#if __cplusplus >= 202002L
+  typedef __conditional_t<random_access_iterator<It>,
+                          random_access_iterator_tag,
+                          bidirectional_iterator_tag>
+      iterator_concept;
+  typedef __detail::__clamp_iter_cat<
+      typename iterator_traits<It>::iterator_category,
+      random_access_iterator_tag>
+      iterator_category;
+  typedef iter_value_t<It> value_type;
+  typedef iter_difference_t<It> difference_type;
+  typedef iter_reference_t<It> reference;
+#else
   typedef typename iterator_traits<It>::iterator_category iterator_category;
   typedef typename iterator_traits<It>::value_type value_type;
   typedef typename iterator_traits<It>::difference_type difference_type;
-  typedef typename iterator_traits<It>::pointer pointer;
   typedef typename iterator_traits<It>::reference reference;
+#endif
 
   constexpr reverse_iterator() : base_() {}
   constexpr explicit reverse_iterator(It base) : base_(base) {}
